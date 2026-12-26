@@ -51,7 +51,7 @@ class SourceContents:
         return (self.directory / name).read_bytes()
 
 
-def verify_inputs(stage):
+def verify_inputs(stage, *, source_root=None):
     trial = read("tests/late-crafts.json")
     catalog = read("database/content-catalog.json")["packages"]
     content_lock = read("pack/content.lock.json")
@@ -70,9 +70,10 @@ def verify_inputs(stage):
     profiles = COMBINED["verify_profiles"](
         stage, read("tests/combined-trial.json"), workshop=True, foundry_jei=True, outlands=additions,
     )
-    native = stage / "native-source"
+    source_root = stage if source_root is None else source_root
+    native = source_root / "native-source"
     target, pins = TRIAL["native_pins"](foundry_jei=True)
-    receipt = json.loads((stage / "combined.json").read_bytes())
+    receipt = json.loads((source_root / "combined.json").read_bytes())
     if (native.is_symlink() or {p.name for p in native.iterdir() if p.is_dir()} != pins.keys()
             or len(pins) != trial["native_projects"] or receipt["target"] != target):
         raise ValueError("Native source tree or target is not the reviewed Workshop set")
@@ -157,9 +158,9 @@ def replace_pair(plan, scratch):
         backup.unlink()
 
 
-def align(stage, *, apply=False):
+def align(stage, *, apply=False, source_root=None):
     prestart(stage)
-    originals = verify_inputs(stage)
+    originals = verify_inputs(stage) if source_root is None else verify_inputs(stage, source_root=source_root)
     scratch = Path(tempfile.mkdtemp(prefix=".align-ores-", dir=stage.parent))
     try:
         capstone = next(path for side, path, _ in originals

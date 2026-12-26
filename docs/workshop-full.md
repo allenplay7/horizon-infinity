@@ -1,0 +1,53 @@
+# Outlands with Workshop
+
+[Install the regular pack](setup.md) · [Build Workshop](combined.md#prepare-the-files) · [Pinned packages](../pack/workshop-outlands.json) · [Test results](../tests/workshop-full.json)
+
+**This Windows option combines the Outlands fixes with Workshop, Harvest and Automation.** It needs the trusted native Workshop engine. Both roles share 33 native projects and 71 archives. The client adds 15 more archives. Each world gets the same 13 ZIPs.
+
+Use a new **InfinityHarvest** world. Never point this installer at an existing save. The regular Outlands installer remains the simpler choice if you don't want to compile and trust native code.
+
+## Install before the first launch
+
+1. [Stage Workshop with Outlands](combined.md#prepare-the-files) using `--outlands`. Build and [bind the verified engine](combined.md#build-and-verify). The existing matching 33-project build can be reused.
+2. With both programs closed, run the command below from the project directory. Use the original stage, before any optional steps. Keep the project cache and stage on the same drive.
+
+```powershell
+python tools/complete-workshop.py .\trial --apply
+```
+
+3. Open **InfinityHarvest** in `trial/client` for solo play or use the matching server in `trial/server`. Keep the generated `workshop-outlands.json` with your stage. Follow the [hosting steps](combined.md#build-and-verify) for the server.
+
+Omit `--apply` to preview. The preview can populate the download cache. It leaves both profiles untouched. If you already have verified local Warship and Nether Trials ZIPs, add `--reuse-structures PATH_TO_DATAPACKS` to reuse them. For a stopped installation, run the following to check package hashes, native libraries, client resource packs and both sets of world ZIPs.
+
+```powershell
+python tools/complete-workshop.py .\trial --check
+```
+
+## What it combines
+
+| Feature | Included |
+| --- | --- |
+| Machinery | [Miner inventory fixes](outlands-drops.md), [coal-powered Refined Storage and Importer overflow protection](outlands-power.md), Certus Quartz mining and 501 block drops |
+| Survival | AutoPickup in solo and multiplayer, [ten ATM10 Mekanism ore bands](../integrations/materials/README.md#atm10-ore-settings) and the matching Capstone dependency |
+| Crafting | Compact Blocks, 102 stonecutter exchanges and the [Valor Core recipe](late-crafts.md) in one shared recipe ZIP |
+| Exploration | [Warship, Nether Trials and Small Structures](structures.md) alongside the Workshop world packs |
+| Interface | [Chunk Map folder scans](map-recovery.md), [WAILA replies](outlands-multiplayer.md#block-details-after-a-disconnect), FPS Overlay, Particle Rain, Smooth Swapping and Workshop's native JEI |
+
+The installer checks the assembled files against a reviewed list before publishing both profiles together. It uses hard links for large archives. A failed input check leaves the old pair in place. Existing worlds cannot be upgraded by this command. Avoid running the older individual recipe, ore or structure steps on top of this setup.
+
+## What passed
+
+In Windows tests, a solo player and one non-operator guest each mined an amethyst cluster from about four blocks away with an iron pickaxe. AutoPickup collected four shards. Each broke a loaded Compact Miner and got one machine and all 13 flint. We supplied the test equipment and blocks. The solo save reopened with those items, 12 emeralds in a chest and a powered Controller.
+
+The guest stored 11 AE2 Certus Quartz Crystals and the Compact Miner in a 64k disk. After a dedicated server restart the guest took back exactly those items. The disk was empty. The Controller stayed at 200 energy with the Miner below it. Both worlds unlocked the replacement Valor Core recipe.
+
+![The powered Grid holds 11 Certus Quartz Crystals and one Compact Miner after restarting](images/workshop-grid-restart.png)
+
+Storage Delight reported 169 catalog entries through `/storagedelight client` while connected to the server. The guest placed 13 flint in an oak drawer, rejoined six times and withdrew all 13. WAILA read the drawer after each rejoin.
+
+## Known issues
+
+- Opening the first inventory after joining took about eight seconds in this test. On a 1152 × 720 window, **GUI Scale 2** separated the status icon from the minimap. Automatic scale put them against each other.
+- Each server start reported six unsupported atlas sources, nine unsupported Lootr advancement triggers and one invalid upstream Valor Core recipe. The later recipe overlay worked. The client still warned about the Storage Delight command registration.
+- Horizon flagged 142 biome differences at connection. Some [world data](limitations.md) is skipped. A late local leave notification appeared after the map finished saving. No WASM groups stopped during this trial.
+- This is a single-guest local test. It does not establish long-session performance, internet play or a complete Survival route through all of Workshop. The [two-guest results](outlands-multiplayer.md) cover regular Outlands.

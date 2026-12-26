@@ -1,6 +1,6 @@
 # Combined multiplayer trial
 
-The largest trial now includes the [Frontier Beacon Core](../progression/endgame/README.md) and [ElevatorID map texture fix](../integrations/textures/README.md).
+**[Install the full Workshop option](workshop-full.md)** for 119 client and 104 server packages. Follow the staging and binding steps below, then complete both profiles with one command before first launch. The tables below describe the smaller groups and earlier tests.
 
 [Home](../README.md) · [Windows release](setup.md) · [Earlier multiplayer results](harvest-results.md) · [ATM10 settings](atm-settings.md)
 
@@ -14,7 +14,7 @@ In a 13-ZIP Workshop test, a Basic Component and 32 Stone Structure blocks assem
 
 Press **Ctrl+O** to hide native JEI if it covers the Miner status panel. Press it again to bring the recipe list back. [Output after restart](images/workshop-certus.png)
 
-## Choose one group
+## Choose a base group
 
 | Group | Guest | Server | Native projects | World packs |
 | --- | ---: | ---: | ---: | ---: |
@@ -96,5 +96,7 @@ Use `--automation` for the smaller group with `check-trial.py`. For a single Win
 ```powershell
 python tools/bind-combined.py .\trial --client $clientBuild --resources $resources --outlands --apply
 ```
+
+**For the [complete Workshop option](workshop-full.md)**, run `python tools/complete-workshop.py .\trial --apply` after binding with `--outlands`. This handles the optional recipes, ore settings, structures, shared fixes and extra client mods together. Skip the individual add-on steps.
 
 Use the same group flag for staging and binding. For `check-trial.py`, both Outlands and the original native JEI group use `--foundry-jei` because they share their native build. Omit `--apply` to preview. Run this before the first server startup. It checks the source and library receipts, the guest and server packages, and all nine world ZIPs. Use the pinned Horizon server supervisor with the `trial/server` directory. See [hosting](https://github.com/horizon-rust/horizon/blob/0342a42/docs/hosting.md) for the EULA and startup commands. Start on loopback and check that all players can rejoin after saving and restarting.

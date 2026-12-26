@@ -41,12 +41,12 @@ Use these switches on the original install command. You can combine the first th
 
 Existing saves keep their original world packs. To change only the extras on a stopped client, use the [reversible client installer](client-extras.md#change-only-the-client-extras).
 
-## What stays separate
+## Options that need a different setup
 
 | Option | Why it stays separate |
 | --- | --- |
 | [Native JEI](outlands-viewer.md) | It passed both launches but requires a trusted Windows build. The default viewer works without it. |
-| [Workshop and Harvest](combined.md) | These separate native trials require matching native projects on client and server. Workshop with Outlands selects its own package set and world packs. Vast Star needs the Workshop progression recipes. Removing it broke an earlier test save. |
+| [Outlands with Workshop](workshop-full.md) | Workshop, Harvest and Automation use a trusted native engine on both sides. [One setup command](workshop-full.md#install-before-the-first-launch) adds the tested extras, shared fixes and ATM10 ores to that build. Install before starting a new world. |
 | [Other terrain and food packs](structures.md) | Amplified Nether changes terrain. Better Bites and Silly Eatables change food or crafting progression. Better Bites also needs client assets. The [compatibility review](../pack/supplements.json) excludes all three from the main pack. |
 
 ## Add world packs

@@ -1,0 +1,224 @@
+"""Exercise completion and publication without network or live profiles."""
+
+from copy import deepcopy
+from hashlib import sha256
+import json
+from pathlib import Path
+import runpy
+import tempfile
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile, ZipInfo
+
+
+ROOT = Path(__file__).resolve().parents[1]
+TOOL = runpy.run_path(str(ROOT / "tools/complete-workshop.py"))
+SCOPE = TOOL["complete"].__globals__
+WORLD = TOOL["WORLD"]
+RECEIPT = TOOL["RECEIPT"]
+
+
+def hmod(path, key):
+    with ZipFile(path, "w") as archive:
+        archive.writestr(ZipInfo("horizon-mod.toml"), f'id = "{key}"\nversion = "1"\nside = "both"\n')
+
+
+class CompleteWorkshopTests(unittest.TestCase):
+    def setUp(self):
+        temporary = self.enterContext(tempfile.TemporaryDirectory())
+        self.root = Path(temporary).resolve() / "stage"
+        self.root.mkdir()
+        self.trial = self.root.parent / "trial"
+        for side in TOOL["SIDES"]:
+            (self.root / side / "horizon-mods").mkdir(parents=True)
+            (self.root / side / "horizon-mods.txt").write_bytes(b"mod.original:true\n")
+            hmod(self.root / side / "horizon-mods/original.hmod", "original")
+        for world in TOOL["worlds"](self.root):
+            packs = world / "datapacks"
+            packs.mkdir(parents=True)
+            (packs / "fixture.zip").write_bytes(b"reviewed world pack")
+        self.baseline = {"fixture.zip": sha256(b"reviewed world pack").hexdigest()}
+        self.enterContext(patch("subprocess.run", side_effect=AssertionError("Network or runtime forbidden")))
+
+    def prepare(self, files):
+        self.trial.mkdir()
+        TOOL["prepare"](self.root, self.trial, files)
+        for side in TOOL["SIDES"]:
+            (self.trial / side / "horizon-mods.txt").write_bytes(b"mod.completed:true\n")
+
+    def test_publish_refuses_modified_inputs_or_existing_receipt(self):
+        files = TOOL["snapshot"](self.root)
+        self.prepare(files)
+        flags = self.root / "client/horizon-mods.txt"
+        flags.write_bytes(b"mod.changed_while_preparing:true\n")
+        with self.assertRaisesRegex(ValueError, "Staged profiles changed"):
+            TOOL["publish"](self.root, self.trial, files, {})
+        self.assertEqual(flags.read_bytes(), b"mod.changed_while_preparing:true\n")
+        files = TOOL["snapshot"](self.root)
+        (self.root / RECEIPT).write_bytes(b"existing receipt")
+        with self.assertRaisesRegex(ValueError, "Staged profiles changed"):
+            TOOL["publish"](self.root, self.trial, files, {})
+        self.assertEqual((self.root / RECEIPT).read_bytes(), b"existing receipt")
+        self.assertFalse(list(self.root.glob(".previous-*")))
+
+    def test_publish_rolls_back_on_client_receipt_and_final_backup_failures(self):
+        files = TOOL["snapshot"](self.root)
+        self.prepare(files)
+        real_rename = Path.rename
+        failures = (
+            (self.trial / "client", self.root / "client"),
+            (self.trial / RECEIPT, self.root / RECEIPT),
+            (None, self.trial / "originals"),
+        )
+        for source, dest in failures:
+            with self.subTest(dest=dest.name):
+                def rename(path, target):
+                    if (source is None or path == source) and Path(target) == dest:
+                        raise OSError("Injected publication failure")
+                    return real_rename(path, target)
+
+                with patch.object(Path, "rename", rename), self.assertRaisesRegex(OSError, "Injected"):
+                    TOOL["publish"](self.root, self.trial, files, {"published": True})
+                self.assertEqual(TOOL["snapshot"](self.root), files)
+                self.assertFalse((self.root / RECEIPT).exists())
+                self.assertFalse(list(self.root.glob(".previous-*")))
+                for side in TOOL["SIDES"]:
+                    self.assertEqual((self.trial / side / "horizon-mods.txt").read_bytes(), b"mod.completed:true\n")
+
+    def test_successful_publish_moves_both_profiles_receipt_and_backups(self):
+        files = TOOL["snapshot"](self.root)
+        self.prepare(files)
+        for side in TOOL["SIDES"]:
+            relative = Path(side) / "horizon-mods/original.hmod"
+            self.assertTrue((self.root / relative).samefile(self.trial / relative))
+        TOOL["publish"](self.root, self.trial, files, {"published": True})
+        self.assertEqual(json.loads((self.root / RECEIPT).read_bytes()), {"published": True})
+        self.assertEqual(TOOL["snapshot"](self.trial / "originals"), files)
+        self.assertFalse(list(self.root.glob(".previous-*")))
+        for side in TOOL["SIDES"]:
+            self.assertEqual((self.root / side / "horizon-mods.txt").read_bytes(), b"mod.completed:true\n")
+
+    def test_refuses_started_world_or_changed_baseline_pack(self):
+        with patch.dict(TOOL["STAGE"], {"expected_world_hashes": lambda *a, **kw: self.baseline}):
+            self.assertEqual(TOOL["validate_start"](self.root), self.baseline)
+            for world in TOOL["worlds"](self.root):
+                level = world / "level.dat"
+                level.touch()
+                with self.assertRaisesRegex(ValueError, "uninitialized combined world"):
+                    TOOL["validate_start"](self.root)
+                level.unlink()
+            (self.root / "client/saves/OtherWorld").mkdir()
+            with self.assertRaisesRegex(ValueError, "only the unstarted Workshop solo world"):
+                TOOL["validate_start"](self.root)
+            (self.root / "client/saves/OtherWorld").rmdir()
+            (TOOL["worlds"](self.root)[0] / "datapacks/fixture.zip").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "World packs differ"):
+                TOOL["validate_start"](self.root)
+
+    def test_dry_run_prepares_private_settings_and_does_not_publish(self):
+        files = TOOL["snapshot"](self.root)
+        staged = []
+
+        def enhance(root, trial, cache, baseline, reuse):
+            staged.append(trial)
+            self.assertEqual(root, self.root)
+            self.assertEqual(baseline, self.baseline)
+            self.assertEqual(cache, self.root.parent / "cache")
+            self.assertEqual(reuse, self.root.parent / "converted")
+            (trial / "server/horizon-mods.txt").write_bytes(b"mod.changed_privately:true\n")
+            self.assertEqual((root / "server/horizon-mods.txt").read_bytes(), b"mod.original:true\n")
+            return baseline
+
+        result = {"client": {}, "server": {}, "resources": {}, "native": {"jei_hzn": "fixture"}, "world": self.baseline}
+        with patch.dict(SCOPE, {
+            "validate_start": lambda _: self.baseline,
+            "native_check": lambda _: result["native"],
+            "enhance": enhance,
+            "inventory": lambda *_: {k: result[k] for k in ("client", "server", "resources")},
+            "read": lambda _: result,
+        }):
+            self.assertEqual(TOOL["complete"](self.root, self.root.parent / "cache",
+                                              reuse=self.root.parent / "converted"), result)
+        self.assertEqual(len(staged), 1)
+        self.assertFalse(staged[0].exists())
+        self.assertEqual(TOOL["snapshot"](self.root), files)
+        self.assertFalse((self.root / RECEIPT).exists())
+
+    def test_live_results_cover_current_outlands_replacements_and_shared_world_pins(self):
+        pins = TOOL["read"]("pack/workshop-outlands.json")
+        record = TOOL["read"]("tests/workshop-full.json")
+        self.assertEqual(record["inputs_sha256"], sha256((ROOT / "pack/workshop-outlands.json").read_bytes()).hexdigest())
+        for side in ("client", "server"):
+            self.assertEqual(len(pins[side]) + len(pins["native"]), record[side + "_packages"])
+        self.assertEqual(len(pins["world"]), record["world_zips_each"])
+        self.assertEqual(record["solo"]["harvest"], record["dedicated"]["harvest"])
+        self.assertEqual(record["client"]["traps"], 0)
+        self.assertTrue(record["dedicated"]["storage"]["empty_after_withdrawal"])
+        self.assertEqual(pins["server"].items() - pins["client"].items(), set())
+        shared = TOOL["read"]("pack/miner-inventory.json")
+        for name in ("map-scan", "miner-power", "waila-replies"):
+            pin = TOOL["read"]("pack/" + name + ".json")
+            shared[pin["id"]] = pin
+        for key, pin in shared.items():
+            self.assertEqual(pins["server"][key], pin["sha256"])
+        for key, pin in TOOL["tool"]("stage-client-extras")["read_lock"]().items():
+            self.assertEqual(pins["client"][key], pin["sha256"])
+            self.assertNotIn(key, pins["server"])
+        for name in TOOL["STRUCTURES"]:
+            self.assertEqual(pins["world"][name], TOOL["OUTLANDS"]["world_pins"]()[name])
+        self.assertEqual(pins["server"]["infinity_materials"], TOOL["ORE"]["MATERIALS_SHA"])
+        self.assertEqual(pins["server"]["infinity_workshop_capstone"], TOOL["ORE"]["CAPSTONE_SHA"])
+
+    def test_lock_requires_shared_autopickup_native_jei_and_reviewed_counts(self):
+        pins = TOOL["read"]("pack/workshop-outlands.json")
+        self.assertEqual({name: len(pins[name]) for name in ("client", "server", "native", "world")},
+                         {"client": 86, "server": 71, "native": 33, "world": 13})
+        self.assertEqual(pins["client"]["autopickup"], pins["server"]["autopickup"])
+        self.assertIn("jei_hzn", pins["native"])
+        self.assertNotIn("jei_horizon", pins["client"] | pins["server"])
+        TOOL["verify_lock"](pins)
+        for group, key in (("client", "autopickup"), ("server", "autopickup"), ("native", "jei_hzn")):
+            with self.subTest(group=group):
+                changed = deepcopy(pins)
+                changed[group][key] = "different-payload"
+                with self.assertRaisesRegex(ValueError, f"Unexpected {group} inputs"):
+                    TOOL["verify_lock"](changed)
+        changed = deepcopy(pins)
+        changed["client"]["jei_horizon"] = "unreviewed viewer"
+        with self.assertRaisesRegex(ValueError, "jei_horizon"):
+            TOOL["verify_lock"](changed)
+
+    def test_jvm_free_archive_inventory_refuses_wasm_jei_and_wrong_count(self):
+        for index in range(33):
+            key = "jei_hzn" if index == 0 else f"native_{index}"
+            folder = self.root / "native-source" / key
+            folder.mkdir(parents=True)
+            (folder / "horizon-mod.toml").write_text(f'id = "{key}"\nversion = "1"\n')
+        for side, count in (("server", 71), ("client", 86)):
+            home = self.root / side
+            mods = home / "horizon-mods"
+            (mods / "original.hmod").unlink()
+            keys = ["autopickup", *(f"mod_{i:02d}" for i in range(count - 1))]
+            for key in keys:
+                hmod(mods / f"{key}.hmod", key)
+            (home / "horizon-mods.txt").write_text("".join(f"mod.{key}:true\n" for key in keys))
+        packs = self.root / "client/resourcepacks"
+        packs.mkdir()
+        for name in ("elevator-chunkmap.zip", "infinity-xnet.zip"):
+            (packs / name).write_bytes(b"fixture")
+        result = TOOL["inventory"](self.root, self.root)
+        self.assertEqual(result["client"]["autopickup"], result["server"]["autopickup"])
+        client = self.root / "client"
+        archive = client / "horizon-mods/mod_84.hmod"
+        archive.unlink()
+        with self.assertRaisesRegex(ValueError, "Unexpected client archive count"):
+            TOOL["inventory"](self.root, self.root)
+        hmod(archive, "jei_horizon")
+        with (client / "horizon-mods.txt").open("ab") as flags:
+            flags.write(b"mod.jei_horizon:true\n")
+        with self.assertRaisesRegex(ValueError, "Duplicate or disabled client mod: jei_horizon"):
+            TOOL["inventory"](self.root, self.root)
+
+
+if __name__ == "__main__":
+    unittest.main()

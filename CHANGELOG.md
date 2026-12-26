@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Outlands with Workshop](docs/workshop-full.md) now assembles 119 client and 104 server packages using the same native build. The installer checks 13 world ZIPs on both sides, includes AutoPickup in solo play and fixes the late-game recipe installer for the updated Certus Quartz overlay.
+
 - Fixed a [multiplayer disconnect](docs/outlands-multiplayer.md#block-details-after-a-disconnect) that could stop GearBox WAILA and prevent guests from rejoining. Fresh full installs include the patch on both sides.
 
 - Restored [501 block drops](docs/outlands-drops.md) in full Outlands. Both Miner sizes now return inventory once. Assembly checks for other tiers and missing blocks before placing a frame.

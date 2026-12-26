@@ -1,0 +1,318 @@
+"""Complete a bound, unstarted Workshop + Outlands pair without rebuilding native code."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import runpy
+import shutil
+import tempfile
+import tomllib
+from types import SimpleNamespace
+from zipfile import BadZipFile, ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+STAGE = runpy.run_path(str(ROOT / "tools/stage-combined.py"))
+tool, digest, read = STAGE["tool"], STAGE["digest"], STAGE["read"]
+WORLD, FEATURE = STAGE["WORLD"], STAGE["FEATURE_ZIP"]
+SIDES = ("server", "client")
+RECEIPT = "workshop-outlands.json"
+ORE = tool("align-ores")
+OUTLANDS = tool("check-outlands")
+COMPACT = runpy.run_path(str(ROOT / "integrations/recipes/compact.py"))
+STRUCTURES = ("illager-warship-local.zip", "nether-trials-local.zip")
+
+
+def worlds(root):
+    return root / "server" / WORLD, root / "client/saves" / WORLD
+
+
+def ordinary(path):
+    if path.is_symlink() or path.resolve() != path or getattr(path, "is_junction", lambda: False)():
+        raise ValueError(f"Unexpected redirected path: {path}")
+
+
+def snapshot(root):
+    """Only unpublished profile trees. Keep the native project and compiled engine in place."""
+    files = {}
+    for side in SIDES:
+        home = root / side
+        ordinary(home)
+        for path in home.rglob("*"):
+            ordinary(path)
+            if path.is_file():
+                files[path.relative_to(root)] = digest(path)
+            elif not path.is_dir():
+                raise ValueError(f"Unexpected profile entry: {path}")
+    return files
+
+
+def validate_worlds(root, expected):
+    for folder in worlds(root):
+        STAGE["verify_world"](folder, expected)
+
+
+def validate_start(root):
+    ordinary(root)
+    for side in SIDES:
+        home = root / side
+        ordinary(home)
+        allowed = {"config", "horizon-mods", "horizon-mods.txt", "horizon-mod-data"}
+        allowed |= {"server.toml", WORLD} if side == "server" else {"options.txt", "resourcepacks", "saves"}
+        extra = {p.name for p in home.iterdir()} - allowed
+        if extra:
+            raise ValueError(f"Use a fresh, bound stage before launching {side}. Unexpected: {sorted(extra)}")
+    if {p.name for p in (root / "client/saves").iterdir()} != {WORLD}:
+        raise ValueError("Expected only the unstarted Workshop solo world")
+    baseline = STAGE["expected_world_hashes"](read("tests/combined-trial.json"), workshop=True)
+    validate_worlds(root, baseline)
+    return baseline
+
+
+def native_check(root):
+    settings = tomllib.loads((root / "server/server.toml").read_text("utf-8-sig"))
+    if settings["world"]["name"] != WORLD or settings["server"]["bind"] != "127.0.0.1":
+        raise ValueError("Expected the local Workshop server configuration")
+    engine = Path(settings["engine"]["path"])
+    if engine.name != "horizon-client.exe" or not engine.is_file():
+        raise ValueError("Bind a verified Workshop engine first")
+    check = STAGE["tool"]("check-trial")
+    target, pins = check["native_pins"](foundry_jei=True)
+    receipt = json.loads((root / "combined.json").read_bytes())
+    if len(pins) != 33 or receipt["target"] != target or set(receipt["native_sources"]) != pins.keys():
+        raise ValueError("Unexpected Workshop native project set")
+    check["verify"](engine.parent, "client", target,
+                    {key: (pin["version"], receipt["native_sources"][key]) for key, pin in pins.items()})
+    return receipt["native_sources"]
+
+
+def prepare(root, trial, files):
+    # Private, small settings files. Large immutable archives always remain linked.
+    for relative in files:
+        src, dst = root / relative, trial / relative
+        dst.parent.mkdir(exist_ok=True, parents=True)
+        if src.suffix in (".hmod", ".zip"):
+            dst.hardlink_to(src)
+        else:
+            shutil.copyfile(src, dst)
+
+
+def add_structures(root, trial, cache, reuse):
+    server, solo = worlds(trial)
+    pins = OUTLANDS["world_pins"]()
+    staging = tool("outlands-world")
+    if reuse is None:
+        payloads = staging["preflight_structures"]()
+    else:
+        payloads = []
+        for name in STRUCTURES:
+            path = reuse / name
+            if path.is_symlink() or digest(path) != pins[name]:
+                raise ValueError(f"Unexpected converted archive: {name}")
+            payloads.append(path.read_bytes())
+    staging["stage_structures"](server, payloads)
+    tool("stage-supplements")["stage"](trial / "server", server, root / "native-source",
+                                       ["small-structures"], apply=True, cache=cache)
+    new = {name: pins[name] for name in STRUCTURES}
+    new["supplement-small-structures.zip"] = read("pack/supplements.json")["packs"]["small-structures"]["sha256"]
+    for name, sha in new.items():
+        src = server / "datapacks" / name
+        if digest(src) != sha:
+            raise ValueError(f"Unexpected structure hash for {name}")
+        (solo / "datapacks" / name).hardlink_to(src)
+    return new
+
+
+def shared_patches(trial, cache):
+    args = SimpleNamespace(outlands=True, world_packs=False, bare=False, stock_jei=True,
+                           stock_map=False, stock_storage=False, stock_waila=False)
+    pins = OUTLANDS["expected"]()
+    patches = OUTLANDS["OPTIONS"]["stage_patches"](args, cache, pins)
+    reviewed = read("pack/miner-inventory.json")
+    for filename in ("map-scan", "miner-power", "waila-replies"):
+        pin = read(f"pack/{filename}.json")
+        reviewed[pin["id"]] = pin
+    if len(patches) != 5 or set(patches) != set(reviewed):
+        raise ValueError("Unexpected shared archive selection")
+    for key, (archive, sha) in patches.items():
+        pin = reviewed[key]
+        if (archive.name, sha) != (pin["file"], pin["sha256"]):
+            raise ValueError(f"Unexpected replacement: {key}")
+        for side in SIDES:
+            mods = trial / side / "horizon-mods"
+            stock = mods / pin["source"]["file"]
+            if digest(stock) != pin["source"]["sha256"]:
+                raise ValueError(f"Unexpected Workshop input: {key}")
+            (mods / archive.name).hardlink_to(archive)
+            stock.unlink()
+
+
+def enable_solo_pickup(client, server):
+    """Workshop excludes server-only archives from its client. Solo uses an integrated server."""
+    key = "autopickup"
+    pin = OUTLANDS["expected"]()[key]
+    source = server / "horizon-mods" / pin["url"].split("/")[-1]
+    if digest(source) != pin["sha256"]:
+        raise ValueError("AutoPickup differs from the reviewed archive")
+    path = client / "horizon-mods.txt"
+    original, flags = tool("stage-harvest")["read_flags"](path)
+    if key in flags:
+        raise ValueError("Unexpected existing client AutoPickup setting")
+    (client / "horizon-mods" / source.name).hardlink_to(source)
+    path.write_bytes(original + b"\nmod.autopickup:true\n")
+    tool("generate-configs")["seed_expansion"](client)
+    settings = Path("config/autopickup/global_config.json")
+    if (client / settings).read_bytes() != (server / settings).read_bytes():
+        raise ValueError("AutoPickup settings must match on both sides")
+
+
+def enhance(root, trial, cache, baseline, reuse):
+    COMPACT["install"](trial, cache, apply=True)
+    ORE["align"](trial, apply=True, source_root=root)
+    expected = baseline | {COMPACT["NAME"]: read("tests/late-crafts.json")["world_overlay_sha256"]}
+    validate_worlds(trial, expected)
+    expected.update(add_structures(root, trial, cache, reuse))
+    shared_patches(trial, cache)
+    client, server = trial / "client", trial / "server"
+    enable_solo_pickup(client, server)
+    extras = tool("workshop-extras")
+    api = extras["EXTRAS"]
+    api["verify_additions"](cache, api["read_lock"]())
+    for target, data in extras["preflight"](client, cache).items():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if isinstance(data, bytes):
+            target.write_bytes(data)
+        else:
+            target.hardlink_to(data)
+    host, solo = (w / "datapacks" / FEATURE for w in worlds(trial))
+    payload = tool("workshop-drops")["build"](client, server, host, native_source=root / "native-source")
+    # Unlink these two private references before writing. The source ZIP is shared.
+    host.unlink()
+    solo.unlink()
+    with host.open("xb") as stream:
+        stream.write(payload)
+    solo.hardlink_to(host)
+    expected[FEATURE] = hashlib.sha256(payload).hexdigest()
+    validate_worlds(trial, expected)
+    return expected
+
+def inventory(root, source):
+    harvest = tool("stage-harvest")
+    native = {}
+    for path in (source / "native-source").glob("*/horizon-mod.toml"):
+        data = tomllib.loads(path.read_text("utf8"))
+        native[data["id"]] = data
+    if len(native) != 33 or "jei_hzn" not in native:
+        raise ValueError("Expected the 33-project native build with JEI")
+    result = {}
+    for side in SIDES:
+        home = root / side
+        _, flags = harvest["read_flags"](home / "horizon-mods.txt")
+        selected, hashes = {}, {}
+        for path in sorted((home / "horizon-mods").glob("*.hmod")):
+            ordinary(path)
+            with ZipFile(path) as archive:
+                data = tomllib.loads(archive.read("horizon-mod.toml").decode())
+            key = data["id"]
+            if key in native or key in selected or key == "jei_horizon" or not flags.get(key):
+                raise ValueError(f"Duplicate or disabled {side} mod: {key}")
+            selected[key], hashes[key] = data, digest(path)
+        if len(hashes) != {"server": 71, "client": 86}[side]:
+            raise ValueError(f"Unexpected {side} archive count")
+        harvest["dependency_check"]({}, native | selected)
+        result[side] = hashes
+    if any(result["client"].get(key) != sha for key, sha in result["server"].items()):
+        raise ValueError("Shared packages differ across sides")
+    result["resources"] = {name: digest(root / "client/resourcepacks" / name)
+                           for name in ("elevator-chunkmap.zip", "infinity-xnet.zip")}
+    return result
+
+
+def publish(root, trial, files, record):
+    """Swap private directories on the same volume, rolling back both sides on failure."""
+    receipt = root / RECEIPT
+    if receipt.exists() or receipt.is_symlink() or snapshot(root) != files:
+        raise ValueError("Staged profiles changed during preparation")
+    pending = trial / RECEIPT
+    pending.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", "utf8")
+    # Keep original trees outside the temporary workspace until the swap succeeds.
+    backup = Path(tempfile.mkdtemp(prefix=".previous-", dir=root))
+    moved = []
+    try:
+        for side in SIDES:
+            live = root / side
+            live.rename(backup / side)
+            moved.append((backup / side, live))
+            (trial / side).rename(live)
+            moved.append((live, trial / side))
+        pending.rename(receipt)
+        moved.append((receipt, pending))
+        backup.rename(trial / "originals")
+    except BaseException:
+        for current, previous in reversed(moved):
+            current.rename(previous)
+        backup.rmdir()
+        raise
+
+
+def complete(root, cache, *, reuse=None, apply=False):
+    root = Path(os.path.abspath(root))
+    baseline = validate_start(root)
+    files = snapshot(root)
+    native = native_check(root)
+    with tempfile.TemporaryDirectory(dir=root, prefix=".prepare-") as temporary:
+        trial = Path(temporary)
+        prepare(root, trial, files)
+        packs = enhance(root, trial, cache, baseline, reuse)
+        record = inventory(trial, root) | {"native": native, "world": packs}
+        verify_lock(record)
+        if apply:
+            publish(root, trial, files, record)
+    return record
+
+
+def verify_lock(record):
+    pins = read("pack/workshop-outlands.json")
+    for group in ("client", "server", "resources", "native", "world"):
+        if record[group] != pins[group]:
+            changed = sorted(k for k in record[group].keys() | pins[group].keys()
+                             if record[group].get(k) != pins[group].get(k))
+            raise ValueError(f"Unexpected {group} inputs: {changed}")
+
+
+def check(root):
+    root = Path(os.path.abspath(root))
+    record = inventory(root, root) | {"native": native_check(root)}
+    for world in worlds(root):
+        packs = world / "datapacks"
+        ordinary(packs)
+        found = {}
+        for path in packs.iterdir():
+            ordinary(path)
+            if path.suffix != ".zip" or not path.is_file():
+                raise ValueError(f"Unexpected world pack {path}")
+            found[path.name] = digest(path)
+        record["world"] = found
+        verify_lock(record)
+    if record != json.loads((root / RECEIPT).read_bytes()):
+        raise ValueError("Installed files differ from stage receipt")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--apply", action="store_true", help="publish both profiles before first launch")
+    mode.add_argument("--check", action="store_true", help="check installed archive and world hashes only")
+    parser.add_argument("--reuse-structures", type=Path, help="reuse the two converted ATM10 structure ZIPs in DIR")
+    args = parser.parse_args()
+    try:
+        if args.check:
+            check(args.root)
+        else:
+            complete(args.root, Path(os.getenv("INFINITY_CACHE", ROOT / ".cache")).resolve(),
+                     reuse=args.reuse_structures, apply=args.apply)
+    except (ValueError, KeyError, OSError, BadZipFile) as exc:
+        parser.exit(1, f"Workshop setup refused: {exc}\n")
+    label = "Verified" if args.check else "Installed" if args.apply else "Preview only, no profiles changed"
+    print(f"{label}. 119 client packages, 104 server packages, 13 world ZIPs on each side.")

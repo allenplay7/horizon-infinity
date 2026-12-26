@@ -113,13 +113,18 @@ def prepare(compact, vast, *, with_valor=True):
 
 
 def install(root, cache, apply=False):
+    root = Path(os.path.abspath(root))
     config = tomllib.loads((root / "server/server.toml").read_text("utf-8-sig"))
     if config.get("engine", {}).get("path") in (None, "REQUIRES_VERIFIED_NATIVE_BUILD.exe"):
         raise ValueError("Bind the verified native engine before adding optional recipes")
     world = root / "server" / COMBINED["WORLD"] / "datapacks"
     ref = READ("tests/combined-trial.json")
-    if world.is_symlink() or {p.name: COMBINED["digest"](p) for p in world.iterdir()} != ref["world"]:
-        raise ValueError("Expected exactly the nine reviewed world ZIPs")
+    if config["world"]["name"] != COMBINED["WORLD"]:
+        raise ValueError("Expected the prepared Workshop world")
+    solo = root / "client/saves" / COMBINED["WORLD"]
+    baseline = COMBINED["expected_world_hashes"](ref, workshop=True)
+    for folder in (world.parent, solo):
+        COMBINED["verify_world"](folder, baseline)
     addons = COMBINED["outlands_pins"]()
     addons[COMBINED["CAPSTONE"]] = {
         "version": "0.1.0", "sha256": COMBINED["CAPSTONE_HASH"], "side": "both"}
@@ -144,10 +149,15 @@ def install(root, cache, apply=False):
     if apply:
         created, edits = [], []
         try:
+            for folder in (world.parent, solo):
+                COMBINED["verify_world"](folder, baseline)
             target = world / NAME
             with target.open("xb") as output:
                 created.append(target)
                 output.write(payload)
+            mirror = solo / "datapacks" / NAME
+            mirror.hardlink_to(target)
+            created.append(mirror)
             for destination, flags, original in changes:
                 for archive in (compact, star):
                     link = destination / archive.name
@@ -158,13 +168,13 @@ def install(root, cache, apply=False):
                 edits.append((flags, original))
                 with flags.open("ab") as stream:
                     stream.write(b"\nmod.compact_blocks:true\nmod.vaststar:true\n")
-        except Exception:
+        except (Exception, KeyboardInterrupt):
             for flags, original in edits:
                 flags.write_bytes(original)
             for path in reversed(created):
                 path.unlink()
             raise
-    print("Installed" if apply else "Verified", "17 conflicting grids, 102 conversions and the Valor Core replacement")
+    print("Prepared" if apply else "Verified", "102 conversions and the Valor Core replacement. Resolved 17 recipe conflicts.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,103 @@
+{
+  "platform": "Windows, Horizon 0342a42, Minecraft 26.4.1",
+  "limits": "One local guest, supplied materials. Survival mining. No network latency simulation or complete survival run.",
+  "inputs_sha256": "8979bdd47f658b7a414e36965512ecbea0e811c6415fa66c28c60f5ceee6337f",
+  "client_packages": 119,
+  "server_packages": 104,
+  "world_zips_each": 13,
+  "wasm_loaded": [
+    30,
+    15,
+    15
+  ],
+  "pack_files": 17862,
+  "solo": {
+    "seed": 4242,
+    "reopened": true,
+    "controller_energy_after_reopen": 200,
+    "emeralds_after_reopen": 12,
+    "valor_core_recipe_unlock": true,
+    "harvest": {
+      "break": {
+        "block_before": "minecraft:amethyst_cluster[facing=up,waterlogged=false]",
+        "ticks": 8,
+        "picked_up": {
+          "minecraft:amethyst_shard": 4
+        },
+        "items_left_on_ground": 0
+      },
+      "miner": {
+        "block_before": "infinity_nexus_miner:compact_miner[facing=north,lit=0]",
+        "ticks": 20,
+        "picked_up": {
+          "infinity_nexus_miner:compact_miner": 1,
+          "minecraft:flint": 13
+        },
+        "items_left_on_ground": 0
+      }
+    }
+  },
+  "dedicated": {
+    "seed": "6223381506661428416",
+    "harvest": {
+      "break": {
+        "block_before": "minecraft:amethyst_cluster[facing=up,waterlogged=false]",
+        "ticks": 8,
+        "picked_up": {
+          "minecraft:amethyst_shard": 4
+        },
+        "items_left_on_ground": 0
+      },
+      "miner": {
+        "block_before": "infinity_nexus_miner:compact_miner[facing=north,lit=0]",
+        "ticks": 20,
+        "picked_up": {
+          "infinity_nexus_miner:compact_miner": 1,
+          "minecraft:flint": 13
+        },
+        "items_left_on_ground": 0
+      }
+    },
+    "valor_core_recipe_unlock": true,
+    "controller_energy_after_restart": 200,
+    "storage": {
+      "disk": "refined_storage_horizon:disco_64k",
+      "deposited_and_withdrawn_after_restart": {
+        "ae2:certus_quartz_crystal": 11,
+        "infinity_nexus_miner:compact_miner": 1
+      },
+      "empty_after_withdrawal": true
+    },
+    "drawer": {
+      "catalog_entries": 169,
+      "flint_before": 13,
+      "reconnects_after_server_restart": 6,
+      "withdrawn": 13,
+      "empty_after_withdrawal": true
+    },
+    "server_log_errors": [
+      {
+        "atlas": 6,
+        "lootr": 9,
+        "vaststar": 1
+      },
+      {
+        "atlas": 6,
+        "lootr": 9,
+        "vaststar": 1
+      }
+    ]
+  },
+  "client": {
+    "traps": 0,
+    "gui_scale_checked": 2,
+    "window": [
+      1152,
+      720
+    ],
+    "storage_delight_registration_warnings": 20,
+    "biome_difference_notice": 142,
+    "recipe_viewer": "jei_hzn",
+    "late_leave_notifications": 1
+  }
+}

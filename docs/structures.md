@@ -2,7 +2,7 @@
 
 The regular [Outlands installer](setup.md#add-the-tested-extras) includes Small Structures by default alongside Warship and Nether Trials. The instructions below cover the larger native trial.
 
-[Illager Warship](warship.md) and [Nether Trials & Chambers](nether-trials.md) use the original releases from ATM10 8.8. [Small Structures](https://modrinth.com/datapack/small-structures/version/OcSVVBbP) adds camps and ruins beyond ATM10. All three are manual options for this Workshop trial. The fresh full Outlands installer includes them automatically, with `--no-small-structures` available on both client and host.
+[Illager Warship](warship.md) and [Nether Trials & Chambers](nether-trials.md) use the original releases from ATM10 8.8. [Small Structures](https://modrinth.com/datapack/small-structures/version/OcSVVBbP) adds camps and ruins beyond ATM10. The [complete Workshop setup](workshop-full.md) installs all three. Use the manual steps below only to customize the smaller trial. The fresh full Outlands installer includes them automatically, with `--no-small-structures` available on both client and host.
 
 ![Illager Warship among icebergs on seed 4242](images/warship.png)
 
@@ -18,14 +18,11 @@ python tools/build-nether-trials-local.py "D:\Downloads\HellishTrials-neoforge-1
 python tools/stage-supplements.py $profile $world --pack small-structures --apply
 ```
 
-For a solo game, link the ten Workshop ZIPs from the server folder after adding the late-game recipes and before installing any of the three extra structure packs. These paths must be on the same drive. Run the three Python commands above with these solo paths after creating the links.
+For solo play, the current late-game recipe installer already links the ten Workshop ZIPs. Repeat the three commands above using the following paths.
 
 ```powershell
 $profile = ".\trial\client"
-$world = "$profile\saves\InfinityFleet"
-$dest = New-Item -ItemType Directory -Path "$world\datapacks" -ErrorAction Stop
-Get-ChildItem ".\trial\server\InfinityHarvest\datapacks" -Filter "*.zip" -File |
-    ForEach-Object { New-Item -ItemType HardLink -Path (Join-Path $dest.FullName $_.Name) -Target $_.FullName }
+$world = "$profile\saves\InfinityHarvest"
 ```
 
 Warship and Small Structures support preview by omitting `--apply`. The Nether Trials converter always writes the specified ZIP. The Small Structures installer checks pinned publisher hashes, structure dependencies and resource overlaps with the staged profile. Keep shared ZIPs unchanged. Leave the same packs enabled whenever you reopen the world.

@@ -4,10 +4,12 @@
 
 This Windows trial adds Compact Blocks and Vast Star to Workshop with Outlands. The guest loads **115 packages** and the server loads **104**. The world uses ten ZIPs. The two original mod archives stay intact. A local world data pack supplies the recipe changes.
 
+The [complete Workshop setup](workshop-full.md) includes these recipes. Use the individual commands below only for a smaller installation.
+
 ## Install before starting the server
 
 1. Follow [Workshop with Outlands](combined.md) through the `bind-combined.py --outlands --apply` step. Leave both programs stopped.
-2. In the same repository folder, run the first command to check the exact package set. Run the second command to add the two mods and their world recipes.
+2. In the same repository folder, run the first command to check the exact package set. Run the second command to add both mods and the same recipe ZIP to the server and solo InfinityHarvest worlds.
 
 ```powershell
 python integrations/recipes/compact.py .\trial
