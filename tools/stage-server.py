@@ -22,11 +22,14 @@ def parse_args(argv=None):
     parser.add_argument("--share", action="store_true")
     parser.add_argument("--atm-structures", type=Path, metavar="HELLISHTRIALS_JAR",
                         help="Use the exact local Nether Trials JAR for the eight-ZIP Outlands world")
+    parser.add_argument("--small-structures", action="store_true", help="Add Small Structures to a fresh eight-ZIP Outlands world")
     args = parser.parse_args(argv)
-    if (args.bare or args.world_packs or args.atm_structures) and not args.outlands:
-        parser.error("--bare, --world-packs and --atm-structures require --outlands")
+    if (args.bare or args.world_packs or args.atm_structures or args.small_structures) and not args.outlands:
+        parser.error("--bare, --world-packs, --atm-structures and --small-structures require --outlands")
     if args.bare and args.atm_structures:
         parser.error("--bare cannot be combined with --atm-structures")
+    if args.small_structures and (args.bare or (args.world_packs and args.atm_structures is None)):
+        parser.error("--small-structures requires the full eight-ZIP Outlands setup")
     return args
 
 
@@ -40,7 +43,8 @@ def stage(args):
     if args.outlands and not args.bare:
         world_worker = runpy.run_path(str(TOOLS / "outlands-world.py"))
         structures = world_worker["preflight"](
-            cache, jar=args.atm_structures, include_structures=not args.world_packs or args.atm_structures is not None
+            cache, jar=args.atm_structures, include_structures=not args.world_packs or args.atm_structures is not None,
+            **({"small_structures": True} if args.small_structures else {}),
         )
     base = runpy.run_path(str(TOOLS / "build-pack.py"))
     frontier = args.frontier or args.outlands
@@ -90,10 +94,10 @@ def stage(args):
     if expanded:
         configs["seed_expansion"](out)
     if world_worker is not None:
-        if structures is None:
-            world_worker["prepare"](out, cache, server=True)
-        else:
-            world_worker["prepare"](out, cache, server=True, atm_structures=structures)
+        world_options = {"atm_structures": structures} if structures is not None else {}
+        if args.small_structures:
+            world_options["small_structures"] = True
+        world_worker["prepare"](out, cache, server=True, **world_options)
     print(len(server), "server packages staged")
     if world_worker is not None:
         print("Before first startup set the server world name to InfinityOutlandsPlus.")

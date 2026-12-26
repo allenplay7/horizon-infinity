@@ -21,6 +21,9 @@ class ATMStructureTests(unittest.TestCase):
         bad_options = (
             ("--bare",),
             ("--world-packs",),
+            ("--small-structures",),
+            ("--outlands", "--bare", "--small-structures"),
+            ("--outlands", "--world-packs", "--small-structures"),
             ("--atm-structures", "user.jar"),
             ("--outlands", "--bare", "--world-packs"),
             ("--outlands", "--bare", "--atm-structures", "user.jar"),
@@ -116,11 +119,21 @@ class ATMStructureTests(unittest.TestCase):
 
     def test_client_and_server_forward_all_four_world_choices(self):
         for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
-            for mode in ("default", "bare", "six", "manual", "manual-legacy"):
+            for mode in ("default", "bare", "six", "manual", "manual-legacy", "nine"):
                 with self.subTest(entry=entry, mode=mode), tempfile.TemporaryDirectory() as temporary:
                     self.check_forwarding(Path(temporary), module, entry, mode)
 
-    def check_forwarding(self, root, module, entry, mode):
+    def test_extras_require_full_client_outlands(self):
+        for switches in ([], ["--outlands", "--bare"], ["--outlands", "--world-packs"]):
+            with self.subTest(switches=switches), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                CLIENT["parse_args"](["launcher", *switches, "--client-extras"])
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            SERVER["parse_args"](["server", "--outlands", "--client-extras"])
+        for mode in ("default", "nine", "manual-legacy"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temporary:
+                self.check_forwarding(Path(temporary), CLIENT, "install", mode, client_extras=True)
+
+    def check_forwarding(self, root, module, entry, mode, client_extras=False):
         cache = root / "cache"
         cache.mkdir()
         archive = cache / "example.hmod"
@@ -142,7 +155,12 @@ class ATMStructureTests(unittest.TestCase):
         prepare = Mock()
         payloads = (b"warship", b"nether")
         verify = Mock(return_value=None if mode == "six" else payloads)
+        extras_pins = {"fps_overlay": {}, "smooth_swapping": {}, "particlerain": {}}
+        extras_verify = Mock()
+        extras_stage = Mock(return_value=list(extras_pins))
         workers = {
+            "stage-client-extras.py": {"read_lock": lambda: extras_pins, "verify_additions": extras_verify,
+                                       "stage": extras_stage},
             "outlands-world.py": {"preflight": verify, "prepare": prepare},
             "build-pack.py": {"read": records.__getitem__, "digest": digest},
             "build-frontier.py": {"build": build},
@@ -157,8 +175,12 @@ class ATMStructureTests(unittest.TestCase):
         jar = root / "user.jar" if mode.startswith("manual") else None
         if mode == "bare":
             command.append("--bare")
+        if mode == "nine":
+            command.append("--small-structures")
         if mode in ("six", "manual-legacy"):
             command.append("--world-packs")
+        if client_extras:
+            command.append("--client-extras")
         if jar is not None:
             command.extend(["--atm-structures", str(jar)])
         if module is CLIENT:
@@ -170,11 +192,34 @@ class ATMStructureTests(unittest.TestCase):
             verify.assert_not_called()
             prepare.assert_not_called()
         else:
-            verify.assert_called_once_with(cache, jar=jar, include_structures=mode != "six")
+            if mode == "nine":
+                options["small_structures"] = True
+            verify.assert_called_once_with(cache, jar=jar, include_structures=mode != "six", **{
+                "small_structures": True
+            } if mode == "nine" else {})
             if mode != "six":
                 options["atm_structures"] = payloads
             prepare.assert_called_once_with(output, cache, **options)
+        if client_extras:
+            extras_verify.assert_called_once_with(cache, extras_pins)
+            extras_stage.assert_called_once_with(output, cache=cache)
+        else:
+            extras_verify.assert_not_called()
+            extras_stage.assert_not_called()
         build.assert_called_once_with(outlands=True)
+
+    def test_small_structures_refuses_six_zip_world_or_old_world(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            profile = Path(temporary)
+            with self.assertRaisesRegex(ValueError, "full eight-ZIP"):
+                WORLD["prepare"](profile, profile, small_structures=True)
+            world = profile / WORLD["WORLD"]
+            world.mkdir()
+            (world / "level.dat").write_bytes(b"save")
+            with self.assertRaisesRegex(ValueError, "freshly staged"):
+                WORLD["prepare"](profile, profile, server=True, atm_structures=(b"a", b"b"),
+                                 small_structures=True)
+            self.assertEqual((world / "level.dat").read_bytes(), b"save")
 
     def test_outlands_worker_adds_only_two_zips_to_six_pack_baseline(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -201,18 +246,29 @@ class ATMStructureTests(unittest.TestCase):
             }))}
             features = {"prepare": Mock(return_value={"metadata": {}}),
                         "HELPERS": {"write": lambda dest, _: dest.touch()}}
-            modules = {"stage-warship.py": {"stage": stage_warship},
+            def stage_small(profile_arg, staged, native_source, names, **options):
+                self.assertEqual(profile_arg, profile)
+                self.assertIsNone(native_source)
+                self.assertEqual(names, ["small-structures"])
+                self.assertEqual(options, {"apply": True, "cache": profile, "stock_outlands": True})
+                folder = staged / "datapacks"
+                self.assertEqual(len(list(folder.glob("*.zip"))), 8)
+                (folder / "supplement-small-structures.zip").touch()
+
+            modules = {"stage-supplements.py": {"stage": stage_small}, "stage-warship.py": {"stage": stage_warship},
                        "build-nether-trials-local.py": {"FILENAME": "nether-trials-local.zip", "write": write_nether}}
             with patch.dict(globals_, {
                 "STAGE": {"stage": base}, "REGISTRATIONS": reg, "FEATURES": features,
                 "patch_certus": Mock(),
                 "runpy": SimpleNamespace(run_path=lambda path: modules[Path(path).name]),
             }):
-                WORLD["prepare"](profile, profile, server=True, atm_structures=(b"warship", b"nether"))
+                WORLD["prepare"](profile, profile, server=True, atm_structures=(b"warship", b"nether"),
+                                 small_structures=True)
             packs = profile / WORLD["WORLD"] / "datapacks"
             self.assertEqual({p.name for p in packs.iterdir()}, {
                 "explorify.zip", "nullscape.zip", "structory.zip", "structory-towers.zip", "towns-and-towers.zip",
                 "infinity_features.zip", "illager-warship-local.zip", "nether-trials-local.zip",
+                "supplement-small-structures.zip",
             })
             self.assertEqual((packs / "nether-trials-local.zip").read_bytes(), b"nether")
 

@@ -14,6 +14,9 @@ from zipfile import BadZipFile, ZipFile
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 WORLD = "InfinityHarvest"
+FEATURE_ZIP = "zzz_infinity_features.zip"
+# Reviewed append-only Certus fix on the feature ZIP from combined-trial.json.
+WORKSHOP_FEATURE_SHA256 = "3d4d527c47cefb67bb52a36a6c2305de9f5ff3da478de8d35f2b0db7c2f7bb8f"
 QUEST = "infinity_expedition_harvest"
 MATERIAL = "infinity_workshop"
 MATERIAL_HASH = "d1b0b1c72453eb474284368335dde572a45e4710097eab6abbf2b52c5e70e37e"
@@ -213,6 +216,61 @@ def remove_trial_viewer(home):
     flags.write_bytes(b"".join(line for line in lines if line != matches[0]))
 
 
+def expected_world_hashes(reference, *, workshop=False):
+    hashes = dict(reference["world"])
+    if workshop:
+        if FEATURE_ZIP not in hashes:
+            raise ValueError("Missing original feature ZIP pin")
+        hashes[FEATURE_ZIP] = WORKSHOP_FEATURE_SHA256
+    return hashes
+
+
+def verify_world(world, expected):
+    packs = world / "datapacks"
+    if (world.is_symlink() or world.resolve() != world.absolute() or not world.is_dir()
+            or packs.is_symlink() or packs.resolve() != packs.absolute() or not packs.is_dir()
+            or {entry.name for entry in world.iterdir()} != {"datapacks"}):
+        raise ValueError(f"Expected an uninitialized combined world at {world}")
+    files = list(packs.iterdir())
+    if any(path.is_symlink() or not path.is_file() for path in files):
+        raise ValueError(f"Expected ordinary world-pack files at {packs}")
+    hashes = {path.name: digest(path) for path in files}
+    if hashes != expected:
+        raise ValueError(f"World packs differ from verified inputs at {packs}")
+    return hashes
+
+
+def stage_workshop_certus(server_packs, client_world, server_mods, client_mods):
+    """Repair the unpublished host overlay and stage a matching solo world."""
+    if client_world.exists() or client_world.is_symlink():
+        raise ValueError("Expected an unused Workshop client world folder")
+    if any(entry.name != "datapacks" for entry in server_packs.parent.iterdir()):
+        raise ValueError("Expected an unused Workshop server world folder")
+    repair = runpy.run_path(str(ROOT / "integrations/features/patch-certus-overlay.py"))
+    recipe = repair["certus_recipe"](server_mods)
+    if repair["certus_recipe"](client_mods) != recipe:
+        raise ValueError("Workshop client and server Certus recipes differ")
+
+    source = server_packs / FEATURE_ZIP
+    if source.is_symlink():
+        raise ValueError("Refusing a redirected Workshop feature overlay")
+    payload = repair["build"](source, recipe)
+    if hashlib.sha256(payload).hexdigest() != WORKSHOP_FEATURE_SHA256:
+        raise ValueError("Generated Workshop feature ZIP differs from the reviewed Certus pin")
+    # Replace only the private stage's link. Never modify the shared cache inode.
+    with tempfile.TemporaryDirectory(dir=server_packs) as temporary:
+        repaired = Path(temporary) / source.name
+        repaired.write_bytes(payload)
+        repaired.replace(source)
+
+    client_packs = client_world / "datapacks"
+    client_world.parent.mkdir(parents=True, exist_ok=True)
+    client_world.mkdir()
+    client_packs.mkdir()
+    for archive in sorted(server_packs.glob("*.zip")):
+        (client_packs / archive.name).hardlink_to(archive)
+
+
 def prepare(root, sdk, cache, inputs, *, workshop=False, foundry_jei=False, outlands=False):
     trial = tool("stage-trial")
     trial["stage"](root, inputs, share=True, outlands=outlands)
@@ -255,9 +313,13 @@ def prepare(root, sdk, cache, inputs, *, workshop=False, foundry_jei=False, outl
     profiles = verify_profiles(root, reference, workshop=workshop, foundry_jei=foundry_jei)
     datapacks = world / "datapacks"
     tool("install-world-fixes")["install"](server, source, datapacks, apply=True)
-    world_files = {path.name: digest(path) for path in sorted(datapacks.iterdir())}
-    if world_files != reference["world"]:
-        raise ValueError("World data differs from the reviewed nine ZIPs")
+    world_files = verify_world(world, expected_world_hashes(reference))
+    if workshop:
+        client_world = client / "saves" / WORLD
+        stage_workshop_certus(datapacks, client_world, server / "horizon-mods", client / "horizon-mods")
+        expected_world = expected_world_hashes(reference, workshop=True)
+        world_files = verify_world(world, expected_world)
+        verify_world(client_world, expected_world)
     check = tool("check-trial")
     target, pins = check["native_pins"](automation=True, workshop=workshop, foundry_jei=foundry_jei)
     sources = {key: check["source_hash"](source / key, pin) for key, pin in pins.items()}

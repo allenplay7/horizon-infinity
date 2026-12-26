@@ -25,13 +25,12 @@ def bind(root, build, resources, *, workshop=False, foundry_jei=False, outlands=
             or settings.get("engine") != {"path": PLACEHOLDER}):
         raise ValueError("Expected a new combined stage with the pending engine setting")
     world = server / COMBINED["WORLD"]
-    packs = world / "datapacks"
-    if (world.is_symlink() or packs.is_symlink()
-            or {p.name for p in world.iterdir()} != {"datapacks"}):
-        raise ValueError("Bind before world initialization")
     reference = COMBINED["read"]("tests/combined-trial.json")
-    if {p.name: COMBINED["digest"](p) for p in packs.iterdir()} != reference["world"]:
-        raise ValueError("World packs differ from verified inputs")
+    expected_world = COMBINED["expected_world_hashes"](reference, workshop=workshop)
+    solo = root / "client" / "saves" / COMBINED["WORLD"]
+    COMBINED["verify_world"](world, expected_world)
+    if workshop:
+        COMBINED["verify_world"](solo, expected_world)
     additional = {}
     if outlands:
         pins = COMBINED["outlands_pins"]()
@@ -62,8 +61,11 @@ def bind(root, build, resources, *, workshop=False, foundry_jei=False, outlands=
         with tempfile.TemporaryDirectory(dir=server) as tmp:
             pending = Path(tmp) / "server.toml"
             pending.write_bytes(output)
-            if config.read_bytes() != original or {p.name for p in world.iterdir()} != {"datapacks"}:
+            if config.read_bytes() != original:
                 raise ValueError("Server changed while checking the build")
+            COMBINED["verify_world"](world, expected_world)
+            if workshop:
+                COMBINED["verify_world"](solo, expected_world)
             pending.replace(config)
     return paths
 

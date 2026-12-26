@@ -43,10 +43,15 @@ def preflight_structures(jar=None):
     return warship_payload, nether_payload
 
 
-def preflight(cache, *, jar=None, include_structures=True):
+def preflight(cache, *, jar=None, include_structures=True, small_structures=False):
     """Verify every world download before the installer creates a profile."""
     try:
+        if small_structures and not include_structures:
+            raise ValueError("Small Structures requires the full eight-ZIP Outlands setup")
         structures = preflight_structures(jar) if include_structures else None
+        if small_structures:
+            supplements = runpy.run_path(str(ROOT / "tools/stage-supplements.py"))
+            supplements["preflight_small_structures"](cache)
         with tempfile.TemporaryDirectory() as temporary:
             STAGE["stage"](Path(temporary) / WORLD, cache, apply=False, verbose=False)
     except (OSError, ValueError, BadZipFile) as error:
@@ -86,12 +91,15 @@ def patch_certus(entries, mods):
     entries[CERTUS] = recipe
 
 
-def prepare(profile, cache, *, server=False, atm_structures=None):
+def prepare(profile, cache, *, server=False, atm_structures=None, small_structures=False):
+    if small_structures and atm_structures is None:
+        raise ValueError("Small Structures requires the full eight-ZIP Outlands setup")
     mods = profile / "horizon-mods"
     world = (profile if server else profile / "saves") / WORLD
     options = profile / "horizon-mods.txt"
     companion = mods / (REGISTRATIONS["MOD_ID"] + ".hmod")
-    if world.exists() or companion.exists() or not mods.is_dir() or not options.is_file():
+    if (world.exists() or world.is_symlink() or companion.exists() or companion.is_symlink()
+            or not mods.is_dir() or not options.is_file()):
         raise ValueError("Expected a freshly staged Outlands profile")
     original = options.read_bytes()
     if REGISTRATIONS["MOD_ID"].encode() in original:
@@ -108,6 +116,10 @@ def prepare(profile, cache, *, server=False, atm_structures=None):
         FEATURES["HELPERS"]["write"](packs / "infinity_features.zip", entries)
         if atm_structures is not None:
             stage_structures(staged, atm_structures)
+        if small_structures:
+            supplements = runpy.run_path(str(ROOT / "tools/stage-supplements.py"))
+            supplements["stage"](profile, staged, None, ["small-structures"],
+                                 apply=True, cache=cache, stock_outlands=True)
         world_pack_count = len(list(packs.glob("*.zip")))
         world.parent.mkdir(exist_ok=True)
         with companion.open("xb") as stream:

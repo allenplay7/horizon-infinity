@@ -1,21 +1,41 @@
-# Optional client extras
+# Outlands extras
 
-These three client mods were tested as a group with the original eight-ZIP Outlands world. They are separate from the default installer and the dedicated server. All three packages declare game version 26.3. Their pinned archives passed the compatibility checks on nightly `0342a42` for 26.4.1.
+[Installation](setup.md#add-the-tested-extras) · [Mod checks](outlands-checks.md) · [Known issues](limitations.md)
 
-| Package | Observation |
-| --- | --- |
-| FPS Overlay 3.0.4 | The counter was visible. The original top-left setting can cover the revised minimap. |
-| Particle Rain 0.1.0 | Snow appeared during precipitation. The test did not isolate the mod from the base weather renderer. |
-| Smooth Swapping 1.0.0 | Three golden apples transferred to the inventory and back. Animation timing was not measured. |
+The regular installer can include **Small Structures** and **three client extras** in one profile. Use either option or both. Small Structures adds camps and ruins beyond the ATM10 list. The three extras target Minecraft 26.3 and were tested here on Horizon 26.4.1 nightly `0342a42`. Keep them off the server.
 
-The guest count rose from 28 to 31 WASM packages. One run showed JEI and a later run hit its timeout. This also happened without these extras. Extended performance and multiplayer behavior remain untested.
+![A guest at the meadow camp with the minimap and FPS counter in opposite corners](images/outlands-camp.png)
 
-To reproduce in a stopped test profile, run the commands separately from the repository root. The first checks the proposed additions. The last removes only unchanged archives installed by this tool.
+## What worked
+
+| Option | Result | Still open |
+| --- | --- | --- |
+| Small Structures 0.8 | Both the solo player and a local guest saw an unlit campfire in the snow and a lit one in the meadow. | Other variants and long-distance generation. |
+| FPS Overlay 3.0.4 | The counter appeared at bottom right, clear of the minimap and tutorial at 960 × 600. | Other window sizes and HUD layouts. |
+| Particle Rain 0.1.0 | Snow appeared in solo play and rain at the multiplayer meadow camp. | How much the mod adds to the base weather renderer. |
+| Smooth Swapping 1.0.0 | A stack of three golden apples moved to inventory and back intact. | Animation timing. |
+
+Fresh client installs with the Outlands top-left minimap use the bottom right for FPS. Existing preferences take priority. The top right can hide the counter beneath tutorial messages.
+
+## Combined test
+
+A disposable solo world used seed `4242` with all nine ZIPs. We restarted with the three extras, then joined a dedicated server twice, restarting both processes in between. The guest had 62 registry packages and the three extras. The host had 50 registry packages. Both had the registration companion. The server and guest agreed on the Miner output after extraction.
+
+- The campfires were at `-461 72 547` and `93 118 578`. The guest saw the lit campfire again after restarting.
+- The guest saw the Warship chest at `-651 69 -612` and eight barrels in the sampled area.
+- The Nether room had a trial spawner and four nearby vaults, two normal and two ominous. The guest rejoined in that room with the spawner and an ominous vault still present.
+
+All nine ZIP hashes matched between both installers and the tested world. The solo reopen and both multiplayer starts loaded 31 WASM modules without a recorded hook trap. The initial run without the three client extras hit the known stock JEI timeout. Two further guest starts used the [native viewer](outlands-viewer.md) with the same nine ZIPs and three extras. [Building and storage checks](outlands-checks.md#building-and-storage-test) covered a second full restart. These checks used commands and supplied materials. They do not establish long-session performance or multi-guest reliability.
+
+## Change only the client extras
+
+Stop the client. From the project folder, check the proposed changes before installing into an existing stock profile.
 
 ```powershell
 python tools/stage-client-extras.py PATH_TO_PROFILE --check
 python tools/stage-client-extras.py PATH_TO_PROFILE
-python tools/stage-client-extras.py PATH_TO_PROFILE --remove
 ```
 
-[Archive pins and settings](../pack/client-extras.json)
+To remove unchanged extras tracked by the installer, run `python tools/stage-client-extras.py PATH_TO_PROFILE --remove`. Keep world ZIPs in place. Use a new world for a different structure selection.
+
+[Client pins](../pack/client-extras.json) · [World pin](../pack/supplements.json) · [Test record](../tests/outlands-extras.json)

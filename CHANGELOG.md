@@ -1,5 +1,10 @@
 # Unreleased
 
+- [Install all nine Outlands world ZIPs and three client extras together](docs/setup.md#add-the-tested-extras). Verified both camps, the Warship and Nether Trials on a local server.
+
+- [Switch recipe viewers](docs/outlands-viewer.md) in one Outlands profile. Native JEI passed solo and multiplayer crafting checks.
+- [Workshop Certus Quartz](docs/combined.md#certus-quartz) now works in the Miner. Tested production, restart and extraction.
+
 - [Workshop XNet models](integrations/textures/README.md#xnet-antenna-and-redstone-proxies) cover five antenna and proxy blocks, including their item icons.
 
 - [Checked all 62 Outlands packages](docs/outlands-checks.md) and restored the Certus Quartz recipe for Infinity Nexus Miner in the default world. Adjusted the minimap, inventory panel, block tooltip and ping label. Block Meter now defaults to J to leave M for Chunk Map.

@@ -72,6 +72,74 @@ class ClientExtrasTests(unittest.TestCase):
         self.assertTrue(existing.exists())
         self.assertEqual(self.flags.read_bytes(), self.initial)
 
+    def setup_fps(self, position="top_left"):
+        path = self.cache / "fps_overlay.hmod"
+        self.archive(path, "fps_overlay")
+        self.pins["fps_overlay"] = {"file": path.name, "version": "1", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+        self.flags.write_bytes(self.initial + b"\nmod.chunkmap:true\n")
+        config = self.profile / "config" / "chunkmap-common.toml"
+        config.parent.mkdir()
+        config.write_text(f'minimap_position = "{position}"\n', "utf8")
+        return self.mods / ".horizon-mod-data" / "fps_overlay" / "corner"
+
+    def test_fps_seeds_bottom_right_for_outlands_and_removes_only_its_seed(self):
+        corner = self.setup_fps()
+        self.stage(["fps_overlay"], check=True)
+        self.assertFalse(corner.parent.exists())
+        self.stage(["fps_overlay"])
+        self.assertEqual(corner.read_bytes(), b"3")
+        self.assertTrue(json.loads(self.receipt.read_bytes())["fps_corner_seeded"])
+        lows = corner.with_name("lows")
+        lows.write_bytes(b"true")
+        self.stage(remove=True)
+        self.assertFalse(corner.exists())
+        self.assertEqual(lows.read_bytes(), b"true")
+
+    def test_fps_removal_preserves_changed_settings(self):
+        corner = self.setup_fps()
+        self.stage(["fps_overlay"])
+        corner.write_bytes(b"2")
+        self.stage(remove=True)
+        self.assertEqual(corner.read_bytes(), b"2")
+
+    def test_fps_install_preserves_modern_and_legacy_player_choices(self):
+        corner = self.setup_fps()
+        corner.parent.mkdir(parents=True)
+        corner.write_bytes(b"2")
+        self.stage(["fps_overlay"])
+        self.assertEqual(corner.read_bytes(), b"2")
+        self.stage(remove=True)
+        self.assertEqual(corner.read_bytes(), b"2")
+
+        corner.unlink()
+        legacy = self.profile / "horizon-extras.txt"
+        legacy.write_bytes(b"fpsCorner:bottom_left\nfpsLows:true\n")
+        self.stage(["fps_overlay"])
+        self.assertFalse(corner.exists())
+        self.stage(remove=True)
+        self.assertEqual(legacy.read_bytes(), b"fpsCorner:bottom_left\nfpsLows:true\n")
+
+    def test_fps_skips_unreviewed_minimap_layout(self):
+        corner = self.setup_fps("top_right")
+        self.stage(["fps_overlay"])
+        self.assertFalse(corner.exists())
+
+    def test_fps_removal_rolls_back_seed_when_receipt_cannot_be_removed(self):
+        corner = self.setup_fps()
+        self.stage(["fps_overlay"])
+        original_unlink = Path.unlink
+
+        def fail_receipt(path, *args, **kwargs):
+            if path == self.receipt:
+                raise OSError("locked receipt")
+            return original_unlink(path, *args, **kwargs)
+
+        with patch.object(Path, "unlink", fail_receipt):
+            with self.assertRaisesRegex(OSError, "locked receipt"):
+                self.stage(remove=True)
+        self.assertEqual(corner.read_bytes(), b"3")
+        self.assertTrue(self.receipt.exists())
+
     def test_changed_archive_blocks_entire_removal(self):
         self.stage()
         path = self.mods / "extra_two.hmod"

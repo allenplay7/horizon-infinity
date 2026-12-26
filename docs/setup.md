@@ -11,9 +11,23 @@ python tools/install.py --outlands
 & "$env:LOCALAPPDATA/Programs/Horizon Launcher/horizon-launcher.exe" play --instance "Horizon Infinity Experimental 4" --world InfinityOutlandsPlus
 ```
 
-**Use InfinityOutlandsPlus.** Creating a different world through the menu skips the eight world ZIPs. Keep the registration companion and ZIPs enabled for the life of this save. Removing Nullscape can prevent it from opening.
+**Use InfinityOutlandsPlus.** Creating a different world through the menu skips the prepared world ZIPs. Keep the registration companion and ZIPs enabled for the life of this save. Removing Nullscape can prevent it from opening.
 
 The installer checks 62 registry packages and the world downloads. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
+
+## Add the tested extras
+
+Choose this command **instead of the install command in step 3** for a fresh profile with all nine world ZIPs and all three client extras. Launch the same InfinityOutlandsPlus world.
+
+```powershell
+python tools/install.py --outlands --small-structures --client-extras
+```
+
+Use either option separately if you prefer. `--small-structures` adds camps and ruins beyond the ATM10 list. It must match on the host and guests. `--client-extras` adds FPS Overlay, Particle Rain and Smooth Swapping on the client only. [Test results and removal](client-extras.md)
+
+For the matching dedicated server use `python tools/stage-server.py NEW_DIRECTORY --outlands --small-structures --share` and follow the [hosting steps](#host-a-server). The share flag reuses cached archives through hard links on the same drive. Treat them as read-only.
+
+To check this setup use `python tools/check-outlands.py PATH_TO_PROFILE --small-structures`. Add `--server` when checking the host. The checker recognizes tracked client extras automatically.
 
 ## Add world packs
 
@@ -49,7 +63,7 @@ Use `--frontier` for Experimental 3 with 35 server packages, `--expanded` for th
 
 Use **M** for Chunk Map and **J** for Block Meter. If J was already assigned, select your preferred key under Controls. [More controls and test results](outlands-checks.md#controls)
 
-If JEI is missing, [check the game log](outlands.md#verify-your-installation). The stock recipe viewer can time out on startup even when the rest of the game loads.
+If JEI is missing, [check the game log](outlands.md#verify-your-installation). The stock recipe viewer can time out on startup even when the rest of the game loads. [Switch viewers or restore stock JEI](outlands-viewer.md).
 
 ## Settings and downloads
 

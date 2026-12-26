@@ -39,7 +39,47 @@ class BindTests(unittest.TestCase):
     def bind(self, **args):
         return BIND["bind"](self.root, self.build, self.res, **args)
 
+    def stage_workshop_worlds(self):
+        combined = BIND["COMBINED"]
+        name = combined["FEATURE_ZIP"]
+        server_pack = self.world / "datapacks" / name
+        solo_pack = self.root / "client" / "saves" / combined["WORLD"] / "datapacks" / name
+        solo_pack.parent.mkdir(parents=True)
+        server_pack.write_bytes(b"original bound baseline")
+        baseline = combined["digest"](server_pack)
+        server_pack.write_bytes(b"reviewed Certus update")
+        solo_pack.write_bytes(server_pack.read_bytes())
+        patched = combined["digest"](server_pack)
+        read = patch.dict(combined, {"read": lambda _: {"world": {name: baseline}}})
+        prep = patch.dict(combined["expected_world_hashes"].__globals__, {"WORKSHOP_FEATURE_SHA256": patched})
+        for context in (read, prep):
+            context.start()
+            self.addCleanup(context.stop)
+        return server_pack, solo_pack
+
+    def test_workshop_binding_checks_both_worlds_against_reviewed_zip(self):
+        server_pack, solo_pack = self.stage_workshop_worlds()
+        self.bind(workshop=True)
+        solo_pack.write_bytes(b"tampered")
+        with self.assertRaisesRegex(ValueError, "differ from verified inputs"):
+            self.bind(workshop=True, apply=True)
+        self.assertEqual(self.config.read_bytes(), self.original)
+
+        solo_pack.write_bytes(b"original bound baseline")
+        server_pack.write_bytes(solo_pack.read_bytes())
+        with self.assertRaisesRegex(ValueError, "differ from verified inputs"):
+            self.bind(workshop=True, apply=True)
+        self.assertEqual(self.config.read_bytes(), self.original)
+
+    def test_workshop_rechecks_solo_world_while_build_verification_runs(self):
+        _, solo_pack = self.stage_workshop_worlds()
+        self.verify.side_effect = lambda *_: solo_pack.write_bytes(b"changed during verification")
+        with self.assertRaisesRegex(ValueError, "differ from verified inputs"):
+            self.bind(workshop=True, apply=True)
+        self.assertEqual(self.config.read_bytes(), self.original)
+
     def test_outlands_binding_requires_native_viewer_and_all_nine_additions(self):
+        self.stage_workshop_worlds()
         self.bind(outlands=True)
         BIND["CHECK"]["native_pins"].assert_called_once_with(
             automation=True, workshop=True, foundry_jei=True)

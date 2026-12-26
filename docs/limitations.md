@@ -6,10 +6,10 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 ## Outlands
 
-- [Review all 62 packages](outlands-checks.md). The 100 ms JEI timeout can occur in solo or multiplayer. [Check a session log](outlands.md#verify-your-installation) even when the launcher reports success.
+- [Review all 62 packages](outlands-checks.md). Stock JEI can time out in solo or multiplayer. The [native viewer option](outlands-viewer.md) passed six starts. Press Ctrl+O if JEI covers the Miner's status panel. [Check a session log](outlands.md#verify-your-installation) even when the launcher reports success.
 - The Miner recipe fix restores Certus Quartz. Another 57 optional integrations remain unavailable. Kotost Gems registers items without a crafting route. A spawner with incomplete data lost its mob type after placement in a test world. A zombie spawner with a populated spawn list preserved its mob.
 - With Librarian Filter, include a level on the sign, such as `mending 1`. A bare name can fail. The HUD layout was tested at 960 by 600. Ping values can crowd long player names and the block tooltip can overlap larger player lists.
-- The three [optional client extras](client-extras.md) stayed outside the default setup. The Workshop native group still requires its own build and testing.
+- The [three client extras and Small Structures](client-extras.md) can now be selected in the main installer. Their rainy-weather visuals and swap animation still need isolated comparison. The Workshop native group still requires its own build and testing.
 
 ## Combined multiplayer trial
 

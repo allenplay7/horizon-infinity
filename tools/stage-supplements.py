@@ -97,7 +97,16 @@ def check_conflicts(new, previous, label, owner):
                     raise ValueError(f"{label} recipe {name} conflicts with {owner} recipe {other_name}")
 
 
-def stage(profile, world, native_source, names, *, apply=False, cache=None):
+def preflight_small_structures(cache):
+    pin = read_lock()["small-structures"]
+    if pin["status"] != "fresh-world-trial" or pin["dependencies"]:
+        raise ValueError("Review Small Structures before staging it")
+    cache.mkdir(parents=True, exist_ok=True)
+    path, _ = WORLD["obtain"](cache, pin)
+    check_structure_graph(path)
+
+
+def stage(profile, world, native_source, names, *, apply=False, cache=None, stock_outlands=False):
     if world.is_symlink() or world.exists() and not world.is_dir():
         raise ValueError("World path must be an ordinary directory")
     if apply and world.exists() and any(p.name != "datapacks" for p in world.iterdir()):
@@ -114,15 +123,23 @@ def stage(profile, world, native_source, names, *, apply=False, cache=None):
         if packs[name]["dependencies"]:
             raise ValueError(f"Supplement has unverified dependencies: {name}")
 
-    native_manifests = sorted(native_source.glob("*/horizon-mod.toml"))
+    if stock_outlands and (native_source is not None or tuple(names) != ("small-structures",)):
+        raise ValueError("The stock Outlands variant supports only Small Structures")
+    native_manifests = [] if native_source is None else sorted(native_source.glob("*/horizon-mod.toml"))
     archives = sorted((profile / "horizon-mods").glob("*.hmod"))
-    if not archives or not native_manifests:
+    if not archives or (not stock_outlands and not native_manifests):
         raise ValueError("Supply the staged Workshop profile and its native source tree")
     baseline = [(path.name, archive_index(path)) for path in archives]
     for manifest in native_manifests:
         directory = manifest.parent
         files = (p.relative_to(directory).as_posix() for p in (directory / "data").rglob("*") if p.is_file())
         baseline.append((directory.name, index_data(files, lambda p: (directory / p).read_bytes(), directory.name)))
+    if stock_outlands:
+        verifier = runpy.run_path(str(ROOT / "tools/check-outlands.py"))
+        problems = verifier["audit_files"](datapacks, verifier["world_pins"](), ".zip")
+        if problems:
+            raise ValueError("Small Structures requires the complete eight-ZIP Outlands baseline. "
+                             + "; ".join(problems))
     if datapacks.exists():
         for path in sorted(datapacks.iterdir()):
             if path.suffix.lower() != ".zip" or not path.is_file() or path.is_symlink():

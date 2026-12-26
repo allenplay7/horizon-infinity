@@ -29,7 +29,7 @@ The dedicated test used 50 server packages and one guest over loopback. The serv
 
 ## Recipe viewer
 
-If the item list is missing, close the game and reopen it. The stock JEI viewer can stop while decoding recipes at startup, including on a second launch. The same 100 ms timeout occurred with and without the optional client extras. Changing the maximum list size did not prevent it. The built-in recipe book remains available. The separate [Workshop profile](combined.md) uses native JEI. Keep only one viewer active.
+If the item list is missing, close the game and reopen it. The stock JEI viewer can stop while decoding recipes at startup, including on a second launch. The same 100 ms timeout occurred with and without the optional client extras. Changing the maximum list size did not prevent it. The built-in recipe book remains available. The [optional native viewer](outlands-viewer.md) works in the same eight-ZIP profile and passed solo and local multiplayer crafting tests. It requires explicit native trust. Keep only one viewer active.
 
 ## What changed in the main install
 

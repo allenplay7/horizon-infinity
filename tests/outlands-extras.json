@@ -1,0 +1,182 @@
+{
+  "horizon": "0342a42",
+  "game": "26.4.1",
+  "seed": 4242,
+  "platform": "Windows",
+  "test": "Disposable solo and loopback guest. Commands, supplied materials and spectator travel.",
+  "world_zips": {
+    "explorify.zip": "cb0843ae978063a7778fd4e1c2df34979e651c950ef81c1a239aa51f387c8bde",
+    "illager-warship-local.zip": "5cfd31fb4bde3a93002b15b1c926c1ee5dfbbf3680da19bbfb985f2edf6deae2",
+    "infinity_features.zip": "49e3aacb1f3c97886756efba7b20e5cd0d0af1c56433db1131f956ee01de0faf",
+    "nether-trials-local.zip": "61a068171c01d4e89bf9217854fdc01105f1c82105ba2ed7ca6240bd17adbee4",
+    "nullscape.zip": "2b47a5abc5d662ca18129ff257dc8f7fa9bbd765af825925064d304bda185b0f",
+    "structory-towers.zip": "685e8a570b25ffefb57bb7a8878349a6651aa7dd8714d70054b045a671ddba93",
+    "structory.zip": "7a1b135c9a35a64fd42f1669b260adc63dd45a2f1dc6fda5d05cd3dede1e36a8",
+    "supplement-small-structures.zip": "2d25383c4e2007471a40658bae51053d3ca2841fbf21fb2a2cb06bbc3d31ce4f",
+    "towns-and-towers.zip": "84d50197a60bd3c286eba7f15c753d85a3fea57794a4b7eb4005578092079088"
+  },
+  "client_packages": 62,
+  "client_extras": [
+    "fps_overlay",
+    "particlerain",
+    "smooth_swapping"
+  ],
+  "server_packages": 50,
+  "registration_companions_per_side": 1,
+  "wasm_client_with_extras": 31,
+  "stock_viewer": {
+    "solo_initial_without_extras": "100 ms hook timeout",
+    "solo_reopen_with_extras": "no trap recorded",
+    "guest_starts_with_extras_without_recorded_traps": 2
+  },
+  "campfires": [
+    {
+      "position": [
+        -461,
+        72,
+        547
+      ],
+      "lit": false
+    },
+    {
+      "position": [
+        93,
+        118,
+        578
+      ],
+      "lit": true
+    }
+  ],
+  "warship_chest": [
+    -651,
+    69,
+    -612
+  ],
+  "nether": {
+    "spawner": [
+      -606,
+      9,
+      960
+    ],
+    "normal_vaults": [
+      [
+        -622,
+        9,
+        949
+      ],
+      [
+        -594,
+        9,
+        971
+      ]
+    ],
+    "ominous_vaults": [
+      [
+        -624,
+        9,
+        952
+      ],
+      [
+        -624,
+        9,
+        968
+      ]
+    ],
+    "after_rejoin": [
+      "same dimension",
+      "spawner",
+      "ominous vault at -624 9 952"
+    ]
+  },
+  "certus": {
+    "item": "ae2:certus_quartz_crystal",
+    "machine": "infinity_nexus_miner:miner",
+    "structure_blocks": 32,
+    "quartz_clusters": 18,
+    "coal": 2,
+    "solo_before_restart": 3,
+    "solo_after_restart": 3,
+    "solo_extracted": 3,
+    "guest_extracted": 2,
+    "server_output_remaining": 0,
+    "workshop_13_zip_solo": {
+      "energy_before": 16000,
+      "energy_after": 12400,
+      "crystals_before_restart": 3,
+      "crystals_after_restart": 3,
+      "crystals_extracted": 3
+    },
+    "server_confirmed_player_stack": 2
+  },
+  "native_viewer_eight_zips": {
+    "version": "0.10.12+foundry.17",
+    "solo_starts": 2,
+    "guest_starts": 2,
+    "recorded_hook_traps": 0,
+    "planks_after_reopen": 4,
+    "guest_axe_after_restart": 1,
+    "stock_rollback": "Package verification passed. Stock JEI timed out again."
+  },
+  "native_viewer_nine_zips": {
+    "guest_starts": 2,
+    "wasm_modules_guest": 30,
+    "wasm_modules_server": 15,
+    "hook_traps_recorded": 0,
+    "after_rollback_verified": true,
+    "crafted": {
+      "mcwpaths:oak_planks_path": 3,
+      "mcwfences:oak_hedge": 4,
+      "mcwdoors:oak_bamboo_door": 1,
+      "mcwtrpdoors:oak_bamboo_trapdoor": 1,
+      "additional_lights:al_lamp_blackstone": 4,
+      "simplylight:lightbulb": 8,
+      "factory_blocks:factory": 32,
+      "crystalix:bordered_crystalix_glass": 4,
+      "xtonesreworked:agon_block_0": 8,
+      "vastcompressed:dirt_1": 1,
+      "minecraft:dirt": 9
+    },
+    "smelted": {
+      "minecraft:rotten_flesh": {
+        "minecraft:leather": 1
+      },
+      "minecraft:stone_axe": {
+        "minecraft:cobblestone": 2
+      }
+    },
+    "block_light": {
+      "additional_lights:al_lamp_blackstone": 15,
+      "simplylight:lightbulb": 14
+    },
+    "vein_miner": {
+      "fixture_ores": 3,
+      "diamonds": 3,
+      "damage_before": 1530,
+      "damage_after": 1533,
+      "temporary_key": "Y",
+      "restored": true
+    },
+    "storage": {
+      "controller": "refined_storage_horizon:controlador_creativo",
+      "disk": "refined_storage_horizon:disco_1k",
+      "before_restart": [
+        3,
+        2
+      ],
+      "after_restart": [
+        3,
+        2
+      ],
+      "withdrawn": [
+        3,
+        2
+      ],
+      "items": [
+        "minecraft:diamond",
+        "ae2:certus_quartz_crystal"
+      ],
+      "disk_remaining": 0
+    },
+    "day_after_restart": 1
+  }
+}

@@ -11,6 +11,7 @@ Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Launch the prepared 
 | Setup | What you get |
 | --- | --- |
 | [Outlands](docs/setup.md#install-on-windows) | The main installer includes 62 registry mods and eight world ZIPs. Explore new villages, Illager Warships and Nether Trials. No native build required. |
+| [Outlands with extras](docs/setup.md#add-the-tested-extras) | The same installer adds Small Structures, FPS Overlay, Particle Rain and Smooth Swapping. [Solo and multiplayer results](docs/client-extras.md) |
 | [Outlands without world packs](docs/setup.md#add-world-packs) | Use `--outlands --bare` for the original 62 mods and your own new world. |
 | [Workshop](docs/combined.md) | A native test build with storage and machinery. [Late-game recipes](docs/late-crafts.md) bring it to 115 client and 104 server packages. Add up to [13 world ZIPs](docs/structures.md) and [ATM10 ore settings](integrations/materials/README.md#atm10-ore-settings) before first launch. |
 

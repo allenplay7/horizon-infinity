@@ -6,6 +6,14 @@ The largest trial now includes the [Frontier Beacon Core](../progression/endgame
 
 Use **Experimental 4** for the regular launcher install. This page is for testers building native code on Windows. Use a fresh world on Horizon Nightly `0342a42` for Minecraft 26.4.1.
 
+## Certus Quartz
+
+The Workshop Outlands installer now prepares the same repaired feature ZIP on the host and solo client. It checks both installed mods before changing the miner's AE2 condition. Use a fresh world. Older trial records refer to the original ZIP.
+
+In a 13-ZIP Workshop test, a Basic Component and 32 Stone Structure blocks assembled a working Infinity Nexus Miner above 18 supported AE2 Quartz Clusters. Two coal supplied 16,000 energy. Six cycles used 3,600 energy and produced three Certus Quartz Crystals, one Amber Crystal and one Marine Crystal. After removing the component and restarting the game, all three stacks were still in the machine. Shift-clicking moved all three Certus crystals into the player's inventory and cleared that output slot.
+
+Press **Ctrl+O** to hide native JEI if it covers the Miner status panel. Press it again to bring the recipe list back. [Output after restart](images/workshop-certus.png)
+
 ## Choose one group
 
 | Group | Guest | Server | Native projects | World packs |

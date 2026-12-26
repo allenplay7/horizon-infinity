@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import runpy
 import tempfile
+import tomllib
 from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,6 +13,8 @@ FRONTIER = runpy.run_path(str(ROOT / "tools/build-frontier.py"))
 EXPAND = FRONTIER["EXPAND"]
 HARVEST = runpy.run_path(str(ROOT / "tools/stage-harvest.py"))
 RECEIPT = ".infinity-client-extras.json"
+FPS_CORNER = b"3"  # FPS Overlay 3.0.4's bottom-right choice index.
+FPS_ID = "fps_overlay"
 
 
 def read_lock():
@@ -57,7 +60,41 @@ def atomic_write(path, content, scratch):
     pending.replace(path)
 
 
-def commit(profile, flags_path, before, after, managed, operations, remove):
+def fps_corner_action(profile, enabled, managed, remove):
+    """Seed only the reviewed HUD layout, and only when the corner is unset."""
+    folder = profile / "horizon-mods" / ".horizon-mod-data" / FPS_ID
+    corner = folder / "corner"
+    if remove and not managed.pop("fps_corner_seeded", False):
+        return None
+    for path in (folder.parent, folder, corner):
+        if path.is_symlink() or path.resolve() != path.absolute():
+            raise ValueError(f"Refusing redirected FPS setting: {path}")
+    if remove:
+        return corner if corner.is_file() and corner.read_bytes() == FPS_CORNER else None
+    if corner.exists() or not enabled.get("chunkmap"):
+        return None
+
+    minimap = profile / "config" / "chunkmap-common.toml"
+    if not minimap.is_file():
+        return None
+    try:
+        settings = tomllib.loads(minimap.read_text("utf-8-sig"))
+    except (UnicodeError, tomllib.TOMLDecodeError):
+        return None
+    if settings.get("minimap_position") != "top_left":
+        return None
+
+    legacy = profile / "horizon-extras.txt"
+    if legacy.is_file() and any(
+        line.split(":", 1)[0].strip() == "fpsCorner"
+        for line in legacy.read_text("utf-8-sig", errors="replace").splitlines()
+    ):
+        return None
+    managed["fps_corner_seeded"] = True
+    return corner
+
+
+def commit(profile, flags_path, before, after, managed, operations, remove, corner):
     receipt = profile / RECEIPT
     scratch = Path(tempfile.mkdtemp(prefix=".client-extras-", dir=profile))
     journal = []
@@ -75,6 +112,18 @@ def commit(profile, flags_path, before, after, managed, operations, remove):
             else:
                 destination.hardlink_to(source)
                 journal.append((destination, None))
+        if corner is not None:
+            if remove:
+                if corner.is_symlink() or corner.read_bytes() != FPS_CORNER:
+                    raise ValueError("FPS corner changed while checking client extras")
+                backup = scratch / "fps-corner.backup"
+                corner.rename(backup)
+                journal.append((corner, backup))
+            else:
+                corner.parent.mkdir(parents=True, exist_ok=True)
+                with corner.open("xb") as stream:
+                    journal.append((corner, None))
+                    stream.write(FPS_CORNER)
         if after != before:
             atomic_write(flags_path, after, scratch)
             flags_written = True
@@ -126,7 +175,10 @@ def plan(profile, names, *, remove=False, check=False, cache=None):
     managed = json.loads(receipt.read_bytes()) if receipt.exists() else {
         "schema": 1, "mods": {}, "unterminated_flags_sha256": None,
     }
-    if (managed["schema"] != 1 or any(pins.get(k) is None or v != fingerprint(pins[k])
+    if (managed["schema"] != 1
+            or type(managed.get("fps_corner_seeded", False)) is not bool
+            or managed.get("fps_corner_seeded", False) and FPS_ID not in managed["mods"]
+            or any(pins.get(k) is None or v != fingerprint(pins[k])
                                      for k, v in managed["mods"].items())):
         raise ValueError("Client extras receipt does not match the current pins")
     selection = list(names or (managed["mods"] if remove else pins))
@@ -180,8 +232,9 @@ def plan(profile, names, *, remove=False, check=False, cache=None):
             after += b"\n"
         after += "".join(f"mod.{key}:true\n" for key in selection).encode()
 
+    corner = fps_corner_action(profile, enabled, managed, remove) if FPS_ID in selection else None
     if not check:
-        commit(profile, flags, before, after, managed, operations, remove)
+        commit(profile, flags, before, after, managed, operations, remove, corner)
     return selection
 
 

@@ -18,11 +18,17 @@ def parse_args(argv=None):
     world.add_argument("--world-packs", action="store_true", help="Install six world ZIPs without ATM structures")
     parser.add_argument("--atm-structures", type=Path, metavar="HELLISHTRIALS_JAR",
                         help="Use the exact local Nether Trials JAR for the eight-ZIP Outlands world")
+    parser.add_argument("--small-structures", action="store_true", help="Add Small Structures to a fresh eight-ZIP Outlands world")
+    parser.add_argument("--client-extras", action="store_true", help="Install the three optional Outlands client extras")
     args = parser.parse_args(argv)
-    if (args.bare or args.world_packs or args.atm_structures) and not args.outlands:
-        parser.error("--bare, --world-packs and --atm-structures require --outlands")
+    if (args.bare or args.world_packs or args.atm_structures or args.small_structures) and not args.outlands:
+        parser.error("--bare, --world-packs, --atm-structures and --small-structures require --outlands")
     if args.bare and args.atm_structures:
         parser.error("--bare cannot be combined with --atm-structures")
+    if args.small_structures and (args.bare or (args.world_packs and args.atm_structures is None)):
+        parser.error("--small-structures requires the full eight-ZIP Outlands setup")
+    if args.client_extras and (not args.outlands or args.bare or (args.world_packs and args.atm_structures is None)):
+        parser.error("--client-extras requires the full eight- or nine-ZIP Outlands setup")
     return args
 
 
@@ -37,8 +43,13 @@ def install(args):
     if args.outlands and not args.bare:
         world_worker = runpy.run_path(str(tools / "outlands-world.py"))
         structures = world_worker["preflight"](
-            cache, jar=args.atm_structures, include_structures=not args.world_packs or args.atm_structures is not None
+            cache, jar=args.atm_structures, include_structures=not args.world_packs or args.atm_structures is not None,
+            **({"small_structures": True} if args.small_structures else {}),
         )
+    extras = None
+    if args.client_extras:
+        extras = runpy.run_path(str(tools / "stage-client-extras.py"))
+        extras["verify_additions"](cache, extras["read_lock"]())
     launcher=args.launcher or str(Path(os.environ['LOCALAPPDATA'])/'Programs/Horizon Launcher/horizon-launcher.exe')
 
     def cli(*command):
@@ -86,10 +97,13 @@ def install(args):
         if args.outlands:configs['seed_outlands'](home)
         configs['apply'](home, expanded=edition_number >= 2)
         if world_worker is not None:
-            if structures is None:
-                world_worker['prepare'](home,cache)
-            else:
-                world_worker['prepare'](home,cache,atm_structures=structures)
+            world_options = {"atm_structures": structures} if structures is not None else {}
+            if args.small_structures:
+                world_options["small_structures"] = True
+            world_worker["prepare"](home, cache, **world_options)
+        if extras is not None:
+            installed = extras["stage"](home, cache=cache)
+            print(f"Installed optional client extras: {', '.join(installed)}")
         print(name,'installed:',len(pins),'checked files')
         if world_worker is not None:
             print('Start the prepared world with this PowerShell command')

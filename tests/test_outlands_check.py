@@ -21,6 +21,18 @@ class InstalledOutlandsTests(unittest.TestCase):
             self.assertEqual(len(names), len(pins))
         self.assertEqual(len(TOOL["read"]("tests/structures.json")["outlands"]["world_zips"]), 8)
 
+    def test_combined_playtest_still_matches_installer(self):
+        data = TOOL["read"]("tests/outlands-extras.json")
+        world = TOOL["world_pins"]()
+        world[TOOL["SMALL_STRUCTURES"]] = TOOL["read"](
+            "pack/supplements.json")["packs"]["small-structures"]["sha256"]
+        self.assertEqual(data["world_zips"], world)
+        self.assertEqual(data["client_extras"], sorted(TOOL["read"]("pack/client-extras.json")["packages"]))
+        self.assertEqual(data["client_packages"], len(TOOL["expected"]()))
+        self.assertEqual(data["server_packages"], len(TOOL["expected"](True)))
+        viewer = TOOL["read"]("pack/foundry-jei.json")["packages"]["jei_hzn"]
+        self.assertEqual(data["native_viewer_eight_zips"]["version"], viewer["version"])
+
     def test_detect_disabled_missing_and_duplicate(self):
         errors = TOOL["audit_flags"](["mod.a:true", "mod.a:true", "mod.b:false"], {"a", "b", "c"})
         self.assertEqual(len(errors), 3)
@@ -99,6 +111,88 @@ class InstalledOutlandsTests(unittest.TestCase):
                     worker["patch_certus"](entries, folder)
             source["neoforge:conditions"][0]["modid"] = "ae2_horizon"
             self.assertEqual(entries, {key: source})
+
+    def test_small_structures_auto_detection_and_explicit_requirement(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            profile = Path(temporary)
+            packs = profile / "saves/InfinityOutlandsPlus/datapacks"
+            packs.mkdir(parents=True)
+            (profile / "horizon-mods.txt").write_text("")
+            target = packs / TOOL["SMALL_STRUCTURES"]
+            observed = []
+
+            def audit(folder, wanted, suffix):
+                if suffix == ".zip":
+                    self.assertEqual(folder, packs)
+                    observed.append(wanted)
+                    return ["sample missing base data"]
+                return []
+
+            with patch.dict(TOOL["check"].__globals__, {"audit_files": audit}):
+                TOOL["check"](profile)
+                TOOL["check"](profile, small_structures=True)
+                target.write_bytes(b"test")
+                TOOL["check"](profile)
+            digest = TOOL["read"]("pack/supplements.json")["packs"]["small-structures"]["sha256"]
+            self.assertEqual([len(pins) for pins in observed], [8, 9, 9])
+            self.assertEqual(observed[1][target.name], digest)
+            self.assertEqual(observed[2], observed[1])
+            self.assertEqual(TOOL["audit_files"](packs, {target.name: digest}, ".zip"),
+                             [f"Different SHA-256 for {target.name}"])
+
+    def test_tracks_exact_client_extras_alongside_native_viewer(self):
+        globals_ = TOOL["check"].__globals__
+        read = TOOL["read"]
+        originals = read("pack/client-extras.json")["packages"]
+        pins = {key: dict(pin, sha256=hashlib.sha256(key.encode()).hexdigest()) for key, pin in originals.items()}
+        mods = {key: {field: pin[field] for field in ("file", "version", "sha256")}
+                for key, pin in pins.items()}
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            hmods = home / "horizon-mods"
+            hmods.mkdir()
+            flags = home / "horizon-mods.txt"
+            companion = TOOL["COMPANION"]
+            (hmods / (companion + ".hmod")).touch()
+            for key, pin in pins.items():
+                (hmods / pin["file"]).write_bytes(key.encode())
+            plain = f"mod.{companion}:true\n"
+            extra_flags = "".join(f"mod.{key}:true\n" for key in mods)
+            flags.write_text(plain + "mod.jei_horizon:false\n" + extra_flags)
+            pending = home / TOOL["EXTRAS_RECEIPT"]
+            receipt = {"schema": 1, "mods": mods, "unterminated_flags_sha256": None, "fps_corner_seeded": True}
+            pending.write_text(json.dumps(receipt))
+
+            def world_audit(folder, wanted, suffix):
+                return ["test world ZIPs omitted"] if suffix == ".zip" else TOOL["audit_files"](folder, wanted, suffix)
+
+            with patch.dict(globals_, {
+                "read": lambda path: {"packages": pins} if path == "pack/client-extras.json" else read(path),
+                "expected": lambda server: {"jei_horizon": {}},
+                "audit_files": world_audit,
+                "runpy": type("Loader", (), {"run_path": staticmethod(lambda _: {"check": lambda *args: None})}),
+            }):
+                check = lambda **kw: TOOL["check"](home, native_jei=True, **kw)
+                self.assertEqual(check(), ["test world ZIPs omitted"])
+                self.assertEqual(check(small_structures=True), ["test world ZIPs omitted"])
+                flags.write_text(plain + extra_flags + "mod.fps_overlay:false\n")
+                self.assertIn("Expected exactly one enabled client extra setting fps_overlay", check())
+                flags.write_text(plain + extra_flags)
+                fps = hmods / pins["fps_overlay"]["file"]
+                fps.write_bytes(b"wrong")
+                self.assertIn(f"Different SHA-256 for {fps.name}", check())
+                fps.unlink()
+                self.assertIn(f"Missing {fps.name}", check())
+                with self.assertRaisesRegex(ValueError, "prohibited on the server"):
+                    check(server=True)
+
+                receipt["mods"]["fps_overlay"]["version"] = "unreviewed"
+                pending.write_text(json.dumps(receipt))
+                with self.assertRaisesRegex(ValueError, "differs from the pin"):
+                    check()
+                pending.unlink()
+                self.assertIn("Unexpected client extra setting fps_overlay", check())
+                self.assertIn(f"Extra package {pins['particlerain']['file']}", check(server=True))
 
     def test_world_name(self):
         for name in ("../elsewhere", "..", "a/b", "x:y", "", r"a\b"):
