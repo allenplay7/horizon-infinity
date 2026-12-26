@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "key": {
+    "A": "minecraft:echo_shard",
+    "B": "ae2:engineering_processor",
+    "C": "infinity_core:relay",
+    "D": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "infinity_core:infinity_core"
+  }
+}

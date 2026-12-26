@@ -1,0 +1,4488 @@
+{
+  "files": [
+    {
+      "fileID": 10292979,
+      "isLocked": false,
+      "name": "Accelerated Decay",
+      "projectID": 699872,
+      "required": true,
+      "slug": "accelerated-decay",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/accelerated-decay"
+    },
+    {
+      "fileID": 8281896,
+      "isLocked": false,
+      "name": "Actually Additions",
+      "projectID": 228404,
+      "required": true,
+      "slug": "actually-additions",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/actually-additions"
+    },
+    {
+      "fileID": 8874894,
+      "isLocked": false,
+      "name": "Ad Astra",
+      "projectID": 635042,
+      "required": true,
+      "slug": "ad-astra",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ad-astra"
+    },
+    {
+      "fileID": 10394972,
+      "isLocked": false,
+      "name": "Ad Astra: Giselle Addon",
+      "projectID": 714958,
+      "required": true,
+      "slug": "ad-astra-giselle-addon",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ad-astra-giselle-addon"
+    },
+    {
+      "fileID": 9863029,
+      "isLocked": false,
+      "name": "Additional Enchanted Miner",
+      "projectID": 282837,
+      "required": true,
+      "slug": "additional-enchanted-miner",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/additional-enchanted-miner"
+    },
+    {
+      "fileID": 6841545,
+      "isLocked": false,
+      "name": "Additional Lights",
+      "projectID": 384991,
+      "required": true,
+      "slug": "additional-lights",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/additional-lights"
+    },
+    {
+      "fileID": 9061581,
+      "isLocked": false,
+      "name": "Advanced Peripherals",
+      "projectID": 431725,
+      "required": true,
+      "slug": "advanced-peripherals",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/advanced-peripherals"
+    },
+    {
+      "fileID": 8564177,
+      "isLocked": false,
+      "name": "AdvancedAE",
+      "projectID": 1084104,
+      "required": true,
+      "slug": "advancedae",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/advancedae"
+    },
+    {
+      "fileID": 8961599,
+      "isLocked": false,
+      "name": "AE2 Import Export Card",
+      "projectID": 982512,
+      "required": true,
+      "slug": "ae2-import-export-card",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ae2-import-export-card"
+    },
+    {
+      "fileID": 7727898,
+      "isLocked": false,
+      "name": "AE2 JEI Integration",
+      "projectID": 1074338,
+      "required": true,
+      "slug": "ae2-jei-integration",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ae2-jei-integration"
+    },
+    {
+      "fileID": 9845453,
+      "isLocked": false,
+      "name": "AE2 Network Analyser",
+      "projectID": 961856,
+      "required": true,
+      "slug": "ae2-network-analyser",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ae2-network-analyser"
+    },
+    {
+      "fileID": 7182163,
+      "isLocked": false,
+      "name": "AE2: Crafting Tree",
+      "projectID": 1086241,
+      "required": true,
+      "slug": "ae2-crafting-tree",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ae2-crafting-tree"
+    },
+    {
+      "fileID": 9483395,
+      "isLocked": false,
+      "name": "AEInfinityBooster",
+      "projectID": 559313,
+      "required": true,
+      "slug": "aeinfinitybooster",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/aeinfinitybooster"
+    },
+    {
+      "fileID": 5426792,
+      "isLocked": false,
+      "name": "AI Improvements: Performance Tuning",
+      "projectID": 233019,
+      "required": true,
+      "slug": "ai-improvements",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ai-improvements"
+    },
+    {
+      "fileID": 7773841,
+      "isLocked": false,
+      "name": "Akashic Tome",
+      "projectID": 250577,
+      "required": true,
+      "slug": "akashic-tome",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/akashic-tome"
+    },
+    {
+      "fileID": 6928639,
+      "isLocked": false,
+      "name": "All The Arcanist Gear",
+      "projectID": 1094032,
+      "required": true,
+      "slug": "all-the-arcanist-gear",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/all-the-arcanist-gear"
+    },
+    {
+      "fileID": 9047119,
+      "isLocked": false,
+      "name": "All The Tweaks",
+      "projectID": 364120,
+      "required": true,
+      "slug": "all-the-tweaks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/all-the-tweaks"
+    },
+    {
+      "fileID": 8618227,
+      "isLocked": false,
+      "name": "All the Wizard Gear",
+      "projectID": 927064,
+      "required": true,
+      "slug": "all-the-wizard-gear",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/all-the-wizard-gear"
+    },
+    {
+      "fileID": 7361502,
+      "isLocked": false,
+      "name": "AllTheCompressed",
+      "projectID": 514045,
+      "required": true,
+      "slug": "allthecompressed",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/allthecompressed"
+    },
+    {
+      "fileID": 9498307,
+      "isLocked": false,
+      "name": "AllTheLeaks (Memory Leak Fix)",
+      "projectID": 1091339,
+      "required": true,
+      "slug": "alltheleaks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/alltheleaks"
+    },
+    {
+      "fileID": 9143638,
+      "isLocked": false,
+      "name": "Allthemodium",
+      "projectID": 364466,
+      "required": true,
+      "slug": "allthemodium",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/allthemodium"
+    },
+    {
+      "fileID": 8127603,
+      "isLocked": false,
+      "name": "Almost Unified",
+      "projectID": 633823,
+      "required": true,
+      "slug": "almostunified",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/almostunified"
+    },
+    {
+      "fileID": 10420494,
+      "isLocked": false,
+      "name": "Amendments",
+      "projectID": 896746,
+      "required": true,
+      "slug": "amendments",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/amendments"
+    },
+    {
+      "fileID": 8993983,
+      "isLocked": false,
+      "name": "Apotheosis",
+      "projectID": 313970,
+      "required": true,
+      "slug": "apotheosis",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/apotheosis"
+    },
+    {
+      "fileID": 9006294,
+      "isLocked": false,
+      "name": "Apothic Attributes",
+      "projectID": 898963,
+      "required": true,
+      "slug": "apothic-attributes",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/apothic-attributes"
+    },
+    {
+      "fileID": 9095862,
+      "isLocked": false,
+      "name": "Apothic Enchanting",
+      "projectID": 1063926,
+      "required": true,
+      "slug": "apothic-enchanting",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/apothic-enchanting"
+    },
+    {
+      "fileID": 8469405,
+      "isLocked": false,
+      "name": "Apothic Spawners",
+      "projectID": 986583,
+      "required": true,
+      "slug": "apothic-spawners",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/apothic-spawners"
+    },
+    {
+      "fileID": 7854442,
+      "isLocked": false,
+      "name": "AppleSkin",
+      "projectID": 248787,
+      "required": true,
+      "slug": "appleskin",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/appleskin"
+    },
+    {
+      "fileID": 9676922,
+      "isLocked": false,
+      "name": "Applied Energistics 2",
+      "projectID": 223794,
+      "required": true,
+      "slug": "applied-energistics-2",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2"
+    },
+    {
+      "fileID": 10264445,
+      "isLocked": false,
+      "name": "Applied Energistics 2 Wireless Terminals",
+      "projectID": 459929,
+      "required": true,
+      "slug": "applied-energistics-2-wireless-terminals",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2-wireless-terminals"
+    },
+    {
+      "fileID": 10326147,
+      "isLocked": false,
+      "name": "Applied Flux",
+      "projectID": 965012,
+      "required": true,
+      "slug": "applied-flux",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/applied-flux"
+    },
+    {
+      "fileID": 7096962,
+      "isLocked": false,
+      "name": "Applied Mekanistics",
+      "projectID": 574300,
+      "required": true,
+      "slug": "applied-mekanistics",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/applied-mekanistics"
+    },
+    {
+      "fileID": 9426623,
+      "isLocked": false,
+      "name": "Aquaculture 2",
+      "projectID": 60028,
+      "required": true,
+      "slug": "aquaculture",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/aquaculture"
+    },
+    {
+      "fileID": 9608861,
+      "isLocked": false,
+      "name": "Architectury API",
+      "projectID": 419699,
+      "required": true,
+      "slug": "architectury-api",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/architectury-api"
+    },
+    {
+      "fileID": 10258461,
+      "isLocked": false,
+      "name": "Ars Additions",
+      "projectID": 974408,
+      "required": true,
+      "slug": "ars-additions",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ars-additions"
+    },
+    {
+      "fileID": 8847869,
+      "isLocked": false,
+      "name": "Ars Controle",
+      "projectID": 1061812,
+      "required": true,
+      "slug": "ars-controle",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ars-controle"
+    },
+    {
+      "fileID": 8139067,
+      "isLocked": false,
+      "name": "Ars Creo",
+      "projectID": 575698,
+      "required": true,
+      "slug": "ars-creo",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ars-creo"
+    },
+    {
+      "fileID": 8349780,
+      "isLocked": false,
+      "name": "Ars Elemancy",
+      "projectID": 1153666,
+      "required": true,
+      "slug": "ars-elemancy",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ars-elemancy"
+    },
+    {
+      "fileID": 10384458,
+      "isLocked": false,
+      "name": "Ars Elemental",
+      "projectID": 561470,
+      "required": true,
+      "slug": "ars-elemental",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ars-elemental"
+    },
+    {
+      "fileID": 9924713,
+      "isLocked": false,
+      "name": "Ars Nouveau",
+      "projectID": 401955,
+      "required": true,
+      "slug": "ars-nouveau",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ars-nouveau"
+    },
+    {
+      "fileID": 9305372,
+      "isLocked": false,
+      "name": "Ars Ocultas",
+      "projectID": 907843,
+      "required": true,
+      "slug": "ars-ocultas",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ars-ocultas"
+    },
+    {
+      "fileID": 7642730,
+      "isLocked": false,
+      "name": "Ars Technica",
+      "projectID": 1096161,
+      "required": true,
+      "slug": "ars-technica",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ars-technica"
+    },
+    {
+      "fileID": 9342217,
+      "isLocked": false,
+      "name": "Ars Unification",
+      "projectID": 1165429,
+      "required": true,
+      "slug": "ars-unification",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ars-unification"
+    },
+    {
+      "fileID": 6203425,
+      "isLocked": false,
+      "name": "Ars Énergistique",
+      "projectID": 905641,
+      "required": true,
+      "slug": "ars-energistique",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ars-energistique"
+    },
+    {
+      "fileID": 8791899,
+      "isLocked": false,
+      "name": "Artifacts",
+      "projectID": 312353,
+      "required": true,
+      "slug": "artifacts",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/artifacts"
+    },
+    {
+      "fileID": 9281073,
+      "isLocked": false,
+      "name": "Astral Sorcery",
+      "projectID": 241721,
+      "required": true,
+      "slug": "astral-sorcery",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/astral-sorcery"
+    },
+    {
+      "fileID": 8061947,
+      "isLocked": false,
+      "name": "Athena",
+      "projectID": 841890,
+      "required": true,
+      "slug": "athena",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/athena"
+    },
+    {
+      "fileID": 6880789,
+      "isLocked": false,
+      "name": "Atlas API",
+      "projectID": 1145462,
+      "required": true,
+      "slug": "atlas-api",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/atlas-api"
+    },
+    {
+      "fileID": 9091523,
+      "isLocked": false,
+      "name": "ATM: Compat",
+      "projectID": 1730581,
+      "required": true,
+      "slug": "atmcompat",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/atmcompat"
+    },
+    {
+      "fileID": 7825464,
+      "isLocked": false,
+      "name": "ATO - All the Ores",
+      "projectID": 405593,
+      "required": true,
+      "slug": "ato",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ato"
+    },
+    {
+      "fileID": 7115922,
+      "isLocked": false,
+      "name": "AttributeFix",
+      "projectID": 280510,
+      "required": true,
+      "slug": "attributefix",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/attributefix"
+    },
+    {
+      "fileID": 9769454,
+      "isLocked": false,
+      "name": "Auroral",
+      "projectID": 1422678,
+      "required": true,
+      "slug": "auroral",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/auroral"
+    },
+    {
+      "fileID": 6040674,
+      "isLocked": false,
+      "name": "Auroras",
+      "projectID": 1105290,
+      "required": true,
+      "slug": "auroras",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/auroras"
+    },
+    {
+      "fileID": 8135209,
+      "isLocked": false,
+      "name": "Bad Wither No Cookie - Reloaded",
+      "projectID": 261251,
+      "required": true,
+      "slug": "bad-wither-no-cookie-reloaded",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/bad-wither-no-cookie-reloaded"
+    },
+    {
+      "fileID": 10032224,
+      "isLocked": false,
+      "name": "Balm",
+      "projectID": 531761,
+      "required": true,
+      "slug": "balm",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/balm"
+    },
+    {
+      "fileID": 9558741,
+      "isLocked": false,
+      "name": "Baubley Heart Canisters",
+      "projectID": 282947,
+      "required": true,
+      "slug": "baubley-heart-canisters",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/baubley-heart-canisters"
+    },
+    {
+      "fileID": 8576077,
+      "isLocked": false,
+      "name": "Better Advanced Tooltips",
+      "projectID": 1637623,
+      "required": true,
+      "slug": "better-advanced-tooltips",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/better-advanced-tooltips"
+    },
+    {
+      "fileID": 5850587,
+      "isLocked": false,
+      "name": "Better Advancements",
+      "projectID": 272515,
+      "required": true,
+      "slug": "better-advancements",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/better-advancements"
+    },
+    {
+      "fileID": 7404415,
+      "isLocked": false,
+      "name": "Better Compatibility Checker",
+      "projectID": 551894,
+      "required": true,
+      "slug": "better-compatibility-checker",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/better-compatibility-checker"
+    },
+    {
+      "fileID": 7577850,
+      "isLocked": true,
+      "name": "Bibliobiomes Legacy",
+      "projectID": 1230590,
+      "required": true,
+      "slug": "bibliobiomes-legacy",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/bibliobiomes-legacy"
+    },
+    {
+      "fileID": 7740866,
+      "isLocked": true,
+      "name": "Bibliocraft Legacy",
+      "projectID": 1122260,
+      "required": true,
+      "slug": "bibliocraft-legacy",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/bibliocraft-legacy"
+    },
+    {
+      "fileID": 7577860,
+      "isLocked": true,
+      "name": "Bibliowoods Legacy",
+      "projectID": 1122764,
+      "required": true,
+      "slug": "bibliowoods-legacy",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/bibliowoods-legacy"
+    },
+    {
+      "fileID": 9137005,
+      "isLocked": false,
+      "name": "BlockUI",
+      "projectID": 522992,
+      "required": true,
+      "slug": "blockui",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/blockui"
+    },
+    {
+      "fileID": 5958721,
+      "isLocked": false,
+      "name": "Blue Flame Burning",
+      "projectID": 656551,
+      "required": true,
+      "slug": "blueflame",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/blueflame"
+    },
+    {
+      "fileID": 7606240,
+      "isLocked": false,
+      "name": "Bookshelf",
+      "projectID": 228525,
+      "required": true,
+      "slug": "bookshelf",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/bookshelf"
+    },
+    {
+      "fileID": 7604034,
+      "isLocked": false,
+      "name": "Borderless Window",
+      "projectID": 378979,
+      "required": true,
+      "slug": "borderless",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/borderless"
+    },
+    {
+      "fileID": 8243851,
+      "isLocked": false,
+      "name": "Botany Pots",
+      "projectID": 353928,
+      "required": true,
+      "slug": "botany-pots",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/botany-pots"
+    },
+    {
+      "fileID": 8177218,
+      "isLocked": false,
+      "name": "Botany Pots - Mystical Agriculture Compat",
+      "projectID": 1329409,
+      "required": true,
+      "slug": "botany-pots-mystical-agriculture-compat",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/botany-pots-mystical-agriculture-compat"
+    },
+    {
+      "fileID": 8188485,
+      "isLocked": false,
+      "name": "Botany Trees",
+      "projectID": 411357,
+      "required": true,
+      "slug": "botany-trees",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/botany-trees"
+    },
+    {
+      "fileID": 7130990,
+      "isLocked": false,
+      "name": "Brandon's Core",
+      "projectID": 231382,
+      "required": true,
+      "slug": "brandons-core",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/brandons-core"
+    },
+    {
+      "fileID": 6269728,
+      "isLocked": false,
+      "name": "Bridging Mod",
+      "projectID": 533942,
+      "required": true,
+      "slug": "bridging-mod",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/bridging-mod"
+    },
+    {
+      "fileID": 7588844,
+      "isLocked": false,
+      "name": "BSL Shaders",
+      "projectID": 322506,
+      "required": true,
+      "slug": "bsl-shaders",
+      "url": "https://www.curseforge.com/minecraft/shaders/bsl-shaders"
+    },
+    {
+      "fileID": 9310471,
+      "isLocked": false,
+      "name": "Building Gadgets",
+      "projectID": 298187,
+      "required": true,
+      "slug": "building-gadgets",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/building-gadgets"
+    },
+    {
+      "fileID": 9002815,
+      "isLocked": false,
+      "name": "Byzantine Styles Pack for Minecolonies",
+      "projectID": 974855,
+      "required": true,
+      "slug": "byzantine-styles-pack-for-minecolonies",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/byzantine-styles-pack-for-minecolonies"
+    },
+    {
+      "fileID": 10157229,
+      "isLocked": false,
+      "name": "Cable Tiers",
+      "projectID": 454382,
+      "required": true,
+      "slug": "cable-tiers",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cable-tiers"
+    },
+    {
+      "fileID": 5694215,
+      "isLocked": false,
+      "name": "Caelus API",
+      "projectID": 308989,
+      "required": true,
+      "slug": "caelus",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/caelus"
+    },
+    {
+      "fileID": 9019881,
+      "isLocked": false,
+      "name": "Camol",
+      "projectID": 1214396,
+      "required": true,
+      "slug": "camol",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/camol"
+    },
+    {
+      "fileID": 5806687,
+      "isLocked": false,
+      "name": "Cat Jammies",
+      "projectID": 430906,
+      "required": true,
+      "slug": "cat-jammies",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cat-jammies"
+    },
+    {
+      "fileID": 5714512,
+      "isLocked": false,
+      "name": "CC: Tweaked",
+      "projectID": 282001,
+      "required": true,
+      "slug": "cc-tweaked",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cc-tweaked"
+    },
+    {
+      "fileID": 5615790,
+      "isLocked": false,
+      "name": "Charging Gadgets",
+      "projectID": 399757,
+      "required": true,
+      "slug": "charging-gadgets",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/charging-gadgets"
+    },
+    {
+      "fileID": 5813117,
+      "isLocked": false,
+      "name": "Chipped",
+      "projectID": 456956,
+      "required": true,
+      "slug": "chipped",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/chipped"
+    },
+    {
+      "fileID": 8288925,
+      "isLocked": false,
+      "name": "Chisel Reborn [Forge/Fabric/NeoForge]",
+      "projectID": 551763,
+      "required": true,
+      "slug": "chisel-reborn",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/chisel-reborn"
+    },
+    {
+      "fileID": 9435193,
+      "isLocked": false,
+      "name": "ChoiceTheorem's Overhauled Village",
+      "projectID": 623908,
+      "required": true,
+      "slug": "choicetheorems-overhauled-village",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/choicetheorems-overhauled-village"
+    },
+    {
+      "fileID": 6921832,
+      "isLocked": false,
+      "name": "Chroma Carvings",
+      "projectID": 1283857,
+      "required": true,
+      "slug": "chroma-carvings",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/chroma-carvings"
+    },
+    {
+      "fileID": 8746293,
+      "isLocked": false,
+      "name": "Clean Swing Through Grass",
+      "projectID": 915308,
+      "required": true,
+      "slug": "clean-swing-through-grass",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/clean-swing-through-grass"
+    },
+    {
+      "fileID": 10271212,
+      "isLocked": false,
+      "name": "Cloth Config API (Fabric/Forge/NeoForge)",
+      "projectID": 348521,
+      "required": true,
+      "slug": "cloth-config",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cloth-config"
+    },
+    {
+      "fileID": 9119364,
+      "isLocked": false,
+      "name": "Cloud Glass",
+      "projectID": 1157074,
+      "required": true,
+      "slug": "cloud-glass",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cloud-glass"
+    },
+    {
+      "fileID": 5623731,
+      "isLocked": false,
+      "name": "Clumps",
+      "projectID": 256717,
+      "required": true,
+      "slug": "clumps",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/clumps"
+    },
+    {
+      "fileID": 8523192,
+      "isLocked": false,
+      "name": "Cobblegen Galore",
+      "projectID": 1108467,
+      "required": true,
+      "slug": "cobblegen-galore",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cobblegen-galore"
+    },
+    {
+      "fileID": 7186943,
+      "isLocked": false,
+      "name": "Cobweb",
+      "projectID": 968456,
+      "required": true,
+      "slug": "cobweb",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cobweb"
+    },
+    {
+      "fileID": 8491811,
+      "isLocked": false,
+      "name": "CodeChicken Lib 1.8.+",
+      "projectID": 242818,
+      "required": true,
+      "slug": "codechicken-lib-1-8",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/codechicken-lib-1-8"
+    },
+    {
+      "fileID": 6830399,
+      "isLocked": false,
+      "name": "Colorful Hearts",
+      "projectID": 854213,
+      "required": true,
+      "slug": "colorful-hearts",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/colorful-hearts"
+    },
+    {
+      "fileID": 10058304,
+      "isLocked": false,
+      "name": "Colorwheel",
+      "projectID": 1254143,
+      "required": true,
+      "slug": "colorwheel",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/colorwheel"
+    },
+    {
+      "fileID": 7924942,
+      "isLocked": false,
+      "name": "Colorwheel Patcher",
+      "projectID": 1285475,
+      "required": true,
+      "slug": "colorwheel-patcher",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/colorwheel-patcher"
+    },
+    {
+      "fileID": 7515858,
+      "isLocked": false,
+      "name": "Comforts",
+      "projectID": 276951,
+      "required": true,
+      "slug": "comforts",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/comforts"
+    },
+    {
+      "fileID": 8859298,
+      "isLocked": false,
+      "name": "Common Capabilities",
+      "projectID": 247007,
+      "required": true,
+      "slug": "common-capabilities",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/common-capabilities"
+    },
+    {
+      "fileID": 8421542,
+      "isLocked": false,
+      "name": "Common Storage Lib",
+      "projectID": 1028211,
+      "required": true,
+      "slug": "common-storage-lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/common-storage-lib"
+    },
+    {
+      "fileID": 9805199,
+      "isLocked": false,
+      "name": "Compact Machines",
+      "projectID": 224218,
+      "required": true,
+      "slug": "compact-machines",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/compact-machines"
+    },
+    {
+      "fileID": 10018745,
+      "isLocked": false,
+      "name": "Complementary Shaders - Reimagined",
+      "projectID": 627557,
+      "required": true,
+      "slug": "complementary-reimagined",
+      "url": "https://www.curseforge.com/minecraft/shaders/complementary-reimagined"
+    },
+    {
+      "fileID": 10018768,
+      "isLocked": false,
+      "name": "Complementary Shaders - Unbound",
+      "projectID": 385587,
+      "required": true,
+      "slug": "complementary-unbound",
+      "url": "https://www.curseforge.com/minecraft/shaders/complementary-unbound"
+    },
+    {
+      "fileID": 6811960,
+      "isLocked": false,
+      "name": "Connected Glass",
+      "projectID": 383129,
+      "required": true,
+      "slug": "connected-glass",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/connected-glass"
+    },
+    {
+      "fileID": 5587515,
+      "isLocked": false,
+      "name": "ConnectedTexturesMod",
+      "projectID": 267602,
+      "required": true,
+      "slug": "ctm",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ctm"
+    },
+    {
+      "fileID": 9008904,
+      "isLocked": false,
+      "name": "Connectivity",
+      "projectID": 470193,
+      "required": true,
+      "slug": "connectivity",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/connectivity"
+    },
+    {
+      "fileID": 10062952,
+      "isLocked": false,
+      "name": "Construction Sticks",
+      "projectID": 1156098,
+      "required": true,
+      "slug": "construction-sticks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/construction-sticks"
+    },
+    {
+      "fileID": 9874881,
+      "isLocked": false,
+      "name": "Controlling",
+      "projectID": 250398,
+      "required": true,
+      "slug": "controlling",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/controlling"
+    },
+    {
+      "fileID": 10031270,
+      "isLocked": false,
+      "name": "Cooking for Blockheads",
+      "projectID": 231484,
+      "required": true,
+      "slug": "cooking-for-blockheads",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cooking-for-blockheads"
+    },
+    {
+      "fileID": 8842741,
+      "isLocked": false,
+      "name": "Corail Tombstone",
+      "projectID": 243707,
+      "required": true,
+      "slug": "corail-tombstone",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/corail-tombstone"
+    },
+    {
+      "fileID": 9113612,
+      "isLocked": false,
+      "name": "CorgiLib",
+      "projectID": 693313,
+      "required": true,
+      "slug": "corgilib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/corgilib"
+    },
+    {
+      "fileID": 5610814,
+      "isLocked": false,
+      "name": "Cosmetic Armor Reworked",
+      "projectID": 237307,
+      "required": true,
+      "slug": "cosmetic-armor-reworked",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked"
+    },
+    {
+      "fileID": 8382581,
+      "isLocked": false,
+      "name": "Crafting on a stick",
+      "projectID": 577850,
+      "required": true,
+      "slug": "crafting-on-a-stick",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/crafting-on-a-stick"
+    },
+    {
+      "fileID": 8697050,
+      "isLocked": false,
+      "name": "Crafting Tweaks",
+      "projectID": 233071,
+      "required": true,
+      "slug": "crafting-tweaks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/crafting-tweaks"
+    },
+    {
+      "fileID": 8636685,
+      "isLocked": false,
+      "name": "Crash Assistant",
+      "projectID": 1154099,
+      "required": true,
+      "slug": "crash-assistant",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/crash-assistant"
+    },
+    {
+      "fileID": 5993450,
+      "isLocked": false,
+      "name": "Crash Utilities",
+      "projectID": 371813,
+      "required": true,
+      "slug": "crash-utilities",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/crash-utilities"
+    },
+    {
+      "fileID": 7963363,
+      "isLocked": false,
+      "name": "Create",
+      "projectID": 328085,
+      "required": true,
+      "slug": "create",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/create"
+    },
+    {
+      "fileID": 9029800,
+      "isLocked": false,
+      "name": "Create Crafts & Additions",
+      "projectID": 439890,
+      "required": true,
+      "slug": "createaddition",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/createaddition"
+    },
+    {
+      "fileID": 8466444,
+      "isLocked": false,
+      "name": "Create: Aquatic Ambitions",
+      "projectID": 1005676,
+      "required": true,
+      "slug": "create-aquatic-ambitions",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/create-aquatic-ambitions"
+    },
+    {
+      "fileID": 6299879,
+      "isLocked": false,
+      "name": "Create: Bells & Whistles",
+      "projectID": 905040,
+      "required": true,
+      "slug": "bellsandwhistles",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/bellsandwhistles"
+    },
+    {
+      "fileID": 9504789,
+      "isLocked": false,
+      "name": "Create: Copycats+",
+      "projectID": 968398,
+      "required": true,
+      "slug": "copycats",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/copycats"
+    },
+    {
+      "fileID": 8900055,
+      "isLocked": false,
+      "name": "Create: Dragons Plus",
+      "projectID": 1216624,
+      "required": true,
+      "slug": "create-dragons-plus",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/create-dragons-plus"
+    },
+    {
+      "fileID": 9104664,
+      "isLocked": false,
+      "name": "Create: Enchantment Industry",
+      "projectID": 688768,
+      "required": true,
+      "slug": "create-enchantment-industry",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/create-enchantment-industry"
+    },
+    {
+      "fileID": 9702624,
+      "isLocked": false,
+      "name": "Create: Hypertubes",
+      "projectID": 1281336,
+      "required": true,
+      "slug": "hypertubes",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/hypertubes"
+    },
+    {
+      "fileID": 6051279,
+      "isLocked": false,
+      "name": "Creeper Overhaul",
+      "projectID": 561625,
+      "required": true,
+      "slug": "creeper-overhaul",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/creeper-overhaul"
+    },
+    {
+      "fileID": 7368915,
+      "isLocked": false,
+      "name": "CreeperHost Presents Steve's Carts",
+      "projectID": 551524,
+      "required": true,
+      "slug": "creeperhost-presents-steves-carts",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/creeperhost-presents-steves-carts"
+    },
+    {
+      "fileID": 8241767,
+      "isLocked": false,
+      "name": "Cristel Lib",
+      "projectID": 856996,
+      "required": true,
+      "slug": "cristel-lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cristel-lib"
+    },
+    {
+      "fileID": 7344729,
+      "isLocked": false,
+      "name": "Cryonic Config",
+      "projectID": 1208896,
+      "required": true,
+      "slug": "cryonicconfig",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cryonicconfig"
+    },
+    {
+      "fileID": 9251153,
+      "isLocked": false,
+      "name": "Crystalix",
+      "projectID": 1187033,
+      "required": true,
+      "slug": "crystalix",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/crystalix"
+    },
+    {
+      "fileID": 8035802,
+      "isLocked": false,
+      "name": "Cucumber Library",
+      "projectID": 272335,
+      "required": true,
+      "slug": "cucumber",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cucumber"
+    },
+    {
+      "fileID": 10414983,
+      "isLocked": false,
+      "name": "Cupboard",
+      "projectID": 326652,
+      "required": true,
+      "slug": "cupboard",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cupboard"
+    },
+    {
+      "fileID": 9806453,
+      "isLocked": false,
+      "name": "Curios API",
+      "projectID": 309927,
+      "required": true,
+      "slug": "curios",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/curios"
+    },
+    {
+      "fileID": 10361318,
+      "isLocked": false,
+      "name": "Cyclops Core",
+      "projectID": 232758,
+      "required": true,
+      "slug": "cyclops-core",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/cyclops-core"
+    },
+    {
+      "fileID": 8345670,
+      "isLocked": false,
+      "name": "Dark Mode Everywhere",
+      "projectID": 574123,
+      "required": true,
+      "slug": "dark-mode-everywhere",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/dark-mode-everywhere"
+    },
+    {
+      "fileID": 8201775,
+      "isLocked": false,
+      "name": "Deeper and Darker",
+      "projectID": 659011,
+      "required": true,
+      "slug": "deeperdarker",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/deeperdarker"
+    },
+    {
+      "fileID": 10042919,
+      "isLocked": false,
+      "name": "Deimos Lib",
+      "projectID": 1158094,
+      "required": true,
+      "slug": "deimos-lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/deimos-lib"
+    },
+    {
+      "fileID": 7333077,
+      "isLocked": false,
+      "name": "DimStorage",
+      "projectID": 353882,
+      "required": true,
+      "slug": "dimstorage",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/dimstorage"
+    },
+    {
+      "fileID": 6581607,
+      "isLocked": false,
+      "name": "Dis-Enchanting Table",
+      "projectID": 933354,
+      "required": true,
+      "slug": "dis-enchanting-table",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/dis-enchanting-table"
+    },
+    {
+      "fileID": 9394376,
+      "isLocked": false,
+      "name": "Domum Ornamentum",
+      "projectID": 527361,
+      "required": true,
+      "slug": "domum-ornamentum",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/domum-ornamentum"
+    },
+    {
+      "fileID": 8797042,
+      "isLocked": false,
+      "name": "Draconic Evolution",
+      "projectID": 223565,
+      "required": true,
+      "slug": "draconic-evolution",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/draconic-evolution"
+    },
+    {
+      "fileID": 10238421,
+      "isLocked": false,
+      "name": "Drippy Loading Screen",
+      "projectID": 511770,
+      "required": true,
+      "slug": "drippy-loading-screen",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/drippy-loading-screen"
+    },
+    {
+      "fileID": 7887320,
+      "isLocked": false,
+      "name": "Dungeon Crawl",
+      "projectID": 324973,
+      "required": true,
+      "slug": "dungeon-crawl",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/dungeon-crawl"
+    },
+    {
+      "fileID": 9011797,
+      "isLocked": false,
+      "name": "Dyenamics",
+      "projectID": 509276,
+      "required": true,
+      "slug": "dyenamics",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/dyenamics"
+    },
+    {
+      "fileID": 7204108,
+      "isLocked": false,
+      "name": "Dyenamics and Friends",
+      "projectID": 709617,
+      "required": true,
+      "slug": "dyenamicsandfriends",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/dyenamicsandfriends"
+    },
+    {
+      "fileID": 8082907,
+      "isLocked": false,
+      "name": "Dyson Cube Project",
+      "projectID": 1345066,
+      "required": true,
+      "slug": "dyson-cube-project",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/dyson-cube-project"
+    },
+    {
+      "fileID": 9289481,
+      "isLocked": false,
+      "name": "Easy Villagers",
+      "projectID": 400514,
+      "required": true,
+      "slug": "easy-villagers",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/easy-villagers"
+    },
+    {
+      "fileID": 5491721,
+      "isLocked": false,
+      "name": "EdivadLib",
+      "projectID": 638508,
+      "required": true,
+      "slug": "edivadlib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/edivadlib"
+    },
+    {
+      "fileID": 8693034,
+      "isLocked": false,
+      "name": "Enchantment Descriptions",
+      "projectID": 250419,
+      "required": true,
+      "slug": "enchantment-descriptions",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions"
+    },
+    {
+      "fileID": 10311053,
+      "isLocked": false,
+      "name": "Ender IO",
+      "projectID": 64578,
+      "required": true,
+      "slug": "ender-io",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ender-io"
+    },
+    {
+      "fileID": 6159037,
+      "isLocked": false,
+      "name": "Ender Storage 1.8.+",
+      "projectID": 245174,
+      "required": true,
+      "slug": "ender-storage-1-8",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ender-storage-1-8"
+    },
+    {
+      "fileID": 8607939,
+      "isLocked": false,
+      "name": "EnderDrives",
+      "projectID": 1226739,
+      "required": true,
+      "slug": "enderdrives",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/enderdrives"
+    },
+    {
+      "fileID": 7661859,
+      "isLocked": false,
+      "name": "Enderman Overhaul",
+      "projectID": 574409,
+      "required": true,
+      "slug": "enderman-overhaul",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/enderman-overhaul"
+    },
+    {
+      "fileID": 9396087,
+      "isLocked": false,
+      "name": "Energy Meter",
+      "projectID": 532169,
+      "required": true,
+      "slug": "energymeter",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/energymeter"
+    },
+    {
+      "fileID": 10357079,
+      "isLocked": false,
+      "name": "Entangled",
+      "projectID": 301034,
+      "required": true,
+      "slug": "entangled",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/entangled"
+    },
+    {
+      "fileID": 9638788,
+      "isLocked": false,
+      "name": "Environmental Core",
+      "projectID": 345795,
+      "required": true,
+      "slug": "environmental-core",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/environmental-core"
+    },
+    {
+      "fileID": 9638798,
+      "isLocked": false,
+      "name": "Environmental Tech",
+      "projectID": 245453,
+      "required": true,
+      "slug": "environmental-tech",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/environmental-tech"
+    },
+    {
+      "fileID": 9932331,
+      "isLocked": false,
+      "name": "Eternal Starlight",
+      "projectID": 1080592,
+      "required": true,
+      "slug": "eternal-starlight",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/eternal-starlight"
+    },
+    {
+      "fileID": 10204692,
+      "isLocked": false,
+      "name": "Euphoria Patches",
+      "projectID": 915902,
+      "required": true,
+      "slug": "euphoria-patches",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/euphoria-patches"
+    },
+    {
+      "fileID": 6958511,
+      "isLocked": false,
+      "name": "Everything is Copper",
+      "projectID": 579545,
+      "required": true,
+      "slug": "everythingcopper",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/everythingcopper"
+    },
+    {
+      "fileID": 9775993,
+      "isLocked": false,
+      "name": "EvilCraft",
+      "projectID": 74610,
+      "required": true,
+      "slug": "evilcraft",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/evilcraft"
+    },
+    {
+      "fileID": 9021958,
+      "isLocked": false,
+      "name": "Expanded AE",
+      "projectID": 1213351,
+      "required": true,
+      "slug": "expanded-ae",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/expanded-ae"
+    },
+    {
+      "fileID": 7705470,
+      "isLocked": false,
+      "name": "ExperienceLib",
+      "projectID": 1156551,
+      "required": true,
+      "slug": "experiencelib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/experiencelib"
+    },
+    {
+      "fileID": 7892943,
+      "isLocked": false,
+      "name": "Explorer's Compass",
+      "projectID": 491794,
+      "required": true,
+      "slug": "explorers-compass",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/explorers-compass"
+    },
+    {
+      "fileID": 9509145,
+      "isLocked": false,
+      "name": "Explorify – Dungeons & Structures",
+      "projectID": 698309,
+      "required": true,
+      "slug": "explorify",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/explorify"
+    },
+    {
+      "fileID": 9403073,
+      "isLocked": false,
+      "name": "Extended Industrialization",
+      "projectID": 1068418,
+      "required": true,
+      "slug": "extended-industrialization",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/extended-industrialization"
+    },
+    {
+      "fileID": 9884657,
+      "isLocked": false,
+      "name": "ExtendedAE",
+      "projectID": 892005,
+      "required": true,
+      "slug": "ex-pattern-provider",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ex-pattern-provider"
+    },
+    {
+      "fileID": 8031115,
+      "isLocked": false,
+      "name": "Extra Disks",
+      "projectID": 351491,
+      "required": true,
+      "slug": "extra-disks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/extra-disks"
+    },
+    {
+      "fileID": 9221026,
+      "isLocked": false,
+      "name": "ExtraStorage",
+      "projectID": 410168,
+      "required": true,
+      "slug": "extrastorage",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/extrastorage"
+    },
+    {
+      "fileID": 7344744,
+      "isLocked": false,
+      "name": "Extreme Reactors",
+      "projectID": 250277,
+      "required": true,
+      "slug": "extreme-reactors",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/extreme-reactors"
+    },
+    {
+      "fileID": 10188149,
+      "isLocked": false,
+      "name": "Extreme sound muffler - (Neo)Forge",
+      "projectID": 363363,
+      "required": true,
+      "slug": "extreme-sound-muffler",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/extreme-sound-muffler"
+    },
+    {
+      "fileID": 6266334,
+      "isLocked": false,
+      "name": "Factory Blocks [Forge/Fabric/NeoForge]",
+      "projectID": 640001,
+      "required": true,
+      "slug": "factory-blocks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/factory-blocks"
+    },
+    {
+      "fileID": 10203525,
+      "isLocked": false,
+      "name": "FancyMenu",
+      "projectID": 367706,
+      "required": true,
+      "slug": "fancymenu",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/fancymenu"
+    },
+    {
+      "fileID": 8765184,
+      "isLocked": false,
+      "name": "Farmer's Delight",
+      "projectID": 398521,
+      "required": true,
+      "slug": "farmers-delight",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/farmers-delight"
+    },
+    {
+      "fileID": 8969759,
+      "isLocked": false,
+      "name": "Farming for Blockheads",
+      "projectID": 261924,
+      "required": true,
+      "slug": "farming-for-blockheads",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/farming-for-blockheads"
+    },
+    {
+      "fileID": 6751551,
+      "isLocked": false,
+      "name": "FastFurnace",
+      "projectID": 299540,
+      "required": true,
+      "slug": "fastfurnace",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/fastfurnace"
+    },
+    {
+      "fileID": 7527945,
+      "isLocked": false,
+      "name": "FastSuite",
+      "projectID": 475117,
+      "required": true,
+      "slug": "fastsuite",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/fastsuite"
+    },
+    {
+      "fileID": 6751534,
+      "isLocked": false,
+      "name": "FastWorkbench",
+      "projectID": 288885,
+      "required": true,
+      "slug": "fastworkbench",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/fastworkbench"
+    },
+    {
+      "fileID": 7524151,
+      "isLocked": false,
+      "name": "FerriteCore ((Neo)Forge)",
+      "projectID": 429235,
+      "required": true,
+      "slug": "ferritecore",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ferritecore"
+    },
+    {
+      "fileID": 6426055,
+      "isLocked": false,
+      "name": "Fireproof Boats",
+      "projectID": 830962,
+      "required": true,
+      "slug": "fireproof-boats",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/fireproof-boats"
+    },
+    {
+      "fileID": 7413025,
+      "isLocked": false,
+      "name": "FlickerFix",
+      "projectID": 431430,
+      "required": true,
+      "slug": "flickerfix",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/flickerfix"
+    },
+    {
+      "fileID": 6089446,
+      "isLocked": false,
+      "name": "Flux Networks",
+      "projectID": 248020,
+      "required": true,
+      "slug": "flux-networks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/flux-networks"
+    },
+    {
+      "fileID": 9308904,
+      "isLocked": false,
+      "name": "Forbidden and Arcanus",
+      "projectID": 309858,
+      "required": true,
+      "slug": "forbidden-arcanus",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/forbidden-arcanus"
+    },
+    {
+      "fileID": 6789388,
+      "isLocked": false,
+      "name": "Formations (Structure Library)",
+      "projectID": 915115,
+      "required": true,
+      "slug": "formations",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/formations"
+    },
+    {
+      "fileID": 8858626,
+      "isLocked": false,
+      "name": "Formations Nether",
+      "projectID": 918840,
+      "required": true,
+      "slug": "formations-nether",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/formations-nether"
+    },
+    {
+      "fileID": 8897484,
+      "isLocked": false,
+      "name": "Formations Overworld",
+      "projectID": 915324,
+      "required": true,
+      "slug": "formations-overworld",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/formations-overworld"
+    },
+    {
+      "fileID": 9137677,
+      "isLocked": false,
+      "name": "FramedBlocks",
+      "projectID": 441647,
+      "required": true,
+      "slug": "framedblocks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/framedblocks"
+    },
+    {
+      "fileID": 7530361,
+      "isLocked": false,
+      "name": "Framework",
+      "projectID": 549225,
+      "required": true,
+      "slug": "framework",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/framework"
+    },
+    {
+      "fileID": 10122163,
+      "isLocked": false,
+      "name": "FTB Chunks (NeoForge)",
+      "projectID": 314906,
+      "required": true,
+      "slug": "ftb-chunks-forge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge"
+    },
+    {
+      "fileID": 8442866,
+      "isLocked": false,
+      "name": "FTB Essentials (Forge & Fabric)",
+      "projectID": 410811,
+      "required": true,
+      "slug": "ftb-essentials",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-essentials"
+    },
+    {
+      "fileID": 9698388,
+      "isLocked": false,
+      "name": "FTB Filter System",
+      "projectID": 943925,
+      "required": true,
+      "slug": "ftb-filter-system",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-filter-system"
+    },
+    {
+      "fileID": 6695679,
+      "isLocked": false,
+      "name": "FTB JEI Extras",
+      "projectID": 1103259,
+      "required": true,
+      "slug": "ftb-jei-extras",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-jei-extras"
+    },
+    {
+      "fileID": 10116940,
+      "isLocked": false,
+      "name": "FTB Library (NeoForge)",
+      "projectID": 404465,
+      "required": true,
+      "slug": "ftb-library-forge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge"
+    },
+    {
+      "fileID": 10412788,
+      "isLocked": false,
+      "name": "FTB Quests (NeoForge)",
+      "projectID": 289412,
+      "required": true,
+      "slug": "ftb-quests-forge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge"
+    },
+    {
+      "fileID": 8878560,
+      "isLocked": false,
+      "name": "FTB Ranks (NeoForge)",
+      "projectID": 314905,
+      "required": true,
+      "slug": "ftb-ranks-forge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-ranks-forge"
+    },
+    {
+      "fileID": 9434081,
+      "isLocked": false,
+      "name": "FTB Teams (NeoForge)",
+      "projectID": 404468,
+      "required": true,
+      "slug": "ftb-teams-forge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-teams-forge"
+    },
+    {
+      "fileID": 10133110,
+      "isLocked": false,
+      "name": "FTB Ultimine (NeoForge)",
+      "projectID": 386134,
+      "required": true,
+      "slug": "ftb-ultimine-forge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-ultimine-forge"
+    },
+    {
+      "fileID": 10118842,
+      "isLocked": false,
+      "name": "FTB XMod Compat",
+      "projectID": 889915,
+      "required": true,
+      "slug": "ftb-xmod-compat",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-xmod-compat"
+    },
+    {
+      "fileID": 6003423,
+      "isLocked": false,
+      "name": "Fuel Goes Here",
+      "projectID": 659090,
+      "required": true,
+      "slug": "fuelgoeshere",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/fuelgoeshere"
+    },
+    {
+      "fileID": 8459097,
+      "isLocked": false,
+      "name": "Functional Storage",
+      "projectID": 556861,
+      "required": true,
+      "slug": "functional-storage",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/functional-storage"
+    },
+    {
+      "fileID": 10397252,
+      "isLocked": false,
+      "name": "Fusion (Connected Textures)",
+      "projectID": 854949,
+      "required": true,
+      "slug": "fusion-connected-textures",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/fusion-connected-textures"
+    },
+    {
+      "fileID": 9326327,
+      "isLocked": false,
+      "name": "Fzzy Config",
+      "projectID": 1005914,
+      "required": true,
+      "slug": "fzzy-config",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/fzzy-config"
+    },
+    {
+      "fileID": 6926284,
+      "isLocked": false,
+      "name": "Gateways to Eternity",
+      "projectID": 417802,
+      "required": true,
+      "slug": "gateways-to-eternity",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/gateways-to-eternity"
+    },
+    {
+      "fileID": 9939003,
+      "isLocked": false,
+      "name": "GeckoLib",
+      "projectID": 388172,
+      "required": true,
+      "slug": "geckolib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/geckolib"
+    },
+    {
+      "fileID": 8756430,
+      "isLocked": false,
+      "name": "Generator Galore",
+      "projectID": 691049,
+      "required": true,
+      "slug": "generatorgalore",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/generatorgalore"
+    },
+    {
+      "fileID": 6775278,
+      "isLocked": false,
+      "name": "Get It Together, Drops!",
+      "projectID": 411045,
+      "required": true,
+      "slug": "get-it-together-drops",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/get-it-together-drops"
+    },
+    {
+      "fileID": 9967397,
+      "isLocked": false,
+      "name": "Glassential Renewed",
+      "projectID": 945149,
+      "required": true,
+      "slug": "glassential-renewed",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/glassential-renewed"
+    },
+    {
+      "fileID": 5821676,
+      "isLocked": false,
+      "name": "Glodium",
+      "projectID": 957920,
+      "required": true,
+      "slug": "glodium",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/glodium"
+    },
+    {
+      "fileID": 6895172,
+      "isLocked": false,
+      "name": "Gravitational Modulating Additional Unit",
+      "projectID": 656136,
+      "required": true,
+      "slug": "gravitational-modulating-additional-unit",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/gravitational-modulating-additional-unit"
+    },
+    {
+      "fileID": 9366366,
+      "isLocked": false,
+      "name": "GuideME",
+      "projectID": 1173950,
+      "required": true,
+      "slug": "guideme",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/guideme"
+    },
+    {
+      "fileID": 6330030,
+      "isLocked": false,
+      "name": "Handcrafted",
+      "projectID": 538214,
+      "required": true,
+      "slug": "handcrafted",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/handcrafted"
+    },
+    {
+      "fileID": 5939448,
+      "isLocked": false,
+      "name": "Hardened Armadillos",
+      "projectID": 1001266,
+      "required": true,
+      "slug": "hardened-armadillos",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/hardened-armadillos"
+    },
+    {
+      "fileID": 5517177,
+      "isLocked": false,
+      "name": "Hey Berry! SHUT UP",
+      "projectID": 634227,
+      "required": true,
+      "slug": "heyberryshutup",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/heyberryshutup"
+    },
+    {
+      "fileID": 9712530,
+      "isLocked": false,
+      "name": "Hostile Neural Networks",
+      "projectID": 552574,
+      "required": true,
+      "slug": "hostile-neural-networks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/hostile-neural-networks"
+    },
+    {
+      "fileID": 8747159,
+      "isLocked": false,
+      "name": "I'm Fast",
+      "projectID": 1111501,
+      "required": true,
+      "slug": "im-fast",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/im-fast"
+    },
+    {
+      "fileID": 8147245,
+      "isLocked": true,
+      "name": "IceAndFire Community Edition",
+      "projectID": 1040076,
+      "required": true,
+      "slug": "iceandfire-ce",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/iceandfire-ce"
+    },
+    {
+      "fileID": 10170717,
+      "isLocked": false,
+      "name": "Iceberg [Neo/Forge]",
+      "projectID": 520110,
+      "required": true,
+      "slug": "iceberg",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/iceberg"
+    },
+    {
+      "fileID": 6561660,
+      "isLocked": false,
+      "name": "Illager Warship",
+      "projectID": 1091632,
+      "required": true,
+      "slug": "illager-warship",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/illager-warship"
+    },
+    {
+      "fileID": 9165518,
+      "isLocked": false,
+      "name": "ImmediatelyFast",
+      "projectID": 686911,
+      "required": true,
+      "slug": "immediatelyfast",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/immediatelyfast"
+    },
+    {
+      "fileID": 6131911,
+      "isLocked": false,
+      "name": "Immersive Energistics",
+      "projectID": 992377,
+      "required": true,
+      "slug": "immersive-energistics",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/immersive-energistics"
+    },
+    {
+      "fileID": 6733669,
+      "isLocked": false,
+      "name": "Immersive Engineering",
+      "projectID": 231951,
+      "required": true,
+      "slug": "immersive-engineering",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/immersive-engineering"
+    },
+    {
+      "fileID": 10380163,
+      "isLocked": false,
+      "name": "In Control!",
+      "projectID": 257356,
+      "required": true,
+      "slug": "in-control",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/in-control"
+    },
+    {
+      "fileID": 9917947,
+      "isLocked": false,
+      "name": "Industrial Foregoing",
+      "projectID": 266515,
+      "required": true,
+      "slug": "industrial-foregoing",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/industrial-foregoing"
+    },
+    {
+      "fileID": 7441306,
+      "isLocked": false,
+      "name": "Industrial Foregoing Souls",
+      "projectID": 904394,
+      "required": true,
+      "slug": "industrial-foregoing-souls",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/industrial-foregoing-souls"
+    },
+    {
+      "fileID": 10066388,
+      "isLocked": false,
+      "name": "Industrialization Overdrive",
+      "projectID": 1089065,
+      "required": true,
+      "slug": "industrialization-overdrive",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/industrialization-overdrive"
+    },
+    {
+      "fileID": 10361312,
+      "isLocked": false,
+      "name": "Integrated Crafting",
+      "projectID": 287357,
+      "required": true,
+      "slug": "integrated-crafting",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/integrated-crafting"
+    },
+    {
+      "fileID": 10380335,
+      "isLocked": false,
+      "name": "Integrated Dynamics",
+      "projectID": 236307,
+      "required": true,
+      "slug": "integrated-dynamics",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/integrated-dynamics"
+    },
+    {
+      "fileID": 9626997,
+      "isLocked": false,
+      "name": "Integrated Scripting",
+      "projectID": 889785,
+      "required": true,
+      "slug": "integrated-scripting",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/integrated-scripting"
+    },
+    {
+      "fileID": 10354560,
+      "isLocked": false,
+      "name": "Integrated Terminals",
+      "projectID": 295910,
+      "required": true,
+      "slug": "integrated-terminals",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/integrated-terminals"
+    },
+    {
+      "fileID": 10381807,
+      "isLocked": false,
+      "name": "Integrated Tunnels",
+      "projectID": 251389,
+      "required": true,
+      "slug": "integrated-tunnels",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/integrated-tunnels"
+    },
+    {
+      "fileID": 6845967,
+      "isLocked": false,
+      "name": "Interdimensional Wireless Transmitter",
+      "projectID": 452645,
+      "required": true,
+      "slug": "interdimensional-wireless-transmitter",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/interdimensional-wireless-transmitter"
+    },
+    {
+      "fileID": 9661447,
+      "isLocked": false,
+      "name": "Invasive Optimizations",
+      "projectID": 1528432,
+      "required": true,
+      "slug": "invasive-optimizations",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/invasive-optimizations"
+    },
+    {
+      "fileID": 9488021,
+      "isLocked": false,
+      "name": "Inventory Tweaks - ReFoxed",
+      "projectID": 976858,
+      "required": true,
+      "slug": "inventory-tweaks-refoxed",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/inventory-tweaks-refoxed"
+    },
+    {
+      "fileID": 10161064,
+      "isLocked": false,
+      "name": "Iris & Oculus Search",
+      "projectID": 1583035,
+      "required": true,
+      "slug": "iris-search",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/iris-search"
+    },
+    {
+      "fileID": 8242804,
+      "isLocked": false,
+      "name": "Iris Shaders",
+      "projectID": 455508,
+      "required": true,
+      "slug": "irisshaders",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/irisshaders"
+    },
+    {
+      "fileID": 7034259,
+      "isLocked": false,
+      "name": "Iron Furnaces",
+      "projectID": 237664,
+      "required": true,
+      "slug": "iron-furnaces",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/iron-furnaces"
+    },
+    {
+      "fileID": 10125849,
+      "isLocked": false,
+      "name": "Iron Jetpacks",
+      "projectID": 284497,
+      "required": true,
+      "slug": "iron-jetpacks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/iron-jetpacks"
+    },
+    {
+      "fileID": 8365016,
+      "isLocked": false,
+      "name": "Iron's Gems 'n Jewelry",
+      "projectID": 1101111,
+      "required": true,
+      "slug": "irons-jewelry",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/irons-jewelry"
+    },
+    {
+      "fileID": 10346678,
+      "isLocked": false,
+      "name": "Iron's Lib",
+      "projectID": 1492763,
+      "required": true,
+      "slug": "irons-lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/irons-lib"
+    },
+    {
+      "fileID": 10427295,
+      "isLocked": false,
+      "name": "Iron's Spells 'n Spellbooks",
+      "projectID": 855414,
+      "required": true,
+      "slug": "irons-spells-n-spellbooks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks"
+    },
+    {
+      "fileID": 10418109,
+      "isLocked": false,
+      "name": "Item Collectors",
+      "projectID": 395620,
+      "required": true,
+      "slug": "item-collectors",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/item-collectors"
+    },
+    {
+      "fileID": 10124526,
+      "isLocked": false,
+      "name": "Jade 🔍",
+      "projectID": 324717,
+      "required": true,
+      "slug": "jade",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/jade"
+    },
+    {
+      "fileID": 9533556,
+      "isLocked": false,
+      "name": "JEI Stuff",
+      "projectID": 978621,
+      "required": true,
+      "slug": "jei-stuff",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/jei-stuff"
+    },
+    {
+      "fileID": 9756409,
+      "isLocked": false,
+      "name": "Jonn's Trophies",
+      "projectID": 510170,
+      "required": true,
+      "slug": "jonns-trophies",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/jonns-trophies"
+    },
+    {
+      "fileID": 10140858,
+      "isLocked": false,
+      "name": "JourneyMap",
+      "projectID": 32274,
+      "required": true,
+      "slug": "journeymap",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/journeymap"
+    },
+    {
+      "fileID": 5439938,
+      "isLocked": false,
+      "name": "Jumpy Boats",
+      "projectID": 542110,
+      "required": true,
+      "slug": "jumpy-boats",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/jumpy-boats"
+    },
+    {
+      "fileID": 7738312,
+      "isLocked": false,
+      "name": "Jupiter",
+      "projectID": 1072905,
+      "required": true,
+      "slug": "jupiter",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/jupiter"
+    },
+    {
+      "fileID": 7463040,
+      "isLocked": false,
+      "name": "Just Dire Things",
+      "projectID": 1002348,
+      "required": true,
+      "slug": "just-dire-things",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/just-dire-things"
+    },
+    {
+      "fileID": 7768445,
+      "isLocked": false,
+      "name": "Just Enough Archaeology",
+      "projectID": 890755,
+      "required": true,
+      "slug": "just-enough-archaeology",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/just-enough-archaeology"
+    },
+    {
+      "fileID": 9037421,
+      "isLocked": false,
+      "name": "Just Enough Breeding (JEBr)",
+      "projectID": 899386,
+      "required": true,
+      "slug": "justenoughbreeding",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/justenoughbreeding"
+    },
+    {
+      "fileID": 9882346,
+      "isLocked": false,
+      "name": "Just Enough Items (JEI)",
+      "projectID": 238222,
+      "required": true,
+      "slug": "jei",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/jei"
+    },
+    {
+      "fileID": 9068212,
+      "isLocked": false,
+      "name": "Just Enough Mekanism Multiblocks",
+      "projectID": 898746,
+      "required": true,
+      "slug": "just-enough-mekanism-multiblocks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/just-enough-mekanism-multiblocks"
+    },
+    {
+      "fileID": 9325459,
+      "isLocked": false,
+      "name": "Just Zoom",
+      "projectID": 561885,
+      "required": true,
+      "slug": "just-zoom",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/just-zoom"
+    },
+    {
+      "fileID": 9425844,
+      "isLocked": false,
+      "name": "KeyBind Bundles",
+      "projectID": 1172594,
+      "required": true,
+      "slug": "keybind-bundles",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/keybind-bundles"
+    },
+    {
+      "fileID": 7733186,
+      "isLocked": false,
+      "name": "KeybindsPurger",
+      "projectID": 1099143,
+      "required": true,
+      "slug": "keybindspurger",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/keybindspurger"
+    },
+    {
+      "fileID": 5453385,
+      "isLocked": false,
+      "name": "Konkrete",
+      "projectID": 410295,
+      "required": true,
+      "slug": "konkrete",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/konkrete"
+    },
+    {
+      "fileID": 9641139,
+      "isLocked": false,
+      "name": "Kotlin for Forge",
+      "projectID": 351264,
+      "required": true,
+      "slug": "kotlin-for-forge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge"
+    },
+    {
+      "fileID": 9396059,
+      "isLocked": false,
+      "name": "KubeJS",
+      "projectID": 238086,
+      "required": true,
+      "slug": "kubejs",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/kubejs"
+    },
+    {
+      "fileID": 9360127,
+      "isLocked": false,
+      "name": "KubeJS Tweaks",
+      "projectID": 1306367,
+      "required": true,
+      "slug": "kubejs-tweaks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/kubejs-tweaks"
+    },
+    {
+      "fileID": 8931182,
+      "isLocked": false,
+      "name": "L_Ender 's Cataclysm",
+      "projectID": 551586,
+      "required": true,
+      "slug": "lendercataclysm",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/lendercataclysm"
+    },
+    {
+      "fileID": 9384577,
+      "isLocked": false,
+      "name": "Laser Bridges & Doors ",
+      "projectID": 776337,
+      "required": true,
+      "slug": "laser-bridges-doors",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/laser-bridges-doors"
+    },
+    {
+      "fileID": 5730007,
+      "isLocked": false,
+      "name": "LaserIO",
+      "projectID": 626839,
+      "required": true,
+      "slug": "laserio",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/laserio"
+    },
+    {
+      "fileID": 8345326,
+      "isLocked": false,
+      "name": "Lionfish API",
+      "projectID": 1001614,
+      "required": true,
+      "slug": "lionfish-api",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/lionfish-api"
+    },
+    {
+      "fileID": 9170709,
+      "isLocked": false,
+      "name": "Lithostitched",
+      "projectID": 936015,
+      "required": true,
+      "slug": "lithostitched",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/lithostitched"
+    },
+    {
+      "fileID": 9882878,
+      "isLocked": false,
+      "name": "Little Big Redstone",
+      "projectID": 1180560,
+      "required": true,
+      "slug": "little-big-redstone",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/little-big-redstone"
+    },
+    {
+      "fileID": 8769733,
+      "isLocked": false,
+      "name": "LivingThings",
+      "projectID": 397252,
+      "required": true,
+      "slug": "living-things",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/living-things"
+    },
+    {
+      "fileID": 7084444,
+      "isLocked": false,
+      "name": "Load My F***ing Tags",
+      "projectID": 656346,
+      "required": true,
+      "slug": "lmft",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/lmft"
+    },
+    {
+      "fileID": 9806879,
+      "isLocked": false,
+      "name": "Logistics Network",
+      "projectID": 1448257,
+      "required": true,
+      "slug": "logistics-network",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/logistics-network"
+    },
+    {
+      "fileID": 10428478,
+      "isLocked": false,
+      "name": "Lootr (Forge & NeoForge)",
+      "projectID": 361276,
+      "required": true,
+      "slug": "lootr",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/lootr"
+    },
+    {
+      "fileID": 6924618,
+      "isLocked": false,
+      "name": "Luminax",
+      "projectID": 1165932,
+      "required": true,
+      "slug": "luminax",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/luminax"
+    },
+    {
+      "fileID": 7627896,
+      "isLocked": false,
+      "name": "Macaw's Bridges",
+      "projectID": 351725,
+      "required": true,
+      "slug": "macaws-bridges",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/macaws-bridges"
+    },
+    {
+      "fileID": 7618651,
+      "isLocked": false,
+      "name": "Macaw's Doors",
+      "projectID": 378646,
+      "required": true,
+      "slug": "macaws-doors",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/macaws-doors"
+    },
+    {
+      "fileID": 7308338,
+      "isLocked": false,
+      "name": "Macaw's Fences and Walls",
+      "projectID": 453925,
+      "required": true,
+      "slug": "macaws-fences-and-walls",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/macaws-fences-and-walls"
+    },
+    {
+      "fileID": 7255584,
+      "isLocked": false,
+      "name": "Macaw's Furniture",
+      "projectID": 359540,
+      "required": true,
+      "slug": "macaws-furniture",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/macaws-furniture"
+    },
+    {
+      "fileID": 7304374,
+      "isLocked": false,
+      "name": "Macaw's Holidays",
+      "projectID": 930232,
+      "required": true,
+      "slug": "macaws-holidays",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/macaws-holidays"
+    },
+    {
+      "fileID": 7304075,
+      "isLocked": false,
+      "name": "Macaw's Lights and Lamps",
+      "projectID": 502372,
+      "required": true,
+      "slug": "macaws-lights-and-lamps",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/macaws-lights-and-lamps"
+    },
+    {
+      "fileID": 7029451,
+      "isLocked": false,
+      "name": "Macaw's Paths and Pavings",
+      "projectID": 629153,
+      "required": true,
+      "slug": "macaws-paths-and-pavings",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/macaws-paths-and-pavings"
+    },
+    {
+      "fileID": 6494399,
+      "isLocked": false,
+      "name": "Macaw's Roofs",
+      "projectID": 352039,
+      "required": true,
+      "slug": "macaws-roofs",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/macaws-roofs"
+    },
+    {
+      "fileID": 7317479,
+      "isLocked": false,
+      "name": "Macaw's Stairs",
+      "projectID": 1119394,
+      "required": true,
+      "slug": "macaws-stairs",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/macaws-stairs"
+    },
+    {
+      "fileID": 7256148,
+      "isLocked": false,
+      "name": "Macaw's Trapdoors",
+      "projectID": 400933,
+      "required": true,
+      "slug": "macaws-trapdoors",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/macaws-trapdoors"
+    },
+    {
+      "fileID": 7317672,
+      "isLocked": false,
+      "name": "Macaw's Windows",
+      "projectID": 363569,
+      "required": true,
+      "slug": "macaws-windows",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/macaws-windows"
+    },
+    {
+      "fileID": 9396719,
+      "isLocked": false,
+      "name": "Mahou Tsukai",
+      "projectID": 342543,
+      "required": true,
+      "slug": "mahou-tsukai",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mahou-tsukai"
+    },
+    {
+      "fileID": 9878238,
+      "isLocked": false,
+      "name": "MakeUp - Ultra Fast | Shaders",
+      "projectID": 431203,
+      "required": true,
+      "slug": "makeup-ultra-fast-shader",
+      "url": "https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader"
+    },
+    {
+      "fileID": 10290448,
+      "isLocked": false,
+      "name": "Mama's Herbs and Harvest",
+      "projectID": 1130473,
+      "required": true,
+      "slug": "mamas-herbs-and-harvest",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mamas-herbs-and-harvest"
+    },
+    {
+      "fileID": 10285725,
+      "isLocked": false,
+      "name": "Mama's Merrymaking - A Minecraft Christmas and Winter Holiday Mod",
+      "projectID": 430867,
+      "required": true,
+      "slug": "maidens-merry-making",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/maidens-merry-making"
+    },
+    {
+      "fileID": 9752889,
+      "isLocked": false,
+      "name": "McJtyLib",
+      "projectID": 233105,
+      "required": true,
+      "slug": "mcjtylib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mcjtylib"
+    },
+    {
+      "fileID": 9714170,
+      "isLocked": false,
+      "name": "ME Requester",
+      "projectID": 688367,
+      "required": true,
+      "slug": "merequester",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/merequester"
+    },
+    {
+      "fileID": 6956811,
+      "isLocked": false,
+      "name": "Measurements",
+      "projectID": 478559,
+      "required": true,
+      "slug": "measurements",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/measurements"
+    },
+    {
+      "fileID": 7952621,
+      "isLocked": false,
+      "name": "MEGA Cells",
+      "projectID": 622112,
+      "required": true,
+      "slug": "mega-cells",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mega-cells"
+    },
+    {
+      "fileID": 7904058,
+      "isLocked": false,
+      "name": "Mekanism",
+      "projectID": 268560,
+      "required": true,
+      "slug": "mekanism",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mekanism"
+    },
+    {
+      "fileID": 6071684,
+      "isLocked": false,
+      "name": "Mekanism Covers",
+      "projectID": 1119874,
+      "required": true,
+      "slug": "mekanism-covers",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mekanism-covers"
+    },
+    {
+      "fileID": 7904061,
+      "isLocked": false,
+      "name": "Mekanism Generators",
+      "projectID": 268566,
+      "required": true,
+      "slug": "mekanism-generators",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mekanism-generators"
+    },
+    {
+      "fileID": 7904062,
+      "isLocked": false,
+      "name": "Mekanism Tools",
+      "projectID": 268567,
+      "required": true,
+      "slug": "mekanism-tools",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mekanism-tools"
+    },
+    {
+      "fileID": 9393169,
+      "isLocked": false,
+      "name": "Mekanism:More Machine",
+      "projectID": 1275257,
+      "required": true,
+      "slug": "mekanism-more-machine",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mekanism-more-machine"
+    },
+    {
+      "fileID": 7511369,
+      "isLocked": false,
+      "name": "Mekanistic Routers",
+      "projectID": 1148201,
+      "required": true,
+      "slug": "mekanistic-routers",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mekanistic-routers"
+    },
+    {
+      "fileID": 5453382,
+      "isLocked": false,
+      "name": "Melody",
+      "projectID": 938643,
+      "required": true,
+      "slug": "melody",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/melody"
+    },
+    {
+      "fileID": 7934534,
+      "isLocked": false,
+      "name": "Memory Settings",
+      "projectID": 526901,
+      "required": true,
+      "slug": "memory-settings",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/memory-settings"
+    },
+    {
+      "fileID": 10171327,
+      "isLocked": false,
+      "name": "MES - Moog's End Structures",
+      "projectID": 892382,
+      "required": true,
+      "slug": "moogs-end-structures",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/moogs-end-structures"
+    },
+    {
+      "fileID": 10413293,
+      "isLocked": false,
+      "name": "MezzConfig",
+      "projectID": 1689768,
+      "required": true,
+      "slug": "mezzconfig",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mezzconfig"
+    },
+    {
+      "fileID": 10369528,
+      "isLocked": false,
+      "name": "MineColonies",
+      "projectID": 245506,
+      "required": true,
+      "slug": "minecolonies",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/minecolonies"
+    },
+    {
+      "fileID": 8860674,
+      "isLocked": false,
+      "name": "Mining Gadgets",
+      "projectID": 351748,
+      "required": true,
+      "slug": "mining-gadgets",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mining-gadgets"
+    },
+    {
+      "fileID": 8903254,
+      "isLocked": false,
+      "name": "MmmMmmMmmMmm (Target Dummy)",
+      "projectID": 225738,
+      "required": true,
+      "slug": "mmmmmmmmmmmm",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mmmmmmmmmmmm"
+    },
+    {
+      "fileID": 10217180,
+      "isLocked": false,
+      "name": "MNS - Moog's Nether Structures",
+      "projectID": 967466,
+      "required": true,
+      "slug": "mns-moogs-nether-structures",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mns-moogs-nether-structures"
+    },
+    {
+      "fileID": 6857966,
+      "isLocked": false,
+      "name": "Mo' Structures (NeoForge/Fabric)",
+      "projectID": 378266,
+      "required": true,
+      "slug": "mo-structures",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mo-structures"
+    },
+    {
+      "fileID": 6804869,
+      "isLocked": false,
+      "name": "Mob Grinding Utils",
+      "projectID": 254241,
+      "required": true,
+      "slug": "mob-grinding-utils",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mob-grinding-utils"
+    },
+    {
+      "fileID": 5591286,
+      "isLocked": false,
+      "name": "Model Gap Fix",
+      "projectID": 676136,
+      "required": true,
+      "slug": "model-gap-fix",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/model-gap-fix"
+    },
+    {
+      "fileID": 6787236,
+      "isLocked": false,
+      "name": "Modern Dynamics",
+      "projectID": 552758,
+      "required": true,
+      "slug": "modern-dynamics",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/modern-dynamics"
+    },
+    {
+      "fileID": 9878258,
+      "isLocked": false,
+      "name": "Modern Industrialization",
+      "projectID": 405388,
+      "required": true,
+      "slug": "modern-industrialization",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/modern-industrialization"
+    },
+    {
+      "fileID": 9861439,
+      "isLocked": false,
+      "name": "ModernFix",
+      "projectID": 790626,
+      "required": true,
+      "slug": "modernfix",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/modernfix"
+    },
+    {
+      "fileID": 10412313,
+      "isLocked": false,
+      "name": "Modonomicon",
+      "projectID": 538392,
+      "required": true,
+      "slug": "modonomicon",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/modonomicon"
+    },
+    {
+      "fileID": 8705124,
+      "isLocked": false,
+      "name": "Modular Bees",
+      "projectID": 1350380,
+      "required": true,
+      "slug": "modular-bees",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/modular-bees"
+    },
+    {
+      "fileID": 8512536,
+      "isLocked": false,
+      "name": "Modular Force Field Systems (MFFS)",
+      "projectID": 238546,
+      "required": true,
+      "slug": "mffs",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mffs"
+    },
+    {
+      "fileID": 9119568,
+      "isLocked": false,
+      "name": "Modular Routers",
+      "projectID": 250294,
+      "required": true,
+      "slug": "modular-routers",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/modular-routers"
+    },
+    {
+      "fileID": 9050710,
+      "isLocked": false,
+      "name": "MonoLib",
+      "projectID": 968432,
+      "required": true,
+      "slug": "monolib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/monolib"
+    },
+    {
+      "fileID": 10171678,
+      "isLocked": false,
+      "name": "Moog's Structure Lib (moogs_structures)",
+      "projectID": 1337167,
+      "required": true,
+      "slug": "moogs-structure-lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/moogs-structure-lib"
+    },
+    {
+      "fileID": 10270295,
+      "isLocked": false,
+      "name": "Moonlight Lib",
+      "projectID": 499980,
+      "required": true,
+      "slug": "selene",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/selene"
+    },
+    {
+      "fileID": 5746086,
+      "isLocked": false,
+      "name": "More Dragon Eggs",
+      "projectID": 358700,
+      "required": true,
+      "slug": "more-dragon-eggs",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/more-dragon-eggs"
+    },
+    {
+      "fileID": 6288756,
+      "isLocked": false,
+      "name": "More Industrial Foregoing Addons (MIFA)",
+      "projectID": 1086142,
+      "required": true,
+      "slug": "mifa",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mifa"
+    },
+    {
+      "fileID": 6981252,
+      "isLocked": false,
+      "name": "More Overlays Updated",
+      "projectID": 391382,
+      "required": true,
+      "slug": "more-overlays-updated",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/more-overlays-updated"
+    },
+    {
+      "fileID": 5763286,
+      "isLocked": false,
+      "name": "More Red",
+      "projectID": 387638,
+      "required": true,
+      "slug": "more-red",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/more-red"
+    },
+    {
+      "fileID": 6165477,
+      "isLocked": false,
+      "name": "More Red x CC:Tweaked Compat",
+      "projectID": 867286,
+      "required": true,
+      "slug": "more-red-x-cc-tweaked-compat",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/more-red-x-cc-tweaked-compat"
+    },
+    {
+      "fileID": 5637846,
+      "isLocked": false,
+      "name": "Mouse Tweaks",
+      "projectID": 60089,
+      "required": true,
+      "slug": "mouse-tweaks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks"
+    },
+    {
+      "fileID": 7473565,
+      "isLocked": false,
+      "name": "MrCrayfish's Furniture Mod: Refurbished",
+      "projectID": 897116,
+      "required": true,
+      "slug": "refurbished-furniture",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/refurbished-furniture"
+    },
+    {
+      "fileID": 10171328,
+      "isLocked": false,
+      "name": "MSS - Moog's Soaring Structures",
+      "projectID": 1040210,
+      "required": true,
+      "slug": "mss-moogs-soaring-structures",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mss-moogs-soaring-structures"
+    },
+    {
+      "fileID": 7097877,
+      "isLocked": false,
+      "name": "Multi-Piston",
+      "projectID": 303278,
+      "required": true,
+      "slug": "multi-piston",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/multi-piston"
+    },
+    {
+      "fileID": 10171333,
+      "isLocked": false,
+      "name": "MVS - Moog's Voyager Structures",
+      "projectID": 656977,
+      "required": true,
+      "slug": "moogs-voyager-structures",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/moogs-voyager-structures"
+    },
+    {
+      "fileID": 10129656,
+      "isLocked": false,
+      "name": "Mystical Agradditions",
+      "projectID": 256247,
+      "required": true,
+      "slug": "mystical-agradditions",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mystical-agradditions"
+    },
+    {
+      "fileID": 10120346,
+      "isLocked": false,
+      "name": "Mystical Agriculture",
+      "projectID": 246640,
+      "required": true,
+      "slug": "mystical-agriculture",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mystical-agriculture"
+    },
+    {
+      "fileID": 7666340,
+      "isLocked": false,
+      "name": "Mystical Customization",
+      "projectID": 280441,
+      "required": true,
+      "slug": "mystical-customization",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/mystical-customization"
+    },
+    {
+      "fileID": 8809415,
+      "isLocked": false,
+      "name": "Nature's Aura",
+      "projectID": 306626,
+      "required": true,
+      "slug": "natures-aura",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/natures-aura"
+    },
+    {
+      "fileID": 7892954,
+      "isLocked": false,
+      "name": "Nature's Compass",
+      "projectID": 252848,
+      "required": true,
+      "slug": "natures-compass",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/natures-compass"
+    },
+    {
+      "fileID": 10431878,
+      "isLocked": false,
+      "name": "Neo Vitae",
+      "projectID": 1404763,
+      "required": true,
+      "slug": "neovitae",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/neovitae"
+    },
+    {
+      "fileID": 9273135,
+      "isLocked": false,
+      "name": "Neo Vitae: BloodBorn",
+      "projectID": 1757067,
+      "required": true,
+      "slug": "neo-vitae-bloodborn",
+      "url": "https://www.curseforge.com/minecraft/texture-packs/neo-vitae-bloodborn"
+    },
+    {
+      "fileID": 7069504,
+      "isLocked": false,
+      "name": "NeoAuth",
+      "projectID": 1140741,
+      "required": true,
+      "slug": "neoauth",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/neoauth"
+    },
+    {
+      "fileID": 7445277,
+      "isLocked": false,
+      "name": "Nether Trials & Chambers",
+      "projectID": 1414295,
+      "required": true,
+      "slug": "hellish-trials",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/hellish-trials"
+    },
+    {
+      "fileID": 5623547,
+      "isLocked": false,
+      "name": "NetherPortalFix",
+      "projectID": 241160,
+      "required": true,
+      "slug": "netherportalfix",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/netherportalfix"
+    },
+    {
+      "fileID": 5812197,
+      "isLocked": false,
+      "name": "No Villager Death Messages",
+      "projectID": 451682,
+      "required": true,
+      "slug": "no-villager-death-messages",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/no-villager-death-messages"
+    },
+    {
+      "fileID": 10158121,
+      "isLocked": false,
+      "name": "Not Enough Animations",
+      "projectID": 433760,
+      "required": true,
+      "slug": "not-enough-animations",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/not-enough-animations"
+    },
+    {
+      "fileID": 9812830,
+      "isLocked": false,
+      "name": "Not Enough Glyphs",
+      "projectID": 1023517,
+      "required": true,
+      "slug": "not-enough-glyphs",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/not-enough-glyphs"
+    },
+    {
+      "fileID": 7078265,
+      "isLocked": false,
+      "name": "Nullscape",
+      "projectID": 570354,
+      "required": true,
+      "slug": "nullscape",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/nullscape"
+    },
+    {
+      "fileID": 6697124,
+      "isLocked": false,
+      "name": "Observable",
+      "projectID": 509575,
+      "required": true,
+      "slug": "observable",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/observable"
+    },
+    {
+      "fileID": 8726128,
+      "isLocked": false,
+      "name": "ObserverLib",
+      "projectID": 316833,
+      "required": true,
+      "slug": "observerlib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/observerlib"
+    },
+    {
+      "fileID": 10080419,
+      "isLocked": false,
+      "name": "Occultism",
+      "projectID": 361026,
+      "required": true,
+      "slug": "occultism",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/occultism"
+    },
+    {
+      "fileID": 7472859,
+      "isLocked": false,
+      "name": "Occultism KubeJS",
+      "projectID": 525693,
+      "required": true,
+      "slug": "occultism-kubejs",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/occultism-kubejs"
+    },
+    {
+      "fileID": 9839882,
+      "isLocked": false,
+      "name": "Oh The Biomes We've Gone",
+      "projectID": 1070751,
+      "required": true,
+      "slug": "oh-the-biomes-weve-gone",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/oh-the-biomes-weve-gone"
+    },
+    {
+      "fileID": 9467823,
+      "isLocked": false,
+      "name": "Oh The Trees You'll Grow",
+      "projectID": 962544,
+      "required": true,
+      "slug": "oh-the-trees-youll-grow",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/oh-the-trees-youll-grow"
+    },
+    {
+      "fileID": 6857924,
+      "isLocked": false,
+      "name": "Omega Config",
+      "projectID": 558000,
+      "required": true,
+      "slug": "omega-config",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/omega-config"
+    },
+    {
+      "fileID": 6546293,
+      "isLocked": false,
+      "name": "Open Loader",
+      "projectID": 354339,
+      "required": true,
+      "slug": "open-loader",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/open-loader"
+    },
+    {
+      "fileID": 6199696,
+      "isLocked": false,
+      "name": "OpenBlocks Elevator",
+      "projectID": 250832,
+      "required": true,
+      "slug": "openblocks-elevator",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/openblocks-elevator"
+    },
+    {
+      "fileID": 9506889,
+      "isLocked": false,
+      "name": "Oracle Index",
+      "projectID": 1206582,
+      "required": true,
+      "slug": "oracle-index",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/oracle-index"
+    },
+    {
+      "fileID": 9872030,
+      "isLocked": false,
+      "name": "Oritech",
+      "projectID": 1030830,
+      "required": true,
+      "slug": "oritech",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/oritech"
+    },
+    {
+      "fileID": 5537850,
+      "isLocked": false,
+      "name": "Overloaded Armor Bar",
+      "projectID": 314002,
+      "required": true,
+      "slug": "overloaded-armor-bar",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/overloaded-armor-bar"
+    },
+    {
+      "fileID": 9215303,
+      "isLocked": false,
+      "name": "oωo (owo-lib)",
+      "projectID": 532610,
+      "required": true,
+      "slug": "owo-lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/owo-lib"
+    },
+    {
+      "fileID": 8064883,
+      "isLocked": false,
+      "name": "Pam's HarvestCraft 2 - Crops",
+      "projectID": 361385,
+      "required": true,
+      "slug": "pams-harvestcraft-2-crops",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/pams-harvestcraft-2-crops"
+    },
+    {
+      "fileID": 6919485,
+      "isLocked": false,
+      "name": "Pam's HarvestCraft 2 - Food Core",
+      "projectID": 372534,
+      "required": true,
+      "slug": "pams-harvestcraft-2-food-core",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/pams-harvestcraft-2-food-core"
+    },
+    {
+      "fileID": 6221521,
+      "isLocked": false,
+      "name": "Pam's HarvestCraft 2 - Food Extended",
+      "projectID": 402231,
+      "required": true,
+      "slug": "pams-harvestcraft-2-food-extended",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/pams-harvestcraft-2-food-extended"
+    },
+    {
+      "fileID": 7847533,
+      "isLocked": false,
+      "name": "Pam's HarvestCraft 2 - Trees",
+      "projectID": 365460,
+      "required": true,
+      "slug": "pams-harvestcraft-2-trees",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/pams-harvestcraft-2-trees"
+    },
+    {
+      "fileID": 7730942,
+      "isLocked": false,
+      "name": "Patchouli",
+      "projectID": 306770,
+      "required": true,
+      "slug": "patchouli",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/patchouli"
+    },
+    {
+      "fileID": 8351631,
+      "isLocked": false,
+      "name": "Pipez",
+      "projectID": 443900,
+      "required": true,
+      "slug": "pipez",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/pipez"
+    },
+    {
+      "fileID": 9153039,
+      "isLocked": false,
+      "name": "Placebo",
+      "projectID": 283644,
+      "required": true,
+      "slug": "placebo",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/placebo"
+    },
+    {
+      "fileID": 7389814,
+      "isLocked": false,
+      "name": "playerAnimator",
+      "projectID": 658587,
+      "required": true,
+      "slug": "playeranimator",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/playeranimator"
+    },
+    {
+      "fileID": 9363728,
+      "isLocked": false,
+      "name": "PneumaticCraft: Repressurized",
+      "projectID": 281849,
+      "required": true,
+      "slug": "pneumaticcraft-repressurized",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/pneumaticcraft-repressurized"
+    },
+    {
+      "fileID": 6834323,
+      "isLocked": false,
+      "name": "Pocket Storage",
+      "projectID": 367734,
+      "required": true,
+      "slug": "pocket-storage",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/pocket-storage"
+    },
+    {
+      "fileID": 7140477,
+      "isLocked": false,
+      "name": "PolyLib",
+      "projectID": 576589,
+      "required": true,
+      "slug": "polylib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/polylib"
+    },
+    {
+      "fileID": 7436813,
+      "isLocked": false,
+      "name": "Ponder for KubeJS",
+      "projectID": 622888,
+      "required": true,
+      "slug": "ponder-kjs",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ponder-kjs"
+    },
+    {
+      "fileID": 7703983,
+      "isLocked": false,
+      "name": "Potions Master",
+      "projectID": 356801,
+      "required": true,
+      "slug": "potionsmaster",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/potionsmaster"
+    },
+    {
+      "fileID": 8011715,
+      "isLocked": false,
+      "name": "Powah! (Rearchitected)",
+      "projectID": 633483,
+      "required": true,
+      "slug": "powah-rearchitected",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/powah-rearchitected"
+    },
+    {
+      "fileID": 6961457,
+      "isLocked": false,
+      "name": "Prickle",
+      "projectID": 1023259,
+      "required": true,
+      "slug": "prickle",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/prickle"
+    },
+    {
+      "fileID": 6372979,
+      "isLocked": false,
+      "name": "Prism [Neo/Forge]",
+      "projectID": 638111,
+      "required": true,
+      "slug": "prism-lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/prism-lib"
+    },
+    {
+      "fileID": 8987967,
+      "isLocked": false,
+      "name": "Productive Bees",
+      "projectID": 377897,
+      "required": true,
+      "slug": "productivebees",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/productivebees"
+    },
+    {
+      "fileID": 8558526,
+      "isLocked": false,
+      "name": "Productive Metalworks",
+      "projectID": 1184570,
+      "required": true,
+      "slug": "productive-metalworks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/productive-metalworks"
+    },
+    {
+      "fileID": 8841208,
+      "isLocked": false,
+      "name": "Productive Trees",
+      "projectID": 867074,
+      "required": true,
+      "slug": "productivetrees",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/productivetrees"
+    },
+    {
+      "fileID": 7589396,
+      "isLocked": false,
+      "name": "Pylons",
+      "projectID": 518211,
+      "required": true,
+      "slug": "pylons",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/pylons"
+    },
+    {
+      "fileID": 8677486,
+      "isLocked": false,
+      "name": "Quests Lang Splitter",
+      "projectID": 1326856,
+      "required": true,
+      "slug": "ftb-quests-lang-splitter",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-quests-lang-splitter"
+    },
+    {
+      "fileID": 10306477,
+      "isLocked": false,
+      "name": "Railcraft Reborn",
+      "projectID": 901491,
+      "required": true,
+      "slug": "railcraft-reborn",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/railcraft-reborn"
+    },
+    {
+      "fileID": 5508029,
+      "isLocked": false,
+      "name": "Ranged Pumps",
+      "projectID": 247496,
+      "required": true,
+      "slug": "ranged-pumps",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/ranged-pumps"
+    },
+    {
+      "fileID": 8781643,
+      "isLocked": false,
+      "name": "Rebind Narrator",
+      "projectID": 296996,
+      "required": true,
+      "slug": "rebind-narrator",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rebind-narrator"
+    },
+    {
+      "fileID": 10295998,
+      "isLocked": false,
+      "name": "Rechiseled",
+      "projectID": 558998,
+      "required": true,
+      "slug": "rechiseled",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rechiseled"
+    },
+    {
+      "fileID": 7524185,
+      "isLocked": false,
+      "name": "Rechiseled: Chipped",
+      "projectID": 1007578,
+      "required": true,
+      "slug": "rechiseled-chipped",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rechiseled-chipped"
+    },
+    {
+      "fileID": 8302843,
+      "isLocked": false,
+      "name": "Rechiseled: Create",
+      "projectID": 888624,
+      "required": true,
+      "slug": "rechiseled-create",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rechiseled-create"
+    },
+    {
+      "fileID": 6102752,
+      "isLocked": false,
+      "name": "Redstone Pen",
+      "projectID": 461710,
+      "required": true,
+      "slug": "redstone-pen",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/redstone-pen"
+    },
+    {
+      "fileID": 9717237,
+      "isLocked": false,
+      "name": "Refined Fluid Substitution",
+      "projectID": 1654826,
+      "required": true,
+      "slug": "refined-fluid-substitution",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/refined-fluid-substitution"
+    },
+    {
+      "fileID": 8211701,
+      "isLocked": false,
+      "name": "Refined Storage",
+      "projectID": 243076,
+      "required": true,
+      "slug": "refined-storage",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/refined-storage"
+    },
+    {
+      "fileID": 6360514,
+      "isLocked": false,
+      "name": "Refined Storage - Curios Integration",
+      "projectID": 1230729,
+      "required": true,
+      "slug": "refined-storage-curios-integration",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/refined-storage-curios-integration"
+    },
+    {
+      "fileID": 6359014,
+      "isLocked": false,
+      "name": "Refined Storage - JEI Integration",
+      "projectID": 1230497,
+      "required": true,
+      "slug": "refined-storage-jei-integration",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/refined-storage-jei-integration"
+    },
+    {
+      "fileID": 9173187,
+      "isLocked": false,
+      "name": "Refined Storage - Mekanism Integration",
+      "projectID": 1230504,
+      "required": true,
+      "slug": "refined-storage-mekanism-integration",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/refined-storage-mekanism-integration"
+    },
+    {
+      "fileID": 8103101,
+      "isLocked": false,
+      "name": "Refined Storage - Quartz Arsenal",
+      "projectID": 1230483,
+      "required": true,
+      "slug": "refined-storage-quartz-arsenal",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/refined-storage-quartz-arsenal"
+    },
+    {
+      "fileID": 8121752,
+      "isLocked": false,
+      "name": "Refined Types",
+      "projectID": 1327983,
+      "required": true,
+      "slug": "refined-types",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/refined-types"
+    },
+    {
+      "fileID": 9164449,
+      "isLocked": false,
+      "name": "Refined Wireless Upgrades",
+      "projectID": 897173,
+      "required": true,
+      "slug": "refined-wireless-upgrades",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/refined-wireless-upgrades"
+    },
+    {
+      "fileID": 7492526,
+      "isLocked": true,
+      "name": "Regions Unexplored",
+      "projectID": 659110,
+      "required": true,
+      "slug": "regions-unexplored",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/regions-unexplored"
+    },
+    {
+      "fileID": 10309306,
+      "isLocked": false,
+      "name": "Relics",
+      "projectID": 445274,
+      "required": true,
+      "slug": "relics-mod",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/relics-mod"
+    },
+    {
+      "fileID": 9806968,
+      "isLocked": false,
+      "name": "Reliquary Reincarnations",
+      "projectID": 241319,
+      "required": true,
+      "slug": "reliquary-reincarnations",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/reliquary-reincarnations"
+    },
+    {
+      "fileID": 9961632,
+      "isLocked": false,
+      "name": "Reliquified Artifacts",
+      "projectID": 1100379,
+      "required": true,
+      "slug": "reliquified-artifacts",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/reliquified-artifacts"
+    },
+    {
+      "fileID": 8020541,
+      "isLocked": false,
+      "name": "Repeatable Trial Vaults",
+      "projectID": 1070541,
+      "required": true,
+      "slug": "repeatable-trial-vaults",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/repeatable-trial-vaults"
+    },
+    {
+      "fileID": 8688394,
+      "isLocked": false,
+      "name": "Repurposed Structures (Neoforge/Forge)",
+      "projectID": 368293,
+      "required": true,
+      "slug": "repurposed-structures",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/repurposed-structures"
+    },
+    {
+      "fileID": 6467772,
+      "isLocked": false,
+      "name": "Resourceful Config",
+      "projectID": 714059,
+      "required": true,
+      "slug": "resourceful-config",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/resourceful-config"
+    },
+    {
+      "fileID": 5973188,
+      "isLocked": false,
+      "name": "Resourceful Lib",
+      "projectID": 570073,
+      "required": true,
+      "slug": "resourceful-lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/resourceful-lib"
+    },
+    {
+      "fileID": 6009445,
+      "isLocked": false,
+      "name": "Restrictions",
+      "projectID": 282805,
+      "required": true,
+      "slug": "restrictions",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/restrictions"
+    },
+    {
+      "fileID": 10108428,
+      "isLocked": false,
+      "name": "RFTools Base",
+      "projectID": 326041,
+      "required": true,
+      "slug": "rftools-base",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rftools-base"
+    },
+    {
+      "fileID": 9969308,
+      "isLocked": false,
+      "name": "RFTools Builder",
+      "projectID": 347706,
+      "required": true,
+      "slug": "rftools-builder",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rftools-builder"
+    },
+    {
+      "fileID": 9769023,
+      "isLocked": false,
+      "name": "RFTools Power",
+      "projectID": 290209,
+      "required": true,
+      "slug": "rftools-power",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rftools-power"
+    },
+    {
+      "fileID": 9753919,
+      "isLocked": false,
+      "name": "RFTools Storage",
+      "projectID": 350006,
+      "required": true,
+      "slug": "rftools-storage",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rftools-storage"
+    },
+    {
+      "fileID": 10009785,
+      "isLocked": false,
+      "name": "RFTools Utility",
+      "projectID": 342466,
+      "required": true,
+      "slug": "rftools-utility",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rftools-utility"
+    },
+    {
+      "fileID": 8463898,
+      "isLocked": false,
+      "name": "Rhino",
+      "projectID": 416294,
+      "required": true,
+      "slug": "rhino",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/rhino"
+    },
+    {
+      "fileID": 8860609,
+      "isLocked": false,
+      "name": "Roots Classic",
+      "projectID": 295780,
+      "required": true,
+      "slug": "roots-classic",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/roots-classic"
+    },
+    {
+      "fileID": 9782035,
+      "isLocked": false,
+      "name": "Sawmill",
+      "projectID": 964817,
+      "required": true,
+      "slug": "sawmill",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sawmill"
+    },
+    {
+      "fileID": 6737240,
+      "isLocked": false,
+      "name": "Scalable Cat's Force",
+      "projectID": 320926,
+      "required": true,
+      "slug": "scalable-cats-force",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/scalable-cats-force"
+    },
+    {
+      "fileID": 5831692,
+      "isLocked": false,
+      "name": "Searchables",
+      "projectID": 858542,
+      "required": true,
+      "slug": "searchables",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/searchables"
+    },
+    {
+      "fileID": 8336498,
+      "isLocked": false,
+      "name": "Security Craft",
+      "projectID": 64760,
+      "required": true,
+      "slug": "security-craft",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/security-craft"
+    },
+    {
+      "fileID": 9809320,
+      "isLocked": false,
+      "name": "ShatterLib | OctoLib",
+      "projectID": 916747,
+      "required": true,
+      "slug": "shatterbyte-lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/shatterbyte-lib"
+    },
+    {
+      "fileID": 8262268,
+      "isLocked": false,
+      "name": "Shiny! Mobs",
+      "projectID": 552172,
+      "required": true,
+      "slug": "shiny",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/shiny"
+    },
+    {
+      "fileID": 6194054,
+      "isLocked": false,
+      "name": "Shrink.",
+      "projectID": 426386,
+      "required": true,
+      "slug": "shrink_",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/shrink_"
+    },
+    {
+      "fileID": 10371407,
+      "isLocked": false,
+      "name": "Silent Gear",
+      "projectID": 297039,
+      "required": true,
+      "slug": "silent-gear",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/silent-gear"
+    },
+    {
+      "fileID": 7897500,
+      "isLocked": false,
+      "name": "Silent Gear Metalworks",
+      "projectID": 1199188,
+      "required": true,
+      "slug": "silent-gear-metalworks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/silent-gear-metalworks"
+    },
+    {
+      "fileID": 7935618,
+      "isLocked": false,
+      "name": "Silent Lib (silentlib)",
+      "projectID": 242998,
+      "required": true,
+      "slug": "silent-lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/silent-lib"
+    },
+    {
+      "fileID": 7512691,
+      "isLocked": false,
+      "name": "Silent's Gems",
+      "projectID": 220311,
+      "required": true,
+      "slug": "silents-gems",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/silents-gems"
+    },
+    {
+      "fileID": 7965880,
+      "isLocked": false,
+      "name": "Simple Backups",
+      "projectID": 583228,
+      "required": true,
+      "slug": "simple-backups",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/simple-backups"
+    },
+    {
+      "fileID": 10328379,
+      "isLocked": false,
+      "name": "Simple Magnets",
+      "projectID": 394140,
+      "required": true,
+      "slug": "simple-magnets",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/simple-magnets"
+    },
+    {
+      "fileID": 7436830,
+      "isLocked": false,
+      "name": "Simple Weather",
+      "projectID": 983390,
+      "required": true,
+      "slug": "simple-weather",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/simple-weather"
+    },
+    {
+      "fileID": 6219029,
+      "isLocked": false,
+      "name": "Simply Light",
+      "projectID": 300331,
+      "required": true,
+      "slug": "simply-light",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/simply-light"
+    },
+    {
+      "fileID": 7055149,
+      "isLocked": false,
+      "name": "SmartBrainLib (Forge/Fabric/Quilt)",
+      "projectID": 661293,
+      "required": true,
+      "slug": "smartbrainlib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/smartbrainlib"
+    },
+    {
+      "fileID": 7452053,
+      "isLocked": false,
+      "name": "Smithing Template Viewer for JEI/EMI",
+      "projectID": 1133580,
+      "required": true,
+      "slug": "smithing-template-viewer",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/smithing-template-viewer"
+    },
+    {
+      "fileID": 8756580,
+      "isLocked": true,
+      "name": "Sodium",
+      "projectID": 394468,
+      "required": true,
+      "slug": "sodium",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sodium"
+    },
+    {
+      "fileID": 9324102,
+      "isLocked": true,
+      "name": "Sodium Extra",
+      "projectID": 447673,
+      "required": true,
+      "slug": "sodium-extra",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sodium-extra"
+    },
+    {
+      "fileID": 10219337,
+      "isLocked": false,
+      "name": "Sophisticated Backpacks",
+      "projectID": 422301,
+      "required": true,
+      "slug": "sophisticated-backpacks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks"
+    },
+    {
+      "fileID": 9151543,
+      "isLocked": false,
+      "name": "Sophisticated Backpacks Create Integration",
+      "projectID": 1238567,
+      "required": true,
+      "slug": "sophisticated-backpacks-create-integration",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks-create-integration"
+    },
+    {
+      "fileID": 10407985,
+      "isLocked": false,
+      "name": "Sophisticated Core",
+      "projectID": 618298,
+      "required": true,
+      "slug": "sophisticated-core",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-core"
+    },
+    {
+      "fileID": 10407987,
+      "isLocked": false,
+      "name": "Sophisticated Storage",
+      "projectID": 619320,
+      "required": true,
+      "slug": "sophisticated-storage",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage"
+    },
+    {
+      "fileID": 9895343,
+      "isLocked": false,
+      "name": "Sophisticated Storage Create Integration",
+      "projectID": 1226755,
+      "required": true,
+      "slug": "sophisticated-storage-create-integration",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage-create-integration"
+    },
+    {
+      "fileID": 10196808,
+      "isLocked": false,
+      "name": "Sophisticated Storage in Motion",
+      "projectID": 1166930,
+      "required": true,
+      "slug": "sophisticated-storage-in-motion",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage-in-motion"
+    },
+    {
+      "fileID": 8333758,
+      "isLocked": false,
+      "name": "Soulplied Energistics",
+      "projectID": 1143614,
+      "required": true,
+      "slug": "soulplied-energistics",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/soulplied-energistics"
+    },
+    {
+      "fileID": 6225208,
+      "isLocked": false,
+      "name": "spark",
+      "projectID": 361579,
+      "required": true,
+      "slug": "spark",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/spark"
+    },
+    {
+      "fileID": 7374098,
+      "isLocked": false,
+      "name": "Spice of Life: Carrot Edition",
+      "projectID": 277616,
+      "required": true,
+      "slug": "spice-of-life-carrot-edition",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/spice-of-life-carrot-edition"
+    },
+    {
+      "fileID": 8964554,
+      "isLocked": false,
+      "name": "StarbuncleMania",
+      "projectID": 746215,
+      "required": true,
+      "slug": "starbunclemania",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/starbunclemania"
+    },
+    {
+      "fileID": 9875221,
+      "isLocked": false,
+      "name": "Step Crafter",
+      "projectID": 1398054,
+      "required": true,
+      "slug": "step-crafter",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/step-crafter"
+    },
+    {
+      "fileID": 8908145,
+      "isLocked": false,
+      "name": "Storage Delight (Forge & Neoforge)",
+      "projectID": 979761,
+      "required": true,
+      "slug": "storage-delight-forge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/storage-delight-forge"
+    },
+    {
+      "fileID": 8396883,
+      "isLocked": false,
+      "name": "Structory",
+      "projectID": 636540,
+      "required": true,
+      "slug": "structory",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/structory"
+    },
+    {
+      "fileID": 7842394,
+      "isLocked": true,
+      "name": "Structory: Towers",
+      "projectID": 783522,
+      "required": true,
+      "slug": "structory-towers",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/structory-towers"
+    },
+    {
+      "fileID": 9930148,
+      "isLocked": false,
+      "name": "StructureOverlapless",
+      "projectID": 1451998,
+      "required": true,
+      "slug": "structureoverlapless",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/structureoverlapless"
+    },
+    {
+      "fileID": 9680037,
+      "isLocked": false,
+      "name": "Structurize",
+      "projectID": 298744,
+      "required": true,
+      "slug": "structurize",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/structurize"
+    },
+    {
+      "fileID": 9447179,
+      "isLocked": false,
+      "name": "Stylecolonies",
+      "projectID": 827507,
+      "required": true,
+      "slug": "stylecolonies",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/stylecolonies"
+    },
+    {
+      "fileID": 8370241,
+      "isLocked": false,
+      "name": "Super Factory Manager ( SFM )",
+      "projectID": 306935,
+      "required": true,
+      "slug": "super-factory-manager",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/super-factory-manager"
+    },
+    {
+      "fileID": 5546996,
+      "isLocked": false,
+      "name": "SuperMartijn642's Config Lib",
+      "projectID": 438332,
+      "required": true,
+      "slug": "supermartijn642s-config-lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib"
+    },
+    {
+      "fileID": 10414239,
+      "isLocked": false,
+      "name": "SuperMartijn642's Core Lib",
+      "projectID": 454372,
+      "required": true,
+      "slug": "supermartijn642s-core-lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib"
+    },
+    {
+      "fileID": 10390193,
+      "isLocked": false,
+      "name": "Supplementaries",
+      "projectID": 412082,
+      "required": true,
+      "slug": "supplementaries",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/supplementaries"
+    },
+    {
+      "fileID": 9341475,
+      "isLocked": false,
+      "name": "Sushi Go Crafting",
+      "projectID": 452500,
+      "required": true,
+      "slug": "sushigocrafting",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sushigocrafting"
+    },
+    {
+      "fileID": 6679817,
+      "isLocked": false,
+      "name": "Sussy Sniffers",
+      "projectID": 1083346,
+      "required": true,
+      "slug": "sussy-sniffers",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/sussy-sniffers"
+    },
+    {
+      "fileID": 6517779,
+      "isLocked": false,
+      "name": "Tempad",
+      "projectID": 514923,
+      "required": true,
+      "slug": "tempad",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/tempad"
+    },
+    {
+      "fileID": 6054947,
+      "isLocked": false,
+      "name": "TerraBlender (NeoForge)",
+      "projectID": 940057,
+      "required": true,
+      "slug": "terrablender-neoforge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/terrablender-neoforge"
+    },
+    {
+      "fileID": 10052771,
+      "isLocked": false,
+      "name": "Tesseract API (NeoForge)",
+      "projectID": 1067672,
+      "required": true,
+      "slug": "tesseract-api-neoforge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/tesseract-api-neoforge"
+    },
+    {
+      "fileID": 7043502,
+      "isLocked": false,
+      "name": "The Aether",
+      "projectID": 255308,
+      "required": true,
+      "slug": "aether",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/aether"
+    },
+    {
+      "fileID": 9947061,
+      "isLocked": false,
+      "name": "The Bumblezone (NeoForge/Forge)",
+      "projectID": 362479,
+      "required": true,
+      "slug": "the-bumblezone-forge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/the-bumblezone-forge"
+    },
+    {
+      "fileID": 7797302,
+      "isLocked": false,
+      "name": "The Twilight Forest",
+      "projectID": 227639,
+      "required": true,
+      "slug": "the-twilight-forest",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest"
+    },
+    {
+      "fileID": 9627936,
+      "isLocked": false,
+      "name": "The Undergarden",
+      "projectID": 379849,
+      "required": true,
+      "slug": "the-undergarden",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/the-undergarden"
+    },
+    {
+      "fileID": 10062765,
+      "isLocked": false,
+      "name": "Theurgy",
+      "projectID": 430636,
+      "required": true,
+      "slug": "theurgy",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/theurgy"
+    },
+    {
+      "fileID": 8838118,
+      "isLocked": false,
+      "name": "Theurgy KubeJS",
+      "projectID": 963206,
+      "required": true,
+      "slug": "theurgy-kubejs",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/theurgy-kubejs"
+    },
+    {
+      "fileID": 7555622,
+      "isLocked": false,
+      "name": "Time in a Bottle",
+      "projectID": 895919,
+      "required": true,
+      "slug": "time-in-a-bottle",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/time-in-a-bottle"
+    },
+    {
+      "fileID": 9917135,
+      "isLocked": false,
+      "name": "Titanium",
+      "projectID": 287342,
+      "required": true,
+      "slug": "titanium",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/titanium"
+    },
+    {
+      "fileID": 6751464,
+      "isLocked": false,
+      "name": "Toast Control",
+      "projectID": 271740,
+      "required": true,
+      "slug": "toast-control",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/toast-control"
+    },
+    {
+      "fileID": 8309722,
+      "isLocked": false,
+      "name": "Tool Belt",
+      "projectID": 260262,
+      "required": true,
+      "slug": "tool-belt",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/tool-belt"
+    },
+    {
+      "fileID": 8949981,
+      "isLocked": false,
+      "name": "Torchmaster",
+      "projectID": 254268,
+      "required": true,
+      "slug": "torchmaster",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/torchmaster"
+    },
+    {
+      "fileID": 8657120,
+      "isLocked": false,
+      "name": "Towns and Towers",
+      "projectID": 626761,
+      "required": true,
+      "slug": "towns-and-towers",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/towns-and-towers"
+    },
+    {
+      "fileID": 5653504,
+      "isLocked": false,
+      "name": "TownTalk",
+      "projectID": 900364,
+      "required": true,
+      "slug": "towntalk",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/towntalk"
+    },
+    {
+      "fileID": 8571215,
+      "isLocked": false,
+      "name": "Transfer Labels",
+      "projectID": 1184406,
+      "required": true,
+      "slug": "transfer-labels",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/transfer-labels"
+    },
+    {
+      "fileID": 10386988,
+      "isLocked": false,
+      "name": "Trash Cans",
+      "projectID": 394535,
+      "required": true,
+      "slug": "trash-cans",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/trash-cans"
+    },
+    {
+      "fileID": 8163135,
+      "isLocked": false,
+      "name": "TrashSlot",
+      "projectID": 235577,
+      "required": true,
+      "slug": "trashslot",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/trashslot"
+    },
+    {
+      "fileID": 8146520,
+      "isLocked": false,
+      "name": "Tree Tap",
+      "projectID": 927874,
+      "required": true,
+      "slug": "treetap",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/treetap"
+    },
+    {
+      "fileID": 6722723,
+      "isLocked": false,
+      "name": "Underground Villages",
+      "projectID": 606989,
+      "required": true,
+      "slug": "underground-villages",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/underground-villages"
+    },
+    {
+      "fileID": 9574527,
+      "isLocked": false,
+      "name": "Universal Grid",
+      "projectID": 536160,
+      "required": true,
+      "slug": "universal-grid",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/universal-grid"
+    },
+    {
+      "fileID": 9670420,
+      "isLocked": false,
+      "name": "Unrestricted",
+      "projectID": 1812311,
+      "required": true,
+      "slug": "unrestricted",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/unrestricted"
+    },
+    {
+      "fileID": 8587525,
+      "isLocked": true,
+      "name": "Uranus",
+      "projectID": 1010827,
+      "required": true,
+      "slug": "uranus",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/uranus"
+    },
+    {
+      "fileID": 9872885,
+      "isLocked": false,
+      "name": "Utilitarian",
+      "projectID": 929559,
+      "required": true,
+      "slug": "utilitarian",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/utilitarian"
+    },
+    {
+      "fileID": 8978519,
+      "isLocked": false,
+      "name": "Utility Vest",
+      "projectID": 1284144,
+      "required": true,
+      "slug": "utility-vest",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/utility-vest"
+    },
+    {
+      "fileID": 9616554,
+      "isLocked": false,
+      "name": "Valhelsia Core",
+      "projectID": 416935,
+      "required": true,
+      "slug": "valhelsia-core",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/valhelsia-core"
+    },
+    {
+      "fileID": 9638772,
+      "isLocked": false,
+      "name": "ValkyrieLib",
+      "projectID": 245480,
+      "required": true,
+      "slug": "valkyrielib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/valkyrielib"
+    },
+    {
+      "fileID": 10323076,
+      "isLocked": false,
+      "name": "Variants&Ventures",
+      "projectID": 981139,
+      "required": true,
+      "slug": "variants-and-ventures",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/variants-and-ventures"
+    },
+    {
+      "fileID": 9028199,
+      "isLocked": false,
+      "name": "Villages&Pillages",
+      "projectID": 915531,
+      "required": true,
+      "slug": "villages-and-pillages",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/villages-and-pillages"
+    },
+    {
+      "fileID": 10031522,
+      "isLocked": false,
+      "name": "Waystones",
+      "projectID": 245755,
+      "required": true,
+      "slug": "waystones",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/waystones"
+    },
+    {
+      "fileID": 7150870,
+      "isLocked": false,
+      "name": "When Dungeons Arise - Forge!",
+      "projectID": 442508,
+      "required": true,
+      "slug": "when-dungeons-arise",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/when-dungeons-arise"
+    },
+    {
+      "fileID": 5551798,
+      "isLocked": false,
+      "name": "Wireless Chargers",
+      "projectID": 510656,
+      "required": true,
+      "slug": "wireless-chargers",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/wireless-chargers"
+    },
+    {
+      "fileID": 6751432,
+      "isLocked": false,
+      "name": "Wither Skeleton Tweaks",
+      "projectID": 255902,
+      "required": true,
+      "slug": "wither-skeleton-tweaks",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/wither-skeleton-tweaks"
+    },
+    {
+      "fileID": 8412915,
+      "isLocked": false,
+      "name": "WITS (What Is This Structure?)",
+      "projectID": 909375,
+      "required": true,
+      "slug": "wits",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/wits"
+    },
+    {
+      "fileID": 10108460,
+      "isLocked": false,
+      "name": "XNet",
+      "projectID": 260912,
+      "required": true,
+      "slug": "xnet",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/xnet"
+    },
+    {
+      "fileID": 7032490,
+      "isLocked": false,
+      "name": "Xtones Reworked",
+      "projectID": 694231,
+      "required": true,
+      "slug": "xtones-reworked",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/xtones-reworked"
+    },
+    {
+      "fileID": 6872525,
+      "isLocked": false,
+      "name": "XyCraft",
+      "projectID": 653786,
+      "required": true,
+      "slug": "xycraft",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/xycraft"
+    },
+    {
+      "fileID": 6872530,
+      "isLocked": false,
+      "name": "XyCraft: Machines",
+      "projectID": 653791,
+      "required": true,
+      "slug": "xycraft-machines",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/xycraft-machines"
+    },
+    {
+      "fileID": 6872531,
+      "isLocked": false,
+      "name": "XyCraft: Override",
+      "projectID": 653790,
+      "required": true,
+      "slug": "xycraft-override",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/xycraft-override"
+    },
+    {
+      "fileID": 6872532,
+      "isLocked": false,
+      "name": "XyCraft: World",
+      "projectID": 653789,
+      "required": true,
+      "slug": "xycraft-world",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/xycraft-world"
+    },
+    {
+      "fileID": 5444189,
+      "isLocked": false,
+      "name": "Yeetus Experimentus",
+      "projectID": 635427,
+      "required": true,
+      "slug": "yeetusexperimentus",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/yeetusexperimentus"
+    },
+    {
+      "fileID": 7437845,
+      "isLocked": false,
+      "name": "YetAnotherConfigLib",
+      "projectID": 667299,
+      "required": true,
+      "slug": "yacl",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/yacl"
+    },
+    {
+      "fileID": 8894736,
+      "isLocked": false,
+      "name": "YUNG's API (NeoForge) [1.20.4-1.21.1 ONLY]",
+      "projectID": 1015100,
+      "required": true,
+      "slug": "yungs-api-neoforge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/yungs-api-neoforge"
+    },
+    {
+      "fileID": 6276955,
+      "isLocked": false,
+      "name": "YUNG's Better Desert Temples (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+      "projectID": 1015114,
+      "required": true,
+      "slug": "yungs-better-desert-temples-neoforge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-desert-temples-neoforge"
+    },
+    {
+      "fileID": 5954804,
+      "isLocked": false,
+      "name": "YUNG's Better Dungeons (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+      "projectID": 1015112,
+      "required": true,
+      "slug": "yungs-better-dungeons-neoforge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-dungeons-neoforge"
+    },
+    {
+      "fileID": 6300968,
+      "isLocked": false,
+      "name": "YUNG's Better End Island (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+      "projectID": 1015127,
+      "required": true,
+      "slug": "yungs-better-end-island-neoforge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-end-island-neoforge"
+    },
+    {
+      "fileID": 5924482,
+      "isLocked": false,
+      "name": "YUNG's Better Jungle Temples (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+      "projectID": 1015123,
+      "required": true,
+      "slug": "yungs-better-jungle-temples-neoforge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-jungle-temples-neoforge"
+    },
+    {
+      "fileID": 5812193,
+      "isLocked": false,
+      "name": "YUNG's Better Mineshafts (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+      "projectID": 1015096,
+      "required": true,
+      "slug": "yungs-better-mineshafts-neoforge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-mineshafts-neoforge"
+    },
+    {
+      "fileID": 6606621,
+      "isLocked": false,
+      "name": "YUNG's Better Nether Fortresses (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+      "projectID": 1015118,
+      "required": true,
+      "slug": "yungs-better-nether-fortresses-neoforge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-nether-fortresses-neoforge"
+    },
+    {
+      "fileID": 5924487,
+      "isLocked": false,
+      "name": "YUNG's Better Ocean Monuments (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+      "projectID": 1015115,
+      "required": true,
+      "slug": "yungs-better-ocean-monuments-neoforge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-ocean-monuments-neoforge"
+    },
+    {
+      "fileID": 6272264,
+      "isLocked": false,
+      "name": "YUNG's Better Strongholds (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+      "projectID": 1015105,
+      "required": true,
+      "slug": "yungs-better-strongholds-neoforge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-strongholds-neoforge"
+    },
+    {
+      "fileID": 5812532,
+      "isLocked": false,
+      "name": "YUNG's Better Witch Huts (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+      "projectID": 1015144,
+      "required": true,
+      "slug": "yungs-better-witch-huts-neoforge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/yungs-better-witch-huts-neoforge"
+    },
+    {
+      "fileID": 5812546,
+      "isLocked": false,
+      "name": "YUNG's Extras (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+      "projectID": 1015146,
+      "required": true,
+      "slug": "yungs-extras-neoforge",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/yungs-extras-neoforge"
+    },
+    {
+      "fileID": 7344742,
+      "isLocked": false,
+      "name": "ZeroCore 2",
+      "projectID": 247921,
+      "required": true,
+      "slug": "zerocore",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/zerocore"
+    }
+  ],
+  "source": "https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859",
+  "version": "8.8"
+}

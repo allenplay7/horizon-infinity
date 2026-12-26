@@ -1,0 +1,4 @@
+textColor = "#A0A0A0"
+textFormatString = "%dms"
+renderPingBars = false
+autoColorText = true

@@ -1,0 +1,72 @@
+"""Refresh inventory without extracting any original overrides."""
+import concurrent.futures as cf, csv, io, json, re, os, time, zipfile
+from pathlib import Path
+from urllib.request import Request,urlopen
+from urllib.parse import quote
+root=Path(__file__).resolve().parents[1]
+db=root/'database'
+db.mkdir(exist_ok=True)
+cache=Path(os.getenv('INFINITY_CACHE',root/'.cache'))
+cache.mkdir(exist_ok=True)
+def fetch(url):
+    for i in range(4):
+        try:
+            with urlopen(Request(url,headers={'User-Agent':'HorizonInfinity/0.1 (github.com/allenplay7/horizon-infinity)'}),timeout=90) as r:return r.read()
+        except OSError:
+            if i==3:raise
+            time.sleep(2**i)
+def save(name,data):
+    (db/(name+'.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2,sort_keys=True)+'\n','utf8')
+def norm(s):return re.sub('[^a-z0-9]','',s.lower())
+def project(f):
+    i=f['projectID']
+    path=cache/f'{i}.json'
+    if not path.exists():
+        data=json.loads(fetch(f'https://api.cfwidget.com/{i}'))
+        if int(data['id'])!=i:raise ValueError(i)
+        path.write_text(json.dumps([data['title'],data['urls']['curseforge']]))
+    name,url=json.loads(path.read_bytes())
+    return dict(f,name=name,url=url,slug=url.rstrip('/').split('/')[-1])
+release=next(f for f in json.loads(fetch('https://api.cfwidget.com/925200'))['files'] if f['type']=='release' and f['name'].endswith('.zip') and 'server' not in f['name'].lower())
+i=str(release['id'])
+path=cache/(i+'.zip')
+if not path.exists():path.write_bytes(fetch(f"https://edge.forgecdn.net/files/{i[:-3]}/{int(i[-3:])}/"+quote(release['name'])))
+with zipfile.ZipFile(path) as z:m=json.loads(z.read("manifest.json"))
+with cf.ThreadPoolExecutor(5) as pool:rows=sorted(pool.map(project,m['files']),key=lambda r:r['name'].lower())
+assert len(set(r['projectID'] for r in rows))==len(rows)>400
+save('atm10-original',dict(version=m['version'],source=release['url'],files=rows))
+baseline=list(csv.DictReader(io.StringIO(fetch('https://raw.githubusercontent.com/horizon-rust/horizon/HEAD/docs/modpacks/atm10-mods.csv').decode())))
+index=json.loads(fetch('https://horizon-rust.github.io/horizon-mods/index.json'))
+revoked={r.get('sha256') for r in index['revoked']}
+ports={}
+for p in index['projects']:
+    if any(r['id']==p['id'] and not r.get('sha256') for r in index['revoked']):continue
+    if p['kind'] not in ('mod','native-mod'):continue
+    versions=[]
+    for v in p['versions']:
+        if v['file']['sha256'] in revoked:continue
+        versions.append({k:v.get(k) for k in ('version','api','game','published')} | {k:v['file'][k] for k in ('url','sha256','size')})
+    if versions:ports[p['id']]={k:p.get(k) for k in ('kind','source','license','name')}|dict(versions=versions)
+save('horizon-ports',ports)
+rules=json.loads((root/'configs/mapping.json').read_bytes())
+def keys(s):
+    return {norm(s),norm(re.split(r'[\[(]',s)[0])}-{''}
+lookup={}
+for pid,p in ports.items():
+    for k in keys(re.sub('(_horizon|_port|_hzn)$','',pid))|keys(p['name']):
+        lookup.setdefault(k,set()).add(pid)
+out=[]
+for r in rows:
+    names=keys(r['name'])|keys(r['slug'])
+    java=sorted({b['mod_id'] for b in baseline if names & (keys(b['name'])|keys(b['mod_id']))})
+    matches=set().union(*(lookup.get(k,set()) for k in names|set(map(norm,java))))
+    rule=rules.get(r['slug'],{})
+    matches.update(set(rule.get('ports',[]))&ports.keys())
+    blocked=[r['id'] for r in index['revoked'] if not r.get('sha256') and norm(r['id']) in names|set(map(norm,java))]
+    if blocked and not matches:rule=dict(status='Incompatible',note='Withdrawn from Horizon registry: '+', '.join(blocked))
+    out.append(dict(projectID=r['projectID'],name=r['name'],slug=r['slug'],java=java,ports=sorted(matches),
+        status=rule.get('status','Experimental' if matches else 'Missing'),note=rule.get('note','')))
+save('compatibility',out)
+save('missing-mods',[r for r in out if r['status']=='Missing'])
+print(m['version'],len(rows),len(ports),sum(bool(r['ports']) for r in out))
+

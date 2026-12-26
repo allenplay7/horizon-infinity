@@ -1,0 +1,5735 @@
+[
+  {
+    "java": [
+      "accelerateddecay"
+    ],
+    "name": "Accelerated Decay",
+    "note": "",
+    "ports": [
+      "accelerateddecay"
+    ],
+    "projectID": 699872,
+    "slug": "accelerated-decay",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "actuallyadditions"
+    ],
+    "name": "Actually Additions",
+    "note": "",
+    "ports": [
+      "actuallyadditions"
+    ],
+    "projectID": 228404,
+    "slug": "actually-additions",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "ad_astra"
+    ],
+    "name": "Ad Astra",
+    "note": "",
+    "ports": [],
+    "projectID": 635042,
+    "slug": "ad-astra",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ad_astra_giselle_addon"
+    ],
+    "name": "Ad Astra: Giselle Addon",
+    "note": "",
+    "ports": [],
+    "projectID": 714958,
+    "slug": "ad-astra-giselle-addon",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Additional Enchanted Miner",
+    "note": "",
+    "ports": [],
+    "projectID": 282837,
+    "slug": "additional-enchanted-miner",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "additional_lights"
+    ],
+    "name": "Additional Lights",
+    "note": "",
+    "ports": [
+      "additional_lights"
+    ],
+    "projectID": 384991,
+    "slug": "additional-lights",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "advancedperipherals"
+    ],
+    "name": "Advanced Peripherals",
+    "note": "",
+    "ports": [],
+    "projectID": 431725,
+    "slug": "advanced-peripherals",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "advanced_ae"
+    ],
+    "name": "AdvancedAE",
+    "note": "",
+    "ports": [],
+    "projectID": 1084104,
+    "slug": "advancedae",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ae2importexportcard"
+    ],
+    "name": "AE2 Import Export Card",
+    "note": "",
+    "ports": [],
+    "projectID": 982512,
+    "slug": "ae2-import-export-card",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ae2jeiintegration"
+    ],
+    "name": "AE2 JEI Integration",
+    "note": "",
+    "ports": [],
+    "projectID": 1074338,
+    "slug": "ae2-jei-integration",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "AE2 Network Analyser",
+    "note": "",
+    "ports": [],
+    "projectID": 961856,
+    "slug": "ae2-network-analyser",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ae2ct"
+    ],
+    "name": "AE2: Crafting Tree",
+    "note": "",
+    "ports": [],
+    "projectID": 1086241,
+    "slug": "ae2-crafting-tree",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "aeinfinitybooster"
+    ],
+    "name": "AEInfinityBooster",
+    "note": "",
+    "ports": [],
+    "projectID": 559313,
+    "slug": "aeinfinitybooster",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "aiimprovements"
+    ],
+    "name": "AI Improvements: Performance Tuning",
+    "note": "",
+    "ports": [],
+    "projectID": 233019,
+    "slug": "ai-improvements",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "akashictome"
+    ],
+    "name": "Akashic Tome",
+    "note": "",
+    "ports": [],
+    "projectID": 250577,
+    "slug": "akashic-tome",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "allthearcanistgear"
+    ],
+    "name": "All The Arcanist Gear",
+    "note": "",
+    "ports": [
+      "allthearcanistgear"
+    ],
+    "projectID": 1094032,
+    "slug": "all-the-arcanist-gear",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "allthetweaks"
+    ],
+    "name": "All The Tweaks",
+    "note": "",
+    "ports": [],
+    "projectID": 364120,
+    "slug": "all-the-tweaks",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "allthewizardgear"
+    ],
+    "name": "All the Wizard Gear",
+    "note": "",
+    "ports": [],
+    "projectID": 927064,
+    "slug": "all-the-wizard-gear",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "allthecompressed"
+    ],
+    "name": "AllTheCompressed",
+    "note": "",
+    "ports": [],
+    "projectID": 514045,
+    "slug": "allthecompressed",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "alltheleaks"
+    ],
+    "name": "AllTheLeaks (Memory Leak Fix)",
+    "note": "",
+    "ports": [],
+    "projectID": 1091339,
+    "slug": "alltheleaks",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "allthemodium"
+    ],
+    "name": "Allthemodium",
+    "note": "",
+    "ports": [],
+    "projectID": 364466,
+    "slug": "allthemodium",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "almostunified"
+    ],
+    "name": "Almost Unified",
+    "note": "",
+    "ports": [],
+    "projectID": 633823,
+    "slug": "almostunified",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "amendments"
+    ],
+    "name": "Amendments",
+    "note": "",
+    "ports": [],
+    "projectID": 896746,
+    "slug": "amendments",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "apotheosis"
+    ],
+    "name": "Apotheosis",
+    "note": "",
+    "ports": [],
+    "projectID": 313970,
+    "slug": "apotheosis",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "apothic_attributes"
+    ],
+    "name": "Apothic Attributes",
+    "note": "",
+    "ports": [],
+    "projectID": 898963,
+    "slug": "apothic-attributes",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "apothic_enchanting"
+    ],
+    "name": "Apothic Enchanting",
+    "note": "",
+    "ports": [
+      "apothic_enchanting"
+    ],
+    "projectID": 1063926,
+    "slug": "apothic-enchanting",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "apothic_spawners"
+    ],
+    "name": "Apothic Spawners",
+    "note": "",
+    "ports": [
+      "apothic_spawners"
+    ],
+    "projectID": 986583,
+    "slug": "apothic-spawners",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "appleskin"
+    ],
+    "name": "AppleSkin",
+    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "ports": [
+      "appleskin_hzn",
+      "appleskin_plus"
+    ],
+    "projectID": 248787,
+    "slug": "appleskin",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "ae2"
+    ],
+    "name": "Applied Energistics 2",
+    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "ports": [
+      "ae2_horizon"
+    ],
+    "projectID": 223794,
+    "slug": "applied-energistics-2",
+    "status": "Experimental"
+  },
+  {
+    "java": [],
+    "name": "Applied Energistics 2 Wireless Terminals",
+    "note": "",
+    "ports": [],
+    "projectID": 459929,
+    "slug": "applied-energistics-2-wireless-terminals",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "appflux"
+    ],
+    "name": "Applied Flux",
+    "note": "",
+    "ports": [],
+    "projectID": 965012,
+    "slug": "applied-flux",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "appmek"
+    ],
+    "name": "Applied Mekanistics",
+    "note": "",
+    "ports": [],
+    "projectID": 574300,
+    "slug": "applied-mekanistics",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "aquaculture"
+    ],
+    "name": "Aquaculture 2",
+    "note": "",
+    "ports": [],
+    "projectID": 60028,
+    "slug": "aquaculture",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Architectury API",
+    "note": "",
+    "ports": [],
+    "projectID": 419699,
+    "slug": "architectury-api",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ars_additions"
+    ],
+    "name": "Ars Additions",
+    "note": "",
+    "ports": [],
+    "projectID": 974408,
+    "slug": "ars-additions",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ars_controle"
+    ],
+    "name": "Ars Controle",
+    "note": "",
+    "ports": [],
+    "projectID": 1061812,
+    "slug": "ars-controle",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ars_creo"
+    ],
+    "name": "Ars Creo",
+    "note": "",
+    "ports": [],
+    "projectID": 575698,
+    "slug": "ars-creo",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ars_elemancy"
+    ],
+    "name": "Ars Elemancy",
+    "note": "",
+    "ports": [],
+    "projectID": 1153666,
+    "slug": "ars-elemancy",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ars_elemental"
+    ],
+    "name": "Ars Elemental",
+    "note": "",
+    "ports": [],
+    "projectID": 561470,
+    "slug": "ars-elemental",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ars_nouveau"
+    ],
+    "name": "Ars Nouveau",
+    "note": "Withdrawn from Horizon registry: ars_nouveau",
+    "ports": [],
+    "projectID": 401955,
+    "slug": "ars-nouveau",
+    "status": "Incompatible"
+  },
+  {
+    "java": [
+      "ars_ocultas"
+    ],
+    "name": "Ars Ocultas",
+    "note": "",
+    "ports": [],
+    "projectID": 907843,
+    "slug": "ars-ocultas",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ars_technica"
+    ],
+    "name": "Ars Technica",
+    "note": "",
+    "ports": [],
+    "projectID": 1096161,
+    "slug": "ars-technica",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ars_unification"
+    ],
+    "name": "Ars Unification",
+    "note": "",
+    "ports": [],
+    "projectID": 1165429,
+    "slug": "ars-unification",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "arseng"
+    ],
+    "name": "Ars Énergistique",
+    "note": "",
+    "ports": [],
+    "projectID": 905641,
+    "slug": "ars-energistique",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "artifacts"
+    ],
+    "name": "Artifacts",
+    "note": "",
+    "ports": [
+      "artifacts"
+    ],
+    "projectID": 312353,
+    "slug": "artifacts",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "astralsorcery"
+    ],
+    "name": "Astral Sorcery",
+    "note": "",
+    "ports": [],
+    "projectID": 241721,
+    "slug": "astral-sorcery",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "athena"
+    ],
+    "name": "Athena",
+    "note": "",
+    "ports": [],
+    "projectID": 841890,
+    "slug": "athena",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "atlas_api"
+    ],
+    "name": "Atlas API",
+    "note": "",
+    "ports": [],
+    "projectID": 1145462,
+    "slug": "atlas-api",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "atmcompat"
+    ],
+    "name": "ATM: Compat",
+    "note": "",
+    "ports": [],
+    "projectID": 1730581,
+    "slug": "atmcompat",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "ATO - All the Ores",
+    "note": "",
+    "ports": [],
+    "projectID": 405593,
+    "slug": "ato",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "attributefix"
+    ],
+    "name": "AttributeFix",
+    "note": "",
+    "ports": [],
+    "projectID": 280510,
+    "slug": "attributefix",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "auroral"
+    ],
+    "name": "Auroral",
+    "note": "",
+    "ports": [],
+    "projectID": 1422678,
+    "slug": "auroral",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "auroras"
+    ],
+    "name": "Auroras",
+    "note": "",
+    "ports": [],
+    "projectID": 1105290,
+    "slug": "auroras",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "bwncr"
+    ],
+    "name": "Bad Wither No Cookie - Reloaded",
+    "note": "",
+    "ports": [
+      "bwncr"
+    ],
+    "projectID": 261251,
+    "slug": "bad-wither-no-cookie-reloaded",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "balm"
+    ],
+    "name": "Balm",
+    "note": "",
+    "ports": [],
+    "projectID": 531761,
+    "slug": "balm",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "bhc"
+    ],
+    "name": "Baubley Heart Canisters",
+    "note": "",
+    "ports": [
+      "bhc"
+    ],
+    "projectID": 282947,
+    "slug": "baubley-heart-canisters",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "betteradvancedtooltips"
+    ],
+    "name": "Better Advanced Tooltips",
+    "note": "",
+    "ports": [
+      "betteradvancedtooltips"
+    ],
+    "projectID": 1637623,
+    "slug": "better-advanced-tooltips",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "betteradvancements"
+    ],
+    "name": "Better Advancements",
+    "note": "",
+    "ports": [],
+    "projectID": 272515,
+    "slug": "better-advancements",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "bcc"
+    ],
+    "name": "Better Compatibility Checker",
+    "note": "",
+    "ports": [],
+    "projectID": 551894,
+    "slug": "better-compatibility-checker",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "bibliobiomes"
+    ],
+    "name": "Bibliobiomes Legacy",
+    "note": "",
+    "ports": [],
+    "projectID": 1230590,
+    "slug": "bibliobiomes-legacy",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "bibliocraft"
+    ],
+    "name": "Bibliocraft Legacy",
+    "note": "",
+    "ports": [
+      "bibliocraft"
+    ],
+    "projectID": 1122260,
+    "slug": "bibliocraft-legacy",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "bibliowoods"
+    ],
+    "name": "Bibliowoods Legacy",
+    "note": "",
+    "ports": [],
+    "projectID": 1122764,
+    "slug": "bibliowoods-legacy",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "blockui"
+    ],
+    "name": "BlockUI",
+    "note": "",
+    "ports": [],
+    "projectID": 522992,
+    "slug": "blockui",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "blueflame"
+    ],
+    "name": "Blue Flame Burning",
+    "note": "",
+    "ports": [],
+    "projectID": 656551,
+    "slug": "blueflame",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "bookshelf"
+    ],
+    "name": "Bookshelf",
+    "note": "",
+    "ports": [],
+    "projectID": 228525,
+    "slug": "bookshelf",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "borderlesswindow"
+    ],
+    "name": "Borderless Window",
+    "note": "",
+    "ports": [],
+    "projectID": 378979,
+    "slug": "borderless",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "botanypots"
+    ],
+    "name": "Botany Pots",
+    "note": "",
+    "ports": [
+      "botanypots"
+    ],
+    "projectID": 353928,
+    "slug": "botany-pots",
+    "status": "Experimental"
+  },
+  {
+    "java": [],
+    "name": "Botany Pots - Mystical Agriculture Compat",
+    "note": "",
+    "ports": [],
+    "projectID": 1329409,
+    "slug": "botany-pots-mystical-agriculture-compat",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "botanytrees"
+    ],
+    "name": "Botany Trees",
+    "note": "",
+    "ports": [],
+    "projectID": 411357,
+    "slug": "botany-trees",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "brandonscore"
+    ],
+    "name": "Brandon's Core",
+    "note": "",
+    "ports": [],
+    "projectID": 231382,
+    "slug": "brandons-core",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "bridgingmod"
+    ],
+    "name": "Bridging Mod",
+    "note": "",
+    "ports": [
+      "bridgingmod"
+    ],
+    "projectID": 533942,
+    "slug": "bridging-mod",
+    "status": "Experimental"
+  },
+  {
+    "java": [],
+    "name": "BSL Shaders",
+    "note": "",
+    "ports": [],
+    "projectID": 322506,
+    "slug": "bsl-shaders",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Building Gadgets",
+    "note": "",
+    "ports": [],
+    "projectID": 298187,
+    "slug": "building-gadgets",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Byzantine Styles Pack for Minecolonies",
+    "note": "",
+    "ports": [],
+    "projectID": 974855,
+    "slug": "byzantine-styles-pack-for-minecolonies",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "cabletiers"
+    ],
+    "name": "Cable Tiers",
+    "note": "",
+    "ports": [],
+    "projectID": 454382,
+    "slug": "cable-tiers",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "caelus"
+    ],
+    "name": "Caelus API",
+    "note": "",
+    "ports": [],
+    "projectID": 308989,
+    "slug": "caelus",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "camol"
+    ],
+    "name": "Camol",
+    "note": "",
+    "ports": [],
+    "projectID": 1214396,
+    "slug": "camol",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "catjammies"
+    ],
+    "name": "Cat Jammies",
+    "note": "",
+    "ports": [],
+    "projectID": 430906,
+    "slug": "cat-jammies",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "computercraft"
+    ],
+    "name": "CC: Tweaked",
+    "note": "",
+    "ports": [
+      "computercraft"
+    ],
+    "projectID": 282001,
+    "slug": "cc-tweaked",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "charginggadgets"
+    ],
+    "name": "Charging Gadgets",
+    "note": "",
+    "ports": [
+      "charginggadgets"
+    ],
+    "projectID": 399757,
+    "slug": "charging-gadgets",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "chipped"
+    ],
+    "name": "Chipped",
+    "note": "",
+    "ports": [],
+    "projectID": 456956,
+    "slug": "chipped",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "chisel"
+    ],
+    "name": "Chisel Reborn [Forge/Fabric/NeoForge]",
+    "note": "",
+    "ports": [
+      "chisel"
+    ],
+    "projectID": 551763,
+    "slug": "chisel-reborn",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "ctov"
+    ],
+    "name": "ChoiceTheorem's Overhauled Village",
+    "note": "",
+    "ports": [],
+    "projectID": 623908,
+    "slug": "choicetheorems-overhauled-village",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "chromacarvings"
+    ],
+    "name": "Chroma Carvings",
+    "note": "",
+    "ports": [],
+    "projectID": 1283857,
+    "slug": "chroma-carvings",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Clean Swing Through Grass",
+    "note": "",
+    "ports": [],
+    "projectID": 915308,
+    "slug": "clean-swing-through-grass",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "cloth_config"
+    ],
+    "name": "Cloth Config API (Fabric/Forge/NeoForge)",
+    "note": "",
+    "ports": [],
+    "projectID": 348521,
+    "slug": "cloth-config",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "cloudglass"
+    ],
+    "name": "Cloud Glass",
+    "note": "",
+    "ports": [
+      "cloudglass"
+    ],
+    "projectID": 1157074,
+    "slug": "cloud-glass",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "clumps"
+    ],
+    "name": "Clumps",
+    "note": "",
+    "ports": [
+      "clumps"
+    ],
+    "projectID": 256717,
+    "slug": "clumps",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "cobblegengalore"
+    ],
+    "name": "Cobblegen Galore",
+    "note": "",
+    "ports": [],
+    "projectID": 1108467,
+    "slug": "cobblegen-galore",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "cobweb"
+    ],
+    "name": "Cobweb",
+    "note": "",
+    "ports": [],
+    "projectID": 968456,
+    "slug": "cobweb",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "CodeChicken Lib 1.8.+",
+    "note": "",
+    "ports": [],
+    "projectID": 242818,
+    "slug": "codechicken-lib-1-8",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "colorfulhearts"
+    ],
+    "name": "Colorful Hearts",
+    "note": "",
+    "ports": [],
+    "projectID": 854213,
+    "slug": "colorful-hearts",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "colorwheel"
+    ],
+    "name": "Colorwheel",
+    "note": "",
+    "ports": [],
+    "projectID": 1254143,
+    "slug": "colorwheel",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "colorwheel_patcher"
+    ],
+    "name": "Colorwheel Patcher",
+    "note": "",
+    "ports": [],
+    "projectID": 1285475,
+    "slug": "colorwheel-patcher",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "comforts"
+    ],
+    "name": "Comforts",
+    "note": "",
+    "ports": [
+      "comforts"
+    ],
+    "projectID": 276951,
+    "slug": "comforts",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "commoncapabilities"
+    ],
+    "name": "Common Capabilities",
+    "note": "",
+    "ports": [],
+    "projectID": 247007,
+    "slug": "common-capabilities",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "common_storage_lib"
+    ],
+    "name": "Common Storage Lib",
+    "note": "",
+    "ports": [],
+    "projectID": 1028211,
+    "slug": "common-storage-lib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "compactmachines"
+    ],
+    "name": "Compact Machines",
+    "note": "",
+    "ports": [
+      "compactmachines"
+    ],
+    "projectID": 224218,
+    "slug": "compact-machines",
+    "status": "Experimental"
+  },
+  {
+    "java": [],
+    "name": "Complementary Shaders - Reimagined",
+    "note": "",
+    "ports": [],
+    "projectID": 627557,
+    "slug": "complementary-reimagined",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Complementary Shaders - Unbound",
+    "note": "",
+    "ports": [],
+    "projectID": 385587,
+    "slug": "complementary-unbound",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "connectedglass"
+    ],
+    "name": "Connected Glass",
+    "note": "",
+    "ports": [],
+    "projectID": 383129,
+    "slug": "connected-glass",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ctm"
+    ],
+    "name": "ConnectedTexturesMod",
+    "note": "",
+    "ports": [],
+    "projectID": 267602,
+    "slug": "ctm",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "connectivity"
+    ],
+    "name": "Connectivity",
+    "note": "",
+    "ports": [],
+    "projectID": 470193,
+    "slug": "connectivity",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "constructionstick"
+    ],
+    "name": "Construction Sticks",
+    "note": "",
+    "ports": [
+      "constructionstick"
+    ],
+    "projectID": 1156098,
+    "slug": "construction-sticks",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "controlling"
+    ],
+    "name": "Controlling",
+    "note": "",
+    "ports": [
+      "controlling"
+    ],
+    "projectID": 250398,
+    "slug": "controlling",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "cookingforblockheads"
+    ],
+    "name": "Cooking for Blockheads",
+    "note": "",
+    "ports": [],
+    "projectID": 231484,
+    "slug": "cooking-for-blockheads",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "tombstone"
+    ],
+    "name": "Corail Tombstone",
+    "note": "",
+    "ports": [],
+    "projectID": 243707,
+    "slug": "corail-tombstone",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "corgilib"
+    ],
+    "name": "CorgiLib",
+    "note": "",
+    "ports": [],
+    "projectID": 693313,
+    "slug": "corgilib",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Cosmetic Armor Reworked",
+    "note": "",
+    "ports": [],
+    "projectID": 237307,
+    "slug": "cosmetic-armor-reworked",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "crafting_on_a_stick"
+    ],
+    "name": "Crafting on a stick",
+    "note": "",
+    "ports": [],
+    "projectID": 577850,
+    "slug": "crafting-on-a-stick",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "craftingtweaks"
+    ],
+    "name": "Crafting Tweaks",
+    "note": "",
+    "ports": [],
+    "projectID": 233071,
+    "slug": "crafting-tweaks",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "crash_assistant"
+    ],
+    "name": "Crash Assistant",
+    "note": "",
+    "ports": [],
+    "projectID": 1154099,
+    "slug": "crash-assistant",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "crashutilities"
+    ],
+    "name": "Crash Utilities",
+    "note": "",
+    "ports": [
+      "crashutilities"
+    ],
+    "projectID": 371813,
+    "slug": "crash-utilities",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "create"
+    ],
+    "name": "Create",
+    "note": "",
+    "ports": [
+      "create_rs"
+    ],
+    "projectID": 328085,
+    "slug": "create",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "createaddition"
+    ],
+    "name": "Create Crafts & Additions",
+    "note": "",
+    "ports": [
+      "createaddition"
+    ],
+    "projectID": 439890,
+    "slug": "createaddition",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "create_aquatic_ambitions"
+    ],
+    "name": "Create: Aquatic Ambitions",
+    "note": "",
+    "ports": [],
+    "projectID": 1005676,
+    "slug": "create-aquatic-ambitions",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "bellsandwhistles"
+    ],
+    "name": "Create: Bells & Whistles",
+    "note": "",
+    "ports": [
+      "bellsandwhistles"
+    ],
+    "projectID": 905040,
+    "slug": "bellsandwhistles",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "copycats"
+    ],
+    "name": "Create: Copycats+",
+    "note": "",
+    "ports": [],
+    "projectID": 968398,
+    "slug": "copycats",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "create_dragons_plus"
+    ],
+    "name": "Create: Dragons Plus",
+    "note": "",
+    "ports": [],
+    "projectID": 1216624,
+    "slug": "create-dragons-plus",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "create_enchantment_industry"
+    ],
+    "name": "Create: Enchantment Industry",
+    "note": "",
+    "ports": [
+      "createenchantmentindustry"
+    ],
+    "projectID": 688768,
+    "slug": "create-enchantment-industry",
+    "status": "Experimental"
+  },
+  {
+    "java": [],
+    "name": "Create: Hypertubes",
+    "note": "",
+    "ports": [],
+    "projectID": 1281336,
+    "slug": "hypertubes",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "creeperoverhaul"
+    ],
+    "name": "Creeper Overhaul",
+    "note": "",
+    "ports": [],
+    "projectID": 561625,
+    "slug": "creeper-overhaul",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "CreeperHost Presents Steve's Carts",
+    "note": "",
+    "ports": [],
+    "projectID": 551524,
+    "slug": "creeperhost-presents-steves-carts",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "cristellib"
+    ],
+    "name": "Cristel Lib",
+    "note": "",
+    "ports": [],
+    "projectID": 856996,
+    "slug": "cristel-lib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "cryonicconfig"
+    ],
+    "name": "Cryonic Config",
+    "note": "",
+    "ports": [],
+    "projectID": 1208896,
+    "slug": "cryonicconfig",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "crystalix"
+    ],
+    "name": "Crystalix",
+    "note": "",
+    "ports": [
+      "crystalix"
+    ],
+    "projectID": 1187033,
+    "slug": "crystalix",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "cucumber"
+    ],
+    "name": "Cucumber Library",
+    "note": "",
+    "ports": [],
+    "projectID": 272335,
+    "slug": "cucumber",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "cupboard"
+    ],
+    "name": "Cupboard",
+    "note": "",
+    "ports": [],
+    "projectID": 326652,
+    "slug": "cupboard",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "curios"
+    ],
+    "name": "Curios API",
+    "note": "",
+    "ports": [],
+    "projectID": 309927,
+    "slug": "curios",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "cyclopscore"
+    ],
+    "name": "Cyclops Core",
+    "note": "",
+    "ports": [],
+    "projectID": 232758,
+    "slug": "cyclops-core",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "darkmodeeverywhere"
+    ],
+    "name": "Dark Mode Everywhere",
+    "note": "",
+    "ports": [
+      "darkmodeeverywhere"
+    ],
+    "projectID": 574123,
+    "slug": "dark-mode-everywhere",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "deeperdarker"
+    ],
+    "name": "Deeper and Darker",
+    "note": "",
+    "ports": [
+      "deeperdarker"
+    ],
+    "projectID": 659011,
+    "slug": "deeperdarker",
+    "status": "Experimental"
+  },
+  {
+    "java": [],
+    "name": "Deimos Lib",
+    "note": "",
+    "ports": [],
+    "projectID": 1158094,
+    "slug": "deimos-lib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "dimstorage"
+    ],
+    "name": "DimStorage",
+    "note": "",
+    "ports": [
+      "dimstorage"
+    ],
+    "projectID": 353882,
+    "slug": "dimstorage",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "disenchanting_table"
+    ],
+    "name": "Dis-Enchanting Table",
+    "note": "",
+    "ports": [
+      "disenchanting_table"
+    ],
+    "projectID": 933354,
+    "slug": "dis-enchanting-table",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "domum_ornamentum"
+    ],
+    "name": "Domum Ornamentum",
+    "note": "",
+    "ports": [],
+    "projectID": 527361,
+    "slug": "domum-ornamentum",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "draconicevolution"
+    ],
+    "name": "Draconic Evolution",
+    "note": "",
+    "ports": [],
+    "projectID": 223565,
+    "slug": "draconic-evolution",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "drippyloadingscreen"
+    ],
+    "name": "Drippy Loading Screen",
+    "note": "",
+    "ports": [],
+    "projectID": 511770,
+    "slug": "drippy-loading-screen",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "dungeoncrawl"
+    ],
+    "name": "Dungeon Crawl",
+    "note": "",
+    "ports": [],
+    "projectID": 324973,
+    "slug": "dungeon-crawl",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "dyenamics"
+    ],
+    "name": "Dyenamics",
+    "note": "",
+    "ports": [],
+    "projectID": 509276,
+    "slug": "dyenamics",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "dyenamicsandfriends"
+    ],
+    "name": "Dyenamics and Friends",
+    "note": "",
+    "ports": [],
+    "projectID": 709617,
+    "slug": "dyenamicsandfriends",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "dysoncubeproject"
+    ],
+    "name": "Dyson Cube Project",
+    "note": "",
+    "ports": [
+      "dysoncubeproject"
+    ],
+    "projectID": 1345066,
+    "slug": "dyson-cube-project",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "easy_villagers"
+    ],
+    "name": "Easy Villagers",
+    "note": "",
+    "ports": [],
+    "projectID": 400514,
+    "slug": "easy-villagers",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "edivadlib"
+    ],
+    "name": "EdivadLib",
+    "note": "",
+    "ports": [],
+    "projectID": 638508,
+    "slug": "edivadlib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "enchdesc"
+    ],
+    "name": "Enchantment Descriptions",
+    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "ports": [
+      "ench_desc"
+    ],
+    "projectID": 250419,
+    "slug": "enchantment-descriptions",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "enderio"
+    ],
+    "name": "Ender IO",
+    "note": "",
+    "ports": [
+      "enderio"
+    ],
+    "projectID": 64578,
+    "slug": "ender-io",
+    "status": "Experimental"
+  },
+  {
+    "java": [],
+    "name": "Ender Storage 1.8.+",
+    "note": "",
+    "ports": [],
+    "projectID": 245174,
+    "slug": "ender-storage-1-8",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "enderdrives"
+    ],
+    "name": "EnderDrives",
+    "note": "",
+    "ports": [],
+    "projectID": 1226739,
+    "slug": "enderdrives",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "endermanoverhaul"
+    ],
+    "name": "Enderman Overhaul",
+    "note": "",
+    "ports": [],
+    "projectID": 574409,
+    "slug": "enderman-overhaul",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "energymeter"
+    ],
+    "name": "Energy Meter",
+    "note": "",
+    "ports": [],
+    "projectID": 532169,
+    "slug": "energymeter",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "entangled"
+    ],
+    "name": "Entangled",
+    "note": "",
+    "ports": [],
+    "projectID": 301034,
+    "slug": "entangled",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Environmental Core",
+    "note": "",
+    "ports": [],
+    "projectID": 345795,
+    "slug": "environmental-core",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Environmental Tech",
+    "note": "",
+    "ports": [],
+    "projectID": 245453,
+    "slug": "environmental-tech",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "eternal_starlight"
+    ],
+    "name": "Eternal Starlight",
+    "note": "",
+    "ports": [
+      "eternal_starlight"
+    ],
+    "projectID": 1080592,
+    "slug": "eternal-starlight",
+    "status": "Experimental"
+  },
+  {
+    "java": [],
+    "name": "Euphoria Patches",
+    "note": "",
+    "ports": [],
+    "projectID": 915902,
+    "slug": "euphoria-patches",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "everythingcopper"
+    ],
+    "name": "Everything is Copper",
+    "note": "",
+    "ports": [],
+    "projectID": 579545,
+    "slug": "everythingcopper",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "evilcraft"
+    ],
+    "name": "EvilCraft",
+    "note": "",
+    "ports": [
+      "evilcraft"
+    ],
+    "projectID": 74610,
+    "slug": "evilcraft",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "expandedae"
+    ],
+    "name": "Expanded AE",
+    "note": "",
+    "ports": [],
+    "projectID": 1213351,
+    "slug": "expanded-ae",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "experiencelib"
+    ],
+    "name": "ExperienceLib",
+    "note": "",
+    "ports": [],
+    "projectID": 1156551,
+    "slug": "experiencelib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "explorerscompass"
+    ],
+    "name": "Explorer's Compass",
+    "note": "",
+    "ports": [],
+    "projectID": 491794,
+    "slug": "explorers-compass",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "explorify"
+    ],
+    "name": "Explorify – Dungeons & Structures",
+    "note": "",
+    "ports": [],
+    "projectID": 698309,
+    "slug": "explorify",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "extended_industrialization"
+    ],
+    "name": "Extended Industrialization",
+    "note": "",
+    "ports": [
+      "extended_industrialization"
+    ],
+    "projectID": 1068418,
+    "slug": "extended-industrialization",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "extendedae"
+    ],
+    "name": "ExtendedAE",
+    "note": "",
+    "ports": [],
+    "projectID": 892005,
+    "slug": "ex-pattern-provider",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "extradisks"
+    ],
+    "name": "Extra Disks",
+    "note": "",
+    "ports": [
+      "extradisks"
+    ],
+    "projectID": 351491,
+    "slug": "extra-disks",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "extrastorage"
+    ],
+    "name": "ExtraStorage",
+    "note": "",
+    "ports": [],
+    "projectID": 410168,
+    "slug": "extrastorage",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "bigreactors"
+    ],
+    "name": "Extreme Reactors",
+    "note": "",
+    "ports": [
+      "bigreactors"
+    ],
+    "projectID": 250277,
+    "slug": "extreme-reactors",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "extremesoundmuffler"
+    ],
+    "name": "Extreme sound muffler - (Neo)Forge",
+    "note": "",
+    "ports": [
+      "extremesoundmuffler"
+    ],
+    "projectID": 363363,
+    "slug": "extreme-sound-muffler",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "factory_blocks"
+    ],
+    "name": "Factory Blocks [Forge/Fabric/NeoForge]",
+    "note": "",
+    "ports": [
+      "factory_blocks"
+    ],
+    "projectID": 640001,
+    "slug": "factory-blocks",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "fancymenu"
+    ],
+    "name": "FancyMenu",
+    "note": "",
+    "ports": [],
+    "projectID": 367706,
+    "slug": "fancymenu",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "farmersdelight"
+    ],
+    "name": "Farmer's Delight",
+    "note": "",
+    "ports": [
+      "farmersdelight"
+    ],
+    "projectID": 398521,
+    "slug": "farmers-delight",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "farmingforblockheads"
+    ],
+    "name": "Farming for Blockheads",
+    "note": "",
+    "ports": [],
+    "projectID": 261924,
+    "slug": "farming-for-blockheads",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "fastfurnace"
+    ],
+    "name": "FastFurnace",
+    "note": "",
+    "ports": [],
+    "projectID": 299540,
+    "slug": "fastfurnace",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "fastsuite"
+    ],
+    "name": "FastSuite",
+    "note": "",
+    "ports": [],
+    "projectID": 475117,
+    "slug": "fastsuite",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "fastbench"
+    ],
+    "name": "FastWorkbench",
+    "note": "",
+    "ports": [],
+    "projectID": 288885,
+    "slug": "fastworkbench",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ferritecore"
+    ],
+    "name": "FerriteCore ((Neo)Forge)",
+    "note": "Java runtime or engine-specific optimisation.",
+    "ports": [],
+    "projectID": 429235,
+    "slug": "ferritecore",
+    "status": "Unnecessary"
+  },
+  {
+    "java": [
+      "fireproofboats"
+    ],
+    "name": "Fireproof Boats",
+    "note": "",
+    "ports": [],
+    "projectID": 830962,
+    "slug": "fireproof-boats",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "flickerfix"
+    ],
+    "name": "FlickerFix",
+    "note": "",
+    "ports": [],
+    "projectID": 431430,
+    "slug": "flickerfix",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "fluxnetworks"
+    ],
+    "name": "Flux Networks",
+    "note": "",
+    "ports": [
+      "fluxnetworks"
+    ],
+    "projectID": 248020,
+    "slug": "flux-networks",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "forbidden_arcanus"
+    ],
+    "name": "Forbidden and Arcanus",
+    "note": "",
+    "ports": [],
+    "projectID": 309858,
+    "slug": "forbidden-arcanus",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "formations"
+    ],
+    "name": "Formations (Structure Library)",
+    "note": "",
+    "ports": [],
+    "projectID": 915115,
+    "slug": "formations",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "formationsnether"
+    ],
+    "name": "Formations Nether",
+    "note": "",
+    "ports": [],
+    "projectID": 918840,
+    "slug": "formations-nether",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "formationsoverworld"
+    ],
+    "name": "Formations Overworld",
+    "note": "",
+    "ports": [],
+    "projectID": 915324,
+    "slug": "formations-overworld",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "framedblocks"
+    ],
+    "name": "FramedBlocks",
+    "note": "",
+    "ports": [
+      "framedblocks"
+    ],
+    "projectID": 441647,
+    "slug": "framedblocks",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "framework"
+    ],
+    "name": "Framework",
+    "note": "",
+    "ports": [],
+    "projectID": 549225,
+    "slug": "framework",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ftbchunks"
+    ],
+    "name": "FTB Chunks (NeoForge)",
+    "note": "Alternative claim and map system",
+    "ports": [
+      "chunkmap"
+    ],
+    "projectID": 314906,
+    "slug": "ftb-chunks-forge",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "ftbessentials"
+    ],
+    "name": "FTB Essentials (Forge & Fabric)",
+    "note": "",
+    "ports": [],
+    "projectID": 410811,
+    "slug": "ftb-essentials",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ftbfiltersystem"
+    ],
+    "name": "FTB Filter System",
+    "note": "",
+    "ports": [],
+    "projectID": 943925,
+    "slug": "ftb-filter-system",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ftbjeiextras"
+    ],
+    "name": "FTB JEI Extras",
+    "note": "",
+    "ports": [],
+    "projectID": 1103259,
+    "slug": "ftb-jei-extras",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ftblibrary"
+    ],
+    "name": "FTB Library (NeoForge)",
+    "note": "",
+    "ports": [],
+    "projectID": 404465,
+    "slug": "ftb-library-forge",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ftbquests"
+    ],
+    "name": "FTB Quests (NeoForge)",
+    "note": "",
+    "ports": [],
+    "projectID": 289412,
+    "slug": "ftb-quests-forge",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ftbranks"
+    ],
+    "name": "FTB Ranks (NeoForge)",
+    "note": "",
+    "ports": [],
+    "projectID": 314905,
+    "slug": "ftb-ranks-forge",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ftbteams"
+    ],
+    "name": "FTB Teams (NeoForge)",
+    "note": "",
+    "ports": [],
+    "projectID": 404468,
+    "slug": "ftb-teams-forge",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ftbultimine"
+    ],
+    "name": "FTB Ultimine (NeoForge)",
+    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "ports": [
+      "gearbox_veinminer",
+      "veinsweep"
+    ],
+    "projectID": 386134,
+    "slug": "ftb-ultimine-forge",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "ftbxmodcompat"
+    ],
+    "name": "FTB XMod Compat",
+    "note": "",
+    "ports": [],
+    "projectID": 889915,
+    "slug": "ftb-xmod-compat",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "fuelgoeshere"
+    ],
+    "name": "Fuel Goes Here",
+    "note": "",
+    "ports": [],
+    "projectID": 659090,
+    "slug": "fuelgoeshere",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "functionalstorage"
+    ],
+    "name": "Functional Storage",
+    "note": "",
+    "ports": [
+      "functionalstorage"
+    ],
+    "projectID": 556861,
+    "slug": "functional-storage",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "fusion"
+    ],
+    "name": "Fusion (Connected Textures)",
+    "note": "",
+    "ports": [],
+    "projectID": 854949,
+    "slug": "fusion-connected-textures",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "fzzy_config"
+    ],
+    "name": "Fzzy Config",
+    "note": "",
+    "ports": [],
+    "projectID": 1005914,
+    "slug": "fzzy-config",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "gateways"
+    ],
+    "name": "Gateways to Eternity",
+    "note": "",
+    "ports": [
+      "gateways"
+    ],
+    "projectID": 417802,
+    "slug": "gateways-to-eternity",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "geckolib"
+    ],
+    "name": "GeckoLib",
+    "note": "",
+    "ports": [],
+    "projectID": 388172,
+    "slug": "geckolib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "generatorgalore"
+    ],
+    "name": "Generator Galore",
+    "note": "",
+    "ports": [],
+    "projectID": 691049,
+    "slug": "generatorgalore",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "getittogetherdrops"
+    ],
+    "name": "Get It Together, Drops!",
+    "note": "",
+    "ports": [],
+    "projectID": 411045,
+    "slug": "get-it-together-drops",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "glassential"
+    ],
+    "name": "Glassential Renewed",
+    "note": "",
+    "ports": [
+      "glassential"
+    ],
+    "projectID": 945149,
+    "slug": "glassential-renewed",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "glodium"
+    ],
+    "name": "Glodium",
+    "note": "",
+    "ports": [],
+    "projectID": 957920,
+    "slug": "glodium",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "gmut"
+    ],
+    "name": "Gravitational Modulating Additional Unit",
+    "note": "",
+    "ports": [
+      "gmut"
+    ],
+    "projectID": 656136,
+    "slug": "gravitational-modulating-additional-unit",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "guideme"
+    ],
+    "name": "GuideME",
+    "note": "",
+    "ports": [],
+    "projectID": 1173950,
+    "slug": "guideme",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "handcrafted"
+    ],
+    "name": "Handcrafted",
+    "note": "",
+    "ports": [
+      "handcrafted"
+    ],
+    "projectID": 538214,
+    "slug": "handcrafted",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "hardenedarmadillos"
+    ],
+    "name": "Hardened Armadillos",
+    "note": "",
+    "ports": [],
+    "projectID": 1001266,
+    "slug": "hardened-armadillos",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "heyberryshutup"
+    ],
+    "name": "Hey Berry! SHUT UP",
+    "note": "",
+    "ports": [],
+    "projectID": 634227,
+    "slug": "heyberryshutup",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "hostilenetworks"
+    ],
+    "name": "Hostile Neural Networks",
+    "note": "",
+    "ports": [
+      "hostilenetworks"
+    ],
+    "projectID": 552574,
+    "slug": "hostile-neural-networks",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "imfast"
+    ],
+    "name": "I'm Fast",
+    "note": "",
+    "ports": [
+      "imfast"
+    ],
+    "projectID": 1111501,
+    "slug": "im-fast",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "iceandfire"
+    ],
+    "name": "IceAndFire Community Edition",
+    "note": "",
+    "ports": [
+      "iceandfire"
+    ],
+    "projectID": 1040076,
+    "slug": "iceandfire-ce",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "iceberg"
+    ],
+    "name": "Iceberg [Neo/Forge]",
+    "note": "",
+    "ports": [],
+    "projectID": 520110,
+    "slug": "iceberg",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "illagerwarship"
+    ],
+    "name": "Illager Warship",
+    "note": "",
+    "ports": [],
+    "projectID": 1091632,
+    "slug": "illager-warship",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "immediatelyfast"
+    ],
+    "name": "ImmediatelyFast",
+    "note": "",
+    "ports": [],
+    "projectID": 686911,
+    "slug": "immediatelyfast",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "immeng"
+    ],
+    "name": "Immersive Energistics",
+    "note": "",
+    "ports": [],
+    "projectID": 992377,
+    "slug": "immersive-energistics",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "immersiveengineering"
+    ],
+    "name": "Immersive Engineering",
+    "note": "",
+    "ports": [],
+    "projectID": 231951,
+    "slug": "immersive-engineering",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "incontrol"
+    ],
+    "name": "In Control!",
+    "note": "",
+    "ports": [
+      "incontrol"
+    ],
+    "projectID": 257356,
+    "slug": "in-control",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "industrialforegoing"
+    ],
+    "name": "Industrial Foregoing",
+    "note": "",
+    "ports": [
+      "industrialforegoing"
+    ],
+    "projectID": 266515,
+    "slug": "industrial-foregoing",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "industrialforegoingsouls"
+    ],
+    "name": "Industrial Foregoing Souls",
+    "note": "",
+    "ports": [
+      "industrialforegoingsouls"
+    ],
+    "projectID": 904394,
+    "slug": "industrial-foregoing-souls",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "industrialization_overdrive"
+    ],
+    "name": "Industrialization Overdrive",
+    "note": "",
+    "ports": [
+      "industrialization_overdrive"
+    ],
+    "projectID": 1089065,
+    "slug": "industrialization-overdrive",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "integratedcrafting"
+    ],
+    "name": "Integrated Crafting",
+    "note": "",
+    "ports": [
+      "integratedcrafting"
+    ],
+    "projectID": 287357,
+    "slug": "integrated-crafting",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "integrateddynamics"
+    ],
+    "name": "Integrated Dynamics",
+    "note": "",
+    "ports": [
+      "integrateddynamics"
+    ],
+    "projectID": 236307,
+    "slug": "integrated-dynamics",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "integratedscripting"
+    ],
+    "name": "Integrated Scripting",
+    "note": "",
+    "ports": [],
+    "projectID": 889785,
+    "slug": "integrated-scripting",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "integratedterminals"
+    ],
+    "name": "Integrated Terminals",
+    "note": "",
+    "ports": [],
+    "projectID": 295910,
+    "slug": "integrated-terminals",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "integratedtunnels"
+    ],
+    "name": "Integrated Tunnels",
+    "note": "",
+    "ports": [
+      "integratedtunnels"
+    ],
+    "projectID": 251389,
+    "slug": "integrated-tunnels",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "interdimensionalwirelesstransmitter"
+    ],
+    "name": "Interdimensional Wireless Transmitter",
+    "note": "",
+    "ports": [],
+    "projectID": 452645,
+    "slug": "interdimensional-wireless-transmitter",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "invasiveopts"
+    ],
+    "name": "Invasive Optimizations",
+    "note": "",
+    "ports": [],
+    "projectID": 1528432,
+    "slug": "invasive-optimizations",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "invtweaks"
+    ],
+    "name": "Inventory Tweaks - ReFoxed",
+    "note": "",
+    "ports": [
+      "invtweaks"
+    ],
+    "projectID": 976858,
+    "slug": "inventory-tweaks-refoxed",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "iris_search"
+    ],
+    "name": "Iris & Oculus Search",
+    "note": "",
+    "ports": [],
+    "projectID": 1583035,
+    "slug": "iris-search",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Iris Shaders",
+    "note": "",
+    "ports": [],
+    "projectID": 455508,
+    "slug": "irisshaders",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ironfurnaces"
+    ],
+    "name": "Iron Furnaces",
+    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "ports": [
+      "ironfurnaces",
+      "ironfurnaces_foundry"
+    ],
+    "projectID": 237664,
+    "slug": "iron-furnaces",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "ironjetpacks"
+    ],
+    "name": "Iron Jetpacks",
+    "note": "",
+    "ports": [
+      "ironjetpacks"
+    ],
+    "projectID": 284497,
+    "slug": "iron-jetpacks",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "irons_jewelry"
+    ],
+    "name": "Iron's Gems 'n Jewelry",
+    "note": "",
+    "ports": [],
+    "projectID": 1101111,
+    "slug": "irons-jewelry",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "irons_lib"
+    ],
+    "name": "Iron's Lib",
+    "note": "",
+    "ports": [],
+    "projectID": 1492763,
+    "slug": "irons-lib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "irons_spellbooks"
+    ],
+    "name": "Iron's Spells 'n Spellbooks",
+    "note": "",
+    "ports": [],
+    "projectID": 855414,
+    "slug": "irons-spells-n-spellbooks",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "itemcollectors"
+    ],
+    "name": "Item Collectors",
+    "note": "",
+    "ports": [],
+    "projectID": 395620,
+    "slug": "item-collectors",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "jade"
+    ],
+    "name": "Jade 🔍",
+    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "ports": [
+      "gearbox_waila",
+      "jade_horizon",
+      "jade_port"
+    ],
+    "projectID": 324717,
+    "slug": "jade",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "jeistuff"
+    ],
+    "name": "JEI Stuff",
+    "note": "",
+    "ports": [],
+    "projectID": 978621,
+    "slug": "jei-stuff",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "trophymanager"
+    ],
+    "name": "Jonn's Trophies",
+    "note": "",
+    "ports": [],
+    "projectID": 510170,
+    "slug": "jonns-trophies",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "journeymap"
+    ],
+    "name": "JourneyMap",
+    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "ports": [
+      "chunkmap",
+      "world_map_waypoints"
+    ],
+    "projectID": 32274,
+    "slug": "journeymap",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "jumpboat"
+    ],
+    "name": "Jumpy Boats",
+    "note": "",
+    "ports": [],
+    "projectID": 542110,
+    "slug": "jumpy-boats",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "jupiter"
+    ],
+    "name": "Jupiter",
+    "note": "",
+    "ports": [],
+    "projectID": 1072905,
+    "slug": "jupiter",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "justdirethings"
+    ],
+    "name": "Just Dire Things",
+    "note": "",
+    "ports": [
+      "justdirethings"
+    ],
+    "projectID": 1002348,
+    "slug": "just-dire-things",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "jearchaeology"
+    ],
+    "name": "Just Enough Archaeology",
+    "note": "",
+    "ports": [],
+    "projectID": 890755,
+    "slug": "just-enough-archaeology",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "justenoughbreeding"
+    ],
+    "name": "Just Enough Breeding (JEBr)",
+    "note": "",
+    "ports": [],
+    "projectID": 899386,
+    "slug": "justenoughbreeding",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "jei"
+    ],
+    "name": "Just Enough Items (JEI)",
+    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "ports": [
+      "jei_horizon",
+      "jei_hzn"
+    ],
+    "projectID": 238222,
+    "slug": "jei",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "jei_mekanism_multiblocks"
+    ],
+    "name": "Just Enough Mekanism Multiblocks",
+    "note": "",
+    "ports": [],
+    "projectID": 898746,
+    "slug": "just-enough-mekanism-multiblocks",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "justzoom"
+    ],
+    "name": "Just Zoom",
+    "note": "",
+    "ports": [],
+    "projectID": 561885,
+    "slug": "just-zoom",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "keybindbundles"
+    ],
+    "name": "KeyBind Bundles",
+    "note": "",
+    "ports": [
+      "keybindbundles"
+    ],
+    "projectID": 1172594,
+    "slug": "keybind-bundles",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "keybindspurger"
+    ],
+    "name": "KeybindsPurger",
+    "note": "",
+    "ports": [
+      "keybindspurger"
+    ],
+    "projectID": 1099143,
+    "slug": "keybindspurger",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "konkrete"
+    ],
+    "name": "Konkrete",
+    "note": "",
+    "ports": [],
+    "projectID": 410295,
+    "slug": "konkrete",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "kotlinforforge"
+    ],
+    "name": "Kotlin for Forge",
+    "note": "Java runtime or engine-specific optimisation.",
+    "ports": [],
+    "projectID": 351264,
+    "slug": "kotlin-for-forge",
+    "status": "Unnecessary"
+  },
+  {
+    "java": [
+      "kubejs"
+    ],
+    "name": "KubeJS",
+    "note": "",
+    "ports": [],
+    "projectID": 238086,
+    "slug": "kubejs",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "kubejstweaks"
+    ],
+    "name": "KubeJS Tweaks",
+    "note": "",
+    "ports": [],
+    "projectID": 1306367,
+    "slug": "kubejs-tweaks",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "L_Ender 's Cataclysm",
+    "note": "",
+    "ports": [],
+    "projectID": 551586,
+    "slug": "lendercataclysm",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Laser Bridges & Doors ",
+    "note": "",
+    "ports": [
+      "laserbridges"
+    ],
+    "projectID": 776337,
+    "slug": "laser-bridges-doors",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "laserio"
+    ],
+    "name": "LaserIO",
+    "note": "",
+    "ports": [
+      "laserio"
+    ],
+    "projectID": 626839,
+    "slug": "laserio",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "lionfishapi"
+    ],
+    "name": "Lionfish API",
+    "note": "",
+    "ports": [],
+    "projectID": 1001614,
+    "slug": "lionfish-api",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "lithostitched"
+    ],
+    "name": "Lithostitched",
+    "note": "",
+    "ports": [],
+    "projectID": 936015,
+    "slug": "lithostitched",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "little_big_redstone"
+    ],
+    "name": "Little Big Redstone",
+    "note": "",
+    "ports": [
+      "little_big_redstone"
+    ],
+    "projectID": 1180560,
+    "slug": "little-big-redstone",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "livingthings"
+    ],
+    "name": "LivingThings",
+    "note": "",
+    "ports": [],
+    "projectID": 397252,
+    "slug": "living-things",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "lmft"
+    ],
+    "name": "Load My F***ing Tags",
+    "note": "",
+    "ports": [],
+    "projectID": 656346,
+    "slug": "lmft",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Logistics Network",
+    "note": "",
+    "ports": [],
+    "projectID": 1448257,
+    "slug": "logistics-network",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "lootr"
+    ],
+    "name": "Lootr (Forge & NeoForge)",
+    "note": "",
+    "ports": [
+      "lootr"
+    ],
+    "projectID": 361276,
+    "slug": "lootr",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "luminax"
+    ],
+    "name": "Luminax",
+    "note": "",
+    "ports": [],
+    "projectID": 1165932,
+    "slug": "luminax",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "mcwbridges"
+    ],
+    "name": "Macaw's Bridges",
+    "note": "",
+    "ports": [],
+    "projectID": 351725,
+    "slug": "macaws-bridges",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "mcwdoors"
+    ],
+    "name": "Macaw's Doors",
+    "note": "",
+    "ports": [
+      "mcwdoors"
+    ],
+    "projectID": 378646,
+    "slug": "macaws-doors",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mcwfences"
+    ],
+    "name": "Macaw's Fences and Walls",
+    "note": "",
+    "ports": [
+      "mcwfences"
+    ],
+    "projectID": 453925,
+    "slug": "macaws-fences-and-walls",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mcwfurnitures"
+    ],
+    "name": "Macaw's Furniture",
+    "note": "",
+    "ports": [],
+    "projectID": 359540,
+    "slug": "macaws-furniture",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "mcwholidays"
+    ],
+    "name": "Macaw's Holidays",
+    "note": "",
+    "ports": [],
+    "projectID": 930232,
+    "slug": "macaws-holidays",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "mcwlights"
+    ],
+    "name": "Macaw's Lights and Lamps",
+    "note": "",
+    "ports": [],
+    "projectID": 502372,
+    "slug": "macaws-lights-and-lamps",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "mcwpaths"
+    ],
+    "name": "Macaw's Paths and Pavings",
+    "note": "",
+    "ports": [
+      "mcwpaths"
+    ],
+    "projectID": 629153,
+    "slug": "macaws-paths-and-pavings",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mcwroofs"
+    ],
+    "name": "Macaw's Roofs",
+    "note": "",
+    "ports": [],
+    "projectID": 352039,
+    "slug": "macaws-roofs",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Macaw's Stairs",
+    "note": "",
+    "ports": [],
+    "projectID": 1119394,
+    "slug": "macaws-stairs",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "mcwtrpdoors"
+    ],
+    "name": "Macaw's Trapdoors",
+    "note": "",
+    "ports": [
+      "mcwtrpdoors"
+    ],
+    "projectID": 400933,
+    "slug": "macaws-trapdoors",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mcwwindows"
+    ],
+    "name": "Macaw's Windows",
+    "note": "",
+    "ports": [],
+    "projectID": 363569,
+    "slug": "macaws-windows",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "mahoutsukai"
+    ],
+    "name": "Mahou Tsukai",
+    "note": "",
+    "ports": [],
+    "projectID": 342543,
+    "slug": "mahou-tsukai",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "MakeUp - Ultra Fast | Shaders",
+    "note": "",
+    "ports": [],
+    "projectID": 431203,
+    "slug": "makeup-ultra-fast-shader",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "herbsandharvest"
+    ],
+    "name": "Mama's Herbs and Harvest",
+    "note": "",
+    "ports": [],
+    "projectID": 1130473,
+    "slug": "mamas-herbs-and-harvest",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Mama's Merrymaking - A Minecraft Christmas and Winter Holiday Mod",
+    "note": "",
+    "ports": [],
+    "projectID": 430867,
+    "slug": "maidens-merry-making",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "mcjtylib"
+    ],
+    "name": "McJtyLib",
+    "note": "",
+    "ports": [],
+    "projectID": 233105,
+    "slug": "mcjtylib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "merequester"
+    ],
+    "name": "ME Requester",
+    "note": "",
+    "ports": [],
+    "projectID": 688367,
+    "slug": "merequester",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "measurements"
+    ],
+    "name": "Measurements",
+    "note": "",
+    "ports": [
+      "measurements"
+    ],
+    "projectID": 478559,
+    "slug": "measurements",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "megacells"
+    ],
+    "name": "MEGA Cells",
+    "note": "",
+    "ports": [],
+    "projectID": 622112,
+    "slug": "mega-cells",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "mekanism"
+    ],
+    "name": "Mekanism",
+    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "ports": [
+      "mekanism",
+      "mekanism_horizon"
+    ],
+    "projectID": 268560,
+    "slug": "mekanism",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mekanismcovers"
+    ],
+    "name": "Mekanism Covers",
+    "note": "",
+    "ports": [
+      "mekanismcovers"
+    ],
+    "projectID": 1119874,
+    "slug": "mekanism-covers",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mekanismgenerators"
+    ],
+    "name": "Mekanism Generators",
+    "note": "",
+    "ports": [
+      "mekanismgenerators"
+    ],
+    "projectID": 268566,
+    "slug": "mekanism-generators",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mekanismtools"
+    ],
+    "name": "Mekanism Tools",
+    "note": "",
+    "ports": [
+      "mekanismtools"
+    ],
+    "projectID": 268567,
+    "slug": "mekanism-tools",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mekmm"
+    ],
+    "name": "Mekanism:More Machine",
+    "note": "",
+    "ports": [
+      "mekmm"
+    ],
+    "projectID": 1275257,
+    "slug": "mekanism-more-machine",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mekanisticrouters"
+    ],
+    "name": "Mekanistic Routers",
+    "note": "",
+    "ports": [],
+    "projectID": 1148201,
+    "slug": "mekanistic-routers",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "melody"
+    ],
+    "name": "Melody",
+    "note": "",
+    "ports": [],
+    "projectID": 938643,
+    "slug": "melody",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "memorysettings"
+    ],
+    "name": "Memory Settings",
+    "note": "",
+    "ports": [],
+    "projectID": 526901,
+    "slug": "memory-settings",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "mes"
+    ],
+    "name": "MES - Moog's End Structures",
+    "note": "",
+    "ports": [
+      "mes"
+    ],
+    "projectID": 892382,
+    "slug": "moogs-end-structures",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mezz_config"
+    ],
+    "name": "MezzConfig",
+    "note": "",
+    "ports": [],
+    "projectID": 1689768,
+    "slug": "mezzconfig",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "minecolonies"
+    ],
+    "name": "MineColonies",
+    "note": "",
+    "ports": [
+      "minecolonies"
+    ],
+    "projectID": 245506,
+    "slug": "minecolonies",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mininggadgets"
+    ],
+    "name": "Mining Gadgets",
+    "note": "",
+    "ports": [
+      "mininggadgets"
+    ],
+    "projectID": 351748,
+    "slug": "mining-gadgets",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "dummmmmmy"
+    ],
+    "name": "MmmMmmMmmMmm (Target Dummy)",
+    "note": "",
+    "ports": [],
+    "projectID": 225738,
+    "slug": "mmmmmmmmmmmm",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "MNS - Moog's Nether Structures",
+    "note": "",
+    "ports": [],
+    "projectID": 967466,
+    "slug": "mns-moogs-nether-structures",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "mostructures"
+    ],
+    "name": "Mo' Structures (NeoForge/Fabric)",
+    "note": "",
+    "ports": [
+      "mostructures"
+    ],
+    "projectID": 378266,
+    "slug": "mo-structures",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mob_grinding_utils"
+    ],
+    "name": "Mob Grinding Utils",
+    "note": "",
+    "ports": [],
+    "projectID": 254241,
+    "slug": "mob-grinding-utils",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "modelfix"
+    ],
+    "name": "Model Gap Fix",
+    "note": "",
+    "ports": [],
+    "projectID": 676136,
+    "slug": "model-gap-fix",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "moderndynamics"
+    ],
+    "name": "Modern Dynamics",
+    "note": "",
+    "ports": [
+      "moderndynamics"
+    ],
+    "projectID": 552758,
+    "slug": "modern-dynamics",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "modern_industrialization"
+    ],
+    "name": "Modern Industrialization",
+    "note": "",
+    "ports": [
+      "modern_industrialization"
+    ],
+    "projectID": 405388,
+    "slug": "modern-industrialization",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "modernfix"
+    ],
+    "name": "ModernFix",
+    "note": "",
+    "ports": [],
+    "projectID": 790626,
+    "slug": "modernfix",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "modonomicon"
+    ],
+    "name": "Modonomicon",
+    "note": "",
+    "ports": [],
+    "projectID": 538392,
+    "slug": "modonomicon",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "modularbees"
+    ],
+    "name": "Modular Bees",
+    "note": "",
+    "ports": [],
+    "projectID": 1350380,
+    "slug": "modular-bees",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "mffs"
+    ],
+    "name": "Modular Force Field Systems (MFFS)",
+    "note": "",
+    "ports": [],
+    "projectID": 238546,
+    "slug": "mffs",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "modularrouters"
+    ],
+    "name": "Modular Routers",
+    "note": "",
+    "ports": [
+      "modularrouters"
+    ],
+    "projectID": 250294,
+    "slug": "modular-routers",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "monolib"
+    ],
+    "name": "MonoLib",
+    "note": "",
+    "ports": [],
+    "projectID": 968432,
+    "slug": "monolib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "moogs_structures"
+    ],
+    "name": "Moog's Structure Lib (moogs_structures)",
+    "note": "",
+    "ports": [],
+    "projectID": 1337167,
+    "slug": "moogs-structure-lib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "moonlight"
+    ],
+    "name": "Moonlight Lib",
+    "note": "",
+    "ports": [],
+    "projectID": 499980,
+    "slug": "selene",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "moredragoneggs"
+    ],
+    "name": "More Dragon Eggs",
+    "note": "",
+    "ports": [
+      "moredragoneggs"
+    ],
+    "projectID": 358700,
+    "slug": "more-dragon-eggs",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mifa"
+    ],
+    "name": "More Industrial Foregoing Addons (MIFA)",
+    "note": "",
+    "ports": [
+      "mifa"
+    ],
+    "projectID": 1086142,
+    "slug": "mifa",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "moreoverlays"
+    ],
+    "name": "More Overlays Updated",
+    "note": "",
+    "ports": [
+      "moreoverlays"
+    ],
+    "projectID": 391382,
+    "slug": "more-overlays-updated",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "morered"
+    ],
+    "name": "More Red",
+    "note": "",
+    "ports": [
+      "morered"
+    ],
+    "projectID": 387638,
+    "slug": "more-red",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "moreredxcctcompat"
+    ],
+    "name": "More Red x CC:Tweaked Compat",
+    "note": "",
+    "ports": [],
+    "projectID": 867286,
+    "slug": "more-red-x-cc-tweaked-compat",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "mousetweaks"
+    ],
+    "name": "Mouse Tweaks",
+    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "ports": [
+      "mouse_tweaks",
+      "mousewheelie"
+    ],
+    "projectID": 60089,
+    "slug": "mouse-tweaks",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "refurbished_furniture"
+    ],
+    "name": "MrCrayfish's Furniture Mod: Refurbished",
+    "note": "",
+    "ports": [],
+    "projectID": 897116,
+    "slug": "refurbished-furniture",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "MSS - Moog's Soaring Structures",
+    "note": "",
+    "ports": [],
+    "projectID": 1040210,
+    "slug": "mss-moogs-soaring-structures",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "multipiston"
+    ],
+    "name": "Multi-Piston",
+    "note": "",
+    "ports": [],
+    "projectID": 303278,
+    "slug": "multi-piston",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "mvs"
+    ],
+    "name": "MVS - Moog's Voyager Structures",
+    "note": "",
+    "ports": [
+      "mvs"
+    ],
+    "projectID": 656977,
+    "slug": "moogs-voyager-structures",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mysticalagradditions"
+    ],
+    "name": "Mystical Agradditions",
+    "note": "",
+    "ports": [
+      "mysticalagradditions"
+    ],
+    "projectID": 256247,
+    "slug": "mystical-agradditions",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mysticalagriculture"
+    ],
+    "name": "Mystical Agriculture",
+    "note": "",
+    "ports": [
+      "mysticalagriculture"
+    ],
+    "projectID": 246640,
+    "slug": "mystical-agriculture",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "mysticalcustomization"
+    ],
+    "name": "Mystical Customization",
+    "note": "",
+    "ports": [],
+    "projectID": 280441,
+    "slug": "mystical-customization",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "naturesaura"
+    ],
+    "name": "Nature's Aura",
+    "note": "",
+    "ports": [
+      "naturesaura"
+    ],
+    "projectID": 306626,
+    "slug": "natures-aura",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "naturescompass"
+    ],
+    "name": "Nature's Compass",
+    "note": "",
+    "ports": [],
+    "projectID": 252848,
+    "slug": "natures-compass",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "neovitae"
+    ],
+    "name": "Neo Vitae",
+    "note": "",
+    "ports": [
+      "neovitae"
+    ],
+    "projectID": 1404763,
+    "slug": "neovitae",
+    "status": "Experimental"
+  },
+  {
+    "java": [],
+    "name": "Neo Vitae: BloodBorn",
+    "note": "",
+    "ports": [],
+    "projectID": 1757067,
+    "slug": "neo-vitae-bloodborn",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "neo_auth"
+    ],
+    "name": "NeoAuth",
+    "note": "",
+    "ports": [],
+    "projectID": 1140741,
+    "slug": "neoauth",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "hellish_trials"
+    ],
+    "name": "Nether Trials & Chambers",
+    "note": "",
+    "ports": [],
+    "projectID": 1414295,
+    "slug": "hellish-trials",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "netherportalfix"
+    ],
+    "name": "NetherPortalFix",
+    "note": "",
+    "ports": [],
+    "projectID": 241160,
+    "slug": "netherportalfix",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "novillagerdm"
+    ],
+    "name": "No Villager Death Messages",
+    "note": "",
+    "ports": [],
+    "projectID": 451682,
+    "slug": "no-villager-death-messages",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "notenoughanimations"
+    ],
+    "name": "Not Enough Animations",
+    "note": "Withdrawn from Horizon registry: notenoughanimations",
+    "ports": [],
+    "projectID": 433760,
+    "slug": "not-enough-animations",
+    "status": "Incompatible"
+  },
+  {
+    "java": [
+      "not_enough_glyphs"
+    ],
+    "name": "Not Enough Glyphs",
+    "note": "",
+    "ports": [],
+    "projectID": 1023517,
+    "slug": "not-enough-glyphs",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "nullscape"
+    ],
+    "name": "Nullscape",
+    "note": "",
+    "ports": [],
+    "projectID": 570354,
+    "slug": "nullscape",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "observable"
+    ],
+    "name": "Observable",
+    "note": "",
+    "ports": [],
+    "projectID": 509575,
+    "slug": "observable",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "observerlib"
+    ],
+    "name": "ObserverLib",
+    "note": "",
+    "ports": [],
+    "projectID": 316833,
+    "slug": "observerlib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "occultism"
+    ],
+    "name": "Occultism",
+    "note": "",
+    "ports": [
+      "occultism",
+      "occultism_horizon"
+    ],
+    "projectID": 361026,
+    "slug": "occultism",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "occultism_kubejs"
+    ],
+    "name": "Occultism KubeJS",
+    "note": "",
+    "ports": [],
+    "projectID": 525693,
+    "slug": "occultism-kubejs",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "biomeswevegone"
+    ],
+    "name": "Oh The Biomes We've Gone",
+    "note": "",
+    "ports": [],
+    "projectID": 1070751,
+    "slug": "oh-the-biomes-weve-gone",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ohthetreesyoullgrow"
+    ],
+    "name": "Oh The Trees You'll Grow",
+    "note": "",
+    "ports": [],
+    "projectID": 962544,
+    "slug": "oh-the-trees-youll-grow",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "omegaconfig"
+    ],
+    "name": "Omega Config",
+    "note": "",
+    "ports": [],
+    "projectID": 558000,
+    "slug": "omega-config",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "openloader"
+    ],
+    "name": "Open Loader",
+    "note": "",
+    "ports": [],
+    "projectID": 354339,
+    "slug": "open-loader",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "OpenBlocks Elevator",
+    "note": "",
+    "ports": [],
+    "projectID": 250832,
+    "slug": "openblocks-elevator",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "oracle_index"
+    ],
+    "name": "Oracle Index",
+    "note": "",
+    "ports": [],
+    "projectID": 1206582,
+    "slug": "oracle-index",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "oritech"
+    ],
+    "name": "Oritech",
+    "note": "",
+    "ports": [
+      "oritech"
+    ],
+    "projectID": 1030830,
+    "slug": "oritech",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "overloadedarmorbar"
+    ],
+    "name": "Overloaded Armor Bar",
+    "note": "",
+    "ports": [
+      "overloadedarmorbar"
+    ],
+    "projectID": 314002,
+    "slug": "overloaded-armor-bar",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "owo"
+    ],
+    "name": "oωo (owo-lib)",
+    "note": "",
+    "ports": [],
+    "projectID": 532610,
+    "slug": "owo-lib",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Pam's HarvestCraft 2 - Crops",
+    "note": "",
+    "ports": [],
+    "projectID": 361385,
+    "slug": "pams-harvestcraft-2-crops",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Pam's HarvestCraft 2 - Food Core",
+    "note": "",
+    "ports": [],
+    "projectID": 372534,
+    "slug": "pams-harvestcraft-2-food-core",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Pam's HarvestCraft 2 - Food Extended",
+    "note": "",
+    "ports": [],
+    "projectID": 402231,
+    "slug": "pams-harvestcraft-2-food-extended",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Pam's HarvestCraft 2 - Trees",
+    "note": "",
+    "ports": [],
+    "projectID": 365460,
+    "slug": "pams-harvestcraft-2-trees",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "patchouli"
+    ],
+    "name": "Patchouli",
+    "note": "",
+    "ports": [],
+    "projectID": 306770,
+    "slug": "patchouli",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "pipez"
+    ],
+    "name": "Pipez",
+    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "ports": [
+      "infinity_nexus_cables"
+    ],
+    "projectID": 443900,
+    "slug": "pipez",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "placebo"
+    ],
+    "name": "Placebo",
+    "note": "",
+    "ports": [],
+    "projectID": 283644,
+    "slug": "placebo",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "playeranimator"
+    ],
+    "name": "playerAnimator",
+    "note": "",
+    "ports": [],
+    "projectID": 658587,
+    "slug": "playeranimator",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "pneumaticcraft"
+    ],
+    "name": "PneumaticCraft: Repressurized",
+    "note": "",
+    "ports": [
+      "pneumaticcraft"
+    ],
+    "projectID": 281849,
+    "slug": "pneumaticcraft-repressurized",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "pocketstorage"
+    ],
+    "name": "Pocket Storage",
+    "note": "",
+    "ports": [
+      "pocketstorage"
+    ],
+    "projectID": 367734,
+    "slug": "pocket-storage",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "polylib"
+    ],
+    "name": "PolyLib",
+    "note": "",
+    "ports": [],
+    "projectID": 576589,
+    "slug": "polylib",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "Ponder for KubeJS",
+    "note": "",
+    "ports": [],
+    "projectID": 622888,
+    "slug": "ponder-kjs",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "potionsmaster"
+    ],
+    "name": "Potions Master",
+    "note": "",
+    "ports": [],
+    "projectID": 356801,
+    "slug": "potionsmaster",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "powah"
+    ],
+    "name": "Powah! (Rearchitected)",
+    "note": "",
+    "ports": [
+      "powah",
+      "powah_horizon"
+    ],
+    "projectID": 633483,
+    "slug": "powah-rearchitected",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "prickle"
+    ],
+    "name": "Prickle",
+    "note": "",
+    "ports": [],
+    "projectID": 1023259,
+    "slug": "prickle",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "prism"
+    ],
+    "name": "Prism [Neo/Forge]",
+    "note": "",
+    "ports": [],
+    "projectID": 638111,
+    "slug": "prism-lib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "productivebees"
+    ],
+    "name": "Productive Bees",
+    "note": "",
+    "ports": [],
+    "projectID": 377897,
+    "slug": "productivebees",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "productivemetalworks"
+    ],
+    "name": "Productive Metalworks",
+    "note": "",
+    "ports": [],
+    "projectID": 1184570,
+    "slug": "productive-metalworks",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "productivetrees"
+    ],
+    "name": "Productive Trees",
+    "note": "",
+    "ports": [],
+    "projectID": 867074,
+    "slug": "productivetrees",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "pylons"
+    ],
+    "name": "Pylons",
+    "note": "",
+    "ports": [],
+    "projectID": 518211,
+    "slug": "pylons",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ftbquestslangsplitter"
+    ],
+    "name": "Quests Lang Splitter",
+    "note": "",
+    "ports": [],
+    "projectID": 1326856,
+    "slug": "ftb-quests-lang-splitter",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "railcraft"
+    ],
+    "name": "Railcraft Reborn",
+    "note": "",
+    "ports": [],
+    "projectID": 901491,
+    "slug": "railcraft-reborn",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "rangedpumps"
+    ],
+    "name": "Ranged Pumps",
+    "note": "",
+    "ports": [
+      "rangedpumps"
+    ],
+    "projectID": 247496,
+    "slug": "ranged-pumps",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "rebind_narrator"
+    ],
+    "name": "Rebind Narrator",
+    "note": "",
+    "ports": [],
+    "projectID": 296996,
+    "slug": "rebind-narrator",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "rechiseled"
+    ],
+    "name": "Rechiseled",
+    "note": "",
+    "ports": [],
+    "projectID": 558998,
+    "slug": "rechiseled",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "rechiseled_chipped"
+    ],
+    "name": "Rechiseled: Chipped",
+    "note": "",
+    "ports": [],
+    "projectID": 1007578,
+    "slug": "rechiseled-chipped",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "rechiseledcreate"
+    ],
+    "name": "Rechiseled: Create",
+    "note": "",
+    "ports": [],
+    "projectID": 888624,
+    "slug": "rechiseled-create",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "redstonepen"
+    ],
+    "name": "Redstone Pen",
+    "note": "",
+    "ports": [
+      "redstonepen"
+    ],
+    "projectID": 461710,
+    "slug": "redstone-pen",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "refinedfluidsubstitution"
+    ],
+    "name": "Refined Fluid Substitution",
+    "note": "",
+    "ports": [],
+    "projectID": 1654826,
+    "slug": "refined-fluid-substitution",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "refinedstorage"
+    ],
+    "name": "Refined Storage",
+    "note": "",
+    "ports": [
+      "refined_storage_horizon",
+      "refinedstorage"
+    ],
+    "projectID": 243076,
+    "slug": "refined-storage",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "refinedstorage_curios_integration"
+    ],
+    "name": "Refined Storage - Curios Integration",
+    "note": "",
+    "ports": [],
+    "projectID": 1230729,
+    "slug": "refined-storage-curios-integration",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "refinedstorage_jei_integration"
+    ],
+    "name": "Refined Storage - JEI Integration",
+    "note": "",
+    "ports": [],
+    "projectID": 1230497,
+    "slug": "refined-storage-jei-integration",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "refinedstorage_mekanism_integration"
+    ],
+    "name": "Refined Storage - Mekanism Integration",
+    "note": "",
+    "ports": [],
+    "projectID": 1230504,
+    "slug": "refined-storage-mekanism-integration",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "refinedstorage_quartz_arsenal"
+    ],
+    "name": "Refined Storage - Quartz Arsenal",
+    "note": "",
+    "ports": [
+      "refinedstorage_quartz_arsenal"
+    ],
+    "projectID": 1230483,
+    "slug": "refined-storage-quartz-arsenal",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "refinedtypes"
+    ],
+    "name": "Refined Types",
+    "note": "",
+    "ports": [
+      "refinedtypes"
+    ],
+    "projectID": 1327983,
+    "slug": "refined-types",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "rsinsertexportupgrade"
+    ],
+    "name": "Refined Wireless Upgrades",
+    "note": "",
+    "ports": [],
+    "projectID": 897173,
+    "slug": "refined-wireless-upgrades",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "regions_unexplored"
+    ],
+    "name": "Regions Unexplored",
+    "note": "",
+    "ports": [
+      "regions_unexplored"
+    ],
+    "projectID": 659110,
+    "slug": "regions-unexplored",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "relics"
+    ],
+    "name": "Relics",
+    "note": "",
+    "ports": [],
+    "projectID": 445274,
+    "slug": "relics-mod",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "reliquary"
+    ],
+    "name": "Reliquary Reincarnations",
+    "note": "",
+    "ports": [],
+    "projectID": 241319,
+    "slug": "reliquary-reincarnations",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "reliquified_artifacts"
+    ],
+    "name": "Reliquified Artifacts",
+    "note": "",
+    "ports": [],
+    "projectID": 1100379,
+    "slug": "reliquified-artifacts",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "repeatable_trial_vaults"
+    ],
+    "name": "Repeatable Trial Vaults",
+    "note": "",
+    "ports": [
+      "repeatable_trial_vaults"
+    ],
+    "projectID": 1070541,
+    "slug": "repeatable-trial-vaults",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "repurposed_structures"
+    ],
+    "name": "Repurposed Structures (Neoforge/Forge)",
+    "note": "",
+    "ports": [
+      "repurposed_structures"
+    ],
+    "projectID": 368293,
+    "slug": "repurposed-structures",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "resourcefulconfig"
+    ],
+    "name": "Resourceful Config",
+    "note": "",
+    "ports": [],
+    "projectID": 714059,
+    "slug": "resourceful-config",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "resourcefullib"
+    ],
+    "name": "Resourceful Lib",
+    "note": "",
+    "ports": [],
+    "projectID": 570073,
+    "slug": "resourceful-lib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "restrictions"
+    ],
+    "name": "Restrictions",
+    "note": "",
+    "ports": [
+      "restrictions"
+    ],
+    "projectID": 282805,
+    "slug": "restrictions",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "rftoolsbase"
+    ],
+    "name": "RFTools Base",
+    "note": "",
+    "ports": [
+      "rftoolsbase"
+    ],
+    "projectID": 326041,
+    "slug": "rftools-base",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "rftoolsbuilder"
+    ],
+    "name": "RFTools Builder",
+    "note": "",
+    "ports": [
+      "rftoolsbuilder"
+    ],
+    "projectID": 347706,
+    "slug": "rftools-builder",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "rftoolspower"
+    ],
+    "name": "RFTools Power",
+    "note": "",
+    "ports": [
+      "rftoolspower"
+    ],
+    "projectID": 290209,
+    "slug": "rftools-power",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "rftoolsstorage"
+    ],
+    "name": "RFTools Storage",
+    "note": "",
+    "ports": [
+      "rftoolsstorage"
+    ],
+    "projectID": 350006,
+    "slug": "rftools-storage",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "rftoolsutility"
+    ],
+    "name": "RFTools Utility",
+    "note": "",
+    "ports": [
+      "rftoolsutility"
+    ],
+    "projectID": 342466,
+    "slug": "rftools-utility",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "rhino"
+    ],
+    "name": "Rhino",
+    "note": "",
+    "ports": [],
+    "projectID": 416294,
+    "slug": "rhino",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "rootsclassic"
+    ],
+    "name": "Roots Classic",
+    "note": "",
+    "ports": [
+      "rootsclassic"
+    ],
+    "projectID": 295780,
+    "slug": "roots-classic",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "sawmill"
+    ],
+    "name": "Sawmill",
+    "note": "",
+    "ports": [],
+    "projectID": 964817,
+    "slug": "sawmill",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "ScalableCatsForce"
+    ],
+    "name": "Scalable Cat's Force",
+    "note": "",
+    "ports": [],
+    "projectID": 320926,
+    "slug": "scalable-cats-force",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "searchables"
+    ],
+    "name": "Searchables",
+    "note": "",
+    "ports": [],
+    "projectID": 858542,
+    "slug": "searchables",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "securitycraft"
+    ],
+    "name": "Security Craft",
+    "note": "",
+    "ports": [
+      "securitycraft"
+    ],
+    "projectID": 64760,
+    "slug": "security-craft",
+    "status": "Experimental"
+  },
+  {
+    "java": [],
+    "name": "ShatterLib | OctoLib",
+    "note": "",
+    "ports": [],
+    "projectID": 916747,
+    "slug": "shatterbyte-lib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "shiny"
+    ],
+    "name": "Shiny! Mobs",
+    "note": "",
+    "ports": [],
+    "projectID": 552172,
+    "slug": "shiny",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "shrink"
+    ],
+    "name": "Shrink.",
+    "note": "",
+    "ports": [],
+    "projectID": 426386,
+    "slug": "shrink_",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "silentgear"
+    ],
+    "name": "Silent Gear",
+    "note": "",
+    "ports": [
+      "silentgear"
+    ],
+    "projectID": 297039,
+    "slug": "silent-gear",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "sgearmetalworks"
+    ],
+    "name": "Silent Gear Metalworks",
+    "note": "",
+    "ports": [],
+    "projectID": 1199188,
+    "slug": "silent-gear-metalworks",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "silentlib"
+    ],
+    "name": "Silent Lib (silentlib)",
+    "note": "",
+    "ports": [],
+    "projectID": 242998,
+    "slug": "silent-lib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "silentgems"
+    ],
+    "name": "Silent's Gems",
+    "note": "",
+    "ports": [
+      "silentgems"
+    ],
+    "projectID": 220311,
+    "slug": "silents-gems",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "simplebackups"
+    ],
+    "name": "Simple Backups",
+    "note": "",
+    "ports": [
+      "simplebackups"
+    ],
+    "projectID": 583228,
+    "slug": "simple-backups",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "simplemagnets"
+    ],
+    "name": "Simple Magnets",
+    "note": "",
+    "ports": [],
+    "projectID": 394140,
+    "slug": "simple-magnets",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "simple_weather"
+    ],
+    "name": "Simple Weather",
+    "note": "",
+    "ports": [],
+    "projectID": 983390,
+    "slug": "simple-weather",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "simplylight"
+    ],
+    "name": "Simply Light",
+    "note": "",
+    "ports": [
+      "simplylight"
+    ],
+    "projectID": 300331,
+    "slug": "simply-light",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "smartbrainlib"
+    ],
+    "name": "SmartBrainLib (Forge/Fabric/Quilt)",
+    "note": "",
+    "ports": [],
+    "projectID": 661293,
+    "slug": "smartbrainlib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "smithingtemplateviewer"
+    ],
+    "name": "Smithing Template Viewer for JEI/EMI",
+    "note": "",
+    "ports": [
+      "smithingtemplateviewer"
+    ],
+    "projectID": 1133580,
+    "slug": "smithing-template-viewer",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "sodium"
+    ],
+    "name": "Sodium",
+    "note": "Java runtime or engine-specific optimisation.",
+    "ports": [],
+    "projectID": 394468,
+    "slug": "sodium",
+    "status": "Unnecessary"
+  },
+  {
+    "java": [
+      "sodium_extra"
+    ],
+    "name": "Sodium Extra",
+    "note": "",
+    "ports": [],
+    "projectID": 447673,
+    "slug": "sodium-extra",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "sophisticatedbackpacks"
+    ],
+    "name": "Sophisticated Backpacks",
+    "note": "",
+    "ports": [],
+    "projectID": 422301,
+    "slug": "sophisticated-backpacks",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "sophisticatedbackpackscreateintegration"
+    ],
+    "name": "Sophisticated Backpacks Create Integration",
+    "note": "",
+    "ports": [],
+    "projectID": 1238567,
+    "slug": "sophisticated-backpacks-create-integration",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "sophisticatedcore"
+    ],
+    "name": "Sophisticated Core",
+    "note": "",
+    "ports": [
+      "sophisticatedcore"
+    ],
+    "projectID": 618298,
+    "slug": "sophisticated-core",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "sophisticatedstorage"
+    ],
+    "name": "Sophisticated Storage",
+    "note": "",
+    "ports": [],
+    "projectID": 619320,
+    "slug": "sophisticated-storage",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "sophisticatedstoragecreateintegration"
+    ],
+    "name": "Sophisticated Storage Create Integration",
+    "note": "",
+    "ports": [],
+    "projectID": 1226755,
+    "slug": "sophisticated-storage-create-integration",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "sophisticatedstorageinmotion"
+    ],
+    "name": "Sophisticated Storage in Motion",
+    "note": "",
+    "ports": [],
+    "projectID": 1166930,
+    "slug": "sophisticated-storage-in-motion",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "soulplied_energistics"
+    ],
+    "name": "Soulplied Energistics",
+    "note": "",
+    "ports": [],
+    "projectID": 1143614,
+    "slug": "soulplied-energistics",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "spark"
+    ],
+    "name": "spark",
+    "note": "",
+    "ports": [],
+    "projectID": 361579,
+    "slug": "spark",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "solcarrot"
+    ],
+    "name": "Spice of Life: Carrot Edition",
+    "note": "",
+    "ports": [
+      "solcarrot"
+    ],
+    "projectID": 277616,
+    "slug": "spice-of-life-carrot-edition",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "starbunclemania"
+    ],
+    "name": "StarbuncleMania",
+    "note": "",
+    "ports": [],
+    "projectID": 746215,
+    "slug": "starbunclemania",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "stepcrafter"
+    ],
+    "name": "Step Crafter",
+    "note": "",
+    "ports": [
+      "stepcrafter"
+    ],
+    "projectID": 1398054,
+    "slug": "step-crafter",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "storagedelight"
+    ],
+    "name": "Storage Delight (Forge & Neoforge)",
+    "note": "",
+    "ports": [
+      "storagedelight"
+    ],
+    "projectID": 979761,
+    "slug": "storage-delight-forge",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "structory"
+    ],
+    "name": "Structory",
+    "note": "",
+    "ports": [],
+    "projectID": 636540,
+    "slug": "structory",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "structory_towers"
+    ],
+    "name": "Structory: Towers",
+    "note": "",
+    "ports": [],
+    "projectID": 783522,
+    "slug": "structory-towers",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "StructureOverlapless",
+    "note": "",
+    "ports": [],
+    "projectID": 1451998,
+    "slug": "structureoverlapless",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "structurize"
+    ],
+    "name": "Structurize",
+    "note": "",
+    "ports": [],
+    "projectID": 298744,
+    "slug": "structurize",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "stylecolonies"
+    ],
+    "name": "Stylecolonies",
+    "note": "",
+    "ports": [],
+    "projectID": 827507,
+    "slug": "stylecolonies",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "sfm"
+    ],
+    "name": "Super Factory Manager ( SFM )",
+    "note": "",
+    "ports": [
+      "sfm"
+    ],
+    "projectID": 306935,
+    "slug": "super-factory-manager",
+    "status": "Experimental"
+  },
+  {
+    "java": [],
+    "name": "SuperMartijn642's Config Lib",
+    "note": "",
+    "ports": [],
+    "projectID": 438332,
+    "slug": "supermartijn642s-config-lib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "supermartijn642corelib"
+    ],
+    "name": "SuperMartijn642's Core Lib",
+    "note": "",
+    "ports": [],
+    "projectID": 454372,
+    "slug": "supermartijn642s-core-lib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "supplementaries"
+    ],
+    "name": "Supplementaries",
+    "note": "",
+    "ports": [],
+    "projectID": 412082,
+    "slug": "supplementaries",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "sushigocrafting"
+    ],
+    "name": "Sushi Go Crafting",
+    "note": "",
+    "ports": [
+      "sushigocrafting"
+    ],
+    "projectID": 452500,
+    "slug": "sushigocrafting",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "sussysniffers"
+    ],
+    "name": "Sussy Sniffers",
+    "note": "",
+    "ports": [],
+    "projectID": 1083346,
+    "slug": "sussy-sniffers",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "tempad"
+    ],
+    "name": "Tempad",
+    "note": "",
+    "ports": [],
+    "projectID": 514923,
+    "slug": "tempad",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "terrablender"
+    ],
+    "name": "TerraBlender (NeoForge)",
+    "note": "",
+    "ports": [],
+    "projectID": 940057,
+    "slug": "terrablender-neoforge",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "tesseract_api"
+    ],
+    "name": "Tesseract API (NeoForge)",
+    "note": "",
+    "ports": [],
+    "projectID": 1067672,
+    "slug": "tesseract-api-neoforge",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "aether"
+    ],
+    "name": "The Aether",
+    "note": "",
+    "ports": [],
+    "projectID": 255308,
+    "slug": "aether",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "the_bumblezone"
+    ],
+    "name": "The Bumblezone (NeoForge/Forge)",
+    "note": "",
+    "ports": [
+      "the_bumblezone"
+    ],
+    "projectID": 362479,
+    "slug": "the-bumblezone-forge",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "twilightforest"
+    ],
+    "name": "The Twilight Forest",
+    "note": "Withdrawn from Horizon registry: twilightforest",
+    "ports": [],
+    "projectID": 227639,
+    "slug": "the-twilight-forest",
+    "status": "Incompatible"
+  },
+  {
+    "java": [
+      "undergarden"
+    ],
+    "name": "The Undergarden",
+    "note": "",
+    "ports": [
+      "undergarden"
+    ],
+    "projectID": 379849,
+    "slug": "the-undergarden",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "theurgy"
+    ],
+    "name": "Theurgy",
+    "note": "",
+    "ports": [
+      "theurgy"
+    ],
+    "projectID": 430636,
+    "slug": "theurgy",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "theurgy_kubejs"
+    ],
+    "name": "Theurgy KubeJS",
+    "note": "",
+    "ports": [],
+    "projectID": 963206,
+    "slug": "theurgy-kubejs",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "tiab"
+    ],
+    "name": "Time in a Bottle",
+    "note": "",
+    "ports": [
+      "tiab"
+    ],
+    "projectID": 895919,
+    "slug": "time-in-a-bottle",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "titanium"
+    ],
+    "name": "Titanium",
+    "note": "",
+    "ports": [],
+    "projectID": 287342,
+    "slug": "titanium",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "toastcontrol"
+    ],
+    "name": "Toast Control",
+    "note": "",
+    "ports": [
+      "toastcontrol"
+    ],
+    "projectID": 271740,
+    "slug": "toast-control",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "toolbelt"
+    ],
+    "name": "Tool Belt",
+    "note": "",
+    "ports": [
+      "toolbelt"
+    ],
+    "projectID": 260262,
+    "slug": "tool-belt",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "torchmaster"
+    ],
+    "name": "Torchmaster",
+    "note": "",
+    "ports": [
+      "torchmaster"
+    ],
+    "projectID": 254268,
+    "slug": "torchmaster",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "t_and_t"
+    ],
+    "name": "Towns and Towers",
+    "note": "",
+    "ports": [
+      "towns_and_towers_horizon"
+    ],
+    "projectID": 626761,
+    "slug": "towns-and-towers",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "towntalk"
+    ],
+    "name": "TownTalk",
+    "note": "",
+    "ports": [],
+    "projectID": 900364,
+    "slug": "towntalk",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "transfer_labels"
+    ],
+    "name": "Transfer Labels",
+    "note": "",
+    "ports": [
+      "transfer_labels"
+    ],
+    "projectID": 1184406,
+    "slug": "transfer-labels",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "trashcans"
+    ],
+    "name": "Trash Cans",
+    "note": "",
+    "ports": [],
+    "projectID": 394535,
+    "slug": "trash-cans",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "trashslot"
+    ],
+    "name": "TrashSlot",
+    "note": "",
+    "ports": [],
+    "projectID": 235577,
+    "slug": "trashslot",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "treetap"
+    ],
+    "name": "Tree Tap",
+    "note": "",
+    "ports": [],
+    "projectID": 927874,
+    "slug": "treetap",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "underground_villages"
+    ],
+    "name": "Underground Villages",
+    "note": "",
+    "ports": [
+      "underground_villages"
+    ],
+    "projectID": 606989,
+    "slug": "underground-villages",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "universalgrid"
+    ],
+    "name": "Universal Grid",
+    "note": "",
+    "ports": [
+      "universalgrid"
+    ],
+    "projectID": 536160,
+    "slug": "universal-grid",
+    "status": "Experimental"
+  },
+  {
+    "java": [],
+    "name": "Unrestricted",
+    "note": "",
+    "ports": [],
+    "projectID": 1812311,
+    "slug": "unrestricted",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "uranus"
+    ],
+    "name": "Uranus",
+    "note": "",
+    "ports": [],
+    "projectID": 1010827,
+    "slug": "uranus",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "utilitarian"
+    ],
+    "name": "Utilitarian",
+    "note": "",
+    "ports": [],
+    "projectID": 929559,
+    "slug": "utilitarian",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "utilityvest"
+    ],
+    "name": "Utility Vest",
+    "note": "",
+    "ports": [
+      "utilityvest"
+    ],
+    "projectID": 1284144,
+    "slug": "utility-vest",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "valhelsia_core"
+    ],
+    "name": "Valhelsia Core",
+    "note": "",
+    "ports": [],
+    "projectID": 416935,
+    "slug": "valhelsia-core",
+    "status": "Missing"
+  },
+  {
+    "java": [],
+    "name": "ValkyrieLib",
+    "note": "",
+    "ports": [],
+    "projectID": 245480,
+    "slug": "valkyrielib",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "variantsandventures"
+    ],
+    "name": "Variants&Ventures",
+    "note": "",
+    "ports": [],
+    "projectID": 981139,
+    "slug": "variants-and-ventures",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "villagesandpillages"
+    ],
+    "name": "Villages&Pillages",
+    "note": "",
+    "ports": [],
+    "projectID": 915531,
+    "slug": "villages-and-pillages",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "waystones"
+    ],
+    "name": "Waystones",
+    "note": "Alternative travel system",
+    "ports": [
+      "wayfarer_stones",
+      "wayfarer_stones_native"
+    ],
+    "projectID": 245755,
+    "slug": "waystones",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "dungeons_arise"
+    ],
+    "name": "When Dungeons Arise - Forge!",
+    "note": "",
+    "ports": [],
+    "projectID": 442508,
+    "slug": "when-dungeons-arise",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "wirelesschargers"
+    ],
+    "name": "Wireless Chargers",
+    "note": "",
+    "ports": [],
+    "projectID": 510656,
+    "slug": "wireless-chargers",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "wstweaks"
+    ],
+    "name": "Wither Skeleton Tweaks",
+    "note": "",
+    "ports": [
+      "wstweaks"
+    ],
+    "projectID": 255902,
+    "slug": "wither-skeleton-tweaks",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "wits"
+    ],
+    "name": "WITS (What Is This Structure?)",
+    "note": "",
+    "ports": [],
+    "projectID": 909375,
+    "slug": "wits",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "xnet"
+    ],
+    "name": "XNet",
+    "note": "",
+    "ports": [
+      "xnet"
+    ],
+    "projectID": 260912,
+    "slug": "xnet",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "xtonesreworked"
+    ],
+    "name": "Xtones Reworked",
+    "note": "",
+    "ports": [
+      "xtonesreworked"
+    ],
+    "projectID": 694231,
+    "slug": "xtones-reworked",
+    "status": "Experimental"
+  },
+  {
+    "java": [],
+    "name": "XyCraft",
+    "note": "",
+    "ports": [],
+    "projectID": 653786,
+    "slug": "xycraft",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "xycraft_machines"
+    ],
+    "name": "XyCraft: Machines",
+    "note": "",
+    "ports": [],
+    "projectID": 653791,
+    "slug": "xycraft-machines",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "xycraft_override"
+    ],
+    "name": "XyCraft: Override",
+    "note": "",
+    "ports": [],
+    "projectID": 653790,
+    "slug": "xycraft-override",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "xycraft_world"
+    ],
+    "name": "XyCraft: World",
+    "note": "",
+    "ports": [],
+    "projectID": 653789,
+    "slug": "xycraft-world",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "yeetusexperimentus"
+    ],
+    "name": "Yeetus Experimentus",
+    "note": "",
+    "ports": [],
+    "projectID": 635427,
+    "slug": "yeetusexperimentus",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "yet_another_config_lib_v3"
+    ],
+    "name": "YetAnotherConfigLib",
+    "note": "",
+    "ports": [],
+    "projectID": 667299,
+    "slug": "yacl",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "yungsapi"
+    ],
+    "name": "YUNG's API (NeoForge) [1.20.4-1.21.1 ONLY]",
+    "note": "",
+    "ports": [],
+    "projectID": 1015100,
+    "slug": "yungs-api-neoforge",
+    "status": "Missing"
+  },
+  {
+    "java": [
+      "betterdeserttemples"
+    ],
+    "name": "YUNG's Better Desert Temples (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+    "note": "",
+    "ports": [
+      "betterdeserttemples"
+    ],
+    "projectID": 1015114,
+    "slug": "yungs-better-desert-temples-neoforge",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "betterdungeons"
+    ],
+    "name": "YUNG's Better Dungeons (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+    "note": "",
+    "ports": [
+      "betterdungeons"
+    ],
+    "projectID": 1015112,
+    "slug": "yungs-better-dungeons-neoforge",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "betterendisland"
+    ],
+    "name": "YUNG's Better End Island (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+    "note": "",
+    "ports": [
+      "betterendisland"
+    ],
+    "projectID": 1015127,
+    "slug": "yungs-better-end-island-neoforge",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "betterjungletemples"
+    ],
+    "name": "YUNG's Better Jungle Temples (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+    "note": "",
+    "ports": [
+      "betterjungletemples"
+    ],
+    "projectID": 1015123,
+    "slug": "yungs-better-jungle-temples-neoforge",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "bettermineshafts"
+    ],
+    "name": "YUNG's Better Mineshafts (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+    "note": "",
+    "ports": [
+      "bettermineshafts"
+    ],
+    "projectID": 1015096,
+    "slug": "yungs-better-mineshafts-neoforge",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "betterfortresses"
+    ],
+    "name": "YUNG's Better Nether Fortresses (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+    "note": "",
+    "ports": [
+      "betterfortresses"
+    ],
+    "projectID": 1015118,
+    "slug": "yungs-better-nether-fortresses-neoforge",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "betteroceanmonuments"
+    ],
+    "name": "YUNG's Better Ocean Monuments (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+    "note": "",
+    "ports": [
+      "betteroceanmonuments"
+    ],
+    "projectID": 1015115,
+    "slug": "yungs-better-ocean-monuments-neoforge",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "betterstrongholds"
+    ],
+    "name": "YUNG's Better Strongholds (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+    "note": "",
+    "ports": [
+      "betterstrongholds"
+    ],
+    "projectID": 1015105,
+    "slug": "yungs-better-strongholds-neoforge",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "betterwitchhuts"
+    ],
+    "name": "YUNG's Better Witch Huts (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+    "note": "",
+    "ports": [
+      "betterwitchhuts"
+    ],
+    "projectID": 1015144,
+    "slug": "yungs-better-witch-huts-neoforge",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "yungsextras"
+    ],
+    "name": "YUNG's Extras (NeoForge) [1.20.4 - 1.21.1 ONLY]",
+    "note": "",
+    "ports": [
+      "yungsextras"
+    ],
+    "projectID": 1015146,
+    "slug": "yungs-extras-neoforge",
+    "status": "Experimental"
+  },
+  {
+    "java": [
+      "zerocore"
+    ],
+    "name": "ZeroCore 2",
+    "note": "",
+    "ports": [],
+    "projectID": 247921,
+    "slug": "zerocore",
+    "status": "Missing"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "BCB",
+    " A "
+  ],
+  "key": {
+    "A": "minecraft:copper_ingot",
+    "B": "minecraft:redstone",
+    "C": "infinity_nexus_core:advanced_component"
+  },
+  "result": {
+    "id": "infinity_core:relay"
+  }
+}

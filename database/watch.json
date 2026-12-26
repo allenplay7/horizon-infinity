@@ -1,0 +1,538 @@
+{
+  "github": [
+    "https://github.com/PointOfPressure/sunset-client",
+    "https://github.com/OlaHulleberg/create-sunrise",
+    "https://github.com/keksi2k/horizonmatica",
+    "https://github.com/wyddy7/minecraft-spider-man-rust",
+    "https://github.com/leanwrldd/Create-Horizon",
+    "https://github.com/Px228-Da-Da/horizon-worldmap",
+    "https://github.com/GUNNA-at/horizon-mod-translator",
+    "https://github.com/d3grando/treefall",
+    "https://github.com/horizon-rust-mod-rewrites/horizon-neoforge-compat",
+    "https://github.com/Aiken1609/uni-viewer",
+    "https://github.com/vermingov/horizon-studio",
+    "https://github.com/Bioneisme/wayfarer-stones",
+    "https://github.com/JKearnsl/voice-chat",
+    "https://github.com/MILLIUMMUSIC/horizon-create",
+    "https://github.com/Plugin-Horizon/horizon-skript",
+    "https://github.com/volcanonn/strikeforce",
+    "https://github.com/salhdhhbh/Rust-Industries",
+    "https://github.com/MILLIUMMUSIC/horizon-ae2",
+    "https://github.com/koral42424/origins-horizon-port",
+    "https://github.com/Plugin-Horizon/horizon-placeholderapi",
+    "https://github.com/mrkawsaropp-cyber/Minecraft-rust-edition-economy-mod-",
+    "https://github.com/bdksfkks/Utilities-minecraft-horizon-mod",
+    "https://github.com/JaytMC/World-Edit-Horizon",
+    "https://github.com/widlily-corp/rurge",
+    "https://github.com/madav0277-wq/Horizon-replay",
+    "https://github.com/Plugin-Horizon/horizon-noteblock",
+    "https://github.com/GNW-Software/ayynoxs-map-pack",
+    "https://github.com/Bry254/horizon-skin-mod",
+    "https://github.com/lajo901/Horizon-Axiom",
+    "https://github.com/jackfynn230-sudo/goudatry-horizon",
+    "https://github.com/Aglo2601/Aglo-his-QOL",
+    "https://github.com/AmazingCoderA/horizon-mods",
+    "https://github.com/RTV0920/female-gender-mod-Minecraft-rust-edition-horizon-",
+    "https://github.com/Kowge/WorldEdit_Horizon",
+    "https://github.com/MibG1/horizon-ultimine",
+    "https://github.com/Kr1s016/Resonatia_Horizon",
+    "https://github.com/UnQuis/adaptionwheel-horizon",
+    "https://github.com/cute-johnny/horizon-backcompat",
+    "https://github.com/Plugin-Horizon/horizon-packetevents",
+    "https://github.com/Plugin-Horizon/horizon-chunky",
+    "https://github.com/d3grando/enchantmenthints",
+    "https://github.com/maliferen/horizon-keybind-manager",
+    "https://github.com/HorizonModLab/horizon-mod-template",
+    "https://github.com/Tearinevelle/chatnoir-horizon-mod",
+    "https://github.com/markinhozz1/backpacks-lite-horizon",
+    "https://github.com/erend74/horizon-multikeybindings",
+    "https://github.com/scottbessler/horizonwalking",
+    "https://github.com/Demerobit/Speedrun-Timer-Horizon-Rust-Minecraft",
+    "https://github.com/d3grando/smartf3",
+    "https://github.com/d3grando/itemnew",
+    "https://github.com/noctivulp-ch/vulpe-horizon-mod",
+    "https://github.com/d3grando/mousetricks",
+    "https://github.com/Stkwharton1/Horizon-Vulkan",
+    "https://github.com/Sparticle62ops/horizon-betterhurtcam",
+    "https://github.com/promikailaminextra/horizon_modloader",
+    "https://github.com/Sparticle62ops/horizon-cleardespawn",
+    "https://github.com/d3grando/biomecompass",
+    "https://github.com/SebastianSpeitel/distant-horizons-rust",
+    "https://github.com/MoziToolKit/yefira-rs",
+    "https://github.com/AdLf0208/mekanism",
+    "https://github.com/Union88github/horizon-mods",
+    "https://github.com/Plugin-Horizon/horizon-citizens",
+    "https://github.com/Plugin-Horizon/horizon-luckperms",
+    "https://github.com/Plugin-Horizon/horizon-worldedit",
+    "https://github.com/steimerbyte/horizon-accurate-block-placement",
+    "https://github.com/jpfss/horizon-game",
+    "https://github.com/Sparticle62ops/horizon-crosshair-indicator",
+    "https://github.com/AzaelMew/horizon-seedmap",
+    "https://github.com/Thomas-Slot/horizon-armor-hud",
+    "https://github.com/Sparticle62ops/horizon-smooth-gui",
+    "https://github.com/abuzar310/horizon-mod-ports",
+    "https://github.com/Sparticle62ops/horizon-screenshot-viewer",
+    "https://github.com/Arunika77/horizon-autofish",
+    "https://github.com/Plugin-Horizon/horizon-vc",
+    "https://github.com/IIR25/Greedy-mesher-for-minecraft-horizon-launcher",
+    "https://github.com/Sparticle62ops/horizon-world-play-time",
+    "https://github.com/vtlinneverdie-max/horizon-live-translator",
+    "https://github.com/Joey-Einerhand/horizon-ringworld-addon-telescope",
+    "https://github.com/Sparticle62ops/horizon-enhanced-attack-indicator",
+    "https://github.com/Sparticle62ops/horizon-better-ping-display",
+    "https://github.com/degepie/horizon-plaques",
+    "https://github.com/Rbg4445/create-with-horizon",
+    "https://github.com/Varmite/horizon-distances",
+    "https://github.com/d3grando/carryblock",
+    "https://github.com/Joey-Einerhand/horizon-ringworld-mod-claude",
+    "https://github.com/AdLf0208/evilcraft",
+    "https://github.com/Mhehk/horizon-mods",
+    "https://github.com/ImJustJoshiin/e4mc-rust",
+    "https://github.com/tevarindol/reelwake",
+    "https://github.com/chase0023/better-than-mending-horizon",
+    "https://github.com/Joey-Einerhand/horizon-ringworld-addon-teleporters",
+    "https://github.com/ZiQu-dev/horizon-visuality",
+    "https://github.com/Kareemsss/Cartograph-horizon",
+    "https://github.com/0day-nagisa/arcanum-horizon",
+    "https://github.com/huozemetou/horizon-srp-rust",
+    "https://github.com/comudu/horizon-mannequin-armor",
+    "https://github.com/JJHultz/JuicetersGrid-Horizon",
+    "https://github.com/KubePixel/horizon-mod-porter",
+    "https://github.com/nglmercer/tiktok-live-horizon-mod",
+    "https://github.com/apeirs/horizon-pickup-villagers"
+  ],
+  "gitlab": [
+    "https://gitlab.com/feryaq/horizon-config-library",
+    "https://gitlab.com/distant-horizons-team/distant-horizons-server-plugin",
+    "https://gitlab.com/distant-horizons-team/distant-horizons-core"
+  ],
+  "releases": {
+    "ae2_horizon": [
+      {
+        "prerelease": true,
+        "source": "https://github.com/gtlux34/ae2-horizon/releases/tag/v0.8.7-preview.12.1",
+        "tag": "v0.8.7-preview.12.1"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/gtlux34/ae2-horizon/releases/tag/v0.8.7-preview.12",
+        "tag": "v0.8.7-preview.12"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/gtlux34/ae2-horizon/releases/tag/v0.8.7-preview.9",
+        "tag": "v0.8.7-preview.9"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/gtlux34/ae2-horizon/releases/tag/v0.8.7-preview.10",
+        "tag": "v0.8.7-preview.10"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/gtlux34/ae2-horizon/releases/tag/v0.8.7-preview.6.1",
+        "tag": "v0.8.7-preview.6.1"
+      }
+    ],
+    "appleskin_plus": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/appleskin_horizon/releases/tag/v2.0.1",
+        "tag": "v2.0.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/appleskin_horizon/releases/tag/v2.0.0",
+        "tag": "v2.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/appleskin_horizon/releases/tag/v1.1.5",
+        "tag": "v1.1.5"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/appleskin_horizon/releases/tag/v1.1.4",
+        "tag": "v1.1.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/appleskin_horizon/releases/tag/v1.1.1",
+        "tag": "v1.1.1"
+      }
+    ],
+    "betterpingdisplay": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon/releases/tag/v1.0.2",
+        "tag": "v1.0.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon/releases/tag/v1.0.1",
+        "tag": "v1.0.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon/releases/tag/v1.0.0",
+        "tag": "v1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon/releases/tag/v0.1.3",
+        "tag": "v0.1.3"
+      }
+    ],
+    "boatiview": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon/releases/tag/v1.0.3",
+        "tag": "v1.0.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon/releases/tag/v1.0.2",
+        "tag": "v1.0.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon/releases/tag/v1.0.1",
+        "tag": "v1.0.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon/releases/tag/v1.0.0",
+        "tag": "v1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon/releases/tag/v0.1.4",
+        "tag": "v0.1.4"
+      }
+    ],
+    "chunkmap": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/GearBox-MC/chunkmap/releases/tag/v0.3.0",
+        "tag": "v0.3.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/GearBox-MC/chunkmap/releases/tag/v0.2.1",
+        "tag": "v0.2.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/GearBox-MC/chunkmap/releases/tag/v0.2.0",
+        "tag": "v0.2.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/GearBox-MC/chunkmap/releases/tag/v0.1.0",
+        "tag": "v0.1.0"
+      }
+    ],
+    "ench_desc": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.5",
+        "tag": "v1.0.5"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.4",
+        "tag": "v1.0.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.3",
+        "tag": "v1.0.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.2",
+        "tag": "v1.0.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.1",
+        "tag": "v1.0.1"
+      }
+    ],
+    "gearbox_veinminer": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/GearBox-MC/veinminer/releases/tag/v0.1.3",
+        "tag": "v0.1.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/GearBox-MC/veinminer/releases/tag/v0.1.2",
+        "tag": "v0.1.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/GearBox-MC/veinminer/releases/tag/v0.1.1",
+        "tag": "v0.1.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/GearBox-MC/veinminer/releases/tag/v0.1.0",
+        "tag": "v0.1.0"
+      }
+    ],
+    "gearbox_waila": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/GearBox-MC/waila/releases/tag/v0.1.2",
+        "tag": "v0.1.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/GearBox-MC/waila/releases/tag/v0.1.1",
+        "tag": "v0.1.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/GearBox-MC/waila/releases/tag/v0.1.0",
+        "tag": "v0.1.0"
+      }
+    ],
+    "infinity_nexus_core": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/v1.0.2",
+        "tag": "v1.0.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/v1.0.1",
+        "tag": "v1.0.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/cables-v1.0.1",
+        "tag": "cables-v1.0.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/cables-v1.0.0",
+        "tag": "cables-v1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/Mods",
+        "tag": "Mods"
+      }
+    ],
+    "infinity_nexus_miner": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/v1.0.2",
+        "tag": "v1.0.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/v1.0.1",
+        "tag": "v1.0.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/cables-v1.0.1",
+        "tag": "cables-v1.0.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/cables-v1.0.0",
+        "tag": "cables-v1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/Mods",
+        "tag": "Mods"
+      }
+    ],
+    "inventory_hud_next": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Reizyk/inventory-hud-next/releases/tag/v1.0.0",
+        "tag": "v1.0.0"
+      }
+    ],
+    "ironfurnaces_foundry": [
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17",
+        "tag": "foundry-v0.3.5-dev.17"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.4",
+        "tag": "foundry-v0.3.4"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.3",
+        "tag": "foundry-v0.3.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/v0.3.2",
+        "tag": "v0.3.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/v0.3.1",
+        "tag": "v0.3.1"
+      }
+    ],
+    "jei_horizon": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/jei-horizon/releases/tag/v0.5.1",
+        "tag": "v0.5.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/jei-horizon/releases/tag/v0.5.0",
+        "tag": "v0.5.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/jei-horizon/releases/tag/v0.4.10",
+        "tag": "v0.4.10"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/jei-horizon/releases/tag/v0.4.9",
+        "tag": "v0.4.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/jei-horizon/releases/tag/v0.4.8",
+        "tag": "v0.4.8"
+      }
+    ],
+    "lootr": [
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.7%2Bhz.0342a42",
+        "tag": "v0.4.7+hz.0342a42"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.7",
+        "tag": "v0.4.7"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.6",
+        "tag": "v0.4.6"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.5",
+        "tag": "v0.4.5"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.4",
+        "tag": "v0.4.4"
+      }
+    ],
+    "mekanism_horizon": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/build-20261226-dde7d74",
+        "tag": "build-20261226-dde7d74"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/build-20261226-938903e",
+        "tag": "build-20261226-938903e"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/v0.6.0",
+        "tag": "v0.6.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/showcase-world-v3",
+        "tag": "showcase-world-v3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/build-20261225-f405920",
+        "tag": "build-20261225-f405920"
+      }
+    ],
+    "shulkerboxtooltip_hzn": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.3",
+        "tag": "v1.0.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.2",
+        "tag": "v1.0.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.1",
+        "tag": "v1.0.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.0",
+        "tag": "v1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v0.1.11",
+        "tag": "v0.1.11"
+      }
+    ],
+    "snaplook": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Kartvya69/SnapLook/releases/tag/v0.1.1",
+        "tag": "v0.1.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Kartvya69/SnapLook/releases/tag/v0.1.0",
+        "tag": "v0.1.0"
+      }
+    ],
+    "totemcounter": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.8",
+        "tag": "v1.1.8"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.7",
+        "tag": "v1.1.7"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.6",
+        "tag": "v1.1.6"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.5",
+        "tag": "v1.1.5"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.4",
+        "tag": "v1.1.4"
+      }
+    ]
+  },
+  "updates": {}
+}

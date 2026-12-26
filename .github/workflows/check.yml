@@ -1,0 +1,58 @@
+name: Inventory and experimental build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '24 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          python tools/discover-ports.py
+          python tools/watch.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          python tools/build-pack.py
+          python tools/core.py
+          python -m unittest discover -s tests -v
+          python tools/generate-dashboard.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experimental
+          path: |
+            dist
+            docs
+            database
+  refresh:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: experimental
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/inventory
+          title: Refresh ATM10 inventory and review available port releases
+          body: "Inspect database/watch.json and the compatibility diff. Existing pins were rebuilt. Candidate versions need isolated runtime tests."
+          add-paths: |
+            database
+            docs

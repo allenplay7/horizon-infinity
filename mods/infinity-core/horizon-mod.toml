@@ -1,0 +1,10 @@
+id = "infinity_core"
+name = "Infinity Core"
+version = "0.1.0"
+api = "0.2"
+authors = ["allenplay7"]
+side = "both"
+capabilities = ["registries"]
+[dependencies]
+ae2_horizon = "=0.8.7-preview.12.1"
+infinity_nexus_core = "^1"

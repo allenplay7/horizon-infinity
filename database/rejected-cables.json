@@ -1,0 +1,23 @@
+{
+  "duplicates": {},
+  "quarantine": {
+    "ironfurnaces_foundry": "26.3. Retains ironfurnaces IDs.",
+    "lootr": "26.3 native build 11cd443",
+    "mekanism_horizon": "Requires a separate native build test on 4d72ee1"
+  },
+  "recipe_review": [
+    {
+      "infinity_nexus_cables:cable_fluid_t2": "infinity_nexus_cables:cable_fluid_t2",
+      "infinity_nexus_cables:cable_gas_t2": "infinity_nexus_cables:cable_gas_t2"
+    },
+    {
+      "infinity_nexus_cables:cable_fluid_t3": "infinity_nexus_cables:cable_fluid_t3",
+      "infinity_nexus_cables:cable_gas_t3": "infinity_nexus_cables:cable_gas_t3"
+    },
+    {
+      "infinity_nexus_cables:cable_fluid_t4": "infinity_nexus_cables:cable_fluid_t4",
+      "infinity_nexus_cables:cable_gas_t4": "infinity_nexus_cables:cable_gas_t4"
+    }
+  ],
+  "scanned": 1415
+}

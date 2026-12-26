@@ -1,0 +1,3 @@
+show_hands = true
+whitelist_only = false
+whitelisted_items = ["minecraft:filled_map"]

@@ -1,0 +1,40 @@
+{
+  "sha256": "c7ab9e474f2fcec92ff17d132bdaa0d556bb0917fc32e9c690e9596df29d89e1",
+  "build": "nightly-2026-12-25-0342a42",
+  "runs": [
+    {
+      "stage": "fresh",
+      "mods": 15,
+      "report": {
+        "chunks": 81,
+        "elapsed_seconds": 9.7078258,
+        "error": null,
+        "frames": 200,
+        "generated": 81,
+        "meshed_sections": 1227,
+        "player": [
+          0.5,
+          64.0,
+          0.5
+        ]
+      }
+    },
+    {
+      "stage": "reopen",
+      "mods": 15,
+      "report": {
+        "chunks": 81,
+        "elapsed_seconds": 8.2268276,
+        "error": null,
+        "frames": 147,
+        "generated": 81,
+        "meshed_sections": 1226,
+        "player": [
+          0.5,
+          64.0,
+          0.5
+        ]
+      }
+    }
+  ]
+}

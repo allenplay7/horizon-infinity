@@ -1,0 +1,137 @@
+{
+  "ae2_horizon": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-25",
+    "sha256": "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952",
+    "size": 7044240,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/ae2_horizon-0.8.7-preview.12.1/ae2_horizon-0.8.7-preview.12.1.hmod",
+    "version": "0.8.7-preview.12.1"
+  },
+  "appleskin_plus": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-24",
+    "sha256": "cd1d5bc41d320e9494b0274a0fdfdf5e24d76985eafa7d42527ebabc08d1ba67",
+    "size": 4197266,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/appleskin_plus-2.0.1/appleskin_plus.hmod",
+    "version": "2.0.1"
+  },
+  "betterpingdisplay": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-24",
+    "sha256": "b3a0ee52c8eb5c8139517462a60416716757aedd0b7215fb7664dac7ff179d00",
+    "size": 4127651,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betterpingdisplay-1.0.2/betterpingdisplay.hmod",
+    "version": "1.0.2"
+  },
+  "boatiview": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-24",
+    "sha256": "47c455d7c603f4fb7d2caede82e34dbe63ee2499f7f1eff52286cb41c0ecbb8b",
+    "size": 4296600,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/boatiview-1.0.3/boatiview-1.0.3.hmod",
+    "version": "1.0.3"
+  },
+  "chunkmap": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-25",
+    "sha256": "6742347f25ee2a6e34dfbfc1f8c9b1054f675a56ebc1a969ffad61fd52f4b4f0",
+    "size": 4445499,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/chunkmap-0.3.0/chunkmap-0.3.0.hmod",
+    "version": "0.3.0"
+  },
+  "ench_desc": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-24",
+    "sha256": "8d294d8e1c406b671f70a00ca69f44357fa4b93eb1a95180e3befc077f08dc05",
+    "size": 4275893,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/ench_desc-1.0.5/enchantment_descriptions.hmod",
+    "version": "1.0.5"
+  },
+  "gearbox_veinminer": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-25",
+    "sha256": "6619fa7613007da607122558f39213d3beafcf6e03a75167bbdbb5bba925c132",
+    "size": 4213135,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/gearbox_veinminer-0.1.3/gearbox_veinminer-0.1.3.hmod",
+    "version": "0.1.3"
+  },
+  "gearbox_waila": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-25",
+    "sha256": "ad998b0afea03431dbd790be7f36f410114f1e8811b587e3cd27ab7afc790c17",
+    "size": 4275961,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/gearbox_waila-0.1.2/gearbox_waila-0.1.2.hmod",
+    "version": "0.1.2"
+  },
+  "infinity_nexus_core": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-24",
+    "sha256": "2f775284a3f2f28e41c67b5f29972a7813386c29b02d724d2b549f93cbd464ce",
+    "size": 4230025,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/infinity_nexus_core-1.0.1/infinity_nexus_core.hmod",
+    "version": "1.0.1"
+  },
+  "infinity_nexus_miner": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-24",
+    "sha256": "59d334a91c88655aedc973a0ba64e68c81529b0e491d291437107435593feac4",
+    "size": 4495514,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/infinity_nexus_miner-1.0.2/infinity_nexus_miner.hmod",
+    "version": "1.0.2"
+  },
+  "inventory_hud_next": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-26",
+    "sha256": "95298252aa63fb76dbae4b7b31e692d2bb1533125756651eaab399468d5a52a2",
+    "size": 4237493,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/inventory_hud_next-1.0.0/inventory_hud_next-1.0.0.hmod",
+    "version": "1.0.0"
+  },
+  "jei_horizon": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-24",
+    "sha256": "588612bdddc31559874a7185d1e8307321382437adbe104dd18fa4c557dd306b",
+    "size": 4637500,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/jei_horizon-0.5.0/jei_horizon-0.5.0.hmod",
+    "version": "0.5.0"
+  },
+  "shulkerboxtooltip_hzn": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-24",
+    "sha256": "380bf7ebcfbc21f890716529484c20a47a0717d640927d888dfe8a592a04a9dc",
+    "size": 4245770,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/shulkerboxtooltip_hzn-1.0.3/shulkerboxtooltip_hzn.hmod",
+    "version": "1.0.3"
+  },
+  "snaplook": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-25",
+    "sha256": "5b73a2f92247fb190b7df1894bf4a80b732a032c3ee0409fa80ffbc511cab387",
+    "size": 4169617,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/snaplook-0.1.1/snaplook.hmod",
+    "version": "0.1.1"
+  },
+  "totemcounter": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-24",
+    "sha256": "81740634ec66e5a4973ada307d573ad3bd4abd22e2cc20841b93451a5f3258a2",
+    "size": 4207242,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/totemcounter-1.1.8/totem_counter.hmod",
+    "version": "1.1.8"
+  }
+}

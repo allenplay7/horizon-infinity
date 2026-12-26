@@ -1,0 +1,13 @@
+{
+  "chunks": 81,
+  "elapsed_seconds": 9.1036195,
+  "error": null,
+  "frames": 242,
+  "generated": 81,
+  "meshed_sections": 1265,
+  "player": [
+    48.5,
+    89.0,
+    32.5
+  ]
+}

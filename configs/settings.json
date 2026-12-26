@@ -1,0 +1,238 @@
+{
+  "ae2_horizon": {
+    "schema": 1,
+    "file": "ae2_horizon/channels.txt",
+    "defaults": {
+      "channels": "DEFAULT"
+    },
+    "recommended": {},
+    "valid": {},
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "common"
+  },
+  "appleskin_plus": {
+    "schema": 1,
+    "file": null,
+    "defaults": {},
+    "recommended": {},
+    "valid": {},
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "unknown"
+  },
+  "betterpingdisplay": {
+    "schema": 1,
+    "file": "betterpingdisplay-client.toml",
+    "defaults": {
+      "textColor": "#A0A0A0",
+      "textFormatString": "%dms",
+      "renderPingBars": false,
+      "autoColorText": true
+    },
+    "recommended": {},
+    "valid": {},
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "client"
+  },
+  "boatiview": {
+    "schema": 1,
+    "file": "boatiview/client.toml",
+    "defaults": {
+      "show_hands": true,
+      "whitelist_only": false,
+      "whitelisted_items": [
+        "minecraft:filled_map"
+      ]
+    },
+    "recommended": {},
+    "valid": {},
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "client"
+  },
+  "chunkmap": {
+    "schema": 1,
+    "file": "chunkmap-common.toml",
+    "defaults": {
+      "minimap": true,
+      "minimap_shape": "square",
+      "minimap_rotate": false,
+      "minimap_size": 90,
+      "minimap_position": "top_right",
+      "minimap_zoom": 2,
+      "minimap_show_coords": true,
+      "minimap_show_biome": true,
+      "minimap_show_hostile": true,
+      "minimap_show_passive": true,
+      "minimap_show_players": true,
+      "minimap_compass": true,
+      "minimap_show_claims": true,
+      "cave_mode": "auto",
+      "cave_offset": 3,
+      "cave_depth": 32,
+      "waypoint_beams": true,
+      "waypoint_labels": true,
+      "waypoint_max_distance": 5000,
+      "death_waypoint": true,
+      "max_claimed_chunks": 500,
+      "max_force_loaded_chunks": 25,
+      "scan_radius": 0,
+      "explore_max_radius": 16,
+      "explore_cooldown_seconds": 30,
+      "explore_structures": "#minecraft:village, minecraft:pillager_outpost, minecraft:desert_pyramid, minecraft:jungle_pyramid, minecraft:swamp_hut, minecraft:igloo, minecraft:woodland_mansion, minecraft:monument, minecraft:ancient_city, minecraft:trial_chambers, minecraft:trail_ruins, minecraft:fortress, minecraft:bastion_remnant, minecraft:end_city",
+      "show_structures": true
+    },
+    "recommended": {
+      "minimap_size": 80
+    },
+    "valid": {
+      "minimap_size": [
+        40,
+        200
+      ]
+    },
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "common"
+  },
+  "ench_desc": {
+    "schema": 1,
+    "file": "ench_desc.json",
+    "defaults": {
+      "enabled": true,
+      "only_on_books": false,
+      "only_in_enchanting_table": false,
+      "prefix": "",
+      "suffix": "",
+      "style": {
+        "color": "dark_gray"
+      }
+    },
+    "recommended": {},
+    "valid": {},
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "client"
+  },
+  "gearbox_veinminer": {
+    "schema": 1,
+    "file": "gearbox_veinminer-common.toml",
+    "defaults": {
+      "max_blocks": 64,
+      "include_leaves": false,
+      "exhaustion_per_block": 0.1,
+      "min_food_level": 0,
+      "debug": false,
+      "shape_any_block": false,
+      "group_tags": [
+        "minecraft:coal_ores",
+        "minecraft:iron_ores",
+        "minecraft:copper_ores",
+        "minecraft:gold_ores",
+        "minecraft:redstone_ores",
+        "minecraft:lapis_ores",
+        "minecraft:diamond_ores",
+        "minecraft:emerald_ores",
+        "c:ores/coal",
+        "c:ores/iron",
+        "c:ores/copper",
+        "c:ores/gold",
+        "c:ores/redstone",
+        "c:ores/lapis",
+        "c:ores/diamond",
+        "c:ores/emerald",
+        "c:ores/quartz",
+        "c:ores/netherite_scrap",
+        "c:ores/tin",
+        "c:ores/silver",
+        "c:ores/lead",
+        "c:ores/zinc",
+        "c:ores/nickel",
+        "c:ores/uranium",
+        "c:ores/osmium",
+        "c:ores/aluminum"
+      ]
+    },
+    "recommended": {
+      "max_blocks": 32
+    },
+    "valid": {
+      "max_blocks": [
+        1,
+        1024
+      ]
+    },
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "common"
+  },
+  "gearbox_waila": {
+    "schema": 1,
+    "file": null,
+    "defaults": {},
+    "recommended": {},
+    "valid": {},
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "unknown"
+  },
+  "infinity_nexus_core": {
+    "schema": 1,
+    "file": null,
+    "defaults": {},
+    "recommended": {},
+    "valid": {},
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "unknown"
+  },
+  "infinity_nexus_miner": {
+    "schema": 1,
+    "file": "infinity_nexus_miner-common.toml",
+    "defaults": {
+      "miner_can_be_use_silk_touch": false
+    },
+    "recommended": {},
+    "valid": {},
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "common"
+  },
+  "inventory_hud_next": {
+    "schema": 1,
+    "file": null,
+    "defaults": {},
+    "recommended": {},
+    "valid": {},
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "unknown"
+  },
+  "jei_horizon": {
+    "schema": 1,
+    "file": null,
+    "defaults": {},
+    "recommended": {},
+    "valid": {},
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "unknown"
+  },
+  "shulkerboxtooltip_hzn": {
+    "schema": 1,
+    "file": null,
+    "defaults": {},
+    "recommended": {},
+    "valid": {},
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "unknown"
+  },
+  "snaplook": {
+    "schema": 1,
+    "file": null,
+    "defaults": {},
+    "recommended": {},
+    "valid": {},
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "unknown"
+  },
+  "totemcounter": {
+    "schema": 1,
+    "file": null,
+    "defaults": {},
+    "recommended": {},
+    "valid": {},
+    "migration": "Seed absent files only. Keep existing preferences.",
+    "scope": "unknown"
+  }
+}

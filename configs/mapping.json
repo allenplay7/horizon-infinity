@@ -1,0 +1,100 @@
+{
+  "iron-furnaces": {
+    "ports": [
+      "ironfurnaces_foundry",
+      "ironfurnaces"
+    ],
+    "note": "Candidate or functional alternative. Requires feature comparison."
+  },
+  "mekanism": {
+    "ports": [
+      "mekanism_horizon",
+      "mekanism"
+    ],
+    "note": "Candidate or functional alternative. Requires feature comparison."
+  },
+  "applied-energistics-2": {
+    "ports": [
+      "ae2_horizon"
+    ],
+    "note": "Candidate or functional alternative. Requires feature comparison."
+  },
+  "jei": {
+    "ports": [
+      "jei_horizon",
+      "jei_hzn"
+    ],
+    "note": "Candidate or functional alternative. Requires feature comparison."
+  },
+  "jade": {
+    "ports": [
+      "jade_port",
+      "gearbox_waila"
+    ],
+    "note": "Candidate or functional alternative. Requires feature comparison."
+  },
+  "appleskin": {
+    "ports": [
+      "appleskin_plus",
+      "appleskin_hzn"
+    ],
+    "note": "Candidate or functional alternative. Requires feature comparison."
+  },
+  "enchantment-descriptions": {
+    "ports": [
+      "ench_desc"
+    ],
+    "note": "Candidate or functional alternative. Requires feature comparison."
+  },
+  "ftb-ultimine-forge": {
+    "ports": [
+      "gearbox_veinminer",
+      "veinsweep"
+    ],
+    "note": "Candidate or functional alternative. Requires feature comparison."
+  },
+  "journeymap": {
+    "ports": [
+      "chunkmap",
+      "world_map_waypoints"
+    ],
+    "note": "Candidate or functional alternative. Requires feature comparison."
+  },
+  "pipez": {
+    "ports": [
+      "infinity_nexus_cables"
+    ],
+    "note": "Candidate or functional alternative. Requires feature comparison."
+  },
+  "mouse-tweaks": {
+    "ports": [
+      "mousewheelie"
+    ],
+    "note": "Candidate or functional alternative. Requires feature comparison."
+  },
+  "kotlin-for-forge": {
+    "status": "Unnecessary",
+    "note": "Java runtime or engine-specific optimisation."
+  },
+  "sodium": {
+    "status": "Unnecessary",
+    "note": "Java runtime or engine-specific optimisation."
+  },
+  "ferritecore": {
+    "status": "Unnecessary",
+    "note": "Java runtime or engine-specific optimisation."
+  },
+  "waystones": {
+    "ports": [
+      "wayfarer_stones",
+      "wayfarer_stones_native"
+    ],
+    "note": "Alternative travel system"
+  },
+  "ftb-chunks-forge": {
+    "ports": [
+      "chunkmap"
+    ],
+    "note": "Alternative claim and map system"
+  }
+}

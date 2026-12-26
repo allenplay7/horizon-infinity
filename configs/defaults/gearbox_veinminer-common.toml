@@ -1,0 +1,7 @@
+max_blocks = 64
+include_leaves = false
+exhaustion_per_block = 0.1
+min_food_level = 0
+debug = false
+shape_any_block = false
+group_tags = ["minecraft:coal_ores", "minecraft:iron_ores", "minecraft:copper_ores", "minecraft:gold_ores", "minecraft:redstone_ores", "minecraft:lapis_ores", "minecraft:diamond_ores", "minecraft:emerald_ores", "c:ores/coal", "c:ores/iron", "c:ores/copper", "c:ores/gold", "c:ores/redstone", "c:ores/lapis", "c:ores/diamond", "c:ores/emerald", "c:ores/quartz", "c:ores/netherite_scrap", "c:ores/tin", "c:ores/silver", "c:ores/lead", "c:ores/zinc", "c:ores/nickel", "c:ores/uranium", "c:ores/osmium", "c:ores/aluminum"]

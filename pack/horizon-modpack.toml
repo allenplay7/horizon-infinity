@@ -1,0 +1,82 @@
+format = 1
+id = "horizon_infinity_experimental"
+name = "Horizon Infinity | Experimental"
+version = "0.1.0-experimental.1"
+game = "26.4.1"
+authors = ["allenplay7"]
+description = "Unofficial technology preview. Start a new world."
+
+[[mods]]
+id = "ae2_horizon"
+version = "0.8.7-preview.12.1"
+sha256 = "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952"
+
+[[mods]]
+id = "appleskin_plus"
+version = "2.0.1"
+sha256 = "cd1d5bc41d320e9494b0274a0fdfdf5e24d76985eafa7d42527ebabc08d1ba67"
+
+[[mods]]
+id = "betterpingdisplay"
+version = "1.0.2"
+sha256 = "b3a0ee52c8eb5c8139517462a60416716757aedd0b7215fb7664dac7ff179d00"
+
+[[mods]]
+id = "boatiview"
+version = "1.0.3"
+sha256 = "47c455d7c603f4fb7d2caede82e34dbe63ee2499f7f1eff52286cb41c0ecbb8b"
+
+[[mods]]
+id = "chunkmap"
+version = "0.3.0"
+sha256 = "6742347f25ee2a6e34dfbfc1f8c9b1054f675a56ebc1a969ffad61fd52f4b4f0"
+
+[[mods]]
+id = "ench_desc"
+version = "1.0.5"
+sha256 = "8d294d8e1c406b671f70a00ca69f44357fa4b93eb1a95180e3befc077f08dc05"
+
+[[mods]]
+id = "gearbox_veinminer"
+version = "0.1.3"
+sha256 = "6619fa7613007da607122558f39213d3beafcf6e03a75167bbdbb5bba925c132"
+
+[[mods]]
+id = "gearbox_waila"
+version = "0.1.2"
+sha256 = "ad998b0afea03431dbd790be7f36f410114f1e8811b587e3cd27ab7afc790c17"
+
+[[mods]]
+id = "infinity_nexus_core"
+version = "1.0.1"
+sha256 = "2f775284a3f2f28e41c67b5f29972a7813386c29b02d724d2b549f93cbd464ce"
+
+[[mods]]
+id = "infinity_nexus_miner"
+version = "1.0.2"
+sha256 = "59d334a91c88655aedc973a0ba64e68c81529b0e491d291437107435593feac4"
+
+[[mods]]
+id = "inventory_hud_next"
+version = "1.0.0"
+sha256 = "95298252aa63fb76dbae4b7b31e692d2bb1533125756651eaab399468d5a52a2"
+
+[[mods]]
+id = "jei_horizon"
+version = "0.5.0"
+sha256 = "588612bdddc31559874a7185d1e8307321382437adbe104dd18fa4c557dd306b"
+
+[[mods]]
+id = "shulkerboxtooltip_hzn"
+version = "1.0.3"
+sha256 = "380bf7ebcfbc21f890716529484c20a47a0717d640927d888dfe8a592a04a9dc"
+
+[[mods]]
+id = "snaplook"
+version = "0.1.1"
+sha256 = "5b73a2f92247fb190b7df1894bf4a80b732a032c3ee0409fa80ffbc511cab387"
+
+[[mods]]
+id = "totemcounter"
+version = "1.1.8"
+sha256 = "81740634ec66e5a4973ada307d573ad3bd4abd22e2cc20841b93451a5f3258a2"
