@@ -73,7 +73,7 @@ The public download pins 62 registry packages for Minecraft 26.4.1. A dedicated 
 
 ## Included by the Outlands installer
 
-The [default setup](../setup.md) adds [ten world ZIPs and a local registration companion](../outlands-checks.md#default-world-packs), [Compact Blocks](../compression.md) and [13 Expedition quests](../outlands.md#expedition-quests) on both sides. It also installs these three [client extras](../client-extras.md). The original registry-only `.hpack` omits these additions.
+The [default setup](../setup.md) adds [ten world ZIPs and a local registration companion](../outlands-checks.md#default-world-packs), [Compact Blocks](../compression.md) and [13 Expedition quests](../outlands.md#expedition-quests) on both sides. It applies a [JEI recipe loading fix](../outlands-viewer.md) to the registry viewer on both sides and installs these three [client extras](../client-extras.md). The original registry-only `.hpack` omits these additions.
 
 | Client extra | Version |
 | --- | --- |

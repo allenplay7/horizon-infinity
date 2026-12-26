@@ -18,6 +18,26 @@ KEEP = ".infinity-stock-jei.keep"
 MANIFEST = "horizon-mod.toml"
 
 
+def read(name):
+    return json.loads((ROOT / name).read_bytes())
+
+
+def wasm_pins(stock):
+    original = {**stock, "file": stock["url"].rsplit("/", 1)[-1]}
+    try:
+        paged = read("pack/jei-batches.json")
+    except FileNotFoundError:
+        return (original,)
+    return original, {field: paged[field] for field in ("file", "version", "sha256")}
+
+
+def active_pins(mods, pins):
+    active = [pin for pin in pins if (mods / pin["file"]).exists() or (mods / pin["file"]).is_symlink()]
+    if len(active) > 1:
+        raise ValueError("Two active JEI archives found. Keep only the original or the paged WASM viewer.")
+    return active
+
+
 def _entry(path, expected, missing=False):
     try:
         info = path.lstat()
@@ -76,18 +96,26 @@ def _inspect(home, native):
     info = _entry(flags, stat.S_ISREG)
     updated = _flags(flags, native)
 
-    pin = json.loads((ROOT / "pack/pack.lock.json").read_text(encoding="utf-8"))[MOD_ID]
-    installed = mods / pin["url"].rsplit("/", 1)[-1]
+    pins = wasm_pins(read("pack/pack.lock.json")[MOD_ID])
+    active = active_pins(mods, pins)
     parked = home / KEEP
-    current, destination = (parked, installed) if native else (installed, parked)
-    if _entry(destination, stat.S_ISREG, missing=True) is not None:
-        raise ValueError(f"Unexpected viewer destination already exists: {destination}")
+    if native and active:
+        raise ValueError("An active WASM viewer exists alongside the native viewer. Move it out of horizon-mods.")
+    current = parked if native else mods / (active or pins)[0]["file"]
 
     item = _entry(current, stat.S_ISREG)
     with current.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
-    if item.st_size != pin["size"] or digest != pin["sha256"]:
-        raise ValueError(f"Viewer does not match the locked stock archive: {current}")
+    pin = next((pin for pin in (pins if native else active) if digest == pin["sha256"]
+                and item.st_size == pin.get("size", item.st_size)), None)
+    if pin is None:
+        raise ValueError(f"Viewer does not match the locked stock archive or the pinned paged archive: {current}")
+
+    installed = mods / pin["file"]
+    destination = installed if native else parked
+    if _entry(destination, stat.S_ISREG, missing=True) is not None:
+        raise ValueError(f"Unexpected viewer destination already exists: {destination}")
+
     manifest = _manifest(current)
     if (manifest.get("id") != MOD_ID or manifest.get("version") != pin["version"]
             or "wasm" not in manifest or "native" in manifest):
@@ -102,17 +130,17 @@ def _inspect(home, native):
             other = _manifest(entry)
             if other is not None and other.get("id") in (MOD_ID, "jei_hzn"):
                 raise ValueError(f"Unexpected second viewer package: {entry}")
-    return flags, info.st_mode, updated, current, destination
+    return flags, info.st_mode, updated, current, destination, pin["version"]
 
 
-def check(home: Path, native: bool) -> None:
-    """Validate the existing viewer state. The caller owns the profile lock."""
-    _inspect(home, native)
+def check(home: Path, native: bool) -> str:
+    """Validate the viewer state and report the active or parked WASM version."""
+    return _inspect(home, native)[-1]
 
 
 def switch(home: Path, native: bool) -> None:
     """Switch from the opposite state, leaving the archive bytes unchanged."""
-    flags, mode, updated, current, destination = _inspect(home, not native)
+    flags, mode, updated, current, destination, _ = _inspect(home, not native)
     temp = None
     try:
         with tempfile.NamedTemporaryFile(dir=flags.parent, prefix=".infinity-viewer-", delete=False) as stream:

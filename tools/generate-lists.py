@@ -227,7 +227,7 @@ def pack_contents(registry, release, native):
     if "Outlands" in release["name"]:
         lines.extend(["", "## Included by the Outlands installer", "",
                       "The [default setup](../setup.md) adds [ten world ZIPs and a local registration companion](../outlands-checks.md#default-world-packs), [Compact Blocks](../compression.md) and [13 Expedition quests](../outlands.md#expedition-quests) on both sides. "
-                      "It also installs these three [client extras](../client-extras.md). The original registry-only `.hpack` omits these additions.", "",
+                      "It applies a [JEI recipe loading fix](../outlands-viewer.md) to the registry viewer on both sides and installs these three [client extras](../client-extras.md). The original registry-only `.hpack` omits these additions.", "",
                       "| Client extra | Version |", "| --- | --- |"])
         extras = json.loads((ROOT / "pack/client-extras.json").read_bytes())["packages"]
         for key, pin in extras.items():

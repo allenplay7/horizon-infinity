@@ -1,0 +1,21 @@
+{
+  "id": "jei_horizon",
+  "version": "0.5.0+infinity.3",
+  "file": "jei_horizon-0.5.0+infinity.3.hmod",
+  "sha256": "8ae4103af44b401310fd0b7c1ba147bc85ad9a78f70ae8d0c77f85ce1ca66862",
+  "size": 4631247,
+  "source": {
+    "version": "0.5.0",
+    "file": "jei_horizon-0.5.0.hmod",
+    "sha256": "588612bdddc31559874a7185d1e8307321382437adbe104dd18fa4c557dd306b"
+  },
+  "sdk": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "delta_sha256": "6d2125c74b1817a6a783199d5209c73993d0b156e95dce7c4dd4d095116b4cd0",
+  "uses_sha256": "f03564a930b1e8930b4022c7730c24e0ce4ec2cda41798b1495d65932690467e",
+  "wasm_sha512": "e8fce74b911e9eca6adaba2b44fba4290c6530c08c8d9d6986804d80f479636c2c62e743cce22e62d6310c114a1e16192518ae9215846b295c66c85bb525e568",
+  "game": "26.4.1",
+  "side": "both",
+  "kind": "wasm",
+  "api": "0.2"
+}

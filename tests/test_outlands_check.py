@@ -342,6 +342,35 @@ class InstalledOutlandsTests(unittest.TestCase):
                 fixture_lock["inputs"][vast]["version"] = "wrong"
                 self.assertIn("Compression inputs or overlay differ from the reviewed Outlands layout", check())
 
+    def test_defaults_recognize_either_wasm_edition_and_reject_duplicate_viewers(self):
+        scope = TOOL["check"].__globals__
+        viewer = runpy.run_path(str(TOOL["ROOT"] / "tools/viewer-files.py"))
+        stock = {**TOOL["read"]("pack/pack.lock.json")["jei_horizon"],
+                 "sha256": hashlib.sha256(b"stock fixture").hexdigest()}
+        paged = {**TOOL["read"]("pack/jei-batches.json"),
+                 "sha256": hashlib.sha256(b"paged fixture").hexdigest()}
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            mods = home / "horizon-mods"
+            mods.mkdir()
+            (home / "horizon-mods.txt").write_text("mod.jei_horizon:true\n")
+            stock_file = mods / stock["url"].rsplit("/", 1)[-1]
+            paged_file = mods / paged["file"]
+            with patch.dict(viewer["wasm_pins"].__globals__, {"read": lambda _: paged}), patch.dict(scope, {
+                "expected": lambda _: {"jei_horizon": stock},
+                "runpy": type("Loader", (), {"run_path": staticmethod(lambda _: viewer)}),
+            }):
+                check = lambda: TOOL["check"](home, require_defaults=True)
+                stock_file.write_bytes(b"stock fixture")
+                self.assertFalse(any("jei_horizon" in error for error in check()))
+                paged_file.write_bytes(b"paged fixture")
+                with self.assertRaisesRegex(ValueError, "Two active JEI archives"):
+                    check()
+                stock_file.unlink()
+                self.assertFalse(any("jei_horizon" in error for error in check()))
+                paged_file.write_bytes(b"changed")
+                self.assertIn(f"Different SHA-256 for {paged_file.name}", check())
+
     def test_tracks_exact_client_extras_alongside_native_viewer(self):
         globals_ = TOOL["check"].__globals__
         read = TOOL["read"]

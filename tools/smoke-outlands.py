@@ -164,6 +164,19 @@ def audit_log(path, classify, prefix, expected):
     return counts, joined, issues, notices
 
 
+def check_crafting(log):
+    """A successful client exit can hide an empty or interrupted recipe index."""
+    last = None
+    with log.open(encoding="utf-8-sig", errors="replace") as stream:
+        for line in stream:
+            if "JEI crafting read:" in line:
+                last = None  # a reload cancels any prior result
+            match = re.search(r"JEI crafting ready: (\d+) recipes, (\d+) slices, longest (\d+) ms", line)
+            if match:
+                last = dict(zip(("recipes", "slices", "longest_ms"), map(int, match.groups())))
+    return last
+
+
 def run_stage(game, resources, home, output, stage, classifier, expected):
     report = home / f"{stage}.json"
     log = output / f"{stage}.log"
@@ -188,10 +201,15 @@ def run_stage(game, resources, home, output, stage, classifier, expected):
         metrics = None
         failures.append(str(exc))
     counts, joined, log_failures, notices = audit_log(log, classifier["classify"], classifier["PREFIX"], expected)
+    crafting = None
+    if expected == WASM_COUNT:
+        crafting = check_crafting(log)
+        if not crafting or crafting["recipes"] != 5586 or crafting["slices"] < 22:
+            log_failures.append("Expected the complete 5,586-recipe JEI index in batches of at most 256")
     saved = level_saved(home / "saves" / WORLD / "level.dat")
     if not saved:
         failures.append("No valid saved level.dat")
-    return {"stage": stage, "wasm_counts": counts, "map_joined": joined, "saved": saved,
+    return {"stage": stage, "crafting": crafting, "wasm_counts": counts, "map_joined": joined, "saved": saved,
             "notices": notices, "report": metrics, "failures": failures + log_failures}
 
 

@@ -125,6 +125,15 @@ class ViewerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "same world packs"):
                 VIEW["validate"]([self.client, self.server], False)
 
+    def test_mismatched_active_or_parked_wasm_editions_block_switch(self):
+        versions = {self.client: "0.5.0", self.server: "0.5.0+infinity.3"}
+        with patch.dict(SCOPE["FILES"], {"check": lambda home, _: versions[home]}), patch.dict(
+            SCOPE["CHECK"], {"check": lambda *a, **kw: [], "has_small_structures": lambda *a: True}
+        ):
+            for native in (False, True):
+                with self.subTest(native=native), self.assertRaisesRegex(ValueError, "same WASM JEI edition"):
+                    VIEW["validate"]([self.client, self.server], native)
+
     def test_mismatched_shared_addons_block_viewer_change(self):
         with patch.dict(SCOPE["FILES"], {"check": lambda *_: None}), patch.dict(
             SCOPE["CHECK"], {"check": lambda *a, **kw: [], "has_small_structures": lambda *a: True}

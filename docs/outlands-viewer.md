@@ -2,7 +2,11 @@
 
 [Install Outlands](setup.md) · [Per-mod results](outlands-checks.md) · [Known issues](limitations.md)
 
-The stock recipe list can disappear when Horizon stops a slow WASM hook. Try restarting the game. The built-in recipe book stays available. If the problem returns, you can use the native Workshop viewer in the same Outlands profile.
+**Use the default installer for the recipe fix.** A fresh full Outlands install uses JEI `0.5.0+infinity.3`. It reads the crafting list in small batches so the viewer stays available after restarting. No native build is required. The client and server reconstruct the same [reviewed archive](../pack/jei-batches.json) from the pinned registry download. [Test results](outlands-smoke.md) · [Patch source and rebuild](../integrations/jei/README.md)
+
+**Existing worlds** keep their current viewer. The registry `.hpack`, `--bare` and six-ZIP install use original JEI 0.5.0. To reproduce that viewer on a new full install, add `--stock-jei` to both install and server commands. The original viewer sometimes disappears on startup. If this happens, restart the game or use the built-in recipe book. Keep the client and host on the same version.
+
+**Native JEI** remains optional. Follow the steps below only if you want the Workshop viewer.
 
 ## Fresh install
 
@@ -15,7 +19,7 @@ python tools/install.py --outlands --native-jei --trust-native-code
 python tools/outlands-viewer.py --check
 ```
 
-Start **InfinityOutlandsPlus**. If the build fails and the installer confirms recovery, the new instance has the stock viewer. Use the switch below to retry. If recovery could not be verified, stop and inspect the profile before starting it.
+Start **InfinityOutlandsPlus**. If the build fails and the installer confirms recovery, the new instance has the selected WASM viewer. Use the switch below to retry. If recovery could not be verified, stop and inspect the profile before starting it.
 
 ## Switch on Windows
 
@@ -31,14 +35,14 @@ python tools/outlands-viewer.py --check
 
 Start the same **Horizon Infinity Experimental 4** instance and **InfinityOutlandsPlus** world. For a renamed profile add `--instance "Your instance name"` to each command. A warning about the outgoing viewer being missing is expected. Other missing mods need investigation.
 
-To restore the stock viewer, stop the game and run the following commands.
+To restore the WASM viewer that was active before the switch, stop the game and run the following commands.
 
 ```powershell
 python tools/outlands-viewer.py --stock
 python tools/outlands-viewer.py --check
 ```
 
-The switch parks the original archive as `.infinity-stock-jei.keep` in the profile and checks its hash before restoration. Keep this file. Only one viewer should be active. The tool checks the native build receipt, package hashes, enabled flags and world ZIPs. A file check cannot detect an in-game timeout.
+The switch parks the original archive as `.infinity-stock-jei.keep` in the profile and checks its hash before restoration. Keep this file. The `--stock` command restores those exact bytes, including the batching fix if installed. Only one viewer should be active. The tool checks the native build receipt, package hashes, enabled flags and world ZIPs. A file check cannot detect an in-game timeout.
 
 ## Hosting on the same computer
 
@@ -46,7 +50,7 @@ Append `--server "PATH_TO_SERVER"` to **every** command above, including the fir
 
 ## What passed
 
-The [latest comparison](outlands-smoke.md) added two successful native starts on the full nine-ZIP install. Stock JEI stopped on reopen.
+The [ten-ZIP tests](outlands-smoke.md) cover the default, original and native viewers. Earlier results follow.
 
 The first four starts used eight ZIPs. Two more multiplayer starts used all nine ZIPs, three client extras and the same verified native build. The guest crafted eleven times and [stored and retrieved items across a restart](outlands-checks.md#building-and-storage-test). Neither session recorded a hook trap or mod load failure. File verification passed after rollback. These tests used an adapter for launcher selection in isolated profiles.
 

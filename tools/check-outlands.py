@@ -168,20 +168,27 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
     if not world or world in (".", "..") or any(c in world for c in "/\\:"):
         raise ValueError("Supply a world folder name only")
     pins = expected(server)
-    if native_jei:
+    mods = profile / "horizon-mods"
+    if native_jei or "jei_horizon" in pins:
         viewer = runpy.run_path(str(ROOT / "tools/viewer-files.py"))
+    if native_jei:
         viewer["check"](profile, True)
         del pins["jei_horizon"]
     extras_pins = read("pack/client-extras.json")["packages"]
     extras = tracked_extras(profile, server, extras_pins)
     archives = {pin["url"].split("/")[-1]: pin["sha256"] for pin in pins.values()}
+    if "jei_horizon" in pins:
+        editions = viewer["wasm_pins"](pins["jei_horizon"])
+        active = viewer["active_pins"](mods, editions)
+        if active and active[0] != editions[0]:
+            del archives[editions[0]["file"]]
+            archives[active[0]["file"]] = active[0]["sha256"]
     archives.update({pin["file"]: pin["sha256"] for pin in extras.values()})
     packs = (profile if server else profile / "saves") / world / "datapacks"
     wanted = world_pins()
     if require_defaults or small_structures or has_small_structures(profile, server, world):
         pin = read("pack/supplements.json")["packs"]["small-structures"]
         wanted[SMALL_STRUCTURES] = pin["sha256"]
-    mods = profile / "horizon-mods"
     lines = (profile / "horizon-mods.txt").read_text(encoding="utf-8-sig").splitlines()
     enabled = set(pins) | {COMPANION}
     compression_flags = [line.strip() for line in lines
@@ -273,11 +280,17 @@ def main():
     if args.hud:
         print("Client HUD matches fresh defaults.")
     if args.native_jei:
-        print("Stock viewer parked. Use outlands-viewer.py --check for the native build receipt.")
+        print("WASM viewer parked. Use outlands-viewer.py --check for the native build receipt.")
+    else:
+        patch = read("pack/jei-batches.json")
+        if (args.profile / "horizon-mods" / patch["file"]).is_file():
+            print(f'JEI {patch["version"]} with recipe batching verified.')
+        else:
+            print("Original registry JEI verified. This version can time out on startup.")
     packs = (args.profile if args.server else args.profile / "saves") / args.world / "datapacks"
     has_compression = (packs / COMPRESSION_FILE).is_file()
     zip_count = 8 + int(has_small_structures(args.profile, args.server, args.world)) + int(has_compression)
-    print(f"{len(expected(args.server)) - int(args.native_jei)} registry packages, companion, enabled settings and {zip_count} world ZIPs match.")
+    print(f"{len(expected(args.server)) - int(args.native_jei)} base packages, companion, enabled settings and {zip_count} world ZIPs match.")
     if (args.profile / "horizon-mods" / EXPEDITION_FILE).is_file():
         print("Base Infinity Expedition matches.")
     if has_compression:

@@ -128,6 +128,7 @@ class ATMStructureTests(unittest.TestCase):
             ("manual-no-small", ("--atm-structures", "user.jar", "--no-small-structures"), False, True),
             ("positive-small", ("--small-structures",), True, True),
             ("no-compression", ("--no-compression",), True, True),
+            ("stock-jei", ("--stock-jei",), True, True),
         )
         for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
             for mode, switches, small, extras in scenarios:
@@ -148,7 +149,8 @@ class ATMStructureTests(unittest.TestCase):
 
     def test_optional_flags_require_full_outlands_and_extras_are_client_only(self):
         for module in (CLIENT, SERVER):
-            options = ["--small-structures", "--no-small-structures", "--compression", "--no-compression"]
+            options = ["--small-structures", "--no-small-structures", "--compression", "--no-compression",
+                       "--stock-jei"]
             if module is CLIENT:
                 options.extend(("--client-extras", "--no-client-extras"))
             for mode in ((), ("--expanded",), ("--frontier",), ("--outlands", "--bare"),
@@ -228,18 +230,22 @@ class ATMStructureTests(unittest.TestCase):
     def check_forwarding(self, root, module, entry, switches, small_structures, client_extras):
         cache = root / "cache"
         cache.mkdir()
-        archive = cache / "example.hmod"
-        archive.write_bytes(b"pin")
+        archive = cache / "jei_horizon-0.5.0.hmod"
+        archive.write_bytes(b"stock viewer fixture")
+        paged = cache / "jei_horizon-0.5.0+infinity.3.hmod"
+        paged.write_bytes(b"paged viewer fixture")
         digest = lambda data: hashlib.sha256(data).hexdigest()
         hash_value = digest(archive.read_bytes())
-        pins = {"example": {"sha256": hash_value, "url": "https://example.org/example.hmod"}}
+        pins = {"jei_horizon": {"sha256": hash_value, "url": f"https://example.org/{archive.name}"}}
+        viewer_verify = Mock(return_value=(paged, digest(paged.read_bytes())))
+        viewer_loader = Mock(return_value={"verify": viewer_verify})
         output = root / "instance"
         dist = root / "dist"
         dist.mkdir()
         with ZipFile(dist / "horizon-infinity-0.1.0-experimental.4.hpack", "w") as pack:
-            pack.writestr("horizon-modpack.toml", f'[[mods]]\nid="example"\nsha256="{hash_value}"\n')
+            pack.writestr("horizon-modpack.toml", f'[[mods]]\nid="jei_horizon"\nsha256="{hash_value}"\n')
         records = {
-            "pack/pack.lock.json": pins, "database/dependencies.json": {"example": {"side": "both"}},
+            "pack/pack.lock.json": pins, "database/dependencies.json": {"jei_horizon": {"side": "both"}},
             "pack/expansion.lock.json": {"mods": {}}, "pack/frontier.json": {"packages": {}},
             "pack/outlands.json": {"packages": {}}, "configs/settings.json": {},
         }
@@ -277,7 +283,9 @@ class ATMStructureTests(unittest.TestCase):
         command = ["launcher" if module is CLIENT else str(output), "--outlands", *switches]
         if module is CLIENT:
             globals_patch.update(root=root, instance_cli=cli)
-        with patch.dict(module[entry].__globals__, globals_patch), patch.dict("os.environ", env):
+        with patch.dict(module[entry].__globals__, globals_patch), patch.dict("os.environ", env), patch.dict(
+            module["OPTIONS"]["stage_viewer"].__globals__, {"runpy": SimpleNamespace(run_path=viewer_loader)},
+        ):
             module[entry](module["parse_args"](command))
         if full and not bare and "--no-compression" not in switches:
             compression_preflight.assert_called_once_with(cache)
@@ -290,6 +298,17 @@ class ATMStructureTests(unittest.TestCase):
             compression_stage.assert_not_called()
         expedition = output / "horizon-mods/infinity_expedition-0.1.0.hmod"
         flags = (output / "horizon-mods.txt").read_text(encoding="utf-8").splitlines()
+        if full and not bare and "--stock-jei" not in switches:
+            viewer_verify.assert_called_once_with(cache, pins["jei_horizon"])
+            self.assertEqual(Path(viewer_loader.call_args.args[0]).name, "jei-batches.py")
+            selected, excluded = paged, archive
+        else:
+            viewer_loader.assert_not_called()
+            viewer_verify.assert_not_called()
+            selected, excluded = archive, paged
+        self.assertEqual((output / "horizon-mods" / selected.name).read_bytes(), selected.read_bytes())
+        self.assertFalse((output / "horizon-mods" / excluded.name).exists())
+        self.assertEqual(flags.count("mod.jei_horizon:true"), 1)
         if full and not bare:
             self.assertEqual(hashlib.sha256(expedition.read_bytes()).hexdigest(), module["OPTIONS"]["EXPEDITION_SHA256"])
             self.assertEqual(flags.count("mod.infinity_expedition:true"), 1)

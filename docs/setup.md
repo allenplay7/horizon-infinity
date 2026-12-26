@@ -13,7 +13,7 @@ python tools/install.py --outlands
 
 **Use InfinityOutlandsPlus.** Creating a different world through the menu skips the prepared world ZIPs. Keep the registration companion and ZIPs enabled for the life of this save. Removing Nullscape can prevent it from opening.
 
-The installer checks 62 registry packages, three client extras, the registration companion, [Expedition quests](outlands.md#expedition-quests), Compact Blocks and ten world ZIPs. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
+The installer checks 62 registry packages, three client extras, the registration companion, [Expedition quests](outlands.md#expedition-quests), Compact Blocks and ten world ZIPs. It applies the [JEI recipe loading fix](outlands-viewer.md) locally, without a native build. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
 
 <a id="add-the-tested-extras"></a>
 
@@ -28,11 +28,20 @@ Use these switches on the original install command. You can combine the first th
 | `--no-small-structures` | Skip the extra camps and ruins. |
 | `--no-compression` | Skip Compact Blocks and its recipe ZIP together. Use this on both sides to keep the nine-ZIP layout. |
 | `--no-client-extras` | Skip all three client extras. Use this switch only on clients. |
+| `--stock-jei` | Use the original registry viewer on both client and server. It can time out on reopen. |
 | `--native-jei --trust-native-code` | Choose the [native recipe viewer](outlands-viewer.md#fresh-install) on the full solo setup. Native code runs with your account permissions. |
 | `--world-packs` | Use the earlier six ZIPs without the two ATM10 structures, Small Structures, compression, Expedition or the three client extras. |
 | `--bare` | Install the original 62 registry packages. Create a new world in the launcher. |
 
 Existing saves keep their original world packs. To change only the extras on a stopped client, use the [reversible client installer](client-extras.md#change-only-the-client-extras).
+
+## What stays separate
+
+| Option | Why it stays separate |
+| --- | --- |
+| [Native JEI](outlands-viewer.md) | It passed both launches but requires a trusted Windows build. The default viewer works without it. |
+| [Workshop and Harvest](combined.md) | They require matching native projects on client and server. Vast Star needs the Workshop progression recipes. Removing it broke an earlier test save. |
+| [Other terrain and food packs](structures.md) | Amplified Nether changes terrain. Better Bites and Silly Eatables change food or crafting progression. These combinations need their own world tests. |
 
 ## Add world packs
 
@@ -56,7 +65,7 @@ Run this from the same checkout with a new directory on the cache drive. The `--
 python tools/stage-server.py NEW_DIRECTORY --outlands --share
 ```
 
-This stages 50 registry packages, the registration companion, Expedition, Compact Blocks and the same ten ZIPs. Initialize the server with the pinned nightly, review the EULA and set the world name to **InfinityOutlandsPlus** before first start. Match world options on both sides. The three client extras stay off the server. For `--bare`, choose your own new world. [Multiplayer results](outlands.md#local-atm10-structures)
+This stages 50 base packages with the JEI fix, the registration companion, Expedition, Compact Blocks and the same ten ZIPs. Initialize the server with the pinned nightly, review the EULA and set the world name to **InfinityOutlandsPlus** before first start. Match the world options and JEI version on both sides. The three client extras stay off the server. For `--bare`, choose your own new world. [Multiplayer results](outlands.md#local-atm10-structures)
 
 Use `--frontier` for Experimental 3 with 35 server packages, `--expanded` for the 12-package Experimental 2 server, or omit the flag for the seven-package Experimental 1 server. [Optional native preview setup](native-setup.md) · [Optional Harvest trial](harvest-results.md)
 
@@ -66,7 +75,7 @@ Use `--frontier` for Experimental 3 with 35 server packages, `--expanded` for th
 
 Use **M** for Chunk Map and **J** for Block Meter. If J was already assigned, select your preferred key under Controls. [More controls and test results](outlands-checks.md#controls)
 
-After entering the world, close the game and run `python tools/check-outlands.py PATH_TO_PROFILE --defaults --last-session`. Replace `PATH_TO_PROFILE` with the instance directory. [How to read the results](outlands.md#verify-your-installation). The stock recipe viewer can time out on startup even when the rest of the game loads. [Switch viewers or restore stock JEI](outlands-viewer.md).
+After entering the world, close the game and run `python tools/check-outlands.py PATH_TO_PROFILE --defaults --last-session`. Replace `PATH_TO_PROFILE` with the instance directory. [How to read the results](outlands.md#verify-your-installation). [Check recipe loading or switch viewers](outlands-viewer.md).
 
 ## Settings and downloads
 

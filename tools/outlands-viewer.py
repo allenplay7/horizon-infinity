@@ -1,4 +1,4 @@
-"""Switch a stopped Outlands installation between its two tested recipe viewers."""
+"""Switch a stopped Outlands installation between WASM and native recipe viewers."""
 
 import argparse
 from contextlib import ExitStack, contextmanager
@@ -63,8 +63,9 @@ def instance(launcher, ident):
 
 def validate(homes, native):
     layouts = set()
+    wasm_versions = set()
     for index, home in enumerate(homes):
-        FILES["check"](home, native)
+        wasm_versions.add(FILES["check"](home, native))
         errors = CHECK["check"](home, server=index == 1, native_jei=native)
         if errors:
             raise ValueError(f"{home}: " + ", ".join(errors))
@@ -75,10 +76,12 @@ def validate(homes, native):
         ))
     if len(layouts) != 1:
         raise ValueError("Client and server must use the same world packs and shared add-ons")
+    if len(wasm_versions) != 1:
+        raise ValueError("Client and server must use the same WASM JEI edition before switching viewers")
 
 
 def change(launcher, versions, ident, server, target, trust=False):
-    """None checks, True switches to native, False restores stock."""
+    """None checks, True switches to native, False restores the parked WASM viewer."""
     if target is True and not trust:
         raise ValueError("Read the native code notice and use --trust-native-code to build JEI")
     client = instance(launcher, ident)
@@ -137,7 +140,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--native", action="store_true", help="Build the reviewed native replacement with the launcher")
-    mode.add_argument("--stock", action="store_true", help="Restore the stock WASM package and pinned engine")
+    mode.add_argument("--stock", action="store_true", help="Restore the parked WASM package and pinned engine")
     mode.add_argument("--check", action="store_true", help="Verify the active viewer and installed files")
     parser.add_argument("--instance", default="Horizon Infinity Experimental 4", help="Installed Outlands name or ID")
     parser.add_argument("--server", type=Path, help="Also switch a matching stopped Outlands host on this computer")
@@ -156,7 +159,7 @@ def main():
                         None if args.check else args.native, args.trust_native_code)
     except (OSError, ValueError, KeyError, StopIteration, BadZipFile, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Viewer check or switch failed: {error}\n")
-    print("Verified native JEI " + PIN["version"] if result else "Verified stock JEI and pinned nightly.")
+    print("Verified native JEI " + PIN["version"] if result else "Verified WASM JEI and pinned nightly.")
     if args.server:
         folder = result or versions / STOCK
         print("Matching local server program:", folder / "horizon-server.exe")

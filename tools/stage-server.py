@@ -52,6 +52,7 @@ def stage(args):
     else:
         base["build"]()
 
+    viewer = OPTIONS["stage_viewer"](args, cache, all_pins if frontier else {})
     out.mkdir(exist_ok=False, parents=True)
     mods = out / "horizon-mods"
     mods.mkdir()
@@ -69,8 +70,8 @@ def stage(args):
         server = {i: p for i, p in all_pins.items() if sides[i]["side"] != "client"}
 
     for i, pin in server.items():
-        archive = cache / pin["url"].split("/")[-1]
-        if base["digest"](archive.read_bytes()) != pin["sha256"]:
+        archive, expected = OPTIONS["select_archive"](cache, i, pin, viewer)
+        if base["digest"](archive.read_bytes()) != expected:
             raise ValueError(f"Archive differs from pin: {i}")
         if args.share:
             (mods / archive.name).hardlink_to(archive)

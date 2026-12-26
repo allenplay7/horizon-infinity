@@ -1,6 +1,6 @@
 # Unreleased
 
-- [Retested both recipe viewers](docs/outlands-smoke.md) with ten ZIPs. Stock JEI timed out on reopen. Native JEI passed.
+- Fixed the [JEI timeout reproduced on reopen](docs/outlands-smoke.md) by decoding crafting recipes in batches. Fresh full Outlands installs use the fix on both sides. Use `--stock-jei` for the original registry build. Existing profiles keep their viewer.
 - Enabled [Compact Blocks](docs/compression.md) on fresh full Outlands installs. All 51 exchanges passed in both directions. Use `--no-compression` on the client and server to keep the previous nine ZIPs.
 
 - Included [13 Expedition quests](docs/outlands.md#expedition-quests) in the full Outlands installer for clients and hosts.

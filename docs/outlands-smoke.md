@@ -1,17 +1,27 @@
 # Outlands startup and reopen
 
-[Install](setup.md) · [Choose a viewer](outlands-viewer.md) · [Per-mod gameplay checks](outlands-checks.md) · [Results](../tests/outlands-viewer-smoke.json)
+[Install](setup.md) · [Choose a viewer](outlands-viewer.md) · [Per-mod gameplay checks](outlands-checks.md) · [Results](../tests/jei-batches.json)
 
 ## Current ten-ZIP installer
 
-We repeated both tests with [Compact Blocks](compression.md), [Expedition](outlands.md#expedition-quests) and the three client extras. Both setups passed the archive, HUD, map join and save checks. **Stock JEI stopped when the world reopened.** The game still loaded. Native JEI passed both launches. [Current test record](../tests/outlands-compression.json)
+**The default viewer passed both launches.** Full Outlands now applies a [recipe loading fix](../integrations/jei/README.md) to JEI on the client and server. The original registry viewer stopped during a previous reopen even though the game reported success.
 
-| Recipe viewer | First launch | Reopen |
+| Recipe viewer | First launch | Same world after restart |
 | --- | --- | --- |
-| Stock JEI | Passed | Failed the 100 ms hook limit |
-| Native JEI | Passed | Passed |
+| **Default WASM 0.5.0+infinity.3** | 5,586 recipes ready | 5,586 recipes ready |
+| Original WASM 0.5.0 (`--stock-jei`) | Passed | Exceeded the 100 ms hook limit |
+| Optional native JEI | Passed | Passed |
 
-The same failure occurred in the earlier setup below. These runs do not establish how often it happens. [Switch viewer or recover](outlands-viewer.md)
+Both default launches joined Chunk Map, loaded 117 chunks, rendered at least 1,800 frames and saved. Each completed index took 23 batches. The longest decode batch measured 4 ms. Horizon still sends the full list in one call. That call took 37 to 78 ms in these tests, so slower systems or larger packs may still hit the limit. Existing saves keep their viewer.
+
+[Default test record](../tests/jei-batches.json) / [Original and native comparison](../tests/outlands-compression.json) / [Change viewers](outlands-viewer.md)
+
+### Search and crafting
+
+- **Solo** / Searching for compressed gravel and pressing **+** [filled nine crafting slots](images/outlands-jei-gravel.png). Crafting left 72 of 81 gravel and one compressed block. The items persisted after closing and reopening. The Voidium Pickaxe recipe opened too.
+- **Dedicated server** / A non-operator guest searched for [compressed tuff](images/outlands-jei-tuff.png), transferred the ingredients and crafted one block. The server retained 720 of 729 tuff and one compressed block after restart. The guest rebuilt the list on join, after a live reload and on reconnect.
+
+The tests used supplied materials, disposable worlds and Windows loopback multiplayer. They verify those transfers and counts. They do not cover every recipe or longer sessions. The same known [world generation notices](world-checks.md#files-horizon-skips) remain.
 
 ## Earlier nine-ZIP installer
 
@@ -31,7 +41,7 @@ The comparison used real Windows clients with simulated launcher instance select
 From the repository root, replace the placeholders with your prepared version directory and a new results folder. Use the original nightly for the first argument in both commands. Run one at a time.
 
 ```powershell
-python tools/smoke-outlands.py "PATH_TO_VERSIONS/nightly-2026-12-25-0342a42" stock-results --work-dir .
+python tools/smoke-outlands.py "PATH_TO_VERSIONS/nightly-2026-12-25-0342a42" default-results --work-dir .
 ```
 
 Only use this second command if you trust the installed native build. Native code runs with your account permissions. Replace `NATIVE_BUILD_TAG` with the folder name printed by the native installer, beginning with `native-0342a42-`. The test checks the build receipt and library hashes before launch.
@@ -40,8 +50,8 @@ Only use this second command if you trust the installed native build. Native cod
 python tools/smoke-outlands.py "PATH_TO_VERSIONS/nightly-2026-12-25-0342a42" native-results --work-dir . --native-jei NATIVE_BUILD_TAG --trust-native-code
 ```
 
-The tool uses one temporary profile per command, shares cached packages where possible and removes the profile afterwards. It leaves `results.json`, `fresh.log` and, if the world saved, `reopen.log`. Review logs for personal information before sharing. The current test also compares the [fresh HUD defaults](outlands-hud.md) before launch and after both stages. A hook trap fails the test even if the client exits normally. Known file notices are reported separately. The two results directories must be new.
+The tool uses one temporary profile per command, shares cached packages where possible and removes the profile afterwards. It leaves `results.json`, `fresh.log` and, if the world saved, `reopen.log`. Review logs for personal information before sharing. The current test also compares the [fresh HUD defaults](outlands-hud.md) before launch and after both stages. The default test requires a complete 5,586-recipe list after the last reload on each launch. A hook trap fails the test even if the client exits normally. Known file notices are reported separately. The two results directories must be new.
 
-## Timing experiment
+## Earlier timing experiment
 
-A local WASM experiment delayed background recipe loading by 80 ticks. Reading 5,501 crafting recipes took 94 ms. Searching and transferring one oak log produced four planks. Loading smaller categories first gave readings of 87, 81, 78 and 103 ms, and the Voidium Pickaxe recipe opened. These are elapsed times. Horizon also measures thread CPU time. All four runs finished, but this sample cannot establish a reliable fix. The installer keeps the published WASM archive unchanged.
+A local WASM experiment delayed background recipe loading by 80 ticks. Reading 5,501 crafting recipes took 94 ms. Searching and transferring one oak log produced four planks. Loading smaller categories first gave readings of 87, 81, 78 and 103 ms, and the Voidium Pickaxe recipe opened. These are elapsed times. Horizon also measures thread CPU time. All four runs finished, but this sample cannot establish a reliable fix. The current installer instead splits recipe decoding across ticks and retains the original download in the cache.

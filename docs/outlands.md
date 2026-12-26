@@ -29,7 +29,7 @@ The source installer puts the same content-only Expedition archive on the client
 
 [In-game tab](images/outlands-expedition.png) · [Check a saved player](../progression/README.md#check-a-saved-player) · [Test record](../tests/expedition-gameplay.json)
 
-## Windows results
+## Earlier Windows results with registry JEI
 
 The engine opened and reopened a new save with seed `4242`. **JEI stopped on the first launch** after hitting Horizon’s 100 ms limit while a server was starting. The engine still reported success. The reopen had no recorded timeout. A second fresh solo run and a dedicated guest both showed three pages for `@useful` and opened the Aquite axe recipe. If the recipe list disappears, close and restart the game. The underlying timeout remains possible.
 
@@ -39,7 +39,7 @@ The dedicated test used 50 server packages and one guest over loopback. The serv
 
 ## Recipe viewer
 
-If the item list is missing, close the game and reopen it. The stock JEI viewer can stop while decoding recipes at startup, including on a second launch. The same 100 ms timeout occurred with and without the three client extras. Changing the maximum list size did not prevent it. The built-in recipe book remains available. The [optional native viewer](outlands-viewer.md) works in the same Outlands profile and passed solo and local multiplayer crafting tests. It requires explicit native trust. Keep only one viewer active. [Fresh install options](outlands-viewer.md#fresh-install) and [reopen test](outlands-smoke.md).
+Fresh full installs apply a [WASM recipe viewer fix](outlands-smoke.md) to both client and server. It splits the decoding of 5,586 crafting recipes across multiple ticks. Existing profiles and registry-only installs keep their original viewer, which can hit the 100 ms startup limit. Restart if the list disappears. The built-in recipe book remains available. The [optional native viewer](outlands-viewer.md) works in the same Outlands profile and passed solo and local multiplayer crafting tests. It requires explicit native trust. Keep only one viewer active. [Fresh install options](outlands-viewer.md#fresh-install) and [reopen test](outlands-smoke.md).
 
 ## What changed in the main install
 

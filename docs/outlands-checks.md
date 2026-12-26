@@ -6,7 +6,7 @@ Base Outlands ran on Windows with Minecraft 26.4.1 and Horizon nightly `0342a42`
 
 **Earlier trial** and **Workshop** observations apply to those separate profiles. They supplement the base smoke check. Command lookups and recipe unlocks verify that the specific IDs resolve. They leave natural acquisition, crafting, progression and larger multiplayer sessions open. [Registry fixture](../tests/network.json), [AE2 storage](../tests/storage.json), [Expansion multiplayer](../tests/expanded-network.json), [Field trial](trial-results.md#field-trial), [Frontier record](../tests/windows-frontier.json), [Workshop Outlands](../tests/workshop-outlands.json)
 
-The [fresh install and reopen check](outlands-smoke.md) catches stopped mods even when the client exits normally.
+The [full installer test](outlands-smoke.md) checks 68 client archives, ten world ZIPs and the complete crafting index on launch and reopen. The matching dedicated setup has 53 archives. A stopped mod fails the test even when the client exits normally.
 
 The [fresh installer](setup.md) also includes [FPS Overlay, Particle Rain and Smooth Swapping](client-extras.md). See the [two-player results](outlands-multiplayer.md) for storage, claim access, combat and performance.
 
@@ -48,28 +48,28 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | AppleSkin + | Visible yellow markers on the food bar. The exact saturation calculation remains unchecked. | Hunger and saturation overlays. |
 | Applied Energistics 2 (unofficial Horizon port) | Server recognized all 526 recipe IDs. Server located `ae2:meteorite` at X 112, Z 144. Earlier trials: online controller, powered drive and 1k cell in registry multiplayer. Native preview imported, persisted and exported two ingots. | Survival sourcing and broader automation. |
 | AutoPickup | With all 36 slots full, one oak log stayed on the ground. With room available, one birch log went straight into inventory. Walking to the oak log recovered it. Both logs survived restart. | Partially filled stacks and tool drops. |
-| Better Ping Display | Latency text appeared in the player list. The original label overlapped the guest name. The shorter label still sits close to the name and bars. | Ping display in multiplayer. |
+| Better Ping Display | Latency text appeared in the player list. The original label overlapped the guest name. The shorter label still sits close to the name and bars. | Spacing with longer names and higher latency. |
 | Block Meter | M opened Chunk Map with the original controls. After moving Block Meter to J, a temporary Y binding for measurement produced an outline. Mouse 4 remains the default measurement key. | Measure a block span and change mode. |
-| Boat Item View | A held diamond pickaxe remained visible while rowing an oak boat. | Held-item rendering while boating. |
+| Boat Item View | A held diamond pickaxe remained visible while rowing an oak boat. | Offhand items and a second passenger. |
 | Chunk Map | Workshop texture trial: 60 map colours loaded after a local ElevatorID texture fix, with zero missing colours reported on reopen. The [multiplayer map](images/outlands-camp.png) showed the snow and meadow biomes after changing dimensions. A waypoint survived a restart after [offline recovery](map-recovery.md). Claims survived a restart and [blocked a guest from unclaiming](images/outlands-claim.png). Chests and blocks remained accessible. | Test other map sizes and multiplayer recovery. |
-| ClickThrough | A normal click on a wall sign opened the chest behind it. | Interact through the intended blocks. |
-| Clumps | Two overlapping XP orbs valued 2 and 3 became one orb valued 5 with count 1. | Orb merging and XP conservation. |
+| ClickThrough | A normal click on a wall sign opened the chest behind it. | Item frames and sneak interactions. |
+| Clumps | Two overlapping XP orbs valued 2 and 3 became one orb valued 5 with count 1. | Larger groups and XP pickup totals. |
 | Crystalix | Server recognized all 4 recipe IDs. Crafted four bordered glass blocks using ordinary glass and iron. Placed a block beside an Xtones tile. | Transparency settings and other variants. |
 | Day Counter | Outlands dedicated: command reported 24,000 ticks per day. Advanced time to tick 23,980. The HUD rolled from Day 0 to [Day 1](images/outlands-door.png) when the timeline rolled over. Day 1 persisted after restarting. | Other dimensions and longer sessions. |
 | Durability Viewer | This viewer cannot read equipment on a remote guest. The earlier percentage display came from Inventory HUD Next. [Details](outlands-hud.md#tool-wear-and-repair) | Standalone rendering on this nightly. |
-| Enchantment Descriptions | A Sharpness II book showed the damage explanation beneath its enchantment. | Tooltip text on enchanted books. |
+| Enchantment Descriptions | A Sharpness II book showed the damage explanation beneath its enchantment. | Multiple enchantments on one book. |
 | Factory Blocks | Server recognized the single recipe ID. Four iron ingots and four stone produced 32 Factory blocks. Placed one by the trapdoor. | Other finishes. |
 | Flesh to Leather | Server recognized the single recipe ID. Outlands dedicated: zombie-flesh recipe unlocked by command. The furnace consumed one rotten flesh and returned one leather. | Automated feeding and XP. |
 | GearBox WAILA | Identified snow with a shovel icon. The tooltip cleared [two guest rows](images/outlands-pair-hud.png) and displayed zombie health. [Camp chest](images/outlands-hot-camp.png) grouped nine occupied slots into five item types. | Longer player lists. |
 | Infinity Nexus Core | Server recognized all 16 recipe IDs. Earlier trial: three advanced components appeared in player inventory in a server fixture. | Survival crafting and component use. |
 | Infinity Nexus Miner | 66 of 123 recipe IDs resolved after fixing the Certus condition. The remaining 57 depend on absent integrations. Frontier logged four duplicate runtime sprites and skipped their registrations. | [Production and extraction passed](#miner-production-and-extraction). Check Fortune and higher tiers. |
 | Inventory HUD Next | Four bread appeared on the inventory panel. [Mining, repair and tool break](outlands-hud.md#tool-wear-and-repair) matched the server. Press I to toggle the gear panel. | Other scales and unusual equipment. |
-| Item Scroller | With shortcuts enabled, scrolling moved one stone from a chest and transferred one emerald in each direction. Shortcuts start off. | Inventory transfers and edge cases. |
-| Jei | After restart, the guest searched for Certus and saw 18 columns at GUI scale 1. Startup timeouts remain intermittent. Outlands: first fresh run hit the 100 ms limit. Reopen had no timeout. A second fresh run and a guest searched for Useful Armory and opened the Aquite axe recipe. | [Native transfer passed](outlands-viewer.md). Test stock transfer and recipe coverage. |
-| Karak Tea | Drinking the tea consumed it and started the regeneration timer at 5,991 ticks when sampled. | Find the house and verify obtaining and drinking tea. |
+| Item Scroller | With shortcuts enabled, scrolling moved one stone from a chest and transferred one emerald in each direction. Shortcuts start off. | Full destination slots and split stacks. |
+| Jei | A guest searched for Certus and saw 18 columns at GUI scale 1. Original JEI sometimes timed out. The [patched viewer](outlands-smoke.md) transferred ingredients for compressed gravel in solo and compressed tuff on a server. Both crafts persisted. | Test larger recipe sets and slower hosts. [Native transfer results](outlands-viewer.md). |
+| Karak Tea | Drinking the tea consumed it and started the regeneration timer at 5,991 ticks when sampled. | Find the house and obtain tea without commands. |
 | Kotost Gems | The Exceptional Ruby command resolved and the hotbar contained one ruby_5. The archive lacks a crafting route. | Obtain gems and craft representative items. |
 | Kotost Mage Items | Crafted the hat, dress and staff with supplied ingredients. The [equipped hat and dress](images/outlands-mage.png) gave four armor points together. The inventory avatar showed neither garment. | Worn textures and staff behavior. |
-| Librarian Filter | The sign needed an explicit level. With `mending 1`, the lectern changed a Power III offer to Mending I for ten emeralds. | Allowed and excluded book trades. |
+| Librarian Filter | The sign needed an explicit level. With `mending 1`, the lectern changed a Power III offer to Mending I for ten emeralds. | Excluded books and a restock cycle. |
 | Macaw's Doors | Server recognized all 251 recipe IDs. Crafted an [Oak Mesh Door](images/outlands-door.png), placed it and verified closed, open and closed states. | Other prints and paired doors. |
 | Macaw's Fences and Walls | Server recognized all 192 recipe IDs. Four oak leaves produced four hedges. Adjacent hedges connected east to west. | Fence and wall variants. |
 | Macaw's Paths and Pavings | Server recognized all 315 recipe IDs. One oak slab produced three planks paths. Placed a path next to the door. | Other orientations and variants. |
@@ -84,11 +84,11 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Repurposed Structures | Server located `repurposed_structures:igloo_stone` at X -1632, Z -2032. Base Outlands: ten mineshaft start pools skipped due to oversized weights. Optional overlay removed those warnings in the solo run. Found the [stone igloo](images/outlands-igloo.png) with gray glass and a blast furnace. | Other variants and loot. |
 | Right-Click Crops | Carrots, potatoes and beetroots reset from mature to age zero. One harvest yielded one carrot, four potatoes, one beetroot and two seeds. All three crops and the harvested items persisted. Wheat passed in an earlier trial. | Tool use and modded crops. |
 | Salvage | Server recognized all 29 recipe IDs. Outlands dedicated: bow-to-string recipe unlocked by command. Smelting a stone axe recovered two cobblestone. | Other tools and damaged items. |
-| Shulker Box Tooltip | Shift preview combined two diamond stacks of three and four into seven. | Preview empty, filled and nested containers. |
+| Shulker Box Tooltip | Shift preview combined two diamond stacks of three and four into seven. | Empty and nested containers. |
 | Silent's Gems | Server recognized all 42 recipe IDs. Base Outlands: 28 configured-feature sources unread and 11 placements unavailable. The overlay removed placement warnings. Direct placement commands failed, but we [mined ruby, moldavite and garnet](outlands-mining.md) in three dimensions. | Other gems and seeds. |
-| Silk touch spawners | A full zombie spawner with weighted spawn data retained its mob after Silk Touch mining and normal placement. Sparse test data failed. Test unusual spawners before moving them. | Harvest, place and reactivate a spawner. |
+| Silk touch spawners | A full zombie spawner with weighted spawn data retained its mob after Silk Touch mining and normal placement. Sparse test data failed. Test unusual spawners before moving them. | Confirm spawning after relocation and restart. |
 | Simply Light | Server recognized all 234 recipe IDs. Crafted eight bulbs using glowstone and stone. The placed bulb measured block light 14. | Powered variants. |
-| SnapLook | Holding V switched the camera to rear view. Releasing restored first person. | Activate and restore camera view. |
+| SnapLook | Holding V switched the camera to rear view. Releasing restored first person. | Camera restoration after switching dimensions. |
 | Totem Counter | A lethal hit consumed one of two totems. The counter [showed one after reconnect](images/outlands-pair-hud.png). | Other HUD sizes. |
 | Underground Villages Mod | Server located `underground_villages:underground_village` at X 384, Z 304. 22 nearby villagers, an iron golem and a house chest containing 11 stacks. | Trades and player access. |
 | useful armory | Server recognized all 124 recipe IDs. Outlands: Aquite axe recipe unlocked by command and opened in JEI on solo retry and guest. A guest [crafted the axe](outlands-viewer.md) using the native viewer. | Check tool behavior. |
@@ -105,7 +105,7 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | YUNG's Better Ocean Monuments | Server located `betteroceanmonuments:ocean_monument` at X 1264, Z 864. Outlands log recorded the intended ocean monument surrounding-biome tag replacement. Three elder guardians and a full upper chamber chest. | Survival combat. |
 | YUNG's Better Strongholds | Server located `betterstrongholds:stronghold` at X -864, Z -1280. Earlier trial: located a mod stronghold. One site lacked detectable frames. [A second portal worked](world-checks.md#reaching-the-end). | Portal availability on other seeds. |
 | YUNG's Better Witch Huts | Server located `betterwitchhuts:witch_hut` at X 3104, Z 1248. Found a witch, cat and 17 stacks of hut loot. | Respawning and other layouts. |
-| Zoom | Holding Z magnified the terrain. Releasing Z restored the original view. | Activate, adjust and reset camera zoom. |
+| Zoom | Holding Z magnified the terrain. Releasing Z restored the original view. | Adjust magnification and confirm it persists. |
 
 ## Controls
 

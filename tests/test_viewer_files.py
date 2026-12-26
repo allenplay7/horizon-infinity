@@ -16,10 +16,10 @@ check = TOOL["check"]
 switch = TOOL["switch"]
 
 
-def package(kind="wasm", mod_id="jei_horizon"):
+def package(kind="wasm", mod_id="jei_horizon", version="0.5.0"):
     output = io.BytesIO()
     with ZipFile(output, "w") as archive:
-        archive.writestr("horizon-mod.toml", f'id="{mod_id}"\nversion="0.5.0"\n[{kind}]\n')
+        archive.writestr("horizon-mod.toml", f'id="{mod_id}"\nversion="{version}"\n[{kind}]\n')
     return output.getvalue()
 
 
@@ -48,6 +48,27 @@ class ViewerFilesTests(unittest.TestCase):
             sha256=hashlib.sha256(self.before_archive).hexdigest(), size=len(self.before_archive),
         )
         lock.write_text(json.dumps(pin), encoding="utf-8")
+        self.paged = self.mods / "jei_horizon-0.5.0+infinity.3.hmod"
+        self.paged_archive = package(version="0.5.0+infinity.3")
+        lock.with_name("jei-batches.json").write_text(json.dumps({
+            "file": self.paged.name, "version": "0.5.0+infinity.3",
+            "sha256": hashlib.sha256(self.paged_archive).hexdigest(),
+        }), encoding="utf-8")
+
+    def test_paged_roundtrip_and_duplicate_rejection(self):
+        self.paged.write_bytes(self.paged_archive)
+        with self.assertRaisesRegex(ValueError, "Two active JEI archives"):
+            check(self.home, False)
+        self.stock.unlink()
+        self.assertEqual(check(self.home, False), "0.5.0+infinity.3")
+        switch(self.home, True)
+        self.assertEqual(check(self.home, True), "0.5.0+infinity.3")
+        self.assertEqual(self.keep.read_bytes(), self.paged_archive)
+        self.assertFalse(self.paged.exists())
+        switch(self.home, False)
+        self.assertEqual(self.paged.read_bytes(), self.paged_archive)
+        self.assertFalse(self.stock.exists())
+        self.assertEqual(self.flags.read_bytes(), self.before)
 
     def assert_stock(self):
         self.assertEqual(self.flags.read_bytes(), self.before)

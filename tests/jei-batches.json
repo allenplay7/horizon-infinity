@@ -1,0 +1,237 @@
+{
+  "platform": "Windows",
+  "minecraft": "26.4.1",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "wasm_archive": "jei_horizon-0.5.0+infinity.3.hmod",
+  "sha256": "8ae4103af44b401310fd0b7c1ba147bc85ad9a78f70ae8d0c77f85ce1ca66862",
+  "cargo_horizon_mod": {
+    "check": true,
+    "fits": true
+  },
+  "staging": {
+    "client_archives": 68,
+    "server_archives": 53,
+    "world_zips": 10,
+    "checked_original_and_patched": true,
+    "only_changed_package": "jei_horizon",
+    "launcher_selection": "simulated",
+    "game": "real client and dedicated server"
+  },
+  "crafting": {
+    "recipes": 5586,
+    "reply_bytes": 8694504,
+    "max_batch": 256,
+    "batches_per_completed_index": 23,
+    "longest_logged_batch_ms": 4,
+    "note": "A recipe sync can replace a pending reply. Each index is published only after full decoding."
+  },
+  "gameplay": {
+    "setup": "Existing disposable saves, supplied ingredients, Survival crafting controls, loopback. No remote hosting.",
+    "solo_open": {
+      "host_ms": [
+        55,
+        43
+      ],
+      "snapshot_ms": [
+        3,
+        0
+      ],
+      "completed_indexes": 1
+    },
+    "solo_reopen": {
+      "host_ms": [
+        52,
+        41
+      ],
+      "snapshot_ms": [
+        2,
+        0
+      ],
+      "completed_indexes": 1
+    },
+    "guest_join_reload_rejoin": {
+      "host_ms": [
+        74,
+        37,
+        52
+      ],
+      "snapshot_ms": [
+        3,
+        0,
+        0
+      ],
+      "completed_indexes": 3
+    },
+    "solo": {
+      "input": {
+        "minecraft:gravel": 81
+      },
+      "after_restart": {
+        "minecraft:gravel": 72,
+        "vastcompressed:gravel_1": 1
+      },
+      "search_after_restart": "voidium pickaxe"
+    },
+    "non_operator_guest": {
+      "input": {
+        "minecraft:tuff": 729
+      },
+      "after_server_restart": {
+        "minecraft:tuff": 720,
+        "vastcompressed:tuff_1": 1
+      }
+    },
+    "mod_load_errors_or_traps": 0
+  },
+  "full_installer": {
+    "seed": 4242,
+    "default": {
+      "build": "nightly-2026-12-25-0342a42",
+      "world": "InfinityOutlandsPlus",
+      "runs": [
+        {
+          "stage": "fresh",
+          "wasm_counts": [
+            31
+          ],
+          "map_joined": true,
+          "saved": true,
+          "notices": {
+            "intentional-biome-tags": 2,
+            "silentgems-source": 28,
+            "unread:nullscape/worldgen": 2,
+            "unread:nullscape/worldgen/configured_surface_builder": 2,
+            "unread:structory-towers/tags/worldgen/structure": 1,
+            "unread:structory-towers/worldgen": 1,
+            "unread:structory/tags/worldgen/structure": 1,
+            "unread:structory/worldgen": 1,
+            "unread:structory/worldgen/structure": 1,
+            "unread:towns-and-towers/tags/worldgen/structure": 4
+          },
+          "report": {
+            "chunks": 117,
+            "meshed_sections": 2265,
+            "frames": 3462,
+            "generated": 117,
+            "elapsed_seconds": 25.6831555
+          },
+          "failures": [],
+          "host_ms": [
+            45,
+            37
+          ],
+          "snapshot_ms": [
+            2,
+            0
+          ],
+          "completed_indexes": 1
+        },
+        {
+          "stage": "reopen",
+          "wasm_counts": [
+            31
+          ],
+          "map_joined": true,
+          "saved": true,
+          "notices": {
+            "intentional-biome-tags": 2,
+            "silentgems-source": 28,
+            "unread:nullscape/worldgen": 2,
+            "unread:nullscape/worldgen/configured_surface_builder": 2,
+            "unread:structory-towers/tags/worldgen/structure": 1,
+            "unread:structory-towers/worldgen": 1,
+            "unread:structory/tags/worldgen/structure": 1,
+            "unread:structory/worldgen": 1,
+            "unread:structory/worldgen/structure": 1,
+            "unread:towns-and-towers/tags/worldgen/structure": 4
+          },
+          "report": {
+            "chunks": 117,
+            "meshed_sections": 1938,
+            "frames": 2028,
+            "generated": 117,
+            "elapsed_seconds": 18.4297915
+          },
+          "failures": [],
+          "host_ms": [
+            78
+          ],
+          "snapshot_ms": [
+            4
+          ],
+          "completed_indexes": 1
+        }
+      ],
+      "file_errors": 0
+    },
+    "optional_native": {
+      "build": "native-0342a42-1724d94a41af",
+      "world": "InfinityOutlandsPlus",
+      "runs": [
+        {
+          "stage": "fresh",
+          "crafting": null,
+          "wasm_counts": [
+            30
+          ],
+          "map_joined": true,
+          "saved": true,
+          "notices": {
+            "intentional-biome-tags": 2,
+            "silentgems-source": 28,
+            "unread:nullscape/worldgen": 2,
+            "unread:nullscape/worldgen/configured_surface_builder": 2,
+            "unread:structory-towers/tags/worldgen/structure": 1,
+            "unread:structory-towers/worldgen": 1,
+            "unread:structory/tags/worldgen/structure": 1,
+            "unread:structory/worldgen": 1,
+            "unread:structory/worldgen/structure": 1,
+            "unread:towns-and-towers/tags/worldgen/structure": 4
+          },
+          "report": {
+            "chunks": 117,
+            "meshed_sections": 2290,
+            "frames": 3502,
+            "generated": 117,
+            "elapsed_seconds": 27.0867431
+          },
+          "failures": []
+        },
+        {
+          "stage": "reopen",
+          "crafting": null,
+          "wasm_counts": [
+            30
+          ],
+          "map_joined": true,
+          "saved": true,
+          "notices": {
+            "intentional-biome-tags": 2,
+            "silentgems-source": 28,
+            "unread:nullscape/worldgen": 2,
+            "unread:nullscape/worldgen/configured_surface_builder": 2,
+            "unread:structory-towers/tags/worldgen/structure": 1,
+            "unread:structory-towers/worldgen": 1,
+            "unread:structory/tags/worldgen/structure": 1,
+            "unread:structory/worldgen": 1,
+            "unread:structory/worldgen/structure": 1,
+            "unread:towns-and-towers/tags/worldgen/structure": 4
+          },
+          "report": {
+            "chunks": 117,
+            "meshed_sections": 1902,
+            "frames": 2106,
+            "generated": 117,
+            "elapsed_seconds": 20.1103486
+          },
+          "failures": []
+        }
+      ],
+      "file_errors": 0
+    }
+  },
+  "limitations": [
+    "Initial host transfer remains synchronous.",
+    "No complete recipe-by-recipe check or long-duration test."
+  ]
+}

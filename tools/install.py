@@ -53,11 +53,11 @@ def install_native_viewer(launcher, ident):
             viewer["validate"]([Path(row["home"])], False)
         except NATIVE_ERRORS as rollback_error:
             raise ValueError(
-                f"Native JEI installation failed ({error}). Could not verify stock recovery "
+                f"Native JEI installation failed ({error}). Could not verify WASM recovery "
                 f"for the new instance ({rollback_error}). Check it before playing."
             ) from error
         raise ValueError(
-            f"Native JEI installation failed ({error}). The new Outlands instance remains on verified stock JEI."
+            f"Native JEI installation failed ({error}). The new Outlands instance retains its verified WASM viewer."
         ) from error
 
 
@@ -105,6 +105,7 @@ def install(args):
         archive=root/'dist/horizon-infinity-0.1.0-experimental.1.hpack'
     with zipfile.ZipFile(archive) as z:m=tomllib.loads(z.read('horizon-modpack.toml').decode())
     if {i['id']:i['sha256'] for i in m['mods']}!={k:v['sha256'] for k,v in pins.items()}:raise ValueError('Lock mismatch')
+    viewer = OPTIONS["stage_viewer"](args, cache, pins)
     try:
         cli('create',name)
         instance=next(i for i in cli('list') if i['name']==name)
@@ -115,13 +116,13 @@ def install(args):
         mods.mkdir(parents=True,exist_ok=True)
         if any(mods.glob('*.hmod')):raise ValueError('Expected no installed mods')
         for i,v in pins.items():
-            src=cache/v['url'].split('/')[-1]
+            src, expected = OPTIONS["select_archive"](cache, i, v, viewer)
             dst=mods/src.name
             try:
                 dst.hardlink_to(src)
             except OSError:
                 shutil.copy(src,dst)
-            if b['digest'](Path(dst).read_bytes())!=v['sha256']:raise ValueError(i)
+            if b['digest'](Path(dst).read_bytes())!=expected:raise ValueError(i)
         enabled = list(pins)
         if expedition is not None:
             enabled.append(OPTIONS["stage_expedition"](mods, expedition))

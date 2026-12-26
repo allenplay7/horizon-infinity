@@ -4,13 +4,13 @@ An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage 
 
 **[Download Outlands](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip)** · [Install on Windows](docs/setup.md) · [Browse the mod list](https://allenplay7.github.io/horizon-infinity/)
 
-Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Launch the prepared **InfinityOutlandsPlus** world. Keep existing saves on their original setup. [Stock recipe list can disappear on reopen](docs/outlands-smoke.md) · [Map disconnect on reopen?](docs/map-recovery.md)
+Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Launch the prepared **InfinityOutlandsPlus** world. Keep existing saves on their original setup. [Recipe viewer fix and tests](docs/outlands-smoke.md) · [Map disconnect on reopen?](docs/map-recovery.md)
 
 ## Choose a setup
 
 | Setup | What you get |
 | --- | --- |
-| [Outlands](docs/setup.md#install-on-windows) | The main installer includes 62 registry packages, three client extras, [Compact Blocks](docs/compression.md), ten world ZIPs and [13 starter quests](docs/outlands.md#expedition-quests). Explore camps, villages, Illager Warships and Nether Trials. No native build required. |
+| [Outlands](docs/setup.md#install-on-windows) | The main installer stages 68 client and 53 server archives, with [batched recipe loading](docs/outlands-viewer.md), three client extras, [Compact Blocks](docs/compression.md), ten world ZIPs and [13 starter quests](docs/outlands.md#expedition-quests). Explore camps, villages, Illager Warships and Nether Trials. No native build required. |
 | [Customize Outlands](docs/setup.md#add-the-tested-extras) | Skip Small Structures, Compact Blocks or the three client extras. [See what each adds](docs/client-extras.md) |
 | [Outlands without world packs](docs/setup.md#add-world-packs) | Use `--outlands --bare` for the original 62 mods and your own new world. |
 | [Workshop](docs/combined.md) | A native test build with storage and machinery. [Late-game recipes](docs/late-crafts.md) bring it to 115 client and 104 server packages. Add up to [13 world ZIPs](docs/structures.md) and [ATM10 ore settings](integrations/materials/README.md#atm10-ore-settings) before first launch. |

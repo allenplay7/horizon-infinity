@@ -27,6 +27,7 @@ class OutlandsSmokeTests(unittest.TestCase):
         self.check = Mock(return_value=[])
         self.install = Mock(side_effect=lambda home: home.mkdir())
         self.client = Mock(side_effect=self.fake_client)
+        self.ready = b"JEI crafting ready: 5586 recipes, 23 slices, longest 4 ms\n"
         self.trap = False
         self.valid_save = True
         self.stage_names = []
@@ -69,6 +70,7 @@ class OutlandsSmokeTests(unittest.TestCase):
             b"Horizon: wasm mods loaded (31): modules\n"
             b"wasm mod libchunkmap.so: chunkmap: map client joined (fixture)\n"
         ))
+        stdout.write(self.ready)
         if self.trap and stage == "fresh.json":
             stdout.write(b"wasm mod libjei_horizon.so stopped its group: Hook, epoch deadline: budget\n")
         return SimpleNamespace(returncode=0)
@@ -86,6 +88,20 @@ class OutlandsSmokeTests(unittest.TestCase):
         self.assertNotIn(str(self.root), report)
         self.assertTrue(all(run["saved"] for run in json.loads(report)["runs"]))
 
+    def test_unfinished_reload_after_success_fails(self):
+        self.ready += b"JEI crafting read: 5586 recipes, 8694504 bytes, host 55 ms, snapshot 3 ms\n"
+        self.assertEqual(TOOL["smoke"](self.game, self.output, self.root), 1)
+        for row in json.loads((self.output / "results.json").read_bytes())["runs"]:
+            self.assertIsNone(row["crafting"])
+            self.assertIn("5,586-recipe", row["failures"][0])
+
+    def test_incomplete_recipe_set_fails_even_if_the_client_saved(self):
+        self.ready = self.ready.replace(b"5586", b"5585")
+        self.assertEqual(TOOL["smoke"](self.game, self.output, self.root), 1)
+        for row in json.loads((self.output / "results.json").read_bytes())["runs"]:
+            self.assertEqual(row["crafting"], {"recipes": 5585, "slices": 23, "longest_ms": 4})
+            self.assertIn("5,586-recipe", row["failures"][0])
+
     def test_zero_exit_trap_fails_but_preserves_reopen(self):
         self.trap = True
         self.assertEqual(TOOL["smoke"](self.game, self.output, self.root), 1)
@@ -101,6 +117,7 @@ class OutlandsSmokeTests(unittest.TestCase):
         self.assertEqual(len(first["failures"]), 3)
 
     def test_native_checks_receipt_and_uses_base_resources(self):
+        self.ready = b""
         self.launch = self.root / "native-0342a42-0123456789ab"
         self.launch.mkdir()
         (self.launch / "horizon-client.exe").touch()

@@ -47,11 +47,11 @@ class InstallNativeViewerTests(unittest.TestCase):
             viewer["INSTALL"]["Launcher"].assert_called_once_with(Path("launcher.exe"))
             viewer["change"].assert_called_once_with(adapter, Path("data/versions"), "new", None, True, True)
             viewer["change"].side_effect = subprocess.CalledProcessError(3, "native-build")
-            with self.assertRaisesRegex(ValueError, "remains on verified stock JEI"):
+            with self.assertRaisesRegex(ValueError, "retains its verified WASM viewer"):
                 switch("launcher.exe", "new")
             viewer["validate"].assert_called_once_with([Path("new-profile")], False)
             viewer["instance"].return_value["version"] = "partial-build"
-            with self.assertRaisesRegex(ValueError, "Could not verify stock recovery"):
+            with self.assertRaisesRegex(ValueError, "Could not verify WASM recovery"):
                 switch("launcher.exe", "new")
         self.assertEqual(Path(loader.call_args.args[0]).name, "outlands-viewer.py")
 
@@ -67,11 +67,20 @@ class InstallNativeViewerTests(unittest.TestCase):
         stock_mod = b"fixture"
         (cache / "fixture.hmod").write_bytes(stock_mod)
         digest = lambda data: hashlib.sha256(data).hexdigest()
-        pin = {"fixture": {"sha256": digest(stock_mod), "url": "https://example.test/fixture.hmod"}}
+        paged = cache / "batched.hmod"
+        paged.write_bytes(b"batched fixture")
+
+        def stage_viewer(args, downloads, pins):
+            self.assertEqual(downloads, cache)
+            self.assertEqual(pins, pin)
+            events.append("verify viewer")
+            return paged, digest(paged.read_bytes())
+
+        pin = {"jei_horizon": {"sha256": digest(stock_mod), "url": "https://example.test/fixture.hmod"}}
         dist = scratch / "dist"
         dist.mkdir()
         with ZipFile(dist / "horizon-infinity-0.1.0-experimental.4.hpack", "w") as archive:
-            archive.writestr("horizon-modpack.toml", f'[[mods]]\nid="fixture"\nsha256="{digest(stock_mod)}"\n')
+            archive.writestr("horizon-modpack.toml", f'[[mods]]\nid="jei_horizon"\nsha256="{digest(stock_mod)}"\n')
         home = scratch / "new-profile"
         existing = {"id": "existing", "name": "Existing", "home": str(scratch / "existing"), "selected": True}
         rows = [existing]
@@ -90,7 +99,8 @@ class InstallNativeViewerTests(unittest.TestCase):
         def world_prepare(profile, *_args, **_kwargs):
             events.append("stage world")
             self.assertEqual(profile, home)
-            self.assertEqual((home / "horizon-mods/fixture.hmod").read_bytes(), stock_mod)
+            self.assertEqual((home / "horizon-mods/batched.hmod").read_bytes(), b"batched fixture")
+            self.assertFalse((home / "horizon-mods/fixture.hmod").exists())
 
         def extra_stage(profile, **_kwargs):
             self.assertEqual(profile, home)
@@ -121,6 +131,7 @@ class InstallNativeViewerTests(unittest.TestCase):
             "root": scratch,
             "runpy": SimpleNamespace(run_path=lambda path: workers[Path(path).name]),
             "instance_cli": cli,
+            "OPTIONS": {**TOOL["OPTIONS"], "stage_viewer": stage_viewer},
             "install_native_viewer": switcher,
         }
         with patch.dict(install.__globals__, globals_), patch.dict("os.environ", {"INFINITY_CACHE": str(cache)}):
@@ -130,6 +141,7 @@ class InstallNativeViewerTests(unittest.TestCase):
                         install(args)
                 else:
                     install(args)
+        self.assertLess(events.index("verify viewer"), events.index("create"))
         self.assertTrue(existing["selected"])
         self.assertEqual(events[-1], "select")
         self.assertEqual(switcher.call_count, int(mode != "stock"))
