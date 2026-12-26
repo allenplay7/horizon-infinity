@@ -1,0 +1,88 @@
+{
+  "game": "26.4.1",
+  "horizon": "0342a42",
+  "seed": 4242,
+  "world_zips": 9,
+  "stage": "After mining tests",
+  "measure": "Saved chunks with matching string palette entries. Compound palettes omitted. These counts do not measure block quantities or yield.",
+  "dimensions": {
+    "overworld": {
+      "saved_chunks": 6634,
+      "chunks_with_name": {
+        "silentgems:aquamarine_ore": 1037,
+        "silentgems:deepslate_alexandrite_ore": 2532,
+        "silentgems:deepslate_aquamarine_ore": 2689,
+        "silentgems:deepslate_garnet_ore": 2694,
+        "silentgems:deepslate_heliodor_ore": 2604,
+        "silentgems:deepslate_iolite_ore": 2637,
+        "silentgems:deepslate_opal_ore": 2693,
+        "silentgems:deepslate_peridot_ore": 2455,
+        "silentgems:deepslate_ruby_ore": 2748,
+        "silentgems:deepslate_sapphire_ore": 2385,
+        "silentgems:deepslate_topaz_ore": 2432,
+        "silentgems:deepslate_turquoise_ore": 2558,
+        "silentgems:garnet_ore": 1065,
+        "silentgems:opal_ore": 14,
+        "silentgems:peridot_ore": 1355,
+        "silentgems:ruby_ore": 1105,
+        "silentgems:sapphire_ore": 917,
+        "silentgems:topaz_ore": 1423,
+        "vastdepths:stellarite_ore": 5097,
+        "vastores:aluminum_ore": 5052,
+        "vastores:deepslate_aluminum_ore": 5618,
+        "vastores:deepslate_iridium_ore": 4916,
+        "vastores:deepslate_lead_ore": 5606,
+        "vastores:deepslate_nickel_ore": 5496,
+        "vastores:deepslate_osmium_ore": 5526,
+        "vastores:deepslate_peridot_ore": 4986,
+        "vastores:deepslate_platinum_ore": 5300,
+        "vastores:deepslate_ruby_ore": 5020,
+        "vastores:deepslate_sapphire_ore": 5014,
+        "vastores:deepslate_silver_ore": 5459,
+        "vastores:deepslate_tin_ore": 5646,
+        "vastores:deepslate_uranium_ore": 5291,
+        "vastores:deepslate_zinc_ore": 5588,
+        "vastores:lead_ore": 4615,
+        "vastores:nickel_ore": 4409,
+        "vastores:osmium_ore": 3967,
+        "vastores:peridot_ore": 2622,
+        "vastores:platinum_ore": 771,
+        "vastores:ruby_ore": 2557,
+        "vastores:sapphire_ore": 2604,
+        "vastores:silver_ore": 2830,
+        "vastores:tin_ore": 5152,
+        "vastores:uranium_ore": 1381,
+        "vastores:zinc_ore": 4929
+      }
+    },
+    "the_nether": {
+      "saved_chunks": 502,
+      "chunks_with_name": {
+        "silentgems:nether_alexandrite_ore": 120,
+        "silentgems:nether_black_diamond_ore": 179,
+        "silentgems:nether_carnelian_ore": 137,
+        "silentgems:nether_citrine_ore": 157,
+        "silentgems:nether_iolite_ore": 154,
+        "silentgems:nether_moldavite_ore": 139,
+        "silentgems:nether_pearl_ore": 187,
+        "silentgems:nether_tanzanite_ore": 138,
+        "vastdepths:infernium_ore": 298
+      }
+    },
+    "the_end": {
+      "saved_chunks": 1275,
+      "chunks_with_name": {
+        "silentgems:end_ammolite_ore": 122,
+        "silentgems:end_garnet_ore": 80,
+        "silentgems:end_heliodor_ore": 124,
+        "silentgems:end_kyanite_ore": 122,
+        "silentgems:end_opal_ore": 130,
+        "silentgems:end_pearl_ore": 117,
+        "silentgems:end_rose_quartz_ore": 108,
+        "silentgems:end_turquoise_ore": 111,
+        "silentgems:end_white_diamond_ore": 96,
+        "vastdepths:voidium_ore": 150
+      }
+    }
+  }
+}

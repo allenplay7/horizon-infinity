@@ -60,7 +60,7 @@ Use `--frontier` for Experimental 3 with 35 server packages, `--expanded` for th
 
 ## First launch
 
-[Exploration results](world-checks.md) and [help for a Chunk Map disconnect on reopen](map-recovery.md).
+[Mining and pickaxe guide](outlands-mining.md) · [Exploration results](world-checks.md) · [Help with a Chunk Map disconnect on reopen](map-recovery.md)
 
 Use **M** for Chunk Map and **J** for Block Meter. If J was already assigned, select your preferred key under Controls. [More controls and test results](outlands-checks.md#controls)
 

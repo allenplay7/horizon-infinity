@@ -62,7 +62,7 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Jei | After restart, the guest searched for Certus and saw 18 columns at GUI scale 1. Startup timeouts remain intermittent. Outlands: first fresh run hit the 100 ms limit. Reopen had no timeout. A second fresh run and a guest searched for Useful Armory and opened the Aquite axe recipe. | [Native transfer passed](outlands-viewer.md). Test stock transfer and recipe coverage. |
 | Karak Tea | Drinking the tea consumed it and started the regeneration timer at 5,991 ticks when sampled. | Find the house and verify obtaining and drinking tea. |
 | Kotost Gems | The Exceptional Ruby command resolved and the hotbar contained one ruby_5. The archive lacks a crafting route. | Obtain gems and craft representative items. |
-| Kotost Mage Items | Server recognized all 3 recipe IDs. Outlands dedicated: mage dress recipe unlocked by command. | Crafting, equipment and effects. |
+| Kotost Mage Items | Crafted the hat, dress and staff with supplied ingredients. The [equipped hat and dress](images/outlands-mage.png) gave four armor points together. The inventory avatar showed neither garment. | Worn textures and staff behavior. |
 | Librarian Filter | The sign needed an explicit level. With `mending 1`, the lectern changed a Power III offer to Mending I for ten emeralds. | Allowed and excluded book trades. |
 | Macaw's Doors | Server recognized all 251 recipe IDs. Crafted an [Oak Mesh Door](images/outlands-door.png), placed it and verified closed, open and closed states. | Other prints and paired doors. |
 | Macaw's Fences and Walls | Server recognized all 192 recipe IDs. Four oak leaves produced four hedges. Adjacent hedges connected east to west. | Fence and wall variants. |
@@ -79,7 +79,7 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Right-Click Crops | Carrots, potatoes and beetroots reset from mature to age zero. One harvest yielded one carrot, four potatoes, one beetroot and two seeds. All three crops and the harvested items persisted. Wheat passed in an earlier trial. | Tool use and modded crops. |
 | Salvage | Server recognized all 29 recipe IDs. Outlands dedicated: bow-to-string recipe unlocked by command. Smelting a stone axe recovered two cobblestone. | Other tools and damaged items. |
 | Shulker Box Tooltip | Shift preview combined two diamond stacks of three and four into seven. | Preview empty, filled and nested containers. |
-| Silent's Gems | Server recognized all 42 recipe IDs. Base Outlands: 28 configured-feature sources unread and 11 placements unavailable. Optional overlay removed the placement warnings, but direct ruby and garnet placement commands still did not resolve. | Natural ore placement in all dimensions. |
+| Silent's Gems | Server recognized all 42 recipe IDs. Base Outlands: 28 configured-feature sources unread and 11 placements unavailable. The overlay removed placement warnings. Direct placement commands failed, but we [mined ruby, moldavite and garnet](outlands-mining.md) in three dimensions. | Other gems and seeds. |
 | Silk touch spawners | A full zombie spawner with weighted spawn data retained its mob after Silk Touch mining and normal placement. Sparse test data failed. Test unusual spawners before moving them. | Harvest, place and reactivate a spawner. |
 | Simply Light | Server recognized all 234 recipe IDs. Crafted eight bulbs using glowstone and stone. The placed bulb measured block light 14. | Powered variants. |
 | SnapLook | Holding V switched the camera to rear view. Releasing restored first person. | Activate and restore camera view. |
@@ -87,9 +87,9 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Underground Villages Mod | Server located `underground_villages:underground_village` at X 384, Z 304. 22 nearby villagers, an iron golem and a house chest containing 11 stacks. | Trades and player access. |
 | useful armory | Server recognized all 124 recipe IDs. Outlands: Aquite axe recipe unlocked by command and opened in JEI on solo retry and guest. A guest [crafted the axe](outlands-viewer.md) using the native viewer. | Check tool behavior. |
 | Vast Compressed | Server recognized all 1656 recipe IDs. Nine dirt made one compressed dirt block. Reversing the recipe returned nine dirt. | Higher compression levels. |
-| Vast Depths | Server recognized all 87 recipe IDs. | Find and explore generated features. |
-| Vast Ores | Server recognized all 310 recipe IDs. | Find ores and test drops and processing. |
-| Vast Unify | A held Vast Ores osmium ingot passed the `#c:ingots/osmium` tag test. | Resolve mixed-material tags in representative recipes. |
+| Vast Depths | Server recognized all 87 recipe IDs. [Mined, blasted and crafted](outlands-mining.md) Stellarite, Infernium and Voidium. Netherite gave no Voidium drop. | Full Survival tool progression. |
+| Vast Ores | Server recognized all 310 recipe IDs. Mined tin and ruby. Blast-smelted one raw tin into one ingot. | Other ores and processing methods. |
+| Vast Unify | A held Vast Ores osmium ingot passed the `#c:ingots/osmium` tag test. [Mixed rubies](outlands-mining.md) produced a Vast Ores block and unpacked to nine Vast Ores gems. | Other mixed recipes. |
 | Vein Miner | Workshop Survival used the bound key to recover four diamonds in one vein. With a temporary Y binding, mining three adjacent diamond ores produced three diamonds. Server pickaxe damage rose from 1,530 to 1,533. Restored the original binding. | Other vein shapes and limits. |
 | Wild Ruins | Outlands dedicated: located a campsite at X 304, Z −128. Optional solo reopen confirmed a tent on site. Campsite and ruin loot produced torches and emeralds respectively. | Other variants. |
 | Xtones Reworked | Server recognized all 580 recipe IDs. Eight tiles and a stone slab produced eight Agon blocks. Placed one beside the glass. | Cycling and other styles. |

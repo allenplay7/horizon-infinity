@@ -1,4 +1,4 @@
-"""Count saved chunks mentioning Mekanism ore block names in zlib Anvil regions."""
+"""Count saved chunks mentioning ore block names in zlib Anvil regions."""
 import argparse
 from collections import Counter
 import json
@@ -9,7 +9,10 @@ import zlib
 ORE = re.compile(rb"(mekanism:(?:deepslate_)?(?:fluorite|lead|osmium|tin|uranium)_ore)", re.S)
 
 
-def names(raw):
+OUTLANDS = re.compile(rb"(?:vastores|vastdepths|silentgems):[a-z0-9_]+_ore")
+
+
+def names(raw, pattern=ORE):
     found = set()
     for match in re.finditer(rb"\x09\x00\x07palette\x08", raw):
         pos = match.end()
@@ -23,13 +26,13 @@ def names(raw):
             name = raw[pos:pos + length]
             if len(name) != length:
                 raise ValueError("truncated palette")
-            if ORE.fullmatch(name):
+            if pattern.fullmatch(name):
                 found.add(name.decode("ascii"))
             pos += length
     return found
 
 
-def by_chunk(region):
+def by_chunk(region, pattern=ORE):
     chunks = {}
     for path in sorted(region.glob("r.*.*.mca")):
         match = re.fullmatch(r"r\.(-?\d+)\.(-?\d+)\.mca", path.name)
@@ -56,7 +59,7 @@ def by_chunk(region):
                 key = (rx * 32 + slot % 32, rz * 32 + slot // 32)
                 if key in chunks:
                     raise ValueError("duplicate chunk coordinates")
-                chunks[key] = names(raw)
+                chunks[key] = names(raw, pattern)
     if not chunks:
         raise ValueError("no saved regions")
     return chunks
@@ -67,11 +70,11 @@ def summarize(chunks, positions):
     return {"saved_chunks": len(positions), "chunks_with_name": dict(sorted(counts.items()))}
 
 
-def survey(region, baseline=None):
-    current = by_chunk(region)
+def survey(region, baseline=None, pattern=ORE):
+    current = by_chunk(region, pattern)
     if baseline is None:
         return summarize(current, current.keys())
-    original = by_chunk(baseline)
+    original = by_chunk(baseline, pattern)
     common = current.keys() & original.keys()
     if not common:
         raise ValueError("no matching chunk positions")
@@ -86,5 +89,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("region", type=Path)
     parser.add_argument("--baseline", type=Path, help="compare the same chunk positions in another region directory")
+    parser.add_argument("--outlands", action="store_true",
+                        help="Survey Vast Ores, Vast Depths and Silent's Gems instead of Mekanism")
     args = parser.parse_args()
-    print(json.dumps(survey(args.region, args.baseline), indent=2))
+    print(json.dumps(survey(args.region, args.baseline, OUTLANDS if args.outlands else ORE), indent=2))

@@ -15,7 +15,7 @@ Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Launch the prepared 
 | [Outlands without world packs](docs/setup.md#add-world-packs) | Use `--outlands --bare` for the original 62 mods and your own new world. |
 | [Workshop](docs/combined.md) | A native test build with storage and machinery. [Late-game recipes](docs/late-crafts.md) bring it to 115 client and 104 server packages. Add up to [13 world ZIPs](docs/structures.md) and [ATM10 ore settings](integrations/materials/README.md#atm10-ore-settings) before first launch. |
 
-[Start Mekanism in Survival](docs/survival-tech.md#workshop-survival) · [Quest log](https://allenplay7.github.io/horizon-infinity/quests.html) · [Host a server](docs/setup.md#host-a-server)
+[Outlands mining guide](docs/outlands-mining.md) · [Start Mekanism in Survival](docs/survival-tech.md#workshop-survival) · [Quest log](https://allenplay7.github.io/horizon-infinity/quests.html) · [Host a server](docs/setup.md#host-a-server)
 
 **Hosting with friends?** [Two-player tests](docs/outlands-multiplayer.md) found that map claims leave chests and blocks accessible. Axe swings can hit nearby teammates.
 

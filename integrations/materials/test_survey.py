@@ -33,6 +33,20 @@ class OreSurveyTests(unittest.TestCase):
             self.assertEqual(result["candidate"], {
                 "saved_chunks": 1, "chunks_with_name": {"mekanism:osmium_ore": 1}})
 
+    def test_outlands_only_counts_matching_ores_and_keeps_default_scope(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = Path(tmp) / "region"
+            expected = ["vastdepths:infernium_ore", "silentgems:end_garnet_ore", "vastores:tin_ore"]
+            extra = ["minecraft:iron_ore", "vastores:ruby_block", "mekanism:osmium_ore"]
+            region(saved, 1, -1, {i: name.encode() for i, name in enumerate(expected + extra)})
+            survey = SURVEY["survey"]
+            self.assertEqual(survey(saved)["chunks_with_name"], {"mekanism:osmium_ore": 1})
+            result = survey(saved, pattern=SURVEY["OUTLANDS"])
+            self.assertEqual(result, {"saved_chunks": 6, "chunks_with_name": dict.fromkeys(expected, 1)})
+            both = survey(saved, saved, pattern=SURVEY["OUTLANDS"])
+            self.assertEqual(both["baseline"], result)
+            self.assertEqual(both["candidate"], result)
+
     def test_no_matching_regions(self):
         with tempfile.TemporaryDirectory() as tmp:
             baseline, trial = Path(tmp) / "old", Path(tmp) / "new"
