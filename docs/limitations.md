@@ -23,8 +23,8 @@ The [extra structure test](structures.md) covered solo play and one guest on a l
 | Issue | What it means for players |
 | --- | --- |
 | Limited upgrade testing | One [additive test](trial-results.md#adding-mods-to-an-existing-world) passed on the same nightly. No certified upgrade path. Keep the original world and backups with their profile. |
-| Incomplete survival route | A [Survival run](survival-tech.md#from-an-empty-inventory) reached an Iron Furnace and automatic hopper extraction with resource searches. End-to-end power generation and digital storage still need a command-free run. |
-| Experimental 4 coverage | [Outlands](outlands.md) has a confirmed intermittent 100 ms JEI timeout. Restart if the recipe list disappears. One Windows guest joined a local server. The optional world pack installer has solo coverage only. |
+| Incomplete survival route | A [Survival run](survival-tech.md#from-an-empty-inventory) reached an Iron Furnace and automatic hopper extraction with resource searches. A separate [Workshop run](survival-tech.md#automatic-iron-processing) generated power and processed iron automatically. Digital storage still needs a run from an empty inventory. |
+| Experimental 4 coverage | [Outlands](outlands.md) has a confirmed intermittent 100 ms JEI timeout. Restart if the recipe list disappears. One Windows guest joined a local server. The [eight-ZIP setup](outlands.md#local-atm10-structures) also passed with a guest. |
 | Experimental 3 coverage | The 43-mod Windows solo profile opened and reopened one disposable world. Startup checks leave survival progression, recipe behavior, performance under load and E3 multiplayer unverified. [Frontier results](frontier.md) |
 | Silent’s Gems ores | The E3 smoke runs reported 28 unread worldgen inputs and 11 unavailable placed features. Availability of its ores in survival remains unverified. |
 | Repurposed Structures mineshafts | Horizon skipped ten mineshaft start pools with out-of-range placement weights. The smoke test did not check other variants. |
