@@ -55,6 +55,14 @@ KNOWN = {
         r"\s*(silentgems:(?:overworld|the_nether|the_end)/[a-z_]+_ore): unknown feature reference \1$",
         "data", "Check the configured-feature overlay. These ores cannot generate.",
     ),
+    "chunkmap-epoch-budget": (
+        r"wasm mod libchunkmap\.so stopped its group: .*epoch deadline:",
+        "trap", "If reopening a mapped world failed, stop the client and see docs/map-recovery.md.",
+    ),
+    "chunkmap-disconnect": (
+        r"disconnected: a mod's payload handler failed \(chunkmap\)",
+        "error", "Look for an earlier Chunk Map timeout. Check docs/map-recovery.md before changing files.",
+    ),
     "jei-epoch-budget": (
         r"wasm mod libjei_horizon\.so stopped its group: .*epoch deadline:",
         "trap", "Retest JEI on a fresh world and after reopening it.",

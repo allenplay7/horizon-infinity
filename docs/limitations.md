@@ -6,6 +6,9 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 ## Outlands
 
+- [Chunk Map recovery](map-recovery.md) helped after extensive exploration caused a disconnect on reopen. A large pending map journal can coincide with a 100 ms timeout.
+- [World checks](world-checks.md) found two usable End portals and one Better Strongholds site without detected frames. Forest village populations varied.
+
 - [Review all 62 packages](outlands-checks.md). Stock JEI can time out in solo or multiplayer. The [native viewer option](outlands-viewer.md) passed six starts. Press Ctrl+O if JEI covers the Miner's status panel. [Check a session log](outlands.md#verify-your-installation) even when the launcher reports success.
 - The Miner recipe fix restores Certus Quartz. Another 57 optional integrations remain unavailable. Kotost Gems registers items without a crafting route. A spawner with incomplete data lost its mob type after placement in a test world. A zombie spawner with a populated spawn list preserved its mob.
 - With Librarian Filter, include a level on the sign, such as `mending 1`. A bare name can fail. The HUD layout was tested at 960 by 600. Ping values can crowd long player names and the block tooltip can overlap larger player lists.

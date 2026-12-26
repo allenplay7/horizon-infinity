@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Checked 13 locations, twelve loot containers and two working End portals](docs/world-checks.md). Added [Chunk Map recovery](docs/map-recovery.md) for a disconnect after extensive exploration.
+
 - [Install all nine Outlands world ZIPs and three client extras together](docs/setup.md#add-the-tested-extras). Verified both camps, the Warship and Nether Trials on a local server.
 
 - [Switch recipe viewers](docs/outlands-viewer.md) in one Outlands profile. Native JEI passed solo and multiplayer crafting checks.

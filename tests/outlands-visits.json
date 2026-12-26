@@ -1,0 +1,547 @@
+{
+  "seed": 4242,
+  "build": "0342a42",
+  "game": "26.4.1",
+  "profile": "Outlands, nine ZIPs and three client extras",
+  "world_pins": "outlands-extras.json",
+  "method": "Solo commands, spectator visits and creative interactions. Counts are nearby blocks in a cube of radius 56 unless specified, and tracked mobs within 65. Nearby features can overlap. First visit did not show all markers at every altitude. Stock JEI timed out.",
+  "locations": {
+    "ae2:meteorite": {
+      "xz": [
+        112,
+        144
+      ],
+      "scan_y": 80,
+      "nearby": {
+        "ae2:sky_stone_block": 127,
+        "ae2:mysterious_cube": 1,
+        "ae2:quartz_cluster": 1
+      },
+      "mobs": {}
+    },
+    "betterdeserttemples:desert_temple": {
+      "xz": [
+        2992,
+        -400
+      ],
+      "scan_y": 71,
+      "nearby": {
+        "cut_sandstone": 28939,
+        "chiseled_sandstone": 270,
+        "tnt": 30,
+        "dispenser": 5
+      },
+      "mobs": {}
+    },
+    "betterfortresses:fortress": {
+      "xz": [
+        -384,
+        -416
+      ],
+      "scan_y": 66,
+      "nearby": {
+        "nether_bricks": 34187,
+        "nether_wart": 3,
+        "spawner": 1
+      },
+      "mobs": {
+        "minecraft:wither_skeleton": 11
+      }
+    },
+    "betterjungletemples:jungle_temple": {
+      "xz": [
+        2000,
+        -1120
+      ],
+      "scan_y": 85,
+      "nearby": {
+        "dispenser": 46,
+        "sticky_piston": 38,
+        "mossy_cobblestone": 8802
+      },
+      "mobs": {}
+    },
+    "betteroceanmonuments:ocean_monument": {
+      "xz": [
+        1264,
+        864
+      ],
+      "scan_y": 47,
+      "nearby": {
+        "prismarine_bricks": 23217,
+        "wet_sponge": 69,
+        "sea_lantern": 1551,
+        "gold_block": 18
+      },
+      "mobs": {
+        "minecraft:elder_guardian": 3
+      }
+    },
+    "betterstrongholds:stronghold": {
+      "xz": [
+        -864,
+        -1280
+      ],
+      "scan_y": -2,
+      "nearby": {
+        "bookshelf": 1222,
+        "spawner": 7,
+        "iron_bars": 105
+      },
+      "mobs": {}
+    },
+    "betterwitchhuts:witch_hut": {
+      "xz": [
+        3104,
+        1248
+      ],
+      "scan_y": 80,
+      "nearby": {
+        "brewing_stand": 1
+      },
+      "mobs": {
+        "minecraft:cat": 1,
+        "minecraft:witch": 1
+      }
+    },
+    "mostructures:air_balloon": {
+      "xz": [
+        1440,
+        464
+      ],
+      "scan_y": 117,
+      "nearby": {
+        "stone_brick_wall": 12,
+        "furnace": 1,
+        "spruce_trapdoor": 5,
+        "lime_wool": 82,
+        "pink_wool": 119
+      },
+      "mobs": {}
+    },
+    "mvs:acacia_tree": {
+      "xz": [
+        1472,
+        -864
+      ],
+      "scan_y": 94,
+      "nearby": {
+        "acacia_log": 154,
+        "acacia_wood": 13,
+        "acacia_leaves": 1451
+      },
+      "mobs": {}
+    },
+    "repurposed_structures:igloo_stone": {
+      "xz": [
+        -1632,
+        -2032
+      ],
+      "scan_y": 89,
+      "nearby": {
+        "gray_bed": 2,
+        "gray_stained_glass": 1,
+        "spruce_door": 2,
+        "potted_spruce_sapling": 1,
+        "campfire": 1,
+        "blast_furnace": 1
+      },
+      "mobs": {}
+    },
+    "underground_villages:underground_village": {
+      "xz": [
+        384,
+        304
+      ],
+      "scan_y": 4,
+      "nearby": {
+        "bell": 3,
+        "lectern": 1,
+        "yellow_bed": 10
+      },
+      "mobs": {
+        "minecraft:cat": 2,
+        "minecraft:villager": 22,
+        "minecraft:iron_golem": 1
+      }
+    },
+    "villages:village_colombages": {
+      "xz": [
+        352,
+        288
+      ],
+      "scan_y": 87,
+      "nearby": {
+        "bell": 1,
+        "lectern": 7,
+        "white_bed": 4
+      },
+      "mobs": {
+        "minecraft:villager": 31,
+        "minecraft:iron_golem": 1,
+        "minecraft:cat": 2
+      }
+    },
+    "wildruins:campsite": {
+      "xz": [
+        304,
+        -128
+      ],
+      "scan_y": 86,
+      "nearby": {
+        "campfire": 1,
+        "hay_block": 1,
+        "oak_fence": 13
+      },
+      "mobs": {}
+    },
+    "structory:abandoned_chapel": {
+      "xz": [
+        -1200,
+        1024
+      ],
+      "scan_y": 85,
+      "nearby": {
+        "cobweb": 37,
+        "stone_bricks": 324,
+        "mossy_stone_bricks": 133,
+        "lantern": 1
+      },
+      "mobs": {}
+    },
+    "explorify:campsite": {
+      "xz": [
+        0,
+        544
+      ],
+      "scan_y": 84,
+      "nearby": {
+        "campfire": 1,
+        "crafting_table": 1,
+        "hay_block": 1
+      },
+      "mobs": {}
+    },
+    "nullscape:crashed_ship": {
+      "xz": [
+        976,
+        1024
+      ],
+      "scan_y": 90,
+      "nearby": {
+        "end_rod": 4,
+        "purpur_block": 417,
+        "magenta_stained_glass": 1,
+        "brewing_stand": 1
+      },
+      "mobs": {}
+    },
+    "nullscape:dragon_skeleton": {
+      "xz": [
+        736,
+        -656
+      ],
+      "scan_y": 204,
+      "nearby": {
+        "bone_block": 347
+      },
+      "mobs": {},
+      "radius": 64
+    },
+    "structory_towers:engineer_tower": {
+      "xz": [
+        -4256,
+        -8800
+      ],
+      "scan_y": 91,
+      "nearby": {
+        "observer": 1,
+        "redstone_wire": 14,
+        "crafting_table": 2
+      },
+      "mobs": {
+        "minecraft:cat": 1,
+        "minecraft:witch": 1
+      }
+    },
+    "nullscape:rift": {
+      "xz": [
+        -1152,
+        -1104
+      ],
+      "scan_y": 65,
+      "nearby": {
+        "end_gateway": 18,
+        "smooth_basalt": 92
+      },
+      "mobs": {},
+      "radius": 64
+    },
+    "towns_and_towers:village_forest": {
+      "xz": [
+        1280,
+        -656
+      ],
+      "scan_y": 87,
+      "nearby": {
+        "white_bed": 4
+      },
+      "mobs": {}
+    }
+  },
+  "container_tests": [
+    {
+      "table": "mvs:mushroom_pond",
+      "container": "chest",
+      "dimension": "overworld",
+      "position": [
+        63,
+        88,
+        146
+      ],
+      "occupied_slots": 9,
+      "first_slot": [
+        "minecraft:sea_pickle",
+        1
+      ]
+    },
+    {
+      "table": "betterdeserttemples:chests/storage",
+      "container": "barrel",
+      "dimension": "overworld",
+      "position": [
+        3022,
+        68,
+        -407
+      ],
+      "occupied_slots": 10,
+      "first_slot": [
+        "minecraft:string",
+        1
+      ]
+    },
+    {
+      "table": "betterfortresses:chests/quarters",
+      "container": "chest",
+      "dimension": "the_nether",
+      "position": [
+        -368,
+        73,
+        -415
+      ],
+      "occupied_slots": 18,
+      "first_slot": [
+        "minecraft:gold_nugget",
+        1
+      ]
+    },
+    {
+      "table": "betterjungletemples:chests/campsite",
+      "container": "barrel",
+      "dimension": "overworld",
+      "position": [
+        1996,
+        136,
+        -1121
+      ],
+      "occupied_slots": 9,
+      "first_slot": [
+        "minecraft:rotten_flesh",
+        2
+      ]
+    },
+    {
+      "table": "betteroceanmonuments:chests/upper_side_chamber",
+      "container": "chest",
+      "dimension": "overworld",
+      "position": [
+        1224,
+        36,
+        864
+      ],
+      "occupied_slots": 27,
+      "first_slot": [
+        "minecraft:prismarine_crystals",
+        1
+      ]
+    },
+    {
+      "table": "betterstrongholds:chests/common",
+      "container": "chest",
+      "dimension": "overworld",
+      "position": [
+        -841,
+        0,
+        -1282
+      ],
+      "occupied_slots": 5,
+      "first_slot": [
+        "minecraft:coal",
+        2
+      ]
+    },
+    {
+      "table": "betterwitchhuts:chests/hut_0",
+      "container": "chest",
+      "dimension": "overworld",
+      "position": [
+        3112,
+        66,
+        1256
+      ],
+      "occupied_slots": 17,
+      "first_slot": [
+        "minecraft:gunpowder",
+        2
+      ]
+    },
+    {
+      "table": "wildruins:chests/ruin",
+      "container": "chest",
+      "dimension": "overworld",
+      "position": [
+        3123,
+        75,
+        1203
+      ],
+      "occupied_slots": 2,
+      "first_slot": [
+        "minecraft:emerald",
+        1
+      ]
+    },
+    {
+      "table": "minecraft:chests/village/village_plains_house",
+      "container": "chest",
+      "dimension": "overworld",
+      "position": [
+        403,
+        -19,
+        305
+      ],
+      "occupied_slots": 11,
+      "first_slot": [
+        "minecraft:book",
+        1
+      ]
+    },
+    {
+      "table": "minecraft:chests/village/village_plains_house",
+      "container": "chest",
+      "dimension": "overworld",
+      "position": [
+        365,
+        68,
+        282
+      ],
+      "occupied_slots": 17,
+      "first_slot": [
+        "minecraft:potato",
+        2
+      ]
+    },
+    {
+      "table": "mvs:rare",
+      "container": "barrel",
+      "dimension": "overworld",
+      "position": [
+        305,
+        68,
+        340
+      ],
+      "occupied_slots": 6,
+      "first_slot": [
+        "minecraft:golden_apple",
+        1
+      ]
+    },
+    {
+      "table": "wildruins:chests/campsite",
+      "container": "chest",
+      "dimension": "overworld",
+      "position": [
+        297,
+        70,
+        -130
+      ],
+      "occupied_slots": 3,
+      "first_slot": [
+        "minecraft:torch",
+        1
+      ]
+    }
+  ],
+  "access": "The mvs:rare barrel was sealed. One tuff block was removed and restored for this test.",
+  "portal_tests": [
+    {
+      "structure": "betterstrongholds:stronghold",
+      "xz": [
+        -864,
+        -1280
+      ],
+      "result": "No frames observed in nine samples at Y -4, radius 64, X and Z offsets of 0 or +/-98."
+    },
+    {
+      "structure": "betterstrongholds:stronghold",
+      "xz": [
+        1456,
+        496
+      ],
+      "center": [
+        1450,
+        -20,
+        554
+      ],
+      "frames": 12,
+      "eyes_added": 12,
+      "active_blocks": 9,
+      "end_arrival": [
+        100.5,
+        49,
+        0.5
+      ],
+      "active_blocks_after_restart": 9
+    },
+    {
+      "structure": "minecraft:stronghold",
+      "xz": [
+        1008,
+        912
+      ],
+      "center": [
+        1074,
+        10,
+        925
+      ],
+      "frames": 12,
+      "eyes_added": 11,
+      "active_blocks": 9,
+      "end_arrival": [
+        100.5,
+        49,
+        0.5
+      ],
+      "active_blocks_after_restart": 9
+    }
+  ],
+  "forest_villagers": [
+    {
+      "center": [
+        1315.5,
+        165,
+        -657.5
+      ],
+      "radius": 110,
+      "count": 0
+    },
+    {
+      "center": [
+        -2159.5,
+        129,
+        2128.5
+      ],
+      "radius": 110,
+      "count": 17
+    }
+  ]
+}

@@ -4,7 +4,7 @@ An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage 
 
 **[Download Outlands](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip)** · [Install on Windows](docs/setup.md) · [Browse the mod list](https://allenplay7.github.io/horizon-infinity/)
 
-Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Launch the prepared **InfinityOutlandsPlus** world. Keep existing saves on their original setup. [Missing recipe viewer?](docs/outlands.md#recipe-viewer)
+Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Launch the prepared **InfinityOutlandsPlus** world. Keep existing saves on their original setup. [Missing recipe viewer?](docs/outlands.md#recipe-viewer) · [Map disconnect on reopen?](docs/map-recovery.md)
 
 ## Choose a setup
 
@@ -19,7 +19,7 @@ Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Launch the prepared 
 
 ## Compatibility
 
-- [Per-mod checks](docs/outlands-checks.md) · [Installed mods](docs/ports/included.md) · [Available ports and alternatives](docs/ports/available.md) · [Still to port](docs/ports/missing.md) · [Data packs](docs/content.md)
+- [Per-mod checks](docs/outlands-checks.md) · [World and portal checks](docs/world-checks.md) · [Installed mods](docs/ports/included.md) · [Available ports and alternatives](docs/ports/available.md) · [Still to port](docs/ports/missing.md) · [Data packs](docs/content.md)
 - [Settings by mod](docs/workshop-config-index.md) · [ATM10 setting differences](docs/atm-settings.md) · [Known issues](docs/limitations.md) · [Horizon limits](docs/limitations.md#horizon-and-launcher) · [Mod API limits](docs/limitations.md#mod-api-and-integrations)
 - [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/allenplay7/horizon-infinity/issues)
 

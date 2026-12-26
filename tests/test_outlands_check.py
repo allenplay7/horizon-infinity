@@ -33,6 +33,23 @@ class InstalledOutlandsTests(unittest.TestCase):
         viewer = TOOL["read"]("pack/foundry-jei.json")["packages"]["jei_hzn"]
         self.assertEqual(data["native_viewer_eight_zips"]["version"], viewer["version"])
 
+    def test_exploration_record_matches_baseline_and_loot(self):
+        visit = TOOL["read"]("tests/outlands-visits.json")
+        baseline = TOOL["read"]("tests/outlands-review.json")
+        self.assertEqual(visit["seed"], baseline["seed"])
+        self.assertEqual(visit["build"], baseline["horizon"])
+        for name, xz in baseline["locations_xz"].items():
+            self.assertEqual(visit["locations"][name]["xz"], xz)
+            self.assertTrue(visit["locations"][name]["nearby"])
+        containers = visit["container_tests"]
+        self.assertEqual(len({tuple(c["position"]) for c in containers}), 12)
+        self.assertTrue(all(c["occupied_slots"] and c["first_slot"][1] for c in containers))
+        opened = [p for p in visit["portal_tests"] if p.get("active_blocks") == 9]
+        self.assertEqual(len(opened), 2)
+        for portal in opened:
+            self.assertEqual(portal["active_blocks_after_restart"], 9)
+            self.assertEqual(portal["frames"], 12)
+
     def test_detect_disabled_missing_and_duplicate(self):
         errors = TOOL["audit_flags"](["mod.a:true", "mod.a:true", "mod.b:false"], {"a", "b", "c"})
         self.assertEqual(len(errors), 3)

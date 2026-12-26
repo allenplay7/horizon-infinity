@@ -61,6 +61,8 @@ Use `--frontier` for Experimental 3 with 35 server packages, `--expanded` for th
 
 ## First launch
 
+[Exploration results](world-checks.md) and [help for a Chunk Map disconnect on reopen](map-recovery.md).
+
 Use **M** for Chunk Map and **J** for Block Meter. If J was already assigned, select your preferred key under Controls. [More controls and test results](outlands-checks.md#controls)
 
 If JEI is missing, [check the game log](outlands.md#verify-your-installation). The stock recipe viewer can time out on startup even when the rest of the game loads. [Switch viewers or restore stock JEI](outlands-viewer.md).

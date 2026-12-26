@@ -23,6 +23,16 @@ class CheckSessionTest(unittest.TestCase):
             capture_output=True, text=True, check=False,
         )
 
+    def test_chunkmap_timeout_and_disconnect_remain_failures(self):
+        log = self.root / "map.log"
+        log.write_text(TRAP.replace("jei_horizon", "chunkmap") +
+                       "\nHorizon: disconnected: a mod's payload handler failed (chunkmap)\n")
+        result = self.run_tool(log)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("trap/chunkmap-epoch-budget", result.stdout)
+        self.assertIn("error/chunkmap-disconnect", result.stdout)
+        self.assertIn("docs/map-recovery.md", result.stdout)
+
     def test_traps_count_once_and_require_acknowledgement(self):
         log = self.root / "latest.log"
         log.write_text(f"Startup\n{TRAP}\n    wasm trap: interrupt\n{TRAP}\n")

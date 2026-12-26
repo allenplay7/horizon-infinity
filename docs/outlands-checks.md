@@ -6,6 +6,10 @@ Base Outlands ran on Windows with Minecraft 26.4.1 and Horizon nightly `0342a42`
 
 **Earlier trial** and **Workshop** observations apply to those separate profiles. They supplement the base smoke check. Command lookups and recipe unlocks verify that the specific IDs resolve. They leave natural acquisition, crafting, progression and larger multiplayer sessions open. [Registry fixture](../tests/network.json), [AE2 storage](../tests/storage.json), [Expansion multiplayer](../tests/expanded-network.json), [Field trial](trial-results.md#field-trial), [Frontier record](../tests/windows-frontier.json), [Workshop Outlands](../tests/workshop-outlands.json)
 
+## World generation
+
+[Visits, loot, inhabitants and End portals](world-checks.md) cover the nine-ZIP setup. [Map recovery](map-recovery.md) covers an observed failure when reopening a heavily explored world.
+
 ## Test conditions
 
 The solo checks used a disposable world, fixture items and commands. They exercised the original 62 mods with the eight world ZIPs and the corrected Certus condition. The separate Workshop Survival journey used ordinary controls. A single observation tests the named interaction only. The last column lists work that is still open.
@@ -39,7 +43,7 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Better Ping Display | Latency text appeared in the player list. The original label overlapped the guest name. The shorter label still sits close to the name and bars. | Ping display in multiplayer. |
 | Block Meter | M opened Chunk Map with the original controls. After moving Block Meter to J, a temporary Y binding for measurement produced an outline. Mouse 4 remains the default measurement key. | Measure a block span and change mode. |
 | Boat Item View | A held diamond pickaxe remained visible while rowing an oak boat. | Held-item rendering while boating. |
-| Chunk Map | Workshop texture trial: 60 map colours loaded after a local ElevatorID texture fix, with zero missing colours reported on reopen. The [multiplayer map](images/outlands-camp.png) showed the snow and meadow biomes after changing dimensions. | Test waypoint persistence. |
+| Chunk Map | Workshop texture trial: 60 map colours loaded after a local ElevatorID texture fix, with zero missing colours reported on reopen. The [multiplayer map](images/outlands-camp.png) showed the snow and meadow biomes after changing dimensions. A waypoint survived a restart after [offline recovery](map-recovery.md). | Test other map sizes and multiplayer recovery. |
 | ClickThrough | A normal click on a wall sign opened the chest behind it. | Interact through the intended blocks. |
 | Clumps | Two overlapping XP orbs valued 2 and 3 became one orb valued 5 with count 1. | Orb merging and XP conservation. |
 | Crystalix | Server recognized all 4 recipe IDs. Crafted four bordered glass blocks using ordinary glass and iron. Placed a block beside an Xtones tile. | Transparency settings and other variants. |
@@ -62,14 +66,14 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Macaw's Fences and Walls | Server recognized all 192 recipe IDs. Four oak leaves produced four hedges. Adjacent hedges connected east to west. | Fence and wall variants. |
 | Macaw's Paths and Pavings | Server recognized all 315 recipe IDs. One oak slab produced three planks paths. Placed a path next to the door. | Other orientations and variants. |
 | Macaw's Trapdoors | Server recognized all 191 recipe IDs. Crafted and placed the Oak Mesh Trapdoor and verified closed, open and closed states. | Redstone operation. |
-| More Villages | Outlands dedicated: located a Colombages village at X 352, Z 288. | Visit and check inhabitants, trades and loot. |
-| MoStructures | Server located `mostructures:air_balloon` at X 1440, Z 464. Earlier field trial: located air balloon in new terrain and confirmed matching block counts in two surveys. | Loot and other structures. |
-| MVS - Moog's Voyager Structures | Server located `mvs:acacia_tree` at X 1472, Z -864. | Locate, enter and check loot in a structure. |
+| More Villages | Outlands dedicated: located a Colombages village at X 352, Z 288. 31 nearby villagers, an iron golem and 17 stacks in a house chest. | Villager trades. |
+| MoStructures | Server located `mostructures:air_balloon` at X 1440, Z 464. Earlier field trial: located air balloon in new terrain and confirmed matching block counts in two surveys. Visited the [lime and pink balloon](images/outlands-balloon.png). | Other variants. |
+| MVS - Moog's Voyager Structures | Server located `mvs:acacia_tree` at X 1472, Z -864. Opened mushroom pond loot and a sealed rare barrel at separate sites. | Access and balance in Survival. |
 | Nismo's Better Double Doors | Workshop with Outlands: one oak door opened by default, non-operator rejected, and both doors opened after the operator enabled pairing. | Other door pairs and behavior in base Outlands. |
 | Papillon Combat Animations | Earlier trial used 1.0.0: one charged swing damaged two mobs. Vanilla sweeping could explain the result. | Combos and animations on the shipped 1.1.0. |
 | Papillon Compass | Server recognized the single recipe ID. Earlier trial: compass menu opened. | Targeting and persistence. |
 | Refined Storage Horizon | Server recognized all 443 recipe IDs. Earlier trial: controller reopened after server restart. [Stored and withdrew](images/outlands-storage.png) three diamonds and two Certus crystals after a server restart. | Test a normally powered network and larger disks. |
-| Repurposed Structures | Server located `repurposed_structures:igloo_stone` at X -1632, Z -2032. Base Outlands: ten mineshaft start pools skipped due to oversized weights. Optional overlay removed those warnings in the solo run. | Natural generation and loot across variants. |
+| Repurposed Structures | Server located `repurposed_structures:igloo_stone` at X -1632, Z -2032. Base Outlands: ten mineshaft start pools skipped due to oversized weights. Optional overlay removed those warnings in the solo run. Found the [stone igloo](images/outlands-igloo.png) with gray glass and a blast furnace. | Other variants and loot. |
 | Right-Click Crops | Earlier field trial: empty-hand click harvested one wheat and replanted at age zero. Both persisted. | Other supported plants and tools. |
 | Salvage | Server recognized all 29 recipe IDs. Outlands dedicated: bow-to-string recipe unlocked by command. Smelting a stone axe recovered two cobblestone. | Other tools and damaged items. |
 | Shulker Box Tooltip | Shift preview combined two diamond stacks of three and four into seven. | Preview empty, filled and nested containers. |
@@ -78,21 +82,21 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Simply Light | Server recognized all 234 recipe IDs. Crafted eight bulbs using glowstone and stone. The placed bulb measured block light 14. | Powered variants. |
 | SnapLook | Holding V switched the camera to rear view. Releasing restored first person. | Activate and restore camera view. |
 | Totem Counter | Two separate totems appeared as a count of two. | Count items and check counter after use. |
-| Underground Villages Mod | Server located `underground_villages:underground_village` at X 384, Z 304. | Locate and explore a generated village. |
+| Underground Villages Mod | Server located `underground_villages:underground_village` at X 384, Z 304. 22 nearby villagers, an iron golem and a house chest containing 11 stacks. | Trades and player access. |
 | useful armory | Server recognized all 124 recipe IDs. Outlands: Aquite axe recipe unlocked by command and opened in JEI on solo retry and guest. A guest [crafted the axe](outlands-viewer.md) using the native viewer. | Check tool behavior. |
 | Vast Compressed | Server recognized all 1656 recipe IDs. Nine dirt made one compressed dirt block. Reversing the recipe returned nine dirt. | Higher compression levels. |
 | Vast Depths | Server recognized all 87 recipe IDs. | Find and explore generated features. |
 | Vast Ores | Server recognized all 310 recipe IDs. | Find ores and test drops and processing. |
 | Vast Unify | A held Vast Ores osmium ingot passed the `#c:ingots/osmium` tag test. | Resolve mixed-material tags in representative recipes. |
 | Vein Miner | Workshop Survival used the bound key to recover four diamonds in one vein. With a temporary Y binding, mining three adjacent diamond ores produced three diamonds. Server pickaxe damage rose from 1,530 to 1,533. Restored the original binding. | Other vein shapes and limits. |
-| Wild Ruins | Outlands dedicated: located a campsite at X 304, Z −128. Optional solo reopen confirmed a tent on site. | Campsite loot and other ruins. |
+| Wild Ruins | Outlands dedicated: located a campsite at X 304, Z −128. Optional solo reopen confirmed a tent on site. Campsite and ruin loot produced torches and emeralds respectively. | Other variants. |
 | Xtones Reworked | Server recognized all 580 recipe IDs. Eight tiles and a stone slab produced eight Agon blocks. Placed one beside the glass. | Cycling and other styles. |
-| YUNG's Better Desert Temples | Server located `betterdeserttemples:desert_temple` at X 2992, Z -400. Outlands log recorded the intended vanilla desert pyramid biome-tag replacement. | Locate and explore the replacement temple. |
-| YUNG's Better Jungle Temples | Server located `betterjungletemples:jungle_temple` at X 2000, Z -1120. | Locate a temple and inspect traps and generation. |
-| YUNG's Better Nether Fortresses | Server located `betterfortresses:fortress` at X -384, Z -416. | Locate a fortress and check progression and loot. |
-| YUNG's Better Ocean Monuments | Server located `betteroceanmonuments:ocean_monument` at X 1264, Z 864. Outlands log recorded the intended ocean monument surrounding-biome tag replacement. | Locate and explore the replacement monument. |
-| YUNG's Better Strongholds | Server located `betterstrongholds:stronghold` at X -864, Z -1280. Earlier trial: located a mod stronghold. | Natural exploration and loot. |
-| YUNG's Better Witch Huts | Server located `betterwitchhuts:witch_hut` at X 3104, Z 1248. | Locate a hut and check occupants. |
+| YUNG's Better Desert Temples | Server located `betterdeserttemples:desert_temple` at X 2992, Z -400. Outlands log recorded the intended vanilla desert pyramid biome-tag replacement. Found TNT and dispensers near a storage barrel with ten stacks. | Trap behavior. |
+| YUNG's Better Jungle Temples | Server located `betterjungletemples:jungle_temple` at X 2000, Z -1120. Observed dispensers, sticky pistons and campsite loot. | Trap behavior. |
+| YUNG's Better Nether Fortresses | Server located `betterfortresses:fortress` at X -384, Z -416. Found 11 nearby wither skeletons and 18 stacks in a quarters chest. | Blaze farming and progression. |
+| YUNG's Better Ocean Monuments | Server located `betteroceanmonuments:ocean_monument` at X 1264, Z 864. Outlands log recorded the intended ocean monument surrounding-biome tag replacement. Three elder guardians and a full upper chamber chest. | Survival combat. |
+| YUNG's Better Strongholds | Server located `betterstrongholds:stronghold` at X -864, Z -1280. Earlier trial: located a mod stronghold. One site lacked detectable frames. [A second portal worked](world-checks.md#reaching-the-end). | Portal availability on other seeds. |
+| YUNG's Better Witch Huts | Server located `betterwitchhuts:witch_hut` at X 3104, Z 1248. Found a witch, cat and 17 stacks of hut loot. | Respawning and other layouts. |
 | Zoom | Holding Z magnified the terrain. Releasing Z restored the original view. | Activate, adjust and reset camera zoom. |
 
 ## Controls
