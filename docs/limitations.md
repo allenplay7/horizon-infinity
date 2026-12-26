@@ -43,6 +43,8 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 The [preflight](../integrations/native/README.md) checks package hashes, declared dependencies, namespaces, tags and comparable recipe inputs. It cannot detect every dynamically registered ID, key collision, item duplication loop, side effect or balance issue. GitHub and GitLab searches are bounded. Maintainers still need to review source, licenses and gameplay before promoting a candidate.
 
+[Recipe audit](economy.md) covers 2,991 active recipes in the field trial. Five shared tags have multiple item IDs. Machine processing and mixed-material loops still need gameplay checks.
+
 Submit individual mod fixes to the relevant upstream port repository. [Upstream projects](port-choices.md#upstream-projects)
 
 [Windows evidence](../tests/windows.json) · [Dedicated restart](../tests/network.json) · [Release gates](../ROADMAP.md)
