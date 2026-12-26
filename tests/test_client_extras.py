@@ -95,6 +95,47 @@ class ClientExtrasTests(unittest.TestCase):
         self.assertFalse(corner.exists())
         self.assertEqual(lows.read_bytes(), b"true")
 
+    def test_bottom_right_map_seeds_left_and_only_removes_its_own_choice(self):
+        corner = self.setup_fps("bottom_right")
+        self.stage(["fps_overlay"])
+        self.assertEqual(corner.read_bytes(), b"2")
+        self.assertEqual(json.loads(self.receipt.read_bytes())["fps_corner"], 2)
+        self.stage(remove=True)
+        self.assertFalse(corner.exists())
+        self.stage(["fps_overlay"])
+        corner.write_bytes(b"3")
+        self.stage(remove=True)
+        self.assertEqual(corner.read_bytes(), b"3")
+
+    def test_legacy_receipt_removes_original_corner_even_after_map_changes(self):
+        corner = self.setup_fps()
+        self.stage(["fps_overlay"])
+        managed = json.loads(self.receipt.read_bytes())
+        managed.pop("fps_corner")
+        self.receipt.write_text(json.dumps(managed))
+        (self.profile / "config/chunkmap-common.toml").write_text('minimap_position = "bottom_right"')
+        self.stage(remove=True)
+        self.assertFalse(corner.exists())
+
+    def test_parent_references_do_not_look_like_redirected_fps_settings(self):
+        corner = self.setup_fps("bottom_right")
+        self.profile = self.profile / "config" / ".."
+        self.stage(["fps_overlay"])
+        self.assertEqual(corner.read_bytes(), b"2")
+        self.stage(remove=True)
+        self.assertFalse(corner.exists())
+
+    def test_invalid_corner_receipt_does_not_remove_player_files(self):
+        corner = self.setup_fps("bottom_right")
+        self.stage(["fps_overlay"])
+        managed = json.loads(self.receipt.read_bytes())
+        for unexpected in [True, 0, 1, None, "2"]:
+            managed["fps_corner"] = unexpected
+            self.receipt.write_text(json.dumps(managed))
+            with self.assertRaises(ValueError):
+                self.stage(remove=True)
+            self.assertEqual(corner.read_bytes(), b"2")
+
     def test_fps_removal_preserves_changed_settings(self):
         corner = self.setup_fps()
         self.stage(["fps_overlay"])

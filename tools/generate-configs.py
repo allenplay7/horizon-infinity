@@ -65,9 +65,9 @@ def seed_outlands_hud(profile):
     if "mod.chunkmap:true" in enabled:
         filename = "chunkmap-common.toml"
         defaults = (root / "defaults" / filename).read_text(encoding="utf8")
-        size = json.loads((root / "settings.json").read_bytes())["chunkmap"]["recommended"]["minimap_size"]
+        size = hud["chunkmap"]["minimap_size"]
         position = hud["chunkmap"]["minimap_position"]
-        if position != "top_left" or not 40 <= size <= 200:
+        if position != "bottom_right" or type(size) is not int or not 40 <= size <= 200:
             raise ValueError("Review minimap layout")
         values = {"minimap_position": position, "minimap_size": size}
         for key, value in values.items():
@@ -84,10 +84,16 @@ def seed_outlands_hud(profile):
             seed_missing(profile / "horizon-mods" / ".horizon-mod-data" / mod / key, str(value))
     data = profile / "horizon-mods" / ".horizon-mod-data"
     if "mod.inventory_hud_next:true" in enabled and "mod.chunkmap:true" in enabled:
-        potions = hud["inventory_hud_next"]["potions_enabled"]
-        if type(potions) is not bool:
-            raise ValueError("Invalid potion panel toggle")
-        seed_missing(data / "inventory_hud_next/potions_enabled", json.dumps(potions))
+        inventory = hud["inventory_hud_next"]
+        for key in ("potions_enabled", "inv_mini"):
+            if type(inventory[key]) is not bool:
+                raise ValueError("Invalid inventory toggle: " + key)
+            seed_missing(data / "inventory_hud_next" / key, json.dumps(inventory[key]))
+        # This viewer uses the client equipment API, including on a dedicated guest.
+        mode = inventory["armor_mode"]
+        if type(mode) is not int or mode != 1:
+            raise ValueError("Review remaining durability display")
+        seed_missing(data / "inventory_hud_next/armor_mode", str(mode))
     if "mod.totemcounter:true" in enabled:
         # With either coordinate absent the mod uses its own centered position.
         # Leave a player's partial configuration as-is.

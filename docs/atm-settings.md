@@ -24,9 +24,15 @@ Run from the source folder and replace `PATH_TO_PROFILE` with the guest game fol
 ```powershell
 python tools/check-atm-defaults.py PATH_TO_PROFILE
 python tools/check-atm-defaults.py PATH_TO_PROFILE --workshop
+python tools/check-atm-defaults.py PATH_TO_SERVER --server
+python tools/check-atm-defaults.py PATH_TO_SERVER --server --workshop
 ```
 
-Use the first command for Outlands and the second for Workshop with Outlands. The Windows Outlands profile matched **6 of 6** fields, including both JEI files. The check verifies stored values even if the viewer has stopped. The installed Windows Workshop profile matched **9 of 9** fields in a read-only check. The command checks files, while the source comparisons below document port defaults that require no seeding.
+Use the first two commands for clients. For a dedicated host, use one of the last two commands with the folder containing `server.toml`. Add `--workshop` for Workshop with Outlands.
+
+The Windows Outlands profile matched **6 of 6** fields, including both JEI files. The check verifies stored values even if the viewer has stopped. The installed Windows Workshop profile matched **9 of 9** fields in a read-only check. The two stock JEI fields are skipped when the native viewer replaces it.
+
+The dedicated Outlands host matched **2 of 2** fields, AE2 channels and the Vein Miner block limit. The Workshop host matched **7 of 7**. Both skip four client-only fields for JEI and Enchantment Descriptions. For server-scoped Foundry and Mekanism settings the checker looks first in the active world's `serverconfig` folder, then in the host's `config` folder. An unreadable override needs investigation. These comparisons cover the listed files only.
 
 ## Differences you may notice
 

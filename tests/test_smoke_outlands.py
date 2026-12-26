@@ -79,7 +79,7 @@ class OutlandsSmokeTests(unittest.TestCase):
         home = self.install.call_args.args[0]
         self.assertFalse(home.exists())
         self.assertEqual([event.args for event in self.check.call_args_list], [(home,), (home,)])
-        self.assertTrue(all(event.kwargs == {"require_defaults": True} for event in self.check.call_args_list))
+        self.assertTrue(all(event.kwargs == {"require_defaults": True, "hud": True} for event in self.check.call_args_list))
         self.assertEqual({path.name for path in self.output.iterdir()}, {"fresh.log", "reopen.log", "results.json"})
         report = (self.output / "results.json").read_text(encoding="utf-8")
         self.assertNotIn("private_field", report)

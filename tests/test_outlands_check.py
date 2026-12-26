@@ -118,6 +118,40 @@ class InstalledOutlandsTests(unittest.TestCase):
             self.assertEqual(len(audit()), 3)
             self.assertEqual((folder / "a.zip").read_bytes(), b"abcd")
 
+    def test_hud_check_distinguishes_defaults_missing_malformed_and_custom_settings(self):
+        seed = runpy.run_path(str(TOOL["ROOT"] / "tools/generate-configs.py"))["seed_outlands"]
+        layout = TOOL["read"]("configs/outlands-hud.json")
+        measured = TOOL["read"]("tests/outlands-hud.json")
+        self.assertEqual(layout, measured["configuration"])
+        with tempfile.TemporaryDirectory() as temp:
+            profile = Path(temp)
+            flags = profile / "horizon-mods.txt"
+            flags.write_text("".join(f"mod.{name}:true\n" for name in layout))
+            seed(profile)
+            lines = flags.read_text().splitlines()
+            data = profile / "horizon-mods/.horizon-mod-data"
+            verify = TOOL["check_hud"]
+            self.assertEqual(verify(profile, lines, False), [])
+            self.assertEqual(verify(profile / "config" / "..", lines, False), [])
+            self.assertEqual(verify(profile, lines, True), ["Missing HUD setting fps_overlay.corner"])
+            fps = data / "fps_overlay/corner"
+            fps.parent.mkdir()
+            fps.write_text(str(measured["fps_corner"]))
+            self.assertEqual(verify(profile, lines, True), [])
+            (data / "inventory_hud_next/armor_mode").write_text("true")
+            (data / "totemcounter/x").unlink()
+            (profile / "config/chunkmap-common.toml").write_text("[")
+            fps.write_text("3")
+            errors = verify(profile, lines + ["key.blockmeter.toggle:key.keyboard.j"], True)
+            self.assertIn("Missing HUD setting totemcounter.x", errors)
+            self.assertIn("Expected one binding for blockmeter.toggle", errors)
+            self.assertIn("Unreadable HUD setting chunkmap.minimap_size", errors)
+            self.assertIn("inventory_hud_next.armor_mode differs from fresh default 1", errors)
+            self.assertIn("fps_overlay.corner differs from fresh default 2", errors)
+            self.assertEqual(fps.read_text(), "3")
+            with self.assertRaisesRegex(ValueError, "clients only"):
+                TOOL["check"](profile, server=True, hud=True)
+
     def test_seeded_hud_retains_player_settings(self):
         seed = runpy.run_path(str(TOOL["ROOT"] / "tools/generate-configs.py"))["seed_outlands"]
         with tempfile.TemporaryDirectory() as temp:
@@ -130,21 +164,27 @@ class InstalledOutlandsTests(unittest.TestCase):
             ping = profile / "config/betterpingdisplay-client.toml"
             self.assertEqual(tomllib.loads(ping.read_text())["textFormatString"], "%d")
             panel = data / "inventory_hud_next/inv_offset_y"
-            self.assertEqual(tomllib.loads(config.read_text())["minimap_position"], "top_left")
-            self.assertEqual(tomllib.loads(config.read_text())["minimap_size"], 80)
-            self.assertEqual(panel.read_text(), "-76")
+            self.assertEqual(tomllib.loads(config.read_text())["minimap_position"], "bottom_right")
+            self.assertEqual(tomllib.loads(config.read_text())["minimap_size"], 64)
+            self.assertEqual(panel.read_text(), "-84")
             self.assertEqual((data / "gearbox_waila/offset_y").read_text(), "36")
+            mini = data / "inventory_hud_next/inv_mini"
+            mode = data / "inventory_hud_next/armor_mode"
+            self.assertEqual((mini.read_text(), mode.read_text()), ("true", "1"))
+            mini.write_text("false")
+            mode.write_text("0")
             potions = data / "inventory_hud_next/potions_enabled"
             self.assertEqual(potions.read_text(), "false")
             potions.write_text("true")
-            self.assertEqual((data / "totemcounter/x").read_text(), "99")
-            self.assertEqual((data / "totemcounter/y").read_text(), "6")
+            self.assertEqual((data / "totemcounter/x").read_text(), "6")
+            self.assertEqual((data / "totemcounter/y").read_text(), "36")
             (data / "totemcounter/y").unlink()
             (data / "totemcounter/x").write_text("12")
             panel.write_text("12")
             config.write_text("minimap = false")
             seed(profile)
             self.assertEqual(panel.read_text(), "12")
+            self.assertEqual((mini.read_text(), mode.read_text()), ("false", "0"))
             self.assertEqual(potions.read_text(), "true")
             self.assertEqual((data / "totemcounter/x").read_text(), "12")
             self.assertFalse((data / "totemcounter/y").exists())

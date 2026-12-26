@@ -35,7 +35,7 @@ If the item list is missing, close the game and reopen it. The stock JEI viewer 
 
 The source installer now prepares nine ZIPs for solo play and hosting. Clients also get [three extras](client-extras.md). [Two-player results](outlands-multiplayer.md) cover storage, claims, combat and short performance samples. Its compatibility ZIP also corrects one Infinity Nexus Miner recipe. The original checks for `ae2` but the installed mod ID is `ae2_horizon`. The fix changes just that check, preserving the original items, energy and Fortune rules. [Recipe audit and retest](outlands-checks.md#dedicated-server-review)
 
-Fresh client profiles place the minimap at the upper left, raise the inventory panel and move the block tooltip below two player rows. The totem counter sits beside the map and vanilla icons show active effects. The ping label shows milliseconds as a number. [Guest screenshot](images/outlands-pair-hud.png) · [Settings](../configs/outlands-hud.json)
+Fresh client profiles put the minimap at bottom right and FPS at bottom left. The compass and totem counter share the left edge above the compact inventory. Equipment numbers show remaining uses. [New layout and controls](outlands-hud.md) · [Settings](../configs/outlands-hud.json)
 
 ## Verify your installation
 
@@ -45,10 +45,11 @@ Fresh client profiles place the minimap at the upper left, raise the inventory p
 python tools/check-outlands.py PATH_TO_PROFILE --defaults
 python tools/check-outlands.py PATH_TO_SERVER --server --defaults
 python tools/check-atm-defaults.py PATH_TO_PROFILE
+python tools/check-atm-defaults.py PATH_TO_SERVER --server
 python tools/check-session.py PATH_TO_PROFILE/logs/latest.log --kind trap --kind mod-load
 ```
 
-If you installed the native viewer, add `--native-jei` to both `check-outlands.py` commands for profiles using it. The first two checks require nine ZIPs on both sides and all three extras on clients. If `logs/latest.log` exists, the checker also reports stopped mods, load failures and errors from that session. Add `--last-session` to require a nonempty log or `--files-only` for an installation check before playing. A clean log cannot confirm every feature worked. Omit `--defaults` to check an older eight-ZIP profile or a custom selection of client extras. They read package hashes, enable flags and the world folder without changing anything. The last command checks a log separately. Remove both `--kind` filters to review other warnings. A nonzero exit flags findings or a file the checker could not read. [Known issues](limitations.md)
+If you installed the native viewer, add `--native-jei` to both `check-outlands.py` commands for profiles using it. Add `--hud` to the client check to flag differences from the [fresh layout](outlands-hud.md). The first two checks require nine ZIPs on both sides and all three extras on clients. If `logs/latest.log` exists, the checker also reports stopped mods, load failures and errors from that session. Add `--last-session` to require a nonempty log or `--files-only` for an installation check before playing. A clean log cannot confirm every feature worked. Omit `--defaults` to check an older eight-ZIP profile or a custom selection of client extras. They read package hashes, enable flags and the world folder without changing anything. The last command checks a log separately. Remove both `--kind` filters to review other warnings. A nonzero exit flags findings or a file the checker could not read. [Known issues](limitations.md)
 
 ## Local ATM10 structures
 

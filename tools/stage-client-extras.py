@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import runpy
 import tempfile
@@ -13,7 +14,8 @@ FRONTIER = runpy.run_path(str(ROOT / "tools/build-frontier.py"))
 EXPAND = FRONTIER["EXPAND"]
 HARVEST = runpy.run_path(str(ROOT / "tools/stage-harvest.py"))
 RECEIPT = ".infinity-client-extras.json"
-FPS_CORNER = b"3"  # FPS Overlay 3.0.4's bottom-right choice index.
+# Previously staged clients have a top-left map and only a boolean receipt.
+FPS_CORNERS = {"top_left": 3, "bottom_right": 2}
 FPS_ID = "fps_overlay"
 
 
@@ -67,10 +69,11 @@ def fps_corner_action(profile, enabled, managed, remove):
     if remove and not managed.pop("fps_corner_seeded", False):
         return None
     for path in (folder.parent, folder, corner):
-        if path.is_symlink() or path.resolve() != path.absolute():
+        if path.is_symlink() or path.resolve() != Path(os.path.abspath(path)):
             raise ValueError(f"Refusing redirected FPS setting: {path}")
     if remove:
-        return corner if corner.is_file() and corner.read_bytes() == FPS_CORNER else None
+        value = str(managed.pop("fps_corner", 3)).encode()
+        return (corner, value) if corner.is_file() and corner.read_bytes() == value else None
     if corner.exists() or not enabled.get("chunkmap"):
         return None
 
@@ -81,7 +84,8 @@ def fps_corner_action(profile, enabled, managed, remove):
         settings = tomllib.loads(minimap.read_text("utf-8-sig"))
     except (UnicodeError, tomllib.TOMLDecodeError):
         return None
-    if settings.get("minimap_position") != "top_left":
+    position = settings.get("minimap_position")
+    if not isinstance(position, str) or position not in FPS_CORNERS:
         return None
 
     legacy = profile / "horizon-extras.txt"
@@ -91,7 +95,9 @@ def fps_corner_action(profile, enabled, managed, remove):
     ):
         return None
     managed["fps_corner_seeded"] = True
-    return corner
+    value = FPS_CORNERS[position]
+    managed["fps_corner"] = value
+    return corner, str(value).encode()
 
 
 def commit(profile, flags_path, before, after, managed, operations, remove, corner):
@@ -113,8 +119,9 @@ def commit(profile, flags_path, before, after, managed, operations, remove, corn
                 destination.hardlink_to(source)
                 journal.append((destination, None))
         if corner is not None:
+            corner, value = corner
             if remove:
-                if corner.is_symlink() or corner.read_bytes() != FPS_CORNER:
+                if corner.is_symlink() or corner.read_bytes() != value:
                     raise ValueError("FPS corner changed while checking client extras")
                 backup = scratch / "fps-corner.backup"
                 corner.rename(backup)
@@ -123,7 +130,7 @@ def commit(profile, flags_path, before, after, managed, operations, remove, corn
                 corner.parent.mkdir(parents=True, exist_ok=True)
                 with corner.open("xb") as stream:
                     journal.append((corner, None))
-                    stream.write(FPS_CORNER)
+                    stream.write(value)
         if after != before:
             atomic_write(flags_path, after, scratch)
             flags_written = True
@@ -177,6 +184,8 @@ def plan(profile, names, *, remove=False, check=False, cache=None):
     }
     if (managed["schema"] != 1
             or type(managed.get("fps_corner_seeded", False)) is not bool
+            or "fps_corner" in managed and (not managed.get("fps_corner_seeded")
+                or type(managed["fps_corner"]) is not int or managed["fps_corner"] not in FPS_CORNERS.values())
             or managed.get("fps_corner_seeded", False) and FPS_ID not in managed["mods"]
             or any(pins.get(k) is None or v != fingerprint(pins[k])
                                      for k, v in managed["mods"].items())):

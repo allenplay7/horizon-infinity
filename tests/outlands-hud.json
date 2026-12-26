@@ -1,0 +1,236 @@
+{
+  "game": "26.4.1",
+  "horizon": "0342a42",
+  "platform": "Windows",
+  "world_zips": 9,
+  "client_extras": 3,
+  "seed": 4242,
+  "gui_scale": "auto",
+  "configuration": {
+    "chunkmap": {
+      "minimap_position": "bottom_right",
+      "minimap_size": 64
+    },
+    "inventory_hud_next": {
+      "inv_offset_y": -84,
+      "potions_enabled": false,
+      "inv_mini": true,
+      "armor_mode": 1
+    },
+    "gearbox_waila": {
+      "offset_y": 36
+    },
+    "betterpingdisplay": {
+      "textFormatString": "%d"
+    },
+    "blockmeter": {
+      "toggle": "key.keyboard.j"
+    },
+    "totemcounter": {
+      "x": 6,
+      "y": 36
+    }
+  },
+  "fps_corner": 2,
+  "solo": {
+    "size": [
+      1280,
+      720
+    ],
+    "viewer": "jei_horizon",
+    "reported": {
+      "chunks": 117,
+      "frames": 3276,
+      "meshed_sections": 1873,
+      "error": null
+    },
+    "trap": "jei_horizon 100 ms",
+    "compass": "Cold Camp",
+    "distance": 558
+  },
+  "guest": {
+    "size": [
+      960,
+      600
+    ],
+    "viewer": "jei_hzn",
+    "connection": "loopback",
+    "reported": {
+      "chunks": 81,
+      "frames": 28494,
+      "meshed_sections": 2387,
+      "error": null
+    },
+    "traps": 0,
+    "load_errors": 0,
+    "server_restart": true,
+    "role": "non-operator",
+    "conditions": "Fixture equipment and spectator travel. Survival mining, crafting and chest use.",
+    "durability_source": "Inventory HUD Next",
+    "toggle": "I"
+  },
+  "durability": {
+    "item": "minecraft:diamond_pickaxe",
+    "maximum": 1561,
+    "before_damage": 1533,
+    "before_display": 28,
+    "after_damage": 1534,
+    "after_display": 27,
+    "repair_other_damage": 1556,
+    "repair_grid_output": 1,
+    "repair_display": 110,
+    "repair_after_restart_damage": 1451,
+    "break_start_damage": 1560,
+    "break_display": 1,
+    "break_result": "selected slot empty and no item value",
+    "cobblestone_after_both_blocks": 2
+  },
+  "hot_camp": {
+    "origin": [
+      83.5,
+      180,
+      79.5
+    ],
+    "target": [
+      528,
+      -3024
+    ],
+    "locate": [
+      80,
+      -3072
+    ],
+    "first_distance": 3135,
+    "after_restart_distance": 3,
+    "after_restart_target": [
+      528,
+      -3024
+    ],
+    "campfire_lit": [
+      [
+        531,
+        70,
+        -3021
+      ],
+      [
+        83,
+        103,
+        -3075
+      ]
+    ],
+    "camp_chests": [
+      [
+        530,
+        70,
+        -3023
+      ],
+      [
+        81,
+        103,
+        -3074
+      ]
+    ],
+    "loot_table": "small_structures:chests/camp",
+    "first_chest_before_and_after_restart": {
+      "5": [
+        "coal",
+        1
+      ],
+      "7": [
+        "cooked_chicken",
+        1
+      ],
+      "8": [
+        "coal",
+        1
+      ],
+      "17": [
+        "coal",
+        1
+      ],
+      "18": [
+        "bowl",
+        1
+      ],
+      "20": [
+        "stick",
+        2
+      ],
+      "21": [
+        "bread",
+        1
+      ],
+      "22": [
+        "cooked_chicken",
+        1
+      ],
+      "26": [
+        "stick",
+        1
+      ]
+    },
+    "waila_groups": 5
+  },
+  "native_fresh_install_hud_check": {
+    "build": "native-0342a42-1724d94a41af",
+    "world": "InfinityOutlandsPlus",
+    "runs": [
+      {
+        "stage": "fresh",
+        "wasm_counts": [
+          30
+        ],
+        "map_joined": true,
+        "saved": true,
+        "notices": {
+          "intentional-biome-tags": 2,
+          "silentgems-source": 28,
+          "unread:nullscape/worldgen": 2,
+          "unread:nullscape/worldgen/configured_surface_builder": 2,
+          "unread:structory-towers/tags/worldgen/structure": 1,
+          "unread:structory-towers/worldgen": 1,
+          "unread:structory/tags/worldgen/structure": 1,
+          "unread:structory/worldgen": 1,
+          "unread:structory/worldgen/structure": 1,
+          "unread:towns-and-towers/tags/worldgen/structure": 4
+        },
+        "report": {
+          "chunks": 117,
+          "meshed_sections": 2275,
+          "frames": 3615,
+          "generated": 117,
+          "elapsed_seconds": 26.4053406
+        },
+        "failures": []
+      },
+      {
+        "stage": "reopen",
+        "wasm_counts": [
+          30
+        ],
+        "map_joined": true,
+        "saved": true,
+        "notices": {
+          "intentional-biome-tags": 2,
+          "silentgems-source": 28,
+          "unread:nullscape/worldgen": 2,
+          "unread:nullscape/worldgen/configured_surface_builder": 2,
+          "unread:structory-towers/tags/worldgen/structure": 1,
+          "unread:structory-towers/worldgen": 1,
+          "unread:structory/tags/worldgen/structure": 1,
+          "unread:structory/worldgen": 1,
+          "unread:structory/worldgen/structure": 1,
+          "unread:towns-and-towers/tags/worldgen/structure": 4
+        },
+        "report": {
+          "chunks": 117,
+          "meshed_sections": 1883,
+          "frames": 2114,
+          "generated": 117,
+          "elapsed_seconds": 20.6791654
+        },
+        "failures": []
+      }
+    ],
+    "file_errors": 0
+  }
+}

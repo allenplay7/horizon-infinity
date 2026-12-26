@@ -27,7 +27,7 @@ Only use this second command if you trust the installed native build. Native cod
 python tools/smoke-outlands.py "PATH_TO_VERSIONS/nightly-2026-12-25-0342a42" native-results --work-dir . --native-jei NATIVE_BUILD_TAG --trust-native-code
 ```
 
-The tool uses one temporary profile per command, shares cached packages where possible and removes the profile afterwards. It leaves `results.json`, `fresh.log` and, if the world saved, `reopen.log`. Review logs for personal information before sharing. A hook trap fails the test even if the client exits normally. Known file notices are reported separately. The two results directories must be new.
+The tool uses one temporary profile per command, shares cached packages where possible and removes the profile afterwards. It leaves `results.json`, `fresh.log` and, if the world saved, `reopen.log`. Review logs for personal information before sharing. The current test also compares the [fresh HUD defaults](outlands-hud.md) before launch and after both stages. A hook trap fails the test even if the client exits normally. Known file notices are reported separately. The two results directories must be new.
 
 ## Timing experiment
 

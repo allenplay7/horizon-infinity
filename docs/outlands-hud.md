@@ -1,0 +1,49 @@
+# Seeing the compass, map and tool wear
+
+[Install](setup.md) · [Controls by mod](outlands-checks.md#controls) · [Test results](../tests/outlands-hud.json)
+
+Hold a targeted **Papillon Compass** to see the destination and distance at the upper left. The minimap stays at the lower right. Press **I** to toggle equipment values and **O** to toggle the compact inventory. Use **Ctrl+O** for JEI. Remapped keys take priority.
+
+![Cold Camp distance, totem count, compact inventory and minimap on a 1280 by 720 solo client](images/outlands-compass-layout.png)
+
+## Existing profiles
+
+The installer sets missing preferences. It leaves existing choices in place. To match the fresh layout, close the game before editing the map file. Use **Options → Mods** for the other controls.
+
+| Setting | Fresh value |
+| --- | --- |
+| Chunk Map in `config/chunkmap-common.toml` | `minimap_position = "bottom_right"` and `minimap_size = 64` |
+| Inventory HUD Next | Mini inventory on, Y offset −84, armor display set to remaining durability, extra potion panel off |
+| Totem Counter | X 6, Y 36 |
+| FPS Overlay | Bottom left |
+| GearBox WAILA | Y offset 36 |
+
+For a quick fix on an older layout, press **Ctrl+M** and then **Esc** to hide the minimap. Repeat to bring it back. Long chat messages can temporarily cover equipment values. A tutorial message may cover effect icons. These checks used automatic GUI scale at 1280 × 720 in solo and 960 × 600 on a dedicated guest.
+
+To compare an existing profile without changing it, run the checker from the project folder. Replace the path with the client game directory. Add `--native-jei` if you selected that viewer. Older layouts and personal changes show as differences. You can keep those choices.
+
+```powershell
+python tools/check-outlands.py PATH_TO_PROFILE --hud --files-only
+```
+
+## Tool wear and repair
+
+**Inventory HUD Next** supplies the remaining-use numbers beside the hotbar. Toggling its gear panel removed the numbers on both clients. The previous percentage readings were attributed to Durability Viewer in error. On this build, Durability Viewer 1.13.1 calls `PlayerRef::inventory_slots`, which returns no inventory on a remote client. Its separate readout was also absent in the solo check.
+
+The guest used supplied tools in Survival on a local server. The server and guest agreed on the results.
+
+| Action | Observed result |
+| --- | --- |
+| Mine one stone with 28 uses left | [27 remaining](images/outlands-27-uses.png) and one cobblestone picked up |
+| Combine the worn tool and a five-use diamond pickaxe in the inventory grid | One repaired pickaxe with 110 uses. It still had 110 after the server restarted. |
+| Mine one stone with a different one-use pickaxe | Its icon and value disappeared, the hand was empty and the second cobblestone was picked up. The repaired pickaxe stayed in inventory. |
+
+## Hot Camp
+
+On seed `4242`, the guest selected **Structures → Hot Camp** after searching for `small`. At X 83.5, Z 79.5 the compass chose X 528, Z −3024. The server's `/locate` command returned X 80, Z −3072. Both sites had a lit campfire and a chest with the Small Structures camp loot table. The compass tracks the selected origin even when another camp is closer.
+
+![After a server restart the guest sees the compass distance, five types of chest loot and the minimap together](images/outlands-hot-camp.png)
+
+At the compass site, the nine occupied chest slots contained three coal, two cooked chicken, three sticks, one bowl and one bread. After a server restart the same nine slots held the same items. WAILA grouped them into five entries. The compass still showed the same target three blocks away.
+
+The tests used commands for equipment and travel. The nine-ZIP solo client recorded a stock JEI timeout. A separate native install passed the HUD and file checks before and after two launches, each with 117 chunks and a saved world. The native JEI guest rejoined without a recorded hook trap or mod load failure. See [viewer options](outlands-viewer.md).

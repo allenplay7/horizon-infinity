@@ -429,7 +429,8 @@
           {
             "file": "chunkmap-common.toml",
             "overrides": {
-              "minimap_position": "top_left"
+              "minimap_position": "bottom_right",
+              "minimap_size": 64
             },
             "policy": "seed-if-missing",
             "profile": "outlands",
@@ -1464,7 +1465,9 @@
           {
             "directory": "horizon-mods/.horizon-mod-data/inventory_hud_next",
             "overrides": {
-              "inv_offset_y": -76,
+              "armor_mode": 1,
+              "inv_mini": true,
+              "inv_offset_y": -84,
               "potions_enabled": false
             },
             "policy": "seed-if-missing",
@@ -2854,8 +2857,8 @@
           {
             "directory": "horizon-mods/.horizon-mod-data/totemcounter",
             "overrides": {
-              "x": 99,
-              "y": 6
+              "x": 6,
+              "y": 36
             },
             "policy": "seed-if-missing",
             "profile": "outlands",

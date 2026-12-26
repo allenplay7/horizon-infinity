@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import runpy
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPANION = "infinity_local_world_registrations"
@@ -77,12 +78,14 @@ def tracked_extras(profile, server, pins):
     if server:
         raise ValueError("Client extras are prohibited on the server")
     receipt = json.loads(path.read_bytes())
-    valid_keys = {"schema", "mods", "unterminated_flags_sha256", "fps_corner_seeded"}
+    valid_keys = {"schema", "mods", "unterminated_flags_sha256", "fps_corner_seeded", "fps_corner"}
     if (not isinstance(receipt, dict) or set(receipt) - valid_keys
             or type(receipt.get("schema")) is not int or receipt["schema"] != 1
             or not isinstance(receipt.get("mods"), dict) or not receipt["mods"]
             or "unterminated_flags_sha256" not in receipt
             or type(receipt.get("fps_corner_seeded", False)) is not bool
+            or "fps_corner" in receipt and (not receipt.get("fps_corner_seeded")
+                or type(receipt["fps_corner"]) is not int or receipt["fps_corner"] not in (2, 3))
             or receipt.get("fps_corner_seeded") and "fps_overlay" not in receipt["mods"]):
         raise ValueError("Invalid client extras receipt")
     original = receipt["unterminated_flags_sha256"]
@@ -95,7 +98,45 @@ def tracked_extras(profile, server, pins):
     return {key: pins[key] for key in receipt["mods"]}
 
 
-def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False, small_structures=False, *, require_defaults=False):
+def check_hud(profile, lines, fps):
+    """Compare the stored HUD choices with the current fresh client layout."""
+    profile = profile.resolve()
+    expected = read("configs/outlands-hud.json")
+    files = {"chunkmap": "chunkmap-common.toml", "betterpingdisplay": "betterpingdisplay-client.toml"}
+    data = profile / "horizon-mods/.horizon-mod-data"
+    if fps:
+        expected["fps_overlay"] = {"corner": 2}
+    errors = []
+    for mod, fields in expected.items():
+        for key, wanted in fields.items():
+            name = f"{mod}.{key}"
+            try:
+                if mod == "blockmeter":
+                    matches = [line.split(":", 1)[1].strip() for line in lines
+                               if line.strip().startswith(f"key.{name}:")]
+                    if len(matches) != 1:
+                        errors.append(f"Expected one binding for {name}")
+                        continue
+                    value = matches[0]
+                else:
+                    path = profile / "config" / files[mod] if mod in files else data / mod / key
+                    if path.is_symlink() or path.resolve() != path.absolute():
+                        raise ValueError("Redirected HUD path")
+                    raw = path.read_text("utf-8-sig")
+                    value = tomllib.loads(raw)[key] if mod in files else json.loads(raw)
+                if type(value) is not type(wanted) or value != wanted:
+                    errors.append(f"{name} differs from fresh default {json.dumps(wanted)}")
+            except (FileNotFoundError, KeyError):
+                errors.append(f"Missing HUD setting {name}")
+            except (ValueError, OSError, RuntimeError, TypeError):
+                errors.append(f"Unreadable HUD setting {name}")
+    return errors
+
+
+def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False, small_structures=False, *,
+          require_defaults=False, hud=False):
+    if hud and server:
+        raise ValueError("HUD settings apply to clients only")
     if not world or world in (".", "..") or any(c in world for c in "/\\:"):
         raise ValueError("Supply a world folder name only")
     pins = expected(server)
@@ -139,6 +180,8 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
             errors.append(f"Expected exactly one enabled client extra setting {name}")
         elif name not in extras and values:
             errors.append(f"Unexpected client extra setting {name}")
+    if hud:
+        errors.extend(check_hud(profile, lines, "fps_overlay" in extras))
     return errors
 
 
@@ -170,17 +213,21 @@ def main():
     parser.add_argument("--native-jei", action="store_true", help="Expect the reversible native viewer layout")
     parser.add_argument("--small-structures", action="store_true", help="Require the complete nine-ZIP layout")
     parser.add_argument("--defaults", action="store_true", help="Require nine world ZIPs and all three extras on clients")
+    parser.add_argument("--hud", action="store_true",
+                        help="Compare client HUD choices with fresh defaults, including intentional customizations")
     logs = parser.add_mutually_exclusive_group()
     logs.add_argument("--files-only", action="store_true", help="Ignore the last recorded session")
     logs.add_argument("--last-session", action="store_true", help="Require logs/latest.log even on fresh profiles")
     args = parser.parse_args()
     try:
         errors = check(args.profile, args.server, args.world, args.native_jei, args.small_structures,
-                       require_defaults=args.defaults)
+                       require_defaults=args.defaults, hud=args.hud)
     except (OSError, ValueError) as exc:
         parser.exit(2, str(exc) + "\n")
     if errors:
         parser.exit(1, "\n".join(errors) + "\n")
+    if args.hud:
+        print("Client HUD matches fresh defaults.")
     if args.native_jei:
         print("Stock viewer parked. Use outlands-viewer.py --check for the native build receipt.")
     zip_count = 9 if has_small_structures(args.profile, args.server, args.world) else 8

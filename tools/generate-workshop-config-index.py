@@ -314,7 +314,7 @@ def render_guide(index):
               "## Optional client extras and locally generated data", "",
               "- FPS Overlay and Smooth Swapping expose their controls in Options > Mods. Particle Rain has an editor "
               "and two profile config JSON files. The index records the locked source defaults or explicitly labeled samples. "
-              "These extras do not add automatic config seeds.", "",
+              "FPS Overlay starts at bottom left with the Outlands bottom-right minimap. Existing choices take priority.", "",
               "- The Illager Warship and Nether Trials adapters generate optional world ZIPs from pinned Java archives. "
               "The structure templates and other world data are payload, with no profile config reader or public package.", "",
               "- The optional ATM ore trial generates Materials `0.1.1-atm8.8`. Its matching Capstone keeps version "

@@ -8,13 +8,13 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 - [Two-player checks](outlands-multiplayer.md) confirmed that visitors could open chests and change blocks in a claimed chunk. A charged iron axe also hit a nearby guest for nine health points when aimed at a zombie. Play with a trusted group. [Turning off PvP or team friendly fire](outlands-multiplayer.md#protect-teammates) prevented the axe damage.
 
-- Chunk Map covers the Papillon Compass distance label. Press **Ctrl+M** and close the map with **Esc** to see it. Repeat to restore the minimap.
+- Older top-left maps can cover the compass distance. Press **Ctrl+M** and close the map with **Esc**. The [current layout](outlands-hud.md) separates them. Durability Viewer cannot read a remote guest's inventory on this build. Inventory HUD Next displays remaining uses.
 - [Chunk Map recovery](map-recovery.md) helped after extensive exploration caused a disconnect on reopen. A large pending map journal can coincide with a 100 ms timeout.
 - [World checks](world-checks.md) found two usable End portals and one Better Strongholds site without detected frames. Forest village populations varied. [Skipped world files](world-checks.md#files-horizon-skips) include surface builders and structure tags.
 
 - [Review all 62 packages](outlands-checks.md). Stock JEI can time out in solo or multiplayer. The [native viewer option](outlands-viewer.md) passed six gameplay starts and [two fresh installer checks](outlands-smoke.md). Press Ctrl+O if JEI covers the Miner's status panel. [Check a session log](outlands.md#verify-your-installation) even when the launcher reports success.
 - The Miner recipe fix restores Certus Quartz. Another 57 optional integrations remain unavailable. Kotost Gems registers items without a crafting route. A spawner with incomplete data lost its mob type after placement in a test world. A zombie spawner with a populated spawn list preserved its mob.
-- With Librarian Filter, include a level on the sign, such as `mending 1`. A bare name can fail. The HUD layout was tested at 960 by 600. Ping values can crowd long player names and the block tooltip can overlap larger player lists.
+- With Librarian Filter, include a level on the sign, such as `mending 1`. A bare name can fail. The HUD layout was tested at 960 by 600 and 1280 by 720. Ping values can crowd long player names and the block tooltip can overlap larger player lists.
 - The [three client extras and Small Structures](client-extras.md) are now defaults for fresh Outlands installs. Particle Rain reported rain and snow, and a captured shift-click showed the moving stack. The extra cost of these effects remains unmeasured. The Workshop native group still requires its own build and testing.
 
 ## Combined multiplayer trial

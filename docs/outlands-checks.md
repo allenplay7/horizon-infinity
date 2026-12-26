@@ -52,14 +52,14 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Clumps | Two overlapping XP orbs valued 2 and 3 became one orb valued 5 with count 1. | Orb merging and XP conservation. |
 | Crystalix | Server recognized all 4 recipe IDs. Crafted four bordered glass blocks using ordinary glass and iron. Placed a block beside an Xtones tile. | Transparency settings and other variants. |
 | Day Counter | Outlands dedicated: command reported 24,000 ticks per day. Advanced time to tick 23,980. The HUD rolled from Day 0 to [Day 1](images/outlands-door.png) when the timeline rolled over. Day 1 persisted after restarting. | Other dimensions and longer sessions. |
-| Durability Viewer | A pickaxe with 840 of 1,561 durability displayed 54%. A worn pickaxe with 31 durability remaining showed a red 2% indicator. | Tool break and repair. |
+| Durability Viewer | This viewer cannot read equipment on a remote guest. The earlier percentage display came from Inventory HUD Next. [Details](outlands-hud.md#tool-wear-and-repair) | Standalone rendering on this nightly. |
 | Enchantment Descriptions | A Sharpness II book showed the damage explanation beneath its enchantment. | Tooltip text on enchanted books. |
 | Factory Blocks | Server recognized the single recipe ID. Four iron ingots and four stone produced 32 Factory blocks. Placed one by the trapdoor. | Other finishes. |
 | Flesh to Leather | Server recognized the single recipe ID. Outlands dedicated: zombie-flesh recipe unlocked by command. The furnace consumed one rotten flesh and returned one leather. | Automated feeding and XP. |
-| GearBox WAILA | Identified snow with a shovel icon. The tooltip cleared [two guest rows](images/outlands-pair-hud.png) and displayed zombie health. | Longer player lists. |
+| GearBox WAILA | Identified snow with a shovel icon. The tooltip cleared [two guest rows](images/outlands-pair-hud.png) and displayed zombie health. [Camp chest](images/outlands-hot-camp.png) grouped nine occupied slots into five item types. | Longer player lists. |
 | Infinity Nexus Core | Server recognized all 16 recipe IDs. Earlier trial: three advanced components appeared in player inventory in a server fixture. | Survival crafting and component use. |
 | Infinity Nexus Miner | 66 of 123 recipe IDs resolved after fixing the Certus condition. The remaining 57 depend on absent integrations. Frontier logged four duplicate runtime sprites and skipped their registrations. | [Production and extraction passed](#miner-production-and-extraction). Check Fortune and higher tiers. |
-| Inventory HUD Next | Moving four bread from the hotbar displayed four bread on the repositioned panel. Two vanilla effect icons remained visible with the extra potion panel disabled. | Other screen sizes. |
+| Inventory HUD Next | Four bread appeared on the inventory panel. [Mining, repair and tool break](outlands-hud.md#tool-wear-and-repair) matched the server. Press I to toggle the gear panel. | Other scales and unusual equipment. |
 | Item Scroller | With shortcuts enabled, scrolling moved one stone from a chest and transferred one emerald in each direction. Shortcuts start off. | Inventory transfers and edge cases. |
 | Jei | After restart, the guest searched for Certus and saw 18 columns at GUI scale 1. Startup timeouts remain intermittent. Outlands: first fresh run hit the 100 ms limit. Reopen had no timeout. A second fresh run and a guest searched for Useful Armory and opened the Aquite axe recipe. | [Native transfer passed](outlands-viewer.md). Test stock transfer and recipe coverage. |
 | Karak Tea | Drinking the tea consumed it and started the regeneration timer at 5,991 ticks when sampled. | Find the house and verify obtaining and drinking tea. |
@@ -105,7 +105,7 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 
 ## Controls
 
-- To read the **Papillon Compass**, press **Ctrl+M** and close the full map with **Esc**. This hides the minimap that covers the compass distance. Repeat to restore it.
+- The [new layout](outlands-hud.md) leaves the **Papillon Compass** visible. For an older top-left minimap, press **Ctrl+M** and close the full map with **Esc**. Repeat to restore it.
 - Right-click the crafted compass while looking into the air. Choose **Structures**, click the search box and type `small`. **Cold Camp** returned X -464, Z 544 on the seed 4242 test world, matching `/locate structure small_structures:cold/camp`. We teleported to the snowy camp and confirmed the distance changed from 558 blocks to seven. The compass points to the structure origin. The unlit campfire was at -461, 72, 547.
 
 - Press **M** for Chunk Map and **J** to toggle Block Meter. Use Mouse 4 to mark a corner. Existing key choices take priority. Change bindings under Options, Controls, Key Binds.
@@ -126,5 +126,5 @@ The current installer adds nine world ZIPs and a registration companion to a fre
 | Infinity feature overlay | Ten mineshaft pool warnings and eleven placed-feature reference warnings cleared in the six-ZIP run. | Survey generated ores and corrected mineshafts. |
 | Illager Warship | Ship chest, barrel and 16 nearby pillagers observed in solo and with a guest. | Survival boarding and combat balance. |
 | Nether Trials | Spawner and both vault variants observed in solo and with a guest. Both key types appeared in solo loot-table probes. | Survival keys and spawner lifecycle in Outlands. |
-| Small Structures | Guests saw an unlit snow campfire and a [lit meadow campfire](images/outlands-camp.png) with the full nine ZIPs. | Other variants. |
+| Small Structures | Guests saw an unlit snow campfire and a [lit meadow campfire](images/outlands-camp.png) with the full nine ZIPs. Both [hot camps](outlands-hud.md#hot-camp) had lit fires and chest loot tables. | Other variants. |
 | Local registration companion | Included on both sides in eight- and nine-ZIP runs and installer output. | Coverage beyond the observed structures and biomes. |

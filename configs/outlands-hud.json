@@ -1,10 +1,13 @@
 {
   "chunkmap": {
-    "minimap_position": "top_left"
+    "minimap_position": "bottom_right",
+    "minimap_size": 64
   },
   "inventory_hud_next": {
-    "inv_offset_y": -76,
-    "potions_enabled": false
+    "inv_offset_y": -84,
+    "potions_enabled": false,
+    "inv_mini": true,
+    "armor_mode": 1
   },
   "gearbox_waila": {
     "offset_y": 36
@@ -16,7 +19,7 @@
     "toggle": "key.keyboard.j"
   },
   "totemcounter": {
-    "x": 99,
-    "y": 6
+    "x": 6,
+    "y": 36
   }
 }

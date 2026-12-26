@@ -5,26 +5,58 @@ from pathlib import Path
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
+CLIENT_ONLY = {"jei_horizon", "ench_desc"}
+SERVER_ONLY = {"ironfurnaces_foundry", "mekanism"}
 
 
-def compare(profile, workshop=False):
+def active_server_config(profile):
+    path = profile / "server.toml"
+    if not path.is_file():
+        return None
+    section = tomllib.loads(path.read_text("utf-8-sig")).get("world", {})
+    if not isinstance(section, dict):
+        raise ValueError("Invalid world section in server.toml")
+    world = section.get("name")
+    if world is None:
+        return None
+    if not isinstance(world, str) or not world or world in (".", "..") or any(c in world for c in "/\\:"):
+        raise ValueError("Invalid world name in server.toml")
+    return profile / world / "serverconfig"
+
+
+def compare(profile, workshop=False, *, server=False, include_skipped=False):
     report = json.loads((ROOT / "database/atm-settings.json").read_bytes())
     native = json.loads((ROOT / "configs/atm10.json").read_bytes())["native"]
     flags = profile / "horizon-mods.txt"
-    if flags.is_file():
-        enabled = {line.strip() for line in flags.read_text(encoding="utf-8-sig").splitlines()}
-    else:
-        enabled = None
+    enabled = None
+    if not server and flags.is_file():
+        enabled = set()
+        for line in flags.read_text(encoding="utf-8-sig").splitlines():
+            key, _, value = line.partition(":")
+            if value.strip() == "true" and key.strip().startswith("mod."):
+                enabled.add(key.strip().removeprefix("mod."))
+    override = active_server_config(profile) if server and workshop else None
     for entry in report["supported_mappings"]:
         if not workshop and entry["mod"] in native:
             continue
         relative = entry["horizon_file"]
         mod_data = relative.startswith("horizon-mods/.horizon-mod-data/")
-        if mod_data and enabled is not None and f"mod.{entry['mod']}:true" not in enabled:
-            continue
-        path = profile / relative if mod_data else profile / "config" / relative
         key = entry["horizon_key"]
         wanted = entry["value"]
+        if server and entry["mod"] in CLIENT_ONLY:
+            if include_skipped:
+                yield relative, key, wanted, "skipped (client only)"
+            continue
+        if mod_data and enabled is not None and entry["mod"] not in enabled:
+            if include_skipped:
+                yield relative, key, wanted, "skipped (stock client viewer not enabled)"
+            continue
+        path = profile / relative if mod_data else profile / "config" / relative
+        if override is not None and entry["mod"] in SERVER_ONLY:
+            candidate = override / relative
+            if candidate.exists() or candidate.is_symlink():
+                path = candidate
+                relative = candidate.relative_to(profile).as_posix()
         try:
             raw = path.read_text("utf-8-sig")
             if mod_data:
@@ -43,14 +75,24 @@ def compare(profile, workshop=False):
         yield (relative, key, wanted, status)
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", type=Path, help="Outlands guest game directory")
+    parser.add_argument("profile", type=Path, help="Outlands client or dedicated server directory")
     parser.add_argument("--workshop", action="store_true", help="Also check the five native settings")
-    args = parser.parse_args()
-    rows = list(compare(args.profile, args.workshop))
+    parser.add_argument("--server", action="store_true", help="Check dedicated server settings and skip client-only settings")
+    args = parser.parse_args(argv)
+    try:
+        rows = list(compare(args.profile, args.workshop, server=args.server, include_skipped=True))
+    except (OSError, ValueError, TypeError) as error:
+        parser.exit(2, f"Could not check ATM10 settings: {error}\n")
     for relative, key, wanted, status in rows:
         print(f"{relative}  {key}  ATM10={json.dumps(wanted)}  {status}")
     matched = sum(row[-1] == "match" for row in rows)
-    print(f"{matched}/{len(rows)} verified settings match. No files changed.")
-    raise SystemExit(int(matched != len(rows)))
+    skipped = sum(row[-1].startswith("skipped") for row in rows)
+    checked = len(rows) - skipped
+    print(f"{matched}/{checked} verified settings match. {skipped} skipped. No files changed.")
+    return int(checked == 0 or matched != checked)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

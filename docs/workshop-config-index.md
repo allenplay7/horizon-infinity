@@ -13,18 +13,21 @@ The index covers **131 package IDs** and **133 locked version rows** from the st
 | `betterpingdisplay` | outlands | `textFormatString` | `"%d"` |
 | `blockmeter` | outlands | `toggle` | `"key.keyboard.j"` |
 | `chunkmap` | base | `minimap_size` | `80` |
-| `chunkmap` | outlands | `minimap_position` | `"top_left"` |
+| `chunkmap` | outlands | `minimap_position` | `"bottom_right"` |
+| `chunkmap` | outlands | `minimap_size` | `64` |
 | `ench_desc` | outlands | `only_on_books` | `true` |
 | `gearbox_veinminer` | base | `max_blocks` | `64` |
 | `gearbox_waila` | outlands | `offset_y` | `36` |
-| `inventory_hud_next` | outlands | `inv_offset_y` | `-76` |
+| `inventory_hud_next` | outlands | `inv_offset_y` | `-84` |
 | `inventory_hud_next` | outlands | `potions_enabled` | `false` |
+| `inventory_hud_next` | outlands | `inv_mini` | `true` |
+| `inventory_hud_next` | outlands | `armor_mode` | `1` |
 | `ironfurnaces_foundry` | native | `misc.lightupdates` | `true` |
 | `jei_horizon` | stock-client | `max_rows` | `99` |
 | `jei_horizon` | stock-client | `max_columns` | `18` |
 | `mekanism` | native | `heatGeneration` | `800` |
-| `totemcounter` | outlands | `x` | `99` |
-| `totemcounter` | outlands | `y` | `6` |
+| `totemcounter` | outlands | `x` | `6` |
+| `totemcounter` | outlands | `y` | `36` |
 
 These are first-run seeds. Existing profiles keep their files. The Gearbox max-blocks seed already equals the declared port default. Other files can be seeded using their catalog defaults.
 
@@ -38,7 +41,7 @@ Use server settings on the host. A registered server setting can come from a wor
 
 ## Optional client extras and locally generated data
 
-- FPS Overlay and Smooth Swapping expose their controls in Options > Mods. Particle Rain has an editor and two profile config JSON files. The index records the locked source defaults or explicitly labeled samples. These extras do not add automatic config seeds.
+- FPS Overlay and Smooth Swapping expose their controls in Options > Mods. Particle Rain has an editor and two profile config JSON files. The index records the locked source defaults or explicitly labeled samples. FPS Overlay starts at bottom left with the Outlands bottom-right minimap. Existing choices take priority.
 
 - The Illager Warship and Nether Trials adapters generate optional world ZIPs from pinned Java archives. The structure templates and other world data are payload, with no profile config reader or public package.
 

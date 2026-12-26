@@ -206,7 +206,7 @@ def smoke(game, output, work_dir=None, *, native_tag=None, trust=False):
     if bool(native_tag) != trust:
         raise ValueError("Use --native-jei BUILD_TAG and --trust-native-code together")
     viewer = native = None
-    options = {"require_defaults": True}
+    options = {"require_defaults": True, "hud": True}
     if native_tag:
         viewer = runpy.run_path(str(TOOLS / "outlands-viewer.py"))
         native = viewer["verify"](game.parent, native_tag)

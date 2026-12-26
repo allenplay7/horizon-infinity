@@ -10,12 +10,12 @@ The regular Outlands installer includes **Small Structures** and **three client 
 
 | Option | Result | Still open |
 | --- | --- | --- |
-| Small Structures 0.8 | Both the solo player and a local guest saw an unlit campfire in the snow and a lit one in the meadow. | Other variants and long-distance generation. |
-| FPS Overlay 3.0.4 | The counter appeared at bottom right, clear of the minimap and tutorial at 960 × 600. | Other window sizes and HUD layouts. |
+| Small Structures 0.8 | Both the solo player and a local guest saw an unlit campfire in the snow and a lit one in the meadow. | [Two hot camps](outlands-hud.md#hot-camp) generated more than 3,000 blocks away. Other variants remain open. |
+| FPS Overlay 3.0.4 | The [current layout](outlands-hud.md) showed the counter at bottom left at 960 × 600 and 1280 × 720. | Other window sizes and HUD layouts. |
 | Particle Rain 0.1.0 | The mod reported 581 rain particles and 232 splashes in the meadow, then 1,503 snow particles at the snowy camp. | Cost on lower-end hardware. |
 | Smooth Swapping 1.0.0 | Three apples moved from the hotbar into inventory and back intact. [Before](images/outlands-swap-before.png) / [Moving](images/outlands-swap-moving.png) / [After](images/outlands-swap-after.png) | Other speeds, container types and curves. |
 
-Fresh client installs with the Outlands top-left minimap use the bottom right for FPS. Existing preferences take priority. The top right can hide the counter beneath tutorial messages.
+Fresh installs use the bottom-left FPS position. Adding FPS to a previous top-left map setup retains the original bottom-right placement. Existing preferences take priority. The top right can hide the counter beneath tutorial messages.
 
 ## Check weather in game
 

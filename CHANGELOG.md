@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Moved the map clear of the compass](docs/outlands-hud.md), enabled remaining durability on multiplayer guests and verified hot camp loot after a restart. [ATM10 checks](docs/atm-settings.md#check-your-profile) now distinguish dedicated hosts from clients.
+
 - Verified [two ways to prevent friendly axe damage](docs/outlands-multiplayer.md#protect-teammates) and checked the settings after restarting the server.
 
 - Added [native JEI as a fresh install option](docs/outlands-viewer.md#fresh-install) and a [Windows check](docs/outlands-smoke.md) for startup and reopening with either viewer.
