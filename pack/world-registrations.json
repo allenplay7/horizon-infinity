@@ -1,0 +1,730 @@
+{
+  "definitions": [
+    {
+      "id": "nullscape:crystal_peaks",
+      "member": "data/nullscape/worldgen/biome/crystal_peaks.json",
+      "registry": "biome",
+      "sha256": "2f9afab8dfc2e71b15790c4887d2dde52e664d761ff545407d79b68654de2146",
+      "zip": "nullscape.zip"
+    },
+    {
+      "id": "nullscape:infestation",
+      "member": "data/nullscape/worldgen/biome/infestation.json",
+      "registry": "biome",
+      "sha256": "52f1de9d553ca9bfe479868a5461cd6102829d86563a104aad005079f0693370",
+      "zip": "nullscape.zip"
+    },
+    {
+      "id": "nullscape:shadowlands",
+      "member": "data/nullscape/worldgen/biome/shadowlands.json",
+      "registry": "biome",
+      "sha256": "60bbcaf79ef817a979f95d19c2977480de784f2d8f46a45e3699d4b7bbaf6a38",
+      "zip": "nullscape.zip"
+    },
+    {
+      "id": "nullscape:void_barrens",
+      "member": "data/nullscape/worldgen/biome/void_barrens.json",
+      "registry": "biome",
+      "sha256": "f010d520c8b273e038323aefce3f8eddb0eb11e4baa2fbc8b2902f7955deddec",
+      "zip": "nullscape.zip"
+    },
+    {
+      "id": "structory:abandoned_camp",
+      "member": "data/structory/worldgen/structure/abandoned_camp.json",
+      "registry": "structure",
+      "sha256": "be38d0c381ac9d82ca0ec69a47e7e5b7985dd5bc353ea8daad776ae712bd11b0",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory:abandoned_chapel",
+      "member": "data/structory/worldgen/structure/abandoned_chapel.json",
+      "registry": "structure",
+      "sha256": "58bb0a920bc4154c1d3e18dc2d786c276b6b15a04c1ee1c60d4d65042c9e540e",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory:boat",
+      "member": "data/structory/worldgen/structure/boat.json",
+      "registry": "structure",
+      "sha256": "43a1d5485f73b6e3590a040117a75f1dbdd6aff139e81e5de04f3fd4550f845e",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory:dense_forest_ruin",
+      "member": "data/structory/worldgen/structure/dense_forest_ruin.json",
+      "registry": "structure",
+      "sha256": "6f7d00972b8501cd542889866da1addb406da40e0a73020e6822003dac12c968",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory:firetower",
+      "member": "data/structory/worldgen/structure/firetower.json",
+      "registry": "structure",
+      "sha256": "de347735f69980e4c9bada30f3af9b25f44c0191c6e499fbb9f6e7e7c1de44b5",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory:graveyard",
+      "member": "data/structory/worldgen/structure/graveyard.json",
+      "registry": "structure",
+      "sha256": "7822c9e94b0d9fd61d1fb625be80677a16e6fa53285ba138a89e87b9024e8787",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory:jungle_ruin",
+      "member": "data/structory/worldgen/structure/jungle_ruin.json",
+      "registry": "structure",
+      "sha256": "5665c14d166cfcaf5fd316800a3aa247f2bea50cddffb80a674fcb9b1e78dae2",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory:northern_ruin",
+      "member": "data/structory/worldgen/structure/northern_ruin.json",
+      "registry": "structure",
+      "sha256": "69eeb01c258294b62f3511d0dc4fe52e1fa2997f626785990a98c3b662464df4",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory:old_manor",
+      "member": "data/structory/worldgen/structure/old_manor.json",
+      "registry": "structure",
+      "sha256": "ca13d5c849fcf520f16ed64668598f38d4ddf667847e8b55d708657820658440",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory:outcast_villager_desert",
+      "member": "data/structory/worldgen/structure/outcast_villager_desert.json",
+      "registry": "structure",
+      "sha256": "4d2f3fa621e88e1e4946d5096bf9bf85ef738b4a0e58a33724d7ce747de26ca5",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory:outcast_villager_grassy",
+      "member": "data/structory/worldgen/structure/outcast_villager_grassy.json",
+      "registry": "structure",
+      "sha256": "700da3591cb9557842a262000af7f47be4511f934637f1e2dacce3976c890582",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory:ruin_grassy",
+      "member": "data/structory/worldgen/structure/ruin_grassy.json",
+      "registry": "structure",
+      "sha256": "ffdc3ed9c74936ab0f58e68094168d462e5a58be9df5eb6e4c891bd0e52f0d85",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory:swamp_ruin",
+      "member": "data/structory/worldgen/structure/swamp_ruin.json",
+      "registry": "structure",
+      "sha256": "583538b27587986d12cf9ad4afa401b0eaaf3bde43945fb1133a792cfee46451",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory:taiga_ruin_surface",
+      "member": "data/structory/worldgen/structure/taiga_ruin_surface.json",
+      "registry": "structure",
+      "sha256": "2db6077c83a34e9a5fe5cd323c13877d6c6df7074c2aa5101677c1fc98d71bbf",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory:taiga_ruin_underground",
+      "member": "data/structory/worldgen/structure/taiga_ruin_underground.json",
+      "registry": "structure",
+      "sha256": "7d9da149b863c11dfc5564c52d60c46d5fd845322c2a0f859d36aff4580ed577",
+      "zip": "structory.zip"
+    },
+    {
+      "id": "structory_towers:ancient_temple",
+      "member": "data/structory_towers/worldgen/structure/ancient_temple.json",
+      "registry": "structure",
+      "sha256": "c19d7873bf46db20d0fb0fd6f411745426aa4e0da893c8b64ad3f1d51d94e947",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:end/end_tower",
+      "member": "data/structory_towers/worldgen/structure/end/end_tower.json",
+      "registry": "structure",
+      "sha256": "c437c07f9bb32a1328431ba8480c869da7bd3834e61f8f7a0b06154322363114",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:engineer_tower",
+      "member": "data/structory_towers/worldgen/structure/engineer_tower.json",
+      "registry": "structure",
+      "sha256": "4dae651445e95333bc012d3143fa644bb854a37e6445bc4c9c155fefa61b85b7",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:farmer_outpost",
+      "member": "data/structory_towers/worldgen/structure/farmer_outpost.json",
+      "registry": "structure",
+      "sha256": "79ff0417e228d4be70d5e7cb57fd5411e6a6a1a7d82732edbb4e01785b56b8a5",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:foraging_outpost",
+      "member": "data/structory_towers/worldgen/structure/foraging_outpost.json",
+      "registry": "structure",
+      "sha256": "3aa8a1aaa66f67894bf2a4b6c05f63fdd7c945999df065526ef210dd5553063d",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:great_toadstool",
+      "member": "data/structory_towers/worldgen/structure/great_toadstool.json",
+      "registry": "structure",
+      "sha256": "f6c495f0d376fb5f9660f5b913fc142f80a13ff16c23d7e4d074fd30a2253162",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:lighthouse",
+      "member": "data/structory_towers/worldgen/structure/lighthouse.json",
+      "registry": "structure",
+      "sha256": "a6a5f2e4c0067ea6a9b419c629eddad7b581a8ace5c11a5bb102629a0541c5de",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:mirage_outpost",
+      "member": "data/structory_towers/worldgen/structure/mirage_outpost.json",
+      "registry": "structure",
+      "sha256": "707f3859ceba9c765a7a22c48e0206b151f36e9cf78456a26b3ae53f76625d24",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:nether/fortress_tower",
+      "member": "data/structory_towers/worldgen/structure/nether/fortress_tower.json",
+      "registry": "structure",
+      "sha256": "e9419ef199947b251a1a7b651ff520a043f692f035a6dc8cd5c5fe919998e044",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:nether/strange_outpost",
+      "member": "data/structory_towers/worldgen/structure/nether/strange_outpost.json",
+      "registry": "structure",
+      "sha256": "e9aeee14f63a20870f99d2733e406055a7898b5836854d402a0c4cf1f94459c2",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:nether/warped_outpost",
+      "member": "data/structory_towers/worldgen/structure/nether/warped_outpost.json",
+      "registry": "structure",
+      "sha256": "d017e0ad691ba1259356936e378c1dd52b9184a5fa5dceaf34fc285d0e3332ab",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:nomad_outpost",
+      "member": "data/structory_towers/worldgen/structure/nomad_outpost.json",
+      "registry": "structure",
+      "sha256": "1ff7a5333feaaddb56a6cf5bec28bb2df40808f202b5365ee905235e0b719e03",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:ocean_pillar",
+      "member": "data/structory_towers/worldgen/structure/ocean_pillar.json",
+      "registry": "structure",
+      "sha256": "568e011cdb615b1e9f54860bfef9d397c2700ad226e5e993a7b273714be39ad4",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:overgrown_mangrove",
+      "member": "data/structory_towers/worldgen/structure/overgrown_mangrove.json",
+      "registry": "structure",
+      "sha256": "e6ef32b157eb146a9a803fe30b13b41ff159856b640a8f0693ed97bf2495c045",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:pillager_lookout",
+      "member": "data/structory_towers/worldgen/structure/pillager_lookout.json",
+      "registry": "structure",
+      "sha256": "e7836647b413f0eb69f381e2300a7fe2363bb7f19e7b00326c7848bc4b4a1ba9",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:quarter_outpost",
+      "member": "data/structory_towers/worldgen/structure/quarter_outpost.json",
+      "registry": "structure",
+      "sha256": "4874580f13eea8c1286bbf5f3c1873ed6ad140af7334acf4ed122a0832a72fa9",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:sacred_relic_temple",
+      "member": "data/structory_towers/worldgen/structure/sacred_relic_temple.json",
+      "registry": "structure",
+      "sha256": "cf32a406b9de94eacd5160a67b268d7b5da862675d8123e6f70271ff108b48f2",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:small_firetower",
+      "member": "data/structory_towers/worldgen/structure/small_firetower.json",
+      "registry": "structure",
+      "sha256": "3c0180bbf8ac371edc867923f55f8d9b70f161f2e4b972e3263b54bd8411e3a2",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:taiga_outpost",
+      "member": "data/structory_towers/worldgen/structure/taiga_outpost.json",
+      "registry": "structure",
+      "sha256": "16797f8e64de37d8c727022512eb56f862eb05a7751c1be9a4dc28c7f7ca0ea3",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:warped_greatsword",
+      "member": "data/structory_towers/worldgen/structure/warped_greatsword.json",
+      "registry": "structure",
+      "sha256": "1232dd1b66fea7e765603655c2dbdfc433abc4cefbd634c2b3b54a82ab12b5b6",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "structory_towers:wizard_tower",
+      "member": "data/structory_towers/worldgen/structure/wizard_tower.json",
+      "registry": "structure",
+      "sha256": "87c1a0a3d6cb1c01185b920616e29c524d30ea464cdff78833ed62be544349b4",
+      "zip": "structory-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/pillager_outpost_classic",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/pillager_outpost_classic.json",
+      "registry": "structure",
+      "sha256": "cecd01949090d996a8e36abbec1504d00ece2bd685bdea924edf970ebc3053e5",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/pillager_outpost_iberian",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/pillager_outpost_iberian.json",
+      "registry": "structure",
+      "sha256": "c3415862a2b987f8c694835958250e0850c368f9c217782921ce8746954101e9",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/pillager_outpost_mediterranean",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/pillager_outpost_mediterranean.json",
+      "registry": "structure",
+      "sha256": "66ded5e1d70b1b7c51eb72ed962987d65ab9d1a0ed7fc6a3435882c56d974a83",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/pillager_outpost_oriental",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/pillager_outpost_oriental.json",
+      "registry": "structure",
+      "sha256": "03c97989e1ca2b8e8a4f460204ee247e271d9e13d528e52aa32c5d7a2489b51c",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/pillager_outpost_rustic",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/pillager_outpost_rustic.json",
+      "registry": "structure",
+      "sha256": "75aa0a8b233796ebced31ab353979f827e62b8bc2d2bd744bcf22e0ed9f51bc3",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/pillager_outpost_swedish",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/pillager_outpost_swedish.json",
+      "registry": "structure",
+      "sha256": "64eb252d465034c85aaa01fffe3f716b473947f97fdb651f104fdcbe991b4e23",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/pillager_outpost_tudor",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/pillager_outpost_tudor.json",
+      "registry": "structure",
+      "sha256": "e23ed07fa22d5ea4fb16859ddcd49207c15b62728a6b3215cc94e78bac00942f",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/village_classic",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/village_classic.json",
+      "registry": "structure",
+      "sha256": "52a058aca88fd3e66699ff7ef15748f30241a597d8a0d249e5c69726b25a7d9e",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/village_iberian",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/village_iberian.json",
+      "registry": "structure",
+      "sha256": "2974cc0543b9e138f45f46839ef73b1571207f6145f62f03b5792a605de0513c",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/village_mediterranean",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/village_mediterranean.json",
+      "registry": "structure",
+      "sha256": "dbdb1b68596feee49e65a874935e2439e74aa5b26462e0edc35d3b752c6326bf",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/village_nilotic",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/village_nilotic.json",
+      "registry": "structure",
+      "sha256": "0bd9eaf63aeb30efb01bd42df8a81a7a27d1d03dca3cb8cb5057b12e1ddac471",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/village_piglin",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/village_piglin.json",
+      "registry": "structure",
+      "sha256": "12436ea52497c5be6a244e5bcedef3cdf7b8b82507f7fd7c98a1cc02a344c03b",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/village_rustic",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/village_rustic.json",
+      "registry": "structure",
+      "sha256": "5f2b44a959b379cc45734f74e50aef99101d9c95022f2cba7def39c5e477874f",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/village_swedish",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/village_swedish.json",
+      "registry": "structure",
+      "sha256": "a95560d0869870b86ea91f8510ecd5bf94cf80b7ce6ac835dcab11aa465307f3",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/village_tudor",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/village_tudor.json",
+      "registry": "structure",
+      "sha256": "d3ae49c1785ac758497b1dc109bcd5e38529a53da0cf0cd34b5463d533e5921b",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:exclusives/village_wandering_trader_camp",
+      "member": "data/towns_and_towers/worldgen/structure/exclusives/village_wandering_trader_camp.json",
+      "registry": "structure",
+      "sha256": "5d23bae96b63ec6d5d059e254e556a4afd61aadd522f0dff580c24011d4ddb50",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_badlands",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_badlands.json",
+      "registry": "structure",
+      "sha256": "a765dbd100812aff9390bb90d02281c70f1753046ac6511e1c910f32b260b4b4",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_beach",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_beach.json",
+      "registry": "structure",
+      "sha256": "8989d2562038bb906bd52eec1bd13e521bcd4f64e7d00e1dfbad903250f06d79",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_birch_forest",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_birch_forest.json",
+      "registry": "structure",
+      "sha256": "1d9a8268ceee044f6e854b33b1eb0350cf014f0fd7762db023f75be8e2857900",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_desert",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_desert.json",
+      "registry": "structure",
+      "sha256": "dc1c866d8e2a42c27e25ee256ac2a04266fc106680a082337416e07fbbfccb89",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_flower_forest",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_flower_forest.json",
+      "registry": "structure",
+      "sha256": "477111fdf41f0b4dd072e70cba69a7ae06ef67e8d2b2a4e3de7f4aff18e1eeaf",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_forest",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_forest.json",
+      "registry": "structure",
+      "sha256": "fa33ba32adc93c90271a546d134d2604953e5b62409e97989eac9637b3bc66d6",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_grove",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_grove.json",
+      "registry": "structure",
+      "sha256": "fefd17647b4bd21e8303a093e3e4090376bde6813d05011043f5403790eada6a",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_jungle",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_jungle.json",
+      "registry": "structure",
+      "sha256": "7735bcb3c46fbf53bdc2dde3d2ac1987af0ef31a22e57bbb23e1411723c1e41b",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_meadow",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_meadow.json",
+      "registry": "structure",
+      "sha256": "c64de3b12dd7861394f99bce16d6330dddd13f38b5467db969616e5443694416",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_mushroom_fields",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_mushroom_fields.json",
+      "registry": "structure",
+      "sha256": "63dffcae87b183254016fa4b6f53d1854154de6498bf7c09ef3a3544da66b9d9",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_ocean",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_ocean.json",
+      "registry": "structure",
+      "sha256": "aa5300bcd8b2661a8b0907f4f814e0d422f87472c24781110d0252b4b264a1e4",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_old_growth_taiga",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_old_growth_taiga.json",
+      "registry": "structure",
+      "sha256": "fe4defc55dd49f0a5fc75868c97b66aa2e55709573986ce847aafc45f22fc123",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_savanna",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_savanna.json",
+      "registry": "structure",
+      "sha256": "dc934e19382ec00a062505cdd61137612a1cb90a2074edc0bbc3929f89f1eb40",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_savanna_plateau",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_savanna_plateau.json",
+      "registry": "structure",
+      "sha256": "7fa79ab2a959bcbeabb7035b9fef043017af64aa74c8db0f6d9cd9e467c5add4",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_snowy_beach",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_snowy_beach.json",
+      "registry": "structure",
+      "sha256": "9e83a6982be5ba932a9b75c402d2417d9e60a772eec2b5970ec53dfdbfb5c40e",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_snowy_plains",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_snowy_plains.json",
+      "registry": "structure",
+      "sha256": "94294c1ee7ad8d59f1d3a0b48eb75a6953331ca3374055d505fe063205655269",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_snowy_slopes",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_snowy_slopes.json",
+      "registry": "structure",
+      "sha256": "043460ad049c6dd8485f4bf5977d3f5bd5c066f5f4f3517f2092402cd063ddfe",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_snowy_taiga",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_snowy_taiga.json",
+      "registry": "structure",
+      "sha256": "a2fd2887475c4324b43afb918223b6f1fe78cad6313fa29cae22f5877f08a75f",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_sparse_jungle",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_sparse_jungle.json",
+      "registry": "structure",
+      "sha256": "e0a52085a58d6d98a7350cae505ae8348934170fee82cb94fa34b5777e4c0afd",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_sunflower_plains",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_sunflower_plains.json",
+      "registry": "structure",
+      "sha256": "6203084d7850b76828b7470ca9b6c9f8177f5bbfc22f0b382864ac00aeaf3c34",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_swamp",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_swamp.json",
+      "registry": "structure",
+      "sha256": "c954618346515a1f4fe1d915f6494bcd65b9b809745b8ec9fd0f0290736efe25",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_taiga",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_taiga.json",
+      "registry": "structure",
+      "sha256": "3b25f5978ab718800f86a4b185b548a68d1a4bdb0150bb83aa8abc6e3e681857",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:pillager_outpost_wooded_badlands",
+      "member": "data/towns_and_towers/worldgen/structure/pillager_outpost_wooded_badlands.json",
+      "registry": "structure",
+      "sha256": "6766e05d82a6742691420b7434a50cc7deb74465e5b082a22b287bb2cfe48427",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_badlands",
+      "member": "data/towns_and_towers/worldgen/structure/village_badlands.json",
+      "registry": "structure",
+      "sha256": "f14ec18dca50279cc7559c454908ffbcda9e9eebe522815e514be7af7d25dd45",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_beach",
+      "member": "data/towns_and_towers/worldgen/structure/village_beach.json",
+      "registry": "structure",
+      "sha256": "a0e355282616ed2be07dfd8dc80846b9ef8d0c3d613964657153f502497f360c",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_birch_forest",
+      "member": "data/towns_and_towers/worldgen/structure/village_birch_forest.json",
+      "registry": "structure",
+      "sha256": "dc7aaae4cb03a590c7d1368e1c551beb4860f944973c03bcc9631856066e2c98",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_flower_forest",
+      "member": "data/towns_and_towers/worldgen/structure/village_flower_forest.json",
+      "registry": "structure",
+      "sha256": "f13292eb061d689f7ae5ab14528918f46bf269ea67b915ff0bbda9cc12dfbb7a",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_forest",
+      "member": "data/towns_and_towers/worldgen/structure/village_forest.json",
+      "registry": "structure",
+      "sha256": "44b51059579050c2da09dbcb841d92cb7b1121605b1197e0fbe0e0e57da06a83",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_grove",
+      "member": "data/towns_and_towers/worldgen/structure/village_grove.json",
+      "registry": "structure",
+      "sha256": "e8caca4b09f915a9a05bca28e0718b194edbbb916bb2e8fee4776a4cc4e8c049",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_jungle",
+      "member": "data/towns_and_towers/worldgen/structure/village_jungle.json",
+      "registry": "structure",
+      "sha256": "3a768ba4bf3732c5cbdc9de465cfff7ed051d3be57c461f1ceef0cb89164dc7b",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_meadow",
+      "member": "data/towns_and_towers/worldgen/structure/village_meadow.json",
+      "registry": "structure",
+      "sha256": "aae8df072fa9f6bedbcef09663bba50ed4f42feddb4b7e61f500abde93834007",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_mushroom_fields",
+      "member": "data/towns_and_towers/worldgen/structure/village_mushroom_fields.json",
+      "registry": "structure",
+      "sha256": "d457e02508b7f8860c5490bd02443c59a41699609af42693442dcfd57426f949",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_ocean",
+      "member": "data/towns_and_towers/worldgen/structure/village_ocean.json",
+      "registry": "structure",
+      "sha256": "3457b73beef05f332146042c577bb734076f762cb77a80f06a135c9a4bba25c9",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_old_growth_taiga",
+      "member": "data/towns_and_towers/worldgen/structure/village_old_growth_taiga.json",
+      "registry": "structure",
+      "sha256": "7358a6ec6277fa4266d9a421c5bcf1b7c230f487f61dfacdcd81f68b70218955",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_savanna_plateau",
+      "member": "data/towns_and_towers/worldgen/structure/village_savanna_plateau.json",
+      "registry": "structure",
+      "sha256": "da7ae9c7854aea86c7dd0ab2b3250cc064e529e0a30422d675022136d244e04b",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_snowy_slopes",
+      "member": "data/towns_and_towers/worldgen/structure/village_snowy_slopes.json",
+      "registry": "structure",
+      "sha256": "35bd1aeb1acd963b23f5510761c4aa5eaf82823454799395dfe2d8b86e65c85c",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_snowy_taiga",
+      "member": "data/towns_and_towers/worldgen/structure/village_snowy_taiga.json",
+      "registry": "structure",
+      "sha256": "a7720f934b385a5855feef517aee639d1c08d230b211c7c27f524c2f2b5edad0",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_sparse_jungle",
+      "member": "data/towns_and_towers/worldgen/structure/village_sparse_jungle.json",
+      "registry": "structure",
+      "sha256": "73f47040b478895f7118dba534854fae0642d7e14a66d1ed1e5822fc23924dae",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_sunflower_plains",
+      "member": "data/towns_and_towers/worldgen/structure/village_sunflower_plains.json",
+      "registry": "structure",
+      "sha256": "5385bbf3bb7c59c81914efb57dc7dbe932b90138cb44a383066ce925c5246430",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_swamp",
+      "member": "data/towns_and_towers/worldgen/structure/village_swamp.json",
+      "registry": "structure",
+      "sha256": "8e65003df8d8eb82fb6a16100aa4d77a01f88477ea4458421ade8273fb7c9a63",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:village_wooded_badlands",
+      "member": "data/towns_and_towers/worldgen/structure/village_wooded_badlands.json",
+      "registry": "structure",
+      "sha256": "924443f9dc5232779e1b09ebd7bcae798dc1719ea9f098785ae01fcfc4fd756c",
+      "zip": "towns-and-towers.zip"
+    },
+    {
+      "id": "towns_and_towers:wreckage_ocean",
+      "member": "data/towns_and_towers/worldgen/structure/wreckage_ocean.json",
+      "registry": "structure",
+      "sha256": "ac1975101dfcfd27c0d46e091701cb1814918da18405bd2690f54ba76ed68d92",
+      "zip": "towns-and-towers.zip"
+    }
+  ],
+  "game": "26.4.1",
+  "horizon": "0342a42",
+  "local_only": true,
+  "mod_id": "infinity_local_world_registrations",
+  "registration_counts": {
+    "biome": 4,
+    "structure": 94
+  },
+  "sha256": "01b69041de38eb2f3b61a6f68f9dfbcb5f6379aef4468425ba7a9a62d714c0aa",
+  "sources": {
+    "explorify": {
+      "overlays": [
+        "f15",
+        "f41",
+        "f121"
+      ],
+      "sha256": "cb0843ae978063a7778fd4e1c2df34979e651c950ef81c1a239aa51f387c8bde",
+      "version": "v1.6.6"
+    },
+    "nullscape": {
+      "overlays": [],
+      "sha256": "2b47a5abc5d662ca18129ff257dc8f7fa9bbd765af825925064d304bda185b0f",
+      "version": "2.0.1+26.4"
+    },
+    "structory": {
+      "overlays": [],
+      "sha256": "7a1b135c9a35a64fd42f1669b260adc63dd45a2f1dc6fda5d05cd3dede1e36a8",
+      "version": "1.3.18+26.4"
+    },
+    "structory-towers": {
+      "overlays": [],
+      "sha256": "685e8a570b25ffefb57bb7a8878349a6651aa7dd8714d70054b045a671ddba93",
+      "version": "1.0.20+26.4"
+    },
+    "towns-and-towers": {
+      "overlays": [],
+      "sha256": "84d50197a60bd3c286eba7f15c753d85a3fea57794a4b7eb4005578092079088",
+      "version": "26.3-datapack"
+    }
+  }
+}

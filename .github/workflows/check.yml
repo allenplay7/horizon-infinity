@@ -22,6 +22,7 @@ jobs:
         run: |
           python tools/discover-ports.py
           python tools/watch.py
+          python tools/watch-content.py
           python tools/check-updates.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -41,6 +42,7 @@ jobs:
           python -m unittest discover -s integrations/materials -v
           python -m unittest discover -s integrations/worldgen -v
           python -m unittest discover -s integrations/features -v
+          python -m unittest discover -s integrations/loot -v
           python tools/generate-dashboard.py
       - uses: actions/upload-artifact@v4
         with:

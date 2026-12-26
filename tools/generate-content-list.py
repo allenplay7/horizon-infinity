@@ -40,6 +40,6 @@ lines.extend(["## Test together", "",
     r"python tools/stage-content.py --stage .\trial --world .\trial\server\InfinityHarvest",
     r"python tools/stage-content.py --stage .\trial --world .\trial\server\InfinityHarvest --apply",
     "```", "",
-    "Set the server world name to InfinityHarvest. Check that the [desert integration](../integrations/worldgen/README.md) loads last. It reconciles seven biome tags shared by Towns and Towers and Regions Unexplored, while keeping the YUNG’s replacement for vanilla pyramids. The overlay is built locally. Without the world option, the installer omits the five world packs, the overlay and Regions Unexplored.", "",
+    "Set the server world name to InfinityHarvest. Check that the [desert integration](../integrations/worldgen/README.md) loads last. It reconciles seven biome tags shared by Towns and Towers and Regions Unexplored, while keeping the YUNG’s replacement for vanilla pyramids. The installer also separates two conflicting Regions recipes. [Crafting results](harvest-results.md#after-the-automation-update) Without the world option, the installer omits the five world packs, the overlay and Regions Unexplored.", "",
     "Use the same package list for reconnects. Replacing data packs or removing blocks from an existing world can damage a save. [Package scan](../database/content-catalog.json) · [World pins](../pack/world-packs.json)", ""])
 (ROOT / "docs/content.md").write_bytes("\n".join(lines).encode())

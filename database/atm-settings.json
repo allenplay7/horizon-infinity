@@ -1,5 +1,5 @@
 {
-  "coverage": 78,
+  "coverage": 80,
   "desert_pyramid_evidence": {
     "observations": {
       "explorify": {
@@ -1476,6 +1476,30 @@
       "status": "no-pack-override-observed",
       "versions": {
         "frontier": "0.1.11"
+      }
+    },
+    "rftoolsbase": {
+      "atm_project_slugs": [
+        "rftools-base"
+      ],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "note": "The port registers rftoolsbase-server.toml. The ATM client distribution has no matching RFTools config file, so keep the port default.",
+      "status": "no-pack-override-observed",
+      "versions": {
+        "automation": "0.2.34"
+      }
+    },
+    "rftoolsbuilder": {
+      "atm_project_slugs": [
+        "rftools-builder"
+      ],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "note": "No corresponding ATM override or registered configuration hook was found.",
+      "status": "no-pack-override-observed",
+      "versions": {
+        "automation": "0.2.39"
       }
     },
     "right_click_crops": {

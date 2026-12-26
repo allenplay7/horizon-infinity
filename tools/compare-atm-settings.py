@@ -20,6 +20,7 @@ LAYERS = (
     ("native", "native.lock.json", None),
     ("next", "next-trials.json", "candidates"),
     ("harvest", "harvest.json", "packages"),
+    ("automation", "automation.json", "packages"),
     ("content", "content.lock.json", None),
 )
 FILES = {
@@ -40,6 +41,8 @@ FILES = {
 NOTES = {
     "ae2_horizon": "Channel mode matches. The sampled power, tick rate and growth settings have no verified Horizon config fields.",
     "bigreactors": "The port has no registered config hook in this pin. Reactor and turbine controls are upstream configuration only. The port's compiled Fluidizer draw matches 25 per recipe tick.",
+    "rftoolsbase": "The port registers rftoolsbase-server.toml. The ATM client distribution has no matching RFTools config file, so keep the port default.",
+    "rftoolsbuilder": "No corresponding ATM override or registered configuration hook was found.",
     "dimstorage": "The Harvest native registers dimstorage-server.toml. No corresponding override was found in the ATM distribution.",
     "ench_desc": "ATM's two display settings are recorded. No equivalent configurable fields were verified for this Horizon pin.",
     "enderstorage": "The Harvest native registers enderstorage.cfg. No corresponding override was found in the ATM distribution.",

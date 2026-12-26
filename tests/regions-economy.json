@@ -1,0 +1,103 @@
+{
+  "profile_package_count": 96,
+  "server_package_count": 88,
+  "supported_active_recipes": 8779,
+  "skipped_recipes": {
+    "inactive-dependency": 6,
+    "unsupported-shape": 6,
+    "unsupported-type": 1158
+  },
+  "recipe_resource_conflicts": [],
+  "positive_conversion_cycles": [],
+  "scope": [
+    "The audit reads server-side declarative data. Loot, inventory automation and machine transactions require gameplay tests.",
+    "Input conflicts compare exact normalized shapes or shapeless slots within one recipe type. Multi-member tags stay symbolic.",
+    "Quantity cycles cover up to four single-material crafting or stonecutting conversions. Fueled recipes, custom types, mixed ingredients and component-changing outputs are outside the cycle model.",
+    "Material aliases and replacements are review prompts. A shared additive tag may intentionally accept several variants. Supplied static tag layers provide the membership view.",
+    "Results describe input conflicts and item-flow candidates for manual verification, without a gameplay exploit verdict."
+  ],
+  "before": [
+    {
+      "station": "crafting_shaped",
+      "recipes": [
+        {
+          "recipe": "minecraft:polished_blackstone",
+          "package": "minecraft",
+          "output": {
+            "item": "minecraft:polished_blackstone",
+            "count": 4
+          }
+        },
+        {
+          "recipe": "regions_unexplored:blackstone_cluster",
+          "package": "regions_unexplored",
+          "output": {
+            "item": "regions_unexplored:blackstone_cluster",
+            "count": 2
+          }
+        }
+      ]
+    },
+    {
+      "station": "crafting_shapeless",
+      "recipes": [
+        {
+          "recipe": "regions_unexplored:yellow_bioshroom_from_tall_yellow_bioshroom",
+          "package": "regions_unexplored",
+          "output": {
+            "item": "regions_unexplored:yellow_bioshroom",
+            "count": 2
+          }
+        },
+        {
+          "recipe": "regions_unexplored:yellow_dye_from_tall_yellow_bioshroom",
+          "package": "regions_unexplored",
+          "output": {
+            "item": "minecraft:yellow_dye",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ],
+  "after": [],
+  "live": {
+    "world": "InfinityHarvest",
+    "materials": "Supplied inputs on a multiplayer crafting table after reload",
+    "verified_grid_outputs": [
+      {
+        "grid": [
+          " B ",
+          "B B",
+          " B "
+        ],
+        "input": "minecraft:blackstone",
+        "count": 4,
+        "output": "regions_unexplored:blackstone_cluster",
+        "yield": 2
+      },
+      {
+        "grid": [
+          "BB",
+          "BB"
+        ],
+        "input": "minecraft:blackstone",
+        "count": 4,
+        "output": "minecraft:polished_blackstone",
+        "yield": 4
+      },
+      {
+        "input": "regions_unexplored:tall_yellow_bioshroom",
+        "count": 2,
+        "output": "minecraft:yellow_dye",
+        "yield": 2
+      },
+      {
+        "input": "regions_unexplored:tall_yellow_bioshroom",
+        "count": 1,
+        "output": "regions_unexplored:yellow_bioshroom",
+        "yield": 2
+      }
+    ]
+  }
+}

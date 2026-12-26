@@ -49,6 +49,17 @@ class FeatureOverlayTests(unittest.TestCase):
         self.assertNotIn("octave_count", revised[pre + "weighted.json"])
         self.assertAlmostEqual(revised[pre + "weighted.json"]["base_amplitude"], 0.955388882960065)
 
+    def test_generic_pool_scan_only_changes_overweight_worldgen_pools(self):
+        large = "data/example/worldgen/template_pool/large.json"
+        legal = "data/example/worldgen/template_pool/legal.json"
+        unrelated = "data/example/loot_table/template_pool/unrelated.json"
+        with ZipFile(io.BytesIO(), "w") as archive:
+            archive.writestr(large, '{"elements": [{"weight": 300}]}')
+            archive.writestr(legal, '{"elements": [{"weight": 150}]}')
+            archive.writestr(unrelated, '{"elements": [{"weight": 5000}]}')
+            revised = TOOL["repair_pools"](archive, {name: name for name in archive.namelist()})
+        self.assertEqual(revised, {large: {"elements": [{"weight": 150}, {"weight": 150}]}})
+
 
 if __name__ == "__main__":
     unittest.main()

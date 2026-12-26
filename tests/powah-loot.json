@@ -1,0 +1,32 @@
+{
+  "uraninite_ore": {
+    "normal": "Dropped 2 [Raw Uraninite] from loot table powah:blocks/uraninite_ore",
+    "silk_touch": "Dropped 1 [Uraninite Ore] from loot table powah:blocks/uraninite_ore",
+    "fortune_sample": "Dropped 2 [Raw Uraninite] from loot table powah:blocks/uraninite_ore"
+  },
+  "uraninite_ore_poor": {
+    "normal": "Dropped 1 [Raw Uraninite] from loot table powah:blocks/uraninite_ore_poor",
+    "silk_touch": "Dropped 1 [Uraninite Ore (Poor)] from loot table powah:blocks/uraninite_ore_poor",
+    "fortune_sample": "Dropped 4 [Raw Uraninite] from loot table powah:blocks/uraninite_ore_poor"
+  },
+  "uraninite_ore_dense": {
+    "normal": "Dropped 4 [Raw Uraninite] from loot table powah:blocks/uraninite_ore_dense",
+    "silk_touch": "Dropped 1 [Uraninite Ore (Dense)] from loot table powah:blocks/uraninite_ore_dense",
+    "fortune_sample": "Dropped 12 [Raw Uraninite] from loot table powah:blocks/uraninite_ore_dense"
+  },
+  "deepslate_uraninite_ore": {
+    "normal": "Dropped 2 [Raw Uraninite] from loot table powah:blocks/deepslate_uraninite_ore",
+    "silk_touch": "Dropped 1 [Deepslate Uraninite Ore] from loot table powah:blocks/deepslate_uraninite_ore",
+    "fortune_sample": "Dropped 4 [Raw Uraninite] from loot table powah:blocks/deepslate_uraninite_ore"
+  },
+  "deepslate_uraninite_ore_poor": {
+    "normal": "Dropped 1 [Raw Uraninite] from loot table powah:blocks/deepslate_uraninite_ore_poor",
+    "silk_touch": "Dropped 1 [Deepslate Uraninite Ore (Poor)] from loot table powah:blocks/deepslate_uraninite_ore_poor",
+    "fortune_sample": "Dropped 3 [Raw Uraninite] from loot table powah:blocks/deepslate_uraninite_ore_poor"
+  },
+  "deepslate_uraninite_ore_dense": {
+    "normal": "Dropped 4 [Raw Uraninite] from loot table powah:blocks/deepslate_uraninite_ore_dense",
+    "silk_touch": "Dropped 1 [Deepslate Uraninite Ore (Dense)] from loot table powah:blocks/deepslate_uraninite_ore_dense",
+    "fortune_sample": "Dropped 4 [Raw Uraninite] from loot table powah:blocks/deepslate_uraninite_ore_dense"
+  }
+}

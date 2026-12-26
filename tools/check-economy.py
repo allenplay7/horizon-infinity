@@ -367,8 +367,15 @@ def material_review(layers, additive, recipes):
     }
 
 
-def audit(archive_paths, source_root, vanilla, convention_path):
+def audit(archive_paths, source_root, vanilla, convention_path, regions=False):
     packages, documents = local_data(archive_paths, source_root, vanilla)
+    if regions:
+        patch = runpy.run_path(str(Path(__file__).resolve().parents[1] / "integrations/recipes/resolve-regions.py"))
+        pin = json.loads((patch["ROOT"] / "database/content-catalog.json").read_bytes())["packages"]["regions_unexplored"]
+        if packages.get("regions_unexplored", {}).get("archive_sha256") != pin["sha256"]:
+            raise ValueError("Missing verified Regions source")
+        documents = [(mod, name, patch["CHANGES"].get(name, row) if mod == "regions_unexplored" else row)
+                     for mod, name, row in documents]
     server_mods = {mod for mod, manifest in packages.items() if manifest["side"] != "client"}
     recipes, resource_conflicts, skipped = collect_recipes(documents, server_mods)
     layers, additive, uncertain = tagged_data(documents, static_convention_tags(convention_path), server_mods)
@@ -402,13 +409,14 @@ def main():
     parser.add_argument("--native-source", type=Path, help="Parent directory containing active native source projects")
     parser.add_argument("--vanilla", type=Path, help="Local Minecraft 26.4.1 Java archive")
     parser.add_argument("--horizon-tags", type=Path, help="Pinned Horizon source file crates/horizon-core/src/convention_tags.rs")
+    parser.add_argument("--regions-recipes", action="store_true", help="Model the two proposed Regions recipe overrides")
     args = parser.parse_args()
     if any(not directory.is_dir() for directory in args.mods) or args.native_source and not args.native_source.is_dir():
         parser.error("Each selected package directory must exist")
     archives = [path for directory in args.mods for path in sorted(directory.glob("*.hmod"))]
     if not archives:
         parser.error("At least one .hmod is required")
-    print(json.dumps(audit(archives, args.native_source, args.vanilla, args.horizon_tags), indent=2))
+    print(json.dumps(audit(archives, args.native_source, args.vanilla, args.horizon_tags, args.regions_recipes), indent=2))
 
 
 if __name__ == "__main__":

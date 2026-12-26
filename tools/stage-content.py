@@ -414,6 +414,8 @@ def stage(catalog_path, source, homes, cache, archives=None, *, offline=False, a
         if world is not None:
             world_tool["stage"](world, cache, True, verbose=False)
             overlay["write"](world / "datapacks/zz_infinity_deserts.zip", entries)
+            recipes = runpy.run_path(str(ROOT / "integrations/recipes/resolve-regions.py"))
+            recipes["write"](candidates["regions_unexplored"].path, world / "datapacks/zz_infinity_regions_recipes.zip")
         with tempfile.TemporaryDirectory(prefix="content-trial-", dir=source.parent) as folder:
             HARVEST["publish"](
                 source, Path(folder), [], {}, records,

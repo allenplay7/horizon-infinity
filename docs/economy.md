@@ -2,6 +2,10 @@
 
 `tools/check-economy.py` compares the server's packaged recipe and material-tag data. It deduplicates identical client and server archives by mod ID and hash, reads the active native source packages, and checks the supplied data without running Horizon or compiling mods.
 
+## Larger multiplayer trial
+
+The [96-package audit](../tests/regions-economy.json) covers the Automation trial, including the retained VastStar archive. It found two exact collisions. Both came from Regions Unexplored. Add `--regions-recipes` when running the command below to model the world overrides. The corrected scan found zero exact input conflicts and zero single-material conversion gains in up to four steps. We crafted all four outputs in the running world. The scan excludes 1,158 recipes with unsupported types, six unsupported shapes and six gated recipes. [Live results](harvest-results.md#after-the-automation-update)
+
 ## Run the audit
 
 Pass the two active archive directories and the parent folder containing only the native projects in the trial. Add your local Minecraft 26.4.1 Java archive and the pinned Horizon convention-tag source to include vanilla recipes and built-in material tags.

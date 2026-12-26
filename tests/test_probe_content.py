@@ -88,7 +88,7 @@ class HarvestProbe(unittest.TestCase):
     def test_restart_comparison_accepts_located_to_registered_without_loss(self):
         row = {"version": "1.0.0", "probe": ["structure", "mod:tower"], "status": "located"}
         prior = {"results": {"mod": row}}
-        current = {"results": {"mod": row | {"status": "registered_not_found_nearby"}}}
+        current = {"results": {"mod": row | {"probe":tuple(row["probe"]), "status": "registered_not_found_nearby"}}}
         self.assertEqual(PROBE["compare_reports"](prior, current), [])
         current["results"]["mod"]["status"] = "unregistered"
         self.assertEqual(PROBE["compare_reports"](prior, current), ["mod"])

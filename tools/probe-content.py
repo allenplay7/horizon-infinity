@@ -166,7 +166,8 @@ def load_json(path):
 
 def archive_scope(directory):
     catalog = load_json("database/content-catalog.json")["packages"]
-    pins = {key: pin for key, pin in catalog.items() if pin["status"] == "feasible"}
+    # Include retained pins from older worlds even if they are now excluded from new installs.
+    pins = dict(catalog)
     pins |= load_json("pack/field-trial.json")
     pins |= {key: pin for key, pin in load_json("pack/harvest.json")["packages"].items()
              if pin["kind"] == "content"}
@@ -293,7 +294,7 @@ def compare_reports(prior, current):
         key not in current["results"]
         or current["results"][key]["status"] not in positive
         or row["version"] != current["results"][key]["version"]
-        or row["probe"] != current["results"][key]["probe"]
+        or tuple(row["probe"] or ()) != tuple(current["results"][key]["probe"] or ())
     ))
 
 
