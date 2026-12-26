@@ -28,6 +28,7 @@ def stage(args):
     out = args.destination
     if out.exists() or out.is_symlink():
         raise FileExistsError(out)
+    expedition = OPTIONS["read_expedition"](Path(__file__).resolve().parents[1]) if OPTIONS["full_outlands"](args) else None
     cache = Path(os.getenv("INFINITY_CACHE", TOOLS.parent / ".cache"))
     world_worker = None
     structures = None
@@ -71,7 +72,10 @@ def stage(args):
             (mods / archive.name).hardlink_to(archive)
         else:
             shutil.copy(archive, mods)
-    (out / "horizon-mods.txt").write_text("".join(f"mod.{i}:true\n" for i in server))
+    enabled = list(server)
+    if expedition is not None:
+        enabled.append(OPTIONS["stage_expedition"](mods, expedition))
+    (out / "horizon-mods.txt").write_text("".join(f"mod.{i}:true\n" for i in enabled))
 
     configs = runpy.run_path(str(TOOLS / "generate-configs.py"))
     with tempfile.TemporaryDirectory() as temporary:
@@ -89,7 +93,7 @@ def stage(args):
         if args.small_structures:
             world_options["small_structures"] = True
         world_worker["prepare"](out, cache, server=True, **world_options)
-    print(len(server), "server packages staged")
+    print(len(enabled), "server packages staged")
     if world_worker is not None:
         print("Before first startup set the server world name to InfinityOutlandsPlus.")
 

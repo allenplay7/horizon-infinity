@@ -1,0 +1,112 @@
+import contextlib
+import io
+import json
+import runpy
+import tempfile
+import unittest
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parents[1] / "tools"
+CHECK = runpy.run_path(str(TOOLS / "check-expedition.py"))
+QUESTS = runpy.run_path(str(TOOLS / "quests.py"))
+
+
+class ExpeditionSaveTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.players = Path(temporary.name) / "private-world" / "players"
+        self.advancements = self.players / "advancements" / "private-player.json"
+        self.stats = self.players / "stats" / self.advancements.name
+        self.advancements.parent.mkdir(parents=True)
+        self.stats.parent.mkdir()
+        self.saved = {"DataVersion": 5141}
+
+    def record(self, identifier, done=True):
+        self.saved[identifier] = {"done": done, "criteria": {"matched": "saved"} if done else {}}
+
+    def write(self, path, data):
+        path.write_text(json.dumps(data), encoding="utf-8")
+
+    def write_stats(self, claims=None, path=None):
+        counters = {} if claims is None else {"lootr:looted": claims}
+        self.write(path or self.stats, {"DataVersion": 5141, "stats": {"minecraft:custom": counters}})
+
+    def cli(self, *flags):
+        stream = io.StringIO()
+        with contextlib.redirect_stdout(stream), contextlib.redirect_stderr(stream):
+            try:
+                result = CHECK["main"]([str(self.advancements), *flags])
+            except SystemExit as error:
+                result = error.code
+        output = stream.getvalue()
+        self.assertNotIn("private-world", output)
+        self.assertNotIn("private-player", output)
+        return result, output
+
+    def test_all_thirteen_base_goals_exclude_root(self):
+        base = [
+            goal for goal in QUESTS["goals"](QUESTS["load_catalog"]())
+            if goal.get("pack", "base") == "base" and goal.get("items")
+        ]
+        self.assertEqual(len(base), 13)
+        for goal in base:
+            self.record(QUESTS["advancement_id"](goal))
+        self.write(self.advancements, self.saved)
+        self.assertEqual(self.cli("--base-complete"), (0, "Base milestones complete: 13/13.\n"))
+        self.record("infinity_expedition:root")
+        self.record(QUESTS["advancement_id"](base[0]), done=False)
+        self.write(self.advancements, self.saved)
+        self.assertEqual(self.cli()[0], 0)
+        status, output = self.cli("--base-complete")
+        self.assertEqual(status, 1)
+        self.assertIn(base[0]["id"], output)
+
+    def test_lootr_milestones_match_at_every_boundary(self):
+        for claims in (0, 1, 9, 10, 24, 25, 49, 50, 99, 100, 101):
+            with self.subTest(claims=claims):
+                for threshold in (1, 10, 25, 50, 100):
+                    self.record(f"infinity_expedition_frontier:lootr_claim_{threshold}", claims >= threshold)
+                self.write(self.advancements, self.saved)
+                self.write_stats(claims or None)
+                self.assertEqual(self.cli("--lootr")[0], 0)
+
+    def test_lootr_detects_missing_and_premature_completion(self):
+        self.record("infinity_expedition_frontier:lootr_claim_1")
+        self.record("infinity_expedition_frontier:lootr_claim_50")
+        self.write(self.advancements, self.saved)
+        self.write_stats(10)
+        status, output = self.cli("--lootr")
+        self.assertEqual(status, 1)
+        self.assertIn("Lootr 10: incomplete (mismatch)", output)
+        self.assertIn("Lootr 50: complete (mismatch)", output)
+
+    def test_never_uses_another_players_statistics(self):
+        self.write(self.advancements, self.saved)
+        self.write_stats(100, path=self.stats.with_name("other-private-player.json"))
+        status, output = self.cli("--lootr")
+        self.assertEqual(status, 2)
+        self.assertIn("matching player statistics file", output)
+        self.assertNotIn("other-private-player", output)
+
+    def test_rejects_malformed_or_wrong_save_types(self):
+        for damaged in (
+            '{"DataVersion":5141,"stats":{}}',
+            '{"DataVersion":5141,"DataVersion":5141}',
+            '{"DataVersion":5141,"infinity_expedition:root":{"done":true,"criteria":{}}}',
+            '{"DataVersion":5141,"infinity_expedition:root":{"done":1,"criteria":{"x":"saved"}}}',
+            '{"DataVersion":5141,"infinity_expedition:root":{"done":true,"criteria":{"x":null}}}',
+        ):
+            self.advancements.write_text(damaged, encoding="utf-8")
+            self.assertEqual(self.cli()[0], 2)
+        self.write(self.advancements, self.saved)
+        for claims in (True, "10", -1):
+            self.write_stats(claims)
+            self.assertEqual(self.cli("--lootr")[0], 2)
+
+    def test_cli_suppresses_private_arguments_on_usage_errors(self):
+        self.assertEqual(self.cli("--private-player")[0], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

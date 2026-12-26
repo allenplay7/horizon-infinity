@@ -23,13 +23,13 @@ BUILD = runpy.run_path(str(TOOLS / "build-pack.py"))
 NATIVE = runpy.run_path(str(TOOLS / "stage-native.py"))
 CONFIG = runpy.run_path(str(TOOLS / "generate-configs.py"))
 AUDIT = runpy.run_path(str(TOOLS / "audit-native.py"))
-CONTENT = {
-    "infinity_core": "dist/infinity_core-0.1.0.hmod",
-    "infinity_expedition": "progression/build/infinity_expedition-0.1.0.hmod",
-    "infinity_expedition_core": "progression/build/infinity_expedition_core-0.1.0.hmod",
-    "infinity_expedition_frontier": "progression/build/infinity_expedition_frontier-0.1.0.hmod",
-    "infinity_expedition_mechanical": "progression/build/infinity_expedition_mechanical-0.1.0.hmod",
-    "infinity_materials": "integrations/materials/build/infinity_materials-0.1.0.hmod",
+CONTENT_DIRECTORIES = {
+    "infinity_core": "dist",
+    "infinity_expedition": "progression/build",
+    "infinity_expedition_core": "progression/build",
+    "infinity_expedition_frontier": "progression/build",
+    "infinity_expedition_mechanical": "progression/build",
+    "infinity_materials": "integrations/materials/build",
 }
 
 
@@ -89,9 +89,12 @@ def locked_wasm(archives):
 
 def content_packages():
     packages = {}
-    for mod_id, relative in CONTENT.items():
-        path = ROOT / relative
-        data = manifest(path, mod_id, "0.1.0")
+    pins = BUILD["read"]("pack/content.lock.json")
+    if pins.keys() != CONTENT_DIRECTORIES.keys():
+        raise ValueError("content package directories do not match the lock")
+    for mod_id, pin in pins.items():
+        path = ROOT / CONTENT_DIRECTORIES[mod_id] / pin["file"]
+        data = manifest(path, mod_id, pin["version"])
         with ZipFile(path) as archive:
             names = list(AUDIT["archive_members"](archive))
             if any(name.endswith((".rs", ".wasm", ".dll", ".exe")) for name in names):
@@ -101,6 +104,8 @@ def content_packages():
             if archive.testzip() is not None:
                 raise ValueError(f"corrupted archive {path.name}")
         digest = sha(path)
+        if digest != pin["sha256"]:
+            raise ValueError(f"locked checksum mismatch for {path.name}")
         sidecar = path.with_name(path.name + ".sha256")
         if sidecar.exists() and sidecar.read_text("ascii").split() != [digest, path.name]:
             raise ValueError(f"checksum mismatch for {path.name}")

@@ -56,14 +56,14 @@
   },
   "infinity_expedition_frontier": {
     "evidence": [
-      "Original progression/build/infinity_expedition_frontier-0.1.0.hmod manifest and advancement definitions."
+      "Original progression/build/infinity_expedition_frontier-0.1.1.hmod manifest and advancement definitions."
     ],
     "limitations": "The Foundry and Lootr expedition add-on ships Foundry and Lootr advancements. Criteria and rewards come from its advancement JSON. It provides no settings surface.",
     "migration": "Keep the same advancement IDs and dependencies with existing player progression. World advancement files are save data. There is no config to import.",
     "schema": 1,
     "scope": "advancement and reward data",
     "settings": [],
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "infinity_expedition_mechanical": {
     "evidence": [

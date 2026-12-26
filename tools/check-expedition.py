@@ -1,0 +1,128 @@
+"""Audit one saved Horizon Infinity Expedition player's milestones offline."""
+
+import argparse
+import json
+import runpy
+from pathlib import Path
+
+QUEST_TOOL = Path(__file__).with_name("quests.py")
+
+
+class AuditError(ValueError):
+    """A validation error whose public message contains no save data."""
+
+
+class PrivateParser(argparse.ArgumentParser):
+    def error(self, message):
+        super().error("Supply one advancement file and the optional audit flags.")
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise AuditError("A save file contains duplicate JSON keys.")
+        result[key] = value
+    return result
+
+
+def read_save(path, kind):
+    try:
+        data = json.loads(path.read_bytes(), object_pairs_hook=unique_object)
+    except AuditError:
+        raise
+    except (OSError, ValueError, RecursionError, OverflowError):
+        raise AuditError(f"Cannot read a valid {kind} JSON file.") from None
+    if (not isinstance(data, dict) or type(data.get("DataVersion")) is not int
+            or data["DataVersion"] < 0):
+        raise AuditError(f"Invalid {kind} save structure.")
+    return data
+
+
+def completed_advancements(path):
+    data = read_save(path, "advancement")
+    completed = set()
+    for identifier, record in data.items():
+        if identifier == "DataVersion":
+            continue
+        if (":" not in identifier or not isinstance(record, dict)
+                or type(record.get("done")) is not bool
+                or not isinstance(record.get("criteria"), dict)
+                or not all(isinstance(stamp, str) for stamp in record["criteria"].values())
+                or (record["done"] and not record["criteria"])):
+            raise AuditError("Invalid advancement record.")
+        if record["done"]:
+            completed.add(identifier)
+    return completed
+
+
+def lootr_claims(advancements):
+    folder = advancements.parent
+    if folder.name != "advancements" or folder.parent.name != "players":
+        raise AuditError("Lootr audit requires a file inside players/advancements.")
+    try:
+        players = folder.parent.resolve(strict=True)
+        stats = players / "stats" / advancements.name
+        resolved_advancements = advancements.resolve(strict=True)
+        resolved_stats = stats.resolve(strict=True)
+    except (OSError, RuntimeError, ValueError):
+        raise AuditError("Cannot locate the matching player statistics file.") from None
+    if resolved_advancements != players / "advancements" / advancements.name or resolved_stats != stats:
+        raise AuditError("Lootr audit requires matching local player files without redirects.")
+    data = read_save(stats, "statistics")
+    counters = data.get("stats")
+    if not isinstance(counters, dict) or not all(
+        isinstance(group, dict) and all(type(count) is int for count in group.values())
+        for group in counters.values()
+    ):
+        raise AuditError("Invalid statistic counters.")
+    claims = counters.get("minecraft:custom", {}).get("lootr:looted", 0)
+    if not 0 <= claims <= 2_147_483_647:
+        raise AuditError("Invalid Lootr claim count.")
+    return claims
+
+
+def audit(path, *, base_complete=False, lootr=False):
+    if path.suffix.lower() != ".json":
+        raise AuditError("Expected a player advancement JSON file.")
+    completed = completed_advancements(path)
+    quests = runpy.run_path(str(QUEST_TOOL))
+    catalog = quests["load_catalog"]()
+    goals = list(quests["goals"](catalog))
+    identify = quests["advancement_id"]
+    base = [goal for goal in goals if goal.get("pack", "base") == "base" and goal.get("items")]
+    missing = [goal["id"] for goal in base if identify(goal) not in completed]
+    lines = [f"Base milestones complete: {len(base) - len(missing)}/{len(base)}."]
+    valid = True
+    if base_complete and missing:
+        lines.append("Missing base milestones: " + ", ".join(missing) + ".")
+        valid = False
+    if lootr:
+        claims = lootr_claims(path)
+        lines.append(f"Saved Lootr claims: {claims}.")
+        for goal in (goal for goal in goals if "lootr_claims" in goal):
+            threshold = goal["lootr_claims"]
+            expected = claims >= threshold
+            actual = identify(goal) in completed
+            lines.append(f"Lootr {threshold}: {'complete' if actual else 'incomplete'}"
+                         f"{'' if expected == actual else ' (mismatch)'}.")
+            valid = valid and expected == actual
+    return valid, lines
+
+
+def main(argv=None):
+    parser = PrivateParser(description=__doc__)
+    parser.add_argument("advancement_file", type=Path)
+    parser.add_argument("--base-complete", action="store_true", help="Require all 13 base milestones")
+    parser.add_argument("--lootr", action="store_true", help="Compare Lootr milestones with the same player's saved claims")
+    options = parser.parse_args(argv)
+    try:
+        valid, lines = audit(options.advancement_file, base_complete=options.base_complete, lootr=options.lootr)
+    except AuditError as error:
+        parser.exit(2, f"Error: {error}\n")
+    print("\n".join(lines))
+    return 0 if valid else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

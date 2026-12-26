@@ -4,7 +4,7 @@ The largest trial now includes the [Frontier Beacon Core](../progression/endgame
 
 [Home](../README.md) · [Windows release](setup.md) · [Earlier multiplayer results](harvest-results.md) · [ATM10 settings](atm-settings.md)
 
-Use **Experimental 4** for the regular launcher install. This page is for testers building native code on Windows. Use a fresh world on Horizon Nightly `0342a42` for Minecraft 26.4.1.
+Use **[Outlands](setup.md)** for the regular launcher install. [Workshop checks](workshop-checks.md) cover Lootr, Frontier quests and texture warnings. This page is for testers building native code on Windows. Use a fresh world on Horizon Nightly `0342a42` for Minecraft 26.4.1.
 
 ## Certus Quartz
 

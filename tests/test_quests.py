@@ -55,13 +55,16 @@ class QuestTests(unittest.TestCase):
                     self.assertIsNone(package.testzip())
                     metadata = tomllib.loads(package.read("horizon-mod.toml").decode())
                     self.assertEqual(metadata["id"], mod)
+                    version = "0.1.1" if profile == "frontier" else "0.1.0"
+                    self.assertEqual(metadata["version"], version)
+                    self.assertEqual(archive.name, f"{mod}-{version}.hmod")
                     self.assertEqual(metadata["dependencies"], required)
                     if profile != "base":
                         self.assertEqual(required["infinity_expedition"], "=0.1.0")
                     expected = {
                         goal["id"]: goal
                         for goal in quests.goals(self.chapters)
-                        if goal.get("pack", "base") == profile and goal.get("items")
+                        if goal.get("pack", "base") == profile and (goal.get("items") or "lootr_claims" in goal)
                     }
                     paths = {"horizon-mod.toml"}
                     if profile == "base":
@@ -75,6 +78,25 @@ class QuestTests(unittest.TestCase):
                         paths.add(path)
                         document = json.loads(package.read(path))
                         self.assertEqual(document["parent"], quests.ROOT_ADVANCEMENT)
+                        if "lootr_claims" in goal:
+                            self.assertEqual(document["criteria"], {
+                                "personal_claims": {
+                                    "trigger": "minecraft:tick",
+                                    "conditions": {"player": {
+                                        "type": "minecraft:entity_properties",
+                                        "entity": "this",
+                                        "predicate": {"minecraft:type_specific/player": {
+                                            "stats": [{
+                                                "type": "minecraft:custom",
+                                                "stat": "lootr:looted",
+                                                "value": {"min": goal["lootr_claims"]},
+                                            }],
+                                        }},
+                                    }},
+                                },
+                            })
+                            self.assertNotIn("rewards", document)
+                            continue
                         criterion = document["criteria"]["collected_kit"]
                         self.assertEqual(criterion["trigger"], "minecraft:inventory_changed")
                         items = [predicate["items"] for predicate in criterion["conditions"]["items"]]
@@ -92,11 +114,20 @@ class QuestTests(unittest.TestCase):
         self.assertEqual(frontier["foundry_upgrade"]["items"], ["ironfurnaces:iron_furnace"])
         self.assertNotIn("items", frontier["shared_survey"])
         self.assertNotIn("xp", frontier["shared_survey"])
+        self.assertNotIn("lootr_claims", frontier["shared_survey"])
+        self.assertEqual(
+            sorted(goal["lootr_claims"] for goal in frontier.values() if "lootr_claims" in goal),
+            [1, 10, 25, 50, 100],
+        )
+        rendered = quests.render_log(self.chapters)
+        for count in (1, 10, 25, 50, 100):
+            self.assertIn(f'"advancement": "infinity_expedition_frontier:lootr_claim_{count}"', rendered)
+        self.assertNotIn('"advancement": "infinity_expedition_frontier:shared_survey"', rendered)
 
     def test_occultism_is_opt_in_and_browser_only(self):
         milestones = list(quests.goals(self.chapters))
         magic = next(goal for goal in milestones if goal["id"] == "arcane_network")
-        self.assertEqual(len(milestones), 34)
+        self.assertEqual(len(milestones), 39)
         self.assertEqual(magic["pack"], "occultism")
         self.assertNotIn("occultism", quests.MODS)
         self.assertNotIn("xp", magic)

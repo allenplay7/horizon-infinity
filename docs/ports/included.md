@@ -166,6 +166,6 @@ The optional native preview also loads six data packages. [Quest guide](../../pr
 - infinity_core-0.1.0.hmod
 - infinity_expedition-0.1.0.hmod
 - infinity_expedition_core-0.1.0.hmod
-- infinity_expedition_frontier-0.1.0.hmod
+- infinity_expedition_frontier-0.1.1.hmod
 - infinity_expedition_mechanical-0.1.0.hmod
 - infinity_materials-0.1.0.hmod

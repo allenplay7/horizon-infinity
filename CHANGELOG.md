@@ -1,5 +1,8 @@
 # Unreleased
 
+- Included [13 Expedition quests](docs/outlands.md#expedition-quests) in the full Outlands installer for clients and hosts.
+- Updated [Workshop Frontier](docs/workshop-checks.md) to track five personal loot milestones. Checked separate loot inventories after restart and sampled the six texture atlases flagged by the dedicated server.
+
 - [Moved the map clear of the compass](docs/outlands-hud.md), enabled remaining durability on multiplayer guests and verified hot camp loot after a restart. [ATM10 checks](docs/atm-settings.md#check-your-profile) now distinguish dedicated hosts from clients.
 
 - Verified [two ways to prevent friendly axe damage](docs/outlands-multiplayer.md#protect-teammates) and checked the settings after restarting the server.

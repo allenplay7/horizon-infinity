@@ -10,6 +10,10 @@ Horizon supports custom trigger dispatch in `crates/horizon-client/src/game/modd
 
 An offline check matched the nine files skipped in the dedicated server log to the nine files in the native archive and the extracted source. All five trigger IDs matched Lootr's dispatch code. A data-only replacement cannot observe the successful personal-menu event or reproduce the complete set of original criteria. Leave the original definitions and loader diagnostics in place.
 
+## Pack milestones
+
+[Frontier 0.1.1](../../progression/README.md) reads the saved `lootr:looted` custom statistic with a player predicate on `minecraft:tick`. The pack awards its own five XP-free advancements. It does not dispatch or register any custom triggers. Container type and another player’s private contents cannot be inferred from that statistic. [Workshop checks](../../docs/workshop-checks.md)
+
 ## Fix and acceptance checks
 
 Have Horizon expose mod-owned criterion trigger registration to the registry graph before validating advancement data. Register Lootr's five IDs through that API. Preserve identifier validation and the rejection of unknown IDs, including invalid vanilla triggers. Add a loader regression test that accepts a registered custom trigger and continues rejecting an undeclared custom trigger, then fires the accepted trigger through the SDK and checks the player's actual advancement progress. The existing dispatcher tests supply advancement definitions directly and bypass registry admission.

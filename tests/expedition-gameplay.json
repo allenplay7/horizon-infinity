@@ -1,0 +1,135 @@
+{
+  "minecraft": "26.4.1",
+  "horizon": "0342a42",
+  "platform": "Windows",
+  "method": "Disposable worlds, seeded items and containers, no advancement grants. Quest rewards and persistence, not Survival acquisition.",
+  "outlands": {
+    "clientArchives": 67,
+    "serverArchives": 52,
+    "worldZips": 9,
+    "viewer": "Stock JEI",
+    "baseSha256": "00697f6bada3bd4e5893d43c210e5ccddb362a462fd69c1ff1b1ef6495fd9b8e",
+    "goals": {
+      "camp_kit": 5,
+      "conductors": 8,
+      "workshop": 8,
+      "local_power": 12,
+      "storage_kit": 15,
+      "pattern_workshop": 18,
+      "field_trial": 8,
+      "enchanting_basics": 12,
+      "nether_samples": 15,
+      "end_expedition": 25,
+      "dark_archive": 15,
+      "bulk_grid": 25,
+      "engineering_stock": 30
+    },
+    "results": {
+      "solo": {
+        "completed": 13,
+        "xpBefore": 0,
+        "xpAfter": 196,
+        "xpAfterReopen": 196,
+        "completedAfterReopen": 13
+      },
+      "dedicated": {
+        "completed": 13,
+        "xpBefore": 0,
+        "xpAfter": 196,
+        "xpAfterReopen": 196,
+        "completedAfterReopen": 13
+      }
+    },
+    "dedicatedCampKitXp": [
+      0,
+      5,
+      5
+    ],
+    "xpAfterTorchReplacement": 196
+  },
+  "workshop": {
+    "clientArchives": 115,
+    "serverArchives": 104,
+    "worldZips": 13,
+    "frontierSha256": "ac469bb35e73e6008514ad5a842d767e034e88e48561ed651378ba5da42508e8",
+    "players": [
+      {
+        "savedClaims": 100,
+        "completed": [
+          1,
+          10,
+          25,
+          50,
+          100
+        ]
+      },
+      {
+        "savedClaims": 1,
+        "completed": [
+          1
+        ]
+      }
+    ],
+    "savedClaimThresholdsAtUpgrade": [
+      1,
+      10
+    ],
+    "thresholdChecks": [
+      [
+        24,
+        25
+      ],
+      [
+        49,
+        50
+      ],
+      [
+        99,
+        100
+      ]
+    ],
+    "originalLootrAdvancementsRejected": 9,
+    "container": {
+      "guests": "Sequential non-operator visits",
+      "ownersAfterRestart": 2,
+      "gunpowder": [
+        {
+          "player": [
+            63,
+            64,
+            64
+          ],
+          "privateSlot": [
+            8,
+            7,
+            7
+          ]
+        },
+        {
+          "player": [
+            0,
+            4,
+            4
+          ],
+          "privateSlot": [
+            4,
+            0,
+            0
+          ]
+        }
+      ],
+      "columns": [
+        "before",
+        "after",
+        "reopened after restart"
+      ],
+      "hopperItemsObserved": 0
+    },
+    "atlas": {
+      "sourceCRCsMatched": 56,
+      "serverSkipped": 6,
+      "clientSkipped": 0,
+      "visualSample": "docs/images/workshop-layers.png"
+    }
+  }
+}

@@ -36,7 +36,14 @@ class Publication(unittest.TestCase):
         files = [p for p in files if p.name in {v['file'] for v in base.values()}]
         self.assertCountEqual((p.name for p in files), (v['file'] for v in base.values()))
         self.assertEqual(len(files),6)
-        hashes=[v['sha256'] for v in load('pack/pack.lock.json').values()]+[hashlib.sha256(p.read_bytes()).hexdigest() for p in files]
+        self.assertEqual({p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
+                         {v['file']: v['sha256'] for v in base.values()})
+        # Preserve the exact Frontier archive exercised by the original three-project run.
+        frontier = base['infinity_expedition_frontier']
+        original = root/'progression/build/infinity_expedition_frontier-0.1.0.hmod'
+        self.assertEqual(hashlib.sha256(original.read_bytes()).hexdigest(), report['packages'][original.name])
+        historical = [original if p.name == frontier['file'] else p for p in files]
+        hashes=[v['sha256'] for v in load('pack/pack.lock.json').values()]+[hashlib.sha256(p.read_bytes()).hexdigest() for p in historical]
         self.assertCountEqual(report['packages'].values(),hashes)
         self.assertIn('2 claims',report['loot']['afterRestart'])
         self.assertIn('ironfurnaces:silver_furnace',report['silver'])

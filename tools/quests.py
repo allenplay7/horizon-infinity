@@ -32,6 +32,8 @@ MODS = {
 }
 ROOT_ADVANCEMENT = MODS["base"][0] + ":root"
 VERSION = "0.1.0"
+FRONTIER_VERSION = "0.1.1"
+LOOTR_THRESHOLDS = (1, 10, 25, 50, 100)
 BROWSER_ONLY_PROFILES = {"occultism"}
 
 
@@ -41,6 +43,10 @@ def goals(chapters):
 
 def advancement_id(goal):
     return MODS[goal.get("pack", "base")][0] + ":" + goal["id"]
+
+
+def addon_version(profile):
+    return FRONTIER_VERSION if profile == "frontier" else VERSION
 
 
 def load_catalog():
@@ -56,7 +62,12 @@ def load_catalog():
         if profile not in MODS and profile not in BROWSER_ONLY_PROFILES:
             raise ValueError(f"Unknown profile on {identifier}")
         items = goal.get("items", [])
-        if items:
+        if "lootr_claims" in goal:
+            claims = goal["lootr_claims"]
+            if (profile != "frontier" or type(claims) is not int or claims not in LOOTR_THRESHOLDS
+                    or any(key in goal for key in ("items", "xp", "gate"))):
+                raise ValueError(f"Invalid Lootr claim goal {identifier}")
+        elif items:
             if profile in BROWSER_ONLY_PROFILES:
                 raise ValueError(f"Browser-only profile cannot award an advancement on {identifier}")
             if goal.get("gate") or not 1 <= goal.get("xp", 0) <= 50:
@@ -95,6 +106,30 @@ def build_advancements(chapters):
     documents = {ROOT_ADVANCEMENT: root}
     for chapter in chapters:
         for goal in chapter["goals"]:
+            if "lootr_claims" in goal:
+                documents[advancement_id(goal)] = {
+                    "parent": ROOT_ADVANCEMENT,
+                    "display": display("minecraft:chest", goal["title"], goal["text"]),
+                    "criteria": {
+                        "personal_claims": {
+                            "trigger": "minecraft:tick",
+                            "conditions": {
+                                "player": {
+                                    "type": "minecraft:entity_properties",
+                                    "entity": "this",
+                                    "predicate": {"minecraft:type_specific/player": {
+                                        "stats": [{
+                                            "type": "minecraft:custom",
+                                            "stat": "lootr:looted",
+                                            "value": {"min": goal["lootr_claims"]},
+                                        }],
+                                    }},
+                                },
+                            },
+                        },
+                    },
+                }
+                continue
             if not goal.get("items"):
                 continue
             items = goal["items"]
@@ -118,7 +153,7 @@ def manifest(profile):
     lines = [
         f'id = "{mod_id}"',
         f'name = "{name}"',
-        f'version = "{VERSION}"',
+        f'version = "{addon_version(profile)}"',
         'description = "Original advancements for Horizon Infinity."',
         'authors = ["Horizon Infinity contributors"]',
         'api = "0.2"',
@@ -136,7 +171,7 @@ def build_addons(chapters, destination):
     documents = build_advancements(chapters)
     archives = []
     for profile, (mod_id, _, _) in MODS.items():
-        archive = destination / f"{mod_id}-{VERSION}.hmod"
+        archive = destination / f"{mod_id}-{addon_version(profile)}.hmod"
         entries = {"horizon-mod.toml": manifest(profile)}
         for identifier, document in documents.items():
             namespace, key = identifier.split(":")
@@ -156,7 +191,7 @@ def build_addons(chapters, destination):
 def render_log(chapters):
     manifest_data = {"chapters": chapters}
     for goal in goals(chapters):
-        if goal.get("items"):
+        if goal.get("items") or "lootr_claims" in goal:
             goal["advancement"] = advancement_id(goal)
     payload = json.dumps(manifest_data, ensure_ascii=False).replace("<", "\\u003c")
     return (PROGRESSION / "log.html").read_text("utf-8").replace("<!-- QUEST_DATA -->", payload)

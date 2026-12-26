@@ -8,7 +8,10 @@ import runpy
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
+OPTIONS = runpy.run_path(str(Path(__file__).with_name("outlands-options.py")))
 COMPANION = "infinity_local_world_registrations"
+EXPEDITION = OPTIONS["EXPEDITION_ID"]
+EXPEDITION_FILE = OPTIONS["EXPEDITION_FILE"]
 SMALL_STRUCTURES = "supplement-small-structures.zip"
 EXTRAS_RECEIPT = ".infinity-client-extras.json"
 
@@ -165,9 +168,16 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
     else:
         # Do not parse unverified packs to reconstruct the companion.
         archives[companion] = None
-    errors.extend(audit_files(profile / "horizon-mods", archives, ".hmod"))
+    mods = profile / "horizon-mods"
     lines = (profile / "horizon-mods.txt").read_text(encoding="utf-8-sig").splitlines()
-    errors.extend(audit_flags(lines, set(pins) | {COMPANION}))
+    enabled = set(pins) | {COMPANION}
+    expedition_path = mods / EXPEDITION_FILE
+    expedition_flag = any(line.partition(":")[0].strip() == f"mod.{EXPEDITION}" for line in lines)
+    if require_defaults or expedition_path.exists() or expedition_path.is_symlink() or expedition_flag:
+        archives[EXPEDITION_FILE] = OPTIONS["EXPEDITION_SHA256"]
+        enabled.add(EXPEDITION)
+    errors.extend(audit_files(mods, archives, ".hmod"))
+    errors.extend(audit_flags(lines, enabled))
     # Reject untracked extra flags, including a disabled or malformed entry.
     extra_flags = {key: [] for key in extras_pins}
     for line in lines:
@@ -212,7 +222,7 @@ def main():
     parser.add_argument("--world", default="InfinityOutlandsPlus")
     parser.add_argument("--native-jei", action="store_true", help="Expect the reversible native viewer layout")
     parser.add_argument("--small-structures", action="store_true", help="Require the complete nine-ZIP layout")
-    parser.add_argument("--defaults", action="store_true", help="Require nine world ZIPs and all three extras on clients")
+    parser.add_argument("--defaults", action="store_true", help="Require nine world ZIPs, base Expedition, and all three extras on clients")
     parser.add_argument("--hud", action="store_true",
                         help="Compare client HUD choices with fresh defaults, including intentional customizations")
     logs = parser.add_mutually_exclusive_group()
@@ -232,6 +242,8 @@ def main():
         print("Stock viewer parked. Use outlands-viewer.py --check for the native build receipt.")
     zip_count = 9 if has_small_structures(args.profile, args.server, args.world) else 8
     print(f"{len(expected(args.server)) - int(args.native_jei)} registry packages, companion, enabled settings and {zip_count} world ZIPs match.")
+    if (args.profile / "horizon-mods" / EXPEDITION_FILE).is_file():
+        print("Base Infinity Expedition matches.")
     extras = tracked_extras(args.profile, args.server, read("pack/client-extras.json")["packages"])
     if extras:
         print(f"{len(extras)} tracked client extras match.")

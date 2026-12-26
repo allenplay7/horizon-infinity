@@ -18,10 +18,10 @@
     "version": "0.1.0"
   },
   "infinity_expedition_frontier": {
-    "file": "infinity_expedition_frontier-0.1.0.hmod",
+    "file": "infinity_expedition_frontier-0.1.1.hmod",
     "kind": "content",
-    "sha256": "9d31fa11eee9d5c4e143c57893807f21c81fe8b808254f63512cc9f181f53e4f",
-    "version": "0.1.0"
+    "sha256": "ac469bb35e73e6008514ad5a842d767e034e88e48561ed651378ba5da42508e8",
+    "version": "0.1.1"
   },
   "infinity_expedition_mechanical": {
     "file": "infinity_expedition_mechanical-0.1.0.hmod",

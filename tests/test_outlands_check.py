@@ -234,8 +234,11 @@ class InstalledOutlandsTests(unittest.TestCase):
             for server in (False, True):
                 packs = (home if server else home / "saves") / "InfinityOutlandsPlus/datapacks"
                 packs.mkdir(parents=True)
+                (home / "horizon-mods").mkdir(exist_ok=True)
                 errors = TOOL["check"](home, server=server, require_defaults=True)
                 self.assertIn("Missing " + TOOL["SMALL_STRUCTURES"], errors)
+                self.assertIn("Missing " + TOOL["EXPEDITION_FILE"], errors)
+                self.assertIn("Disabled or missing setting infinity_expedition", errors)
                 self.assertEqual(sum(e.startswith("Missing default client extra") for e in errors),
                                  0 if server else 3)
 
@@ -301,8 +304,21 @@ class InstalledOutlandsTests(unittest.TestCase):
             }):
                 check = lambda **kw: TOOL["check"](home, native_jei=True, **kw)
                 self.assertEqual(check(), ["test world ZIPs omitted"])
-                self.assertEqual(check(require_defaults=True), ["test world ZIPs omitted"])
+                self.assertEqual(check(require_defaults=True), [
+                    "test world ZIPs omitted", "Missing " + TOOL["EXPEDITION_FILE"],
+                    "Disabled or missing setting infinity_expedition",
+                ])
                 self.assertEqual(check(small_structures=True), ["test world ZIPs omitted"])
+                expedition = hmods / TOOL["EXPEDITION_FILE"]
+                expedition.write_bytes(TOOL["OPTIONS"]["read_expedition"](TOOL["ROOT"]))
+                flags.write_text(plain + extra_flags)
+                self.assertIn("Disabled or missing setting infinity_expedition", check())
+                flags.write_text(plain + extra_flags + "mod.infinity_expedition:true\n")
+                self.assertEqual(check(require_defaults=True), ["test world ZIPs omitted"])
+                expedition.write_bytes(b"changed")
+                self.assertIn(f"Different SHA-256 for {expedition.name}", check())
+                expedition.unlink()
+                self.assertIn(f"Missing {expedition.name}", check())
                 flags.write_text(plain + extra_flags + "mod.fps_overlay:false\n")
                 self.assertIn("Expected exactly one enabled client extra setting fps_overlay", check())
                 flags.write_text(plain + extra_flags)

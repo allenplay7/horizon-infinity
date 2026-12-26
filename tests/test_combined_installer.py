@@ -27,6 +27,10 @@ class CombinedProfilesTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         self.quest = FUNCTIONS["QUEST"]
+        self.frontier = FUNCTIONS["FRONTIER"]
+        self.frontier_pin = FUNCTIONS["read"]("pack/content.lock.json")[self.frontier]
+        self.frontier_archive = ROOT / "progression/build" / self.frontier_pin["file"]
+        self.historical_pin = FUNCTIONS["read"]("tests/combined-trial.json")["profiles"]["server"]["mods"][self.frontier]
         self.reference = {"profiles": {}}
         self.expected = {}
         for side, label in (("server", "server"), ("client", "guest")):
@@ -37,10 +41,15 @@ class CombinedProfilesTests(unittest.TestCase):
             quest = dummy_package(mods, "quest.hmod", self.quest, "0.1.0")
             self.reference["profiles"][label] = {"mods": {
                 "base": base, "vaststar": {"version": "1", "sha256": "excluded"},
+                self.frontier: self.historical_pin.copy(),
             }}
-            self.expected[side] = {"base": base, self.quest: quest}
+            (mods / self.frontier_archive.name).write_bytes(self.frontier_archive.read_bytes())
+            self.expected[side] = {"base": base, self.quest: quest, self.frontier: {
+                field: self.frontier_pin[field] for field in ("version", "sha256")
+            }}
             (home / "horizon-mods.txt").write_text(
-                f"# test fixture\nmod.base:true\nmod.{self.quest}:true\n", encoding="utf-8"
+                f"# test fixture\nmod.base:true\nmod.{self.quest}:true\nmod.{self.frontier}:true\n",
+                encoding="utf-8",
             )
         digest = patch.dict(GLOBALS, {"QUEST_HASH": quest["sha256"]})
         digest.start()
@@ -51,7 +60,21 @@ class CombinedProfilesTests(unittest.TestCase):
 
     def test_reviewed_profiles_include_only_enabled_pinned_packages(self):
         self.assertEqual(self.verify(), self.expected)
-        self.assertIn("vaststar", self.reference["profiles"]["server"]["mods"])
+        for label in ("server", "guest"):
+            self.assertIn("vaststar", self.reference["profiles"][label]["mods"])
+            self.assertEqual(self.reference["profiles"][label]["mods"][self.frontier], self.historical_pin)
+
+    def test_old_frontier_and_current_version_with_wrong_hash_are_rejected(self):
+        path = self.root / "client/horizon-mods" / self.frontier_archive.name
+        historical = ROOT / "progression/build" / f'{self.frontier}-{self.historical_pin["version"]}.hmod'
+        for archive, payload in (
+            (historical.name, historical.read_bytes()),
+            (path.name, self.frontier_archive.read_bytes() + b"changed bytes"),
+        ):
+            with self.subTest(archive=archive):
+                path.write_bytes(payload)
+                with self.assertRaisesRegex(ValueError, f"Unexpected client package set.*{self.frontier}"):
+                    self.verify()
 
     def test_disabled_or_missing_package_flag_fails(self):
         flags = self.root / "client/horizon-mods.txt"

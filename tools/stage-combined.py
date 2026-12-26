@@ -18,6 +18,7 @@ FEATURE_ZIP = "zzz_infinity_features.zip"
 # Reviewed append-only Certus fix on the feature ZIP from combined-trial.json.
 WORKSHOP_FEATURE_SHA256 = "3d4d527c47cefb67bb52a36a6c2305de9f5ff3da478de8d35f2b0db7c2f7bb8f"
 QUEST = "infinity_expedition_harvest"
+FRONTIER = "infinity_expedition_frontier"
 MATERIAL = "infinity_workshop"
 MATERIAL_HASH = "d1b0b1c72453eb474284368335dde572a45e4710097eab6abbf2b52c5e70e37e"
 QUEST_HASH = "e717cd78c2a6f42e6930bf9f1f7b9a89bded2cc8ac14fc459ccaf4027ec2be1f"
@@ -108,6 +109,9 @@ def archives(folder, cache, local, *, workshop=False, foundry_jei=False, outland
 
 def verify_profiles(root, reference, *, workshop=False, foundry_jei=False, outlands=None):
     expected = reference["profiles"]
+    # The combined trial is historical. Frontier is maintained in the active content lock.
+    frontier = read("pack/content.lock.json")[FRONTIER]
+    frontier_identity = {field: frontier[field] for field in ("version", "sha256")}
     profiles = {}
     harvest = tool("stage-harvest")
     for side, label in (("server", "server"), ("client", "guest")):
@@ -122,6 +126,8 @@ def verify_profiles(root, reference, *, workshop=False, foundry_jei=False, outla
                 raise ValueError(f"Duplicate or disabled {side} package: {key}")
             actual[key] = {"version": manifest["version"], "sha256": digest(path)}
         wanted = dict(expected[label]["mods"])
+        if FRONTIER not in wanted:
+            raise ValueError(f"Missing {side} Frontier entry in combined trial reference")
         del wanted["vaststar"]
         wanted[QUEST] = {"version": "0.1.0", "sha256": QUEST_HASH}
         if workshop:
@@ -133,6 +139,7 @@ def verify_profiles(root, reference, *, workshop=False, foundry_jei=False, outla
         if outlands:
             for key, pin in outlands_for_side(outlands, side).items():
                 wanted[key] = {field: pin[field] for field in ("version", "sha256")}
+        wanted[FRONTIER] = frontier_identity
         if wanted != actual:
             diff = sorted(k for k in wanted.keys() | actual.keys() if wanted.get(k) != actual.get(k))
             raise ValueError(f"Unexpected {side} package set: {diff}")

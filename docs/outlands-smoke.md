@@ -2,6 +2,8 @@
 
 [Install](setup.md) · [Choose a viewer](outlands-viewer.md) · [Per-mod gameplay checks](outlands-checks.md) · [Results](../tests/outlands-viewer-smoke.json)
 
+The viewer comparison below predates the default quest add-on. [Expedition results](outlands.md#expedition-quests) cover the updated stock setup.
+
 **Stock JEI can disappear on reopen.** The native viewer passed this comparison. It requires a trusted Windows build. For stock users, try restarting the game or using the built-in recipe book.
 
 | Full install | New world | Same save after restart |

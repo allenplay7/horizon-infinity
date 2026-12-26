@@ -51,6 +51,11 @@
     {"title":"Exploration and dimensions","goals":[
       {"id":"nether_samples","title":"Nether samples","text":"Return from the Nether with quartz and a blaze rod. Record the portal coordinates before your next trip.","items":["minecraft:quartz","minecraft:blaze_rod"],"xp":15},
       {"id":"shared_survey","title":"Shared survey","text":"With a second player, locate an unopened Lootr container in a structure. Have each player open the same container and take an item. Save and return to check that each player's claimed slot stays empty.","pack":"frontier"},
+      {"id":"lootr_claim_1","title":"First personal claim","text":"Open your first unclaimed Lootr container and receive a personal inventory.","pack":"frontier","lootr_claims":1},
+      {"id":"lootr_claim_10","title":"Ten personal claims","text":"Reach ten personal Lootr claims.","pack":"frontier","lootr_claims":10},
+      {"id":"lootr_claim_25","title":"Twenty-five personal claims","text":"Reach twenty-five personal Lootr claims.","pack":"frontier","lootr_claims":25},
+      {"id":"lootr_claim_50","title":"Fifty personal claims","text":"Reach fifty personal Lootr claims.","pack":"frontier","lootr_claims":50},
+      {"id":"lootr_claim_100","title":"One hundred personal claims","text":"Reach one hundred personal Lootr claims.","pack":"frontier","lootr_claims":100},
       {"id":"end_expedition","title":"End expedition","text":"Collect dragon's breath during the fight and bring a shulker shell back from an End city.","items":["minecraft:dragon_breath","minecraft:shulker_shell"],"xp":25},
       {"id":"dark_archive","title":"Dark archive","text":"Recover echo shards from an Ancient City. Save four for the Infinity Core.","items":["minecraft:echo_shard"],"xp":15}
     ]},

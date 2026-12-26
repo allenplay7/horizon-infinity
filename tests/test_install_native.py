@@ -52,6 +52,22 @@ class NativeInstallTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
 
+    def test_content_manifest_and_checksum_follow_lock(self):
+        mod_id = "infinity_expedition_frontier"
+        archive_path = self.root / f"{mod_id}-0.1.1.hmod"
+        with ZipFile(archive_path, "w") as archive:
+            archive.writestr("horizon-mod.toml", f'id = "{mod_id}"\n'
+                             'version = "0.1.1"\napi = "0.2"\nside = "both"\n')
+        pin = {"file": archive_path.name, "version": "0.1.1",
+               "sha256": hashlib.sha256(archive_path.read_bytes()).hexdigest()}
+        with patch.dict(api, {"ROOT": self.root, "CONTENT_DIRECTORIES": {mod_id: "."}}), patch.dict(
+            api["BUILD"], {"read": lambda _path: {mod_id: pin}}
+        ):
+            self.assertEqual(api["content_packages"]()[mod_id][2], pin["sha256"])
+            pin["sha256"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "locked checksum mismatch"):
+                api["content_packages"]()
+
     def test_trust_required_before_launcher_access(self):
         launcher = LauncherDouble(self.root)
         with self.assertRaisesRegex(ValueError, "--trust-native-code"):

@@ -10,6 +10,10 @@ The [fresh install and reopen check](outlands-smoke.md) catches stopped mods eve
 
 The [fresh installer](setup.md) also includes [FPS Overlay, Particle Rain and Smooth Swapping](client-extras.md). See the [two-player results](outlands-multiplayer.md) for storage, claim access, combat and performance.
 
+## Quest rewards
+
+[All 13 base Expedition quests](outlands.md#expedition-quests) passed with supplied items on the full nine-ZIP client and server. Both saved players kept all 196 XP.
+
 ## World generation
 
 [Visits, loot, inhabitants and End portals](world-checks.md) cover the nine-ZIP setup. [Map recovery](map-recovery.md) covers an observed failure when reopening a heavily explored world.

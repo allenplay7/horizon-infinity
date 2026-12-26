@@ -246,6 +246,14 @@ class ATMStructureTests(unittest.TestCase):
             globals_patch.update(root=root, instance_cli=cli)
         with patch.dict(module[entry].__globals__, globals_patch), patch.dict("os.environ", env):
             module[entry](module["parse_args"](command))
+        expedition = output / "horizon-mods/infinity_expedition-0.1.0.hmod"
+        flags = (output / "horizon-mods.txt").read_text(encoding="utf-8").splitlines()
+        if full and not bare:
+            self.assertEqual(hashlib.sha256(expedition.read_bytes()).hexdigest(), module["OPTIONS"]["EXPEDITION_SHA256"])
+            self.assertEqual(flags.count("mod.infinity_expedition:true"), 1)
+        else:
+            self.assertFalse(expedition.exists())
+            self.assertNotIn("mod.infinity_expedition:true", flags)
         options = {"server": True} if module is SERVER else {}
         if bare:
             verify.assert_not_called()
@@ -263,6 +271,27 @@ class ATMStructureTests(unittest.TestCase):
             extras_verify.assert_not_called()
             extras_stage.assert_not_called()
         build.assert_called_once_with(outlands=True)
+
+    def test_expedition_pin_failure_precedes_client_and_server_staging(self):
+        for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
+            with tempfile.TemporaryDirectory() as temporary:
+                home = Path(temporary)
+                local_pin = home / "progression/build/infinity_expedition-0.1.0.hmod"
+                local_pin.parent.mkdir(parents=True)
+                local_pin.write_bytes(b"wrong")
+                real_read = module["OPTIONS"]["read_expedition"]
+                readonly = Mock(side_effect=lambda _: real_read(home))
+                launcher = Mock()
+                loader = Mock()
+                destination = home / "not-created"
+                with patch.dict(module["OPTIONS"], {"read_expedition": readonly}), patch.dict(
+                    module[entry].__globals__, {"runpy": SimpleNamespace(run_path=loader), "instance_cli": launcher},
+                ):
+                    with self.assertRaisesRegex(ValueError, "Expedition archive differs"):
+                        module[entry](module["parse_args"]([str(destination), "--outlands"]))
+                loader.assert_not_called()
+                launcher.assert_not_called()
+                self.assertFalse(destination.exists())
 
     def test_small_structures_refuses_six_zip_world_or_old_world(self):
         with tempfile.TemporaryDirectory() as temporary:

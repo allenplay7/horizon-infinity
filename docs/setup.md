@@ -13,7 +13,7 @@ python tools/install.py --outlands
 
 **Use InfinityOutlandsPlus.** Creating a different world through the menu skips the prepared world ZIPs. Keep the registration companion and ZIPs enabled for the life of this save. Removing Nullscape can prevent it from opening.
 
-The installer checks 62 registry packages, three client extras and nine world ZIPs. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
+The installer checks 62 registry packages, three client extras, the registration companion, [Expedition quests](outlands.md#expedition-quests) and nine world ZIPs. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
 
 <a id="add-the-tested-extras"></a>
 
@@ -55,7 +55,7 @@ Run this from the same checkout with a new directory on the cache drive. The `--
 python tools/stage-server.py NEW_DIRECTORY --outlands --share
 ```
 
-This stages 50 server packages, the local registration companion and the same nine ZIPs. Initialize the server with the pinned nightly, review the EULA and set the world name to **InfinityOutlandsPlus** before first start. Match world options on both sides. The three client extras stay off the server. For `--bare`, choose your own new world. [Multiplayer results](outlands.md#local-atm10-structures)
+This stages 50 registry packages, the registration companion, Expedition and the same nine ZIPs. Initialize the server with the pinned nightly, review the EULA and set the world name to **InfinityOutlandsPlus** before first start. Match world options on both sides. The three client extras stay off the server. For `--bare`, choose your own new world. [Multiplayer results](outlands.md#local-atm10-structures)
 
 Use `--frontier` for Experimental 3 with 35 server packages, `--expanded` for the 12-package Experimental 2 server, or omit the flag for the seven-package Experimental 1 server. [Optional native preview setup](native-setup.md) · [Optional Harvest trial](harvest-results.md)
 

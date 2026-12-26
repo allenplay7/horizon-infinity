@@ -23,7 +23,7 @@ def parse_args(argv=None):
     args = OPTIONS["resolve"](parser, parser.parse_args(argv))
     if args.native_jei != args.trust_native_code:
         parser.error("--native-jei and --trust-native-code must be used together")
-    if args.native_jei and (not args.outlands or args.bare or (args.world_packs and args.atm_structures is None)):
+    if args.native_jei and not OPTIONS["full_outlands"](args):
         parser.error("--native-jei requires the full --outlands setup")
     return args
 
@@ -62,6 +62,7 @@ def install_native_viewer(launcher, ident):
 
 
 def install(args):
+    expedition = OPTIONS["read_expedition"](Path(__file__).resolve().parents[1]) if OPTIONS["full_outlands"](args) else None
     cache = Path(os.getenv("INFINITY_CACHE", root / ".cache"))
     world_worker = None
     structures = None
@@ -117,7 +118,10 @@ def install(args):
             except OSError:
                 shutil.copy(src,dst)
             if b['digest'](Path(dst).read_bytes())!=v['sha256']:raise ValueError(i)
-        (home/'horizon-mods.txt').write_text(''.join('mod.'+i+':true\n' for i in pins))
+        enabled = list(pins)
+        if expedition is not None:
+            enabled.append(OPTIONS["stage_expedition"](mods, expedition))
+        (home/'horizon-mods.txt').write_text(''.join('mod.'+i+':true\n' for i in enabled))
         configs=runpy.run_path(str(tools/'generate-configs.py'))
         if args.outlands:configs['seed_outlands'](home)
         configs['apply'](home, expanded=edition_number >= 2)
@@ -132,7 +136,7 @@ def install(args):
         if args.native_jei:
             build = install_native_viewer(launcher, instance["id"])
             print(f"Verified native JEI for the new Outlands instance at {build}.")
-        print(name,'installed:',len(pins),'checked files')
+        print(name,'installed:',len(enabled),'checked files')
         if world_worker is not None:
             print('Start the prepared world with this PowerShell command')
             print(f'& "{launcher}" play --instance "{name}" --world InfinityOutlandsPlus')

@@ -1,7 +1,30 @@
 """Keep the client and dedicated world selections in sync."""
 
 
+import hashlib
 from pathlib import Path
+
+
+EXPEDITION_ID = "infinity_expedition"
+EXPEDITION_FILE = "infinity_expedition-0.1.0.hmod"
+EXPEDITION_SHA256 = "00697f6bada3bd4e5893d43c210e5ccddb362a462fd69c1ff1b1ef6495fd9b8e"
+
+
+def full_outlands(args):
+    return args.outlands and not args.bare and (not args.world_packs or args.atm_structures is not None)
+
+
+def read_expedition(root):
+    payload = (root / "progression" / "build" / EXPEDITION_FILE).read_bytes()
+    if hashlib.sha256(payload).hexdigest() != EXPEDITION_SHA256:
+        raise ValueError("Base Infinity Expedition archive differs from its reviewed pin")
+    return payload
+
+
+def stage_expedition(mods, payload):
+    with (mods / EXPEDITION_FILE).open("xb") as stream:
+        stream.write(payload)
+    return EXPEDITION_ID
 
 
 def add_options(parser, *, client):
@@ -27,7 +50,7 @@ def resolve(parser, args):
         parser.error("--bare, --world-packs and --atm-structures require --outlands")
     if args.bare and args.atm_structures:
         parser.error("--bare cannot be combined with --atm-structures")
-    full = args.outlands and not args.bare and (not args.world_packs or args.atm_structures is not None)
+    full = full_outlands(args)
     for name in ("small_structures", "client_extras"):
         if hasattr(args, name):
             choice = getattr(args, name)

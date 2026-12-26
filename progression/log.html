@@ -36,7 +36,7 @@ section h2{font-size:1.25rem;margin:0 .1rem}
 <header>
 <a href="./">← Compatibility</a>
 <h1>Expedition log</h1>
-<p>Follow the workshop route, then branch into storage, automation and the Infinity Core. Check field tests as you finish them. On an install with the matching quest add-on, inventory milestones award XP in the Infinity Expedition advancement tab. The checks below are saved in this browser.</p>
+<p>Follow the workshop route, then branch into storage, automation and the Infinity Core. Check field tests as you finish them. With the matching quest add-on, inventory milestones award XP and Lootr claim milestones appear in the Infinity Expedition advancement tab. The checks below are saved in this browser.</p>
 <fieldset>
 <legend>Optional installed content</legend>
 <label><input type="checkbox" data-pack="mechanical"> Mekanism preview</label>
@@ -46,7 +46,7 @@ section h2{font-size:1.25rem;margin:0 .1rem}
 </fieldset>
 <fieldset>
 <legend>In-game progress</legend>
-<p>Save and exit the world, then select your player’s JSON file from <code>players/advancements</code> inside the world folder. Each import replaces the prior game snapshot and keeps your manual checks. Only Infinity quest completions are saved here.</p>
+<p>Save and exit the world, then select your player’s JSON file from <code>players/advancements</code> inside the world folder. Each import replaces the prior game snapshot and keeps your manual checks. Lootr milestones use the same advancement file. Only Infinity quest completions are saved here.</p>
 <label for="world-progress">Player advancement file</label>
 <input id="world-progress" type="file" accept=".json,application/json">
 <button type="button" id="clear-import">Clear imported progress</button>
@@ -162,7 +162,9 @@ function render() {
         label.append(check, node("span", "Mark complete"));
         row.append(label);
       }
-      if (isActive(goal) && goal.advancement) {
+      if (isActive(goal) && goal.lootr_claims) {
+        row.append(node("small", "Tracked in game by Frontier 0.1.1 using your personal Lootr claim total. Reopening the same claim leaves the total unchanged."));
+      } else if (isActive(goal) && goal.advancement) {
         const items = goal.items.map(item => item.split(":")[1].replaceAll("_", " ")).join(", ");
         row.append(node("small", goal.xp + " XP in game when your inventory holds " + items + "."));
       }
@@ -194,7 +196,8 @@ fileInput.addEventListener("change", async () => {
     const saved = JSON.parse(await file.text());
     const records = saved && typeof saved === "object" && !Array.isArray(saved) ? Object.entries(saved) : [];
     const hasProgress = records.some(([key, value]) => key.includes(":") && typeof value?.done === "boolean");
-    if (!hasProgress && !Number.isInteger(saved?.DataVersion)) {
+    const emptyProgress = records.length === 1 && Number.isInteger(saved?.DataVersion);
+    if (!hasProgress && !emptyProgress) {
       throw new Error("Expected a player's advancement JSON file.");
     }
     if (sequence !== importSequence) return;

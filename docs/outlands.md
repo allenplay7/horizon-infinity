@@ -19,6 +19,16 @@ The [pins](../pack/outlands.json) cover 11 data archives and eight WASM mods. No
 - Crate Delight, End’s Delight, Nether’s Delight and Ocean’s Delight rely on food companions for complete recipes. Trinket Lantern needs its equipment dependencies. Use the [combined trial](combined.md) for those integrations.
 - Better End Island’s data did not produce a verified replacement on this build. Nether Star Recipe provides a route around the Wither fight, so it stays in the optional group.
 
+## Expedition quests
+
+Open **Advancements** and select **Infinity Expedition**. Keep a crafting table, a stone pickaxe and a torch together in your inventory for **Camp kit** and five XP. The [quest log](quests.html) covers the wider project. Full Outlands includes the 13 base goals. Workshop adds its own goals for machinery and personal loot.
+
+The source installer puts the same content-only Expedition archive on the client and server. With the registration companion, that makes 67 client archives and 52 server archives. The original registry download, bare setup and six-ZIP setup omit Expedition.
+
+**Tested in solo and on a dedicated server.** All 13 goals awarded 196 XP in total using supplied items. Progress and XP persisted after reopening the solo world and restarting the server. Removing and replacing a torch after the restart left the reward unchanged. The stock recipe list appeared in the reopened solo world. These checks cover rewards and saving. Obtaining every ingredient in Survival is a separate test.
+
+[In-game tab](images/outlands-expedition.png) · [Check a saved player](../progression/README.md#check-a-saved-player) · [Test record](../tests/expedition-gameplay.json)
+
 ## Windows results
 
 The engine opened and reopened a new save with seed `4242`. **JEI stopped on the first launch** after hitting Horizon’s 100 ms limit while a server was starting. The engine still reported success. The reopen had no recorded timeout. A second fresh solo run and a dedicated guest both showed three pages for `@useful` and opened the Aquite axe recipe. If the recipe list disappears, close and restart the game. The underlying timeout remains possible.
@@ -49,7 +59,7 @@ python tools/check-atm-defaults.py PATH_TO_SERVER --server
 python tools/check-session.py PATH_TO_PROFILE/logs/latest.log --kind trap --kind mod-load
 ```
 
-If you installed the native viewer, add `--native-jei` to both `check-outlands.py` commands for profiles using it. Add `--hud` to the client check to flag differences from the [fresh layout](outlands-hud.md). The first two checks require nine ZIPs on both sides and all three extras on clients. If `logs/latest.log` exists, the checker also reports stopped mods, load failures and errors from that session. Add `--last-session` to require a nonempty log or `--files-only` for an installation check before playing. A clean log cannot confirm every feature worked. Omit `--defaults` to check an older eight-ZIP profile or a custom selection of client extras. They read package hashes, enable flags and the world folder without changing anything. The last command checks a log separately. Remove both `--kind` filters to review other warnings. A nonzero exit flags findings or a file the checker could not read. [Known issues](limitations.md)
+If you installed the native viewer, add `--native-jei` to both `check-outlands.py` commands for profiles using it. Add `--hud` to the client check to flag differences from the [fresh layout](outlands-hud.md). The first two checks require nine ZIPs on both sides and all three extras on clients. If `logs/latest.log` exists, the checker also reports stopped mods, load failures and errors from that session. Add `--last-session` to require a nonempty log or `--files-only` for an installation check before playing. A clean log cannot confirm every feature worked. Omit `--defaults` to check an older profile without Expedition, an eight-ZIP setup or a custom selection of client extras. They read package hashes, enable flags and the world folder without changing anything. The last command checks a log separately. Remove both `--kind` filters to review other warnings. A nonzero exit flags findings or a file the checker could not read. [Known issues](limitations.md)
 
 ## Local ATM10 structures
 
