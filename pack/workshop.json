@@ -1,0 +1,273 @@
+{
+  "experimental_only": true,
+  "packages": {
+    "carryon": {
+      "api": "0.2",
+      "cargo_license": null,
+      "dependencies": {},
+      "file": "carryon.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "LGPL-3.0-only",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "COPYING",
+        "LICENSE",
+        "NOTICE"
+      ],
+      "sha256": "96738a7d9b99ff9daa27c0078b782d1c9b2cbaec291d5ba6621dbfea0cb44b47",
+      "side": "both",
+      "size": 49748,
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/carryon",
+      "source_sha256": "134b75be97744794ca11001eac685b349f8b2b88c112fb4ecaacb9c5e6c03c9a",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/carryon-0.3.2/carryon.hmod",
+      "uses_sha256": "67782910d268f2094cfe3693600e4d2909e5230cefcd544730f089d3aca495a6",
+      "version": "0.3.2"
+    },
+    "computercraft": {
+      "api": "0.2",
+      "cargo_license": "CCPL-1.0",
+      "dependencies": {},
+      "file": "computercraft.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "CCPL-1.0",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "71124d48afc2f5f7b247ac9549f33f2ba4efe487d7451957113b0460f345bbd2",
+      "side": "both",
+      "size": 369346,
+      "source": "https://github.com/AdLf0208/cc_tweaked",
+      "source_sha256": "b6dd795feb63dbc6865bff9a79076de09d87bb5a671ffbfb087519b3ae603c4e",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/computercraft-0.2.88/computercraft.hmod",
+      "uses_sha256": "fe99665629c408b3cf89dd1d288b06b5fb9bf73ffd3b33907d17b67e6bcb31e5",
+      "version": "0.2.88"
+    },
+    "elevatorid": {
+      "api": "0.2",
+      "cargo_license": "MIT",
+      "dependencies": {},
+      "file": "elevatorid.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "4552fded6713172ee2a2843b2298dec0b10039be7659f5c9534a54ab5c9f0435",
+      "side": "both",
+      "size": 208814,
+      "source": "https://github.com/AdLf0208/elevatormod",
+      "source_sha256": "40ec30233aeb168c89fd3992421af1f591ca2e3de07ee21aee29514efee99ec4",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/elevatorid-0.2.19/elevatorid.hmod",
+      "uses_sha256": "f0b94962caed51f4a2714faa81c12fc7acfd49bc40cebe6dcaa49a26a35d124f",
+      "version": "0.2.19"
+    },
+    "gateways": {
+      "api": "0.2",
+      "cargo_license": "MIT",
+      "dependencies": {},
+      "file": "gateways.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "81a54fb47aaf050547cdfb37675e485146da72aff84e787f0b05ecca57b9f1aa",
+      "side": "both",
+      "size": 114734,
+      "source": "https://github.com/AdLf0208/gateways_to_eternity",
+      "source_sha256": "bc889647e180c767b9abea0006651c8c8dfa784f47f977339f9bb258193a3fb9",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/gateways-0.2.37/gateways.hmod",
+      "uses_sha256": "53a795d4f231542f7fb4f854303e4af9dbde7d0b0d01220c59e49cfb93a552b6",
+      "version": "0.2.37"
+    },
+    "mekanismtools": {
+      "api": "0.2",
+      "cargo_license": "MIT",
+      "dependencies": {},
+      "file": "mekanismtools.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": "MIT",
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "12a80b8dc18d25d2009f5cee1a051fe274aa84ba085918d96ecb61c188cc8365",
+      "side": "both",
+      "size": 391620,
+      "source": "https://github.com/AdLf0208/mekanism_tools",
+      "source_sha256": "25072bce001022c53bf3edde8205ce7b00694b6bb57b6d3f81c69eac159d3107",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mekanismtools-0.2.9/mekanismtools.hmod",
+      "uses_sha256": "cd6f516b6faab4cd61055da8ec940dea1cbfffa63c8fcd6b62269300014f537b",
+      "version": "0.2.9"
+    },
+    "mininggadgets": {
+      "api": "0.2",
+      "cargo_license": "MIT",
+      "dependencies": {},
+      "file": "mininggadgets.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "1c4fbc0ad8b5ba695be9ec7256ac2a2bb36e0504267955c16364c49659229efe",
+      "side": "both",
+      "size": 212991,
+      "source": "https://github.com/AdLf0208/mining_gadgets",
+      "source_sha256": "49c09ca612ac161cbf8e359b198819750bc0b8bef6f1ab628400c29bcead8d21",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mininggadgets-0.2.25/mininggadgets.hmod",
+      "uses_sha256": "23d5354d8e212d982f10f8efa3395dc6681e46ac0ffdbc76fba33ae71b7b55ec",
+      "version": "0.2.25"
+    },
+    "toms_storage": {
+      "api": "0.2",
+      "cargo_license": null,
+      "dependencies": {},
+      "file": "toms_storage.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "sha256": "2a5148225425270d07f54cbc5d242d4996ea41328081695bc96efdc6f3b2bad6",
+      "side": "both",
+      "size": 131813,
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/toms_storage",
+      "source_sha256": "212d3c5058c07c660920c2c16a6f34b4eec466375bf11b9c41dca79c2a101ff4",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/toms_storage-0.4.1/toms_storage.hmod",
+      "uses_sha256": "2e7f6dcb675462b936aae7810f0d56e8a2b4f98344a8f9272a8349a7d4c4a46e",
+      "version": "0.4.1"
+    }
+  },
+  "recipe_dependencies": {
+    "mekanismtools": [
+      "mekanism"
+    ]
+  },
+  "registry_commit": "c2c4ea5b6296a2014bf7b9417cb08d3fb9012c62",
+  "review": {
+    "archive_verification": "Verified downloaded bytes in memory against the exact registry SHA-256, checked ZIP paths and CRC, verified manifest identity and source digests. No third-party files were persisted for this audit.",
+    "deferred": {
+      "artifacts": "SDK usage drift: type:text::Text no-longer-constructible.",
+      "betterdungeons": "SDK usage drift: type:Config no-longer-constructible, type:Overlay no-longer-constructible.",
+      "buildinggadgets2": "The latest port plans construction but intentionally does not place blocks on this SDK. Defer until useful placement is supported.",
+      "compactmachines": "SDK usage drift: type:Block no-longer-constructible.",
+      "constructionstick": "SDK usage drift: type:Config no-longer-constructible.",
+      "deeperdarker": "The pinned port has blocks, recipes and portal setup but the Otherside dimension is not shipped.",
+      "enderio": "SDK usage drift: type:Item no-longer-constructible.",
+      "fluxnetworks": "Pinned loader makes used Block and Item types nonconstructible.",
+      "hostilenetworks": "The surfaced port has chamber/fabrication, but the survival model acquisition/training path is incomplete and some optional Twilight Forest drops are absent.",
+      "integratedcrafting": "Pinned loader makes used Item and Recipe types nonconstructible.",
+      "integratedtunnels": "Pinned loader makes used BlockPlacement type nonconstructible.",
+      "laserio": "SDK usage drift: type:GlobalPos no-longer-constructible, type:Item no-longer-constructible.",
+      "mekanismgenerators": "Active mekanism already claims its namespace and provides the same heat generator registration, loot, recipe and assets.",
+      "moderndynamics": "SDK usage drift: type:Item no-longer-constructible.",
+      "oritech": "SDK usage drift: type:RecipeResult no-longer-constructible.",
+      "pneumaticcraft": "SDK usage drift: type:Item no-longer-constructible, type:Recipe no-longer-constructible.",
+      "powah_horizon": "Alternate Powah port and API-untested; active Harvest already has powah.",
+      "sfm": "SDK usage drift: type:Pattern no-longer-constructible.",
+      "spelunkery": "Shares block and item atlases with current Delight/Things mods, and changes vanilla ore drops and material tags. Defer for progression validation.",
+      "the_bumblezone": "SDK usage drift: type:Block no-longer-constructible.",
+      "yungsbridges": "Already included in active Harvest."
+    },
+    "notes": {
+      "carryon": "Move block entities and small mobs. Validate inventory persistence and protection integration with the active content.",
+      "computercraft": "Programmable automation and redstone; this is a partial Lua/peripheral port. Pin preserves the published CCPL-1.0 declaration and notices; use upstream archive as the install input.",
+      "elevatorid": "Craftable elevator blocks for vertical travel. Common dye tags overlap additively.",
+      "gateways": "Craftable wave encounters. Gate state does not survive reload and the core challenge is usable independently of optional Apothic Attributes references.",
+      "mekanismtools": "Adds tools, armor and paxels. Active Mekanism supplies material inputs for 55 of the 65 recipes; recipe and tags must smoke-test on the exact pinned build.",
+      "mininggadgets": "FE-powered portable mining. Validate RF charging from active Harvest energy sources, survival drops and claim/protection integration before multiplayer use.",
+      "toms_storage": "Chest-network storage and crafting terminals; smoke-test blocks atlas and shared inventory behavior with Farmer\u2019s Delight, Expanded Delight and Things. Several upstream utility blocks are decorative."
+    },
+    "recommended_order": [
+      "toms_storage",
+      "computercraft",
+      "mininggadgets",
+      "elevatorid",
+      "carryon",
+      "gateways",
+      "mekanismtools"
+    ],
+    "scope": "Static review against 25 active native project source manifests and the local installed Harvest HMODs.",
+    "shared_non_tag_paths": {
+      "toms_storage": [
+        "assets/minecraft/atlases/blocks.json"
+      ]
+    }
+  },
+  "schema": 1,
+  "target": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+    "mixins": "4b21053b491513f3991272cca1898e39889de06c",
+    "surface": "6c7d10915db25493c8e57cc45df70d8e"
+  }
+}

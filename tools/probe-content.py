@@ -207,6 +207,8 @@ def native_scope(source):
         k: p for k, p in load_json("pack/next-trials.json")["candidates"].items() if p["kind"] == "native"
     } | {k: p for k, p in load_json("pack/harvest.json")["packages"].items() if p["kind"] == "native"}
     native.update(load_json("pack/automation.json")["packages"])
+    native.update(load_json("pack/workshop.json")["packages"])
+    native.update(load_json("pack/foundry-jei.json")["packages"])
     rows = {}
     for mod_id, pin in sorted(native.items()):
         if not MOD.fullmatch(mod_id):

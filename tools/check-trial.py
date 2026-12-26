@@ -60,15 +60,22 @@ def verify(folder, side, target, expected):
     print(f"{side}: {len(built)} mods, {len(receipt['libraries'])} verified libraries")
 
 
-def native_pins(*, harvest=False, automation=False):
+def native_pins(*, harvest=False, automation=False, workshop=False, foundry_jei=False):
     trial = read(ROOT / "pack/next-trials.json")
     pins = read(ROOT / "pack/native.lock.json")
     pins.update({k: v for k, v in trial["candidates"].items() if v["kind"] == "native"})
-    layers = (("harvest", harvest or automation), ("automation", automation))
+    workshop = workshop or foundry_jei
+    automation = automation or workshop
+    layers = (("harvest", harvest or automation), ("automation", automation), ("workshop", workshop), ("foundry-jei", foundry_jei))
     for layer, enabled in layers:
         if enabled:
             batch = read(ROOT / f"pack/{layer}.json")
             pins.update({k: v for k, v in batch["packages"].items() if v["kind"] == "native"})
+    if foundry_jei:
+        route = read(ROOT / "pack/foundry-jei.json")["local_integrations"]["dimstorage"]
+        if pins["dimstorage"]["source_sha256"] != route["original_source_sha256"]:
+            raise ValueError("Review the command handler for the new DimStorage source")
+        pins["dimstorage"] = pins["dimstorage"] | {"source_sha256": route["source_sha256"]}
     return trial["target"], pins
 
 
@@ -79,8 +86,10 @@ if __name__ == "__main__":
     parser.add_argument("--server", type=Path)
     parser.add_argument("--harvest", action="store_true")
     parser.add_argument("--automation", action="store_true", help="check Harvest plus the separate automation top-up")
+    parser.add_argument("--workshop", action="store_true", help="check the combined 32-project build")
+    parser.add_argument("--foundry-jei", action="store_true", help="check Workshop with the native JEI companion")
     args = parser.parse_args()
-    target, pins = native_pins(harvest=args.harvest, automation=args.automation)
+    target, pins = native_pins(harvest=args.harvest, automation=args.automation, workshop=args.workshop, foundry_jei=args.foundry_jei)
     expected = {k: (p["version"], source_hash(args.sources / k, p)) for k, p in pins.items()}
     verify(args.client, "client", target, expected)
     if args.server:

@@ -24,3 +24,15 @@ Save and exit the world. In the expedition log, select the player UUID JSON from
 ## Build
 
 From the pack repository, run `python tools/quests.py` to regenerate the four add-ons and the expedition log from `chapters.json`. The add-ons contain a manifest and original advancement JSON. Run `python tools/quests.py --check` to check the published log against the catalog and `python -m unittest discover -s tests -p test_quests.py` to verify packaging, dependencies, rewards and the legacy checklist mapping.
+
+## Harvest Quartermaster
+
+The [optional Harvest chapter](build/infinity_expedition_harvest-0.1.0.hmod) adds six inventory milestones and 33 total XP in the existing Infinity Expedition tab. Install it alongside the base expedition in a stopped, disposable Harvest profile. Use the same add-on on the server and joining clients. Its manifest pins Crafting Pad, Storage Delight, Farmer's Delight, Functional Storage, DimStorage and EnderStorage to their reviewed Harvest versions. The browser checklist remains for the original 15 chapters.
+
+- Start with a Crafting Pad and an oak Storage Delight drawer. Keep the kit in your inventory to collect XP before placing the drawer.
+- Craft a Cutting Board and Cooking Pot. Heat the pot, cook Cabbage Rolls with cabbage and an accepted filling, and pack a serving. Use the existing recipe viewer to check fillings.
+- Set up a Simple Compacting Drawer and a Storage Controller as your next storage build. Keep both in your inventory to register the kit before placing them.
+- Craft an Ender Chest and Pouch. Crouch-use the pouch on the chest, deposit a low-value item, then open the pouch away from camp and retrieve it.
+- Craft a Dimensional Chest and Tablet. Crouch-use the tablet on a chest you can access, deposit a second item, then reopen that frequency through the tablet. Try again after a save and restart.
+
+The advancement checks record inventory ownership. Binding, retrieval and persistence are manual play checks with no XP claim. To regenerate this separate archive, run `python progression/build-harvest-quests.py`. Run `python -m unittest discover -s tests -p test_harvest_quests.py` to check the packaged artifacts. In a [two-player trial](../tests/workshop-results.json), all six inventory checks passed with supplied items, awarded 33 XP and remained complete after restart. Survival acquisition and manual cache retrieval still need testing.

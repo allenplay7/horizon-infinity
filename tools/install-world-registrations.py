@@ -20,7 +20,7 @@ def file_digest(path):
     return GENERATOR["AUDIT"]["file_digest"](path)
 
 
-def server_datapacks(server):
+def server_datapacks(server, *, fresh=False):
     settings_path = server / "server.toml"
     if settings_path.is_symlink():
         raise ValueError("Refusing symlink server.toml")
@@ -32,7 +32,10 @@ def server_datapacks(server):
         raise ValueError("Expected a single local world folder in server.toml")
     world = HARVEST["ordinary_directory"](server / name)
     level = world / "level.dat"
-    if level.is_symlink() or not level.is_file():
+    if fresh:
+        if {p.name for p in world.iterdir()} != {"datapacks"}:
+            raise ValueError("Expected only datapacks before world creation")
+    elif level.is_symlink() or not level.is_file():
         raise ValueError("The declared server world must already exist locally")
     return HARVEST["ordinary_directory"](world / "datapacks")
 
@@ -71,12 +74,12 @@ def profile_edit(home, digest):
     return None if present else dest, (flags, before, after)
 
 
-def install(server, clients, archive, *, apply=False):
+def install(server, clients, archive, *, apply=False, fresh=False):
     server = HARVEST["ordinary_directory"](server)
     homes = [server, *(HARVEST["ordinary_directory"](home) for home in clients)]
     if len(homes) < 2 or len(set(homes)) != len(homes):
         raise ValueError("Supply one server and at least one separate client profile")
-    datapacks = server_datapacks(server)
+    datapacks = server_datapacks(server, fresh=True) if fresh else server_datapacks(server)
     lock = json.loads((ROOT / "pack/world-packs.json").read_bytes())
     payload, reviewed = GENERATOR["prepare_reviewed"](datapacks, lock)
     digest = reviewed["sha256"]

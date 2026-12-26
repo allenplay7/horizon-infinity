@@ -45,10 +45,18 @@ def obtain(pin, scratch, archives, offline):
     return path
 
 
+def reviewed_archive(mod_id, pin):
+    if mod_id == "jei_hzn":
+        return (pin["url"] == "https://github.com/allenplay7/iron-furnaces-horizon/releases/download/"
+                "foundry-v0.3.5-dev.17/jei_hzn-0.10.12%2Bfoundry.17.hmod"
+                and pin["sha256"] == "f5b513b486a09238668c1ed919c5a21a4657103ef8821de0365dac8ce4968071")
+    return pin["url"].startswith(f'{FIT["REGISTRY"]}/{mod_id}-{pin["version"]}/')
+
+
 def verify_archive(path, mod_id, pin, sdk, surface):
     if (
         TRIAL["released_filename"](pin["url"]) != pin["file"]
-        or not pin["url"].startswith(f'{FIT["REGISTRY"]}/{mod_id}-{pin["version"]}/')
+        or not reviewed_archive(mod_id, pin)
         or path.stat().st_size != pin["size"]
         or AUDIT["file_digest"](path) != pin["sha256"]
     ):

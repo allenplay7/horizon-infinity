@@ -1,0 +1,134 @@
+{
+  "after_restart": {
+    "before_stop_health": [
+      20,
+      20
+    ],
+    "extra_points": 6,
+    "levels": 3,
+    "lost": [],
+    "quest_milestones": 6,
+    "refined_glowstone_pickaxe": 1,
+    "registry": {
+      "located": 17,
+      "manual_gameplay_check": 10,
+      "objective_observed": 2,
+      "registered": 52
+    }
+  },
+  "engine": "Windows native client under the dedicated supervisor, same-host loopback, disposable world",
+  "gameplay": {
+    "carryon": {
+      "container": "minecraft:barrel",
+      "items_after_move": 3,
+      "items_before": 3
+    },
+    "computercraft": {
+      "initial": "no ROM",
+      "program": "print(7*6)",
+      "stored_output": "42"
+    },
+    "elevatorid": {
+      "black_elevator_y": [
+        159,
+        166
+      ],
+      "player_y": [
+        160,
+        167,
+        160
+      ]
+    },
+    "gold_paxel": {
+      "actual_repair": "not tested",
+      "gold_tool_materials": "minecraft:gold_ingot",
+      "golden_tool_materials": "minecraft:gold_ingot"
+    },
+    "scope": "Commands supplied items and placed test blocks. Survival obtainability and long sessions were not tested.",
+    "toms_storage": {
+      "from_barrel": "minecraft:iron_ingot",
+      "left_in_barrel": 0,
+      "player_received": 3,
+      "terminal": "ts.storage_terminal"
+    }
+  },
+  "guest_packages": 104,
+  "issues": {
+    "commands_returning_dimstorage_usage": [
+      "gateways list",
+      "mininggadgets info",
+      "mininggadgets energy 1000"
+    ],
+    "startup": {
+      "invalid_ingredients": 0,
+      "layered_sprite_errors": 6,
+      "lootr_advancement_errors": 9
+    },
+    "texture": "A magenta and black slot appeared in the first guest hotbar."
+  },
+  "libraries": 35,
+  "native": {
+    "bigreactors": "0.2.38",
+    "carryon": "0.3.2",
+    "computercraft": "0.2.88",
+    "craftingpad": "0.4.1",
+    "dimstorage": "0.2.37",
+    "easymagic": "0.4.3",
+    "elevatorid": "0.2.19",
+    "enderstorage": "0.2.26",
+    "expandeddelight": "0.6.2",
+    "farmersdelight": "0.5.6",
+    "functionalstorage": "0.2.31",
+    "gateways": "0.2.37",
+    "grindenchantments": "0.4.2",
+    "integrateddynamics": "0.2.49",
+    "ironfurnaces_foundry": "0.3.5-dev.17",
+    "jei_hzn": "0.10.12+foundry.17",
+    "lootr": "0.4.7+hz.0342a42",
+    "mekanism": "0.4.0+hz.0342a42",
+    "mekanismtools": "0.2.9",
+    "mininggadgets": "0.2.25",
+    "mysticalagriculture": "0.2.46",
+    "occultism_horizon": "0.14.0-alpha.1",
+    "powah": "0.2.78",
+    "radiantgear": "0.4.2",
+    "rftoolsbase": "0.2.34",
+    "rftoolsbuilder": "0.2.39",
+    "storagedelight": "0.2.7",
+    "things": "0.4.3",
+    "toms_storage": "0.4.1",
+    "trinkets": "0.4.4",
+    "universalbonemeal": "0.4.2",
+    "xnet": "0.2.51",
+    "yungsbridges": "0.4.2"
+  },
+  "native_projects": 33,
+  "players": 2,
+  "server_packages": 97,
+  "target": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+    "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+  },
+  "viewer": {
+    "first_inventory_over_six_seconds": true,
+    "guests_with_hook_timeouts_after_restart": 0,
+    "search": [
+      "refined glowstone",
+      "osmium"
+    ],
+    "transfer": {
+      "100": "mekanism:ingot_osmium",
+      "101": "minecraft:glowstone",
+      "200": "infinity_workshop:refined_glowstone_ingot",
+      "server_count_after_craft": 1
+    },
+    "wasm_jei": false
+  },
+  "workshop_addon": {
+    "sha256": "d1b0b1c72453eb474284368335dde572a45e4710097eab6abbf2b52c5e70e37e",
+    "version": "0.1.0"
+  },
+  "world_packs": 9
+}

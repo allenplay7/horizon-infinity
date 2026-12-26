@@ -20,7 +20,7 @@ expand = tool("expand")
 read = installer["BUILD"]["read"]
 
 
-def prepare(root, sources, runtime):
+def prepare(root, sources, runtime, *, share=False):
     packages = [expand["inspect"](path) for path in runtime]
     native = [expand["Package"](manifest.parent, tomllib.loads(manifest.read_text("utf8")), {}, [])
               for manifest in sources.glob("*/horizon-mod.toml")]
@@ -45,7 +45,10 @@ def prepare(root, sources, runtime):
             if side == "server" and shared.is_file():
                 target.hardlink_to(shared)
             else:
-                shutil.copyfile(package.path, target)
+                if share:
+                    target.hardlink_to(package.path)
+                else:
+                    shutil.copyfile(package.path, target)
         ids = {p.id for p in selected}
         (home / "horizon-mods.txt").write_text(installer["flags"](ids), "utf8")
         installer["configuration"](home, ids, side)
@@ -54,7 +57,7 @@ def prepare(root, sources, runtime):
         print(side, len(ids), "runtime files plus", len(native), "native projects")
 
 
-def stage(destination, archives=None):
+def stage(destination, archives=None, *, share=False):
     if destination.exists() or destination.is_symlink():
         raise FileExistsError("Reuse the existing stage or supply an unused path")
     destination.parent.mkdir(exist_ok=True, parents=True)
@@ -70,7 +73,7 @@ def stage(destination, archives=None):
         tool("trial-sources")["stage"](source, archives)
         tool("field-trial")["stage"](scratch / "field")
         paths.extend(sorted((scratch / "field").glob("*.hmod")))
-        prepare(folder, source, paths)
+        prepare(folder, source, paths, share=share)
         folder.rename(destination)
 
 

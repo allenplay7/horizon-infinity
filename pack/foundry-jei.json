@@ -1,0 +1,50 @@
+{
+  "experimental_only": true,
+  "local_integrations": {
+    "dimstorage": {
+      "original_source_sha256": "ac32d617c56a7155ea32e68d44bdbe7f226f3f63638931109776fbfb991951c0",
+      "script": "integrations/automation/route-commands.py",
+      "source_sha256": "a26085f7df6e41e273b4fe72c87441279863c980ce0b5c28fd1392e11797c24b"
+    }
+  },
+  "packages": {
+    "jei_hzn": {
+      "api": "0.2",
+      "cargo_license": "MIT",
+      "dependencies": {},
+      "file": "jei_hzn-0.10.12+foundry.17.hmod",
+      "fit": "exact-pin",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "release": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17",
+      "sha256": "f5b513b486a09238668c1ed919c5a21a4657103ef8821de0365dac8ce4968071",
+      "side": "both",
+      "size": 236760,
+      "source": "https://github.com/HippedPainter68/hippeds-jei/tree/4b0f4bb48744a7b2d01286e5781efd938858490d",
+      "source_sha256": "853a78f6a0a40592b14289f747305db5d6b3645aa844adee18d2daa473e537a7",
+      "url": "https://github.com/allenplay7/iron-furnaces-horizon/releases/download/foundry-v0.3.5-dev.17/jei_hzn-0.10.12%2Bfoundry.17.hmod",
+      "version": "0.10.12+foundry.17"
+    }
+  },
+  "recipe_dependencies": {},
+  "schema": 1,
+  "target": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+    "mixins": "4b21053b491513f3991272cca1898e39889de06c",
+    "surface": "6c7d10915db25493c8e57cc45df70d8e"
+  }
+}

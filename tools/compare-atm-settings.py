@@ -21,24 +21,37 @@ LAYERS = (
     ("next", "next-trials.json", "candidates"),
     ("harvest", "harvest.json", "packages"),
     ("automation", "automation.json", "packages"),
+    ("workshop", "workshop.json", "packages"),
+    ("foundry-jei", "foundry-jei.json", "packages"),
     ("content", "content.lock.json", None),
 )
 FILES = {
     "ae2_horizon": ("ae2-common.toml",),
     "bigreactors": ("extremereactors/common.toml",),
+    "computercraft": ("computercraft-client.toml", "computercraft-server.toml"),
     "ench_desc": ("enchdesc.json",),
     "gearbox_veinminer": ("ftbultimine-server.snbt",),
     "integrateddynamics": ("integrateddynamics-common.toml",),
     "ironfurnaces_foundry": ("ironfurnaces-common.toml",),
+    "jei_hzn": ("jei/jei-client.ini", "jei/blacklist.json"),
     "jei_horizon": ("jei/jei-client.ini", "jei/blacklist.json"),
     "mekanism": ("Mekanism/generators.toml", "Mekanism/world.toml",
                  "Mekanism/general.toml", "Mekanism/tiers.toml"),
+    "mekanismtools": ("Mekanism/tools.toml", "Mekanism/tools-client.toml",
+                      "Mekanism/tools-materials-startup.toml"),
     "mysticalagriculture": ("mysticalagriculture-common.toml",),
     "papillon_compass": ("naturescompass-common.toml", "explorerscompass-common.toml"),
     "powah": ("powah.json5",),
     "refined_storage_horizon": ("refinedstorage-common.toml",),
 }
 NOTES = {
+    "carryon": "No corresponding ATM project or config override was identified. This native pin registers no config hook.",
+    "computercraft": "ATM supplies client and server settings. The Horizon pin registers no config hook. Its visible and stored computer terminal is 16 by 10 compared with ATM's 51 by 19.",
+    "elevatorid": "The Workshop pin registers elevatorid-server.toml and exposes switches through its operator GUI. No corresponding ATM override was found. The Horizon default enforces matching colors.",
+    "gateways": "No corresponding ATM config override was found. The Workshop pin registers no config hook. The available gateway definitions and waves are packaged content.",
+    "mekanismtools": "The sampled iron and osmium paxel maximum durability values match the packaged recipe components. The Workshop pin registers no config hook for material values, gear spawn chances, or durability tooltips.",
+    "mininggadgets": "ATM replaces the empty upgrade recipe via KubeJS and adds an Allthemodium nugget requirement. The Workshop recipe lacks that requirement. The port registers no config hook for this recipe.",
+    "toms_storage": "No corresponding ATM project or config override was identified. The Workshop pin registers no config hook.",
     "ae2_horizon": "Channel mode matches. The sampled power, tick rate and growth settings have no verified Horizon config fields.",
     "bigreactors": "The port has no registered config hook in this pin. Reactor and turbine controls are upstream configuration only. The port's compiled Fluidizer draw matches 25 per recipe tick.",
     "rftoolsbase": "The port registers rftoolsbase-server.toml. The ATM client distribution has no matching RFTools config file, so keep the port default.",
@@ -50,6 +63,7 @@ NOTES = {
     "infinity_materials": "Original pack ore placements use one compiled data feature per material with fixed distributions. See Mekanism for the Java ore groups. These affect newly generated chunks.",
     "integrateddynamics": "Battery capacity matches the compiled port. ATM includes configurable network and machine controls with no verified native config equivalent.",
     "ironfurnaces_foundry": "Speed and energy fields are readable in the port. The same true lightupdates value suppresses active light on both implementations. Horizon emits an XP-cap option but the pinned source does not read it.",
+    "jei_hzn": "The native Foundry companion uses its own search and overlay settings. ATM item blacklist translation is unverified.",
     "jei_horizon": "ATM supplies client settings and an item blacklist. Porting a blacklist needs recipe-viewer support and Horizon item IDs for the entries. No such mapping was verified.",
     "mekanism": "The heat-generator fields are exposed by the native settings reader. Broader machine, tier and ore tuning has no verified config surface. Horizon ore placement is provided by Infinity Materials.",
     "mysticalagriculture": "Packaged source does not register a config hook. ATM crop and worldgen flags are recorded as comparison evidence.",
@@ -58,6 +72,16 @@ NOTES = {
     "refined_storage_horizon": "Horizon usar_energia is enabled by default. The pinned controller has a compiled 32000 FE capacity. No Horizon config fields were verified for ATM's capacity or per-device draws.",
 }
 SELECTED = {
+    "computercraft-client.toml": ("monitor_renderer", "monitor_distance", "upload_nag_delay"),
+    "computercraft-server.toml": (
+        "computer_space_limit", "maximum_open_files", "execution.computer_threads",
+        "peripheral.modem_range", "turtle.need_fuel", "term_sizes.computer.width", "term_sizes.computer.height",
+    ),
+    "Mekanism/tools.toml": ("mobGearSpawnRate.general", "mobGearSpawnRate.weapon"),
+    "Mekanism/tools-client.toml": ("displayDurabilityTooltips",),
+    "Mekanism/tools-materials-startup.toml": (
+        "materials.iron.ironPaxelDurability", "materials.osmium.osmiumPaxelDurability",
+    ),
     "ae2-common.toml": (
         "general.channels", "crafting.growthAccelerator", "powerRatios.forgeEnergy",
         "powerRatios.gridEnergyStoragePerNode", "tickRates.InscriberMin", "tickRates.InscriberMax",
@@ -99,6 +123,13 @@ SELECTED = {
     ),
 }
 COMPILED = {
+    "computercraft": {"terminal_width": 16, "terminal_height": 10},
+    "elevatorid": {
+        "config_file": "elevatorid-server.toml", "use_xp": False, "xp_amount": 1,
+        "same_color": True, "range": 384, "precision": True, "activation": 6,
+        "reset_pitch_normal": False, "reset_pitch_directional": True,
+    },
+    "mekanismtools": {"iron_paxel_max_damage": 500, "osmium_paxel_max_damage": 2048},
     "bigreactors": {"fluidizer_energy_per_recipe_tick": 25},
     "integrateddynamics": {"battery_capacity": 1000000, "battery_rate_per_tick": 2000},
     "mekanism": {"tank_capacity_mb": 24000},
@@ -109,6 +140,8 @@ COMPILED = {
     },
     "refined_storage_horizon": {"controller_capacity_fe": 32000},
 }
+
+MINING_UPGRADE_OVERRIDE = "overrides/kubejs/server_scripts/mods/Mining Gadgets/Recipes.js"
 
 
 def local_json(relative):
@@ -121,6 +154,13 @@ def locked_packages():
         lock = local_json(f"pack/{filename}")
         for mod, record in (lock[container] if container else lock).items():
             packages[mod][label] = record["version"]
+    for layer, addon in (
+        ("combined", "progression/build/infinity_expedition_harvest-0.1.0.hmod"),
+        ("workshop", "integrations/materials/build/infinity_workshop-0.1.0.hmod"),
+    ):
+        with zipfile.ZipFile(ROOT / addon) as package:
+            manifest = tomllib.loads(package.read("horizon-mod.toml").decode())
+            packages[manifest["id"]][layer + "-addon"] = manifest["version"]
     for relative in (
         "integrations/materials/occultism-dust-smelting/horizon-mod.toml",
         "integrations/energy/horizon-mod.toml",
@@ -280,6 +320,16 @@ def compare(archive):
             rows[mod]["note"] = NOTES[mod]
         if mod in COMPILED:
             rows[mod]["horizon_compiled_sample"] = COMPILED[mod]
+        if mod == "mininggadgets":
+            script = archive.read(MINING_UPGRADE_OVERRIDE).decode("utf-8-sig")
+            if not all(marker in script for marker in ("mininggadgets:upgrade_empty", "#c:nuggets/allthemodium")):
+                raise ValueError("Missing audited Mining Gadgets recipe override")
+            rows[mod]["status"] = "scripted-recipe-override-observed"
+            rows[mod]["atm_scripted_recipe"] = {
+                "source": MINING_UPGRADE_OVERRIDE,
+                "recipe": "mininggadgets:upgrade_empty",
+                "required_atm_ingredient": "#c:nuggets/allthemodium",
+            }
     def value(mod, source_file, field):
         return rows[mod]["atm_values"][f"overrides/config/{source_file}"][field]
     settings = [

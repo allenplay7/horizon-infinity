@@ -1,5 +1,5 @@
 {
-  "coverage": 80,
+  "coverage": 90,
   "desert_pyramid_evidence": {
     "observations": {
       "explorify": {
@@ -586,6 +586,16 @@
         "base": "1.0.3"
       }
     },
+    "carryon": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "note": "No corresponding ATM project or config override was identified. This native pin registers no config hook.",
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "workshop": "0.3.2"
+      }
+    },
     "chunkmap": {
       "atm_project_slugs": [
         "ftb-chunks-forge",
@@ -598,6 +608,37 @@
       "status": "no-pack-override-observed",
       "versions": {
         "base": "0.3.0"
+      }
+    },
+    "computercraft": {
+      "atm_project_slugs": [
+        "cc-tweaked"
+      ],
+      "atm_values": {
+        "overrides/config/computercraft-client.toml": {
+          "monitor_distance": 64,
+          "monitor_renderer": "BEST",
+          "upload_nag_delay": 5
+        },
+        "overrides/config/computercraft-server.toml": {
+          "computer_space_limit": 1000000,
+          "execution.computer_threads": 1,
+          "maximum_open_files": 128,
+          "peripheral.modem_range": 64,
+          "term_sizes.computer.height": 19,
+          "term_sizes.computer.width": 51,
+          "turtle.need_fuel": true
+        }
+      },
+      "horizon_compiled_sample": {
+        "terminal_height": 10,
+        "terminal_width": 16
+      },
+      "horizon_config_catalogs": [],
+      "note": "ATM supplies client and server settings. The Horizon pin registers no config hook. Its visible and stored computer terminal is 16 by 10 compared with ATM's 51 by 19.",
+      "status": "selected-values-compared",
+      "versions": {
+        "workshop": "0.2.88"
       }
     },
     "craftingpad": {
@@ -641,6 +682,29 @@
       "status": "no-mapped-atm-project",
       "versions": {
         "next": "0.4.3"
+      }
+    },
+    "elevatorid": {
+      "atm_project_slugs": [
+        "openblocks-elevator"
+      ],
+      "atm_values": {},
+      "horizon_compiled_sample": {
+        "activation": 6,
+        "config_file": "elevatorid-server.toml",
+        "precision": true,
+        "range": 384,
+        "reset_pitch_directional": true,
+        "reset_pitch_normal": false,
+        "same_color": true,
+        "use_xp": false,
+        "xp_amount": 1
+      },
+      "horizon_config_catalogs": [],
+      "note": "The Workshop pin registers elevatorid-server.toml and exposes switches through its operator GUI. No corresponding ATM override was found. The Horizon default enforces matching colors.",
+      "status": "no-pack-override-observed",
+      "versions": {
+        "workshop": "0.2.19"
       }
     },
     "ench_desc": {
@@ -723,6 +787,18 @@
       "status": "no-pack-override-observed",
       "versions": {
         "harvest": "0.2.31"
+      }
+    },
+    "gateways": {
+      "atm_project_slugs": [
+        "gateways-to-eternity"
+      ],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "note": "No corresponding ATM config override was found. The Workshop pin registers no config hook. The available gateway definitions and waves are packaged content.",
+      "status": "no-pack-override-observed",
+      "versions": {
+        "workshop": "0.2.37"
       }
     },
     "gearbox_veinminer": {
@@ -811,6 +887,15 @@
         "content": "0.1.0"
       }
     },
+    "infinity_expedition_harvest": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "original-pack-content",
+      "versions": {
+        "combined-addon": "0.1.0"
+      }
+    },
     "infinity_expedition_mechanical": {
       "atm_project_slugs": [],
       "atm_values": {},
@@ -872,6 +957,15 @@
       "status": "original-pack-content",
       "versions": {
         "integration": "0.1.0"
+      }
+    },
+    "infinity_workshop": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "original-pack-content",
+      "versions": {
+        "workshop-addon": "0.1.0"
       }
     },
     "integrateddynamics": {
@@ -1003,6 +1097,21 @@
       "status": "override-present-without-verified-mapping",
       "versions": {
         "base": "0.5.0"
+      }
+    },
+    "jei_hzn": {
+      "atm_project_slugs": [
+        "jei"
+      ],
+      "atm_values": {
+        "overrides/config/jei/blacklist.json": {},
+        "overrides/config/jei/jei-client.ini": {}
+      },
+      "horizon_config_catalogs": [],
+      "note": "The native Foundry companion uses its own search and overlay settings. ATM item blacklist translation is unverified.",
+      "status": "override-present-without-verified-mapping",
+      "versions": {
+        "foundry-jei": "0.10.12+foundry.17"
       }
     },
     "lootr": {
@@ -1278,6 +1387,51 @@
       "status": "selected-values-compared",
       "versions": {
         "native": "0.4.0+hz.0342a42"
+      }
+    },
+    "mekanismtools": {
+      "atm_project_slugs": [
+        "mekanism-tools"
+      ],
+      "atm_values": {
+        "overrides/config/Mekanism/tools-client.toml": {
+          "displayDurabilityTooltips": true
+        },
+        "overrides/config/Mekanism/tools-materials-startup.toml": {
+          "materials.iron.ironPaxelDurability": 500,
+          "materials.osmium.osmiumPaxelDurability": 2048
+        },
+        "overrides/config/Mekanism/tools.toml": {
+          "mobGearSpawnRate.general": 0.1,
+          "mobGearSpawnRate.weapon": 0.01
+        }
+      },
+      "horizon_compiled_sample": {
+        "iron_paxel_max_damage": 500,
+        "osmium_paxel_max_damage": 2048
+      },
+      "horizon_config_catalogs": [],
+      "note": "The sampled iron and osmium paxel maximum durability values match the packaged recipe components. The Workshop pin registers no config hook for material values, gear spawn chances, or durability tooltips.",
+      "status": "selected-values-compared",
+      "versions": {
+        "workshop": "0.2.9"
+      }
+    },
+    "mininggadgets": {
+      "atm_project_slugs": [
+        "mining-gadgets"
+      ],
+      "atm_scripted_recipe": {
+        "recipe": "mininggadgets:upgrade_empty",
+        "required_atm_ingredient": "#c:nuggets/allthemodium",
+        "source": "overrides/kubejs/server_scripts/mods/Mining Gadgets/Recipes.js"
+      },
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "note": "ATM replaces the empty upgrade recipe via KubeJS and adds an Allthemodium nugget requirement. The Workshop recipe lacks that requirement. The port registers no config hook for this recipe.",
+      "status": "scripted-recipe-override-observed",
+      "versions": {
+        "workshop": "0.2.25"
       }
     },
     "mostructures": {
@@ -1578,6 +1732,16 @@
       "status": "no-mapped-atm-project",
       "versions": {
         "next": "0.4.3"
+      }
+    },
+    "toms_storage": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "note": "No corresponding ATM project or config override was identified. The Workshop pin registers no config hook.",
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "workshop": "0.4.1"
       }
     },
     "totemcounter": {

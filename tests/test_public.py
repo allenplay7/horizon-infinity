@@ -31,6 +31,10 @@ class Publication(unittest.TestCase):
         for target in ['client','server']:
             self.assertEqual({m['id']:m['version'] for m in report['mods'][target]},{i:v['version'] for i,v in pins.items()})
         files=[*(root/'dist').glob('*.hmod'),*(root/'progression/build').glob('*.hmod'),*(root/'integrations/materials/build').glob('*.hmod')]
+        # The three-project network check exercised the base content lock only.
+        base = load('pack/content.lock.json')
+        files = [p for p in files if p.name in {v['file'] for v in base.values()}]
+        self.assertCountEqual((p.name for p in files), (v['file'] for v in base.values()))
         self.assertEqual(len(files),6)
         hashes=[v['sha256'] for v in load('pack/pack.lock.json').values()]+[hashlib.sha256(p.read_bytes()).hexdigest() for p in files]
         self.assertCountEqual(report['packages'].values(),hashes)

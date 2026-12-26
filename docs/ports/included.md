@@ -109,6 +109,27 @@ Harvest is a separate experimental profile. Its packages are excluded from the r
 | [Storage Delight](<https://github.com/AdLf0208/storage_delight>) | 0.2.7 | Native | Shared |
 | [XNet](<https://github.com/AdLf0208/xnet>) | 0.2.51 | Native | Shared |
 
+## Combined multiplayer options
+
+[Installation and tests](../combined.md) · [Data packs](../content.md)
+
+Automation extends Harvest. Workshop adds seven more native ports. Choose only one recipe viewer.
+
+| Group | Package | Version |
+| --- | --- | --- |
+| Automation | [RFTools Base](<https://github.com/AdLf0208/rftools_base>) | 0.2.34 |
+| Automation | [RFTools Builder](<https://github.com/AdLf0208/rftools_builder>) | 0.2.39 |
+| Workshop | [Carry On](<https://github.com/lavoide/horizon-ports/tree/main/carryon>) | 0.3.2 |
+| Workshop | [CC: Tweaked](<https://github.com/AdLf0208/cc_tweaked>) | 0.2.88 |
+| Workshop | [ElevatorMod](<https://github.com/AdLf0208/elevatormod>) | 0.2.19 |
+| Workshop | [Gateways to Eternity](<https://github.com/AdLf0208/gateways_to_eternity>) | 0.2.37 |
+| Workshop | [Mekanism: Tools](<https://github.com/AdLf0208/mekanism_tools>) | 0.2.9 |
+| Workshop | [Mining Gadgets](<https://github.com/AdLf0208/mining_gadgets>) | 0.2.25 |
+| Workshop | [Tom's Simple Storage](<https://github.com/lavoide/horizon-ports/tree/main/toms_storage>) | 0.4.1 |
+| Native viewer | [Hippeds JEI with Foundry Item Guide](<https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17>) | 0.10.12+foundry.17 |
+
+The combined trial includes Harvest Quartermaster. Workshop also adds Infinity Workshop for refined glowstone crafting.
+
 ## Original content
 
 The optional native preview also loads six data packages. [Quest guide](../../progression/README.md) · [Exact hashes](../../pack/content.lock.json)

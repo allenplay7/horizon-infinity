@@ -10,7 +10,7 @@ Horizon Infinity uses three supported ATM10 settings in its defaults for new pro
 | Mekanism | Lava, Nether and fluid heat settings | 30, 100, 10 | Match the pinned port defaults. |
 | Applied Energistics 2 | Channels | `DEFAULT` | Matches the pinned port default. |
 
-The values came from the [ATM10 8.8 client distribution](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859) for Java 1.21.1 and NeoForge 21.1.268. Its manifest lists 498 projects. The [comparison database](../database/atm-settings.json) inventories 80 Horizon package IDs across the base, expansion, Frontier, field trial, native trials, Harvest, Automation and pack add-ons. The E3 profile supplies 43 of those packages. Optional layers may require separate setup. It records 11 packages with sampled ATM values, one with overrides and no verified field mapping, 36 mapped packages without an observed override, 22 with no mapped ATM project, and 10 original pack packages. A catalog link identifies Horizon settings documentation where available.
+The ATM10 8.8 client distribution for Java 1.21.1 and NeoForge 21.1.268 lists 498 projects. The comparison inventories 90 Horizon package IDs, including all seven Workshop ports, the native viewer option and both new pack add-ons. The E3 profile supplies 43 of those packages. Each record identifies the pinned layer, observed override status and available Horizon settings documentation. [ATM10 distribution](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859) · [Comparison database](../database/atm-settings.json)
 
 ## Differences you may notice
 
@@ -26,9 +26,21 @@ The values came from the [ATM10 8.8 client distribution](https://www.curseforge.
 | FTB Ultimine | The 64-block limit carries over. The implementations apply exhaustion differently, so the two numbers use different scales. |
 | JEI, Lootr, EnderStorage and DimStorage | JEI's ATM client files were found and require a separate item and behavior compatibility review. The pinned DimStorage and EnderStorage archives register their own config files. No corresponding ATM override was observed for either package or for Lootr. |
 
+## Workshop
+
+| Package | ATM10 8.8 and pinned Horizon behavior |
+| --- | --- |
+| ComputerCraft | The ATM terminal is 51 × 19. Horizon uses a fixed 16 × 10 block terminal. Sampled ATM limits and client settings have no verified config equivalents in the port. |
+| Mekanism Tools | The sampled iron and osmium paxel durability values of 500 and 2,048 match the port's recipe components. The port has no registered settings for ATM's material values, mob gear chances or durability tooltips. |
+| OpenBlocks Elevator | The port registers `elevatorid-server.toml`, with matching colors enabled and a default travel range of 384 blocks. The ATM ZIP supplies no matching override. |
+| Mining Gadgets | ATM's KubeJS changes the empty upgrade recipe to require Allthemodium nuggets. The Horizon recipe has no such requirement, and a config seed cannot reproduce this recipe change. |
+| Gateways, Carry On and Tom's Simple Storage | No corresponding pack config override was identified. These three Workshop pins register no config hooks. |
+
+Workshop needs no new config seed. Elevator retains its native defaults, and the sampled differences in ComputerCraft and Mining Gadgets concern compiled behavior or recipes.
+
 ## Optional data packs and desert pyramids
 
-The comparison also lists 41 feasible registry data packages, including 27 already in the 80-package inventory, and five separately pinned world data packs. Those five are Explorify, Nullscape, Structory, Structory Towers, and Towns and Towers. They use data definitions in Horizon. The comparison does not identify Java settings to import for these entries. Explorify and Towns and Towers are format matches rather than exact target-version declarations in the lockfile. [Registry data catalog](../database/content-catalog.json) · [World pack lockfile](../pack/world-packs.json)
+The comparison also lists 41 feasible registry data packages, including 27 already in the package inventory, and five separately pinned world data packs. Those five are Explorify, Nullscape, Structory, Structory Towers, and Towns and Towers. They use data definitions in Horizon. The comparison does not identify Java settings to import for these entries. Explorify and Towns and Towers are format matches rather than exact target-version declarations in the lockfile. [Registry data catalog](../database/content-catalog.json) · [World pack lockfile](../pack/world-packs.json)
 
 ATM10 8.8 ships YUNG's Better Desert Temples 4.1.5 with Java mixins that disable vanilla pyramids by default and handle vanilla pyramid locate commands. Its Java archive has no vanilla pyramid biome-tag replacement. Towns and Towers 1.13.11 replaces that tag with a list that includes the vanilla desert, as does the pinned Horizon data pack. The Horizon Better Desert Temples port uses an empty replacement of the same tag to suppress vanilla pyramids. With both Horizon packs loaded, their order determines which replacement takes effect. [ATM YUNG's file](https://www.curseforge.com/minecraft/mc-mods/yungs-better-desert-temples-neoforge/files/6276955) · [ATM Towns and Towers file](https://www.curseforge.com/minecraft/mc-mods/towns-and-towers/files/8657120)
 

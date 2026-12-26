@@ -27,6 +27,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: |
+          python tools/verify-workshop.py
           python tools/build-expanded.py
           python tools/build-frontier.py
           python tools/core.py

@@ -9,6 +9,7 @@ Experimental 3 includes **43 registry mods** for Minecraft 26.4.1 on Horizon Nig
 - [What’s installed](docs/ports/included.md) and [how to change settings](docs/settings.md)
 - [Available ports](docs/ports/available.md) · [Still to port](docs/ports/missing.md) · [All data packs](docs/content.md)
 - [ATM10 setting differences](docs/atm-settings.md) · [Quest log](https://allenplay7.github.io/horizon-infinity/quests.html)
+- [Set up the combined trial](docs/combined.md) with up to 104 guest packages and nine world packs
 - [Optional Harvest trial](docs/harvest-results.md) with [96 guest packages and nine world packs](docs/harvest-results.md#combined-data-fixes) in the tested save
 - [Changelog](CHANGELOG.md) and [issue tracker](https://github.com/allenplay7/horizon-infinity/issues)
 

@@ -245,7 +245,19 @@ def pack_contents(registry, release, native):
         kind = {"native": "Native", "data": "Data", "wasm": "WASM", "content": "Pack content"}[pin["kind"]]
         side = {"both": "Shared", "client": "Client", "server": "Server"}[pin["side"]]
         lines.append(f"| {link(title, pin['source'])} | {pin['version']} | {kind} | {side} |")
-    lines.extend(["","## Original content", "",
+    lines.extend(["", "## Combined multiplayer options", "",
+                  "[Installation and tests](../combined.md) · [Data packs](../content.md)", "",
+                  "Automation extends Harvest. Workshop adds seven more native ports. Choose only one recipe viewer.",
+                  "", "| Group | Package | Version |", "| --- | --- | --- |"])
+    for layer, label in (("automation", "Automation"), ("workshop", "Workshop"),
+                         ("foundry-jei", "Native viewer")):
+        for key, pin in sorted(load(f"pack/{layer}.json")["packages"].items()):
+            name = registry.get(key, {}).get("name") or key
+            if key == "jei_hzn":
+                name = "Hippeds JEI with Foundry Item Guide"
+            lines.append(f"| {label} | {link(name, pin.get('release') or pin['source'])} | {pin['version']} |")
+    lines.extend(["", "The combined trial includes Harvest Quartermaster. Workshop also adds Infinity Workshop "
+                  "for refined glowstone crafting.", "", "## Original content", "",
                   "The optional native preview also loads six data packages. [Quest guide](../../progression/README.md) · [Exact hashes](../../pack/content.lock.json)", ""])
     lines.extend(f"- {pin['file']}" for pin in load("pack/content.lock.json").values())
     return chr(10).join(lines) + chr(10)

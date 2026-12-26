@@ -1,0 +1,147 @@
+{
+  "addons": {
+    "infinity_expedition_harvest": {
+      "sha256": "a6b549c88b944c5037b9dbb691cdada332618505fb9522bac067cc9a7329ea91",
+      "version": "0.1.0"
+    },
+    "infinity_workshop": {
+      "sha256": "c5cd6b432830d6343f66fd6cb4a5f53bd802539895585817aae50225cf2a315c",
+      "version": "0.1.0"
+    }
+  },
+  "build": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "craft": {
+    "count": 1,
+    "ingots": 3,
+    "inputs": {
+      "mekanism:ingot_osmium": 3,
+      "minecraft:glowstone": 3,
+      "minecraft:stick": 2
+    },
+    "method": "supplied inputs, manual guest crafting grid and server inventory check",
+    "result": "mekanismtools:refined_glowstone_pickaxe"
+  },
+  "economy": {
+    "positive_conversion_cycles": [],
+    "profile_package_count": 105,
+    "recipe_input_conflicts": [],
+    "recipe_resource_conflicts": [],
+    "server_package_count": 97,
+    "skipped_recipes": {
+      "inactive-dependency": 6,
+      "unsupported-shape": 8,
+      "unsupported-type": 1177
+    },
+    "static_convention_defaults_included": true,
+    "supported_active_recipes": 8932,
+    "vanilla_included": true
+  },
+  "engine": "Windows native client in dedicated mode, local loopback",
+  "initial": {
+    "guest": 103,
+    "server": 96,
+    "startup": {
+      "ingredient_errors": 100,
+      "lootr_errors": 9,
+      "missing_tags": 0,
+      "powah_errors": 0,
+      "sprite_errors": 6
+    },
+    "summary": {
+      "located": 17,
+      "manual_gameplay_check": 9,
+      "objective_observed": 2,
+      "registered": 52
+    }
+  },
+  "libraries": 34,
+  "native_count": 32,
+  "players": 2,
+  "quests": {
+    "after": 6,
+    "after_rejoin": 6,
+    "before": 0,
+    "extra_points": 6,
+    "levels": 3,
+    "method": "server-supplied items and advancement selectors",
+    "total_xp": 33
+  },
+  "reopened": {
+    "guest": 104,
+    "lost_on_restart": [],
+    "server": 97,
+    "startup": {
+      "ingredient_errors": 0,
+      "lootr_errors": 9,
+      "missing_tags": 0,
+      "powah_errors": 0,
+      "sprite_errors": 6
+    },
+    "summary": {
+      "located": 17,
+      "manual_gameplay_check": 9,
+      "objective_observed": 2,
+      "registered": 52
+    }
+  },
+  "viewer": "jei_horizon 0.5.0 stopped after the 100 ms WASM hook budget was exceeded on both guests, including after restart.",
+  "workshop_probes": {
+    "carryon": {
+      "probe": [
+        "block_tag",
+        "carryon:block_blacklist"
+      ],
+      "status": "registered",
+      "version": "0.3.2"
+    },
+    "computercraft": {
+      "probe": [
+        "block",
+        "computercraft:cable"
+      ],
+      "status": "registered",
+      "version": "0.2.88"
+    },
+    "elevatorid": {
+      "probe": [
+        "block",
+        "elevatorid:elevator_black"
+      ],
+      "status": "registered",
+      "version": "0.2.19"
+    },
+    "gateways": {
+      "probe": [
+        "item",
+        "gateways:gate_pearl"
+      ],
+      "status": "registered",
+      "version": "0.2.37"
+    },
+    "mekanismtools": {
+      "probe": [
+        "item",
+        "mekanismtools:bronze_axe"
+      ],
+      "status": "registered",
+      "version": "0.2.9"
+    },
+    "mininggadgets": {
+      "probe": [
+        "block",
+        "mininggadgets:minerslight"
+      ],
+      "status": "registered",
+      "version": "0.2.25"
+    },
+    "toms_storage": {
+      "probe": [
+        "block",
+        "toms_storage:ts.crafting_terminal"
+      ],
+      "status": "registered",
+      "version": "0.4.1"
+    }
+  },
+  "world_packs": 9
+}

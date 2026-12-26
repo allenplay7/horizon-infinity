@@ -1,0 +1,77 @@
+# Combined multiplayer trial
+
+[Home](../README.md) · [Windows release](setup.md) · [Earlier multiplayer results](harvest-results.md) · [ATM10 settings](atm-settings.md)
+
+Use **Experimental 3** for the regular launcher install. This page is for testers building native code on Windows. Use a fresh world on Horizon Nightly `0342a42` for Minecraft 26.4.1.
+
+## Choose one group
+
+| Group | Guest | Server | Native projects | World packs |
+| --- | ---: | ---: | ---: | ---: |
+| Harvest with Automation and six new quests | 96 | 89 | 25 | 9 |
+| Workshop with WASM JEI | 104 | 97 | 32 | 9 |
+| Workshop with native JEI | 104 | 97 | 33 | 9 |
+
+The guest and server counts include the native projects. Both groups include the [Harvest quest chapter](../progression/README.md#harvest-quartermaster). Fresh installs omit VastStar because its recipes require Vast Adventures. **Keep existing worlds on their original mod list.** A previous save refused to open when VastStar was removed.
+
+Workshop adds [Carry On, ComputerCraft, Elevator, Gateways, Mekanism Tools, Mining Gadgets and Tom’s Simple Storage](../pack/workshop.json). Mekanism Generators duplicates the heat generator supplied by Mekanism and stays out.
+
+## What worked together
+
+Two guests joined a dedicated server on the same Windows computer. The 32-project build passed 34 library checks. After a save and restart, the server resolved 52 registry checks, two scoreboard objectives and all 17 structure searches. Nine probes still need gameplay checks. The quest trial used supplied items. All six milestones completed and remained complete on rejoin, with 33 XP total. [Trial evidence](../tests/workshop-results.json)
+
+**Refined glowstone.** Combine one Mekanism osmium ingot and one glowstone block anywhere in the crafting grid. Three ingots and two sticks make a refined glowstone pickaxe. This original Infinity recipe fills a gap in the available Mekanism port. It differs from compressor processing. The add-on removed all 100 logged ingredient errors, and a guest crafted the pickaxe. Its icon reuses the vanilla gold ingot model. Keep the add-on installed on both sides for saves with these items.
+
+**Known limits.** The WASM JEI viewer exceeded Horizon’s 100 ms hook budget on both Workshop guests after joining. Six layered atlas errors and nine Lootr advancement errors remained. Avoid using this build with a valuable world. The [static recipe audit](economy.md) covered 8,932 recipes with no conflicting inputs or short single-material gain loops detected. Custom machines, survival balance and full client feature parity remain unverified.
+
+## Native recipe viewer
+
+The [Foundry companion release](https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17) provides the alternative `jei_hzn 0.10.12+foundry.17`. It is an unsigned source release outside the registry. The installer checks the exact publisher URL, archive digest, SDK and notices. It removes the WASM viewer from the new stage before publication.
+
+In the native trial, a guest searched for refined glowstone, opened the pickaxe recipe and followed the ingot ingredient to its crafting recipe. The **+** button transferred osmium and glowstone into the inventory crafting grid. The server confirmed the crafted ingot. The first opening took over six seconds to respond. Foundry and AE2 machine transfers remain unverified.
+
+### Multiplayer gameplay checks
+
+- Jumping and sneaking moved a player between two black elevators seven blocks apart.
+- Carry On moved a barrel with three iron ingots. Tom’s storage terminal then extracted all three through an inventory connector, leaving the barrel empty.
+- ComputerCraft ran `print(7*6)` and stored `42` on the computer. This port starts without a full ROM.
+- The gold paxel names an older repair tag. Infinity Workshop maps it to the current vanilla gold tool material tag. A server check matched a gold ingot through both names. The anvil repair itself still needs testing.
+
+The [native viewer trial](../tests/native-viewer.json) found a separate command conflict. DimStorage 0.2.37 answered commands owned by other mods. The [local integration](../integrations/automation/README.md) restricts its handler to its own commands. This changes the locally compiled source digest. Only the native JEI option includes the change.
+
+## Prepare the files
+
+Use Python 3.11 or later and curl. Open PowerShell in the current main branch’s source folder. Set `$sdk` to the directory containing `sdk.json` and `surface.json` for the pinned Nightly. Keep your destination, repository and download cache on one drive that supports hard links.
+
+```powershell
+$sdk = "C:\path\to\sdk\0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+python -B tools/stage-combined.py .\trial --sdk $sdk --foundry-jei
+```
+
+Use `--foundry-jei` for native JEI throughout. Substitute `--workshop` for the 32-project comparison. Omit both for the 25-project group. To reuse local inputs, add `--archives PATH_TO_HMOD_FOLDER`. Missing files download from their pinned publishers. If the output folder already exists, the command stops. Keep the one completed stage for future builds.
+
+| Output | What to do with it |
+| --- | --- |
+| `trial/native-source` | Review these native projects and their Rust dependencies before compiling. |
+| `trial/client` | Use as the isolated guest game directory with the matching native client. |
+| `trial/server` | Use as the server directory. It starts with loopback binding and account verification enabled. |
+| `trial/server/InfinityHarvest/datapacks` | Leave all nine ZIPs enabled from first startup. |
+| `trial/combined.json` | Keep the generated hashes with your build for comparison. |
+
+Staging does not compile code, grant trust, accept the EULA, change the selected launcher profile or start the game. It verifies the [world registrations](world-registrations.md), [loot and generation fixes](world-fixes.md) and package sets before publishing the folder. Shared archives are hard links. Replace whole files when updating to avoid changing other profiles through a shared link.
+
+## Build and verify
+
+Follow the [native build instructions](trial-build.md#build-the-client-and-export-the-server) with `$source = (Resolve-Path .\trial\native-source).Path`. Native mods and build scripts run with your Windows account permissions. Once compiled, check the build receipt against that source tree.
+
+```powershell
+python tools/check-trial.py .\trial\native-source $clientBuild --foundry-jei
+```
+
+Use `--automation` for the smaller group with `check-trial.py`. For a single Windows machine, share the verified client engine with the dedicated server to avoid an extra build. Set `$resources` to the prepared 26.4.1 folder containing `assets`, `data` and `worldgen`. The staged server has a placeholder engine path to guard against accidentally launching the stock game.
+
+```powershell
+python tools/bind-combined.py .\trial --client $clientBuild --resources $resources --foundry-jei --apply
+```
+
+Use the same viewer option as staging. Omit both flags for the smaller group here. Omit `--apply` to preview. Run this before the first server startup. It checks the source and library receipts, the guest and server packages, and all nine world ZIPs. Use the pinned Horizon server supervisor with the `trial/server` directory. See [hosting](https://github.com/horizon-rust/horizon/blob/0342a42/docs/hosting.md) for the EULA and startup commands. Start on loopback and check that all players can rejoin after saving and restarting.

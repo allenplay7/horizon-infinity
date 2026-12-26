@@ -37,6 +37,22 @@ def pinned_packages():
     return packages
 
 
+class WorkshopATMSettingsTests(unittest.TestCase):
+    def test_report_covers_workshop_without_adding_config_seeds(self):
+        workshop = read("pack/workshop.json")["packages"]
+        comparison = read("database/atm-settings.json")
+        rows = comparison["packages"]
+        self.assertEqual(
+            {key: row["versions"]["workshop"] for key, row in rows.items() if "workshop" in row["versions"]},
+            {key: pin["version"] for key, pin in workshop.items()},
+        )
+        self.assertTrue(set(workshop).isdisjoint(row["mod"] for row in comparison["supported_mappings"]))
+        self.assertEqual(rows["elevatorid"]["horizon_compiled_sample"]["config_file"], "elevatorid-server.toml")
+        self.assertEqual(rows["elevatorid"]["atm_values"], {})
+        self.assertEqual(rows["mininggadgets"]["atm_scripted_recipe"]["required_atm_ingredient"],
+                         "#c:nuggets/allthemodium")
+
+
 class TrialSettingsTests(unittest.TestCase):
     def setUp(self):
         self.trial = read("configs/trial-settings.json")

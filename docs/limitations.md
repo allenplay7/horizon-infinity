@@ -4,6 +4,10 @@
 
 These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with one mod or build may have a different outcome on another version.
 
+## Combined multiplayer trial
+
+[Workshop setup and results](combined.md) cover a separate Windows native build. The WASM viewer times out on this group. The native viewer passed recipe search and crafting transfer after an initial delay. Some item textures still fail to load. Lootr’s custom triggers are unavailable. The ComputerCraft port has no full ROM. The seven additional Workshop ports need more survival and long-session testing.
+
 ## Public pack
 
 | Issue | What it means for players |

@@ -19,6 +19,20 @@ class AutomationTests(unittest.TestCase):
         self.assertEqual(set(automation) - set(harvest), {"rftoolsbase", "rftoolsbuilder"})
         self.assertEqual({mod: automation[mod] for mod in harvest}, harvest)
 
+    def test_workshop_requires_all_automation_sources(self):
+        target, base = CHECK["native_pins"](automation=True)
+        other, pins = CHECK["native_pins"](workshop=True)
+        lock = STAGE["HARVEST"]["read_json"]("pack/workshop.json")
+        self.assertEqual(other, target)
+        self.assertEqual(set(pins) - set(base), set(lock["packages"]))
+        self.assertEqual({key: pins[key] for key in base}, base)
+        self.assertEqual(32, len(pins))
+        self.assertEqual(lock["recipe_dependencies"]["mekanismtools"], ["mekanism"])
+        self.assertNotIn("mekanismgenerators", pins)
+        for pin in lock["packages"].values():
+            self.assertEqual((pin["fit"], pin["kind"], pin["side"]), ("surface-match", "native", "both"))
+            self.assertRegex(pin["source_sha256"], r"^[0-9a-f]{64}$")
+
     def test_recipe_dependencies_are_explicit(self):
         lock = STAGE["HARVEST"]["read_json"]("pack/automation.json")
         self.assertEqual(lock["recipe_dependencies"], {

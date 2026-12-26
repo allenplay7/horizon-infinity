@@ -44,9 +44,10 @@ def source_plan(source, baseline, incoming, artifacts):
     return existing, sorted(incoming.keys() - directories.keys())
 
 
-def stage(source, sdk_dir, archives=None, *, offline=False, apply=False):
+def stage(source, sdk_dir, archives=None, *, offline=False, apply=False, workshop=False, foundry_jei=False):
     read = HARVEST["read_json"]
-    lock = read("pack/automation.json")
+    layer = "foundry-jei" if foundry_jei else "workshop" if workshop else "automation"
+    lock = read(f"pack/{layer}.json")
     harvest = read("pack/harvest.json")
     if lock["schema"] != 1 or lock["experimental_only"] is not True:
         raise ValueError("invalid experimental Automation lock")
@@ -55,7 +56,7 @@ def stage(source, sdk_dir, archives=None, *, offline=False, apply=False):
               "mixins": sdk["mixins"]["rev"], "api": sdk["content_api"], "surface": sdk["surface"]["hash"]}
     if lock["target"] != wanted or harvest["target"] != wanted:
         raise ValueError("SDK does not match the locked Automation and Harvest target")
-    _, baseline = CHECK["native_pins"](harvest=True)
+    _, baseline = CHECK["native_pins"](harvest=True, automation=workshop, workshop=foundry_jei)
     pins = lock["packages"]
     if (not pins or baseline.keys() & pins.keys()
             or any(not re.fullmatch(r"[a-z0-9_]+", key) or pin["kind"] != "native" or pin["side"] != "both"
@@ -73,8 +74,7 @@ def stage(source, sdk_dir, archives=None, *, offline=False, apply=False):
         artifacts, manifests = {}, {}
         for mod_id, pin in sorted(pins.items()):
             valid = HARVEST["TRIAL"]["released_filename"](pin["url"])
-            if valid != pin["file"] or not pin["url"].startswith(
-                    f'{HARVEST["FIT"]["REGISTRY"]}/{mod_id}-{pin["version"]}/'):
+            if valid != pin["file"] or not HARVEST["reviewed_archive"](mod_id, pin):
                 raise ValueError(f"unexpected registry release target for {mod_id}")
             path = HARVEST["obtain"](pin, scratch, archives, offline)
             manifests[mod_id] = HARVEST["verify_archive"](path, mod_id, pin, sdk, surface)
@@ -86,8 +86,8 @@ def stage(source, sdk_dir, archives=None, *, offline=False, apply=False):
 
     return {
         "mode": "applied" if apply else "verified",
-        "harvest_native_projects": len(baseline),
-        "automation_native_projects": len(pins),
+        "harvest_native_projects" if not (workshop or foundry_jei) else "base_native_projects": len(baseline),
+        f"{layer}_native_projects": len(pins),
         "native_projects_to_add": additions,
         "packages": {mod_id: pin["version"] for mod_id, pin in sorted(pins.items())},
     }
@@ -100,9 +100,10 @@ def main():
     parser.add_argument("--archives", type=Path, help="prefer archives from this existing directory")
     parser.add_argument("--offline", action="store_true", help="require all archives locally")
     parser.add_argument("--apply", action="store_true", help="publish verified sources to the supplied workspace")
+    parser.add_argument("--workshop", action="store_true", help="add Workshop to a complete Automation tree")
     args = parser.parse_args()
     try:
-        report = stage(args.source, args.sdk, args.archives, offline=args.offline, apply=args.apply)
+        report = stage(args.source, args.sdk, args.archives, offline=args.offline, apply=args.apply, workshop=args.workshop)
     except (OSError, ValueError, KeyError, TypeError, BadZipFile) as exc:
         parser.exit(1, f"Automation verification failed: {exc}\n")
     print(json.dumps(report, indent=2, sort_keys=True))

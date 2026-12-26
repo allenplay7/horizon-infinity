@@ -1,0 +1,49 @@
+{
+  "title": "Harvest Quartermaster",
+  "description": "Build a portable workshop, cook a packed meal, and keep supplies within reach at both ends of an expedition.",
+  "milestones": [
+    {
+      "id": "pack_the_bench",
+      "title": "Pack the Bench",
+      "description": "Craft a Crafting Pad and an oak kitchen drawer. Keep both in your inventory before setting up your camp.",
+      "items": ["craftingpad:craftingpad", "storagedelight:oak_drawer"],
+      "xp": 3
+    },
+    {
+      "id": "supper_station",
+      "title": "Supper Station",
+      "description": "Bring a Cutting Board and a Cooking Pot to camp. Keep both in your inventory to check the kit.",
+      "items": ["farmersdelight:cutting_board", "farmersdelight:cooking_pot"],
+      "xp": 4
+    },
+    {
+      "id": "road_rations",
+      "parent": "supper_station",
+      "title": "Road Rations",
+      "description": "Heat the pot and cook Cabbage Rolls from cabbage and an accepted filling. Pack a roll for the road.",
+      "items": ["farmersdelight:cabbage_rolls"],
+      "xp": 5
+    },
+    {
+      "id": "bulk_workshop",
+      "title": "Bulk Workshop",
+      "description": "Make a Storage Controller and a Simple Compacting Drawer. Keep both in your inventory before fitting them.",
+      "items": ["functionalstorage:storage_controller", "functionalstorage:simple_compacting_drawer"],
+      "xp": 7
+    },
+    {
+      "id": "field_relay",
+      "title": "Field Relay",
+      "description": "Bring an Ender Chest and an Ender Pouch for a supply cache you can reach away from camp.",
+      "items": ["enderstorage:ender_chest", "enderstorage:ender_pouch"],
+      "xp": 6
+    },
+    {
+      "id": "frequency_route",
+      "title": "Frequency Route",
+      "description": "Build a Dimensional Chest and a Dimensional Tablet. Check both items before setting up the route.",
+      "items": ["dimstorage:dimensional_chest", "dimstorage:dimensional_tablet"],
+      "xp": 8
+    }
+  ]
+}
