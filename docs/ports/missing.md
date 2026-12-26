@@ -1,11 +1,11 @@
 # Mods to port
 
-**302 of 498 ATM10 projects** have no Horizon match in the current snapshot.
+**301 of 498 ATM10 projects** have no Horizon match in the current snapshot.
 Inventory from the [ATM10 8.8 manifest](<https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859>). See [available ports and candidates](available.md) for existing matches and alternatives.
 
 The open list excludes **3 withdrawn** and **3 unnecessary** projects, listed below.
 
-## Mods with no match (297)
+## Mods with no match (296)
 
 [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z)
 
@@ -117,7 +117,6 @@ The open list excludes **3 withdrawn** and **3 unnecessary** projects, listed be
 
 ### E
 
-- [Easy Villagers](<https://www.curseforge.com/minecraft/mc-mods/easy-villagers>)
 - [EdivadLib](<https://www.curseforge.com/minecraft/mc-mods/edivadlib>)
 - [EnderDrives](<https://www.curseforge.com/minecraft/mc-mods/enderdrives>)
 - [Enderman Overhaul](<https://www.curseforge.com/minecraft/mc-mods/enderman-overhaul>)

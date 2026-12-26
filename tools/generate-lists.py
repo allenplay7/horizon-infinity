@@ -165,7 +165,7 @@ def make_lists(groups, original, registry, release, native):
         *(["## Untested native previews", "", *port_table(preview), ""] if preview else []),
         "## Functional alternatives only",
         "",
-        *port_table(groups["alternative"]),
+        *port_table(groups["alternative"], notes=True),
         "",
         *alphabetical(other_candidates, "Other registry candidates", port_table),
     ]

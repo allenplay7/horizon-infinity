@@ -1042,17 +1042,6 @@
   },
   {
     "java": [
-      "easy_villagers"
-    ],
-    "name": "Easy Villagers",
-    "note": "",
-    "ports": [],
-    "projectID": 400514,
-    "slug": "easy-villagers",
-    "status": "Missing"
-  },
-  {
-    "java": [
       "edivadlib"
     ],
     "name": "EdivadLib",

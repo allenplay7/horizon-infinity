@@ -42,6 +42,11 @@
     "alternatives": ["create_reborn"],
     "note": "Create Reborn reimplements part of Create's kinetic machinery under its own namespace. It is tracked alongside the existing Create candidate."
   },
+  "easy-villagers": {
+    "ports": ["villagers_in_a_box"],
+    "alternatives": ["villagers_in_a_box"],
+    "note": "Villager pickup, trading and compact farms. Version 0.20.3 targets SDK ee172b7, outside the 0342a42 installer compatibility list. No gameplay test."
+  },
   "ender-storage-1-8": {
     "ports": ["enderstorage"],
     "note": "The port explicitly follows ChickenBones' EnderStorage. Version 0.2.26 includes grid recoloring and still lists dye-pad, cauldron and pouch drag gaps."

@@ -9167,6 +9167,15 @@
     "source": "https://github.com/selfmonoraque5/earshot",
     "versions": [
       {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "ac61a06b17d52d766ffd00aa64f8e9eb6faa018b2bfa79c2cd2958decbd6fff7",
+        "size": 471286,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/earshot-2.2.0/earshot-2.2.0.hmod",
+        "version": "2.2.0"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-12-21",
@@ -10414,6 +10423,15 @@
     "name": "EvilCraft",
     "source": "https://github.com/AdLf0208/evilcraft",
     "versions": [
+      {
+        "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "647f01b8266a7bdbddddcdd1ef8cb5747f4aed912c72e0e3bcef5f8c9ab073dc",
+        "size": 442784,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/evilcraft-0.2.38/evilcraft.hmod",
+        "version": "0.2.38"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.3",
@@ -13612,6 +13630,15 @@
       {
         "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "9f8618c70f22ef1b91d6c2c1ecea6d77d9a429b603252ece4eed93c7bdd5ae3f",
+        "size": 221436,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/horizonmatica_plus-0.6.3/horizonmatica_plus-0.6.3.hmod",
+        "version": "0.6.3"
+      },
+      {
+        "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
         "published": "2026-12-25",
         "sha256": "e8e62e29bd4dd9a4c70c5a9f9ce6fd64a33e1e00d73fcddd19d08b390bd87232",
         "size": 221209,
@@ -14169,6 +14196,15 @@
     "name": "Progress: Building",
     "source": "https://github.com/roman25565/hub-effortless-horizon",
     "versions": [
+      {
+        "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "d154928f8fda978d2b7c78645c46436354e981261265bca0096dbf8ab1060f4d",
+        "size": 90287,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/hub_effortless-0.4.3/hub_effortless-0.4.3.hmod",
+        "version": "0.4.3"
+      },
       {
         "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -17535,6 +17571,15 @@
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "ba178e97d46ce80464ddbfa5e022e2656a7c0006dac1b7333d83e6cb64fb19b5",
+        "size": 1164609,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/litematica-0.29.2-h4/litematica-0.29.2-h4.hmod",
+        "version": "0.29.2-h4"
+      },
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
         "published": "2026-12-25",
         "sha256": "213efccaab4d3db1b8b59132a15e52833d6e9f8e7f0b62930fa4a74e9995352c",
         "size": 1164421,
@@ -17891,6 +17936,15 @@
     "name": "Map Preview",
     "source": "https://github.com/selfmonoraque5/map-preview",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "90ccca6657f7420f55d59bd01a95ba3fab3e781c41240c2737e4e30789edc22d",
+        "size": 60416,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/map_preview-2.0.11/map_preview-2.0.11.hmod",
+        "version": "2.0.11"
+      },
       {
         "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -21648,6 +21702,15 @@
     "source": "https://github.com/AdLf0208/natures_aura",
     "versions": [
       {
+        "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "4c96c8fa9333180656b427594d53ecdbad9fe82ed8b6226809fde47c1357c225",
+        "size": 203988,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/naturesaura-0.2.43/naturesaura.hmod",
+        "version": "0.2.43"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.3",
         "published": "2026-12-23",
@@ -23447,6 +23510,15 @@
       {
         "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "56f3658651f19d6002ab90afea474da1b4c8bc0f4927fe60211ba82c7456de20",
+        "size": 24633,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/perkgate_horizonmatica-0.3.1/perkgate_horizonmatica-0.3.1.hmod",
+        "version": "0.3.1"
+      },
+      {
+        "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
         "published": "2026-12-25",
         "sha256": "d46b096e1ebe19839e20976e72879219aa8ad434a74ba5b09ef414d0d544ea92",
         "size": 24514,
@@ -24482,6 +24554,15 @@
     "name": "Progress",
     "source": "https://github.com/roman25565/progress-horizon",
     "versions": [
+      {
+        "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "2ce53513cbd22d12b559dc3d4e5f65435b1c949cc672e2e90c7c3db4c5f4f312",
+        "size": 5033,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/progress-2.2.0/progress-2.2.0.hmod",
+        "version": "2.2.0"
+      },
       {
         "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -27135,6 +27216,15 @@
     "source": "https://github.com/Unknownday/rustematica",
     "versions": [
       {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "bcce358658315b2c6c6b2904a8e656f96fa57996a6f02ac7a12435ca9e470cd6",
+        "size": 530949,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rustematica-1.4.1/rustematica-1.4.1.hmod",
+        "version": "1.4.1"
+      },
+      {
         "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-24",
@@ -28483,6 +28573,15 @@
     "name": "Silent Gear",
     "source": "https://github.com/AdLf0208/silent_gear",
     "versions": [
+      {
+        "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "4c373594b016cb283580087fba650fd080811cb476eaa7d35e5c7f4486e6634a",
+        "size": 246033,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/silentgear-0.2.48/silentgear.hmod",
+        "version": "0.2.48"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.3",
@@ -33080,6 +33179,23 @@
       }
     ]
   },
+  "villagers_in_a_box": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Villagers in a Box",
+    "source": "https://github.com/igoriv91/villagers-in-a-box",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "181577c02803ed80b7ea2ffce8bf1548988eeba7c1bacfd836ffea99e7df15bb",
+        "size": 4412754,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/villagers_in_a_box-0.20.3/villagers_in_a_box-0.20.3.hmod",
+        "version": "0.20.3"
+      }
+    ]
+  },
   "villages": {
     "kind": "mod",
     "license": "MIT",
@@ -33189,6 +33305,15 @@
     "name": "Voice Chat",
     "source": "https://github.com/JKearnsl/voice-chat",
     "versions": [
+      {
+        "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-26",
+        "sha256": "52860f39a2e991f8f80c7618d4959d6c41c058f8b6b9358752cc2f09c394041b",
+        "size": 557821,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/voice_chat-1.1.3/voice_chat.hmod",
+        "version": "1.1.3"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -33545,6 +33670,15 @@
     "name": "Wynncraft All in One (unofficial)",
     "source": "https://github.com/Csanad213/wynncraft-all-in-one-horizon",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "ee301e2302f1dec6bf1ebfdc1152647e0557586e70ad8ce63b70b42b257a6f20",
+        "size": 12889272,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wynncraft_all_in_one-0.28.0/wynncraft_all_in_one.hmod",
+        "version": "0.28.0"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",

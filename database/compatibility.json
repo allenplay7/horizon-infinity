@@ -1622,11 +1622,13 @@
       "easy_villagers"
     ],
     "name": "Easy Villagers",
-    "note": "",
-    "ports": [],
+    "note": "Villager pickup, trading and compact farms. Version 0.20.3 targets SDK ee172b7, outside the 0342a42 installer compatibility list. No gameplay test.",
+    "ports": [
+      "villagers_in_a_box"
+    ],
     "projectID": 400514,
     "slug": "easy-villagers",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
