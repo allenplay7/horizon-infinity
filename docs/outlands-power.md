@@ -2,7 +2,7 @@
 
 A normal Refined Storage Controller can run on a standard Infinity Nexus Miner in a **fresh full Outlands install**. The installer applies a compatibility patch to the existing storage mod. It leaves the energy requirement on. This vertical connection is specific to Horizon Infinity. No extra mod, native build or Creative Controller is needed.
 
-[Install Outlands](setup.md) · [Ingredients and recipes](outlands-power-cost.md) · [Per-mod tests](outlands-checks.md)
+[Install Outlands](setup.md) · [Ingredients and recipes](outlands-power-cost.md) · [Tier-one Miner and fuel reuse](outlands-field.md#assemble-and-fuel-a-tier-one-miner) · [Per-mod tests](outlands-checks.md)
 
 ## Build the network
 

@@ -4,7 +4,33 @@
 
 **Play with people you trust.** A map claim did not stop a visitor from taking items or changing blocks. An axe aimed at a zombie also hit a nearby player. For co-op play, [disable player damage](#protect-teammates) or leave room around nearby players.
 
-Two non-operator guests joined the same disposable Windows server over loopback. This run used Minecraft 26.4.1, Horizon `0342a42`, all nine world ZIPs, the local registration companion and all three client extras. Both guests and the server used the [native JEI option](outlands-viewer.md). The [stock viewer](outlands.md#recipe-viewer) has a separate startup issue. The tests used commands and supplied items.
+## Powered storage on ten ZIPs
+
+Two non-operator guests shared a Grid, 64k disk and Importer on a Windows loopback server. A [coal-fired Miner](outlands-power.md) powered the regular Controller. We used the default WASM viewer, supplied materials and a disposable world.
+
+| Check | Server result |
+| --- | --- |
+| Before enabling the Core pair | Both guests tried to take one shell in 12 rounds. Each time exactly one player got it. We then ran the Miner with the Grid open, withdrew and returned crystals, and saved four crystals and one shell. |
+| With the Core pair | All five items survived the restart. The guests [crafted and shared a Core](outlands-core.md). They tried to withdraw it together eight times, stored it on the disk, restarted and repeated eight more times. |
+| After restart | Both guests loaded all 5,588 recipes and joined Chunk Map. The player totals stayed at 110 and 50 XP through all 16 withdrawals. The first guest later completed all 15 milestones. |
+
+We counted items in both inventories and on the disk after each contested withdrawal. The same player won every contested round, so this checks item counts only. The second player withdrew the Core alone. Clicks came from two control sockets and may have landed on different ticks. [Test record](../tests/outlands-core.json)
+
+## Block details after a disconnect
+
+**If chest contents disappear from the tooltip**, check that GearBox WAILA is on. Its default toggle is **K**. Have the host check the server log with this command from the project folder.
+
+```powershell
+python tools/check-session.py "PATH_TO_SERVER/logs/latest.log" --kind trap
+```
+
+One server logged a WAILA callback failure with `Missing("host")` between two guests leaving. Horizon stopped the mod group. The log does not identify which player sent the request. Save and restart the server if the group stopped. Toggling the panel on the client cannot restart a failed server group.
+
+**A precaution we tested** was to press **K** to hide the panel, wait one second and then leave. After a server restart, both guests could see 11 emeralds in the same chest. When one guest left this way and the host changed the count to 23, the remaining guest saw 23. The clients and server logged no traps on that retest. This one run cannot establish that the toggle prevents every fault.
+
+## Earlier nine-ZIP tests
+
+Two non-operator guests joined the same disposable Windows server over loopback. This run used Minecraft 26.4.1, Horizon `0342a42`, all nine world ZIPs, the local registration companion and all three client extras. Both guests and the server used the [native JEI option](outlands-viewer.md). The [current installer](outlands.md#recipe-viewer) includes a fix for the registry viewer. The tests used commands and supplied items.
 
 ## Protect teammates
 

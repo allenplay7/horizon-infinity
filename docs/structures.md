@@ -2,7 +2,7 @@
 
 The regular [Outlands installer](setup.md#add-the-tested-extras) includes Small Structures by default alongside Warship and Nether Trials. The instructions below cover the larger native trial.
 
-[Illager Warship](warship.md) and [Nether Trials & Chambers](nether-trials.md) use the original releases from ATM10 8.8. [Small Structures](https://modrinth.com/datapack/small-structures/version/OcSVVBbP) is an optional addition for players who want more camps and ruins. Skip Small Structures for a closer match to ATM10. These additions leave the public Experimental 4 install unchanged.
+[Illager Warship](warship.md) and [Nether Trials & Chambers](nether-trials.md) use the original releases from ATM10 8.8. [Small Structures](https://modrinth.com/datapack/small-structures/version/OcSVVBbP) adds camps and ruins beyond ATM10. All three are manual options for this Workshop trial. The fresh full Outlands installer includes them automatically, with `--no-small-structures` available on both client and host.
 
 ![Illager Warship among icebergs on seed 4242](images/warship.png)
 
@@ -18,7 +18,7 @@ python tools/build-nether-trials-local.py "D:\Downloads\HellishTrials-neoforge-1
 python tools/stage-supplements.py $profile $world --pack small-structures --apply
 ```
 
-For a solo game, use the following setup instead. It links the ten baseline world ZIPs from the same drive. Run the three Python commands above after creating the links.
+For a solo game, link the ten Workshop ZIPs from the server folder after adding the late-game recipes and before installing any of the three extra structure packs. These paths must be on the same drive. Run the three Python commands above with these solo paths after creating the links.
 
 ```powershell
 $profile = ".\trial\client"

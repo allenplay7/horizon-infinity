@@ -2,9 +2,17 @@
 
 [Install](setup.md) · [Choose a viewer](outlands-viewer.md) · [Per-mod gameplay checks](outlands-checks.md) · [Results](../tests/jei-batches.json)
 
-## Current ten-ZIP installer
+## Full installer with Infinity Core
 
-The [storage integration retest](../tests/miner-power.json) repeats these checks with [Miner power](outlands-power.md) available. The earlier viewer comparison used the registry storage package.
+**Default viewer** passed first launch and reopen with all 5,588 recipes, including the [Relay and Core](outlands-core.md). Both runs loaded 31 WASM modules and 117 chunks, joined Chunk Map and saved. Decoding took 26 and 25 batches respectively, with a longest batch of 4 ms. The reopen logged a dropped leave message after the map finished saving.
+
+**Optional native viewer** also passed both launches with 30 WASM modules. Both loaded 117 chunks and saved the map. The reopen had the same late leave message. This test does not count recipes in the native viewer.
+
+[Current measurements](../tests/outlands-core.json) include two guests sharing a powered Grid on the matching server. Both loaded all recipes on both joins. The [server exit fault](outlands-multiplayer.md#block-details-after-a-disconnect) and [separate map timeout](map-recovery.md#if-there-are-zero-pending-segments) still need attention on this Horizon build.
+
+## Ten ZIPs before the Core update
+
+The earlier [storage integration retest](../tests/miner-power.json) repeats these checks with [Miner power](outlands-power.md) available. The earlier viewer comparison used the registry storage package.
 
 Both default solo runs logged a dropped leave notification after Chunk Map finished saving with zero regions pending. The world reopened successfully. The same warning appeared before the storage change. The smoke check reports it as `late-leave-on-shutdown` only after that save message. An earlier occurrence fails the check. The dedicated storage test showed no dropped leave.
 
@@ -54,7 +62,7 @@ Only use this second command if you trust the installed native build. Native cod
 python tools/smoke-outlands.py "PATH_TO_VERSIONS/nightly-2026-12-25-0342a42" native-results --work-dir . --native-jei NATIVE_BUILD_TAG --trust-native-code
 ```
 
-The tool uses one temporary profile per command, shares cached packages where possible and removes the profile afterwards. It leaves `results.json`, `fresh.log` and, if the world saved, `reopen.log`. Review logs for personal information before sharing. The current test also compares the [fresh HUD defaults](outlands-hud.md) before launch and after both stages. The default test requires a complete 5,586-recipe list after the last reload on each launch. A hook trap fails the test even if the client exits normally. Known file notices are reported separately. The two results directories must be new.
+The tool uses one temporary profile per command, shares cached packages where possible and removes the profile afterwards. It leaves `results.json`, `fresh.log` and, if the world saved, `reopen.log`. Review logs for personal information before sharing. The current test also compares the [fresh HUD defaults](outlands-hud.md) before launch and after both stages. The default test requires a complete 5,588-recipe list after the last reload on each launch. A hook trap fails the test even if the client exits normally. Known file notices are reported separately. The two results directories must be new.
 
 ## Earlier timing experiment
 

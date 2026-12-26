@@ -82,7 +82,7 @@ def lootr_claims(advancements):
     return claims
 
 
-def audit(path, *, base_complete=False, lootr=False):
+def audit(path, *, base_complete=False, lootr=False, core_complete=False, outlands_complete=False):
     if path.suffix.lower() != ".json":
         raise AuditError("Expected a player advancement JSON file.")
     completed = completed_advancements(path)
@@ -91,12 +91,23 @@ def audit(path, *, base_complete=False, lootr=False):
     goals = list(quests["goals"](catalog))
     identify = quests["advancement_id"]
     base = [goal for goal in goals if goal.get("pack", "base") == "base" and goal.get("items")]
-    missing = [goal["id"] for goal in base if identify(goal) not in completed]
-    lines = [f"Base milestones complete: {len(base) - len(missing)}/{len(base)}."]
+    missing_base = [goal["id"] for goal in base if identify(goal) not in completed]
+    lines = [f"Base milestones complete: {len(base) - len(missing_base)}/{len(base)}."]
     valid = True
-    if base_complete and missing:
-        lines.append("Missing base milestones: " + ", ".join(missing) + ".")
+    if (base_complete or outlands_complete) and missing_base:
+        lines.append("Missing base milestones: " + ", ".join(missing_base) + ".")
         valid = False
+    if core_complete or outlands_complete:
+        core = [goal for goal in goals if goal.get("pack") == "core" and goal.get("items")]
+        missing_core = [goal["id"] for goal in core if identify(goal) not in completed]
+        lines.append(f"Core milestones complete: {len(core) - len(missing_core)}/{len(core)}.")
+        if missing_core:
+            lines.append("Missing Core milestones: " + ", ".join(missing_core) + ".")
+            valid = False
+        if outlands_complete:
+            total = len(base) + len(core)
+            count = total - len(missing_base) - len(missing_core)
+            lines.append(f"Outlands milestones complete: {count}/{total}.")
     if lootr:
         claims = lootr_claims(path)
         lines.append(f"Saved Lootr claims: {claims}.")
@@ -114,10 +125,13 @@ def main(argv=None):
     parser = PrivateParser(description=__doc__)
     parser.add_argument("advancement_file", type=Path)
     parser.add_argument("--base-complete", action="store_true", help="Require all 13 base milestones")
+    parser.add_argument("--core-complete", action="store_true", help="Require both Infinity Core milestones")
+    parser.add_argument("--outlands-complete", action="store_true", help="Require all 15 base and Core milestones")
     parser.add_argument("--lootr", action="store_true", help="Compare Lootr milestones with the same player's saved claims")
     options = parser.parse_args(argv)
     try:
-        valid, lines = audit(options.advancement_file, base_complete=options.base_complete, lootr=options.lootr)
+        valid, lines = audit(options.advancement_file, base_complete=options.base_complete, lootr=options.lootr,
+                             core_complete=options.core_complete, outlands_complete=options.outlands_complete)
     except AuditError as error:
         parser.exit(2, f"Error: {error}\n")
     print("\n".join(lines))

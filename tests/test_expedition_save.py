@@ -71,6 +71,39 @@ class ExpeditionSaveTests(unittest.TestCase):
                 self.write_stats(claims or None)
                 self.assertEqual(self.cli("--lootr")[0], 0)
 
+    def test_core_completion_is_independent_of_base_and_private_records(self):
+        self.record("other:private-achievement")
+        self.record("infinity_expedition_core:root")
+        self.record("infinity_expedition_core:resonance_relay")
+        self.record("infinity_expedition_core:infinity_core", done=False)
+        self.write(self.advancements, self.saved)
+        status, output = self.cli("--core-complete")
+        self.assertEqual(status, 1)
+        self.assertIn("Core milestones complete: 1/2.", output)
+        self.assertIn("Missing Core milestones: infinity_core.", output)
+        self.assertNotIn("private-achievement", output)
+        self.record("infinity_expedition_core:infinity_core")
+        self.write(self.advancements, self.saved)
+        self.assertEqual(self.cli("--core-complete"),
+                         (0, "Base milestones complete: 0/13.\nCore milestones complete: 2/2.\n"))
+        self.assertEqual(self.cli("--outlands-complete")[0], 1)
+
+    def test_outlands_requires_all_fifteen_with_or_without_other_flags(self):
+        for goal in QUESTS["goals"](QUESTS["load_catalog"]()):
+            if goal.get("pack", "base") == "base" and goal.get("items"):
+                self.record(QUESTS["advancement_id"](goal))
+        self.record("infinity_expedition_core:resonance_relay")
+        self.write(self.advancements, self.saved)
+        status, output = self.cli("--outlands-complete")
+        self.assertEqual(status, 1)
+        self.assertIn("Outlands milestones complete: 14/15.", output)
+        self.record("infinity_expedition_core:infinity_core")
+        self.write(self.advancements, self.saved)
+        result = self.cli("--outlands-complete")
+        self.assertEqual(result, (0, "Base milestones complete: 13/13.\nCore milestones complete: 2/2.\n"
+                                 "Outlands milestones complete: 15/15.\n"))
+        self.assertEqual(self.cli("--outlands-complete", "--base-complete", "--core-complete"), result)
+
     def test_lootr_detects_missing_and_premature_completion(self):
         self.record("infinity_expedition_frontier:lootr_claim_1")
         self.record("infinity_expedition_frontier:lootr_claim_50")

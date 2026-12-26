@@ -132,6 +132,7 @@ class ATMStructureTests(unittest.TestCase):
             ("stock-jei", ("--stock-jei",), True, True),
             ("stock-storage", ("--stock-storage",), True, True),
             ("both-stock", ("--stock-jei", "--stock-storage"), True, True),
+            ("no-expedition", ("--no-expedition",), True, True),
         )
         for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
             for mode, switches, small, extras in scenarios:
@@ -153,7 +154,7 @@ class ATMStructureTests(unittest.TestCase):
     def test_optional_flags_require_full_outlands_and_extras_are_client_only(self):
         for module in (CLIENT, SERVER):
             options = ["--small-structures", "--no-small-structures", "--compression", "--no-compression",
-                       "--stock-jei", "--stock-storage"]
+                       "--stock-jei", "--stock-storage", "--no-expedition"]
             if module is CLIENT:
                 options.extend(("--client-extras", "--no-client-extras"))
             for mode in ((), ("--expanded",), ("--frontier",), ("--outlands", "--bare"),
@@ -162,6 +163,7 @@ class ATMStructureTests(unittest.TestCase):
                     args = module["parse_args"](["destination", *mode])
                     self.assertFalse(args.small_structures)
                     self.assertFalse(args.compression)
+                    self.assertFalse(args.expedition)
                     if module is CLIENT:
                         self.assertFalse(args.client_extras)
                     for flag in options:
@@ -341,12 +343,21 @@ class ATMStructureTests(unittest.TestCase):
             self.assertFalse((output / "horizon-mods" / excluded.name).exists())
             self.assertEqual(flags.count(f"mod.{key}:true"), 1)
         self.assertEqual([Path(event.args[0]).name for event in patch_loader.call_args_list], used_patches)
-        if full and not bare:
+        use_quests = full and not bare and "--no-expedition" not in switches
+        if use_quests:
             self.assertEqual(hashlib.sha256(expedition.read_bytes()).hexdigest(), module["OPTIONS"]["EXPEDITION_SHA256"])
             self.assertEqual(flags.count("mod.infinity_expedition:true"), 1)
         else:
             self.assertFalse(expedition.exists())
             self.assertNotIn("mod.infinity_expedition:true", flags)
+        for key, pin in module["OPTIONS"]["core_pins"](ROOT).items():
+            package = output / "horizon-mods" / pin["file"]
+            if use_quests:
+                self.assertEqual(hashlib.sha256(package.read_bytes()).hexdigest(), pin["sha256"])
+                self.assertEqual(flags.count(f"mod.{key}:true"), 1)
+            else:
+                self.assertFalse(package.exists())
+                self.assertNotIn(f"mod.{key}:true", flags)
         options = {"server": True} if module is SERVER else {}
         if bare:
             verify.assert_not_called()
@@ -372,12 +383,12 @@ class ATMStructureTests(unittest.TestCase):
                 local_pin = home / "progression/build/infinity_expedition-0.1.0.hmod"
                 local_pin.parent.mkdir(parents=True)
                 local_pin.write_bytes(b"wrong")
-                real_read = module["OPTIONS"]["read_expedition"]
+                real_read = module["OPTIONS"]["read_outlands_quests"]
                 readonly = Mock(side_effect=lambda _: real_read(home))
                 launcher = Mock()
                 loader = Mock()
                 destination = home / "not-created"
-                with patch.dict(module["OPTIONS"], {"read_expedition": readonly}), patch.dict(
+                with patch.dict(module["OPTIONS"], {"read_outlands_quests": readonly}), patch.dict(
                     module[entry].__globals__, {"runpy": SimpleNamespace(run_path=loader), "instance_cli": launcher},
                 ):
                     with self.assertRaisesRegex(ValueError, "Expedition archive differs"):

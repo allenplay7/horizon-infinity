@@ -15,7 +15,7 @@ Fresh full installs include [block drop and Miner fixes](outlands-drops.md). Use
 
 **Use InfinityOutlandsPlus.** Creating a different world through the menu skips the prepared world ZIPs. Keep the registration companion and ZIPs enabled for the life of this save. Removing Nullscape can prevent it from opening.
 
-The installer checks 62 registry packages, three client extras, the registration companion, [Expedition quests](outlands.md#expedition-quests), Compact Blocks and ten world ZIPs. It patches [JEI recipe loading](outlands-viewer.md), [Refined Storage](outlands-power.md) and [Miner inventories](outlands-drops.md). These fixes run without a native build. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
+The installer checks 62 registry packages, three client extras, the registration companion, Infinity Core, [Expedition quests](outlands.md#expedition-quests), Compact Blocks and ten world ZIPs. It patches [JEI recipe loading](outlands-viewer.md), [Refined Storage](outlands-power.md) and [Miner inventories](outlands-drops.md). These fixes run without a native build. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
 
 <a id="add-the-tested-extras"></a>
 
@@ -29,8 +29,9 @@ Use these switches on the original install command. You can combine the first th
 | --- | --- |
 | `--no-small-structures` | Skip the extra camps and ruins. |
 | `--no-compression` | Skip Compact Blocks and its recipe ZIP together. Use this on both sides to keep the nine-ZIP layout. |
+| `--no-expedition` | Omit the quest line and both Infinity Core recipes. Use the same switch on client and server. |
 | `--no-client-extras` | Skip all three client extras. Use this switch only on clients. |
-| `--stock-storage` | Use the original Refined Storage on both sides. This removes the Miner power connection and [Importer overflow fix](outlands-power.md#importer-checks). |
+| `--stock-storage` | Use the original Refined Storage on both sides. This removes the Miner power connection and [Importer overflow fix](outlands-power.md#importer-checks). The block-drop and Miner inventory fixes still apply. |
 | `--stock-jei` | Use the original registry viewer on both client and server. It can time out on reopen. |
 | `--native-jei --trust-native-code` | Choose the [native recipe viewer](outlands-viewer.md#fresh-install) on the full solo setup. Native code runs with your account permissions. |
 | `--world-packs` | Use the earlier six ZIPs without the two ATM10 structures, Small Structures, compression, Expedition or the three client extras. |
@@ -43,12 +44,12 @@ Existing saves keep their original world packs. To change only the extras on a s
 | Option | Why it stays separate |
 | --- | --- |
 | [Native JEI](outlands-viewer.md) | It passed both launches but requires a trusted Windows build. The default viewer works without it. |
-| [Workshop and Harvest](combined.md) | They require matching native projects on client and server. Vast Star needs the Workshop progression recipes. Removing it broke an earlier test save. |
+| [Workshop and Harvest](combined.md) | These separate native trials require matching native projects on client and server. Workshop with Outlands selects its own package set and world packs. Vast Star needs the Workshop progression recipes. Removing it broke an earlier test save. |
 | [Other terrain and food packs](structures.md) | Amplified Nether changes terrain. Better Bites and Silly Eatables change food or crafting progression. These combinations need their own world tests. |
 
 ## Add world packs
 
-A fresh default world includes Explorify, Nullscape, Structory, Structory Towers, Towns and Towers, a compatibility fix, Illager Warship, Nether Trials, Small Structures and the Compact Blocks exchanges. The installer builds one local registration companion. [Verify your installation](outlands.md#verify-your-installation)
+A fresh default world includes Explorify, Nullscape, Structory, Structory Towers, Towns and Towers, Illager Warship, Nether Trials, Small Structures, and the Compact Blocks exchanges. The tenth ZIP is the compatibility pack, which includes the [block-drop corrections](outlands-drops.md). The installer also builds one local registration companion. [Verify your installation](outlands.md#verify-your-installation)
 
 ## Add the two ATM10 structures
 
@@ -68,13 +69,13 @@ Run this from the same checkout with a new directory on the cache drive. The `--
 python tools/stage-server.py NEW_DIRECTORY --outlands --share
 ```
 
-This stages 50 base packages with the same gameplay fixes, the registration companion, Expedition, Compact Blocks and the same ten ZIPs. Initialize the server with the pinned nightly, review the EULA and set the world name to **InfinityOutlandsPlus** before first start. Match the world options, JEI, Refined Storage and both Infinity Nexus packages on the client and server. The three client extras stay off the server. For `--bare`, choose your own new world. [Multiplayer results](outlands.md#local-atm10-structures)
+This stages 50 base packages with the same gameplay fixes, the registration companion, Expedition, Infinity Core, the two Core goals, Compact Blocks and the same ten ZIPs. Initialize the server with the pinned nightly, review the EULA and set the world name to **InfinityOutlandsPlus** before first start. Match the world options, JEI, Refined Storage and both Infinity Nexus packages on the client and server. The three client extras stay off the server. For `--bare`, choose your own new world. [Multiplayer results](outlands.md#local-atm10-structures)
 
 Use `--frontier` for Experimental 3 with 35 server packages, `--expanded` for the 12-package Experimental 2 server, or omit the flag for the seven-package Experimental 1 server. [Optional native preview setup](native-setup.md) · [Optional Harvest trial](harvest-results.md)
 
 ## First launch
 
-[Mining and pickaxe guide](outlands-mining.md) · [Exploration results](world-checks.md) · [Help with a Chunk Map disconnect on reopen](map-recovery.md)
+[Mining and pickaxe guide](outlands-mining.md) · [Coal-powered storage](outlands-power.md) · [Crafting and Miner tiers](outlands-field.md) · [Exploration results](world-checks.md) · [Help with a Chunk Map disconnect on reopen](map-recovery.md)
 
 Use **M** for Chunk Map and **J** for Block Meter. If J was already assigned, select your preferred key under Controls. [More controls and test results](outlands-checks.md#controls)
 

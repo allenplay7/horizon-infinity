@@ -4,7 +4,7 @@ The largest trial now includes the [Frontier Beacon Core](../progression/endgame
 
 [Home](../README.md) · [Windows release](setup.md) · [Earlier multiplayer results](harvest-results.md) · [ATM10 settings](atm-settings.md)
 
-Use **[Outlands](setup.md)** for the regular launcher install. [Workshop checks](workshop-checks.md) cover Lootr, Frontier quests and texture warnings. This page is for testers building native code on Windows. Use a fresh world on Horizon Nightly `0342a42` for Minecraft 26.4.1.
+Use **[Outlands](setup.md)** for the regular launcher install, including the [WASM viewer](outlands-viewer.md), [coal-powered storage](outlands-power.md), and [machine and block-drop fixes](outlands-drops.md). This page covers separate Windows native builds on Horizon Nightly `0342a42` for Minecraft 26.4.1. Use a fresh world. [Workshop checks](workshop-checks.md) cover Lootr, Frontier quests and texture warnings.
 
 ## Certus Quartz
 
@@ -29,7 +29,7 @@ Workshop adds [Carry On, ComputerCraft, Elevator, Gateways, Mekanism Tools, Mini
 
 ## Workshop with Outlands
 
-The `--outlands` option includes the native viewer, the eight [Outlands WASM mods](../pack/outlands.json) and the Frontier Beacon Core add-on. All eleven data archives from Experimental 4 were already in Workshop. The new group also seeds the ATM10 books-only tooltip setting and generates local [ElevatorID and XNet resource packs](../integrations/textures/README.md).
+The `stage-combined.py --outlands` option selects the native viewer, the eight [Outlands WASM mods](../pack/outlands.json) and the Frontier Beacon Core add-on. All eleven registry data archives from Experimental 4 were already in Workshop. It uses the Workshop world ZIPs and locked native build. The regular Outlands installer’s WASM replacements and updated block-drop and Miner fixes apply to the separate [full Outlands profile](setup.md). Workshop with Outlands also seeds the ATM10 books-only tooltip setting and generates local [ElevatorID and XNet resource packs](../integrations/textures/README.md).
 
 One guest connected to a local Windows server, crafted the trophy from five supplied ingredients and earned 34 XP. The trophy, three milestones and XP persisted through a full restart. Searching for `frontier beacon` in native JEI showed the recipe. The first inventory opening took longer than six seconds. [Test record](../tests/workshop-outlands.json)
 
@@ -78,7 +78,7 @@ Use `--outlands` for the largest group. Substitute `--foundry-jei` for the previ
 | `trial/native-source` | Review these native projects and their Rust dependencies before compiling. |
 | `trial/client` | Use as the isolated guest game directory with the matching native client. |
 | `trial/server` | Use as the server directory. It starts with loopback binding and account verification enabled. |
-| `trial/server/InfinityHarvest/datapacks` | Leave all nine ZIPs enabled from first startup. |
+| `trial/server/InfinityHarvest/datapacks` | Leave all nine baseline ZIPs enabled. Add the optional world packs only after binding and before first startup. |
 | `trial/combined.json` | Keep the generated hashes with your build for comparison. |
 
 Staging does not compile code, grant trust, accept the EULA, change the selected launcher profile or start the game. It verifies the [world registrations](world-registrations.md), [loot and generation fixes](world-fixes.md) and package sets before publishing the folder. Shared archives are hard links. Replace whole files when updating to avoid changing other profiles through a shared link.

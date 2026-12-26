@@ -2,6 +2,7 @@
 
 
 import hashlib
+import json
 import runpy
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from pathlib import Path
 EXPEDITION_ID = "infinity_expedition"
 EXPEDITION_FILE = "infinity_expedition-0.1.0.hmod"
 EXPEDITION_SHA256 = "00697f6bada3bd4e5893d43c210e5ccddb362a462fd69c1ff1b1ef6495fd9b8e"
+CORE_DIRECTORIES = {"infinity_core": "dist", "infinity_expedition_core": "progression/build"}
 
 
 def full_outlands(args):
@@ -22,10 +24,26 @@ def read_expedition(root):
     return payload
 
 
-def stage_expedition(mods, payload):
-    with (mods / EXPEDITION_FILE).open("xb") as stream:
-        stream.write(payload)
-    return EXPEDITION_ID
+def core_pins(root):
+    pins = json.loads((root / "pack/content.lock.json").read_bytes())
+    return {key: pins[key] for key in CORE_DIRECTORIES}
+
+
+def read_outlands_quests(root):
+    packages = [(EXPEDITION_ID, EXPEDITION_FILE, read_expedition(root))]
+    for key, pin in core_pins(root).items():
+        payload = (root / CORE_DIRECTORIES[key] / pin["file"]).read_bytes()
+        if hashlib.sha256(payload).hexdigest() != pin["sha256"]:
+            raise ValueError(f"{key} archive differs from its reviewed pin")
+        packages.append((key, pin["file"], payload))
+    return packages
+
+
+def stage_outlands_quests(mods, packages):
+    for key, filename, payload in packages:
+        with (mods / filename).open("xb") as stream:
+            stream.write(payload)
+        yield key
 
 
 def stage_patches(args, cache, pins):
@@ -63,6 +81,7 @@ def add_options(parser, *, client):
                         help="Use the pinned local Nether Trials JAR in place of its download")
     toggle(parser, "small-structures", "Small Structures on both client and host")
     toggle(parser, "compression", "Compact Blocks and its Outlands world datapack")
+    toggle(parser, "expedition", "Infinity Expedition and the Infinity Core pair")
     if client:
         toggle(parser, "client-extras", "FPS Overlay, Particle Rain and Smooth Swapping on the client")
 
@@ -83,7 +102,7 @@ def resolve(parser, args):
     for flag in ("stock_jei", "stock_storage"):
         if getattr(args, flag) and not full:
             parser.error(f"--{flag.replace('_', '-')} requires the full --outlands setup")
-    for name in ("small_structures", "compression", "client_extras"):
+    for name in ("small_structures", "compression", "expedition", "client_extras"):
         if hasattr(args, name):
             choice = getattr(args, name)
             if choice is not None and not full:

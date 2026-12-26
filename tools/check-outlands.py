@@ -99,6 +99,23 @@ def audit_flags(lines, ids):
     return errors
 
 
+def add_quest_pins(mods, lines, archives, enabled, require_defaults):
+    flags = {line.partition(":")[0].strip() for line in lines}
+
+    def present(key, filename):
+        path = mods / filename
+        return f"mod.{key}" in flags or path.exists() or path.is_symlink()
+
+    core = OPTIONS["core_pins"](ROOT)
+    require_core = require_defaults or any(present(key, pin["file"]) for key, pin in core.items())
+    if require_core or present(EXPEDITION, EXPEDITION_FILE):
+        archives[EXPEDITION_FILE] = OPTIONS["EXPEDITION_SHA256"]
+        enabled.add(EXPEDITION)
+    if require_core:
+        archives.update({pin["file"]: pin["sha256"] for pin in core.values()})
+        enabled.update(core)
+
+
 def has_small_structures(profile, server, world):
     path = (profile if server else profile / "saves") / world / "datapacks" / SMALL_STRUCTURES
     return path.exists() or path.is_symlink()
@@ -284,11 +301,7 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
     else:
         # Do not parse unverified packs to reconstruct the companion.
         archives[companion] = None
-    expedition_path = mods / EXPEDITION_FILE
-    expedition_flag = any(line.partition(":")[0].strip() == f"mod.{EXPEDITION}" for line in lines)
-    if require_defaults or expedition_path.exists() or expedition_path.is_symlink() or expedition_flag:
-        archives[EXPEDITION_FILE] = OPTIONS["EXPEDITION_SHA256"]
-        enabled.add(EXPEDITION)
+    add_quest_pins(mods, lines, archives, enabled, require_defaults)
     errors.extend(audit_files(mods, archives, ".hmod"))
     errors.extend(audit_flags(lines, enabled))
     # Reject untracked extra flags, including a disabled or malformed entry.
@@ -335,7 +348,7 @@ def main():
     parser.add_argument("--world", default="InfinityOutlandsPlus")
     parser.add_argument("--native-jei", action="store_true", help="Expect the reversible native viewer layout")
     parser.add_argument("--small-structures", action="store_true", help="Require Small Structures in the world ZIPs")
-    parser.add_argument("--defaults", action="store_true", help="Require ten world ZIPs, base Expedition, Compact Blocks and all three extras on clients")
+    parser.add_argument("--defaults", action="store_true", help="Require ten world ZIPs, Expedition with the Core pair, Compact Blocks and all three extras on clients")
     parser.add_argument("--hud", action="store_true",
                         help="Compare client HUD choices with fresh defaults, including intentional customizations")
     logs = parser.add_mutually_exclusive_group()
@@ -372,6 +385,8 @@ def main():
             print("Original storage lacks the Importer overflow fix. See docs/outlands-power.md.")
     if (args.profile / "horizon-mods" / EXPEDITION_FILE).is_file():
         print("Base Infinity Expedition matches.")
+    if any((args.profile / "horizon-mods" / pin["file"]).is_file() for pin in OPTIONS["core_pins"](ROOT).values()):
+        print("Infinity Core and its Expedition chapter match.")
     if has_compression:
         print("Compact Blocks and its compression recipes match.")
     extras = tracked_extras(args.profile, args.server, read("pack/client-extras.json")["packages"])

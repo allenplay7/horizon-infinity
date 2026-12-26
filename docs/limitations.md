@@ -8,8 +8,9 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 - [Two-player checks](outlands-multiplayer.md) confirmed that visitors could open chests and change blocks in a claimed chunk. A charged iron axe also hit a nearby guest for nine health points when aimed at a zombie. Play with a trusted group. [Turning off PvP or team friendly fire](outlands-multiplayer.md#protect-teammates) prevented the axe damage.
 
+- [GearBox WAILA](outlands-multiplayer.md#block-details-after-a-disconnect) stopped once as two guests left the server. If chest details stop updating and the log reports a WAILA callback fault, save and restart the server.
 - Older top-left maps can cover the compass distance. Press **Ctrl+M** and close the map with **Esc**. The [current layout](outlands-hud.md) separates them. Durability Viewer cannot read a remote guest's inventory on this build. Inventory HUD Next displays remaining uses.
-- [Chunk Map recovery](map-recovery.md) helped after extensive exploration caused a disconnect on reopen. A large pending map journal can coincide with a 100 ms timeout.
+- [Chunk Map recovery](map-recovery.md) helped after extensive exploration caused a disconnect on reopen. A large pending map journal can coincide with a 100 ms timeout. We also saw a timeout with no pending journal while another world was loading.
 - [World checks](world-checks.md) found two usable End portals and one Better Strongholds site without detected frames. Forest village populations varied. [Skipped world files](world-checks.md#files-horizon-skips) include surface builders and structure tags.
 
 - [Review all 62 packages](outlands-checks.md). The [JEI patch](outlands-smoke.md) spreads decoding across ticks. Horizon still sends the whole recipe list in one call, which can exceed the 100 ms limit on slower machines. The [native viewer option](outlands-viewer.md) passed six gameplay starts and [two fresh installer checks](outlands-smoke.md). Press Ctrl+O if JEI covers the Miner's status panel. [Check a session log](outlands.md#verify-your-installation) even when the launcher reports success.
@@ -19,7 +20,7 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 ## Combined multiplayer trial
 
-[Workshop setup and results](combined.md) cover a separate Windows native build. The WASM viewer times out on this group. The native viewer passed recipe search and crafting transfer after an initial delay. An [optional local fix](../integrations/textures/README.md) converts seven ElevatorID textures for ChunkMap. The 113-package guest reported zero missing map colours after restart. The server skips six atlas sources. [Client samples](workshop-checks.md#textures) rendered correctly. Horizon rejects nine upstream Lootr advancements. Frontier tracks personal claim totals separately. The ComputerCraft port has no full ROM. The seven additional Workshop ports need more survival and long-session testing.
+[Workshop setup and results](combined.md) cover a separate Windows native build. The original WASM viewer timed out in that trial. The native viewer passed recipe search and crafting transfer after an initial delay. The [Workshop with Outlands stage](../integrations/textures/README.md) converts seven ElevatorID textures for ChunkMap. The 113-package guest reported zero missing map colours after restart. The server skips six atlas sources. [Client samples](workshop-checks.md#textures) rendered correctly. Horizon rejects nine upstream Lootr advancements. Frontier tracks personal claim totals separately. The ComputerCraft port has no full ROM. The seven additional Workshop ports need more survival and long-session testing.
 
 The engine reports five XNet source models with unsupported properties. The [Workshop resource pack](../integrations/textures/README.md#xnet-antenna-and-redstone-proxies) supplies replacement visuals. It cannot change the source diagnostics. Storage Delight's `/storagedelight client` registration also logs a name collision. The solo test still returned 169 catalog entries and a working oak drawer. Dedicated command behavior needs further testing.
 
@@ -38,7 +39,7 @@ The [extra structure test](structures.md) covered solo play and one guest on a l
 | Issue | What it means for players |
 | --- | --- |
 | Limited upgrade testing | One [additive test](trial-results.md#adding-mods-to-an-existing-world) passed on the same nightly. No certified upgrade path. Keep the original world and backups with their profile. |
-| Incomplete survival route | A [Survival run](survival-tech.md#from-an-empty-inventory) reached an Iron Furnace and automatic hopper extraction with resource searches. A separate [Workshop run](survival-tech.md#automatic-iron-processing) generated power and processed iron automatically. Digital storage still needs a run from an empty inventory. |
+| Incomplete survival route | A [Survival run](survival-tech.md#from-an-empty-inventory) reached an Iron Furnace and automatic hopper extraction with resource searches. A separate [Workshop run](survival-tech.md#automatic-iron-processing) generated power and processed iron automatically. A [full Outlands guest](outlands-power-cost.md#dedicated-survival-crafting-check) started empty and crafted and powered a normal digital storage network with supplied materials. Acquiring every ingredient in Survival remains unverified. |
 | Experimental 4 coverage | [Outlands](outlands.md) with original JEI had intermittent timeouts. The patched viewer passed solo and guest crafting checks. Restart if the recipe list disappears. One guest joined the [eight-ZIP setup](outlands.md#local-atm10-structures). [Two guests](outlands-multiplayer.md) joined with all nine ZIPs, three client extras and native JEI. |
 | Experimental 3 coverage | The 43-mod Windows solo profile opened and reopened one disposable world. Startup checks leave survival progression, recipe behavior, performance under load and E3 multiplayer unverified. [Frontier results](frontier.md) |
 | Silent’s Gems ores | The E3 smoke runs reported 28 unread worldgen inputs and 11 unavailable placed features. Availability of its ores in survival remains unverified. |
@@ -50,7 +51,7 @@ The [extra structure test](structures.md) covered solo play and one guest on a l
 | Earlier multiplayer scope | Two local Windows clients finished a [one-hour stationary run](trial-results.md#one-hour-dedicated-test) on the 31-package server. Public servers, Linux gameplay, long active sessions and lag under load remain unverified. |
 | Optional native trial | Horizon skipped the Things texture atlas source `things:layers`. The glove equipped and granted Haste II. Other visuals and equipment effects remain unverified. [Trial results](trial-results.md) |
 | Field trial | Right-Click Crops and Mo’ Structures target 26.3. Their limited 26.4.1 checks passed. Wearable Lanterns requires an additional mod for dynamic light. [Results](trial-results.md#field-trial) |
-| Quest coverage | The in-game rewards are optional add-ons. Some tasks need manual checks, and later chapters depend on additional ports. [Quest guide](../progression/README.md) |
+| Quest coverage | Full Outlands includes 13 base goals and [two Infinity Core milestones](outlands-core.md). Later chapters use additional packages or manual checks. [Quest guide](../progression/README.md) |
 
 ## Horizon and launcher
 

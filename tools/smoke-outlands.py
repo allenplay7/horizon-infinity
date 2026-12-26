@@ -215,8 +215,8 @@ def run_stage(game, resources, home, output, stage, classifier, expected):
     crafting = None
     if expected == WASM_COUNT:
         crafting = check_crafting(log)
-        if not crafting or crafting["recipes"] != 5586 or crafting["slices"] < 22:
-            log_failures.append("Expected the complete 5,586-recipe JEI index in batches of at most 256")
+        if not crafting or crafting["recipes"] != 5588 or crafting["slices"] < 22:
+            log_failures.append("Expected the complete 5,588-recipe JEI index in batches of at most 256")
     saved = level_saved(home / "saves" / WORLD / "level.dat")
     if not saved:
         failures.append("No valid saved level.dat")

@@ -25,11 +25,11 @@ Add `--no-compression` to both the [client and server commands](setup.md) to ski
 
 ## Recipe viewer
 
-In a separate [fresh install test](outlands-smoke.md), stock JEI stopped on reopen after exceeding its 100 ms limit. The same issue occurred before compression was included. The native viewer passed both launches and requires explicit trust.
+In an earlier [fresh install test](outlands-smoke.md), original registry JEI stopped on reopen after exceeding its 100 ms limit. The same issue occurred before compression was included. The current default uses the batching fix. It passed the ten-ZIP startup and reopen checks, and a dedicated guest transferred and crafted compressed tuff. The optional native viewer passed both launches and requires explicit trust.
 
 ## What passed
 
-We used Windows, Minecraft 26.4.1 and Horizon Nightly `0342a42`. Compact Blocks 0.1.0 targets 26.3. We verified this combination on 26.4.1. The Survival guest used the stock viewer. The tests supplied the inputs.
+We used Windows, Minecraft 26.4.1 and Horizon Nightly `0342a42`. Compact Blocks 0.1.0 targets 26.3. We verified this combination on 26.4.1. The full conversion trial used the original registry viewer. The tests supplied the inputs.
 
 - **All 51 pairs** passed. For each material and tier the guest compressed nine blocks of the previous tier, exchanged the result in both directions, then unpacked it. The client and server both reported the expected items and quantities.
 - **Server restart.** Nine second-tier Compact tuff blocks stayed in a chest. Withdrawing them emptied the chest. They unpacked into 81 first-tier blocks and then 729 ordinary tuff across 12 inventory slots.

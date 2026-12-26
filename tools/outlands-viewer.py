@@ -65,6 +65,7 @@ def validate(homes, native):
     layouts = set()
     wasm_versions = set()
     storage_editions = set()
+    core = CHECK["OPTIONS"]["core_pins"](ROOT)
     for index, home in enumerate(homes):
         server = index == 1
         wasm_versions.add(FILES["check"](home, native))
@@ -77,6 +78,7 @@ def validate(homes, native):
             CHECK["has_small_structures"](home, server, "InfinityOutlandsPlus"),
             (home / "horizon-mods" / CHECK["COMPACT_FILE"]).is_file(),
             (home / "horizon-mods" / CHECK["EXPEDITION_FILE"]).is_file(),
+            all((home / "horizon-mods" / pin["file"]).is_file() for pin in core.values()),
         ))
     if len(layouts) != 1:
         raise ValueError("Client and server must use the same world packs and shared add-ons")

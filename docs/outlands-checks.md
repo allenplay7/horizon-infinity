@@ -6,11 +6,13 @@ Base Outlands ran on Windows with Minecraft 26.4.1 and Horizon nightly `0342a42`
 
 **Earlier trial** and **Workshop** observations apply to those separate profiles. They supplement the base smoke check. Command lookups and recipe unlocks verify that the specific IDs resolve. They leave natural acquisition, crafting, progression and larger multiplayer sessions open. [Registry fixture](../tests/network.json), [AE2 storage](../tests/storage.json), [Expansion multiplayer](../tests/expanded-network.json), [Field trial](trial-results.md#field-trial), [Frontier record](../tests/windows-frontier.json), [Workshop Outlands](../tests/workshop-outlands.json)
 
-The [full installer test](outlands-smoke.md) checks 68 client archives, ten world ZIPs and the complete crafting index on launch and reopen. The matching dedicated setup has 53 archives. A stopped mod fails the test even when the client exits normally.
+The [full installer test](outlands-smoke.md) checks 70 client archives, ten world ZIPs and the complete crafting index on launch and reopen. The matching dedicated setup has 55 archives. A stopped mod fails the test even when the client exits normally.
 
 The [fresh installer](setup.md) also includes [FPS Overlay, Particle Rain and Smooth Swapping](client-extras.md). See the [two-player results](outlands-multiplayer.md) for storage, claim access, combat and performance.
 
 ## Quest rewards
+
+[All 15 current goals](outlands-core.md) passed together on the ten-ZIP server. A Survival guest crafted the two Relays and the Core with supplied ingredients. The saved advancement file confirmed all 15 and the server reported 261 XP.
 
 [All 13 base Expedition quests](outlands.md#expedition-quests) passed with supplied items on the full nine-ZIP client and server. Both saved players kept all 196 XP.
 
@@ -70,7 +72,7 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Enchantment Descriptions | A Sharpness II book showed the damage explanation beneath its enchantment. | Multiple enchantments on one book. |
 | Factory Blocks | Server recognized the single recipe ID. Four iron ingots and four stone produced 32 Factory blocks. Placed one by the trapdoor. | Other finishes. |
 | Flesh to Leather | Server recognized the single recipe ID. Outlands dedicated: zombie-flesh recipe unlocked by command. The furnace consumed one rotten flesh and returned one leather. | [Hopper feeding and seven XP passed](outlands-field.md). Check output extraction. |
-| GearBox WAILA | Identified snow with a shovel icon. The tooltip cleared [two guest rows](images/outlands-pair-hud.png) and displayed zombie health. [Camp chest](images/outlands-hot-camp.png) grouped nine occupied slots into five item types. | Longer player lists. |
+| GearBox WAILA | Identified snow with a shovel icon. The tooltip cleared [two guest rows](images/outlands-pair-hud.png) and displayed zombie health. [Camp chest](images/outlands-hot-camp.png) grouped nine occupied slots into five item types. | Longer player lists. [Server callback fault on exit](outlands-multiplayer.md#block-details-after-a-disconnect). |
 | Infinity Nexus Core | Server recognized all 16 recipe IDs. Earlier trial: three advanced components appeared in player inventory in a server fixture. | [Both early components crafted](outlands-field.md). Check higher grades. |
 | Infinity Nexus Miner | 66 of 123 recipe IDs resolved after fixing the Certus condition. The remaining 57 depend on absent integrations. Frontier logged four duplicate runtime sprites and skipped their registrations. | [Production and extraction passed](#miner-production-and-extraction). Check Fortune and higher tiers. |
 | Inventory HUD Next | Four bread appeared on the inventory panel. [Mining, repair and tool break](outlands-hud.md#tool-wear-and-repair) matched the server. Press I to toggle the gear panel. | Other scales and unusual equipment. |

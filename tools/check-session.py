@@ -67,6 +67,10 @@ KNOWN = {
         r"wasm mod libjei_horizon\.so stopped its group: .*epoch deadline:",
         "trap", "The recipe list stopped. Restart the client. If the problem returns, see docs/outlands-viewer.md.",
     ),
+    "waila-callback-fault": (
+        r"wasm mod libgearbox_waila\.so stopped its group: Callback, depth \d+, active epoch budget \d+: fault:",
+        "trap", "If block details stopped after a disconnect, see docs/outlands-multiplayer.md#block-details-after-a-disconnect.",
+    ),
 }
 PREFIX = re.compile(
     r"^\[[^\]]+\]\s*\[[^\]]+/(TRACE|DEBUG|INFO|WARN|ERROR|FATAL)\]:\s*"

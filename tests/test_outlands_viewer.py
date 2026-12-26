@@ -159,12 +159,15 @@ class ViewerTests(unittest.TestCase):
         with patch.dict(SCOPE["FILES"], {"check": lambda *_: None}), patch.dict(
             SCOPE["CHECK"], {"check": lambda *a, **kw: [], "has_small_structures": lambda *a: True}
         ):
-            for key in ("COMPACT_FILE", "EXPEDITION_FILE"):
-                filename = SCOPE["CHECK"][key]
+            check = SCOPE["CHECK"]
+            core = check["OPTIONS"]["core_pins"](ROOT)
+            for files in ((check["COMPACT_FILE"],), (check["EXPEDITION_FILE"],),
+                          tuple(pin["file"] for pin in core.values())):
                 for home in (self.client, self.server):
-                    target = home / "horizon-mods" / filename
-                    target.parent.mkdir(exist_ok=True)
-                    target.touch()
+                    mods = home / "horizon-mods"
+                    mods.mkdir(exist_ok=True)
+                    for filename in files:
+                        (mods / filename).touch()
                     if home == self.client:
                         with self.assertRaisesRegex(ValueError, "shared add-ons"):
                             VIEW["validate"]([self.client, self.server], False)

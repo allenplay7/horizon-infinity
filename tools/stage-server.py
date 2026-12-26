@@ -28,7 +28,7 @@ def stage(args):
     out = args.destination
     if out.exists() or out.is_symlink():
         raise FileExistsError(out)
-    expedition = OPTIONS["read_expedition"](Path(__file__).resolve().parents[1]) if OPTIONS["full_outlands"](args) else None
+    quests = OPTIONS["read_outlands_quests"](TOOLS.parent) if args.expedition else ()
     cache = Path(os.getenv("INFINITY_CACHE", TOOLS.parent / ".cache"))
     world_worker = None
     structures = None
@@ -78,8 +78,7 @@ def stage(args):
         else:
             shutil.copy(archive, mods)
     enabled = list(server)
-    if expedition is not None:
-        enabled.append(OPTIONS["stage_expedition"](mods, expedition))
+    enabled.extend(OPTIONS["stage_outlands_quests"](mods, quests))
     (out / "horizon-mods.txt").write_text("".join(f"mod.{i}:true\n" for i in enabled))
 
     configs = runpy.run_path(str(TOOLS / "generate-configs.py"))

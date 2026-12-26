@@ -74,6 +74,35 @@ class InstalledOutlandsTests(unittest.TestCase):
                     errors = TOOL["audit_files"](packs, wanted, ".zip")
                     self.assertEqual(errors, [] if accepted else [f"Different SHA-256 for {filename}"])
 
+    def test_core_pair_is_required_for_defaults_and_validated_together(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            mods = Path(temporary)
+            options = TOOL["OPTIONS"]
+            core = options["core_pins"](TOOL["ROOT"])
+            paths = {key: mods / pin["file"] for key, pin in core.items()}
+            base = mods / TOOL["EXPEDITION_FILE"]
+            base.write_bytes(options["read_expedition"](TOOL["ROOT"]))
+            flags = [f'mod.{TOOL["EXPEDITION"]}:true']
+
+            def verify(strict=False):
+                wanted, enabled = {}, set()
+                TOOL["add_quest_pins"](mods, flags, wanted, enabled, strict)
+                return TOOL["audit_files"](mods, wanted, ".hmod") + TOOL["audit_flags"](flags, enabled)
+
+            self.assertEqual(verify(), [])
+            self.assertEqual(len(verify(strict=True)), 4)
+            for key, filename, payload in options["read_outlands_quests"](TOOL["ROOT"])[1:]:
+                (mods / filename).write_bytes(payload)
+                flags.append(f"mod.{key}:true")
+            self.assertEqual(verify(), [])
+            self.assertEqual(verify(strict=True), [])
+            paths["infinity_core"].write_bytes(b"changed")
+            self.assertIn(f"Different SHA-256 for {paths['infinity_core'].name}", verify())
+            paths["infinity_core"].unlink()
+            flags.remove("mod.infinity_core:true")
+            self.assertIn(f"Missing {paths['infinity_core'].name}", verify())
+            self.assertIn("Disabled or missing setting infinity_core", verify())
+
     def test_pair_record_agrees_with_tested_setup_and_samples(self):
         data = TOOL["read"]("tests/outlands-pair.json")
         setup = TOOL["read"]("tests/outlands-extras.json")

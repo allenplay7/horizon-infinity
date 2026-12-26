@@ -62,7 +62,7 @@ def install_native_viewer(launcher, ident):
 
 
 def install(args):
-    expedition = OPTIONS["read_expedition"](Path(__file__).resolve().parents[1]) if OPTIONS["full_outlands"](args) else None
+    quests = OPTIONS["read_outlands_quests"](Path(__file__).resolve().parents[1]) if args.expedition else ()
     cache = Path(os.getenv("INFINITY_CACHE", root / ".cache"))
     world_worker = None
     structures = None
@@ -124,8 +124,7 @@ def install(args):
                 shutil.copy(src,dst)
             if b['digest'](Path(dst).read_bytes())!=expected:raise ValueError(i)
         enabled = list(pins)
-        if expedition is not None:
-            enabled.append(OPTIONS["stage_expedition"](mods, expedition))
+        enabled.extend(OPTIONS["stage_outlands_quests"](mods, quests))
         (home/'horizon-mods.txt').write_text(''.join('mod.'+i+':true\n' for i in enabled))
         configs=runpy.run_path(str(tools/'generate-configs.py'))
         if args.outlands:configs['seed_outlands'](home)

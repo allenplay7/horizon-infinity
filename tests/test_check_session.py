@@ -43,6 +43,38 @@ class CheckSessionTest(unittest.TestCase):
         self.assertNotIn("wasm trap: interrupt", result.stdout)
         self.assertEqual(self.run_tool(log, "--allow", "jei-epoch-budget").returncode, 0)
 
+    def test_waila_callback_fault_reports_one_actionable_failure(self):
+        log = self.root / "supervisor.log"
+        log.write_text(
+            "[08:21:59] [Server thread/INFO]: guest lost connection: Disconnected\n"
+            "wasm mod libgearbox_waila.so stopped its group: Callback, depth 1, "
+            "active epoch budget 100: fault: error while executing at wasm backtrace:\n"
+            '    0: 0x5273c5 - <unknown>!<wasm function 6361>: Missing("host")\n'
+            "payload gearbox_waila:request failed: wasm call refused or trapped: fault: "
+            "error while executing at wasm backtrace:\n"
+            '    0: 0x5273c5 - <unknown>!<wasm function 6361>: Missing("host")\n'
+        )
+        result = self.run_tool(log, "--kind", "trap")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("supervisor.log:2", result.stdout)
+        self.assertIn("check trap/waila-callback-fault, 1 occurrence(s)", result.stdout)
+        self.assertIn("docs/outlands-multiplayer.md#block-details-after-a-disconnect", result.stdout)
+        self.assertIn("1 unacknowledged, 0 acknowledged", result.stdout)
+        self.assertNotIn('Missing("host")', result.stdout)
+
+    def test_other_waila_and_mod_traps_keep_generic_classification(self):
+        log = self.root / "latest.log"
+        log.write_text(
+            "[08:21:59] [Server thread/ERROR]: wasm mod libgearbox_waila.so stopped its group: "
+            "Hook, depth 1, active epoch budget 100: fault: interrupt\n"
+            "wasm mod libanother.so stopped its group: Callback, depth 1, "
+            "active epoch budget 100: fault: interrupt\n"
+        )
+        result = self.run_tool(log, "--kind", "trap")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("2 unacknowledged, 0 acknowledged", result.stdout)
+        self.assertNotIn("trap/waila-callback-fault", result.stdout)
+
     def test_gzip_and_filters_do_not_hide_other_namespaces(self):
         log = self.root / "session.log.gz"
         with gzip.open(log, "wt", encoding="utf-8-sig") as output:

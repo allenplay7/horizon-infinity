@@ -21,15 +21,15 @@ The [pins](../pack/outlands.json) cover 11 data archives and eight WASM mods. No
 
 ## Power a storage network
 
-Place a standard Infinity Nexus Miner under a regular Refined Storage Controller. Add a Grid, Disk Drive and disk, then put coal in the Miner. The ten-ZIP installer includes this power connection. The registry-only edition does not. [Layout and limits](outlands-power.md) / [Shopping list](outlands-power-cost.md)
+Place a standard Infinity Nexus Miner directly under a regular Refined Storage Controller. Add a Grid, Disk Drive and disk, then put coal in the Miner. Fresh full Outlands includes this power connection and protects the Miner's output when an Importer cannot fit it onto a disk. The registry-only edition uses the original storage port. [Layout and limits](outlands-power.md) · [Shopping list](outlands-power-cost.md) · [Tier-one field test](outlands-field.md)
 
 ## Expedition quests
 
-Open **Advancements** and select **Infinity Expedition**. Keep a crafting table, a stone pickaxe and a torch together in your inventory for **Camp kit** and five XP. The [quest log](quests.html) covers the wider project. Full Outlands includes the 13 base goals. Workshop adds its own goals for machinery and personal loot.
+Open **Advancements** and select **Infinity Expedition**. Keep a crafting table, a stone pickaxe and a torch together in your inventory for **Camp kit** and five XP. The [quest log](quests.html) covers the wider project. Full Outlands includes 13 base goals and [two Infinity Core goals](outlands-core.md). Workshop adds its own goals for machinery and personal loot.
 
-The source installer puts the same content-only Expedition archive on the client and server. With the registration companion, that makes 68 client archives and 53 server archives including [Compact Blocks](compression.md). The original registry download, bare setup and six-ZIP setup omit Expedition.
+The source installer puts Expedition, Infinity Core and its quest add-on on both sides. With the registration companion, that makes 70 client archives and 55 server archives including [Compact Blocks](compression.md). The original registry download, bare setup and six-ZIP setup omit Expedition.
 
-**Tested in solo and on a dedicated server.** All 13 goals awarded 196 XP in total using supplied items. Progress and XP persisted after reopening the solo world and restarting the server. Removing and replacing a torch after the restart left the reward unchanged. The stock recipe list appeared in the reopened solo world. These checks cover rewards and saving. Obtaining every ingredient in Survival is a separate test.
+**Tested in solo and on a dedicated server.** The 13 base goals awarded 196 XP in total using supplied items. Progress and XP persisted after reopening the solo world and restarting the server. Removing and replacing a torch after the restart left the reward unchanged. That earlier solo test still used the original registry viewer. These checks cover rewards and saving. Obtaining every ingredient in Survival is a separate test.
 
 [In-game tab](images/outlands-expedition.png) · [Check a saved player](../progression/README.md#check-a-saved-player) · [Test record](../tests/expedition-gameplay.json)
 
@@ -37,17 +37,17 @@ The source installer puts the same content-only Expedition archive on the client
 
 The engine opened and reopened a new save with seed `4242`. **JEI stopped on the first launch** after hitting Horizon’s 100 ms limit while a server was starting. The engine still reported success. The reopen had no recorded timeout. A second fresh solo run and a dedicated guest both showed three pages for `@useful` and opened the Aquite axe recipe. If the recipe list disappears, close and restart the game. The underlying timeout remains possible.
 
-The dedicated test used 50 server packages and one guest over loopback. The server found a Wild Ruins campsite and a Colombages village, accepted four recipe unlocks and reported 24,000 ticks per day for Day Counter. The server saved all three dimensions on shutdown. These checks used commands. Survival crafting, long sessions and larger servers need further testing.
+The dedicated test used 50 server packages and one guest over loopback. The server found a Wild Ruins campsite and a Colombages village, accepted four recipe unlocks and reported 24,000 ticks per day for Day Counter. The server saved all three dimensions on shutdown. These checks used commands. A [later full Outlands run](outlands-power-cost.md#dedicated-survival-crafting-check) made the starter storage network through the Survival crafting and furnace screens from supplied materials. Long active sessions and larger servers still need testing.
 
 [View the Aquite axe recipe on the connected guest](images/outlands-aquite-axe.png)
 
 ## Recipe viewer
 
-Fresh full installs apply a [WASM recipe viewer fix](outlands-smoke.md) to both client and server. It splits the decoding of 5,586 crafting recipes across multiple ticks. Existing profiles and registry-only installs keep their original viewer, which can hit the 100 ms startup limit. Restart if the list disappears. The built-in recipe book remains available. The [optional native viewer](outlands-viewer.md) works in the same Outlands profile and passed solo and local multiplayer crafting tests. It requires explicit native trust. Keep only one viewer active. [Fresh install options](outlands-viewer.md#fresh-install) and [reopen test](outlands-smoke.md).
+Fresh full installs apply a [WASM recipe viewer fix](outlands-smoke.md) to both client and server. It splits the decoding of 5,588 crafting recipes across multiple ticks. Existing profiles and registry-only installs keep their original viewer, which can hit the 100 ms startup limit. Restart if the list disappears. The built-in recipe book remains available. The [optional native viewer](outlands-viewer.md) works in the same Outlands profile and passed solo and local multiplayer crafting tests. It requires explicit native trust. Keep only one viewer active. [Fresh install options](outlands-viewer.md#fresh-install) and [reopen test](outlands-smoke.md).
 
 ## What changed in the main install
 
-The source installer now prepares ten ZIPs for solo play and hosting. Clients also get [three extras](client-extras.md). [Two-player results](outlands-multiplayer.md) cover storage, claims, combat and short performance samples. Its compatibility ZIP also corrects one Infinity Nexus Miner recipe. The original checks for `ae2` but the installed mod ID is `ae2_horizon`. The fix changes just that check, preserving the original items, energy and Fortune rules. [Recipe audit and retest](outlands-checks.md#dedicated-server-review)
+The source installer prepares ten ZIPs for solo play and hosting. Clients also get [three extras](client-extras.md). [Two-player results](outlands-multiplayer.md) cover storage, claims, combat and short performance samples. The compatibility ZIP corrects the Certus Quartz recipe's mod check from `ae2` to `ae2_horizon` and fixes 501 self-drop tables. The matched Infinity Nexus packages fix machine inventory handling and check the whole frame before assembly. [Recipe audit and retest](outlands-checks.md#dedicated-server-review) · [Moving machines and upgrading a Miner](outlands-drops.md)
 
 Fresh client profiles put the minimap at bottom right and FPS at bottom left. The compass and totem counter share the left edge above the compact inventory. Equipment numbers show remaining uses. [New layout and controls](outlands-hud.md) · [Settings](../configs/outlands-hud.json)
 
@@ -63,7 +63,7 @@ python tools/check-atm-defaults.py PATH_TO_SERVER --server
 python tools/check-session.py PATH_TO_PROFILE/logs/latest.log --kind trap --kind mod-load
 ```
 
-If you installed the native viewer, add `--native-jei` to both `check-outlands.py` commands for profiles using it. Add `--hud` to the client check to flag differences from the [fresh layout](outlands-hud.md). The first two checks require ten ZIPs on both sides and all three extras on clients. If `logs/latest.log` exists, the checker also reports stopped mods, load failures and errors from that session. Add `--last-session` to require a nonempty log or `--files-only` for an installation check before playing. A clean log cannot confirm every feature worked. Omit `--defaults` to check older profiles, custom client extras or setups without compression or Small Structures. They read package hashes, enable flags and the world folder without changing anything. The last command checks a log separately. Remove both `--kind` filters to review other warnings. A nonzero exit flags findings or a file the checker could not read. [Known issues](limitations.md)
+If you installed the native viewer, add `--native-jei` to both `check-outlands.py` commands for profiles using it. Add `--hud` to the client check to flag differences from the [fresh layout](outlands-hud.md). The first two checks require ten ZIPs on both sides and all three extras on clients. If `logs/latest.log` exists, the checker also reports stopped mods, load failures and errors from that session. Add `--last-session` to require a nonempty log or `--files-only` for an installation check before playing. A clean log cannot confirm every feature worked. Omit `--defaults` to check older profiles, custom client extras or setups without Expedition, compression or Small Structures. They read package hashes, enable flags and the world folder without changing anything. The last command checks a log separately. Remove both `--kind` filters to review other warnings. A nonzero exit flags findings or a file the checker could not read. [Known issues](limitations.md)
 
 ## Local ATM10 structures
 

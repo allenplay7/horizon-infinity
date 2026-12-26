@@ -8,7 +8,7 @@ Horizon Infinity uses six ATM10 settings when seeding new profiles. Five other f
 | --- | --- | --- | --- |
 | Enchantment Descriptions | `only_on_books.value` | `true` | New Outlands profiles show descriptions on enchanted books only. Existing files keep their values. |
 | Enchantment Descriptions | `enabled.value` | `true` | Matches the pinned file default. The in-game display toggle can also disable descriptions. |
-| JEI (Outlands WASM) | Ingredient list maximum rows and columns | 99 and 18 | Seed missing keys individually. Screen size limits the visible list. [Startup issue](outlands.md#recipe-viewer) |
+| JEI (Outlands WASM) | Ingredient list maximum rows and columns | 99 and 18 | Seed missing keys individually. Screen size limits the visible list. [Default and optional viewers](outlands-viewer.md) |
 | Gearbox Veinminer | Maximum blocks per activation | 64 | Set the new-profile limit to 64. |
 | Iron Furnaces Foundry | `misc.lightupdates` | `true` | Set for new profiles. This value suppresses furnace light emission while lit. |
 | Mekanism | `heatGeneration` | 800 J input | Set for new profiles. This is the generator's base heat input. |

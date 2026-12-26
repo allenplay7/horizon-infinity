@@ -2,7 +2,7 @@
 
 [Install Outlands](setup.md) · [Per-mod results](outlands-checks.md) · [Known issues](limitations.md)
 
-**Use the default installer for the recipe fix.** A fresh full Outlands install uses JEI `0.5.0+infinity.3`. It reads the crafting list in small batches so the viewer stays available after restarting. No native build is required. The client and server reconstruct the same [reviewed archive](../pack/jei-batches.json) from the pinned registry download. [Test results](outlands-smoke.md) · [Patch source and rebuild](../integrations/jei/README.md)
+**Use the default installer for the recipe fix.** A fresh full Outlands install uses JEI `0.5.0+infinity.3`. It decodes the crafting list in small batches and passed the Windows startup and reopen checks without a native build. Horizon still sends the whole list in one host call, so the hook can still time out on slower systems or larger packs. The client and server reconstruct the same [reviewed archive](../pack/jei-batches.json) from the pinned registry download. [Test results](outlands-smoke.md) · [Patch source and rebuild](../integrations/jei/README.md)
 
 **Existing worlds** keep their current viewer. The registry `.hpack`, `--bare` and six-ZIP install use original JEI 0.5.0. To reproduce that viewer on a new full install, add `--stock-jei` to both install and server commands. The original viewer sometimes disappears on startup. If this happens, restart the game or use the built-in recipe book. Keep the client and host on the same version.
 
@@ -23,7 +23,7 @@ Start **InfinityOutlandsPlus**. If the build fails and the installer confirms re
 
 ## Switch on Windows
 
-**Stop the game and any local server first.** Use the current [main installer](setup.md) and keep the original instance and world. Back up any save you care about. This switch expects a verified eight-, nine- or ten-ZIP installation on nightly `0342a42`. Match the client and server options for Compact Blocks, Expedition and Small Structures. Run from the repository folder.
+**Stop the game and any local server first.** Use the current [main installer](setup.md) and keep the original instance and world. Back up any save you care about. This switch expects a verified eight-, nine- or ten-ZIP installation on nightly `0342a42`. Match the client and server editions of WASM JEI, Refined Storage and Infinity Nexus, along with Compact Blocks, Expedition and Small Structures. Run from the repository folder.
 
 **Native code runs with your Windows account permissions.** The launcher remembers trust. Review the [pinned source](../pack/foundry-jei.json) and use this option only if you trust that code and have the [native build tools](combined.md). Switching back leaves launcher trust and the build cache in place.
 

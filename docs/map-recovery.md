@@ -17,6 +17,10 @@ python tools/compact-chunkmap.py "PATH_TO_PROFILE" sp_InfinityOutlandsPlus
 
 Look for a Chunk Map timeout, sometimes followed by a failed payload and a disconnect. A client can also reach the world with a disabled map. If the second command reports zero segments, or stops with an error, leave the files alone. This procedure only handles pending map data.
 
+### If there are zero pending segments
+
+Leave the map files in place. Close other Horizon sessions, start this profile by itself and check the new log. In a multiplayer stress run with another world loading, the client stopped while reading map data, then disconnected when a tile arrived. The offline check found zero pending segments. That case does not call for journal compaction. After the other world closed, the same guest rejoined the running server, loaded all 5,588 recipes and kept all 261 XP.
+
 ## Finish saving the map
 
 With Horizon **still closed**, use the same profile and key. Leave the tool running until it finishes. It moves the original journals and any map files it replaces into a new backup directory in the profile. It leaves the world save, waypoints and claims alone.

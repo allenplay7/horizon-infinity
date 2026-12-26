@@ -1,0 +1,250 @@
+{
+  "minecraft": "26.4.1",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "environment": "Disposable Windows loopback world, two Survival guests, operator-supplied materials and teleports",
+  "archives": {
+    "client": 70,
+    "server": 55,
+    "world_zips": 10,
+    "server_stage_sha256_matches": [
+      55,
+      10
+    ]
+  },
+  "before_core": {
+    "client": 68,
+    "server": 53,
+    "viewer_recipes": 5586,
+    "contested_shell_withdrawals": 12,
+    "winner": "A in all rounds",
+    "shells_per_round": 1,
+    "miner": "Standard Miner under Controller with 16 coal and 64k disk",
+    "persisted_after_adding_core": {
+      "minecraft:nautilus_shell": 1,
+      "ae2:certus_quartz_crystal": 4
+    }
+  },
+  "dedicated": {
+    "viewer": "0.5.0+infinity.3",
+    "recipes": 5588,
+    "slices": 23,
+    "longest_slice_ms": 4,
+    "host_read_ms_per_guest": {
+      "first": [
+        68,
+        59
+      ],
+      "reopen": [
+        84,
+        70
+      ]
+    },
+    "all_four_map_profiles_loaded": true,
+    "all_four_map_journals_empty_on_leave": true,
+    "player_A_xp": {
+      "initial": 0,
+      "supplied_ingredients": 45,
+      "relay_1": 60,
+      "relay_2": 60,
+      "core": 110,
+      "reopen": 110,
+      "repeat_withdrawals": 110,
+      "all_goals_with_supplied_items": 261
+    },
+    "player_B_xp": {
+      "initial": 0,
+      "grid_core": 50,
+      "reopen": 50,
+      "repeat_withdrawals": 50
+    },
+    "saved_goals_A": {
+      "base": 13,
+      "core": 2
+    },
+    "core_withdrawals": {
+      "before_restart": 8,
+      "after_restart": 8,
+      "items_across_disk_and_guests": 1,
+      "winner": "A in all contested rounds. B also withdrew the Core alone.",
+      "timing": "Concurrent clicks from two clients. Same-tick arrival was not verified."
+    },
+    "status_samples": {
+      "players": 2,
+      "tps": [
+        20,
+        20
+      ],
+      "mean_mspt": [
+        6.6,
+        6.8
+      ],
+      "p95_mspt": [
+        8.4,
+        9.0
+      ]
+    },
+    "faults": [
+      "Server GearBox WAILA callback stopped with Missing(\"host\") between guest disconnects on the second shutdown."
+    ]
+  },
+  "extra_stress_run": {
+    "concurrent_solo_world": true,
+    "client_fault": "Chunk Map exceeded 100 ms hook budget and a later tile message disconnected one guest.",
+    "pending_journals": 0,
+    "retest": {
+      "other_solo_world_closed": true,
+      "map_files_changed_manually": false,
+      "player_A_xp": 261,
+      "recipes": 5588,
+      "waila_panel_off_before_quit": true,
+      "remaining_guest_chest_emeralds": [
+        11,
+        23
+      ],
+      "client_and_server_traps": 0,
+      "limit": "One clean retest. Neither fault is proven fixed."
+    }
+  },
+  "solo": {
+    "default": [
+      {
+        "stage": "fresh",
+        "crafting": {
+          "recipes": 5588,
+          "slices": 26,
+          "longest_ms": 4
+        },
+        "wasm_counts": [
+          31
+        ],
+        "map_joined": true,
+        "saved": true,
+        "notices": {
+          "intentional-biome-tags": 2,
+          "silentgems-source": 28,
+          "unread:nullscape/worldgen": 2,
+          "unread:nullscape/worldgen/configured_surface_builder": 2,
+          "unread:structory-towers/tags/worldgen/structure": 1,
+          "unread:structory-towers/worldgen": 1,
+          "unread:structory/tags/worldgen/structure": 1,
+          "unread:structory/worldgen": 1,
+          "unread:structory/worldgen/structure": 1,
+          "unread:towns-and-towers/tags/worldgen/structure": 4
+        },
+        "report": {
+          "chunks": 117,
+          "meshed_sections": 2219,
+          "frames": 6002,
+          "generated": 117,
+          "elapsed_seconds": 35.7201024
+        },
+        "failures": []
+      },
+      {
+        "stage": "reopen",
+        "crafting": {
+          "recipes": 5588,
+          "slices": 25,
+          "longest_ms": 4
+        },
+        "wasm_counts": [
+          31
+        ],
+        "map_joined": true,
+        "saved": true,
+        "notices": {
+          "intentional-biome-tags": 2,
+          "silentgems-source": 28,
+          "unread:nullscape/worldgen": 2,
+          "unread:nullscape/worldgen/configured_surface_builder": 2,
+          "unread:structory-towers/tags/worldgen/structure": 1,
+          "unread:structory-towers/worldgen": 1,
+          "unread:structory/tags/worldgen/structure": 1,
+          "unread:structory/worldgen": 1,
+          "unread:structory/worldgen/structure": 1,
+          "unread:towns-and-towers/tags/worldgen/structure": 4,
+          "late-leave-on-shutdown": 1
+        },
+        "report": {
+          "chunks": 117,
+          "meshed_sections": 1879,
+          "frames": 2050,
+          "generated": 117,
+          "elapsed_seconds": 26.1895555
+        },
+        "failures": []
+      }
+    ],
+    "native": [
+      {
+        "stage": "fresh",
+        "crafting": null,
+        "wasm_counts": [
+          30
+        ],
+        "map_joined": true,
+        "saved": true,
+        "notices": {
+          "intentional-biome-tags": 2,
+          "silentgems-source": 28,
+          "unread:nullscape/worldgen": 2,
+          "unread:nullscape/worldgen/configured_surface_builder": 2,
+          "unread:structory-towers/tags/worldgen/structure": 1,
+          "unread:structory-towers/worldgen": 1,
+          "unread:structory/tags/worldgen/structure": 1,
+          "unread:structory/worldgen": 1,
+          "unread:structory/worldgen/structure": 1,
+          "unread:towns-and-towers/tags/worldgen/structure": 4
+        },
+        "report": {
+          "chunks": 117,
+          "meshed_sections": 2270,
+          "frames": 3608,
+          "generated": 117,
+          "elapsed_seconds": 26.535045
+        },
+        "failures": []
+      },
+      {
+        "stage": "reopen",
+        "crafting": null,
+        "wasm_counts": [
+          30
+        ],
+        "map_joined": true,
+        "saved": true,
+        "notices": {
+          "intentional-biome-tags": 2,
+          "silentgems-source": 28,
+          "unread:nullscape/worldgen": 2,
+          "unread:nullscape/worldgen/configured_surface_builder": 2,
+          "unread:structory-towers/tags/worldgen/structure": 1,
+          "unread:structory-towers/worldgen": 1,
+          "unread:structory/tags/worldgen/structure": 1,
+          "unread:structory/worldgen": 1,
+          "unread:structory/worldgen/structure": 1,
+          "unread:towns-and-towers/tags/worldgen/structure": 4,
+          "late-leave-on-shutdown": 1
+        },
+        "report": {
+          "chunks": 117,
+          "meshed_sections": 1887,
+          "frames": 2094,
+          "generated": 117,
+          "elapsed_seconds": 21.1342721
+        },
+        "failures": []
+      }
+    ]
+  },
+  "atm10_setting_matches": {
+    "client": [
+      6,
+      6
+    ],
+    "server": [
+      2,
+      2
+    ]
+  }
+}

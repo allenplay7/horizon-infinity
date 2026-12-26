@@ -12,8 +12,8 @@ Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Launch the prepared 
 
 | Setup | What you get |
 | --- | --- |
-| [Outlands](docs/setup.md#install-on-windows) | The main installer stages 68 client and 53 server archives, with [batched recipe loading](docs/outlands-viewer.md), three client extras, [Compact Blocks](docs/compression.md), ten world ZIPs and [13 starter quests](docs/outlands.md#expedition-quests). Explore camps, villages, Illager Warships and Nether Trials. No native build required. |
-| [Customize Outlands](docs/setup.md#add-the-tested-extras) | Skip Small Structures, Compact Blocks or the three client extras. [See what each adds](docs/client-extras.md) |
+| [Outlands](docs/setup.md#install-on-windows) | The main installer stages 70 client and 55 server archives, with [batched recipe loading](docs/outlands-viewer.md), three client extras, [Compact Blocks](docs/compression.md), ten world ZIPs and [15 quests through the Infinity Core](docs/outlands.md#expedition-quests). Explore camps, villages, Illager Warships and Nether Trials. No native build required. |
+| [Customize Outlands](docs/setup.md#add-the-tested-extras) | Skip Small Structures, Compact Blocks, the quest line or the three client extras. [See what each adds](docs/client-extras.md) |
 | [Outlands without world packs](docs/setup.md#add-world-packs) | Use `--outlands --bare` for the original 62 mods and your own new world. |
 | [Workshop](docs/combined.md) | A native test build with storage and machinery. [Late-game recipes](docs/late-crafts.md) bring it to 115 client and 104 server packages. Add up to [13 world ZIPs](docs/structures.md) and [ATM10 ore settings](integrations/materials/README.md#atm10-ore-settings) before first launch. |
 
