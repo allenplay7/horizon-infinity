@@ -107,6 +107,19 @@
     "https://gitlab.com/feryaq/horizon-config-library"
   ],
   "pins": {
+    "additional_lights": [
+      {
+        "profiles": [
+          "frontier",
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "8183fb780b7f2ce953fcdd653eb254e2410b35af2d04272441a0afd871f27df4",
+        "source": "https://github.com/AdLf0208/additional_lights",
+        "source_status": "checked",
+        "version": "3.1.5"
+      }
+    ],
     "ae2_horizon": [
       {
         "profiles": [
@@ -131,6 +144,18 @@
         "version": "2.0.1"
       }
     ],
+    "arsenal": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "ea778a1ef0c33dd74398a83c4ee49e02a08705a4e49a41f4a7bc10f400f98555",
+        "source": "https://github.com/stwbzy/horizon-arsenal",
+        "source_status": "checked",
+        "version": "0.2.1"
+      }
+    ],
     "autopickup": [
       {
         "profiles": [
@@ -141,6 +166,67 @@
         "source": "https://github.com/Lukarbonite/AutoPickup/tree/multi-version/horizon",
         "source_status": "checked",
         "version": "1.4.21"
+      }
+    ],
+    "betterdeserttemples": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "07e446f04d91c6ceb83a5cd55ad7f09995993587a9e8f52905aa10df64d60d48",
+        "source": "https://github.com/AdLf0208/yungs_better_desert_temples",
+        "source_status": "checked",
+        "version": "0.2.4"
+      }
+    ],
+    "betterendisland": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "331373a2b0517c0b78c47f7cfe7cd5093f63db2c5ed1aa778428fe54ab38a054",
+        "source": "https://github.com/AdLf0208/yungs_better_end_island",
+        "source_status": "checked",
+        "version": "0.2.2"
+      }
+    ],
+    "betterfortresses": [
+      {
+        "profiles": [
+          "frontier",
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "3c10a6d2063f91ef210902e86ea910d27a8fb5780d707044dfb2e16f41c1daee",
+        "source": "https://github.com/AdLf0208/yungs_better_nether_fortresses",
+        "source_status": "checked",
+        "version": "0.2.4"
+      }
+    ],
+    "betterjungletemples": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "74394afa0ebd90f1b24d017ec427dfd744fc8c23da83b33ea3f5c283e9729615",
+        "source": "https://github.com/AdLf0208/yungs_better_jungle_temples",
+        "source_status": "checked",
+        "version": "0.2.0"
+      }
+    ],
+    "betteroceanmonuments": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "a7849af79156e592f9bdd76e3249e0f9863ec110fa86081cefe82852ed968940",
+        "source": "https://github.com/AdLf0208/yungs_better_ocean_monuments",
+        "source_status": "checked",
+        "version": "0.2.2"
       }
     ],
     "betterpingdisplay": [
@@ -158,13 +244,38 @@
     "betterstrongholds": [
       {
         "profiles": [
-          "expanded"
+          "expanded",
+          "content"
         ],
         "registry_status": "current",
         "sha256": "4de527d4dfa7a8f4adc6d5c6389b05c3825d3a25fc3af8ae2adc53e7a4880ffb",
         "source": "https://github.com/AdLf0208/betterstrongholds",
         "source_status": "checked",
         "version": "0.2.6"
+      }
+    ],
+    "betterwitchhuts": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "a3e8391ddc8ccc87a122256e0b10e86751e396dca8829783a16858bc9fda9a87",
+        "source": "https://github.com/AdLf0208/yungs_better_witch_huts",
+        "source_status": "checked",
+        "version": "0.2.0"
+      }
+    ],
+    "bigreactors": [
+      {
+        "profiles": [
+          "harvest"
+        ],
+        "registry_status": "current",
+        "sha256": "30fd9d67669f82834bde84677ad8b91c501cd971665b92aa1dc49ad02af125e5",
+        "source": "https://github.com/AdLf0208/extreme_reactors",
+        "source_status": "checked",
+        "version": "0.2.38"
       }
     ],
     "boatiview": [
@@ -191,6 +302,91 @@
         "version": "0.3.0"
       }
     ],
+    "compact_blocks": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "5e0920e6858c772d0102a39fb7cb4ea011051966dc16d524eb686b66b08e0531",
+        "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/compact_blocks",
+        "source_status": "checked",
+        "version": "0.1.0"
+      }
+    ],
+    "craftingpad": [
+      {
+        "profiles": [
+          "harvest"
+        ],
+        "registry_status": "current",
+        "sha256": "17e058690546514d8ce2e8ed504f9d67caf436391b7150ccc0f218e690ce3fd5",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/craftingpad",
+        "source_status": "checked",
+        "version": "0.4.1"
+      }
+    ],
+    "cratedelight": [
+      {
+        "profiles": [
+          "frontier",
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "1c4089becedfde7fc6bd3123c1f00deef25c622f87c3ce5e90c5638c502f9160",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/cratedelight",
+        "source_status": "checked",
+        "version": "26.7.1-horizon.3"
+      }
+    ],
+    "crystalix": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "eb3435a34db26bb7c9d11423c7c304df9194003379720abf639e708df939bdec",
+        "source": "https://github.com/AdLf0208/crystalix",
+        "source_status": "checked",
+        "version": "0.2.3"
+      }
+    ],
+    "day_counter": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "fd07ec5e5e316756e95600523f3ad5d664e5fabcf1c1b42c6fc3b3af3835f5f5",
+        "source": "https://github.com/CGRLabs/day-counter",
+        "source_status": "no_releases",
+        "version": "1.0.0"
+      }
+    ],
+    "deepbore_quarry": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "2a75f3adc59aaf273fd833545c50a63a7f829916156b74d85bebbb6273b0d8b6",
+        "source": "https://github.com/Bioneisme/deepbore-quarry",
+        "source_status": "checked",
+        "version": "0.1.0"
+      }
+    ],
+    "dimstorage": [
+      {
+        "profiles": [
+          "harvest"
+        ],
+        "registry_status": "current",
+        "sha256": "4404a3f27003be94972f63d5e1f734c75404e5d6bb74ea66e2563c7b0bb2ef74",
+        "source": "https://github.com/AdLf0208/dimstorage",
+        "source_status": "checked",
+        "version": "0.2.37"
+      }
+    ],
     "easymagic": [
       {
         "profiles": [
@@ -213,6 +409,91 @@
         "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon",
         "source_status": "checked",
         "version": "1.0.5"
+      }
+    ],
+    "enderstorage": [
+      {
+        "profiles": [
+          "harvest"
+        ],
+        "registry_status": "current",
+        "sha256": "e49b36ca5728fd5da047ef7747ec97c12d76d0c86f6382c1d6b6c4f4aedfa193",
+        "source": "https://github.com/AdLf0208/ender_storage_1_8",
+        "source_status": "checked",
+        "version": "0.2.26"
+      }
+    ],
+    "ends_delight": [
+      {
+        "profiles": [
+          "harvest",
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "04cc4b6ef7b6a86da5508c9b80d0be0bec5e4ee4b7641ed4f801ef0d7e20daf8",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/ends_delight",
+        "source_status": "checked",
+        "version": "2.5-horizon.5"
+      }
+    ],
+    "expandeddelight": [
+      {
+        "profiles": [
+          "harvest"
+        ],
+        "registry_status": "current",
+        "sha256": "c7fe4236ddcc56790b3674f0fb86c4df793389e17a9deebc01b1fdd6ca0b34a3",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/expandeddelight",
+        "source_status": "checked",
+        "version": "0.6.2"
+      }
+    ],
+    "factory_blocks": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "520ad2ca64d2d4a0711a56f538074be64ab9a19337dae018bfee625e8672e43b",
+        "source": "https://github.com/AdLf0208/factory_blocks",
+        "source_status": "checked",
+        "version": "1.4.2"
+      }
+    ],
+    "farmersdelight": [
+      {
+        "profiles": [
+          "harvest"
+        ],
+        "registry_status": "current",
+        "sha256": "27d9a267efa44b9d8126bba89efcf259d22f9ffcd6f997148f911cc2bde7d35f",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/farmersdelight",
+        "source_status": "checked",
+        "version": "0.5.6"
+      }
+    ],
+    "flesh_to_leather": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "2caac39306a051b53ae489137fa2a3a204fc8f156860fcbc4568275392a7e5c6",
+        "source": "https://github.com/CGRLabs/flesh-to-leather",
+        "source_status": "no_releases",
+        "version": "1.0.0"
+      }
+    ],
+    "functionalstorage": [
+      {
+        "profiles": [
+          "harvest"
+        ],
+        "registry_status": "current",
+        "sha256": "31fe92912c099771f7d90d2b30aabef728a89edacfb0a690b715e3493c91c7db",
+        "source": "https://github.com/AdLf0208/functional_storage",
+        "source_status": "checked",
+        "version": "0.2.31"
       }
     ],
     "gearbox_veinminer": [
@@ -275,6 +556,18 @@
         "version": "1.0.2"
       }
     ],
+    "integrateddynamics": [
+      {
+        "profiles": [
+          "harvest"
+        ],
+        "registry_status": "current",
+        "sha256": "864a92ffe91052560edfa88779febc0975861522f6067a3d1d259d9de8d3f956",
+        "source": "https://github.com/AdLf0208/integrated_dynamics",
+        "source_status": "checked",
+        "version": "0.2.49"
+      }
+    ],
     "inventory_hud_next": [
       {
         "profiles": [
@@ -311,6 +604,42 @@
         "version": "0.5.0"
       }
     ],
+    "karak_house": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "ea0db324ecfab441994811829cd3cd544b522576438a2f597a9f956b71f57b64",
+        "source": "https://github.com/Kian-hdr/karak-tea-minecraft",
+        "source_status": "checked",
+        "version": "0.2.0"
+      }
+    ],
+    "kotost_gems": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "e3aad2eebf6d82ffdd367e28db1f76f56d3c5339bf019175a12893d1fd11412c",
+        "source": "https://github.com/Leks2000/kotost-skilltree",
+        "source_status": "checked",
+        "version": "0.2.0"
+      }
+    ],
+    "kotost_mage_items": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "30ac207a97283ec84af6cc49dc4e5494c183aad2e568e1568560a535e8f121ce",
+        "source": "https://github.com/Leks2000/kotost-mage",
+        "source_status": "checked",
+        "version": "0.6.2"
+      }
+    ],
     "lootr": [
       {
         "profiles": [
@@ -321,6 +650,54 @@
         "source": "https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.7%2Bhz.0342a42",
         "source_status": "checked",
         "version": "0.4.7+hz.0342a42"
+      }
+    ],
+    "mcwdoors": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "c700189996a89e80e350c0c143fa808e8b63fc6f4fa6da5828c7e493e3222142",
+        "source": "https://github.com/AdLf0208/mcwdoors",
+        "source_status": "checked",
+        "version": "0.1.0"
+      }
+    ],
+    "mcwfences": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "2613024a492f3a566eedd94c5218876271ded4506871e97a5f4474cf7932ee4b",
+        "source": "https://github.com/unnamed0631/mcwfences",
+        "source_status": "checked",
+        "version": "1.0.1"
+      }
+    ],
+    "mcwpaths": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "9f4800ee7ed2be45446afc477fcb83b6d8f250b991897d502314e1ed465eefa0",
+        "source": "https://github.com/AdLf0208/mcwpaths",
+        "source_status": "checked",
+        "version": "0.1.0"
+      }
+    ],
+    "mcwtrpdoors": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "c75926e47c2649be36cc86880ac3e09a40035b5134ae96dfb4403be3c2d95905",
+        "source": "https://github.com/AdLf0208/mcwtrpdoors",
+        "source_status": "checked",
+        "version": "1.1.5"
       }
     ],
     "mekanism": [
@@ -335,16 +712,79 @@
         "version": "0.4.0+hz.0342a42"
       }
     ],
+    "mifa": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "9ae517864a7920541ab12eb896a4e9ea6672837c570c8b87225c0004d32fb499",
+        "source": "https://github.com/AdLf0208/mifa",
+        "source_status": "checked",
+        "version": "0.2.4"
+      }
+    ],
     "mostructures": [
       {
         "profiles": [
-          "field"
+          "frontier",
+          "field",
+          "content"
         ],
         "registry_status": "current",
         "sha256": "dfb5e10ae2d7e54a149e733f2c285b5514d0a2689f5e9a31679f032971a12e1a",
         "source": "https://github.com/AdLf0208/mostructures",
         "source_status": "checked",
         "version": "0.1.1"
+      }
+    ],
+    "mvs": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "19b54b1fecade3ff2894eb598d63629fb6f9aaaad8422eeaee8dd95401592ac2",
+        "source": "https://github.com/AdLf0208/mvs",
+        "source_status": "checked",
+        "version": "0.1.0"
+      }
+    ],
+    "mysticalagriculture": [
+      {
+        "profiles": [
+          "harvest"
+        ],
+        "registry_status": "current",
+        "sha256": "1f40873250311f26531556a3b9d53331c1e00bd3dc871219e8128dbf15f6d328",
+        "source": "https://github.com/AdLf0208/mystical_agriculture",
+        "source_status": "checked",
+        "version": "0.2.46"
+      }
+    ],
+    "nethersdelight": [
+      {
+        "profiles": [
+          "harvest",
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "48c5e628046e2e7cd805c4697bd581e42f1b440a4dd32211dbd950e6143491cc",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/nethersdelight",
+        "source_status": "checked",
+        "version": "4.1.1-horizon.5"
+      }
+    ],
+    "netherstarrecipe": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "8ce5770dc39156b64f872938e810e6cc037b8d711a82374eaf4e228adda9b266",
+        "source": "https://github.com/MyaJP/Nether-Star-Crafting-Horizon",
+        "source_status": "checked",
+        "version": "1.0.0"
       }
     ],
     "occultism_horizon": [
@@ -359,6 +799,19 @@
         "version": "0.14.0-alpha.1"
       }
     ],
+    "oceansdelight": [
+      {
+        "profiles": [
+          "harvest",
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "e4f612894742bb3a501400360d0575b32dd3419d3fe0129b169cfb372f48f4e7",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/oceansdelight",
+        "source_status": "checked",
+        "version": "1.0.2-horizon.4"
+      }
+    ],
     "papillon_combat": [
       {
         "profiles": [
@@ -369,6 +822,16 @@
         "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_combat",
         "source_status": "checked",
         "version": "1.0.0"
+      },
+      {
+        "profiles": [
+          "frontier"
+        ],
+        "registry_status": "current",
+        "sha256": "2c70afe7ffbf71e9b2c79a86a04cc667d68af717f4f24d44a656d04740f49239",
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_combat",
+        "source_status": "checked",
+        "version": "1.1.0"
       }
     ],
     "papillon_compass": [
@@ -384,6 +847,30 @@
         "version": "1.0.0"
       }
     ],
+    "powah": [
+      {
+        "profiles": [
+          "harvest"
+        ],
+        "registry_status": "current",
+        "sha256": "9ef58f9f38b27c3cfcdd762659a700747e87c49cfbf19b5438a87726b69ab4a0",
+        "source": "https://github.com/AdLf0208/powah_rearchitected",
+        "source_status": "checked",
+        "version": "0.2.78"
+      }
+    ],
+    "radiantgear": [
+      {
+        "profiles": [
+          "harvest"
+        ],
+        "registry_status": "current",
+        "sha256": "4aa230f548d0db0acb09903096327fe5808f9582af0f346dc353c154ac44683a",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/radiantgear",
+        "source_status": "checked",
+        "version": "0.4.2"
+      }
+    ],
     "refined_storage_horizon": [
       {
         "profiles": [
@@ -396,9 +883,34 @@
         "version": "2.1.9"
       }
     ],
+    "regions_unexplored": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e",
+        "source": "https://github.com/AdLf0208/regions_unexplored",
+        "source_status": "checked",
+        "version": "0.5.12"
+      }
+    ],
+    "repurposed_structures": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "3b3819935dbcc8e66c290b725deda7b0db0ff48d633905b6c79a8d80739c9a1b",
+        "source": "https://github.com/AdLf0208/repurposed_structures",
+        "source_status": "checked",
+        "version": "0.1.11"
+      }
+    ],
     "right_click_crops": [
       {
         "profiles": [
+          "frontier",
           "field"
         ],
         "registry_status": "current",
@@ -406,6 +918,18 @@
         "source": "https://github.com/AyanoKaito/horizon-right-click-crops",
         "source_status": "checked",
         "version": "2.0.1"
+      }
+    ],
+    "salvage": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "6aa95ed89c3e23f20c47a87543eafa123b96bc3e1c3f231e6fc72359c26726f6",
+        "source": "https://github.com/CGRLabs/salvage",
+        "source_status": "checked",
+        "version": "1.2.0"
       }
     ],
     "shulkerboxtooltip_hzn": [
@@ -420,6 +944,42 @@
         "version": "1.0.3"
       }
     ],
+    "silentgems": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "cd47ec932c984e81ce5b9450a65eeec8ac3b3c48206cc468a63d9979eee0343b",
+        "source": "https://github.com/AdLf0208/silentgems",
+        "source_status": "checked",
+        "version": "5.2.0"
+      }
+    ],
+    "silk_spawners": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "8e5299ed7459298290303d44cb5f45407f21c0e7fd995a8980457468c55b6f82",
+        "source": "https://github.com/Haidar3x3/Silk-spawners",
+        "source_status": "checked",
+        "version": "1.3.0"
+      }
+    ],
+    "simplylight": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "c86a2de6af650d1a1cabf17ace2e27bc697247938717561067b8e1bef4de43a2",
+        "source": "https://github.com/AdLf0208/simply_light",
+        "source_status": "checked",
+        "version": "0.2.3"
+      }
+    ],
     "snaplook": [
       {
         "profiles": [
@@ -430,6 +990,18 @@
         "source": "https://github.com/Kartvya69/SnapLook/tree/v0.1.1",
         "source_status": "checked",
         "version": "0.1.1"
+      }
+    ],
+    "storagedelight": [
+      {
+        "profiles": [
+          "harvest"
+        ],
+        "registry_status": "current",
+        "sha256": "78d97eb4fc5cc91c9cad4d8a219481801d6f339e3ce526a61c29a743a662f5a8",
+        "source": "https://github.com/AdLf0208/storage_delight",
+        "source_status": "checked",
+        "version": "0.2.7"
       }
     ],
     "things": [
@@ -456,10 +1028,23 @@
         "version": "1.1.8"
       }
     ],
+    "towns_and_towers_horizon": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "e6883e048b2d5990e66623dae0eccad2c2904a75f9e58f96382119356ab0e72b",
+        "source": "https://github.com/ImJustJoshiin/towns-and-towers-horizon",
+        "source_status": "checked",
+        "version": "1.13.13"
+      }
+    ],
     "trinketlantern": [
       {
         "profiles": [
-          "field"
+          "field",
+          "content"
         ],
         "registry_status": "current",
         "sha256": "70300534395e401c231135e5cb52defed042ae619cb7cf3586d5b257b4528390",
@@ -480,6 +1065,18 @@
         "version": "0.4.4"
       }
     ],
+    "underground_villages": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "08bbde0c234fb0ef84ba192cb82b56823fedceac7dedb704747e725e57a323ec",
+        "source": "https://github.com/AdLf0208/underground_villages",
+        "source_status": "checked",
+        "version": "0.1.2"
+      }
+    ],
     "universalbonemeal": [
       {
         "profiles": [
@@ -490,6 +1087,162 @@
         "source": "https://github.com/lavoide/horizon-ports/tree/main/universalbonemeal",
         "source_status": "checked",
         "version": "0.4.2"
+      }
+    ],
+    "useful_armory": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "5013bd4fd853d30506a39686c51d163f32e047eca375079e177ac2a988b50218",
+        "source": "https://github.com/snipeparparalt2/useful-armory-horizon",
+        "source_status": "checked",
+        "version": "0.1.6"
+      }
+    ],
+    "vastcompressed": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "827bacfddf297e32480eb5fce18904dc1724b4470debf5f667f0b6ad67c15cdf",
+        "source": "https://github.com/voltzz900/vast-compressed",
+        "source_status": "checked",
+        "version": "0.1.1"
+      }
+    ],
+    "vastdepths": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "295bdcfe744f61acbabcdae483f4faa9dab7115b3f8f19f04bba00f740ce0d02",
+        "source": "https://github.com/voltzz900/vast-ores",
+        "source_status": "checked",
+        "version": "0.4.2"
+      }
+    ],
+    "vastores": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "d50a6839ce8f52d0961ba5887431e194a6f7e9756c7958562e2e6d615af36af4",
+        "source": "https://github.com/voltzz900/vast-ores",
+        "source_status": "checked",
+        "version": "0.4.1"
+      }
+    ],
+    "vastpacks": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "13e5a6fe5eaf6ed9c1f971b8f4665bdbf561fe257c59149ea9fd818b6a9dd595",
+        "source": "https://github.com/voltzz900/vast-packs",
+        "source_status": "checked",
+        "version": "0.1.0"
+      }
+    ],
+    "vaststar": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "65fad9ffe488b425dd5ee1ac02c86e5edafb784a57ca2b3fa5f396ae178b6c7c",
+        "source": "https://github.com/voltzz900/vast-star",
+        "source_status": "checked",
+        "version": "0.1.1"
+      }
+    ],
+    "vastunify": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "ddd150ec10aacc2b07fc2230056f187999cccf30dcdd746accaf018afce6c411",
+        "source": "https://github.com/voltzz900/vast-unify",
+        "source_status": "checked",
+        "version": "0.1.0"
+      }
+    ],
+    "villages": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "d433de8fbaf3d197788efef2f893dc4401215ba2b199c021b368a7b7a26e548c",
+        "source": "https://github.com/AoiShidaStr/horizon-mods-aoishida/tree/main/villages",
+        "source_status": "checked",
+        "version": "1.0.0"
+      }
+    ],
+    "voltz": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "241548ff66203b4587bdbe5f48d04e8ac24b61ffc8773ea6714b1bd494f96c0a",
+        "source": "https://github.com/d3xc0/voltz-horizon",
+        "source_status": "checked",
+        "version": "0.3.0"
+      }
+    ],
+    "wayfarer_stones": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "075df3102918ff059abab53392584a58a17b9090a352a7d29018be69fde23034",
+        "source": "https://github.com/Bioneisme/wayfarer-stones",
+        "source_status": "checked",
+        "version": "0.6.1"
+      }
+    ],
+    "wildruins": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "e74940b104599fba2ed0d97df365fb372dcfbd19b987c19b051e51620b8435ae",
+        "source": "https://github.com/AoiShidaStr/horizon-mods-aoishida/tree/main/wildruins",
+        "source_status": "checked",
+        "version": "1.0.0"
+      }
+    ],
+    "xnet": [
+      {
+        "profiles": [
+          "harvest"
+        ],
+        "registry_status": "current",
+        "sha256": "76fb62c73d3dbf469097fe50e8fc0f3eb3e4f59b9fd240f95456523143de93ee",
+        "source": "https://github.com/AdLf0208/xnet",
+        "source_status": "checked",
+        "version": "0.2.51"
+      }
+    ],
+    "xtonesreworked": [
+      {
+        "profiles": [
+          "content"
+        ],
+        "registry_status": "current",
+        "sha256": "5952a00793cfc9b1eb999569a3e69be7a5a1cd4e1fb6e4453e3c06ed1198ea00",
+        "source": "https://github.com/AdLf0208/xtonesreworked",
+        "source_status": "checked",
+        "version": "1.1.1-1.21.1"
       }
     ],
     "yungsbridges": [
@@ -506,6 +1259,18 @@
     ]
   },
   "releases": {
+    "additional_lights": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/additional_lights/releases/tag/additional_lights-3.1.5",
+        "tag": "additional_lights-3.1.5"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/additional_lights/releases/tag/additional_lights-0.1.0",
+        "tag": "additional_lights-0.1.0"
+      }
+    ],
     "ae2_horizon": [
       {
         "prerelease": true,
@@ -560,6 +1325,28 @@
         "tag": "v1.1.1"
       }
     ],
+    "arsenal": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/stwbzy/horizon-arsenal/releases/tag/v0.3.0",
+        "tag": "v0.3.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/stwbzy/horizon-arsenal/releases/tag/v0.2.1",
+        "tag": "v0.2.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/stwbzy/horizon-arsenal/releases/tag/v0.2.0",
+        "tag": "v0.2.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/stwbzy/horizon-arsenal/releases/tag/v0.1.0",
+        "tag": "v0.1.0"
+      }
+    ],
     "autopickup": [
       {
         "prerelease": false,
@@ -585,6 +1372,91 @@
         "prerelease": false,
         "source": "https://github.com/Lukarbonite/AutoPickup/releases/tag/1.4.17",
         "tag": "1.4.17"
+      }
+    ],
+    "betterdeserttemples": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_desert_temples/releases/tag/betterdeserttemples-0.2.4",
+        "tag": "betterdeserttemples-0.2.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_desert_temples/releases/tag/betterdeserttemples-0.2.3",
+        "tag": "betterdeserttemples-0.2.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_desert_temples/releases/tag/betterdeserttemples-0.2.0",
+        "tag": "betterdeserttemples-0.2.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_desert_temples/releases/tag/betterdeserttemples-0.1.0",
+        "tag": "betterdeserttemples-0.1.0"
+      }
+    ],
+    "betterendisland": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_end_island/releases/tag/betterendisland-0.2.2",
+        "tag": "betterendisland-0.2.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_end_island/releases/tag/betterendisland-0.2.1",
+        "tag": "betterendisland-0.2.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_end_island/releases/tag/betterendisland-0.2.0",
+        "tag": "betterendisland-0.2.0"
+      }
+    ],
+    "betterfortresses": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_nether_fortresses/releases/tag/betterfortresses-0.2.4",
+        "tag": "betterfortresses-0.2.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_nether_fortresses/releases/tag/betterfortresses-0.2.2",
+        "tag": "betterfortresses-0.2.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_nether_fortresses/releases/tag/betterfortresses-0.2.0",
+        "tag": "betterfortresses-0.2.0"
+      }
+    ],
+    "betterjungletemples": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_jungle_temples/releases/tag/betterjungletemples-0.2.0",
+        "tag": "betterjungletemples-0.2.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_jungle_temples/releases/tag/betterjungletemples-0.1.0",
+        "tag": "betterjungletemples-0.1.0"
+      }
+    ],
+    "betteroceanmonuments": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_ocean_monuments/releases/tag/betteroceanmonuments-0.2.2",
+        "tag": "betteroceanmonuments-0.2.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_ocean_monuments/releases/tag/betteroceanmonuments-0.2.1",
+        "tag": "betteroceanmonuments-0.2.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_ocean_monuments/releases/tag/betteroceanmonuments-0.2.0",
+        "tag": "betteroceanmonuments-0.2.0"
       }
     ],
     "betterpingdisplay": [
@@ -636,6 +1508,40 @@
         "tag": "betterstrongholds-0.2.0"
       }
     ],
+    "betterwitchhuts": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/yungs_better_witch_huts/releases/tag/betterwitchhuts-0.2.0",
+        "tag": "betterwitchhuts-0.2.0"
+      }
+    ],
+    "bigreactors": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/extreme_reactors/releases/tag/bigreactors-0.2.38",
+        "tag": "bigreactors-0.2.38"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/extreme_reactors/releases/tag/bigreactors-0.2.37",
+        "tag": "bigreactors-0.2.37"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/extreme_reactors/releases/tag/bigreactors-0.2.9",
+        "tag": "bigreactors-0.2.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/extreme_reactors/releases/tag/bigreactors-0.2.36",
+        "tag": "bigreactors-0.2.36"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/extreme_reactors/releases/tag/bigreactors-0.2.35",
+        "tag": "bigreactors-0.2.35"
+      }
+    ],
     "boatiview": [
       {
         "prerelease": false,
@@ -683,6 +1589,154 @@
         "prerelease": false,
         "source": "https://github.com/GearBox-MC/chunkmap/releases/tag/v0.1.0",
         "tag": "v0.1.0"
+      }
+    ],
+    "compact_blocks": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/world_map_waypoints-v0.2.1",
+        "tag": "world_map_waypoints-v0.2.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/tree_feller-v0.2.0",
+        "tag": "tree_feller-v0.2.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/mobs_arena-v0.2.1",
+        "tag": "mobs_arena-v0.2.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/compact_blocks-v0.1.0",
+        "tag": "compact_blocks-v0.1.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/colored_bars-v0.1.0",
+        "tag": "colored_bars-v0.1.0"
+      }
+    ],
+    "craftingpad": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
+    "cratedelight": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
+    "crystalix": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/crystalix/releases/tag/crystalix-0.2.3",
+        "tag": "crystalix-0.2.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/crystalix/releases/tag/crystalix-0.2.2",
+        "tag": "crystalix-0.2.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/crystalix/releases/tag/crystalix-0.2.1",
+        "tag": "crystalix-0.2.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/crystalix/releases/tag/crystalix-0.2.0",
+        "tag": "crystalix-0.2.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/crystalix/releases/tag/crystalix-0.1.0",
+        "tag": "crystalix-0.1.0"
+      }
+    ],
+    "day_counter": [],
+    "deepbore_quarry": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Bioneisme/deepbore-quarry/releases/tag/v0.3.1",
+        "tag": "v0.3.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Bioneisme/deepbore-quarry/releases/tag/v0.3.0",
+        "tag": "v0.3.0"
+      }
+    ],
+    "dimstorage": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/dimstorage/releases/tag/dimstorage-0.2.37",
+        "tag": "dimstorage-0.2.37"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/dimstorage/releases/tag/dimstorage-0.2.9",
+        "tag": "dimstorage-0.2.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/dimstorage/releases/tag/dimstorage-0.2.8",
+        "tag": "dimstorage-0.2.8"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/dimstorage/releases/tag/dimstorage-0.2.7",
+        "tag": "dimstorage-0.2.7"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/dimstorage/releases/tag/dimstorage-0.2.6",
+        "tag": "dimstorage-0.2.6"
       }
     ],
     "easymagic": [
@@ -737,6 +1791,149 @@
         "prerelease": false,
         "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.1",
         "tag": "v1.0.1"
+      }
+    ],
+    "enderstorage": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/ender_storage_1_8/releases/tag/enderstorage-0.2.26",
+        "tag": "enderstorage-0.2.26"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/ender_storage_1_8/releases/tag/enderstorage-0.2.25",
+        "tag": "enderstorage-0.2.25"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/ender_storage_1_8/releases/tag/enderstorage-0.2.9",
+        "tag": "enderstorage-0.2.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/ender_storage_1_8/releases/tag/enderstorage-0.2.8",
+        "tag": "enderstorage-0.2.8"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/ender_storage_1_8/releases/tag/enderstorage-0.2.7",
+        "tag": "enderstorage-0.2.7"
+      }
+    ],
+    "ends_delight": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
+    "expandeddelight": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
+    "factory_blocks": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/factory_blocks_forge_fabric_neoforge/releases/tag/factory_blocks-0.1.0",
+        "tag": "factory_blocks-0.1.0"
+      }
+    ],
+    "farmersdelight": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
+    "flesh_to_leather": [],
+    "functionalstorage": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/functional_storage/releases/tag/functionalstorage-0.2.31",
+        "tag": "functionalstorage-0.2.31"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/functional_storage/releases/tag/functionalstorage-0.2.30",
+        "tag": "functionalstorage-0.2.30"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/functional_storage/releases/tag/functionalstorage-0.2.9",
+        "tag": "functionalstorage-0.2.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/functional_storage/releases/tag/functionalstorage-0.2.8",
+        "tag": "functionalstorage-0.2.8"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/functional_storage/releases/tag/functionalstorage-0.2.7",
+        "tag": "functionalstorage-0.2.7"
       }
     ],
     "gearbox_veinminer": [
@@ -859,6 +2056,33 @@
         "tag": "Mods"
       }
     ],
+    "integrateddynamics": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/integrated_dynamics/releases/tag/integrateddynamics-0.2.49",
+        "tag": "integrateddynamics-0.2.49"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/integrated_dynamics/releases/tag/integrateddynamics-0.2.48",
+        "tag": "integrateddynamics-0.2.48"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/integrated_dynamics/releases/tag/integrateddynamics-0.2.46",
+        "tag": "integrateddynamics-0.2.46"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/integrated_dynamics/releases/tag/integrateddynamics-0.2.45",
+        "tag": "integrateddynamics-0.2.45"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/integrated_dynamics/releases/tag/integrateddynamics-0.2.44",
+        "tag": "integrateddynamics-0.2.44"
+      }
+    ],
     "inventory_hud_next": [
       {
         "prerelease": false,
@@ -920,6 +2144,32 @@
         "tag": "v0.4.8"
       }
     ],
+    "karak_house": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Kian-hdr/karak-tea-minecraft/releases/tag/v0.2.0",
+        "tag": "v0.2.0"
+      }
+    ],
+    "kotost_gems": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Leks2000/kotost-skilltree/releases/tag/v0.2.0",
+        "tag": "v0.2.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Leks2000/kotost-skilltree/releases/tag/v0.1.0",
+        "tag": "v0.1.0"
+      }
+    ],
+    "kotost_mage_items": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Leks2000/kotost-mage/releases/tag/v0.6.1",
+        "tag": "v0.6.1"
+      }
+    ],
     "lootr": [
       {
         "prerelease": true,
@@ -947,6 +2197,44 @@
         "tag": "v0.4.4"
       }
     ],
+    "mcwdoors": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/macaws_doors/releases/tag/mcwdoors-0.1.0",
+        "tag": "mcwdoors-0.1.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/macaws_doors/releases/tag/mcwdoors-1.1.5",
+        "tag": "mcwdoors-1.1.5"
+      }
+    ],
+    "mcwfences": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/unnamed0631/mcwfences/releases/tag/v1.0.1",
+        "tag": "v1.0.1"
+      }
+    ],
+    "mcwpaths": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/macaws_paths_and_pavings/releases/tag/mcwpaths-1.1.1",
+        "tag": "mcwpaths-1.1.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/macaws_paths_and_pavings/releases/tag/mcwpaths-0.1.0",
+        "tag": "mcwpaths-0.1.0"
+      }
+    ],
+    "mcwtrpdoors": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/macaws_trapdoors/releases/tag/mcwtrpdoors-0.1.0",
+        "tag": "mcwtrpdoors-0.1.0"
+      }
+    ],
     "mekanism": [
       {
         "prerelease": true,
@@ -964,11 +2252,106 @@
         "tag": "native-input-0342a42"
       }
     ],
+    "mifa": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mifa/releases/tag/mifa-0.2.4",
+        "tag": "mifa-0.2.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mifa/releases/tag/mifa-0.2.3",
+        "tag": "mifa-0.2.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mifa/releases/tag/mifa-0.2.2",
+        "tag": "mifa-0.2.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mifa/releases/tag/mifa-0.2.1",
+        "tag": "mifa-0.2.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mifa/releases/tag/mifa-0.2.0",
+        "tag": "mifa-0.2.0"
+      }
+    ],
     "mostructures": [
       {
         "prerelease": false,
         "source": "https://github.com/AdLf0208/mostructures/releases/tag/mostructures-0.1.1",
         "tag": "mostructures-0.1.1"
+      }
+    ],
+    "mvs": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mvs_moogs_voyager_structures/releases/tag/mvs-0.1.0",
+        "tag": "mvs-0.1.0"
+      }
+    ],
+    "mysticalagriculture": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mystical_agriculture/releases/tag/mysticalagriculture-0.2.46",
+        "tag": "mysticalagriculture-0.2.46"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mystical_agriculture/releases/tag/mysticalagriculture-0.2.45",
+        "tag": "mysticalagriculture-0.2.45"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mystical_agriculture/releases/tag/mysticalagriculture-0.2.44",
+        "tag": "mysticalagriculture-0.2.44"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mystical_agriculture/releases/tag/mysticalagriculture-0.2.9",
+        "tag": "mysticalagriculture-0.2.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mystical_agriculture/releases/tag/mysticalagriculture-0.2.8",
+        "tag": "mysticalagriculture-0.2.8"
+      }
+    ],
+    "nethersdelight": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
+    "netherstarrecipe": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/MyaJP/Nether-Star-Crafting-Horizon/releases/tag/v1.0.0",
+        "tag": "v1.0.0"
       }
     ],
     "occultism_horizon": [
@@ -996,6 +2379,33 @@
         "prerelease": true,
         "source": "https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.12.1-alpha.1",
         "tag": "v0.12.1-alpha.1"
+      }
+    ],
+    "oceansdelight": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
       }
     ],
     "papillon_combat": [
@@ -1052,6 +2462,60 @@
         "tag": "papillon_compass-1.0.0"
       }
     ],
+    "powah": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/powah_rearchitected/releases/tag/powah-0.2.78",
+        "tag": "powah-0.2.78"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/powah_rearchitected/releases/tag/powah-0.2.77",
+        "tag": "powah-0.2.77"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/powah_rearchitected/releases/tag/powah-0.2.76",
+        "tag": "powah-0.2.76"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/powah_rearchitected/releases/tag/powah-0.2.75",
+        "tag": "powah-0.2.75"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/powah_rearchitected/releases/tag/powah-0.2.74",
+        "tag": "powah-0.2.74"
+      }
+    ],
+    "radiantgear": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
     "refined_storage_horizon": [
       {
         "prerelease": false,
@@ -1079,6 +2543,55 @@
         "tag": "v2.1.7"
       }
     ],
+    "regions_unexplored": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/regions_unexplored/releases/tag/regions_unexplored-0.5.12",
+        "tag": "regions_unexplored-0.5.12"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/regions_unexplored/releases/tag/regions_unexplored-0.5.11",
+        "tag": "regions_unexplored-0.5.11"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/regions_unexplored/releases/tag/regions_unexplored-0.5.10",
+        "tag": "regions_unexplored-0.5.10"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/regions_unexplored/releases/tag/regions_unexplored-0.5.9",
+        "tag": "regions_unexplored-0.5.9"
+      }
+    ],
+    "repurposed_structures": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/repurposed_structures/releases/tag/repurposed_structures-0.1.9",
+        "tag": "repurposed_structures-0.1.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/repurposed_structures/releases/tag/repurposed_structures-0.1.8",
+        "tag": "repurposed_structures-0.1.8"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/repurposed_structures/releases/tag/repurposed_structures-0.1.7",
+        "tag": "repurposed_structures-0.1.7"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/repurposed_structures/releases/tag/repurposed_structures-0.1.6",
+        "tag": "repurposed_structures-0.1.6"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/repurposed_structures/releases/tag/repurposed_structures-0.1.5",
+        "tag": "repurposed_structures-0.1.5"
+      }
+    ],
     "right_click_crops": [
       {
         "prerelease": false,
@@ -1099,6 +2612,13 @@
         "prerelease": false,
         "source": "https://github.com/AyanoKaito/horizon-right-click-crops/releases/tag/v1.0.0",
         "tag": "v1.0.0"
+      }
+    ],
+    "salvage": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/CGR-Labs/salvage/releases/tag/v1.2.0",
+        "tag": "v1.2.0"
       }
     ],
     "shulkerboxtooltip_hzn": [
@@ -1128,6 +2648,67 @@
         "tag": "v0.1.11"
       }
     ],
+    "silentgems": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/silents_gems/releases/tag/silentgems-5.2.9",
+        "tag": "silentgems-5.2.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/silents_gems/releases/tag/silentgems-5.2.5",
+        "tag": "silentgems-5.2.5"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/silents_gems/releases/tag/silentgems-5.2.3",
+        "tag": "silentgems-5.2.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/silents_gems/releases/tag/silentgems-5.2.2",
+        "tag": "silentgems-5.2.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/silents_gems/releases/tag/silentgems-5.2.1",
+        "tag": "silentgems-5.2.1"
+      }
+    ],
+    "silk_spawners": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Haidar3x3/Silk-spawners/releases/tag/1.3.0",
+        "tag": "1.3.0"
+      }
+    ],
+    "simplylight": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/simply_light/releases/tag/simplylight-0.2.3",
+        "tag": "simplylight-0.2.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/simply_light/releases/tag/simplylight-0.2.2",
+        "tag": "simplylight-0.2.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/simply_light/releases/tag/simplylight-0.2.1",
+        "tag": "simplylight-0.2.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/simply_light/releases/tag/simplylight-0.2.0",
+        "tag": "simplylight-0.2.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/simply_light/releases/tag/simplylight-0.1.0",
+        "tag": "simplylight-0.1.0"
+      }
+    ],
     "snaplook": [
       {
         "prerelease": false,
@@ -1138,6 +2719,33 @@
         "prerelease": false,
         "source": "https://github.com/Kartvya69/SnapLook/releases/tag/v0.1.0",
         "tag": "v0.1.0"
+      }
+    ],
+    "storagedelight": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/storage_delight/releases/tag/storagedelight-0.2.7",
+        "tag": "storagedelight-0.2.7"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/storage_delight/releases/tag/storagedelight-0.2.6",
+        "tag": "storagedelight-0.2.6"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/storage_delight/releases/tag/storagedelight-0.2.5",
+        "tag": "storagedelight-0.2.5"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/storage_delight/releases/tag/storagedelight-0.2.4",
+        "tag": "storagedelight-0.2.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/storage_delight/releases/tag/storagedelight-0.2.3",
+        "tag": "storagedelight-0.2.3"
       }
     ],
     "things": [
@@ -1194,6 +2802,13 @@
         "tag": "v1.1.4"
       }
     ],
+    "towns_and_towers_horizon": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/ImJustJoshiin/towns-and-towers-horizon/releases/tag/v1.13.13",
+        "tag": "v1.13.13"
+      }
+    ],
     "trinketlantern": [
       {
         "prerelease": false,
@@ -1248,6 +2863,23 @@
         "tag": "trinketlantern-v1.0.1-horizon.3"
       }
     ],
+    "underground_villages": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/underground_villages/releases/tag/underground_villages-0.1.2",
+        "tag": "underground_villages-0.1.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/underground_villages/releases/tag/underground_villages-0.1.1",
+        "tag": "underground_villages-0.1.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/underground_villages/releases/tag/underground_villages-0.1.0",
+        "tag": "underground_villages-0.1.0"
+      }
+    ],
     "universalbonemeal": [
       {
         "prerelease": false,
@@ -1273,6 +2905,267 @@
         "prerelease": false,
         "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
         "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
+    "useful_armory": [
+      {
+        "prerelease": true,
+        "source": "https://github.com/snipeparparalt2/useful-armory-horizon/releases/tag/v0.1.7-pre.3",
+        "tag": "v0.1.7-pre.3"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/snipeparparalt2/useful-armory-horizon/releases/tag/v0.1.7-pre.2",
+        "tag": "v0.1.7-pre.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/snipeparparalt2/useful-armory-horizon/releases/tag/release",
+        "tag": "release"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/snipeparparalt2/useful-armory-horizon/releases/tag/bugfix",
+        "tag": "bugfix"
+      }
+    ],
+    "vastcompressed": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-compressed/releases/tag/v0.1.1",
+        "tag": "v0.1.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-compressed/releases/tag/v0.1.0",
+        "tag": "v0.1.0"
+      }
+    ],
+    "vastdepths": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-ores/releases/tag/v0.4.2",
+        "tag": "v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-ores/releases/tag/v0.4.1",
+        "tag": "v0.4.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-ores/releases/tag/v0.4.0",
+        "tag": "v0.4.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-ores/releases/tag/v0.3.1",
+        "tag": "v0.3.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-ores/releases/tag/v0.3.0",
+        "tag": "v0.3.0"
+      }
+    ],
+    "vastores": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-ores/releases/tag/v0.4.2",
+        "tag": "v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-ores/releases/tag/v0.4.1",
+        "tag": "v0.4.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-ores/releases/tag/v0.4.0",
+        "tag": "v0.4.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-ores/releases/tag/v0.3.1",
+        "tag": "v0.3.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-ores/releases/tag/v0.3.0",
+        "tag": "v0.3.0"
+      }
+    ],
+    "vastpacks": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-packs/releases/tag/v0.3.1",
+        "tag": "v0.3.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-packs/releases/tag/v0.3.0",
+        "tag": "v0.3.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-packs/releases/tag/v0.2.3",
+        "tag": "v0.2.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-packs/releases/tag/v0.2.2",
+        "tag": "v0.2.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-packs/releases/tag/v0.2.1",
+        "tag": "v0.2.1"
+      }
+    ],
+    "vaststar": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-star/releases/tag/v0.1.1",
+        "tag": "v0.1.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-star/releases/tag/v0.1.0",
+        "tag": "v0.1.0"
+      }
+    ],
+    "vastunify": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/voltzz900/vast-unify/releases/tag/v0.1.0",
+        "tag": "v0.1.0"
+      }
+    ],
+    "villages": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AoiShidaStr/horizon-mods-aoishida/releases/tag/wildruins-1.0.0",
+        "tag": "wildruins-1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AoiShidaStr/horizon-mods-aoishida/releases/tag/villages-1.0.0",
+        "tag": "villages-1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AoiShidaStr/horizon-mods-aoishida/releases/tag/shared_bosses-1.0.0",
+        "tag": "shared_bosses-1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AoiShidaStr/horizon-mods-aoishida/releases/tag/pere_fouettard-1.0.0",
+        "tag": "pere_fouettard-1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AoiShidaStr/horizon-mods-aoishida/releases/tag/christmas_village-1.0.0",
+        "tag": "christmas_village-1.0.0"
+      }
+    ],
+    "voltz": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/d3xc0/voltz-horizon/releases/tag/v0.3.0",
+        "tag": "v0.3.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/d3xc0/voltz-horizon/releases/tag/v0.2.0",
+        "tag": "v0.2.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/d3xc0/voltz-horizon/releases/tag/v0.1.0",
+        "tag": "v0.1.0"
+      }
+    ],
+    "wayfarer_stones": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Bioneisme/wayfarer-stones/releases/tag/v0.8.1",
+        "tag": "v0.8.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Bioneisme/wayfarer-stones/releases/tag/v0.8.0",
+        "tag": "v0.8.0"
+      }
+    ],
+    "wildruins": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AoiShidaStr/horizon-mods-aoishida/releases/tag/wildruins-1.0.0",
+        "tag": "wildruins-1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AoiShidaStr/horizon-mods-aoishida/releases/tag/villages-1.0.0",
+        "tag": "villages-1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AoiShidaStr/horizon-mods-aoishida/releases/tag/shared_bosses-1.0.0",
+        "tag": "shared_bosses-1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AoiShidaStr/horizon-mods-aoishida/releases/tag/pere_fouettard-1.0.0",
+        "tag": "pere_fouettard-1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AoiShidaStr/horizon-mods-aoishida/releases/tag/christmas_village-1.0.0",
+        "tag": "christmas_village-1.0.0"
+      }
+    ],
+    "xnet": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/xnet/releases/tag/xnet-0.2.51",
+        "tag": "xnet-0.2.51"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/xnet/releases/tag/xnet-0.2.49",
+        "tag": "xnet-0.2.49"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/xnet/releases/tag/xnet-0.2.48",
+        "tag": "xnet-0.2.48"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/xnet/releases/tag/xnet-0.2.47",
+        "tag": "xnet-0.2.47"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/xnet/releases/tag/xnet-0.2.46",
+        "tag": "xnet-0.2.46"
+      }
+    ],
+    "xtonesreworked": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/xtonesreworked/releases/tag/xtonesreworked-1.1.4-1.21.1",
+        "tag": "xtonesreworked-1.1.4-1.21.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/xtonesreworked/releases/tag/xtonesreworked-1.1.2-1.21.1",
+        "tag": "xtonesreworked-1.1.2-1.21.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/xtonesreworked/releases/tag/xtonesreworked-1.1.1-1.21.1",
+        "tag": "xtonesreworked-1.1.1-1.21.1"
       }
     ],
     "yungsbridges": [
@@ -1351,5 +3244,32 @@
         "version": "0.14.0-alpha.1"
       }
     ]
+  },
+  "world_packs": {
+    "explorify": {
+      "newer_exact_targets": [],
+      "pin": "aQ2oh7MS",
+      "status": "checked"
+    },
+    "nullscape": {
+      "newer_exact_targets": [],
+      "pin": "kH65SjXk",
+      "status": "checked"
+    },
+    "structory": {
+      "newer_exact_targets": [],
+      "pin": "8LQhE2PU",
+      "status": "checked"
+    },
+    "structory-towers": {
+      "newer_exact_targets": [],
+      "pin": "ZlHUPsT8",
+      "status": "checked"
+    },
+    "towns-and-towers": {
+      "newer_exact_targets": [],
+      "pin": "pQmAWlaS",
+      "status": "checked"
+    }
   }
 }
