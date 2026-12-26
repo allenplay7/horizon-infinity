@@ -9,7 +9,7 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 | Issue | What it means for players |
 | --- | --- |
 | No certified upgrade path | Use a new world. Keep each world with its original profile and backups. |
-| Incomplete survival route | Console tests establish specific machine behavior. Gathering every input and building the full chain without commands still needs testing. |
+| Incomplete survival route | A [Survival run](survival-tech.md#from-an-empty-inventory) reached an Iron Furnace and automatic hopper extraction with resource searches. End-to-end power generation and digital storage still need a command-free run. |
 | Experimental 2 coverage | The 20-mod registry profile generated and reopened one solo world. On the expanded native profile two local guests rejoined and the Refined Storage controller reopened. Grid transfers, disks and autocrafting still need dedicated tests. [Solo record](../tests/windows-expanded.json) · [Dedicated record](../tests/expanded-network.json) |
 | Exploration and combat | The compass menu opened, a stronghold was located and one sword swing hit two mobs. The combat result may also be explained by vanilla sweeping. Compass target persistence, stronghold exploration and Papillon combo and animation checks remain open. [Expansion results](expansion.md#what-we-tested) |
 | Missing transport recipes | Infinity Nexus Cables uses identical ingredients for gas and fluid cables at tiers 2 to 4. The pack excludes it. [Collision report](../database/rejected-cables.json) |

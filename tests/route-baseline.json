@@ -1,0 +1,2041 @@
+{
+  "scope": "Read-only survival recipe baseline for the locked Experimental 2 archives.\n\nRun with a local Minecraft 26.4.1 Java archive and the verified .hmod cache.\nThe inputs below represent materials gathered in survival, with enough copies\nfor recipes. The meteorite and late Nether milestones are explicit assumptions.\nThe solver tracks the existence of an ingredient path and conventional stations.\nWorld generation, quantity, durability, placement, network power/timing and UI\nbehavior still require gameplay tests. This command reads archives without\nlaunching Horizon.\n\nConventional tags include a small audited subset of the built-in defaults\nfrom Horizon 0342a42 crates/horizon-core/src/convention_tags.rs. The AE2 charge\nand inscription rules model the selected source-defined operations because\nthey do not ship as ordinary recipe JSON. For other machines, the baseline\ncovers only the selected recipes below.\n",
+  "routes": {
+    "vanilla_ore_processing": {
+      "assumptions": {
+        "Gather wood, cobblestone, deepslate and sand": [
+          "minecraft:oak_log",
+          "minecraft:cobblestone",
+          "minecraft:cobbled_deepslate",
+          "minecraft:sand"
+        ],
+        "Mine raw metals, redstone, coal, diamonds and amethyst": [
+          "minecraft:raw_iron",
+          "minecraft:raw_copper",
+          "minecraft:raw_gold",
+          "minecraft:redstone",
+          "minecraft:coal",
+          "minecraft:diamond",
+          "minecraft:amethyst_shard"
+        ],
+        "Collect spider string, slimeballs and sheep wool": [
+          "minecraft:string",
+          "minecraft:slime_ball",
+          "minecraft:white_wool"
+        ],
+        "Collect quartz, glowstone dust and netherrack in the Nether and find water in the Overworld": [
+          "minecraft:quartz",
+          "minecraft:glowstone_dust",
+          "minecraft:netherrack",
+          "@world/water"
+        ]
+      },
+      "targets": {
+        "minecraft:furnace": {
+          "reachable": true,
+          "witness": {
+            "via": "minecraft:furnace",
+            "uses": [
+              "minecraft:cobbled_deepslate",
+              "minecraft:crafting_table"
+            ]
+          }
+        },
+        "minecraft:hopper": {
+          "reachable": true,
+          "witness": {
+            "via": "minecraft:hopper",
+            "uses": [
+              "minecraft:chest",
+              "minecraft:crafting_table",
+              "minecraft:iron_ingot"
+            ]
+          }
+        },
+        "minecraft:chest": {
+          "reachable": true,
+          "witness": {
+            "via": "minecraft:chest",
+            "uses": [
+              "minecraft:crafting_table",
+              "minecraft:oak_planks"
+            ]
+          }
+        },
+        "minecraft:iron_ingot": {
+          "reachable": true,
+          "witness": {
+            "via": "minecraft:iron_ingot_from_smelting_raw_iron",
+            "uses": [
+              "minecraft:coal",
+              "minecraft:furnace",
+              "minecraft:raw_iron"
+            ]
+          }
+        },
+        "minecraft:copper_ingot": {
+          "reachable": true,
+          "witness": {
+            "via": "minecraft:copper_ingot_from_smelting_raw_copper",
+            "uses": [
+              "minecraft:coal",
+              "minecraft:furnace",
+              "minecraft:raw_copper"
+            ]
+          }
+        },
+        "minecraft:gold_ingot": {
+          "reachable": true,
+          "witness": {
+            "via": "minecraft:gold_ingot_from_smelting_raw_gold",
+            "uses": [
+              "minecraft:coal",
+              "minecraft:furnace",
+              "minecraft:raw_gold"
+            ]
+          }
+        }
+      },
+      "witness": {
+        "minecraft:furnace": {
+          "via": "minecraft:furnace",
+          "uses": [
+            "minecraft:cobbled_deepslate",
+            "minecraft:crafting_table"
+          ]
+        },
+        "minecraft:crafting_table": {
+          "via": "minecraft:crafting_table",
+          "uses": [
+            "minecraft:oak_planks"
+          ]
+        },
+        "minecraft:oak_planks": {
+          "via": "minecraft:oak_planks",
+          "uses": [
+            "minecraft:oak_log"
+          ]
+        },
+        "minecraft:hopper": {
+          "via": "minecraft:hopper",
+          "uses": [
+            "minecraft:chest",
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot"
+          ]
+        },
+        "minecraft:chest": {
+          "via": "minecraft:chest",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:oak_planks"
+          ]
+        },
+        "minecraft:iron_ingot": {
+          "via": "minecraft:iron_ingot_from_smelting_raw_iron",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_iron"
+          ]
+        },
+        "minecraft:copper_ingot": {
+          "via": "minecraft:copper_ingot_from_smelting_raw_copper",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_copper"
+          ]
+        },
+        "minecraft:gold_ingot": {
+          "via": "minecraft:gold_ingot_from_smelting_raw_gold",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_gold"
+          ]
+        }
+      }
+    },
+    "ae2_meteorite_finder": {
+      "assumptions": {
+        "Gather wood, cobblestone, deepslate and sand": [
+          "minecraft:oak_log",
+          "minecraft:cobblestone",
+          "minecraft:cobbled_deepslate",
+          "minecraft:sand"
+        ],
+        "Mine raw metals, redstone, coal, diamonds and amethyst": [
+          "minecraft:raw_iron",
+          "minecraft:raw_copper",
+          "minecraft:raw_gold",
+          "minecraft:redstone",
+          "minecraft:coal",
+          "minecraft:diamond",
+          "minecraft:amethyst_shard"
+        ],
+        "Collect spider string, slimeballs and sheep wool": [
+          "minecraft:string",
+          "minecraft:slime_ball",
+          "minecraft:white_wool"
+        ],
+        "Collect quartz, glowstone dust and netherrack in the Nether and find water in the Overworld": [
+          "minecraft:quartz",
+          "minecraft:glowstone_dust",
+          "minecraft:netherrack",
+          "@world/water"
+        ]
+      },
+      "targets": {
+        "ae2:meteorite_compass": {
+          "reachable": true,
+          "witness": {
+            "via": "AE2 src/crystal_processing.rs",
+            "uses": [
+              "ae2:charger",
+              "ae2:crank",
+              "minecraft:compass"
+            ]
+          }
+        }
+      },
+      "witness": {
+        "ae2:meteorite_compass": {
+          "via": "AE2 src/crystal_processing.rs",
+          "uses": [
+            "ae2:charger",
+            "ae2:crank",
+            "minecraft:compass"
+          ]
+        },
+        "ae2:charger": {
+          "via": "ae2:network/blocks/crystal_processing_charger",
+          "uses": [
+            "minecraft:copper_ingot",
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot"
+          ]
+        },
+        "minecraft:copper_ingot": {
+          "via": "minecraft:copper_ingot_from_smelting_raw_copper",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_copper"
+          ]
+        },
+        "minecraft:furnace": {
+          "via": "minecraft:furnace",
+          "uses": [
+            "minecraft:cobbled_deepslate",
+            "minecraft:crafting_table"
+          ]
+        },
+        "minecraft:crafting_table": {
+          "via": "minecraft:crafting_table",
+          "uses": [
+            "minecraft:oak_planks"
+          ]
+        },
+        "minecraft:oak_planks": {
+          "via": "minecraft:oak_planks",
+          "uses": [
+            "minecraft:oak_log"
+          ]
+        },
+        "minecraft:iron_ingot": {
+          "via": "minecraft:iron_ingot_from_smelting_raw_iron",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_iron"
+          ]
+        },
+        "ae2:crank": {
+          "via": "ae2:network/blocks/crank",
+          "uses": [
+            "minecraft:copper_ingot",
+            "minecraft:crafting_table",
+            "minecraft:stick"
+          ]
+        },
+        "minecraft:stick": {
+          "via": "minecraft:stick",
+          "uses": [
+            "minecraft:oak_planks"
+          ]
+        },
+        "minecraft:compass": {
+          "via": "minecraft:compass",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot",
+            "minecraft:redstone"
+          ]
+        }
+      }
+    },
+    "ae2_basic_storage": {
+      "assumptions": {
+        "Gather wood, cobblestone, deepslate and sand": [
+          "minecraft:oak_log",
+          "minecraft:cobblestone",
+          "minecraft:cobbled_deepslate",
+          "minecraft:sand"
+        ],
+        "Mine raw metals, redstone, coal, diamonds and amethyst": [
+          "minecraft:raw_iron",
+          "minecraft:raw_copper",
+          "minecraft:raw_gold",
+          "minecraft:redstone",
+          "minecraft:coal",
+          "minecraft:diamond",
+          "minecraft:amethyst_shard"
+        ],
+        "Collect spider string, slimeballs and sheep wool": [
+          "minecraft:string",
+          "minecraft:slime_ball",
+          "minecraft:white_wool"
+        ],
+        "Collect quartz, glowstone dust and netherrack in the Nether and find water in the Overworld": [
+          "minecraft:quartz",
+          "minecraft:glowstone_dust",
+          "minecraft:netherrack",
+          "@world/water"
+        ],
+        "Find and mine an AE2 meteorite, wait for Certus clusters, and break its Mysterious Cube without Silk Touch": [
+          "ae2:sky_stone_block",
+          "ae2:certus_quartz_crystal",
+          "ae2:logic_processor_press",
+          "ae2:engineering_processor_press",
+          "ae2:silicon_press"
+        ]
+      },
+      "targets": {
+        "ae2:crank": {
+          "reachable": true,
+          "witness": {
+            "via": "ae2:network/blocks/crank",
+            "uses": [
+              "minecraft:copper_ingot",
+              "minecraft:crafting_table",
+              "minecraft:stick"
+            ]
+          }
+        },
+        "ae2:charger": {
+          "reachable": true,
+          "witness": {
+            "via": "ae2:network/blocks/crystal_processing_charger",
+            "uses": [
+              "minecraft:copper_ingot",
+              "minecraft:crafting_table",
+              "minecraft:iron_ingot"
+            ]
+          }
+        },
+        "ae2:inscriber": {
+          "reachable": true,
+          "witness": {
+            "via": "ae2:network/blocks/inscribers",
+            "uses": [
+              "minecraft:copper_ingot",
+              "minecraft:crafting_table",
+              "minecraft:iron_ingot",
+              "minecraft:piston"
+            ]
+          }
+        },
+        "ae2:vibration_chamber": {
+          "reachable": true,
+          "witness": {
+            "via": "ae2:network/blocks/energy_vibration_chamber",
+            "uses": [
+              "ae2:energy_acceptor",
+              "ae2:fluix_crystal",
+              "minecraft:copper_ingot",
+              "minecraft:crafting_table",
+              "minecraft:furnace",
+              "minecraft:iron_ingot"
+            ]
+          }
+        },
+        "ae2:controller": {
+          "reachable": true,
+          "witness": {
+            "via": "ae2:network/blocks/controller",
+            "uses": [
+              "ae2:engineering_processor",
+              "ae2:fluix_crystal",
+              "ae2:smooth_sky_stone_block",
+              "minecraft:crafting_table"
+            ]
+          }
+        },
+        "ae2:drive": {
+          "reachable": true,
+          "witness": {
+            "via": "ae2:network/blocks/storage_drive",
+            "uses": [
+              "ae2:engineering_processor",
+              "ae2:fluix_glass_cable",
+              "minecraft:crafting_table",
+              "minecraft:iron_ingot"
+            ]
+          }
+        },
+        "ae2:terminal": {
+          "reachable": true,
+          "witness": {
+            "via": "ae2:network/parts/terminals",
+            "uses": [
+              "ae2:annihilation_core",
+              "ae2:formation_core",
+              "ae2:logic_processor",
+              "ae2:semi_dark_monitor"
+            ]
+          }
+        },
+        "ae2:fluix_glass_cable": {
+          "reachable": true,
+          "witness": {
+            "via": "ae2:network/cables/glass_fluix",
+            "uses": [
+              "ae2:fluix_crystal",
+              "ae2:quartz_fiber"
+            ]
+          }
+        },
+        "ae2:item_storage_cell_1k": {
+          "reachable": true,
+          "witness": {
+            "via": "ae2:network/cells/item_storage_cell_1k",
+            "uses": [
+              "ae2:cell_component_1k",
+              "ae2:quartz_glass",
+              "minecraft:copper_ingot",
+              "minecraft:crafting_table",
+              "minecraft:iron_ingot",
+              "minecraft:redstone"
+            ]
+          }
+        },
+        "ae2:import_bus": {
+          "reachable": true,
+          "witness": {
+            "via": "ae2:network/parts/import_bus",
+            "uses": [
+              "ae2:annihilation_core",
+              "minecraft:crafting_table",
+              "minecraft:iron_ingot",
+              "minecraft:piston"
+            ]
+          }
+        },
+        "ae2:export_bus": {
+          "reachable": true,
+          "witness": {
+            "via": "ae2:network/parts/export_bus",
+            "uses": [
+              "ae2:formation_core",
+              "minecraft:crafting_table",
+              "minecraft:iron_ingot",
+              "minecraft:piston"
+            ]
+          }
+        }
+      },
+      "witness": {
+        "ae2:crank": {
+          "via": "ae2:network/blocks/crank",
+          "uses": [
+            "minecraft:copper_ingot",
+            "minecraft:crafting_table",
+            "minecraft:stick"
+          ]
+        },
+        "minecraft:copper_ingot": {
+          "via": "minecraft:copper_ingot_from_smelting_raw_copper",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_copper"
+          ]
+        },
+        "minecraft:furnace": {
+          "via": "minecraft:furnace",
+          "uses": [
+            "minecraft:cobbled_deepslate",
+            "minecraft:crafting_table"
+          ]
+        },
+        "minecraft:crafting_table": {
+          "via": "minecraft:crafting_table",
+          "uses": [
+            "minecraft:oak_planks"
+          ]
+        },
+        "minecraft:oak_planks": {
+          "via": "minecraft:oak_planks",
+          "uses": [
+            "minecraft:oak_log"
+          ]
+        },
+        "minecraft:stick": {
+          "via": "minecraft:stick",
+          "uses": [
+            "minecraft:oak_planks"
+          ]
+        },
+        "ae2:charger": {
+          "via": "ae2:network/blocks/crystal_processing_charger",
+          "uses": [
+            "minecraft:copper_ingot",
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot"
+          ]
+        },
+        "minecraft:iron_ingot": {
+          "via": "minecraft:iron_ingot_from_smelting_raw_iron",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_iron"
+          ]
+        },
+        "ae2:inscriber": {
+          "via": "ae2:network/blocks/inscribers",
+          "uses": [
+            "minecraft:copper_ingot",
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot",
+            "minecraft:piston"
+          ]
+        },
+        "minecraft:piston": {
+          "via": "minecraft:piston",
+          "uses": [
+            "minecraft:cobblestone",
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot",
+            "minecraft:oak_planks",
+            "minecraft:redstone"
+          ]
+        },
+        "ae2:vibration_chamber": {
+          "via": "ae2:network/blocks/energy_vibration_chamber",
+          "uses": [
+            "ae2:energy_acceptor",
+            "ae2:fluix_crystal",
+            "minecraft:copper_ingot",
+            "minecraft:crafting_table",
+            "minecraft:furnace",
+            "minecraft:iron_ingot"
+          ]
+        },
+        "ae2:energy_acceptor": {
+          "via": "ae2:network/blocks/energy_energy_acceptor",
+          "uses": [
+            "ae2:quartz_glass",
+            "minecraft:copper_ingot",
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot"
+          ]
+        },
+        "ae2:quartz_glass": {
+          "via": "ae2:decorative/quartz_glass",
+          "uses": [
+            "ae2:certus_quartz_dust",
+            "minecraft:crafting_table",
+            "minecraft:glass"
+          ]
+        },
+        "ae2:certus_quartz_dust": {
+          "via": "ae2:components/certus_quartz_dust",
+          "uses": [
+            "ae2:certus_quartz_crystal",
+            "minecraft:stonecutter"
+          ]
+        },
+        "minecraft:stonecutter": {
+          "via": "minecraft:stonecutter",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot",
+            "minecraft:stone"
+          ]
+        },
+        "minecraft:stone": {
+          "via": "minecraft:stone",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:cobblestone",
+            "minecraft:furnace"
+          ]
+        },
+        "minecraft:glass": {
+          "via": "minecraft:glass",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:sand"
+          ]
+        },
+        "ae2:fluix_crystal": {
+          "via": "ae2:transform/fluix_crystals",
+          "uses": [
+            "@world/water",
+            "ae2:charged_certus_quartz_crystal",
+            "minecraft:quartz",
+            "minecraft:redstone"
+          ]
+        },
+        "ae2:charged_certus_quartz_crystal": {
+          "via": "AE2 src/crystal_processing.rs",
+          "uses": [
+            "ae2:certus_quartz_crystal",
+            "ae2:charger",
+            "ae2:crank"
+          ]
+        },
+        "ae2:controller": {
+          "via": "ae2:network/blocks/controller",
+          "uses": [
+            "ae2:engineering_processor",
+            "ae2:fluix_crystal",
+            "ae2:smooth_sky_stone_block",
+            "minecraft:crafting_table"
+          ]
+        },
+        "ae2:engineering_processor": {
+          "via": "AE2 src/inscriber.rs",
+          "uses": [
+            "ae2:crank",
+            "ae2:inscriber",
+            "ae2:printed_engineering_processor",
+            "ae2:printed_silicon",
+            "minecraft:redstone"
+          ]
+        },
+        "ae2:printed_engineering_processor": {
+          "via": "AE2 src/inscriber.rs",
+          "uses": [
+            "ae2:crank",
+            "ae2:engineering_processor_press",
+            "ae2:inscriber",
+            "minecraft:diamond"
+          ]
+        },
+        "ae2:printed_silicon": {
+          "via": "AE2 src/inscriber.rs",
+          "uses": [
+            "ae2:crank",
+            "ae2:inscriber",
+            "ae2:silicon",
+            "ae2:silicon_press"
+          ]
+        },
+        "ae2:silicon": {
+          "via": "ae2:blasting/silicon_from_certus_quartz_dust",
+          "uses": [
+            "ae2:certus_quartz_dust",
+            "minecraft:blast_furnace",
+            "minecraft:coal"
+          ]
+        },
+        "minecraft:blast_furnace": {
+          "via": "minecraft:blast_furnace",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:furnace",
+            "minecraft:iron_ingot",
+            "minecraft:smooth_stone"
+          ]
+        },
+        "minecraft:smooth_stone": {
+          "via": "minecraft:smooth_stone",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:stone"
+          ]
+        },
+        "ae2:smooth_sky_stone_block": {
+          "via": "ae2:smelting/smooth_sky_stone_block",
+          "uses": [
+            "ae2:sky_stone_block",
+            "minecraft:coal",
+            "minecraft:furnace"
+          ]
+        },
+        "ae2:drive": {
+          "via": "ae2:network/blocks/storage_drive",
+          "uses": [
+            "ae2:engineering_processor",
+            "ae2:fluix_glass_cable",
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot"
+          ]
+        },
+        "ae2:fluix_glass_cable": {
+          "via": "ae2:network/cables/glass_fluix",
+          "uses": [
+            "ae2:fluix_crystal",
+            "ae2:quartz_fiber"
+          ]
+        },
+        "ae2:quartz_fiber": {
+          "via": "ae2:network/parts/quartz_fiber_part",
+          "uses": [
+            "ae2:certus_quartz_dust",
+            "minecraft:crafting_table",
+            "minecraft:glass"
+          ]
+        },
+        "ae2:terminal": {
+          "via": "ae2:network/parts/terminals",
+          "uses": [
+            "ae2:annihilation_core",
+            "ae2:formation_core",
+            "ae2:logic_processor",
+            "ae2:semi_dark_monitor"
+          ]
+        },
+        "ae2:annihilation_core": {
+          "via": "ae2:materials/annihilationcore",
+          "uses": [
+            "ae2:fluix_dust",
+            "ae2:logic_processor",
+            "minecraft:crafting_table",
+            "minecraft:quartz"
+          ]
+        },
+        "ae2:fluix_dust": {
+          "via": "ae2:components/fluix_dust",
+          "uses": [
+            "ae2:fluix_crystal",
+            "minecraft:stonecutter"
+          ]
+        },
+        "ae2:logic_processor": {
+          "via": "AE2 src/inscriber.rs",
+          "uses": [
+            "ae2:crank",
+            "ae2:inscriber",
+            "ae2:printed_logic_processor",
+            "ae2:printed_silicon",
+            "minecraft:redstone"
+          ]
+        },
+        "ae2:printed_logic_processor": {
+          "via": "AE2 src/inscriber.rs",
+          "uses": [
+            "ae2:crank",
+            "ae2:inscriber",
+            "ae2:logic_processor_press",
+            "minecraft:gold_ingot"
+          ]
+        },
+        "minecraft:gold_ingot": {
+          "via": "minecraft:gold_ingot_from_smelting_raw_gold",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_gold"
+          ]
+        },
+        "ae2:formation_core": {
+          "via": "ae2:materials/formationcore",
+          "uses": [
+            "ae2:certus_quartz_crystal",
+            "ae2:fluix_dust",
+            "ae2:logic_processor",
+            "minecraft:crafting_table"
+          ]
+        },
+        "ae2:semi_dark_monitor": {
+          "via": "ae2:network/parts/panels_semi_dark_monitor",
+          "uses": [
+            "ae2:quartz_glass",
+            "minecraft:crafting_table",
+            "minecraft:glowstone_dust",
+            "minecraft:iron_ingot",
+            "minecraft:redstone"
+          ]
+        },
+        "ae2:item_storage_cell_1k": {
+          "via": "ae2:network/cells/item_storage_cell_1k",
+          "uses": [
+            "ae2:cell_component_1k",
+            "ae2:quartz_glass",
+            "minecraft:copper_ingot",
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot",
+            "minecraft:redstone"
+          ]
+        },
+        "ae2:cell_component_1k": {
+          "via": "ae2:network/cells/item_storage_components_cell_1k_part",
+          "uses": [
+            "ae2:certus_quartz_crystal",
+            "ae2:logic_processor",
+            "minecraft:crafting_table",
+            "minecraft:redstone"
+          ]
+        },
+        "ae2:import_bus": {
+          "via": "ae2:network/parts/import_bus",
+          "uses": [
+            "ae2:annihilation_core",
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot",
+            "minecraft:piston"
+          ]
+        },
+        "ae2:export_bus": {
+          "via": "ae2:network/parts/export_bus",
+          "uses": [
+            "ae2:formation_core",
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot",
+            "minecraft:piston"
+          ]
+        }
+      }
+    },
+    "refined_storage_default": {
+      "assumptions": {
+        "Gather wood, cobblestone, deepslate and sand": [
+          "minecraft:oak_log",
+          "minecraft:cobblestone",
+          "minecraft:cobbled_deepslate",
+          "minecraft:sand"
+        ],
+        "Mine raw metals, redstone, coal, diamonds and amethyst": [
+          "minecraft:raw_iron",
+          "minecraft:raw_copper",
+          "minecraft:raw_gold",
+          "minecraft:redstone",
+          "minecraft:coal",
+          "minecraft:diamond",
+          "minecraft:amethyst_shard"
+        ],
+        "Collect spider string, slimeballs and sheep wool": [
+          "minecraft:string",
+          "minecraft:slime_ball",
+          "minecraft:white_wool"
+        ],
+        "Collect quartz, glowstone dust and netherrack in the Nether and find water in the Overworld": [
+          "minecraft:quartz",
+          "minecraft:glowstone_dust",
+          "minecraft:netherrack",
+          "@world/water"
+        ]
+      },
+      "targets": {
+        "refined_storage_horizon:controlador_red": {
+          "reachable": true,
+          "witness": {
+            "via": "refined_storage_horizon:controlador_red",
+            "uses": [
+              "minecraft:crafting_table",
+              "refined_storage_horizon:carcasa_maquina",
+              "refined_storage_horizon:hierro_enriquecido",
+              "refined_storage_horizon:procesador_avanzado",
+              "refined_storage_horizon:silicio"
+            ]
+          }
+        },
+        "refined_storage_horizon:drive_almacen": {
+          "reachable": true,
+          "witness": {
+            "via": "refined_storage_horizon:drive_almacen",
+            "uses": [
+              "minecraft:chest",
+              "minecraft:crafting_table",
+              "refined_storage_horizon:carcasa_maquina",
+              "refined_storage_horizon:hierro_enriquecido",
+              "refined_storage_horizon:procesador_avanzado"
+            ]
+          }
+        },
+        "refined_storage_horizon:panel_almacen_1": {
+          "reachable": true,
+          "witness": {
+            "via": "refined_storage_horizon:panel_almacen_1",
+            "uses": [
+              "minecraft:crafting_table",
+              "minecraft:glass",
+              "refined_storage_horizon:carcasa_maquina",
+              "refined_storage_horizon:hierro_enriquecido",
+              "refined_storage_horizon:nucleo_construccion",
+              "refined_storage_horizon:nucleo_destruccion",
+              "refined_storage_horizon:procesador_mejorado"
+            ]
+          }
+        },
+        "refined_storage_horizon:disco_1k": {
+          "reachable": true,
+          "witness": {
+            "via": "refined_storage_horizon:disco_1k",
+            "uses": [
+              "refined_storage_horizon:carcasa_disco",
+              "refined_storage_horizon:pieza_almacen_1k"
+            ]
+          }
+        },
+        "refined_storage_horizon:cable_red": {
+          "reachable": true,
+          "witness": {
+            "via": "refined_storage_horizon:cable_red",
+            "uses": [
+              "minecraft:crafting_table",
+              "minecraft:glass",
+              "minecraft:redstone",
+              "refined_storage_horizon:cobre_enriquecido"
+            ]
+          }
+        },
+        "@refined/supply-requirement": {
+          "reachable": false,
+          "example_blocker": {
+            "item": "@refined/supply-requirement",
+            "via": "Refined Storage src/energia.rs",
+            "missing": [
+              {
+                "any_of": [
+                  "@config/refined-energy-off",
+                  "@external/fe-feed"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "witness": {
+        "refined_storage_horizon:controlador_red": {
+          "via": "refined_storage_horizon:controlador_red",
+          "uses": [
+            "minecraft:crafting_table",
+            "refined_storage_horizon:carcasa_maquina",
+            "refined_storage_horizon:hierro_enriquecido",
+            "refined_storage_horizon:procesador_avanzado",
+            "refined_storage_horizon:silicio"
+          ]
+        },
+        "minecraft:crafting_table": {
+          "via": "minecraft:crafting_table",
+          "uses": [
+            "minecraft:oak_planks"
+          ]
+        },
+        "minecraft:oak_planks": {
+          "via": "minecraft:oak_planks",
+          "uses": [
+            "minecraft:oak_log"
+          ]
+        },
+        "refined_storage_horizon:carcasa_maquina": {
+          "via": "refined_storage_horizon:carcasa_maquina",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:stone",
+            "refined_storage_horizon:hierro_enriquecido"
+          ]
+        },
+        "minecraft:stone": {
+          "via": "minecraft:stone",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:cobblestone",
+            "minecraft:furnace"
+          ]
+        },
+        "minecraft:furnace": {
+          "via": "minecraft:furnace",
+          "uses": [
+            "minecraft:cobbled_deepslate",
+            "minecraft:crafting_table"
+          ]
+        },
+        "refined_storage_horizon:hierro_enriquecido": {
+          "via": "refined_storage_horizon:hierro_enriquecido",
+          "uses": [
+            "minecraft:iron_ingot",
+            "minecraft:quartz"
+          ]
+        },
+        "minecraft:iron_ingot": {
+          "via": "minecraft:iron_ingot_from_smelting_raw_iron",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_iron"
+          ]
+        },
+        "refined_storage_horizon:procesador_avanzado": {
+          "via": "refined_storage_horizon:procesador_avanzado",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "refined_storage_horizon:procesador_crudo_avanzado"
+          ]
+        },
+        "refined_storage_horizon:procesador_crudo_avanzado": {
+          "via": "refined_storage_horizon:procesador_crudo_avanzado",
+          "uses": [
+            "minecraft:diamond",
+            "minecraft:redstone",
+            "refined_storage_horizon:aglutinante_procesador",
+            "refined_storage_horizon:silicio"
+          ]
+        },
+        "refined_storage_horizon:aglutinante_procesador": {
+          "via": "refined_storage_horizon:aglutinante_procesador",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:slime_ball",
+            "minecraft:string"
+          ]
+        },
+        "refined_storage_horizon:silicio": {
+          "via": "refined_storage_horizon:silicio_smelting",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:quartz"
+          ]
+        },
+        "refined_storage_horizon:drive_almacen": {
+          "via": "refined_storage_horizon:drive_almacen",
+          "uses": [
+            "minecraft:chest",
+            "minecraft:crafting_table",
+            "refined_storage_horizon:carcasa_maquina",
+            "refined_storage_horizon:hierro_enriquecido",
+            "refined_storage_horizon:procesador_avanzado"
+          ]
+        },
+        "minecraft:chest": {
+          "via": "minecraft:chest",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:oak_planks"
+          ]
+        },
+        "refined_storage_horizon:panel_almacen_1": {
+          "via": "refined_storage_horizon:panel_almacen_1",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:glass",
+            "refined_storage_horizon:carcasa_maquina",
+            "refined_storage_horizon:hierro_enriquecido",
+            "refined_storage_horizon:nucleo_construccion",
+            "refined_storage_horizon:nucleo_destruccion",
+            "refined_storage_horizon:procesador_mejorado"
+          ]
+        },
+        "minecraft:glass": {
+          "via": "minecraft:glass",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:sand"
+          ]
+        },
+        "refined_storage_horizon:nucleo_construccion": {
+          "via": "refined_storage_horizon:nucleo_construccion",
+          "uses": [
+            "minecraft:glowstone_dust",
+            "refined_storage_horizon:procesador_basico"
+          ]
+        },
+        "refined_storage_horizon:procesador_basico": {
+          "via": "refined_storage_horizon:procesador_basico",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "refined_storage_horizon:procesador_crudo_basico"
+          ]
+        },
+        "refined_storage_horizon:procesador_crudo_basico": {
+          "via": "refined_storage_horizon:procesador_crudo_basico",
+          "uses": [
+            "minecraft:iron_ingot",
+            "minecraft:redstone",
+            "refined_storage_horizon:aglutinante_procesador",
+            "refined_storage_horizon:silicio"
+          ]
+        },
+        "refined_storage_horizon:nucleo_destruccion": {
+          "via": "refined_storage_horizon:nucleo_destruccion",
+          "uses": [
+            "minecraft:quartz",
+            "refined_storage_horizon:procesador_basico"
+          ]
+        },
+        "refined_storage_horizon:procesador_mejorado": {
+          "via": "refined_storage_horizon:procesador_mejorado",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "refined_storage_horizon:procesador_crudo_mejorado"
+          ]
+        },
+        "refined_storage_horizon:procesador_crudo_mejorado": {
+          "via": "refined_storage_horizon:procesador_crudo_mejorado",
+          "uses": [
+            "minecraft:gold_ingot",
+            "minecraft:redstone",
+            "refined_storage_horizon:aglutinante_procesador",
+            "refined_storage_horizon:silicio"
+          ]
+        },
+        "minecraft:gold_ingot": {
+          "via": "minecraft:gold_ingot_from_smelting_raw_gold",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_gold"
+          ]
+        },
+        "refined_storage_horizon:disco_1k": {
+          "via": "refined_storage_horizon:disco_1k",
+          "uses": [
+            "refined_storage_horizon:carcasa_disco",
+            "refined_storage_horizon:pieza_almacen_1k"
+          ]
+        },
+        "refined_storage_horizon:carcasa_disco": {
+          "via": "refined_storage_horizon:carcasa_disco",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:glass",
+            "minecraft:redstone",
+            "refined_storage_horizon:hierro_enriquecido"
+          ]
+        },
+        "refined_storage_horizon:pieza_almacen_1k": {
+          "via": "refined_storage_horizon:pieza_almacen_1k",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:glass",
+            "minecraft:redstone",
+            "refined_storage_horizon:hierro_enriquecido",
+            "refined_storage_horizon:silicio"
+          ]
+        },
+        "refined_storage_horizon:cable_red": {
+          "via": "refined_storage_horizon:cable_red",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:glass",
+            "minecraft:redstone",
+            "refined_storage_horizon:cobre_enriquecido"
+          ]
+        },
+        "refined_storage_horizon:cobre_enriquecido": {
+          "via": "refined_storage_horizon:cobre_enriquecido",
+          "uses": [
+            "minecraft:copper_ingot",
+            "minecraft:quartz"
+          ]
+        },
+        "minecraft:copper_ingot": {
+          "via": "minecraft:copper_ingot_from_smelting_raw_copper",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_copper"
+          ]
+        }
+      }
+    },
+    "refined_storage_energy_disabled": {
+      "assumptions": {
+        "Gather wood, cobblestone, deepslate and sand": [
+          "minecraft:oak_log",
+          "minecraft:cobblestone",
+          "minecraft:cobbled_deepslate",
+          "minecraft:sand"
+        ],
+        "Mine raw metals, redstone, coal, diamonds and amethyst": [
+          "minecraft:raw_iron",
+          "minecraft:raw_copper",
+          "minecraft:raw_gold",
+          "minecraft:redstone",
+          "minecraft:coal",
+          "minecraft:diamond",
+          "minecraft:amethyst_shard"
+        ],
+        "Collect spider string, slimeballs and sheep wool": [
+          "minecraft:string",
+          "minecraft:slime_ball",
+          "minecraft:white_wool"
+        ],
+        "Collect quartz, glowstone dust and netherrack in the Nether and find water in the Overworld": [
+          "minecraft:quartz",
+          "minecraft:glowstone_dust",
+          "minecraft:netherrack",
+          "@world/water"
+        ],
+        "Turn off Usar energ\u00eda in Refined Storage's Horizon mod settings": [
+          "@config/refined-energy-off"
+        ]
+      },
+      "targets": {
+        "@refined/supply-requirement": {
+          "reachable": true,
+          "witness": {
+            "via": "Refined Storage src/energia.rs",
+            "uses": [
+              "@config/refined-energy-off",
+              "refined_storage_horizon:cable_red",
+              "refined_storage_horizon:controlador_red",
+              "refined_storage_horizon:disco_1k",
+              "refined_storage_horizon:drive_almacen",
+              "refined_storage_horizon:panel_almacen_1"
+            ]
+          }
+        }
+      },
+      "witness": {
+        "@refined/supply-requirement": {
+          "via": "Refined Storage src/energia.rs",
+          "uses": [
+            "@config/refined-energy-off",
+            "refined_storage_horizon:cable_red",
+            "refined_storage_horizon:controlador_red",
+            "refined_storage_horizon:disco_1k",
+            "refined_storage_horizon:drive_almacen",
+            "refined_storage_horizon:panel_almacen_1"
+          ]
+        },
+        "refined_storage_horizon:cable_red": {
+          "via": "refined_storage_horizon:cable_red",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:glass",
+            "minecraft:redstone",
+            "refined_storage_horizon:cobre_enriquecido"
+          ]
+        },
+        "minecraft:crafting_table": {
+          "via": "minecraft:crafting_table",
+          "uses": [
+            "minecraft:oak_planks"
+          ]
+        },
+        "minecraft:oak_planks": {
+          "via": "minecraft:oak_planks",
+          "uses": [
+            "minecraft:oak_log"
+          ]
+        },
+        "minecraft:glass": {
+          "via": "minecraft:glass",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:sand"
+          ]
+        },
+        "minecraft:furnace": {
+          "via": "minecraft:furnace",
+          "uses": [
+            "minecraft:cobbled_deepslate",
+            "minecraft:crafting_table"
+          ]
+        },
+        "refined_storage_horizon:cobre_enriquecido": {
+          "via": "refined_storage_horizon:cobre_enriquecido",
+          "uses": [
+            "minecraft:copper_ingot",
+            "minecraft:quartz"
+          ]
+        },
+        "minecraft:copper_ingot": {
+          "via": "minecraft:copper_ingot_from_smelting_raw_copper",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_copper"
+          ]
+        },
+        "refined_storage_horizon:controlador_red": {
+          "via": "refined_storage_horizon:controlador_red",
+          "uses": [
+            "minecraft:crafting_table",
+            "refined_storage_horizon:carcasa_maquina",
+            "refined_storage_horizon:hierro_enriquecido",
+            "refined_storage_horizon:procesador_avanzado",
+            "refined_storage_horizon:silicio"
+          ]
+        },
+        "refined_storage_horizon:carcasa_maquina": {
+          "via": "refined_storage_horizon:carcasa_maquina",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:stone",
+            "refined_storage_horizon:hierro_enriquecido"
+          ]
+        },
+        "minecraft:stone": {
+          "via": "minecraft:stone",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:cobblestone",
+            "minecraft:furnace"
+          ]
+        },
+        "refined_storage_horizon:hierro_enriquecido": {
+          "via": "refined_storage_horizon:hierro_enriquecido",
+          "uses": [
+            "minecraft:iron_ingot",
+            "minecraft:quartz"
+          ]
+        },
+        "minecraft:iron_ingot": {
+          "via": "minecraft:iron_ingot_from_smelting_raw_iron",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_iron"
+          ]
+        },
+        "refined_storage_horizon:procesador_avanzado": {
+          "via": "refined_storage_horizon:procesador_avanzado",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "refined_storage_horizon:procesador_crudo_avanzado"
+          ]
+        },
+        "refined_storage_horizon:procesador_crudo_avanzado": {
+          "via": "refined_storage_horizon:procesador_crudo_avanzado",
+          "uses": [
+            "minecraft:diamond",
+            "minecraft:redstone",
+            "refined_storage_horizon:aglutinante_procesador",
+            "refined_storage_horizon:silicio"
+          ]
+        },
+        "refined_storage_horizon:aglutinante_procesador": {
+          "via": "refined_storage_horizon:aglutinante_procesador",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:slime_ball",
+            "minecraft:string"
+          ]
+        },
+        "refined_storage_horizon:silicio": {
+          "via": "refined_storage_horizon:silicio_smelting",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:quartz"
+          ]
+        },
+        "refined_storage_horizon:disco_1k": {
+          "via": "refined_storage_horizon:disco_1k",
+          "uses": [
+            "refined_storage_horizon:carcasa_disco",
+            "refined_storage_horizon:pieza_almacen_1k"
+          ]
+        },
+        "refined_storage_horizon:carcasa_disco": {
+          "via": "refined_storage_horizon:carcasa_disco",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:glass",
+            "minecraft:redstone",
+            "refined_storage_horizon:hierro_enriquecido"
+          ]
+        },
+        "refined_storage_horizon:pieza_almacen_1k": {
+          "via": "refined_storage_horizon:pieza_almacen_1k",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:glass",
+            "minecraft:redstone",
+            "refined_storage_horizon:hierro_enriquecido",
+            "refined_storage_horizon:silicio"
+          ]
+        },
+        "refined_storage_horizon:drive_almacen": {
+          "via": "refined_storage_horizon:drive_almacen",
+          "uses": [
+            "minecraft:chest",
+            "minecraft:crafting_table",
+            "refined_storage_horizon:carcasa_maquina",
+            "refined_storage_horizon:hierro_enriquecido",
+            "refined_storage_horizon:procesador_avanzado"
+          ]
+        },
+        "minecraft:chest": {
+          "via": "minecraft:chest",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:oak_planks"
+          ]
+        },
+        "refined_storage_horizon:panel_almacen_1": {
+          "via": "refined_storage_horizon:panel_almacen_1",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:glass",
+            "refined_storage_horizon:carcasa_maquina",
+            "refined_storage_horizon:hierro_enriquecido",
+            "refined_storage_horizon:nucleo_construccion",
+            "refined_storage_horizon:nucleo_destruccion",
+            "refined_storage_horizon:procesador_mejorado"
+          ]
+        },
+        "refined_storage_horizon:nucleo_construccion": {
+          "via": "refined_storage_horizon:nucleo_construccion",
+          "uses": [
+            "minecraft:glowstone_dust",
+            "refined_storage_horizon:procesador_basico"
+          ]
+        },
+        "refined_storage_horizon:procesador_basico": {
+          "via": "refined_storage_horizon:procesador_basico",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "refined_storage_horizon:procesador_crudo_basico"
+          ]
+        },
+        "refined_storage_horizon:procesador_crudo_basico": {
+          "via": "refined_storage_horizon:procesador_crudo_basico",
+          "uses": [
+            "minecraft:iron_ingot",
+            "minecraft:redstone",
+            "refined_storage_horizon:aglutinante_procesador",
+            "refined_storage_horizon:silicio"
+          ]
+        },
+        "refined_storage_horizon:nucleo_destruccion": {
+          "via": "refined_storage_horizon:nucleo_destruccion",
+          "uses": [
+            "minecraft:quartz",
+            "refined_storage_horizon:procesador_basico"
+          ]
+        },
+        "refined_storage_horizon:procesador_mejorado": {
+          "via": "refined_storage_horizon:procesador_mejorado",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "refined_storage_horizon:procesador_crudo_mejorado"
+          ]
+        },
+        "refined_storage_horizon:procesador_crudo_mejorado": {
+          "via": "refined_storage_horizon:procesador_crudo_mejorado",
+          "uses": [
+            "minecraft:gold_ingot",
+            "minecraft:redstone",
+            "refined_storage_horizon:aglutinante_procesador",
+            "refined_storage_horizon:silicio"
+          ]
+        },
+        "minecraft:gold_ingot": {
+          "via": "minecraft:gold_ingot_from_smelting_raw_gold",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_gold"
+          ]
+        }
+      }
+    },
+    "nexus_miner_without_bastion_loot": {
+      "assumptions": {
+        "Gather wood, cobblestone, deepslate and sand": [
+          "minecraft:oak_log",
+          "minecraft:cobblestone",
+          "minecraft:cobbled_deepslate",
+          "minecraft:sand"
+        ],
+        "Mine raw metals, redstone, coal, diamonds and amethyst": [
+          "minecraft:raw_iron",
+          "minecraft:raw_copper",
+          "minecraft:raw_gold",
+          "minecraft:redstone",
+          "minecraft:coal",
+          "minecraft:diamond",
+          "minecraft:amethyst_shard"
+        ],
+        "Collect spider string, slimeballs and sheep wool": [
+          "minecraft:string",
+          "minecraft:slime_ball",
+          "minecraft:white_wool"
+        ],
+        "Collect quartz, glowstone dust and netherrack in the Nether and find water in the Overworld": [
+          "minecraft:quartz",
+          "minecraft:glowstone_dust",
+          "minecraft:netherrack",
+          "@world/water"
+        ],
+        "Mine ancient debris and obtain an ender pearl": [
+          "minecraft:ancient_debris",
+          "minecraft:ender_pearl"
+        ],
+        "Build each matching casing layout over reachable natural ore, with fuel, spare components and output space": [
+          "@world/miner-structure",
+          "@terrain/minecraft:iron_ore",
+          "@terrain/minecraft:copper_ore"
+        ]
+      },
+      "targets": {
+        "infinity_nexus_miner:miner": {
+          "reachable": false,
+          "example_blocker": {
+            "item": "infinity_nexus_miner:miner",
+            "via": "infinity_nexus_miner:misc/miner",
+            "missing": [
+              {
+                "item": "minecraft:netherite_pickaxe",
+                "via": "minecraft:netherite_pickaxe_smithing",
+                "missing": [
+                  {
+                    "item": "minecraft:netherite_upgrade_smithing_template",
+                    "via": "minecraft:netherite_upgrade_smithing_template",
+                    "missing": [
+                      {
+                        "item": "minecraft:netherite_upgrade_smithing_template",
+                        "reason": "dependency cycle"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "infinity_nexus_miner:wood_structure": {
+          "reachable": true,
+          "witness": {
+            "via": "infinity_nexus_miner:structures/wood_machine_casing",
+            "uses": [
+              "minecraft:amethyst_shard",
+              "minecraft:crafting_table",
+              "minecraft:oak_planks",
+              "minecraft:polished_deepslate"
+            ]
+          }
+        },
+        "infinity_nexus_core:redstone_component": {
+          "reachable": true,
+          "witness": {
+            "via": "infinity_nexus_core:components/redstone_component",
+            "uses": [
+              "minecraft:copper_ingot",
+              "minecraft:crafting_table",
+              "minecraft:heavy_weighted_pressure_plate",
+              "minecraft:iron_ingot",
+              "minecraft:redstone"
+            ]
+          }
+        },
+        "infinity_nexus_core:reinforced_component": {
+          "reachable": true,
+          "witness": {
+            "via": "infinity_nexus_core:components/reinforced_component",
+            "uses": [
+              "infinity_nexus_core:basic_component",
+              "minecraft:crafting_table",
+              "minecraft:iron_ingot"
+            ]
+          }
+        }
+      },
+      "witness": {
+        "infinity_nexus_miner:wood_structure": {
+          "via": "infinity_nexus_miner:structures/wood_machine_casing",
+          "uses": [
+            "minecraft:amethyst_shard",
+            "minecraft:crafting_table",
+            "minecraft:oak_planks",
+            "minecraft:polished_deepslate"
+          ]
+        },
+        "minecraft:crafting_table": {
+          "via": "minecraft:crafting_table",
+          "uses": [
+            "minecraft:oak_planks"
+          ]
+        },
+        "minecraft:oak_planks": {
+          "via": "minecraft:oak_planks",
+          "uses": [
+            "minecraft:oak_log"
+          ]
+        },
+        "minecraft:polished_deepslate": {
+          "via": "minecraft:polished_deepslate",
+          "uses": [
+            "minecraft:cobbled_deepslate"
+          ]
+        },
+        "infinity_nexus_core:redstone_component": {
+          "via": "infinity_nexus_core:components/redstone_component",
+          "uses": [
+            "minecraft:copper_ingot",
+            "minecraft:crafting_table",
+            "minecraft:heavy_weighted_pressure_plate",
+            "minecraft:iron_ingot",
+            "minecraft:redstone"
+          ]
+        },
+        "minecraft:copper_ingot": {
+          "via": "minecraft:copper_ingot_from_smelting_raw_copper",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_copper"
+          ]
+        },
+        "minecraft:furnace": {
+          "via": "minecraft:furnace",
+          "uses": [
+            "minecraft:cobbled_deepslate",
+            "minecraft:crafting_table"
+          ]
+        },
+        "minecraft:heavy_weighted_pressure_plate": {
+          "via": "minecraft:heavy_weighted_pressure_plate",
+          "uses": [
+            "minecraft:iron_ingot"
+          ]
+        },
+        "minecraft:iron_ingot": {
+          "via": "minecraft:iron_ingot_from_smelting_raw_iron",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_iron"
+          ]
+        },
+        "infinity_nexus_core:reinforced_component": {
+          "via": "infinity_nexus_core:components/reinforced_component",
+          "uses": [
+            "infinity_nexus_core:basic_component",
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot"
+          ]
+        },
+        "infinity_nexus_core:basic_component": {
+          "via": "infinity_nexus_core:components/basic_component",
+          "uses": [
+            "infinity_nexus_core:redstone_component",
+            "minecraft:copper_ingot",
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot"
+          ]
+        }
+      }
+    },
+    "nexus_miner_after_nether_trip": {
+      "assumptions": {
+        "Gather wood, cobblestone, deepslate and sand": [
+          "minecraft:oak_log",
+          "minecraft:cobblestone",
+          "minecraft:cobbled_deepslate",
+          "minecraft:sand"
+        ],
+        "Mine raw metals, redstone, coal, diamonds and amethyst": [
+          "minecraft:raw_iron",
+          "minecraft:raw_copper",
+          "minecraft:raw_gold",
+          "minecraft:redstone",
+          "minecraft:coal",
+          "minecraft:diamond",
+          "minecraft:amethyst_shard"
+        ],
+        "Collect spider string, slimeballs and sheep wool": [
+          "minecraft:string",
+          "minecraft:slime_ball",
+          "minecraft:white_wool"
+        ],
+        "Collect quartz, glowstone dust and netherrack in the Nether and find water in the Overworld": [
+          "minecraft:quartz",
+          "minecraft:glowstone_dust",
+          "minecraft:netherrack",
+          "@world/water"
+        ],
+        "Mine ancient debris and obtain an ender pearl": [
+          "minecraft:ancient_debris",
+          "minecraft:ender_pearl"
+        ],
+        "Build each matching casing layout over reachable natural ore, with fuel, spare components and output space": [
+          "@world/miner-structure",
+          "@terrain/minecraft:iron_ore",
+          "@terrain/minecraft:copper_ore"
+        ],
+        "Loot a netherite upgrade smithing template from a bastion": [
+          "minecraft:netherite_upgrade_smithing_template"
+        ]
+      },
+      "targets": {
+        "infinity_nexus_miner:miner": {
+          "reachable": true,
+          "witness": {
+            "via": "infinity_nexus_miner:misc/miner",
+            "uses": [
+              "infinity_nexus_miner:wood_structure",
+              "minecraft:barrel",
+              "minecraft:copper_block",
+              "minecraft:crafting_table",
+              "minecraft:ender_pearl",
+              "minecraft:netherite_pickaxe"
+            ]
+          }
+        },
+        "infinity_nexus_miner:wood_structure": {
+          "reachable": true,
+          "witness": {
+            "via": "infinity_nexus_miner:structures/wood_machine_casing",
+            "uses": [
+              "minecraft:amethyst_shard",
+              "minecraft:crafting_table",
+              "minecraft:oak_planks",
+              "minecraft:polished_deepslate"
+            ]
+          }
+        },
+        "infinity_nexus_core:redstone_component": {
+          "reachable": true,
+          "witness": {
+            "via": "infinity_nexus_core:components/redstone_component",
+            "uses": [
+              "minecraft:copper_ingot",
+              "minecraft:crafting_table",
+              "minecraft:heavy_weighted_pressure_plate",
+              "minecraft:iron_ingot",
+              "minecraft:redstone"
+            ]
+          }
+        },
+        "infinity_nexus_core:reinforced_component": {
+          "reachable": true,
+          "witness": {
+            "via": "infinity_nexus_core:components/reinforced_component",
+            "uses": [
+              "infinity_nexus_core:basic_component",
+              "minecraft:crafting_table",
+              "minecraft:iron_ingot"
+            ]
+          }
+        },
+        "infinity_nexus_miner:stone_structure": {
+          "reachable": true,
+          "witness": {
+            "via": "infinity_nexus_miner:structures/stone_machine_casing",
+            "uses": [
+              "infinity_nexus_miner:amber_crystal",
+              "minecraft:crafting_table",
+              "minecraft:polished_deepslate",
+              "minecraft:smooth_stone"
+            ]
+          }
+        },
+        "infinity_nexus_miner:copper_structure": {
+          "reachable": true,
+          "witness": {
+            "via": "infinity_nexus_miner:structures/copper_machine_casing",
+            "uses": [
+              "infinity_nexus_miner:marine_crystal",
+              "minecraft:copper_ingot",
+              "minecraft:crafting_table",
+              "minecraft:polished_deepslate"
+            ]
+          }
+        },
+        "@nexus/raw_copper": {
+          "reachable": true,
+          "witness": {
+            "via": "infinity_nexus_miner:miner/minecraft/copper_ore",
+            "uses": [
+              "@terrain/minecraft:copper_ore",
+              "@world/miner-structure",
+              "infinity_nexus_core:redstone_component",
+              "infinity_nexus_miner:miner",
+              "infinity_nexus_miner:wood_structure",
+              "minecraft:coal"
+            ]
+          }
+        },
+        "@nexus/raw_iron": {
+          "reachable": true,
+          "witness": {
+            "via": "infinity_nexus_miner:miner/minecraft/iron_ore",
+            "uses": [
+              "@terrain/minecraft:iron_ore",
+              "@world/miner-structure",
+              "infinity_nexus_core:reinforced_component",
+              "infinity_nexus_miner:copper_structure",
+              "infinity_nexus_miner:miner",
+              "minecraft:coal"
+            ]
+          }
+        }
+      },
+      "witness": {
+        "infinity_nexus_miner:miner": {
+          "via": "infinity_nexus_miner:misc/miner",
+          "uses": [
+            "infinity_nexus_miner:wood_structure",
+            "minecraft:barrel",
+            "minecraft:copper_block",
+            "minecraft:crafting_table",
+            "minecraft:ender_pearl",
+            "minecraft:netherite_pickaxe"
+          ]
+        },
+        "infinity_nexus_miner:wood_structure": {
+          "via": "infinity_nexus_miner:structures/wood_machine_casing",
+          "uses": [
+            "minecraft:amethyst_shard",
+            "minecraft:crafting_table",
+            "minecraft:oak_planks",
+            "minecraft:polished_deepslate"
+          ]
+        },
+        "minecraft:crafting_table": {
+          "via": "minecraft:crafting_table",
+          "uses": [
+            "minecraft:oak_planks"
+          ]
+        },
+        "minecraft:oak_planks": {
+          "via": "minecraft:oak_planks",
+          "uses": [
+            "minecraft:oak_log"
+          ]
+        },
+        "minecraft:polished_deepslate": {
+          "via": "minecraft:polished_deepslate",
+          "uses": [
+            "minecraft:cobbled_deepslate"
+          ]
+        },
+        "minecraft:barrel": {
+          "via": "minecraft:barrel",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:oak_planks",
+            "minecraft:oak_slab"
+          ]
+        },
+        "minecraft:oak_slab": {
+          "via": "minecraft:oak_slab",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:oak_planks"
+          ]
+        },
+        "minecraft:copper_block": {
+          "via": "minecraft:copper_block",
+          "uses": [
+            "minecraft:copper_ingot",
+            "minecraft:crafting_table"
+          ]
+        },
+        "minecraft:copper_ingot": {
+          "via": "minecraft:copper_ingot_from_smelting_raw_copper",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_copper"
+          ]
+        },
+        "minecraft:furnace": {
+          "via": "minecraft:furnace",
+          "uses": [
+            "minecraft:cobbled_deepslate",
+            "minecraft:crafting_table"
+          ]
+        },
+        "minecraft:netherite_pickaxe": {
+          "via": "minecraft:netherite_pickaxe_smithing",
+          "uses": [
+            "minecraft:diamond_pickaxe",
+            "minecraft:netherite_ingot",
+            "minecraft:netherite_upgrade_smithing_template",
+            "minecraft:smithing_table"
+          ]
+        },
+        "minecraft:diamond_pickaxe": {
+          "via": "minecraft:diamond_pickaxe",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:diamond",
+            "minecraft:stick"
+          ]
+        },
+        "minecraft:stick": {
+          "via": "minecraft:stick",
+          "uses": [
+            "minecraft:oak_planks"
+          ]
+        },
+        "minecraft:netherite_ingot": {
+          "via": "minecraft:netherite_ingot",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:gold_ingot",
+            "minecraft:netherite_scrap"
+          ]
+        },
+        "minecraft:gold_ingot": {
+          "via": "minecraft:gold_ingot_from_smelting_raw_gold",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_gold"
+          ]
+        },
+        "minecraft:netherite_scrap": {
+          "via": "minecraft:netherite_scrap",
+          "uses": [
+            "minecraft:ancient_debris",
+            "minecraft:coal",
+            "minecraft:furnace"
+          ]
+        },
+        "minecraft:smithing_table": {
+          "via": "minecraft:smithing_table",
+          "uses": [
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot",
+            "minecraft:oak_planks"
+          ]
+        },
+        "minecraft:iron_ingot": {
+          "via": "minecraft:iron_ingot_from_smelting_raw_iron",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:raw_iron"
+          ]
+        },
+        "infinity_nexus_core:redstone_component": {
+          "via": "infinity_nexus_core:components/redstone_component",
+          "uses": [
+            "minecraft:copper_ingot",
+            "minecraft:crafting_table",
+            "minecraft:heavy_weighted_pressure_plate",
+            "minecraft:iron_ingot",
+            "minecraft:redstone"
+          ]
+        },
+        "minecraft:heavy_weighted_pressure_plate": {
+          "via": "minecraft:heavy_weighted_pressure_plate",
+          "uses": [
+            "minecraft:iron_ingot"
+          ]
+        },
+        "infinity_nexus_core:reinforced_component": {
+          "via": "infinity_nexus_core:components/reinforced_component",
+          "uses": [
+            "infinity_nexus_core:basic_component",
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot"
+          ]
+        },
+        "infinity_nexus_core:basic_component": {
+          "via": "infinity_nexus_core:components/basic_component",
+          "uses": [
+            "infinity_nexus_core:redstone_component",
+            "minecraft:copper_ingot",
+            "minecraft:crafting_table",
+            "minecraft:iron_ingot"
+          ]
+        },
+        "infinity_nexus_miner:stone_structure": {
+          "via": "infinity_nexus_miner:structures/stone_machine_casing",
+          "uses": [
+            "infinity_nexus_miner:amber_crystal",
+            "minecraft:crafting_table",
+            "minecraft:polished_deepslate",
+            "minecraft:smooth_stone"
+          ]
+        },
+        "infinity_nexus_miner:amber_crystal": {
+          "via": "Nexus src/miner.rs roll_crystals (chance)",
+          "uses": [
+            "@world/miner-structure",
+            "infinity_nexus_core:redstone_component",
+            "infinity_nexus_miner:miner",
+            "infinity_nexus_miner:wood_structure",
+            "minecraft:coal"
+          ]
+        },
+        "minecraft:smooth_stone": {
+          "via": "minecraft:smooth_stone",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:furnace",
+            "minecraft:stone"
+          ]
+        },
+        "minecraft:stone": {
+          "via": "minecraft:stone",
+          "uses": [
+            "minecraft:coal",
+            "minecraft:cobblestone",
+            "minecraft:furnace"
+          ]
+        },
+        "infinity_nexus_miner:copper_structure": {
+          "via": "infinity_nexus_miner:structures/copper_machine_casing",
+          "uses": [
+            "infinity_nexus_miner:marine_crystal",
+            "minecraft:copper_ingot",
+            "minecraft:crafting_table",
+            "minecraft:polished_deepslate"
+          ]
+        },
+        "infinity_nexus_miner:marine_crystal": {
+          "via": "Nexus src/miner.rs roll_crystals (chance)",
+          "uses": [
+            "@world/miner-structure",
+            "infinity_nexus_core:basic_component",
+            "infinity_nexus_miner:miner",
+            "infinity_nexus_miner:stone_structure",
+            "minecraft:coal"
+          ]
+        },
+        "@nexus/raw_copper": {
+          "via": "infinity_nexus_miner:miner/minecraft/copper_ore",
+          "uses": [
+            "@terrain/minecraft:copper_ore",
+            "@world/miner-structure",
+            "infinity_nexus_core:redstone_component",
+            "infinity_nexus_miner:miner",
+            "infinity_nexus_miner:wood_structure",
+            "minecraft:coal"
+          ]
+        },
+        "@nexus/raw_iron": {
+          "via": "infinity_nexus_miner:miner/minecraft/iron_ore",
+          "uses": [
+            "@terrain/minecraft:iron_ore",
+            "@world/miner-structure",
+            "infinity_nexus_core:reinforced_component",
+            "infinity_nexus_miner:copper_structure",
+            "infinity_nexus_miner:miner",
+            "minecraft:coal"
+          ]
+        }
+      }
+    }
+  },
+  "runtime_limits": {
+    "vanilla": "Verify hopper placement and fuel/output routing separately.",
+    "ae2": "Attach the Crank to a valid face of the Charger or Inscriber. The Charger can make a Meteorite Compass from a vanilla compass before finding the first meteorite. A coal-fed Vibration Chamber supplies AE2 grid power. Confirm machine use, channels and storage I/O in survival.",
+    "refined_storage": "With default usar_energia=true, the survival Controller takes external horizon:energy. The archive test here establishes part recipes only. AE2 generators use internal AE power, and Infinity Nexus Miner's exposed fuel buffer needs a separate transfer mechanism. No FE transfer is verified for Experimental 2. The port also offers a documented energy-off option; the Creative Controller is outside the survival route.",
+    "nexus": "Regular Miner construction needs a Netherite Pickaxe. Copper requires the tier-1 component and wooden casing. Iron needs the tier-3 component and copper casing. The tier-1 Amber Crystal roll gates stone casings, and the tier-2 Marine Crystal roll gates copper casings. Terrain scanning, fuel use, casing assembly and chance rolls remain runtime tests."
+  }
+}

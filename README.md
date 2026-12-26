@@ -18,6 +18,8 @@ The [ATM10 8.8 inventory](docs/ports/available.md) covers 498 projects. We found
 
 | Guide | What you’ll find |
 | --- | --- |
+| [Survival guide](docs/survival-tech.md) | From an empty inventory to automatic furnace output |
+| [Mod settings](docs/settings.md) | Defaults, supported controls and update guidance for 39 packages |
 | [What’s installed](docs/ports/included.md) | All 20 public mods, server requirements and optional additions |
 | [Available ports and alternatives](docs/ports/available.md) | Candidate downloads, versions and gameplay evidence |
 | [Mods still to port](docs/ports/missing.md) | Unmatched ATM10 projects, withdrawals and Java-only dependencies |

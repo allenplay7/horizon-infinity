@@ -1,0 +1,425 @@
+{
+  "easymagic": {
+    "evidence": [
+      "Packaged src/lib.rs, src/client.rs and horizon-mod.toml describe the fixed mixin behavior."
+    ],
+    "limitations": "There is no package config hook. The bundled behavior caps enchanting power at 15 and charges one lapis and five XP points for a reroll outside Creative. The Homestead Java profile referenced in source is not a Horizon settings file.",
+    "migration": "Keep table inventories with the save and use the pinned port on both sides. Start a fresh trial or work from a world copy before switching implementations.",
+    "schema": 1,
+    "scope": "fixed server gameplay and client enchanting UI",
+    "settings": [],
+    "version": "0.4.3"
+  },
+  "grindenchantments": {
+    "evidence": [
+      "Packaged src/lib.rs and src/runtime.rs define the operations and fixed parameters."
+    ],
+    "limitations": "This build uses fixed grindstone operations and level costs. Disenchanting can transfer curses to a book, preserves the plain input item, and gives no XP on result pickup. The Java settings mentioned in source are reference values.",
+    "migration": "Preserve inventories with the world and keep matching client/server versions. There is no package settings file to move.",
+    "schema": 1,
+    "scope": "fixed server gameplay and client grindstone UI",
+    "settings": [],
+    "version": "0.4.2"
+  },
+  "infinity_core": {
+    "evidence": [
+      "Original mods/infinity-core/horizon-mod.toml and its data/infinity_core/horizon/item/ and recipe/ definitions."
+    ],
+    "limitations": "This package defines original item and recipe data. Crafting requirements are in the packaged recipes. There is no runtime settings surface.",
+    "migration": "Use the same package with worlds that contain the Relay or Infinity Core. Preserve player inventories and storage when changing a trial profile.",
+    "schema": 1,
+    "scope": "recipes and item registry data",
+    "settings": [],
+    "version": "0.1.0"
+  },
+  "infinity_expedition": {
+    "evidence": [
+      "Original progression/build/infinity_expedition-0.1.0.hmod manifest and advancement definitions."
+    ],
+    "limitations": "The base expedition add-on ships the base advancements. Criteria and rewards come from its advancement JSON. It provides no settings surface.",
+    "migration": "Keep the same advancement IDs and dependencies with existing player progression. World advancement files are save data. There is no config to import.",
+    "schema": 1,
+    "scope": "advancement and reward data",
+    "settings": [],
+    "version": "0.1.0"
+  },
+  "infinity_expedition_core": {
+    "evidence": [
+      "Original progression/build/infinity_expedition_core-0.1.0.hmod manifest and advancement definitions."
+    ],
+    "limitations": "The Infinity Core expedition add-on ships Infinity Core advancements. Criteria and rewards come from its advancement JSON. It provides no settings surface.",
+    "migration": "Keep the same advancement IDs and dependencies with existing player progression. World advancement files are save data. There is no config to import.",
+    "schema": 1,
+    "scope": "advancement and reward data",
+    "settings": [],
+    "version": "0.1.0"
+  },
+  "infinity_expedition_frontier": {
+    "evidence": [
+      "Original progression/build/infinity_expedition_frontier-0.1.0.hmod manifest and advancement definitions."
+    ],
+    "limitations": "The Foundry and Lootr expedition add-on ships Foundry and Lootr advancements. Criteria and rewards come from its advancement JSON. It provides no settings surface.",
+    "migration": "Keep the same advancement IDs and dependencies with existing player progression. World advancement files are save data. There is no config to import.",
+    "schema": 1,
+    "scope": "advancement and reward data",
+    "settings": [],
+    "version": "0.1.0"
+  },
+  "infinity_expedition_mechanical": {
+    "evidence": [
+      "Original progression/build/infinity_expedition_mechanical-0.1.0.hmod manifest and advancement definitions."
+    ],
+    "limitations": "The Mekanism expedition add-on ships Mekanism advancements. Criteria and rewards come from its advancement JSON. It provides no settings surface.",
+    "migration": "Keep the same advancement IDs and dependencies with existing player progression. World advancement files are save data. There is no config to import.",
+    "schema": 1,
+    "scope": "advancement and reward data",
+    "settings": [],
+    "version": "0.1.0"
+  },
+  "infinity_materials": {
+    "evidence": [
+      "Original integrations/materials/build-materials.py and the bundled silver recipe, common tags, placed features and biome modifier."
+    ],
+    "limitations": "The data package adds the silver provider and five Mekanism ore features with fixed generation parameters. The build script defines the rates. The installed archive exposes no configuration switch or retroactive generation.",
+    "migration": "Keep the add-on with worlds that contain its Silver Ingots. Use fresh chunks for ore placement checks and one Mekanism ore generator per profile. There is no configuration file to import.",
+    "schema": 1,
+    "scope": "world-generation, registry tags and recipes",
+    "settings": [],
+    "version": "0.1.0"
+  },
+  "ironfurnaces_foundry": {
+    "evidence": [
+      "Packaged src/lib.rs, src/config.rs, src/rules.rs and src/energy_rules.rs. Fresh dedicated configuration matched the generated shape."
+    ],
+    "limitations": "Controls furnace storage tiers, capacity, speed, generator rates, modded batch size and light updates. The source emits general.show_errors and furnaces.recipeMaxXPLevel but has no reader for those keys in this pin. misc.lightupdates is read with inverted polarity. Storage tier clamps to 0–2.",
+    "migration": "Keep the active JSON and any world serverconfig override. This port borrows the Fabric layout but does not read every Fabric key. Compare supported values against the generated defaults before applying them to a backed-up trial world.",
+    "schema": 1,
+    "scope": "server or integrated host",
+    "settings": [
+      {
+        "defaults": {
+          "furnaces": {
+            "copper_furnace": {
+              "generation": 40,
+              "speed": 180,
+              "tier": 0
+            },
+            "crystal_furnace": {
+              "generation": 360,
+              "speed": 40,
+              "tier": 2
+            },
+            "diamond_furnace": {
+              "generation": 240,
+              "speed": 80,
+              "tier": 2
+            },
+            "emerald_furnace": {
+              "generation": 320,
+              "speed": 40,
+              "tier": 2
+            },
+            "energy": {
+              "tier_0": 80000,
+              "tier_1": 200000,
+              "tier_2": 1000000
+            },
+            "gold_furnace": {
+              "generation": 160,
+              "speed": 120,
+              "tier": 1
+            },
+            "iron_furnace": {
+              "generation": 40,
+              "speed": 160,
+              "tier": 0
+            },
+            "million_furnace": {
+              "tier": 2
+            },
+            "netherite_furnace": {
+              "generation": 1000,
+              "speed": 5,
+              "tier": 2
+            },
+            "obsidian_furnace": {
+              "generation": 500,
+              "speed": 20,
+              "tier": 2
+            },
+            "rainbow_furnace": {
+              "generation": 2000,
+              "rainbow_generation": 50000,
+              "speed": 20
+            },
+            "recipeMaxXPLevel": 100,
+            "silver_furnace": {
+              "generation": 100,
+              "speed": 140,
+              "tier": 1
+            }
+          },
+          "general": {
+            "show_errors": true
+          },
+          "misc": {
+            "lightupdates": false
+          },
+          "modded_furnaces": {
+            "allthemodium_furnace": {
+              "generation": 2000,
+              "mult": 16,
+              "speed": 5,
+              "tier": 2
+            },
+            "unobtainium_furnace": {
+              "generation": 5000,
+              "mult": 64,
+              "speed": 1,
+              "tier": 2
+            },
+            "vibranium_furnace": {
+              "generation": 3000,
+              "mult": 32,
+              "speed": 3,
+              "tier": 2
+            }
+          }
+        },
+        "file": "ironfurnaces_foundry.json",
+        "kind": "config file",
+        "scope": "server"
+      }
+    ],
+    "version": "0.3.5-dev.17"
+  },
+  "lootr": {
+    "evidence": [
+      "Packaged src/lib.rs, src/lifecycle.rs and src/claim_feedback.rs. Compared generated server and guest files with the packaged defaults."
+    ],
+    "limitations": "Server timers count ticks, with 0 disabling refresh or decay. Lists use comma-separated IDs or namespace names. Invalid server config on startup disables conversion, while an invalid reload keeps prior settings. Client toggles only filter offered particle cues; the server controls whether cues are sent.",
+    "migration": "Retain server and client files in their respective profiles and preserve world serverconfig overrides. Copy saved claims only with the world. Automatic conversion of Java config files was not verified.",
+    "schema": 1,
+    "scope": "server or integrated host and individual client",
+    "settings": [
+      {
+        "defaults": {
+          "allow_claim_views": false,
+          "ambient_timer_particles": false,
+          "ambient_unopened_particles": false,
+          "convert_on_chunk_load": true,
+          "decay_all": true,
+          "decay_dimensions": "",
+          "decay_loot_tables": "",
+          "decay_modids": "",
+          "decay_ticks": 0,
+          "dimension_blacklist": "",
+          "dimension_whitelist": "",
+          "disable_conversion": false,
+          "loot_modid_blacklist": "",
+          "loot_table_blacklist": "",
+          "loot_table_forced_whitelist": "",
+          "modid_dimension_blacklist": "",
+          "modid_dimension_whitelist": "",
+          "power_comparators": true,
+          "refresh_all": true,
+          "refresh_dimensions": "",
+          "refresh_loot_tables": "",
+          "refresh_modids": "",
+          "refresh_ticks": 0
+        },
+        "file": "lootr-server.conf",
+        "kind": "config file",
+        "scope": "server"
+      },
+      {
+        "defaults": {
+          "decay_particles": true,
+          "refresh_particles": true,
+          "unopened_particles": true
+        },
+        "file": "lootr-client.conf",
+        "kind": "config file",
+        "scope": "client"
+      }
+    ],
+    "version": "0.4.7+hz.0342a42"
+  },
+  "mekanism": {
+    "evidence": [
+      "Packaged src/heat_generator.rs and src/mekanism-core/src/heat_generator.rs. Fresh dedicated defaults match the schema."
+    ],
+    "limitations": "The file covers the Heat Generator only. Partial objects use defaults. Unknown fields or invalid numbers reject the whole edit. Fluid rate must be 1–24000 mB/t. A rejected reload leaves the active settings in place.",
+    "migration": "Retain the existing heat-generator.json and any world override. Translate supported heat keys individually and keep machine side configurations with the world. This pin does not import a Java Mekanism config.",
+    "schema": 1,
+    "scope": "server or integrated host",
+    "settings": [
+      {
+        "defaults": {
+          "heatGeneration": 200,
+          "heatGenerationFluidRate": 10,
+          "heatGenerationLava": 30,
+          "heatGenerationNether": 100
+        },
+        "file": "mekanism/heat-generator.json",
+        "kind": "config file",
+        "scope": "server"
+      }
+    ],
+    "version": "0.4.0+hz.0342a42"
+  },
+  "mostructures": {
+    "evidence": [
+      "Verified field archive horizon-mod.toml and data/mostructures/worldgen/ and loot_table/ entries."
+    ],
+    "limitations": "The archive contains worldgen, model and loot data and declares no config or executable module. Its air balloon was found in newly generated terrain on 26.4.1; structure loot and the other structures remain unverified.",
+    "migration": "Keep the same worldgen package when moving the world. Trial new generation in fresh chunks. Existing terrain is save data rather than a settings file.",
+    "schema": 1,
+    "scope": "world-generation and loot-table data",
+    "settings": [],
+    "version": "0.1.1"
+  },
+  "occultism_horizon": {
+    "evidence": [
+      "Packaged src/workers.rs (Calling and AREA_SIZES), src/storage.rs, src/mineshaft.rs, src/logic.rs and src/vault.rs."
+    ],
+    "limitations": "The Book of Calling controls mode, work area and links on an individual item. Storage, mineshaft and spirit job values use compiled defaults. No global Java-style Occultism config loader was found in this pin.",
+    "migration": "Keep item components, spirit links, and the world’s storage data together. Use the same package in a copied world to test an upgrade. Do not seed Java Occultism configs into the profile.",
+    "schema": 1,
+    "scope": "server gameplay and per-item in-game controls",
+    "settings": [
+      {
+        "defaults": {
+          "assigned_spirit": null,
+          "deposit": null,
+          "extract": null,
+          "mode_index": 0,
+          "work_area": "small",
+          "work_area_half_width": 16
+        },
+        "file": null,
+        "kind": "item controls",
+        "scope": "server"
+      }
+    ],
+    "version": "0.14.0-alpha.1"
+  },
+  "right_click_crops": {
+    "evidence": [
+      "Verified field archive src/lib.rs, src/core.rs and src/harvest.rs. Horizon’s Host::setting implementation reads the executing game’s mod storage."
+    ],
+    "limitations": "One toggle per shipped family in Options → Mods. The server reads these settings during harvesting, so a remote guest’s UI value is not a dedicated server override. The pinned archive was published for 26.3; the loopback trial verified mature wheat on 26.4.1.",
+    "migration": "Preserve the Horizon-owned settings for this mod ID with the host profile and verify the intended family toggles after moving it. No standalone config is declared by this package.",
+    "schema": 1,
+    "scope": "Horizon mod settings consumed by the executing server or integrated host",
+    "settings": [
+      {
+        "defaults": {
+          "bamboo": true,
+          "beetroot": true,
+          "cactus": true,
+          "carrots": true,
+          "cocoa": true,
+          "kelp": true,
+          "melon": true,
+          "nether_wart": true,
+          "pitcher_crop": true,
+          "potatoes": true,
+          "pumpkin": true,
+          "sugar_cane": true,
+          "torchflower": true,
+          "twisting_vines": true,
+          "weeping_vines": true,
+          "wheat": true
+        },
+        "file": null,
+        "kind": "Horizon mod settings",
+        "scope": "host profile"
+      }
+    ],
+    "version": "2.0.1"
+  },
+  "things": {
+    "evidence": [
+      "Packaged src/lib.rs registers the socks key and references the Trinkets attachment. The dedicated trial recorded Mining Glove behavior and the atlas warning."
+    ],
+    "limitations": "The socks key is configurable through Horizon controls. Item stats are fixed by this build. Homestead values in the source do not expose things.json5 as a supported config. The trial logged a rejected atlas source.",
+    "migration": "Preserve the client controls and saved items. Keep matching Things and Trinkets packages for worn effects. Test inventory and visuals after changing either version.",
+    "schema": 1,
+    "scope": "client controls and fixed server item behavior",
+    "settings": [
+      {
+        "defaults": {
+          "toggle_socks_jump_boost": "key.keyboard.caps.lock"
+        },
+        "file": null,
+        "kind": "keybinding",
+        "scope": "client"
+      }
+    ],
+    "version": "0.4.3"
+  },
+  "trinketlantern": {
+    "evidence": [
+      "Verified field archive horizon-mod.toml dependencies, item and recipe registry data, and the two-client field-trial record."
+    ],
+    "limitations": "No package settings are declared. Trinkets supplies the wearable slot; the optional Radiant Gear dependency supplies emitted light. The trial verified the equipped item without Radiant Gear.",
+    "migration": "Keep Trinkets player data and the item package together. Confirm the item remains accessible before removing the content provider or changing slot mods.",
+    "schema": 1,
+    "scope": "item, recipe and equipment integration data",
+    "settings": [],
+    "version": "1.0.1-horizon.3"
+  },
+  "trinkets": {
+    "evidence": [
+      "Packaged src/lib.rs registers the key and documents trinkets:worn. The shipped src/data.rs gives the slot table."
+    ],
+    "limitations": "The open key is configurable in client controls. Slot registrations and accepted items come from the compiled table. The worn attachment is per-player save data.",
+    "migration": "Preserve client controls, player data and the same equipment-slot providers. Check that existing worn items remain accessible before replacing the port or removing an item provider.",
+    "schema": 1,
+    "scope": "client controls and server per-player equipment",
+    "settings": [
+      {
+        "defaults": {
+          "open": "key.keyboard.g"
+        },
+        "file": null,
+        "kind": "keybinding",
+        "scope": "client"
+      }
+    ],
+    "version": "0.4.4"
+  },
+  "universalbonemeal": {
+    "evidence": [
+      "Packaged src/lib.rs has no config hooks. src/runtime.rs matches the supported blocks and tags."
+    ],
+    "limitations": "The included bone-meal behaviors are active in the pinned mixin build. No package hook exposes per-plant toggles. The field evidence covers cactus; the other branches are source evidence only.",
+    "migration": "No package config file to migrate. Preserve the world and test other plant families in a copy before relying on changed behavior.",
+    "schema": 1,
+    "scope": "fixed server gameplay",
+    "settings": [],
+    "version": "0.4.2"
+  },
+  "yungsbridges": {
+    "evidence": [
+      "Packaged src/runtime.rs defines the environment switches, fresh-chunk checks and placement pipeline."
+    ],
+    "limitations": "Both variables are unset normally. Presence of YUNGSBRIDGES_LOG enables diagnostics. YUNGSBRIDGES_FORCE is a test-only semicolon-separated cx,cz list that skips biome and rarity filters. Normal placement checks freshly generated Overworld terrain and leaves existing crossings in place.",
+    "migration": "Keep both variables unset on ordinary profiles. Existing terrain persists in the world and is not regenerated by copying a profile config. Use fresh river chunks for the diagnostic trial.",
+    "schema": 1,
+    "scope": "server environment and fixed world generation",
+    "settings": [
+      {
+        "defaults": {
+          "YUNGSBRIDGES_FORCE": null,
+          "YUNGSBRIDGES_LOG": null
+        },
+        "file": null,
+        "kind": "environment",
+        "scope": "server process"
+      }
+    ],
+    "version": "0.4.2"
+  }
+}
