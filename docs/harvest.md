@@ -1,6 +1,6 @@
 # Harvest trial
 
-**For testers only.** These additions passed package inspection on Horizon 26.4.1 build `0342a42`. Compilation, gameplay and save compatibility still need verification. Keep your regular world on its current version.
+**For testers only.** These additions passed package inspection on Horizon 26.4.1 build `0342a42`. The shared Windows build ran in a [two-player trial](harvest-results.md). Only the reported interactions were tested. Keep your regular world on its current version.
 
 | Gameplay | Additions |
 | --- | --- |

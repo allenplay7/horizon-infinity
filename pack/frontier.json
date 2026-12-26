@@ -15,6 +15,19 @@
       "url": "https://github.com/horizon-rust/horizon-mods/releases/download/additional_lights-3.1.5/additional_lights.hmod",
       "version": "3.1.5"
     },
+    "betterdeserttemples": {
+      "api": "0.2",
+      "file": "betterdeserttemples.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "LGPL-3.0-only",
+      "sha256": "07e446f04d91c6ceb83a5cd55ad7f09995993587a9e8f52905aa10df64d60d48",
+      "side": "both",
+      "size": 655336,
+      "source": "https://github.com/AdLf0208/yungs_better_desert_temples",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betterdeserttemples-0.2.4/betterdeserttemples.hmod",
+      "version": "0.2.4"
+    },
     "betterfortresses": {
       "api": "0.2",
       "file": "betterfortresses.hmod",
@@ -28,18 +41,122 @@
       "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betterfortresses-0.2.4/betterfortresses.hmod",
       "version": "0.2.4"
     },
-    "cratedelight": {
+    "betterjungletemples": {
       "api": "0.2",
-      "file": "cratedelight.hmod",
+      "file": "betterjungletemples.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "LGPL-3.0-only",
+      "sha256": "74394afa0ebd90f1b24d017ec427dfd744fc8c23da83b33ea3f5c283e9729615",
+      "side": "both",
+      "size": 632013,
+      "source": "https://github.com/AdLf0208/yungs_better_jungle_temples",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betterjungletemples-0.2.0/betterjungletemples.hmod",
+      "version": "0.2.0"
+    },
+    "betteroceanmonuments": {
+      "api": "0.2",
+      "file": "betteroceanmonuments.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "LGPL-3.0-only",
+      "sha256": "a7849af79156e592f9bdd76e3249e0f9863ec110fa86081cefe82852ed968940",
+      "side": "both",
+      "size": 883022,
+      "source": "https://github.com/AdLf0208/yungs_better_ocean_monuments",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betteroceanmonuments-0.2.2/betteroceanmonuments.hmod",
+      "version": "0.2.2"
+    },
+    "betterwitchhuts": {
+      "api": "0.2",
+      "file": "betterwitchhuts.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "LGPL-3.0-only",
+      "sha256": "a3e8391ddc8ccc87a122256e0b10e86751e396dca8829783a16858bc9fda9a87",
+      "side": "both",
+      "size": 36403,
+      "source": "https://github.com/AdLf0208/yungs_better_witch_huts",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betterwitchhuts-0.2.0/betterwitchhuts.hmod",
+      "version": "0.2.0"
+    },
+    "crystalix": {
+      "api": "0.2",
+      "file": "crystalix.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "LGPL-3.0-or-later",
+      "sha256": "eb3435a34db26bb7c9d11423c7c304df9194003379720abf639e708df939bdec",
+      "side": "both",
+      "size": 54349,
+      "source": "https://github.com/AdLf0208/crystalix",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/crystalix-0.2.3/crystalix.hmod",
+      "version": "0.2.3"
+    },
+    "factory_blocks": {
+      "api": "0.2",
+      "file": "factory_blocks.hmod",
       "game": "26.3",
       "kind": "data",
       "license": "MIT",
-      "sha256": "1c4089becedfde7fc6bd3123c1f00deef25c622f87c3ce5e90c5638c502f9160",
+      "sha256": "520ad2ca64d2d4a0711a56f538074be64ab9a19337dae018bfee625e8672e43b",
       "side": "both",
-      "size": 194013,
-      "source": "https://github.com/lavoide/horizon-ports/tree/main/cratedelight",
-      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/cratedelight-26.7.1-horizon.3/cratedelight.hmod",
-      "version": "26.7.1-horizon.3"
+      "size": 776638,
+      "source": "https://github.com/AdLf0208/factory_blocks",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/factory_blocks-1.4.2/factory_blocks.hmod",
+      "version": "1.4.2"
+    },
+    "mcwdoors": {
+      "api": "0.2",
+      "file": "mcwdoors-0.1.0.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "sha256": "c700189996a89e80e350c0c143fa808e8b63fc6f4fa6da5828c7e493e3222142",
+      "side": "both",
+      "size": 1244033,
+      "source": "https://github.com/AdLf0208/mcwdoors",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mcwdoors-0.1.0/mcwdoors-0.1.0.hmod",
+      "version": "0.1.0"
+    },
+    "mcwfences": {
+      "api": "0.2",
+      "file": "mcwfences-1.0.1.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "sha256": "2613024a492f3a566eedd94c5218876271ded4506871e97a5f4474cf7932ee4b",
+      "side": "both",
+      "size": 515365,
+      "source": "https://github.com/unnamed0631/mcwfences",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mcwfences-1.0.1/mcwfences-1.0.1.hmod",
+      "version": "1.0.1"
+    },
+    "mcwpaths": {
+      "api": "0.2",
+      "file": "mcwpaths-0.1.0.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "sha256": "9f4800ee7ed2be45446afc477fcb83b6d8f250b991897d502314e1ed465eefa0",
+      "side": "both",
+      "size": 906648,
+      "source": "https://github.com/AdLf0208/mcwpaths",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mcwpaths-0.1.0/mcwpaths-0.1.0.hmod",
+      "version": "0.1.0"
+    },
+    "mcwtrpdoors": {
+      "api": "0.2",
+      "file": "mcwtrpdoors.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "sha256": "c75926e47c2649be36cc86880ac3e09a40035b5134ae96dfb4403be3c2d95905",
+      "side": "both",
+      "size": 605483,
+      "source": "https://github.com/AdLf0208/mcwtrpdoors",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mcwtrpdoors-1.1.5/mcwtrpdoors.hmod",
+      "version": "1.1.5"
     },
     "mostructures": {
       "api": "0.2",
@@ -52,8 +169,20 @@
       "size": 744083,
       "source": "https://github.com/AdLf0208/mostructures",
       "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mostructures-0.1.1/mostructures.hmod",
-      "version": "0.1.1",
-      "wasm_sha512": null
+      "version": "0.1.1"
+    },
+    "mvs": {
+      "api": "0.2",
+      "file": "mvs-0.1.0.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "LGPL-3.0-only",
+      "sha256": "19b54b1fecade3ff2894eb598d63629fb6f9aaaad8422eeaee8dd95401592ac2",
+      "side": "both",
+      "size": 2247939,
+      "source": "https://github.com/AdLf0208/mvs",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mvs-0.1.0/mvs-0.1.0.hmod",
+      "version": "0.1.0"
     },
     "papillon_combat": {
       "api": "0.2",
@@ -69,6 +198,19 @@
       "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_combat-1.1.0/papillon_combat-1.1.0.hmod",
       "version": "1.1.0",
       "wasm_sha512": "d31a814c2f935d349137ef6a990fc5d0ad7e89f615a23c0184129c8a12883b1d3cd1d176697318101cdb0f4ca8a9895863b6b22c07ce6bae1e4dcbfdfbc88bf0"
+    },
+    "repurposed_structures": {
+      "api": "0.2",
+      "file": "repurposed_structures.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "LGPL-3.0-only",
+      "sha256": "3b3819935dbcc8e66c290b725deda7b0db0ff48d633905b6c79a8d80739c9a1b",
+      "side": "both",
+      "size": 3205895,
+      "source": "https://github.com/AdLf0208/repurposed_structures",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/repurposed_structures-0.1.11/repurposed_structures.hmod",
+      "version": "0.1.11"
     },
     "right_click_crops": {
       "api": "0.2",
@@ -88,6 +230,97 @@
         "ClientHost::set_clipboard_text"
       ],
       "wasm_sha512": "726398d696b4b7ae849fa1d6a77a6066151075e89c1843e2985f0a94b3f40717d2454468444e7fa1b5420f930992487fee8323a5ae653fe8869c7cb866a1f5b1"
+    },
+    "silentgems": {
+      "api": "0.2",
+      "file": "silentgems.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "sha256": "cd47ec932c984e81ce5b9450a65eeec8ac3b3c48206cc468a63d9979eee0343b",
+      "side": "both",
+      "size": 302704,
+      "source": "https://github.com/AdLf0208/silentgems",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/silentgems-5.2.0/silentgems.hmod",
+      "version": "5.2.0"
+    },
+    "simplylight": {
+      "api": "0.2",
+      "file": "simplylight.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "sha256": "c86a2de6af650d1a1cabf17ace2e27bc697247938717561067b8e1bef4de43a2",
+      "side": "both",
+      "size": 697366,
+      "source": "https://github.com/AdLf0208/simply_light",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/simplylight-0.2.3/simplylight.hmod",
+      "version": "0.2.3"
+    },
+    "underground_villages": {
+      "api": "0.2",
+      "file": "underground_villages.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "sha256": "08bbde0c234fb0ef84ba192cb82b56823fedceac7dedb704747e725e57a323ec",
+      "side": "both",
+      "size": 238120,
+      "source": "https://github.com/AdLf0208/underground_villages",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/underground_villages-0.1.2/underground_villages.hmod",
+      "version": "0.1.2"
+    },
+    "vastcompressed": {
+      "api": "0.2",
+      "file": "vastcompressed-0.1.1.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "sha256": "827bacfddf297e32480eb5fce18904dc1724b4470debf5f667f0b6ad67c15cdf",
+      "side": "both",
+      "size": 2035457,
+      "source": "https://github.com/voltzz900/vast-compressed",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/vastcompressed-0.1.1/vastcompressed-0.1.1.hmod",
+      "version": "0.1.1"
+    },
+    "vastores": {
+      "api": "0.2",
+      "file": "vastores-0.4.1.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "sha256": "d50a6839ce8f52d0961ba5887431e194a6f7e9756c7958562e2e6d615af36af4",
+      "side": "both",
+      "size": 416653,
+      "source": "https://github.com/voltzz900/vast-ores",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/vastores-0.4.1/vastores-0.4.1.hmod",
+      "version": "0.4.1"
+    },
+    "vastunify": {
+      "api": "0.2",
+      "file": "vastunify-0.1.0.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "sha256": "ddd150ec10aacc2b07fc2230056f187999cccf30dcdd746accaf018afce6c411",
+      "side": "both",
+      "size": 24192,
+      "source": "https://github.com/voltzz900/vast-unify",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/vastunify-0.1.0/vastunify-0.1.0.hmod",
+      "version": "0.1.0"
+    },
+    "xtonesreworked": {
+      "api": "0.2",
+      "file": "xtonesreworked.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "sha256": "5952a00793cfc9b1eb999569a3e69be7a5a1cd4e1fb6e4453e3c06ed1198ea00",
+      "side": "both",
+      "size": 1465028,
+      "source": "https://github.com/AdLf0208/xtonesreworked",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/xtonesreworked-1.1.1-1.21.1/xtonesreworked.hmod",
+      "version": "1.1.1-1.21.1"
     }
   },
   "registry_review": {
@@ -103,5 +336,17 @@
       "sha256": "04d4a61635e125057c8e72dbb7e7350ebc5f20b800c850f7f9fd1597a5e0460f",
       "size": 9823878
     }
+  },
+  "standalone_companions": {
+    "vastunify": [
+      "vastores"
+    ]
+  },
+  "standalone_exclusions": {
+    "betterendisland": "The data half supplies templates and tags. The pinned engine has no hook that places its End arena.",
+    "cratedelight": "The 25-mod trial skipped 16 recipes without Farmer's Delight and Expanded Delight. Keep the catalog pin for the optional Harvest profile.",
+    "ends_delight": "Requires the native Farmer's Delight package.",
+    "nethersdelight": "Requires the native Farmer's Delight package.",
+    "oceansdelight": "Requires the native Farmer's Delight package."
   }
 }

@@ -7,7 +7,7 @@ import argparse
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('launcher',nargs='?')
 edition=parser.add_mutually_exclusive_group()
-edition.add_argument('--frontier',action='store_true',help='Install the 25-mod Experimental 3 profile')
+edition.add_argument('--frontier',action='store_true',help='Install the 43-mod Experimental 3 profile')
 edition.add_argument('--expanded',action='store_true',help='Install the 20-mod Experimental 2 profile')
 args=parser.parse_args()
 launcher=args.launcher or str(Path(os.environ['LOCALAPPDATA'])/'Programs/Horizon Launcher/horizon-launcher.exe')

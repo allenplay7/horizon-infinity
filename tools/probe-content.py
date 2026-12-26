@@ -110,8 +110,11 @@ def query_kind(kind, identifier):
         return f"execute if items entity TestOne inventory.* {tag}{identifier}"
     if kind in {"block", "block_tag"}:
         tag = "#" if kind == "block_tag" else ""
-        return f"execute at TestOne if block ~ ~ ~ {tag}{identifier}"
+        return f"execute if block -2 64 -7 {tag}{identifier}"
     if kind == "structure":
+        dimension = {"betterfortresses:fortress": "the_nether", "nullscape:rift": "the_end"}.get(identifier)
+        if dimension:
+            return f"execute in minecraft:{dimension} run locate structure {identifier}"
         return f"execute at TestOne run locate structure {identifier}"
     raise ProbeError(f"Unsupported registry selector {kind}")
 
@@ -202,6 +205,7 @@ def native_scope(source):
     native = load_json("pack/native.lock.json") | {
         k: p for k, p in load_json("pack/next-trials.json")["candidates"].items() if p["kind"] == "native"
     } | {k: p for k, p in load_json("pack/harvest.json")["packages"].items() if p["kind"] == "native"}
+    native.update(load_json("pack/automation.json")["packages"])
     rows = {}
     for mod_id, pin in sorted(native.items()):
         if not MOD.fullmatch(mod_id):
@@ -317,6 +321,16 @@ def main():
         if archived.keys() & native.keys():
             raise ProbeError("A module ID appears in both the archive and native probe scope")
         rows = archived | native
+        packs = json.loads((ROOT / "pack/world-packs.json").read_bytes())
+        for slug, identifier in {
+            "structory":"structory:northern_ruin", "structory-towers":"structory_towers:ancient_temple",
+            "towns-and-towers":"towns_and_towers:village_forest", "explorify":"explorify:badlands_pyramid",
+            "nullscape":"nullscape:rift"
+        }.items():
+            archive = directory / WORLD / "datapacks" / (slug + ".zip")
+            if archive.is_file() and AUDIT["file_digest"](archive) == packs[slug]["sha256"]:
+                rows["world:" + slug] = {"origin":"world pack", "version":packs[slug]["version"],
+                                         "probe":("structure",identifier)}
         result = {
             "world": WORLD, "bind": HOST, "port": PORT, "directory": str(directory), "phase": args.phase,
             "results": rows,

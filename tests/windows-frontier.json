@@ -1,0 +1,70 @@
+{
+  "sha256": "75965414ce55a1c764a6235ff3de6e9a74846bb1cdb296cbab977382c1b99ea6",
+  "build": "nightly-2026-12-25-0342a42",
+  "runs": [
+    {
+      "stage": "fresh",
+      "mods": 43,
+      "report": {
+        "chunks": 81,
+        "elapsed_seconds": 29.9426376,
+        "error": null,
+        "frames": 1900,
+        "generated": 81,
+        "meshed_sections": 1258,
+        "player": [
+          0.5,
+          64.0,
+          0.5
+        ]
+      },
+      "unread_worldgen": 28,
+      "invalid_templates": 10
+    },
+    {
+      "stage": "reopen",
+      "mods": 43,
+      "report": {
+        "chunks": 69,
+        "elapsed_seconds": 12.3445082,
+        "error": null,
+        "frames": 483,
+        "generated": 69,
+        "meshed_sections": 545,
+        "player": [
+          0.5,
+          64.0,
+          0.5
+        ]
+      },
+      "unread_worldgen": 28,
+      "invalid_templates": 10
+    }
+  ],
+  "scope": "Windows solo startup, seed 4242, 400 world frames per run, 43 registry files. Engine smoke reports only.",
+  "limitations": [
+    "28 Silent's Gems worldgen inputs reported unread",
+    "11 placed features reported unavailable",
+    "10 Repurposed Structures mineshaft pools have invalid weights",
+    "4 duplicate miner sprites",
+    "Not a gameplay or progression test"
+  ],
+  "optional_feature_overlay": {
+    "report": {
+      "chunks": 81,
+      "elapsed_seconds": 27.3594997,
+      "error": null,
+      "frames": 1484,
+      "generated": 81,
+      "meshed_sections": 1195,
+      "player": [
+        0.5,
+        64.0,
+        0.5
+      ]
+    },
+    "unread_worldgen": 28,
+    "invalid_templates": 0,
+    "placed_feature_warning": false
+  }
+}

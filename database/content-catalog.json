@@ -611,7 +611,7 @@
       ]
     },
     "betterdeserttemples": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -786,7 +786,7 @@
       ]
     },
     "betterjungletemples": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -845,7 +845,7 @@
       ]
     },
     "betteroceanmonuments": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -966,7 +966,7 @@
       "warnings": []
     },
     "betterwitchhuts": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -1093,7 +1093,7 @@
       ]
     },
     "cratedelight": {
-      "already_in_profile": true,
+      "already_in_profile": false,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -1174,7 +1174,7 @@
       ]
     },
     "crystalix": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -1436,7 +1436,7 @@
       "warnings": []
     },
     "factory_blocks": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -1725,7 +1725,7 @@
       ]
     },
     "mcwdoors": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -1790,7 +1790,7 @@
       ]
     },
     "mcwfences": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -1855,7 +1855,7 @@
       ]
     },
     "mcwpaths": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -1917,12 +1917,11 @@
       "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mcwpaths-0.1.0/mcwpaths-0.1.0.hmod",
       "version": "0.1.0",
       "warnings": [
-        "Published for 26.3; needs an exact 26.4.1 runtime check.",
-        "534 selectable stonecutting alternatives: mcwfences: data/mcwpaths/recipe/andesite_basket_weave_paving.json / data/mcwfences/recipe/andesite_railing_gate_stonecutter.json; mcwfences: data/mcwpaths/recipe/andesite_basket_weave_paving.json / data/mcwfences/recipe/modern_andesite_wall_stonecutter.json; mcwfences: data/mcwpaths/recipe/andesite_basket_weave_paving.json / data/mcwfences/recipe/railing_andesite_wall_stonecutter.json"
+        "Published for 26.3; needs an exact 26.4.1 runtime check."
       ]
     },
     "mcwtrpdoors": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -2159,7 +2158,7 @@
       ]
     },
     "mvs": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -2756,7 +2755,7 @@
       ]
     },
     "repurposed_structures": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -2955,7 +2954,7 @@
       ]
     },
     "silentgems": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -3102,7 +3101,7 @@
       ]
     },
     "simplylight": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -3294,7 +3293,7 @@
       "warnings": []
     },
     "underground_villages": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -3415,7 +3414,7 @@
       ]
     },
     "vastcompressed": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -3547,7 +3546,7 @@
       ]
     },
     "vastores": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -3714,7 +3713,9 @@
         "structure_ids": []
       },
       "atm10": [],
-      "blockers": [],
+      "blockers": [
+        "Publisher requires the separate native component vastadventures for gameplay."
+      ],
       "conflicts": {},
       "declared_namespaces": [],
       "dependencies": {},
@@ -3733,7 +3734,7 @@
       "side": "both",
       "size": 22423,
       "source": "https://github.com/voltzz900/vast-star",
-      "status": "feasible",
+      "status": "blocked",
       "url": "https://github.com/horizon-rust/horizon-mods/releases/download/vaststar-0.1.1/vaststar-0.1.1.hmod",
       "version": "0.1.1",
       "warnings": [
@@ -3741,7 +3742,7 @@
       ]
     },
     "vastunify": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -4074,7 +4075,7 @@
       ]
     },
     "xtonesreworked": {
-      "already_in_profile": false,
+      "already_in_profile": true,
       "alternatives": [],
       "api": "0.2",
       "assets": {
@@ -5663,14 +5664,14 @@
   "schema": 1,
   "status_scope": "Read-only, greedy content batch against planned E3, field and Harvest pins. No runtime, Java jar, save, codec or script behavior was verified.",
   "summary": {
-    "already_in_profile": 9,
-    "blocked": 9,
+    "already_in_profile": 27,
+    "blocked": 10,
     "content_projects": 51,
     "eligible_releases": 217,
-    "feasible": 42,
+    "feasible": 41,
     "native_registry_records_excluded": 426,
-    "new_feasible": 33,
-    "planned_profile_projects": 58,
+    "new_feasible": 14,
+    "planned_profile_projects": 76,
     "registry_projects": 532,
     "unverified_releases": 0,
     "verified_code_releases": 124,

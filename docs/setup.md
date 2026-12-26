@@ -2,48 +2,47 @@
 
 ## Install on Windows
 
-Prepare Horizon Nightly **2026-12-25 `0342a42`** with your own Minecraft installation. Download and extract the release source, then run the installer from the project root with Python 3.11 or later and curl on your PATH.
+1. Prepare Horizon Nightly **2026-12-25 `0342a42`** for Minecraft 26.4.1 with your own Minecraft installation.
+2. Download and extract the source ZIP from the [Experimental 3 release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.3). Open PowerShell in the extracted project directory with Python 3.11 or later and curl on your PATH.
+3. Run the installer.
 
 ```powershell
-python tools/install.py --expanded
+python tools/install.py --frontier
 ```
 
-Select **Horizon Infinity Experimental 2** in the launcher and start a fresh survival world. The installer verifies all 20 registry downloads, creates a separate launcher profile and restores your previous selection. It leaves an existing profile with the same name in place.
+Select **Horizon Infinity Experimental 3** in the launcher and start a fresh survival world. The installer verifies all 43 registry packages, creates a separate launcher profile and restores your previous selection. If that profile already exists, the installer stops and leaves it in place. [What’s installed](ports/included.md) · [Windows test results](frontier.md)
 
-To install the original 15-mod release, run `python tools/install.py` and select **Horizon Infinity Experimental 1**. Keep worlds with the profile that created them. The local `.hpack` is a registry-format manifest. Use the script to install it on a standalone launcher. [Experimental 2 release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.2) · [Experimental 1 release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.1)
+For earlier versions, use `python tools/install.py --expanded` for [Experimental 2](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.2) or `python tools/install.py` for [Experimental 1](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.1). Keep existing worlds with the profiles that created them.
 
 ## Host a server
 
+Run this from the same checkout, using a new directory for the server.
+
 ```powershell
-python tools/stage-server.py NEW_DIRECTORY --expanded
+python tools/stage-server.py NEW_DIRECTORY --frontier
 ```
 
-The expanded server stage contains **12 packages**. Omit `--expanded` to stage the **seven** shared Experimental 1 packages. Initialize the server with the same pinned nightly and make your own EULA decision. Use online authentication for public play. The recorded multiplayer test used a local, offline whitelist and the separate expanded native preview. [Dedicated test record](../tests/expanded-network.json) · [Native preview setup](native-setup.md)
+The script stages **35 server packages**. Initialize the server with the same pinned nightly and make your own EULA decision. Experimental 3’s published smoke test covers Windows single-player. Earlier dedicated tests used separate local profiles. [Dedicated test record for Experimental 2](../tests/expanded-network.json)
 
-## Reuse downloads and keep profiles small
+Use `--expanded` for the 12-package Experimental 2 server, or omit the flag for the seven-package Experimental 1 server. [Optional native preview setup](native-setup.md) · [Optional Harvest trial](harvest-results.md)
 
-Run both installers from one checkout to reuse its `.cache`. To share the cache across checkouts or put it on another drive, set `INFINITY_CACHE` to the same directory in each PowerShell session. Staging reuses verified archives from that cache and copies the needed packages into each profile. The launcher profiles can use the same pinned game installation. Keep a single test profile for each release you actively use.
+## Settings and downloads
 
-Base configs cap vein mining at 64 blocks and set the map size to 80 pixels. Experimental 2 also seeds AutoPickup's packaged defaults. `python tools/generate-configs.py PATH_TO_PROFILE --expanded` seeds missing files while preserving existing settings. The separately staged native preview can use a mod-only overlay and an existing verified archive cache. [Expansion setup](expansion.md#stage-on-a-native-preview)
+Both installers reuse verified downloads in the checkout’s `.cache`. Set `INFINITY_CACHE` if you want several checkouts to share a cache. The launcher profiles can share the same pinned game installation.
 
-## Play and verify
+The installer seeds missing config files. The pack caps vein mining at **64 blocks** and sets the client map size to **80 pixels**. AutoPickup defaults to block drops and block XP on the dedicated server or integrated host. Right-Click Crops uses the active host’s Horizon mod settings for its plant-family toggles. A remote guest’s value applies to their local game. [Settings reference](settings.md)
 
-Try the map, recipe viewer and vein mining. Fuel an AE2 Vibration Chamber, connect it to an ME Controller and Drive, and insert a storage cell. The [expedition log](https://allenplay7.github.io/horizon-infinity/quests.html) tracks 34 milestones. The [optional quest add-ons](../progression/README.md) add XP rewards and can be used with the browser's save import.
-
-The separate [Infinity Core prototype](../mods/infinity-core) adds the Resonance Relay and Infinity Core. Enable its `.hmod` on both sides in a fresh native test profile. The recipes passed a [crafting and restart trial](results.md) with supplied ingredients.
+To seed missing config files in an existing Experimental 3 profile, use the config generator’s `--expanded` flag.
 
 ```powershell
-python tools/build-pack.py
-python tools/build-expanded.py
+python tools/generate-configs.py PATH_TO_PROFILE --expanded
+```
+
+## Build and review
+
+```powershell
+python tools/build-frontier.py
 python -m unittest discover -s tests -v
 ```
 
-Use `python tools/smoke.py PATH_TO_NIGHTLY_DIRECTORY --expanded` on Windows to generate and reopen a disposable solo world. [Solo test record](../tests/windows-expanded.json) · [Known limitations](limitations.md)
-
-The compatibility lists use the ATM10 8.8 manifest, Horizon's historical mod-ID CSV and published registry metadata. The scheduled workflow searches for updates and opens review proposals. Gameplay promotion requires a separate test. [Match review](match-review.md)
-
-## Reviewing updates
-
-The [candidate report](../database/candidates.json) compares all external pins with the registry, including the optional trials. A registry difference can be an older build. Each changed public package is evaluated in a temporary candidate manifest. Unchanged packages reuse the verified cache. Temporary candidate files are discarded and the current locks stay intact.
-
-Trial candidates get an archive, target and dependency check. They still need a native build when applicable and gameplay checks before promotion. If a download reuses an existing filename, the cache verifies its replacement first, preserving the previous bytes for linked stages.
+Check the [Windows evidence](../tests/windows-frontier.json), [known limitations](limitations.md), and [candidate report](../database/candidates.json). A registry entry or verified archive establishes availability. Gameplay promotion requires its own test.

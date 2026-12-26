@@ -1,0 +1,80 @@
+{
+  "experimental_only": true,
+  "packages": {
+    "rftoolsbase": {
+      "api": "0.2",
+      "cargo_license": "MIT",
+      "dependencies": {},
+      "file": "rftoolsbase.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "8ce24f2730137972ffc754b58fcf6530dec03da5f3acd201831b9021f13fe294",
+      "side": "both",
+      "size": 114644,
+      "source": "https://github.com/AdLf0208/rftools_base",
+      "source_sha256": "479b6d11c645c7228f646cccd146457ba95778746b381dcca1127e93a6cd2689",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rftoolsbase-0.2.34/rftoolsbase.hmod",
+      "uses_sha256": "8b77b105d2c8af1e62a873f00401f856a360d9035f9e9b3023baa805d94a78e9",
+      "version": "0.2.34"
+    },
+    "rftoolsbuilder": {
+      "api": "0.2",
+      "cargo_license": "MIT",
+      "dependencies": {},
+      "file": "rftoolsbuilder.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": "MIT",
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "d2315173642de6f170703af439dd8c3548561a5811efb2631862fc6328c27cc8",
+      "side": "both",
+      "size": 227385,
+      "source": "https://github.com/AdLf0208/rftools_builder",
+      "source_sha256": "f5002343e19811591f147f9322249936bc1f5405eb8d9975caee377949d4f830",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rftoolsbuilder-0.2.39/rftoolsbuilder.hmod",
+      "uses_sha256": "a8a6d9d41a9fe2694e7962213a2e9fa2bdbbda563ed5abc63c5c669b10c3b469",
+      "version": "0.2.39"
+    }
+  },
+  "recipe_dependencies": {
+    "rftoolsbuilder": [
+      "rftoolsbase"
+    ],
+    "xnet": [
+      "rftoolsbase"
+    ]
+  },
+  "registry_commit": "c2c4ea5b6296a2014bf7b9417cb08d3fb9012c62",
+  "schema": 1,
+  "target": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+    "mixins": "4b21053b491513f3991272cca1898e39889de06c",
+    "surface": "6c7d10915db25493c8e57cc45df70d8e"
+  }
+}

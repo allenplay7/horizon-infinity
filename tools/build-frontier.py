@@ -1,6 +1,7 @@
 """Build the registry-only Horizon Infinity Frontier experimental pack."""
 
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 import json
 import os
 from pathlib import Path
@@ -16,7 +17,7 @@ EXPAND = runpy.run_path(str(ROOT / "tools/expand.py"))
 GAME = "26.4.1"
 BUILD = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 VERSION = "0.1.0-experimental.3"
-ADDITIONS = {"additional_lights", "betterfortresses", "cratedelight", "mostructures", "right_click_crops"}
+CORE_ADDITIONS = {"additional_lights", "betterfortresses", "mostructures", "right_click_crops"}
 REPLACEMENT = "papillon_combat"
 PREVIOUS_GAMES = {"26.3", "26.4"}
 REGISTRY_FIELDS = ("api", "game", "sha256", "size", "url", "version")
@@ -119,6 +120,49 @@ def render_manifest(pins):
     return manifest.encode()
 
 
+def check_content_scope(frontier, baseline, catalog):
+    incoming = frontier["packages"]
+    content_matches = {
+        mod_id for mod_id, entry in catalog.items()
+        if entry["status"] == "feasible" and entry["kind"] == "content"
+        and (entry.get("atm10") or entry.get("indirect_atm10"))
+    } - baseline.keys()
+    exclusions = frontier["standalone_exclusions"]
+    if not exclusions.keys() <= content_matches or not all(exclusions.values()):
+        raise ValueError("Standalone exclusions need catalog matches and explicit reasons")
+    if "cratedelight" not in exclusions:
+        raise ValueError("Crate Delight belongs in optional Harvest until its companion recipes work")
+    expected = content_matches - exclusions.keys()
+    if incoming.keys() != expected | CORE_ADDITIONS | {REPLACEMENT}:
+        raise ValueError("Frontier lock differs from the reviewed standalone ATM10 content set")
+    for mod_id, companions in frontier["standalone_companions"].items():
+        if mod_id not in expected or any(dep not in incoming and dep not in baseline for dep in companions):
+            raise ValueError(f"{mod_id} lacks a reviewed standalone companion")
+    for mod_id in expected:
+        pin, audited = incoming[mod_id], catalog[mod_id]
+        if pin["kind"] != "data" or any(pin[field] != audited[field] for field in REGISTRY_FIELDS):
+            raise ValueError(f"{mod_id} does not match its audited data archive")
+        if audited.get("external_jars"):
+            raise ValueError(f"{mod_id} requires a separate Java archive")
+        for dependency, rule in audited.get("dependencies", {}).items():
+            optional = isinstance(rule, dict) and rule.get("optional", False)
+            if not optional and dependency not in incoming and dependency not in baseline:
+                raise ValueError(f"{mod_id} requires non-standalone package {dependency}")
+
+
+def verify(packages, incoming):
+    # The stonecutter exposes distinct outputs as choices for the same input.
+    # Keep ordinary crafting and machine input collisions under strict validation.
+    checked = [
+        replace(p, recipes=[entry for entry in p.recipes if not entry[0].startswith('["stonecutting",')])
+        for p in packages
+    ]
+    BASE["resolve"]({p.id: p.manifest for p in checked})
+    existing = [p for p in checked if p.id not in incoming]
+    changed = [p for p in checked if p.id in incoming]
+    return EXPAND["verify_side"](existing, changed)
+
+
 def build(output=None, cache=None):
     read = BASE["read"]
     cache = cache or Path(os.getenv("INFINITY_CACHE", ROOT / ".cache"))
@@ -132,10 +176,10 @@ def build(output=None, cache=None):
     if (
         frontier["game"] != GAME or frontier["horizon"] != BUILD
         or set(original) & set(expansion) or len(baseline) != 20
-        or set(incoming) != ADDITIONS | {REPLACEMENT}
         or set(incoming) & set(baseline) != {REPLACEMENT}
     ):
-        raise ValueError("Frontier must upgrade exactly one E2 pin and add five")
+        raise ValueError("Frontier must preserve all E2 pins except the Papillon Combat upgrade")
+    check_content_scope(frontier, baseline, read("database/content-catalog.json")["packages"])
     pins = baseline | incoming
     for mod_id, pin in pins.items():
         check_registry(mod_id, pin, registry[mod_id])
@@ -163,19 +207,13 @@ def build(output=None, cache=None):
                 uses = json.loads(archive.read("uses.json"))
             check_sdk(package.id, uses, source_sdk, compatible_sdks, target_hashes)
 
-    def verify(packages_for_side):
-        BASE["resolve"]({package.id: package.manifest for package in packages_for_side})
-        existing = [package for package in packages_for_side if package.id not in incoming]
-        changed = [package for package in packages_for_side if package.id in incoming]
-        return EXPAND["verify_side"](existing, changed)
-
-    overlaps = verify(packages)
+    overlaps = verify(packages, incoming)
     sides = {
         side: [p for p in packages if p.manifest["side"] in {side, "both"}]
         for side in ("client", "server")
     }
     for side_packages in sides.values():
-        verify(side_packages)
+        verify(side_packages, incoming)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as directory:
         temporary = Path(directory) / output.name
@@ -188,8 +226,7 @@ def build(output=None, cache=None):
         checksum.write_bytes(f"{digest}  {output.name}\n".encode())
         temporary.replace(output)
         checksum.replace(output.with_suffix(".hpack.sha256"))
-    for path, owners in sorted(overlaps.items()):
-        print(f"Additive tag overlap {path} ({', '.join(owners)})")
+    print(f"{len(overlaps)} additive tag overlaps")
     print(f"{output.name}  {digest}")
     print(f"{len(pins)} registry pins, {len(sides['client'])} client, {len(sides['server'])} server")
     return pins

@@ -58,7 +58,7 @@ class HarvestProbe(unittest.TestCase):
         self.assertIsNone(choose("demo", ["data/demo/horizon/item/evil\nstop.json"]))
         choice = choose("demo", ["data/demo/horizon/item/safe.json", "data/demo/horizon/block/safe.json"])
         self.assertEqual(choice, ("block", "demo:safe"))
-        self.assertEqual(PROBE["query_kind"](*choice), "execute at TestOne if block ~ ~ ~ demo:safe")
+        self.assertEqual(PROBE["query_kind"](*choice), "execute if block -2 64 -7 demo:safe")
         for bad in ("demo:item\nstop", "demo:../item", "demo:item ; stop"):
             with self.assertRaises(PROBE["ProbeError"]):
                 PROBE["query_kind"]("item", bad)

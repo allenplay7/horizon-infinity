@@ -60,20 +60,28 @@ def verify(folder, side, target, expected):
     print(f"{side}: {len(built)} mods, {len(receipt['libraries'])} verified libraries")
 
 
+def native_pins(*, harvest=False, automation=False):
+    trial = read(ROOT / "pack/next-trials.json")
+    pins = read(ROOT / "pack/native.lock.json")
+    pins.update({k: v for k, v in trial["candidates"].items() if v["kind"] == "native"})
+    layers = (("harvest", harvest or automation), ("automation", automation))
+    for layer, enabled in layers:
+        if enabled:
+            batch = read(ROOT / f"pack/{layer}.json")
+            pins.update({k: v for k, v in batch["packages"].items() if v["kind"] == "native"})
+    return trial["target"], pins
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sources", type=Path)
     parser.add_argument("client", type=Path)
     parser.add_argument("--server", type=Path)
     parser.add_argument("--harvest", action="store_true")
+    parser.add_argument("--automation", action="store_true", help="check Harvest plus the separate automation top-up")
     args = parser.parse_args()
-    trial = read(ROOT / "pack/next-trials.json")
-    pins = read(ROOT / "pack/native.lock.json")
-    pins.update({k: v for k, v in trial["candidates"].items() if v["kind"] == "native"})
-    if args.harvest:
-        harvest = read(ROOT / "pack/harvest.json")
-        pins.update({k: v for k, v in harvest["packages"].items() if v["kind"] == "native"})
+    target, pins = native_pins(harvest=args.harvest, automation=args.automation)
     expected = {k: (p["version"], source_hash(args.sources / k, p)) for k, p in pins.items()}
-    verify(args.client, "client", trial["target"], expected)
+    verify(args.client, "client", target, expected)
     if args.server:
-        verify(args.server, "server", trial["target"], expected)
+        verify(args.server, "server", target, expected)

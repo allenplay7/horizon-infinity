@@ -86,7 +86,7 @@ if __name__ == "__main__":
     public = load("pack/pack.lock.json") | load("pack/expansion.lock.json")["mods"]
     optional = (load("pack/next-trials.json")["candidates"] | load("pack/native.lock.json")
                 | load("pack/field-trial.json") | load("pack/harvest.json")["packages"]
-                | load("pack/frontier.json")["packages"])
+                | load("pack/frontier.json")["packages"] | load("pack/automation.json")["packages"])
     for key, pin in load("database/content-catalog.json")["packages"].items():
         if pin["status"] == "feasible":
             optional.setdefault(key, pin)

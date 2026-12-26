@@ -51,3 +51,9 @@ Use `python tools/field-trial.py NEW_OVERLAY` to stage the [three pinned package
 The same disposable dedicated world ran with 21, then 28, then 31 packages on Horizon `0342a42`. Both players joined on all eight recorded boots. After adding the last three packages, we reopened the original Refined Storage Creative Controller. The enchanting table still held the sword and six lapis, both trinket slots were filled, and Sharpness I remained on the book. The cactus remained two blocks tall. [Upgrade evidence](../tests/additive-upgrade.json)
 
 The [upgrade check](../tools/check-upgrade.py) reads the earlier server logs and revisits those specific blocks and menus. It requires the marked loopback fixture and both players in their test positions. This covers one sequence of additions. It does not establish that removing a mod, upgrading an engine or changing an existing block ID is safe.
+
+## One-hour dedicated test
+
+Two Windows players stayed connected on the 31-package field server for **60 minutes**. The [121 samples](../tests/endurance-60m.json) show 172 loaded chunks throughout. Both players stayed in place and finished at full health. Median TPS was 20.000, the lowest reading was 19.993 and the highest reported 95th-percentile tick time was 4.126 ms. Server resident memory started at 961.0 MiB, peaked at the same value and finished at 950.7 MiB.
+
+The ten known startup errors and six warnings preceded the measurement. No additional warning or error appeared in the server log during sampling. This covers idle stability on loopback. Exploring, fighting, active factories, larger player counts and longer sessions still need measurement. The [sampler](../tools/sample-server.py) checks the engine process, player count and pause state at each reading.

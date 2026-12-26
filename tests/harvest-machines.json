@@ -1,0 +1,9 @@
+{
+  "iron": "10, 70, 0 has the following block data: {lit_total_time: 1600, components: {}, cooking_time_spent: 0, speed_multiplier: 1.0f, x: 10, y: 70, Items: [{count: 1, Slot: 2b, id: \"minecraft:iron_ingot\"}], cooking_total_time: 200, z: 0, id: \"minecraft:furnace\", lit_time_remaining: 0, RecipesUsed: {\"infinity_occultism_dusts:iron_ingot_from_occultism_dust\": 1}}",
+  "copper": "10, 70, 1 has the following block data: {lit_total_time: 1600, components: {}, cooking_time_spent: 0, speed_multiplier: 1.0f, x: 10, y: 70, Items: [{count: 1, Slot: 2b, id: \"minecraft:copper_ingot\"}], cooking_total_time: 200, z: 1, id: \"minecraft:furnace\", lit_time_remaining: 0, RecipesUsed: {\"infinity_occultism_dusts:copper_ingot_from_occultism_dust\": 1}}",
+  "gold": "10, 70, 2 has the following block data: {lit_total_time: 1600, components: {}, cooking_time_spent: 0, speed_multiplier: 1.0f, x: 10, y: 70, Items: [{count: 1, Slot: 2b, id: \"minecraft:gold_ingot\"}], cooking_total_time: 200, z: 2, id: \"minecraft:furnace\", lit_time_remaining: 0, RecipesUsed: {\"infinity_occultism_dusts:gold_ingot_from_occultism_dust\": 1}}",
+  "furnator": "12, 70, 0 has the following block data: {carbon_max: 48000, carbon: 14040, x: 12, y: 70, z: 0, id: \"powah:furnator_starter\", energy: 0}",
+  "cell": "14, 70, 0 has the following block data: {x: 14, y: 70, z: 0, id: \"powah:energy_cell_starter\", energy: 1556}",
+  "touching": "14, 70, 1 has the following block data: {vis_estado: 3, x: 14, y: 70, z: 1, id: \"refined_storage_horizon:controlador_red\", fallos_energia: 0, energy: 32000}",
+  "via_cable": "16, 70, 0 has the following block data: {vis_estado: 0, x: 16, y: 70, z: 0, id: \"refined_storage_horizon:controlador_red\", fallos_energia: 10}"
+}

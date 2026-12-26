@@ -78,7 +78,8 @@ class PublicReleaseTests(unittest.TestCase):
     def test_preview_contains_frontier_and_all_e2_pins(self):
         frontier = select("experimental.3")
         baseline = select("experimental.2")
-        self.assertEqual(len(frontier["pins"]), 25)
+        self.assertEqual(len(frontier["pins"]), 43)
+        self.assertNotIn("cratedelight", frontier["pins"])
         self.assertTrue(set(baseline["pins"]) <= set(frontier["pins"]))
         self.assertEqual(frontier["pins"]["papillon_combat"]["version"], "1.1.0")
 

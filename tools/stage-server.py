@@ -3,8 +3,10 @@ import runpy,sys,shutil,os,json,tempfile
 from pathlib import Path
 tools=Path(__file__).resolve().parent
 b=runpy.run_path(str(tools/'build-pack.py'))
-expanded='--expanded' in sys.argv[2:]
-if expanded:runpy.run_path(str(tools/'build-expanded.py'))['build']()
+frontier='--frontier' in sys.argv[2:]
+expanded='--expanded' in sys.argv[2:] or frontier
+if frontier:all_pins=runpy.run_path(str(tools/'build-frontier.py'))['build']()
+elif expanded:runpy.run_path(str(tools/'build-expanded.py'))['build']()
 else:b['build']()
 out=Path(sys.argv[1])
 out.mkdir(exist_ok=False,parents=True)
@@ -14,11 +16,15 @@ pins=b['read']('pack/pack.lock.json')
 server={i:pins[i] for i,v in b['read']('database/dependencies.json').items() if v['side']!='client'}
 if expanded:
     server.update({i:p for i,p in b['read']('pack/expansion.lock.json')['mods'].items() if p['side']!='client'})
+if frontier:
+    sides=b['read']('database/dependencies.json') | b['read']('pack/expansion.lock.json')['mods'] | b['read']('pack/frontier.json')['packages']
+    server={i:p for i,p in all_pins.items() if sides[i]['side']!='client'}
 cache=Path(os.getenv('INFINITY_CACHE',tools.parent/'.cache'))
 for i,v in server.items():
     f=cache/v['url'].split('/')[-1]
     assert b['digest'](f.read_bytes())==v['sha256']
-    shutil.copy(f,mods)
+    if "--share" in sys.argv[2:]: (mods/f.name).hardlink_to(f)
+    else: shutil.copy(f,mods)
 (out/'horizon-mods.txt').write_text(''.join('mod.'+i+':true\n' for i in server))
 with tempfile.TemporaryDirectory() as t:
     runpy.run_path(str(tools/'generate-configs.py'))['apply'](Path(t))

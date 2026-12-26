@@ -51,7 +51,7 @@ Nullscape changes the End. Three Stardust packs share a map icon metadata file, 
 | [Vast Unify](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastunify.toml) | 0.1.0 | 26.3 | Both sides |
 | [Xtones Reworked](https://github.com/horizon-rust/horizon-mods/blob/main/mods/xtonesreworked.toml) | 1.1.1-1.21.1 | 26.3 | Both sides |
 
-## Other content (14)
+## Other content (13)
 
 | Project | Version | Game | Notes |
 | --- | --- | --- | --- |
@@ -66,11 +66,10 @@ Nullscape changes the End. Three Stardust packs share a map icon metadata file, 
 | [Wearable lanterns](https://github.com/horizon-rust/horizon-mods/blob/main/mods/trinketlantern.toml) | 1.0.1-horizon.3 | 26.4.1 | Both sides |
 | [useful armory](https://github.com/horizon-rust/horizon-mods/blob/main/mods/useful_armory.toml) | 0.1.6 | 26.3 | Both sides |
 | [Vast Depths](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastdepths.toml) | 0.4.2 | 26.3 | Both sides |
-| [Vast Star](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vaststar.toml) | 0.1.1 | 26.3 | Both sides |
 | [More Villages](https://github.com/horizon-rust/horizon-mods/blob/main/mods/villages.toml) | 1.0.0 | 26.3 | Both sides |
 | [Wild Ruins](https://github.com/horizon-rust/horizon-mods/blob/main/mods/wildruins.toml) | 1.0.0 | 26.3 | Both sides |
 
-## Needs integration (9)
+## Needs integration (10)
 
 | Project | Version | Game | Notes |
 | --- | --- | --- | --- |
@@ -81,6 +80,7 @@ Nullscape changes the End. Three Stardust packs share a map icon metadata file, 
 | [Regions Unexplored](https://github.com/horizon-rust/horizon-mods/blob/main/mods/regions_unexplored.toml) | 0.5.12 | 26.3 | Use the desert overlay below. The port lacks natural biome placement. |
 | [Towns and Towers (Horizon loader)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/towns_and_towers_horizon.toml) | 1.13.13 | 26.3 | The wrapper needs a Java archive. Use the standalone world pack instead. |
 | [Vast Packs (content)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastpacks.toml) | 0.1.0 | 26.3 | Publisher requires the separate native component vastpacks_native for gameplay. |
+| [Vast Star](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vaststar.toml) | 0.1.1 | 26.3 | Publisher requires the separate native component vastadventures for gameplay. |
 | [Voltz (assets)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/voltz.toml) | 0.3.0 | 26.3 | Publisher requires the separate native component voltz_core for gameplay. |
 | [Wayfarer Stones (assets)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/wayfarer_stones.toml) | 0.6.1 | 26.3 | Publisher requires the separate native component wayfarer_stones_native for gameplay. |
 

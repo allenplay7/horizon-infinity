@@ -18,6 +18,7 @@ LOCKS = (
     ("registry", "pack.lock.json", None),
     ("expanded", "expansion.lock.json", "mods"),
     ("frontier", "frontier.json", "packages"),
+    ("automation", "automation.json", "packages"),
     ("harvest", "harvest.json", "packages"),
     ("field", "field-trial.json", None),
     ("native", "native.lock.json", None),

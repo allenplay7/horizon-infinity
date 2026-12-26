@@ -1,0 +1,687 @@
+{
+  "bind": "127.0.0.1",
+  "catalog_not_enabled_on_server": [],
+  "phase": "verify",
+  "port": 29479,
+  "results": {
+    "additional_lights": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "additional_lights:al_lamp_acacia_planks"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "3.1.5"
+    },
+    "betterdeserttemples": {
+      "origin": "installed archive",
+      "probe": [
+        "structure",
+        "betterdeserttemples:desert_temple"
+      ],
+      "response": "The nearest betterdeserttemples:desert_temple is at [2992, ~, -400] (3019 blocks away)",
+      "status": "located",
+      "version": "0.2.4"
+    },
+    "betterendisland": {
+      "origin": "installed archive",
+      "probe": [
+        "block_tag",
+        "betterendisland:end_gateway_cannot_place_player_on"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.2.2"
+    },
+    "betterfortresses": {
+      "origin": "installed archive",
+      "probe": [
+        "structure",
+        "betterfortresses:fortress"
+      ],
+      "response": "The nearest betterfortresses:fortress is at [-384, ~, -416] (566 blocks away)",
+      "status": "located",
+      "version": "0.2.4"
+    },
+    "betterjungletemples": {
+      "origin": "installed archive",
+      "probe": [
+        "structure",
+        "betterjungletemples:jungle_temple"
+      ],
+      "response": "The nearest betterjungletemples:jungle_temple is at [2000, ~, -1120] (2290 blocks away)",
+      "status": "located",
+      "version": "0.2.0"
+    },
+    "betteroceanmonuments": {
+      "origin": "installed archive",
+      "probe": [
+        "structure",
+        "betteroceanmonuments:ocean_monument"
+      ],
+      "response": "The nearest betteroceanmonuments:ocean_monument is at [-1152, ~, 64] (1152 blocks away)",
+      "status": "located",
+      "version": "0.2.2"
+    },
+    "betterstrongholds": {
+      "origin": "installed archive",
+      "probe": [
+        "structure",
+        "betterstrongholds:stronghold"
+      ],
+      "response": "The nearest betterstrongholds:stronghold is at [-864, ~, -1280] (1537 blocks away)",
+      "status": "located",
+      "version": "0.2.6"
+    },
+    "betterwitchhuts": {
+      "origin": "installed archive",
+      "probe": [
+        "structure",
+        "betterwitchhuts:witch_circle"
+      ],
+      "response": "The nearest betterwitchhuts:witch_circle is at [3648, ~, 1472] (3938 blocks away)",
+      "status": "located",
+      "version": "0.2.0"
+    },
+    "bigreactors": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "bigreactors:anglesite_ore"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.2.38"
+    },
+    "craftingpad": {
+      "origin": "locked native source",
+      "probe": [
+        "item",
+        "craftingpad:craftingpad"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.4.1"
+    },
+    "cratedelight": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "cratedelight:apple_crate"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "26.7.1-horizon.3"
+    },
+    "crystalix": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "crystalix:bordered_crystalix_glass"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.2.3"
+    },
+    "day_counter": {
+      "origin": "installed archive",
+      "probe": [
+        "objective",
+        "daycounter"
+      ],
+      "status": "objective_observed",
+      "version": "1.0.0"
+    },
+    "dimstorage": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "dimstorage:dimensional_chest"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.2.37"
+    },
+    "easymagic": {
+      "origin": "locked native source",
+      "probe": null,
+      "status": "manual_gameplay_check",
+      "version": "0.4.3"
+    },
+    "enderstorage": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "enderstorage:ender_chest"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.2.26"
+    },
+    "ends_delight": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "ends_delight:chorus_fruit_crate"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "2.5-horizon.5"
+    },
+    "expandeddelight": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "expandeddelight:asparagus_crate"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.6.2"
+    },
+    "factory_blocks": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "factory_blocks:bcircuit"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "1.4.2"
+    },
+    "farmersdelight": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "farmersdelight:acacia_cabinet"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.5.6"
+    },
+    "flesh_to_leather": {
+      "origin": "installed archive",
+      "probe": null,
+      "status": "manual_gameplay_check",
+      "version": "1.0.0"
+    },
+    "functionalstorage": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "functionalstorage:acacia_1"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.2.31"
+    },
+    "grindenchantments": {
+      "origin": "locked native source",
+      "probe": null,
+      "status": "manual_gameplay_check",
+      "version": "0.4.2"
+    },
+    "integrateddynamics": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "integrateddynamics:cable"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.2.49"
+    },
+    "ironfurnaces_foundry": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "ironfurnaces:iron_furnace"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.3.5-dev.17"
+    },
+    "karak_house": {
+      "origin": "installed archive",
+      "probe": [
+        "item",
+        "karak_house:chef_hat"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.2.0"
+    },
+    "kotost_gems": {
+      "origin": "installed archive",
+      "probe": [
+        "item",
+        "kotost_gems:citrine_0"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.2.0"
+    },
+    "kotost_mage_items": {
+      "origin": "installed archive",
+      "probe": [
+        "item",
+        "kotost_mage_items:mage_dress"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.6.2"
+    },
+    "lootr": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "lootr:lootr_chest"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.4.7+hz.0342a42"
+    },
+    "mcwdoors": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "mcwdoors:acacia_bamboo_door"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.1.0"
+    },
+    "mcwfences": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "mcwfences:acacia_hedge"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "1.0.1"
+    },
+    "mcwpaths": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "mcwpaths:acacia_planks_path"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.1.0"
+    },
+    "mcwtrpdoors": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "mcwtrpdoors:acacia_bamboo_trapdoor"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "1.1.5"
+    },
+    "mekanism": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "mekanism:energized_smelter"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.4.0+hz.0342a42"
+    },
+    "mostructures": {
+      "origin": "installed archive",
+      "probe": [
+        "structure",
+        "mostructures:air_balloon"
+      ],
+      "response": "The nearest mostructures:air_balloon is at [1440, ~, 464] (1516 blocks away)",
+      "status": "located",
+      "version": "0.1.1"
+    },
+    "mvs": {
+      "origin": "installed archive",
+      "probe": [
+        "structure",
+        "mvs:acacia_log_pile"
+      ],
+      "response": "The nearest mvs:acacia_log_pile is at [1376, ~, -1904] (2344 blocks away)",
+      "status": "located",
+      "version": "0.1.0"
+    },
+    "mysticalagriculture": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "mysticalagriculture:air_crop"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.2.46"
+    },
+    "nethersdelight": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "nethersdelight:blackstone_blast_furnace"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "4.1.1-horizon.5"
+    },
+    "netherstarrecipe": {
+      "origin": "installed archive",
+      "probe": [
+        "item",
+        "netherstarrecipe:netherstar_shard"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "1.0.0"
+    },
+    "occultism_horizon": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "occultism:celestial_chalice"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.14.0-alpha.1"
+    },
+    "oceansdelight": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "oceansdelight:guardian_soup"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "1.0.2-horizon.4"
+    },
+    "powah": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "powah:blazing_crystal_block"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.2.78"
+    },
+    "radiantgear": {
+      "origin": "locked native source",
+      "probe": null,
+      "status": "manual_gameplay_check",
+      "version": "0.4.2"
+    },
+    "repurposed_structures": {
+      "origin": "installed archive",
+      "probe": [
+        "structure",
+        "repurposed_structures:igloo_mushroom"
+      ],
+      "response": "The nearest repurposed_structures:igloo_mushroom is at [2528, ~, -12016] (12272 blocks away)",
+      "status": "located",
+      "version": "0.1.11"
+    },
+    "right_click_crops": {
+      "origin": "installed archive",
+      "probe": null,
+      "status": "manual_gameplay_check",
+      "version": "2.0.1"
+    },
+    "salvage": {
+      "origin": "installed archive",
+      "probe": null,
+      "status": "manual_gameplay_check",
+      "version": "1.2.0"
+    },
+    "silentgems": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "silentgems:alexandrite_block"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "5.2.0"
+    },
+    "silk_spawners": {
+      "origin": "installed archive",
+      "probe": [
+        "objective",
+        "ss_mined"
+      ],
+      "status": "objective_observed",
+      "version": "1.3.0"
+    },
+    "simplylight": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "simplylight:edge_light"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.2.3"
+    },
+    "storagedelight": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "storagedelight:acacia_bookshelf_with_door"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.2.7"
+    },
+    "things": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "things:deepslate_gleaming_ore"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.4.3"
+    },
+    "trinketlantern": {
+      "origin": "installed archive",
+      "probe": [
+        "item",
+        "trinketlantern:carry_lantern"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "1.0.1-horizon.3"
+    },
+    "trinkets": {
+      "origin": "locked native source",
+      "probe": [
+        "item",
+        "trinkets:slot_charm_charm"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.4.4"
+    },
+    "underground_villages": {
+      "origin": "installed archive",
+      "probe": [
+        "structure",
+        "underground_villages:underground_village"
+      ],
+      "response": "The nearest underground_villages:underground_village is at [-896, ~, -944] (1295 blocks away)",
+      "status": "located",
+      "version": "0.1.2"
+    },
+    "universalbonemeal": {
+      "origin": "locked native source",
+      "probe": null,
+      "status": "manual_gameplay_check",
+      "version": "0.4.2"
+    },
+    "useful_armory": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "useful_armory:aquiteore"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.1.6"
+    },
+    "vastcompressed": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "vastcompressed:acacia_log_1"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.1.1"
+    },
+    "vastdepths": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "vastdepths:infernium_block"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.4.2"
+    },
+    "vastores": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "vastores:aluminum_block"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.4.1"
+    },
+    "vaststar": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "vaststar:vast_star_block"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.1.1"
+    },
+    "vastunify": {
+      "origin": "installed archive",
+      "probe": null,
+      "status": "manual_gameplay_check",
+      "version": "0.1.0"
+    },
+    "villages": {
+      "origin": "installed archive",
+      "probe": [
+        "structure",
+        "villages:village_colombages"
+      ],
+      "response": "The nearest villages:village_colombages is at [352, ~, 288] (460 blocks away)",
+      "status": "located",
+      "version": "1.0.0"
+    },
+    "wildruins": {
+      "origin": "installed archive",
+      "probe": [
+        "structure",
+        "wildruins:beached_boat"
+      ],
+      "response": "The nearest wildruins:beached_boat is at [-368, ~, 288] (470 blocks away)",
+      "status": "located",
+      "version": "1.0.0"
+    },
+    "world:explorify": {
+      "origin": "world pack",
+      "probe": [
+        "structure",
+        "explorify:badlands_pyramid"
+      ],
+      "response": "The nearest explorify:badlands_pyramid is at [768, ~, -3376] (3455 blocks away)",
+      "status": "located",
+      "version": "v1.6.6"
+    },
+    "world:nullscape": {
+      "origin": "world pack",
+      "probe": [
+        "structure",
+        "nullscape:rift"
+      ],
+      "response": "The nearest nullscape:rift is at [-1152, ~, -1104] (1595 blocks away)",
+      "status": "located",
+      "version": "2.0.1+26.4"
+    },
+    "world:structory": {
+      "origin": "world pack",
+      "probe": [
+        "structure",
+        "structory:northern_ruin"
+      ],
+      "response": "The nearest structory:northern_ruin is at [-896, ~, -1424] (1675 blocks away)",
+      "status": "located",
+      "version": "1.3.18+26.4"
+    },
+    "world:structory-towers": {
+      "origin": "world pack",
+      "probe": [
+        "structure",
+        "structory_towers:ancient_temple"
+      ],
+      "response": "The nearest structory_towers:ancient_temple is at [-3152, ~, -1664] (3559 blocks away)",
+      "status": "located",
+      "version": "1.0.20+26.4"
+    },
+    "world:towns-and-towers": {
+      "origin": "world pack",
+      "probe": [
+        "structure",
+        "towns_and_towers:village_forest"
+      ],
+      "response": "The nearest towns_and_towers:village_forest is at [-1536, ~, -1520] (2154 blocks away)",
+      "status": "located",
+      "version": "26.3-datapack"
+    },
+    "xnet": {
+      "origin": "locked native source",
+      "probe": [
+        "block",
+        "xnet:advanced_connector"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "0.2.51"
+    },
+    "xtonesreworked": {
+      "origin": "installed archive",
+      "probe": [
+        "block",
+        "xtonesreworked:agon_block_0"
+      ],
+      "response": "Test failed",
+      "status": "registered",
+      "version": "1.1.1-1.21.1"
+    },
+    "yungsbridges": {
+      "origin": "locked native source",
+      "probe": null,
+      "status": "manual_gameplay_check",
+      "version": "0.4.2"
+    }
+  },
+  "summary": {
+    "located": 17,
+    "manual_gameplay_check": 9,
+    "objective_observed": 2,
+    "registered": 43
+  },
+  "world": "InfinityHarvest"
+}

@@ -217,6 +217,7 @@ NATIVE_PARTNERS = {
     "arsenal": "arsenal_core",
     "deepbore_quarry": "deepbore_quarry_native",
     "vastpacks": "vastpacks_native",
+    "vaststar": "vastadventures",
     "voltz": "voltz_core",
     "wayfarer_stones": "wayfarer_stones_native",
 }

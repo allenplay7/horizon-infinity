@@ -10,11 +10,14 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 | --- | --- |
 | Limited upgrade testing | One [additive test](trial-results.md#adding-mods-to-an-existing-world) passed on the same nightly. No certified upgrade path. Keep the original world and backups with their profile. |
 | Incomplete survival route | A [Survival run](survival-tech.md#from-an-empty-inventory) reached an Iron Furnace and automatic hopper extraction with resource searches. End-to-end power generation and digital storage still need a command-free run. |
-| Experimental 2 coverage | The 20-mod registry profile generated and reopened one solo world. On the expanded native profile two local guests rejoined and the Refined Storage controller reopened. Grid transfers, disks and autocrafting still need dedicated tests. [Solo record](../tests/windows-expanded.json) · [Dedicated record](../tests/expanded-network.json) |
+| Experimental 3 coverage | The 43-mod Windows solo profile opened and reopened one disposable world. Startup checks leave survival progression, recipe behavior, performance under load and E3 multiplayer unverified. [Frontier results](frontier.md) |
+| Silent’s Gems ores | The E3 smoke runs reported 28 unread worldgen inputs and 11 unavailable placed features. Availability of its ores in survival remains unverified. |
+| Repurposed Structures mineshafts | Horizon skipped ten mineshaft start pools with out-of-range placement weights. The smoke test did not check other variants. |
+| Optional Harvest | This separate data and native trial has its own package set and evidence. [Harvest results](harvest-results.md) |
 | Exploration and combat | The compass menu opened, a stronghold was located and one sword swing hit two mobs. The combat result may also be explained by vanilla sweeping. Compass target persistence, stronghold exploration and Papillon combo and animation checks remain open. [Expansion results](expansion.md#what-we-tested) |
 | Missing transport recipes | Infinity Nexus Cables uses identical ingredients for gas and fluid cables at tiers 2 to 4. The pack excludes it. [Collision report](../database/rejected-cables.json) |
 | Miner interface | Four runtime sprites already existed at load. Verify the two miner menus before relying on them. |
-| Multiplayer scope | We tested local Windows clients over loopback. A public server, Linux gameplay, long sessions and lag under load remain unverified. |
+| Earlier multiplayer scope | Two local Windows clients finished a [one-hour stationary run](trial-results.md#one-hour-dedicated-test) on the 31-package server. Public servers, Linux gameplay, long active sessions and lag under load remain unverified. |
 | Optional native trial | Horizon skipped the Things texture atlas source `things:layers`. The glove equipped and granted Haste II. Other visuals and equipment effects remain unverified. [Trial results](trial-results.md) |
 | Field trial | Right-Click Crops and Mo’ Structures target 26.3. Their limited 26.4.1 checks passed. Wearable Lanterns requires an additional mod for dynamic light. [Results](trial-results.md#field-trial) |
 | Quest coverage | The in-game rewards are optional add-ons. Some tasks need manual checks, and later chapters depend on additional ports. [Quest guide](../progression/README.md) |
@@ -23,7 +26,7 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 - **Installation.** The native pack installer resolves packs through Horizon’s registry. The Java pack importer accepts different formats. Until listing, use the [instance installer](setup.md).
 - **Version matching.** Native packages declare a game version, Horizon source revision and mixin revision. Combining arbitrary releases can fail before play. A native mod runs with your account permissions. Review its source before granting trust.
-- **Settings.** Pack overrides allow selected game settings, resource packs and scoped mod storage. The installer seeds seven base config files and, in Experimental 2, one AutoPickup file. Existing files are preserved.
+- **Settings.** Pack overrides allow selected game settings, resource packs and scoped mod storage. The installer seeds the existing base defaults and an AutoPickup file for Experimental 2 and 3. Existing files are preserved.
 - **Port availability.** A withdrawal can make a previously available version unsuitable. Daily scans exclude withdrawn projects and revoked file hashes. Missing means no confirmed match in the sources scanned.
 
 [Launcher implementation](https://github.com/horizon-rust/horizon/blob/0342a42/launcher/src/browser/horizon/pack.rs) · [Archive rules](https://github.com/horizon-rust/horizon/blob/0342a42/crates/horizon-mod-package/src/modpack.rs)
@@ -47,4 +50,4 @@ The [preflight](../integrations/native/README.md) checks package hashes, declare
 
 Submit individual mod fixes to the relevant upstream port repository. [Upstream projects](port-choices.md#upstream-projects)
 
-[Windows evidence](../tests/windows.json) · [Dedicated restart](../tests/network.json) · [Release gates](../ROADMAP.md)
+[Experimental 3 Windows evidence](../tests/windows-frontier.json) · [Dedicated restart](../tests/network.json) · [Release gates](../ROADMAP.md)
