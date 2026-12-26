@@ -65,7 +65,51 @@ def solid_targets(material):
     ]
 
 
-def package_entries():
+ATM_VERSION = "0.1.1-atm8.8"
+ATM_ARCHIVE = f"{ID}-{ATM_VERSION}.hmod"
+
+
+def atm_placements(data):
+    settings = json.loads((ROOT / "database/atm-settings.json").read_bytes())
+    world = settings["packages"]["mekanism"]["atm_values"]["overrides/config/Mekanism/world.toml"]
+    features = data[f"data/{ID}/neoforge/biome_modifier/mekanism_ores.json"]["features"]
+    features.clear()
+    for material in VEINS:
+        group = world[material]
+        if not group["shouldGenerate"]:
+            continue
+        for band, vein in sorted(group.items()):
+            if band == "shouldGenerate" or not vein["shouldGenerate"]:
+                continue
+            key = f"{material}/{band}"
+            height = {"type": "minecraft:" + vein["shape"].lower()}
+            if vein["shape"] == "TRAPEZOID":
+                height["plateau"] = vein["plateau"]
+            elif vein["shape"] != "UNIFORM":
+                raise ValueError("unknown height distribution")
+            for source, target in (("minInclusive", "min_inclusive"), ("maxInclusive", "max_inclusive")):
+                anchor = vein[source]
+                if anchor["type"] not in ("ABSOLUTE", "ABOVE_BOTTOM", "BELOW_TOP"):
+                    raise ValueError("unknown vertical anchor")
+                height[target] = {anchor["type"].lower(): anchor["value"]}
+            features.append(feature_id(key))
+            data[f"data/{ID}/worldgen/feature/ore/{key}.json"] = {
+                "type": "minecraft:ore", "size": vein["maxVeinSize"],
+                "discard_chance_on_air_exposure": vein["discardChanceOnAirExposure"],
+                "targets": solid_targets(material),
+            }
+            data[f"data/{ID}/worldgen/placed_feature/ore/{key}.json"] = {
+                "feature": feature_id(key),
+                "placement": [
+                    {"type": "minecraft:count", "count": vein["perChunk"]},
+                    {"type": "minecraft:in_square"},
+                    {"type": "minecraft:height_range", "height": height},
+                    {"type": "minecraft:biome"},
+                ],
+            }
+
+
+def package_entries(atm=False):
     entries = {"horizon-mod.toml": MANIFEST.encode()}
     data = {
         f"assets/{ID}/items/silver_ingot.json": {
@@ -92,6 +136,8 @@ def package_entries():
             data[f"data/c/tags/{registry}/ores/{material}.json"] = {
                 "replace": False, "values": ore_ids(material),
             }
+        if atm:
+            continue
         data[f"data/{ID}/worldgen/feature/ore/{material}.json"] = {
             "type": "minecraft:ore",
             "size": vein.size,
@@ -111,6 +157,9 @@ def package_entries():
                 {"type": "minecraft:biome"},
             ],
         }
+    if atm:
+        atm_placements(data)
+        entries["horizon-mod.toml"] = MANIFEST.replace(f'version = "{VERSION}"', f'version = "{ATM_VERSION}"').encode()
     entries.update({
         name: (json.dumps(doc, indent=2, sort_keys=True) + "\n").encode()
         for name, doc in data.items()
@@ -141,10 +190,10 @@ def verify_materials(mekanism, miner):
             raise ValueError(f"unrecognized Mekanism output for {material}")
 
 
-def verify_profile(paths, pins):
+def verify_profile(paths, pins, atm=False):
     found = set()
     providers = {}
-    outputs = package_entries()
+    outputs = package_entries(atm)
     ore_states = {ore for material in VEINS for ore in ore_ids(material)}
     for path in sorted(set(paths)):
         with ZipFile(path) as archive:
@@ -178,10 +227,10 @@ def verify_profile(paths, pins):
         verify_materials(mekanism, miner)
 
 
-def build(path):
+def build(path, atm=False):
     path.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(path, "w") as archive:
-        for name, content in sorted(package_entries().items()):
+        for name, content in sorted(package_entries(atm).items()):
             info = ZipInfo(name)
             info.create_system = 0
             archive.writestr(info, content, compress_type=ZIP_DEFLATED, compresslevel=9)
@@ -198,15 +247,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("artifact_dirs", nargs="+", type=Path, metavar="ARTIFACT_DIR",
                         help="flat directories containing the native and WASM locked profile")
-    parser.add_argument("--output", type=Path, default=ADDON / "build" / ARCHIVE)
+    parser.add_argument("--atm-ores", action="store_true", help="Use the ten ATM10 8.8 ore bands")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    args.output = args.output or ADDON / "build" / (ATM_ARCHIVE if args.atm_ores else ARCHIVE)
+    if args.atm_ores and args.output.resolve() == (ADDON / "build" / ARCHIVE).resolve():
+        parser.error("keep the locked Materials package intact")
     try:
         pins = {}
         for name in ("pack.lock.json", "native.lock.json"):
             pins.update(json.loads((ROOT / "pack" / name).read_bytes()))
         inputs = {path.resolve() for folder in args.artifact_dirs for path in folder.glob("*.hmod")}
-        verify_profile(inputs, pins)
-        print(f"{build(args.output)}  {args.output.name}")
+        verify_profile(inputs, pins, args.atm_ores)
+        print(f"{build(args.output, args.atm_ores)}  {args.output.name}")
     except (OSError, ValueError, KeyError, BadZipFile) as exc:
         parser.error(str(exc))
 

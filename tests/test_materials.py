@@ -81,5 +81,39 @@ class MaterialsTests(unittest.TestCase):
                 builder.verify_profile([path], pins)
 
 
+    def test_survey_filters_non_palette_names(self):
+        import runpy
+        names = runpy.run_path(str(MATERIALS / "survey.py"))["names"]
+        ore = b"mekanism:tin_ore"
+        palette = b"\x09\x00\x07palette\x08\x00\x00\x00\x01" + len(ore).to_bytes(2, "big") + ore
+        self.assertEqual({"mekanism:tin_ore"}, names(b"mekanism:lead_ore" + palette * 2))
+        with self.assertRaises(ValueError):
+            names(palette[:-1])
+
+    def test_atm_bands(self):
+        files = builder.package_entries(atm=True)
+        prefix = "data/infinity_materials/"
+        self.assertIn(builder.ATM_VERSION.encode(), files["horizon-mod.toml"])
+        ids = json.loads(files[prefix + "neoforge/biome_modifier/mekanism_ores.json"])["features"]
+        self.assertEqual(10, len(set(ids)))
+        self.assertEqual(20, sum("/worldgen/" in path for path in files))
+        attempts = {}
+        for name in ids:
+            path = name.split(":")[1] + ".json"
+            ore = path.split("/")[1]
+            placed = json.loads(files[prefix + "worldgen/placed_feature/" + path])
+            config = json.loads(files[prefix + "worldgen/feature/" + path])
+            self.assertEqual(name, placed["feature"])
+            self.assertEqual(builder.solid_targets(ore), config["targets"])
+            attempts[ore] = attempts.get(ore, 0) + placed["placement"][0]["count"]
+            if name.endswith("osmium/upper"):
+                self.assertEqual({"type": "minecraft:trapezoid", "min_inclusive": {"absolute": 72},
+                                  "max_inclusive": {"below_top": -24}, "plateau": 8},
+                                 placed["placement"][2]["height"])
+            if name.endswith("uranium/buried"):
+                self.assertEqual(0.75, config["discard_chance_on_air_exposure"])
+        self.assertEqual({"fluorite": 8, "lead": 8, "osmium": 79, "tin": 26, "uranium": 11}, attempts)
+
+
 if __name__ == "__main__":
     unittest.main()

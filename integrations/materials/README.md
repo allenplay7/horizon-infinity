@@ -26,6 +26,28 @@ The package uses forms accepted by the pinned worldgen decoder. Archive and prof
 
 The separate [Occultism Dust Smelting add-on](occultism-dust-smelting/README.md) supplies three furnace recipes for the optional Occultism trial. It has its own package ID and dependency.
 
+## ATM10 ore settings
+
+For a fresh experimental world, build the alternative Materials package with the same 18 inputs as the original. Use Python 3.11 or newer.
+
+```sh
+python integrations/materials/build-materials.py native-artifacts wasm-artifacts --atm-ores
+```
+
+Use only one Materials archive per profile. In a stopped disposable profile, move the original outside the mods directory and put `infinity_materials-0.1.1-atm8.8.hmod` in its place on both sides. This experimental variant has a different checksum and is outside the standard installer lock. The original release stays unchanged.
+
+The [8.8 settings snapshot](../../database/atm-settings.json) supplies ten bands for five ores. These use the original vein sizes, height anchors, distribution shapes, plateaus and air discard probabilities. The per-chunk attempts sum to 8 for fluorite, 8 for lead, 79 for osmium, 26 for tin and 11 for uranium. Upper osmium alone makes 65 attempts. Many can fall in empty space. Actual yields depend on the terrain and generator. Salt remains unavailable.
+
+### Terrain check
+
+On Nightly `0342a42`, a fresh disposable dedicated world with the 25-project native build and the alternative archive loaded successfully. The [survey of 144 saved chunks](../../tests/atm-ore-survey.json) found both stone and deepslate entries for all five ores. The survey counts chunks containing each name in string palettes. It skips compound palettes and does not measure block counts or establish equal yields. This new world had no repair ZIPs, so the six Powah loot errors returned alongside the known Lootr, sprite and VastStar errors. The original Harvest world retained its fixes.
+
+To repeat the check on a stopped server with inline zlib region files, run the following command from the project root.
+
+```sh
+python integrations/materials/survey.py WORLD/dimensions/minecraft/overworld/region
+```
+
 ## Rebuild
 
 Run from the project root with Python 3.11 or later, passing the directories containing the exact 18 artifacts from both lockfiles.
