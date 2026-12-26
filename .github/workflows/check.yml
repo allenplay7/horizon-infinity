@@ -22,6 +22,7 @@ jobs:
         run: |
           python tools/discover-ports.py
           python tools/watch.py
+          python tools/check-updates.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: |

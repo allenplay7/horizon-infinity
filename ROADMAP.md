@@ -8,7 +8,7 @@
 
 ## Foundation blockers
 
-- Foundry 0.3.4 and Lootr 0.4.7 target 26.3 and separate builds. Choose a single Iron Furnaces provider. Never combine the two ID sets.
+- Foundry 0.3.4 and Lootr 0.4.7 target 26.3 and separate builds. The public registry pins lag the [Foundry dev.17](https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17) and [Lootr](https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.7%2Bhz.0342a42) 0342a42 previews. Test their native sources separately. Choose a single Iron Furnaces provider. Never combine the two ID sets.
 - Mekanism Horizon 0.6.0 targets 4d72ee1. Validate a matching native runtime and addon pair before promotion.
 - Infinity Nexus Cables 1.0.1 duplicates fluid and gas crafting inputs at tiers 2–4. Require unique gas inputs and rerun the scanner before admission.
 - Verify AE2 storage and automation from survival resources. Confirm energy transfer to miners. Check JEI visibility and recipe transfer. Exercise upgrades only on copies.

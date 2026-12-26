@@ -20,6 +20,10 @@ class Safety(unittest.TestCase):
         self.assertIn('powered=true',record['drive']['state'])
         self.assertIn('ae2:item_storage_cell_1k',record['cell'])
         self.assertIn('minecraft:iron_ingot',record['chest'])
+    def test_sha256_file(self):
+        pack=next((root/'dist').glob('*.hpack'))
+        expected=hashlib.sha256(pack.read_bytes()).hexdigest()+'  '+pack.name+'\n'
+        self.assertEqual((root/'dist'/(pack.name+'.sha256')).read_bytes(),expected.encode())
     def test_link(self):
         with self.assertRaises(ValueError):resolve({'x':{'wasm':{'linked':{'lib':'bad'}}},'lib':{'wasm':{'sha512':'good'}}})
     def test_identity(self):

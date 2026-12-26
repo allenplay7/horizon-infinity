@@ -23,6 +23,7 @@ The separate [content mod](mods/infinity-core) adds the Resonance Relay and Infi
 ```sh
 python tools/discover-ports.py
 python tools/watch.py
+python tools/check-updates.py
 python tools/build-pack.py
 python tools/core.py
 python -m unittest discover -s tests -v
@@ -33,7 +34,7 @@ The first two commands refresh metadata. Skip them for the committed snapshot. U
 
 The [official release](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859) supplies the file IDs. CFWidget supplies file discovery and project titles. The [Horizon CSV](https://github.com/horizon-rust/horizon/blob/HEAD/docs/modpacks/atm10-mods.csv) provides historical Java ID hints. Registry entries come from the [live index](https://horizon-rust.github.io/horizon-mods/index.json). Exact normalized names and curated alternatives are leads. Missing means no match in this scan. A project can map to several ports and one port may cover more than one project.
 
-At 05:24 UTC daily, GitHub Actions refreshes data, queries GitHub and GitLab, checks published releases for selected sources, rebuilds existing pins and proposes changes. Search results are unreviewed and bounded to one page per host. Inspect candidate licensing and SDK support before adding any new pin. The Windows workflow requires a trusted Flowberry runner and manual dispatch from main. No automatic stable promotion.
+At 05:24 UTC daily, GitHub Actions refreshes data, queries GitHub and GitLab, checks published releases for selected sources, rebuilds existing pins, tries each changed pin in isolation and proposes changes. Search results are unreviewed and bounded to one page per host. Inspect candidate licensing and SDK support before adding any new pin. The Windows workflow requires a trusted Flowberry runner and manual dispatch from main. No automatic stable promotion.
 
 ## Evidence and limits
 
@@ -42,3 +43,4 @@ At 05:24 UTC daily, GitHub Actions refreshes data, queries GitHub and GitLab, ch
 The scanner compares resource IDs, exact recipe signatures, declared dependencies, linked Wasm hashes and known duplicate providers. It cannot infer every runtime registration, tag overlap, GUI binding, exploit or energy mismatch. AE2 has partial evidence. No mod has full parity certification. Console fixtures verified a powered network, hopper smelting and restart persistence. Survival acquisition, mining power interoperability, automated ME transfers, remote multiplayer, migrations and endurance remain open. The miner logged four duplicate runtime GUI sprite warnings.
 
 Independent community project. Third-party names and metadata belong to their owners.
+

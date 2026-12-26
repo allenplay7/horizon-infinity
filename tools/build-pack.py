@@ -95,6 +95,6 @@ def build():
         z.writestr(info,manifest)
     with zipfile.ZipFile(out) as z:
         check(z.testzip()==None and len(tomllib.loads(z.read('horizon-modpack.toml').decode())['mods'])==len(pins),'invalid archive')
-    (dist/(out.name+'.sha256')).write_text(digest(out.read_bytes())+'  '+out.name+'\n')
+    (dist/(out.name+'.sha256')).write_text(digest(out.read_bytes())+'  '+out.name+'\n',newline='\n')
     print(len(pins),'verified packages,',len(ids),'resource IDs,',len(inputs),'recipe signatures',digest(out.read_bytes()))
 if __name__=='__main__':build()
