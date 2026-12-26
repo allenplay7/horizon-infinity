@@ -1,0 +1,38 @@
+{
+  "infinity_core": {
+    "file": "infinity_core-0.1.0.hmod",
+    "kind": "content",
+    "sha256": "4d649eba99eb5d3a62c9f5ebcb9844892bacd41552a5eaacc47f67a7fdb4105d",
+    "version": "0.1.0"
+  },
+  "infinity_expedition": {
+    "file": "infinity_expedition-0.1.0.hmod",
+    "kind": "content",
+    "sha256": "00697f6bada3bd4e5893d43c210e5ccddb362a462fd69c1ff1b1ef6495fd9b8e",
+    "version": "0.1.0"
+  },
+  "infinity_expedition_core": {
+    "file": "infinity_expedition_core-0.1.0.hmod",
+    "kind": "content",
+    "sha256": "19a15a6eca24a907a096ed1f019ffc6bc938bba08c2f22112874a9936f7e8482",
+    "version": "0.1.0"
+  },
+  "infinity_expedition_frontier": {
+    "file": "infinity_expedition_frontier-0.1.0.hmod",
+    "kind": "content",
+    "sha256": "9d31fa11eee9d5c4e143c57893807f21c81fe8b808254f63512cc9f181f53e4f",
+    "version": "0.1.0"
+  },
+  "infinity_expedition_mechanical": {
+    "file": "infinity_expedition_mechanical-0.1.0.hmod",
+    "kind": "content",
+    "sha256": "2733ca14c2c7ee0ee20cba43ea6dc5c0d13a8fec1fdb68919f7e929f49c33982",
+    "version": "0.1.0"
+  },
+  "infinity_materials": {
+    "file": "infinity_materials-0.1.0.hmod",
+    "kind": "content",
+    "sha256": "09778ebd17180093ac9eee547c96d1b84f71c7698b5898a7638454e22a274e63",
+    "version": "0.1.0"
+  }
+}

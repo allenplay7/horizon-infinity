@@ -31,7 +31,7 @@ jobs:
           python tools/quests.py --check
           python tools/install-native.py .cache/review --stage-only
           python tools/install-native.py .cache/server-review --stage-only --side server --native-archives .cache/review/native-archives
-          python tools/audit-native.py .cache/review/native-archives .cache/review/horizon-mods --pins pack/native.lock.json --pins pack/pack.lock.json --source-dir .cache/review/native-source --output .cache/audit.json
+          python tools/audit-native.py .cache/review/native-archives .cache/review/horizon-mods --pins pack/native.lock.json --pins pack/pack.lock.json --pins pack/content.lock.json --source-dir .cache/review/native-source --output .cache/audit.json
           python tools/generate-lists.py
           python -m unittest discover -s tests -v
           python tools/generate-dashboard.py

@@ -188,7 +188,7 @@ def inspect(path, source_root, target):
             raise ValueError("invalid namespaces")
         if "native" in manifest and "wasm" in manifest:
             raise ValueError("mixed native and WASM manifest")
-        runtime = "native" if "native" in manifest else "wasm"
+        runtime = "native" if "native" in manifest else "wasm" if "wasm" in manifest else "content"
         pins = manifest.get(runtime, {})
         namespaces = sorted({mod_id, *supplied_namespaces})
         cargo = {}
@@ -241,7 +241,7 @@ def inspect(path, source_root, target):
                 report["extracted_source_verified"] = not changed
                 if changed:
                     findings.append(("error", "source-mismatch", f"{len(changed)} archive members differ"))
-        else:
+        elif runtime == "wasm":
             binary = archive.read("mod.wasm")
             report["wasm"] = {
                 "sha512": hashlib.sha512(binary).hexdigest(),
@@ -254,6 +254,9 @@ def inspect(path, source_root, target):
                 findings.append(("error", "wasm-digest-mismatch", "embedded WASM hash differs"))
             if not binary.startswith(b"\x00asm\x01\x00\x00\x00"):
                 findings.append(("error", "wasm-header", "invalid WASM v1 header"))
+        elif ("jar" in manifest or "mod.wasm" in members or "Cargo.toml" in members
+              or not any(name.startswith(("data/", "assets/")) for name in members)):
+            raise ValueError("invalid content-only package")
         counts = Counter()
         for name in members:
             parts = PurePosixPath(name).parts
