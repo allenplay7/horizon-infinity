@@ -1168,17 +1168,6 @@
   },
   {
     "java": [
-      "explorify"
-    ],
-    "name": "Explorify – Dungeons & Structures",
-    "note": "",
-    "ports": [],
-    "projectID": 698309,
-    "slug": "explorify",
-    "status": "Missing"
-  },
-  {
-    "java": [
       "extendedae"
     ],
     "name": "ExtendedAE",
@@ -2287,17 +2276,6 @@
   },
   {
     "java": [
-      "nullscape"
-    ],
-    "name": "Nullscape",
-    "note": "",
-    "ports": [],
-    "projectID": 570354,
-    "slug": "nullscape",
-    "status": "Missing"
-  },
-  {
-    "java": [
       "observable"
     ],
     "name": "Observable",
@@ -2931,28 +2909,6 @@
     "ports": [],
     "projectID": 746215,
     "slug": "starbunclemania",
-    "status": "Missing"
-  },
-  {
-    "java": [
-      "structory"
-    ],
-    "name": "Structory",
-    "note": "",
-    "ports": [],
-    "projectID": 636540,
-    "slug": "structory",
-    "status": "Missing"
-  },
-  {
-    "java": [
-      "structory_towers"
-    ],
-    "name": "Structory: Towers",
-    "note": "",
-    "ports": [],
-    "projectID": 783522,
-    "slug": "structory-towers",
     "status": "Missing"
   },
   {

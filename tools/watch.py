@@ -54,8 +54,12 @@ def github_repo(url):
 
 def load_pins(root):
     pins = {}
-    for profile, filename, key in LOCKS:
-        data = json.loads((root / "pack" / filename).read_bytes())
+    inputs = [(profile, root / "pack" / name, key) for profile, name, key in LOCKS]
+    catalog = root / "database/content-catalog.json"
+    if catalog.exists():
+        inputs.append(("content", catalog, "packages"))
+    for profile, file, key in inputs:
+        data = json.loads(file.read_bytes())
         for mod_id, pin in (data if key is None else data[key]).items():
             artifact = (mod_id, pin["version"], pin["sha256"])
             record = pins.setdefault(artifact, {"id": mod_id, "profiles": []})
@@ -140,6 +144,32 @@ def native_release_report(pin, rows, status):
     return report
 
 
+def world_releases(root, fetch):
+    lock = root / "pack/world-packs.json"
+    result = {}
+    if not lock.is_file():
+        return result
+    for name, pin in json.loads(lock.read_bytes()).items():
+        if not re.fullmatch(r"[a-zA-Z0-9]+", pin["id"]):
+            raise ValueError("Invalid Modrinth project ID")
+        rows = fetch(f"https://api.modrinth.com/v2/project/{pin['id']}/version?loaders=%5B%22datapack%22%5D")
+        record = {"pin": pin["version_id"], "status": "unavailable"}
+        result[name] = record
+        if not isinstance(rows, list):
+            continue
+        current = next((row for row in rows if row.get("id") == pin["version_id"]), None)
+        if not current:
+            record["status"] = "missing_version"
+        elif not any(f.get("hashes", {}).get("sha512") == pin["sha512"] for f in current["files"]):
+            record["status"] = "changed_archive"
+        else:
+            record["status"] = "checked"
+            record["newer_exact_targets"] = sorted(
+                row["id"] for row in rows if row["date_published"] > current["date_published"]
+                and "26.4.1" in row["game_versions"] and row["project_id"] == pin["id"])
+    return result
+
+
 def collect(root=ROOT, fetch=None):
     fetch = fetch or get
     ports = json.loads((root / "database/horizon-ports.json").read_bytes())
@@ -183,6 +213,7 @@ def collect(root=ROOT, fetch=None):
         if not matches:
             report["updates"][mod_id] = latest
 
+    report["world_packs"] = world_releases(root, fetch)
     github = fetch(GITHUB_SEARCH)
     gitlab = fetch(GITLAB_SEARCH)
     report["github"] = (

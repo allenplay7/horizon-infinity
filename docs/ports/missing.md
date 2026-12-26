@@ -1,11 +1,11 @@
 # Mods to port
 
-**308 of 498 ATM10 projects** have no Horizon match in the current snapshot.
+**304 of 498 ATM10 projects** have no Horizon match in the current snapshot.
 Inventory from the [ATM10 8.8 manifest](<https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859>). See [available ports and candidates](available.md) for existing matches and alternatives.
 
 The open list excludes **3 withdrawn** and **3 unnecessary** projects, listed below.
 
-## Mods with no match (303)
+## Mods with no match (299)
 
 [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z)
 
@@ -129,7 +129,6 @@ The open list excludes **3 withdrawn** and **3 unnecessary** projects, listed be
 - [Everything is Copper](<https://www.curseforge.com/minecraft/mc-mods/everythingcopper>)
 - [Expanded AE](<https://www.curseforge.com/minecraft/mc-mods/expanded-ae>)
 - [ExperienceLib](<https://www.curseforge.com/minecraft/mc-mods/experiencelib>)
-- [Explorify – Dungeons & Structures](<https://www.curseforge.com/minecraft/mc-mods/explorify>)
 - [ExtendedAE](<https://www.curseforge.com/minecraft/mc-mods/ex-pattern-provider>)
 - [ExtraStorage](<https://www.curseforge.com/minecraft/mc-mods/extrastorage>)
 
@@ -257,7 +256,6 @@ The open list excludes **3 withdrawn** and **3 unnecessary** projects, listed be
 - [NetherPortalFix](<https://www.curseforge.com/minecraft/mc-mods/netherportalfix>)
 - [No Villager Death Messages](<https://www.curseforge.com/minecraft/mc-mods/no-villager-death-messages>)
 - [Not Enough Glyphs](<https://www.curseforge.com/minecraft/mc-mods/not-enough-glyphs>)
-- [Nullscape](<https://www.curseforge.com/minecraft/mc-mods/nullscape>)
 
 ### O
 
@@ -332,8 +330,6 @@ The open list excludes **3 withdrawn** and **3 unnecessary** projects, listed be
 - [Soulplied Energistics](<https://www.curseforge.com/minecraft/mc-mods/soulplied-energistics>)
 - [spark](<https://www.curseforge.com/minecraft/mc-mods/spark>)
 - [StarbuncleMania](<https://www.curseforge.com/minecraft/mc-mods/starbunclemania>)
-- [Structory](<https://www.curseforge.com/minecraft/mc-mods/structory>)
-- [Structory: Towers](<https://www.curseforge.com/minecraft/mc-mods/structory-towers>)
 - [StructureOverlapless](<https://www.curseforge.com/minecraft/mc-mods/structureoverlapless>)
 - [Structurize](<https://www.curseforge.com/minecraft/mc-mods/structurize>)
 - [Stylecolonies](<https://www.curseforge.com/minecraft/mc-mods/stylecolonies>)

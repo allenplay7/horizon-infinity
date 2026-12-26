@@ -1,0 +1,156 @@
+{
+  "explorify": {
+    "atm10_slug": "explorify",
+    "format": {
+      "max_format": 512,
+      "min_format": 15,
+      "pack_format": 15,
+      "supported_formats": [
+        15,
+        512
+      ],
+      "version": "1.6.6"
+    },
+    "game_versions": [
+      "26.3",
+      "26.2",
+      "26.1.2",
+      "26.1.1",
+      "26.1",
+      "1.21.11",
+      "1.21.10",
+      "1.21.9",
+      "1.21.8",
+      "1.21.7",
+      "1.21.6",
+      "1.21.5",
+      "1.21.4",
+      "1.21.3",
+      "1.21.2",
+      "1.21.1",
+      "1.21",
+      "1.20.6",
+      "1.20.5",
+      "1.20.4",
+      "1.20.3",
+      "1.20.2",
+      "1.20.1",
+      "1.20"
+    ],
+    "id": "HSfsxuTo",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "name": "Explorify",
+    "sha256": "cb0843ae978063a7778fd4e1c2df34979e651c950ef81c1a239aa51f387c8bde",
+    "sha512": "969400f73b37dd9739c7b0b160c69c44a57e0ab1034abb3a00bb29a0802100131a10bac742faf3cb1c464b69baf89ad43f8d587b1d4b0fbe4a1cda2b52da2666",
+    "size": 808219,
+    "source": "https://modrinth.com/datapack/explorify/version/aQ2oh7MS",
+    "target": "format-only",
+    "url": "https://cdn.modrinth.com/data/HSfsxuTo/versions/aQ2oh7MS/Explorify%20v1.6.6.dp.zip",
+    "version": "v1.6.6",
+    "version_id": "aQ2oh7MS"
+  },
+  "nullscape": {
+    "atm10_slug": "nullscape",
+    "format": {
+      "id": "nullscape",
+      "max_format": 129,
+      "min_format": 129
+    },
+    "game_versions": [
+      "26.4",
+      "26.4.1"
+    ],
+    "id": "LPjGiSO4",
+    "license": "LicenseRef-Stardust-Labs-License",
+    "name": "Nullscape",
+    "sha256": "2b47a5abc5d662ca18129ff257dc8f7fa9bbd765af825925064d304bda185b0f",
+    "sha512": "dbd01225f0e5a9430bff4ca9b3271a5cf6a5b6282c8fa68e4888c7cfe003eda1b5fbab2efe3819c3ccbf57d3a590c06b229ac28ed7c2b0cc609255b92a8616c0",
+    "size": 256276,
+    "source": "https://modrinth.com/datapack/nullscape/version/kH65SjXk",
+    "target": "exact",
+    "url": "https://cdn.modrinth.com/data/LPjGiSO4/versions/kH65SjXk/Nullscape_v2.0.1%2B26.4.zip",
+    "version": "2.0.1+26.4",
+    "version_id": "kH65SjXk"
+  },
+  "structory": {
+    "atm10_slug": "structory",
+    "format": {
+      "id": "structory",
+      "max_format": [
+        129,
+        0
+      ],
+      "min_format": [
+        129,
+        0
+      ]
+    },
+    "game_versions": [
+      "26.4",
+      "26.4.1"
+    ],
+    "id": "aKCwCJlY",
+    "license": "LicenseRef-Stardust-Labs-License",
+    "name": "Structory",
+    "sha256": "7a1b135c9a35a64fd42f1669b260adc63dd45a2f1dc6fda5d05cd3dede1e36a8",
+    "sha512": "b7f17abb4e3d7c2f4b559406df4d6b7bbea5cb4611953009ea8501f266262590a19cac89142edf588de0da7a71c8cd89f17fb91e410c19b41a4a734f6dc723e7",
+    "size": 1258930,
+    "source": "https://modrinth.com/datapack/structory/version/8LQhE2PU",
+    "target": "exact",
+    "url": "https://cdn.modrinth.com/data/aKCwCJlY/versions/8LQhE2PU/Structory_v1.3.18%2B26.4.zip",
+    "version": "1.3.18+26.4",
+    "version_id": "8LQhE2PU"
+  },
+  "structory-towers": {
+    "atm10_slug": "structory-towers",
+    "format": {
+      "id": "structory_towers",
+      "max_format": [
+        129,
+        0
+      ],
+      "min_format": [
+        129,
+        0
+      ]
+    },
+    "game_versions": [
+      "26.4",
+      "26.4.1"
+    ],
+    "id": "j3FONRYr",
+    "license": "LicenseRef-Stardust-Labs-License",
+    "name": "Structory: Towers",
+    "sha256": "685e8a570b25ffefb57bb7a8878349a6651aa7dd8714d70054b045a671ddba93",
+    "sha512": "fd218bf542db7fd78e635aa04854aef68192a2653d817f08b4585c42bfcf537b4d89d192d90e7ace0a3cd0647c869da8ea676a894701efdcbf4b0095a613c2f4",
+    "size": 484092,
+    "source": "https://modrinth.com/datapack/structory-towers/version/ZlHUPsT8",
+    "target": "exact",
+    "url": "https://cdn.modrinth.com/data/j3FONRYr/versions/ZlHUPsT8/Structory_Towers_v1.0.20%2B26.4.zip",
+    "version": "1.0.20+26.4",
+    "version_id": "ZlHUPsT8"
+  },
+  "towns-and-towers": {
+    "atm10_slug": "towns-and-towers",
+    "format": {
+      "max_format": 1000,
+      "min_format": 88,
+      "pack_format": 88
+    },
+    "game_versions": [
+      "26.3",
+      "26.4"
+    ],
+    "id": "DjLobEOy",
+    "license": "CC-BY-NC-SA-4.0",
+    "name": "Towns and Towers",
+    "sha256": "84d50197a60bd3c286eba7f15c753d85a3fea57794a4b7eb4005578092079088",
+    "sha512": "49d52b3dc11439d87c6b01b0cbaed9b9f15a27c1db709d66970892eeb558fbc64bc7ff160199e361a936a6f1479c438faf94576d9723c0e2eed35fca85d6896b",
+    "size": 3234380,
+    "source": "https://modrinth.com/datapack/towns-and-towers/version/pQmAWlaS",
+    "target": "format-only",
+    "url": "https://cdn.modrinth.com/data/DjLobEOy/versions/pQmAWlaS/t_and_t-datapack-26.3.zip",
+    "version": "26.3-datapack",
+    "version_id": "pQmAWlaS"
+  }
+}

@@ -1824,11 +1824,13 @@
       "explorify"
     ],
     "name": "Explorify – Dungeons & Structures",
-    "note": "",
-    "ports": [],
+    "note": "Optional world data pack. Check terrain generation in a fresh world.",
+    "ports": [
+      "datapack:explorify"
+    ],
     "projectID": 698309,
     "slug": "explorify",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -3876,11 +3878,13 @@
       "nullscape"
     ],
     "name": "Nullscape",
-    "note": "",
-    "ports": [],
+    "note": "Optional world data pack. Check terrain generation in a fresh world.",
+    "ports": [
+      "datapack:nullscape"
+    ],
     "projectID": 570354,
     "slug": "nullscape",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -5005,22 +5009,26 @@
       "structory"
     ],
     "name": "Structory",
-    "note": "",
-    "ports": [],
+    "note": "Optional world data pack. Check terrain generation in a fresh world.",
+    "ports": [
+      "datapack:structory"
+    ],
     "projectID": 636540,
     "slug": "structory",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
       "structory_towers"
     ],
     "name": "Structory: Towers",
-    "note": "",
-    "ports": [],
+    "note": "Optional world data pack. Check terrain generation in a fresh world.",
+    "ports": [
+      "datapack:structory-towers"
+    ],
     "projectID": 783522,
     "slug": "structory-towers",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [],
@@ -5294,8 +5302,9 @@
       "t_and_t"
     ],
     "name": "Towns and Towers",
-    "note": "",
+    "note": "Optional world data pack. Check terrain generation in a fresh world.",
     "ports": [
+      "datapack:towns-and-towers",
       "towns_and_towers_horizon"
     ],
     "projectID": 626761,

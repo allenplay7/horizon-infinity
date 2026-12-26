@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+from public_release import world_candidates, harvest_packages, select
+
 ROOT = Path(__file__).resolve().parents[1]
 DESTINATION = ROOT / "docs" / "ports"
 GAME = "26.4.1"
@@ -63,10 +65,14 @@ def mod_link(row):
 
 
 def candidate_link(mod_id, registry, base, native, *, alternative=False):
+    if mod_id.startswith("datapack:"):
+        pack = registry[mod_id]
+        v = pack["versions"][0]
+        return link(pack["name"] + " " + v["version"], pack["source"]) + f" (world data pack, {v['game']})"
     annotations = []
     if mod_id in base:
         version = base[mod_id]
-        annotations.append("base pin")
+        annotations.append("registry edition pin")
     elif mod_id in native:
         version = native[mod_id]
         annotations.append("native trial" if version.get("kind")=="native" else "native preview")
@@ -113,7 +119,8 @@ def alphabetical(rows, heading, format_rows):
     return lines
 
 
-def make_lists(groups, original, registry, base, native):
+def make_lists(groups, original, registry, release, native):
+    base = release["pins"]
     counts = Counter({category: len(rows) for category, rows in groups.items()})
     total = sum(counts.values())
     known = counts["partial"] + counts["candidate"] + counts["alternative"]
@@ -146,7 +153,7 @@ def make_lists(groups, original, registry, base, native):
         f"- **{counts['candidate']} candidate matches**. These need gameplay tests.",
         f"- **{counts['alternative']} alternative-only matches**. These projects still lack a tracked direct port.",
         "",
-        "Candidate links show a version and its declared game target. Base pins are in Experimental 2. "
+        f"Candidate links show the declared game target. Registry edition pins are in {release['name']}. "
         "Native previews require the separate opt-in profile and a matching Horizon build. Other listings are unverified in this pack.",
         "",
         "## Partially tested",
@@ -202,12 +209,13 @@ def make_lists(groups, original, registry, base, native):
     return {"available.md": "\n".join(available), "missing.md": "\n".join(missing)}, counts
 
 
-def pack_contents(registry, base, native):
-    sides = load("database/dependencies.json") | load("pack/expansion.lock.json")["mods"]
+def pack_contents(registry, release, native):
+    base, sides = release["pins"], release["sides"]
+    visibility = "The opt-in preview" if release["preview"] else "The public download"
     lines = ["# What’s installed", "",
-             "[Install on Windows](../setup.md) · [All ATM10 matches](available.md) · [Missing ports](missing.md)", "",
-             "## Experimental 2", "",
-             f"The public download pins {len(base)} registry packages. Single-player uses all of them. "
+             "[Data packages](../content.md) · [Install on Windows](../setup.md) · [All ATM10 matches](available.md) · [Missing ports](missing.md)", "",
+             f"## {release['name']}", "",
+             f"{visibility} pins {len(base)} registry packages for Minecraft {release['game']}. "
              "A dedicated server uses the shared and server rows. AutoPickup is optional for guests.", "",
              "| Package | Version | Where it runs |", "| --- | --- | --- |"]
     for key, pin in sorted(base.items(), key=lambda pair: registry[pair[0]]["name"].lower()):
@@ -224,7 +232,19 @@ def pack_contents(registry, base, native):
                 lines.append(f"| {link(key, pin['release'])} | {pin['version']} |")
     lines.extend(["", "## Optional field trial", "", "[Gameplay results](../trial-results.md#field-trial) · [Checksums](../../pack/field-trial.json)", ""])
     for key,pin in load("pack/field-trial.json").items():
-        lines.append(f"- {link(key,pin['source'])} {pin['version']} (targets {pin['game']})")
+        usage = " · also in this registry edition" if key in base else ""
+        lines.append(f"- {link(key,pin['source'])} {pin['version']} (targets {pin['game']}){usage}")
+    lines.extend([
+        "", "## Optional Harvest trial", "",
+        "[Setup and trial status](../harvest.md) · [Versions and checksums](../../pack/harvest.json)", "",
+        "Harvest is a separate experimental profile. Its packages are excluded from the registry edition count.",
+        "", "| Package | Version | Payload | Where it runs |", "| --- | --- | --- | --- |",
+    ])
+    for key, pin in sorted(harvest_packages().items()):
+        title = registry.get(key, {}).get("name") or key
+        kind = {"native": "Native", "data": "Data", "wasm": "WASM", "content": "Pack content"}[pin["kind"]]
+        side = {"both": "Shared", "client": "Client", "server": "Server"}[pin["side"]]
+        lines.append(f"| {link(title, pin['source'])} | {pin['version']} | {kind} | {side} |")
     lines.extend(["","## Original content", "",
                   "The optional native preview also loads six data packages. [Quest guide](../../progression/README.md) · [Exact hashes](../../pack/content.lock.json)", ""])
     lines.extend(f"- {pin['file']}" for pin in load("pack/content.lock.json").values())
@@ -234,11 +254,17 @@ def pack_contents(registry, base, native):
 def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("--check", action="store_true", help="Fail if either checked-in list is stale")
+    args.add_argument("--edition", help="Select a registry edition for preview")
+    args.add_argument("--output-dir", type=Path, default=DESTINATION)
     options = args.parse_args()
+    release = select(options.edition)
+    if release["preview"] and options.output_dir.resolve() == DESTINATION.resolve():
+        args.error("An inactive edition requires a separate --output-dir")
+
     compatibility = load("database/compatibility.json")
     original = load("database/atm10-original.json")
-    registry = load("database/horizon-ports.json")
-    base = load("pack/pack.lock.json") | load("pack/expansion.lock.json")["mods"]
+    registry = load("database/horizon-ports.json") | world_candidates()
+    base = release["pins"]
     native = load("pack/native.lock.json")
     native.update({k:v for k,v in load("pack/next-trials.json")["candidates"].items() if v["kind"]=="native"})
 
@@ -255,27 +281,16 @@ def main():
             raise ValueError(f"Unknown port IDs on {row['name']}: {', '.join(sorted(unknown))}")
         groups[categorized(row)].append({**row, "url": original_projects[row["projectID"]]["url"]})
 
-    rendered, counts = make_lists(groups, original, registry, base, native)
-    rendered["included.md"] = pack_contents(registry, base, native)
+    rendered, counts = make_lists(groups, original, registry, release, native)
+    rendered["included.md"] = pack_contents(registry, release, native)
     if not options.check:
-        DESTINATION.mkdir(parents=True, exist_ok=True)
-    readme = ROOT / 'README.md'
-    known = counts['partial'] + counts['candidate'] + counts['alternative']
-    summary = (f"The [ATM10 {original['version']} inventory](docs/ports/available.md) covers {len(compatibility)} projects. "
-               f"We found {known} possible matches. Of the remaining entries, {counts['missing']} lack a match, "
-               f"{counts['withdrawn']} were withdrawn and {counts['unnecessary']} are Java-specific.")
-    current=readme.read_text('utf8')
-    revised,n=re.subn(r'^The \[ATM10 .*? inventory\].*$',lambda _:summary,current,flags=re.M)
-    if n!=1:raise ValueError('README inventory summary not found')
-    if revised!=current:
-        if options.check:args.exit(1,'Inventory summary is stale. Run python tools/generate-lists.py')
-        readme.write_text(revised,encoding='utf8',newline='\n')
+        options.output_dir.mkdir(parents=True, exist_ok=True)
     for filename, body in rendered.items():
-        path = DESTINATION / filename
+        path = options.output_dir / filename
         content = body.encode()
         if options.check:
             if not path.is_file() or path.read_bytes() != content:
-                args.exit(1, f"{path.relative_to(ROOT)} is stale. Run python tools/generate-lists.py.\n")
+                args.exit(1, f"{path} is stale. Run python tools/generate-lists.py.\n")
         else:
             path.write_bytes(content)
     print(sum(counts.values()), "projects:", ", ".join(f"{n} {category}" for category, n in counts.items()))

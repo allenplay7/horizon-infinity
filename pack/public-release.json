@@ -1,0 +1,35 @@
+{
+  "active": "experimental.2",
+  "editions": {
+    "experimental.2": {
+      "name": "Experimental 2",
+      "version": "0.1.0-experimental.2",
+      "game": "26.4.1",
+      "artifact": "dist/horizon-infinity-0.1.0-experimental.2.hpack",
+      "evidence": "tests/windows-expanded.json",
+      "lock_layers": [
+        {
+          "path": "pack/expansion.lock.json",
+          "key": "mods"
+        }
+      ]
+    },
+    "experimental.3": {
+      "name": "Experimental 3 \u00b7 Frontier",
+      "version": "0.1.0-experimental.3",
+      "game": "26.4.1",
+      "artifact": "dist/horizon-infinity-0.1.0-experimental.3.hpack",
+      "evidence": "tests/windows-frontier.json",
+      "lock_layers": [
+        {
+          "path": "pack/expansion.lock.json",
+          "key": "mods"
+        },
+        {
+          "path": "pack/frontier.json",
+          "key": "packages"
+        }
+      ]
+    }
+  }
+}

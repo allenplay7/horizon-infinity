@@ -1,10 +1,10 @@
 # What’s installed
 
-[Install on Windows](../setup.md) · [All ATM10 matches](available.md) · [Missing ports](missing.md)
+[Data packages](../content.md) · [Install on Windows](../setup.md) · [All ATM10 matches](available.md) · [Missing ports](missing.md)
 
 ## Experimental 2
 
-The public download pins 20 registry packages. Single-player uses all of them. A dedicated server uses the shared and server rows. AutoPickup is optional for guests.
+The public download pins 20 registry packages for Minecraft 26.4.1. A dedicated server uses the shared and server rows. AutoPickup is optional for guests.
 
 | Package | Version | Where it runs |
 | --- | --- | --- |
@@ -60,6 +60,31 @@ The public download pins 20 registry packages. Single-player uses all of them. A
 - [right\_click\_crops](<https://github.com/AyanoKaito/horizon-right-click-crops>) 2.0.1 (targets 26.3)
 - [mostructures](<https://github.com/AdLf0208/mostructures>) 0.1.1 (targets 26.3)
 - [trinketlantern](<https://github.com/lavoide/horizon-ports/tree/main/trinketlantern>) 1.0.1-horizon.3 (targets 26.4.1)
+
+## Optional Harvest trial
+
+[Setup and trial status](../harvest.md) · [Versions and checksums](../../pack/harvest.json)
+
+Harvest is a separate experimental profile. Its packages are excluded from the registry edition count.
+
+| Package | Version | Payload | Where it runs |
+| --- | --- | --- | --- |
+| [Extreme Reactors](<https://github.com/AdLf0208/extreme_reactors>) | 0.2.38 | Native | Shared |
+| [Crafting Pad](<https://github.com/lavoide/horizon-ports/tree/main/craftingpad>) | 0.4.1 | Native | Shared |
+| [DimStorage](<https://github.com/AdLf0208/dimstorage>) | 0.2.37 | Native | Shared |
+| [EnderStorage](<https://github.com/AdLf0208/ender_storage_1_8>) | 0.2.26 | Native | Shared |
+| [End's Delight](<https://github.com/lavoide/horizon-ports/tree/main/ends_delight>) | 2.5-horizon.5 | Pack content | Shared |
+| [Expanded Delight](<https://github.com/lavoide/horizon-ports/tree/main/expandeddelight>) | 0.6.2 | Native | Shared |
+| [Farmer's Delight](<https://github.com/lavoide/horizon-ports/tree/main/farmersdelight>) | 0.5.6 | Native | Shared |
+| [Functional Storage](<https://github.com/AdLf0208/functional_storage>) | 0.2.31 | Native | Shared |
+| [Integrated Dynamics](<https://github.com/AdLf0208/integrated_dynamics>) | 0.2.49 | Native | Shared |
+| [Mystical Agriculture](<https://github.com/AdLf0208/mystical_agriculture>) | 0.2.46 | Native | Shared |
+| [Nether's Delight Refabricated](<https://github.com/lavoide/horizon-ports/tree/main/nethersdelight>) | 4.1.1-horizon.5 | Pack content | Shared |
+| [Ocean's Delight](<https://github.com/lavoide/horizon-ports/tree/main/oceansdelight>) | 1.0.2-horizon.4 | Pack content | Shared |
+| [Powah](<https://github.com/AdLf0208/powah_rearchitected>) | 0.2.78 | Native | Shared |
+| [Radiant Gear](<https://github.com/lavoide/horizon-ports/tree/main/radiantgear>) | 0.4.2 | Native | Shared |
+| [Storage Delight](<https://github.com/AdLf0208/storage_delight>) | 0.2.7 | Native | Shared |
+| [XNet](<https://github.com/AdLf0208/xnet>) | 0.2.51 | Native | Shared |
 
 ## Original content
 

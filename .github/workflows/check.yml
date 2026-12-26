@@ -36,8 +36,10 @@ jobs:
           python tools/expand.py .cache/combined --client .cache/review --server .cache/server-review --archives .cache --share
           python tools/stage-trial.py .cache/field-trial --native-archives .cache/review/native-archives
           python tools/generate-lists.py
+          python tools/generate-content-list.py
           python -m unittest discover -s tests -v
           python -m unittest discover -s integrations/materials -v
+          python -m unittest discover -s integrations/worldgen -v
           python tools/generate-dashboard.py
       - uses: actions/upload-artifact@v4
         with:

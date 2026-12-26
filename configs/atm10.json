@@ -1,0 +1,9 @@
+{
+  "version": "8.8",
+  "file_id": 10433859,
+  "archive_sha256": "3127cb3e9341358438dd8702f3a5487fe99a4194789484d3a43c35949e8483e9",
+  "native": {
+    "ironfurnaces_foundry": {"misc.lightupdates": true},
+    "mekanism": {"heatGeneration": 800}
+  }
+}

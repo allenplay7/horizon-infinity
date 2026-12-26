@@ -1,6 +1,8 @@
 # Configuration reference
 
-This inventory covers **39 distinct package IDs** across the base pack, Experimental 2, the ten-native-mod trial and the field overlay. Papillon Compass is shared by the expansion and candidate list. The references describe pinned versions and include packages whose behavior is fixed or defined by data.
+[Compare with ATM10 8.8](atm-settings.md) · [Review the data packages](content.md)
+
+The original field inventory covers **39 distinct package IDs** across the base pack, Experimental 2, the ten-native-mod trial and the field overlay. Papillon Compass is shared by the expansion and candidate list. The references describe pinned versions and include packages whose behavior is fixed or defined by data.
 
 | Index | Packages | Contents |
 | --- | ---: | --- |

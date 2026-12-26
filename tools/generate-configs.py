@@ -1,4 +1,5 @@
 import argparse
+import copy
 import json,tomllib,re
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]/'configs'
@@ -11,6 +12,28 @@ def seed_missing(destination, text):
             file.write(text)
     except FileExistsError:
         pass
+
+
+def native_defaults():
+    settings = json.loads((root / "trial-settings.json").read_bytes())
+    for mod, overrides in json.loads((root / "atm10.json").read_bytes())["native"].items():
+        record, = settings[mod]["settings"]
+        original = record["defaults"]
+        result = copy.deepcopy(original)
+        for key, value in overrides.items():
+            *parts, field = key.split(".")
+            current = result
+            for part in parts:
+                current = current[part]
+            if type(current[field]) != type(value):
+                raise ValueError(f"Wrong setting type for {mod}.{key}")
+            current[field] = value
+        yield Path(record["file"]), original, result
+
+
+def seed_native(profile):
+    for relative, _, defaults in native_defaults():
+        seed_missing(profile / "config" / relative, json.dumps(defaults, indent=2) + "\n")
 
 
 def apply(profile, expanded=False):
@@ -44,5 +67,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Seed missing Horizon Infinity config files.')
     parser.add_argument('profile', type=Path)
     parser.add_argument('--expanded', action='store_true')
+    parser.add_argument('--native', action='store_true', help='Seed missing Foundry and Mekanism settings too')
     options = parser.parse_args()
     apply(options.profile, expanded=options.expanded)
+    if options.native:
+        seed_native(options.profile)

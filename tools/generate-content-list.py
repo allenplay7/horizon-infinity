@@ -1,0 +1,45 @@
+"""Render a compact inventory from the reviewed package metadata."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+catalog = json.loads((ROOT / "database/content-catalog.json").read_bytes())
+worlds = json.loads((ROOT / "pack/world-packs.json").read_bytes())
+sections = {"ATM10 matches": [], "Other content": [], "Needs integration": []}
+for key, row in catalog["packages"].items():
+    group = "ATM10 matches" if row["atm10"] or row["indirect_atm10"] else "Other content"
+    note = {"both":"Both sides", "client":"Client", "server":"Server"}[row["side"]]
+    if row["status"] == "blocked":
+        group = "Needs integration"
+        note = {
+            "mifa":"Needs Industrial Foregoing, which targets an older native build.",
+            "compact_blocks":"17 recipes conflict with VastCompressed.",
+            "regions_unexplored":"Use the desert overlay below. The port lacks natural biome placement.",
+            "towns_and_towers_horizon":"The wrapper needs a Java archive. Use the standalone world pack instead."
+        }.get(key, row["blockers"][0].replace("|", "/"))
+    url = "https://github.com/horizon-rust/horizon-mods/blob/main/mods/" + key + ".toml"
+    sections[group].append(f"| [{row['name']}]({url}) | {row['version']} | {row['game']} | {note} |")
+
+lines = [
+    "# Data packs and content", "",
+    "**Experimental group test.** [Public download contents](ports/included.md) · [Settings compared to ATM10](atm-settings.md) · [Test instructions](#test-together)", "",
+    "The scan found 51 data-only projects across 217 checked releases. The tables show the first compatibility check. Actual placement, recipes and progression need testing in the game. An older game label means the publisher did not target this exact version.", "",
+    "## World packs", "",
+    "These five ATM10 projects publish ordinary Minecraft data packs. They belong in a new world’s datapacks folder. The files stay with their publishers. The installer verifies both SHA-256 and SHA-512.", "",
+    "| Pack | Version | Check against 26.4.1 |", "| --- | --- | --- |"
+]
+for pin in worlds.values():
+    label = "Publisher lists 26.4.1" if pin["target"] == "exact" else "Format 129 only"
+    lines.append(f"| [{pin['name']}]({pin['source']}) | {pin['version']} | {label} |")
+lines.extend(["", "Nullscape changes the End. Three Stardust packs share a map icon metadata file, so some icons may be missing. The original ATM10 8.8 Sawmill archive contains no data files.", ""])
+for title, rows in sections.items():
+    lines.extend([f"## {title} ({len(rows)})", "", "| Project | Version | Game | Notes |", "| --- | --- | --- | --- |", *rows, ""])
+lines.extend(["## Test together", "",
+    "Start with one stopped, disposable [Harvest trial](harvest.md). Keep regular saves separate and use a drive with hard links. The first command checks the full group. Read the rejected list before applying. Only use the second command for a new world.", "",
+    "```powershell",
+    r"python tools/stage-content.py --stage .\trial --world .\trial\server\InfinityHarvest",
+    r"python tools/stage-content.py --stage .\trial --world .\trial\server\InfinityHarvest --apply",
+    "```", "",
+    "Set the server world name to InfinityHarvest. Check that the [desert integration](../integrations/worldgen/README.md) loads last. It reconciles seven biome tags shared by Towns and Towers and Regions Unexplored, while keeping the YUNG’s replacement for vanilla pyramids. The overlay is built locally. Without the world option, the installer omits the five world packs, the overlay and Regions Unexplored.", "",
+    "Use the same package list for reconnects. Replacing data packs or removing blocks from an existing world can damage a save. [Package scan](../database/content-catalog.json) · [World pins](../pack/world-packs.json)", ""])
+(ROOT / "docs/content.md").write_bytes("\n".join(lines).encode())

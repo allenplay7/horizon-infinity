@@ -42,7 +42,7 @@ class Safety(unittest.TestCase):
             p=Path(d)
             apply(p)
             f=p/'config/gearbox_veinminer-common.toml'
-            self.assertEqual(tomllib.loads(f.read_text())['max_blocks'],32)
+            self.assertEqual(tomllib.loads(f.read_text())['max_blocks'],64)
             f.write_text('max_blocks = 12')
             apply(p)
             self.assertEqual(f.read_text(),'max_blocks = 12')
@@ -51,7 +51,8 @@ class Safety(unittest.TestCase):
         self.assertEqual({r['projectID'] for r in rows},{r['projectID'] for r in read('database/atm10-original.json')['files']})
         self.assertEqual(len(rows),len({r['projectID'] for r in rows}))
         ports=read('database/horizon-ports.json')
-        for r in rows:self.assertTrue(set(r['ports'])<=ports.keys())
+        worlds={'datapack:'+key for key in read('pack/world-packs.json')}
+        for r in rows:self.assertTrue(set(r['ports'])<=ports.keys() | worlds)
     def test_archive(self):
         core=root/'dist/infinity_core-0.1.0.hmod'
         with zipfile.ZipFile(core) as z:

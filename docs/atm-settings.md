@@ -1,0 +1,47 @@
+# ATM10 8.8 settings comparison
+
+Horizon Infinity uses three supported ATM10 settings in its defaults for new profiles. Four other verified fields already match the port defaults.
+
+| Horizon package | Setting | ATM10 8.8 value | Result |
+| --- | --- | --- | --- |
+| Gearbox Veinminer | Maximum blocks per activation | 64 | Set the new-profile limit to 64. |
+| Iron Furnaces Foundry | `misc.lightupdates` | `true` | Set for new profiles. This value suppresses furnace light emission while lit. |
+| Mekanism | `heatGeneration` | 800 J input | Set for new profiles. This is the generator's base heat input. |
+| Mekanism | Lava, Nether and fluid heat settings | 30, 100, 10 | Match the pinned port defaults. |
+| Applied Energistics 2 | Channels | `DEFAULT` | Matches the pinned port default. |
+
+The values came from the [ATM10 8.8 client distribution](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859) for Java 1.21.1 and NeoForge 21.1.268. Its manifest lists 498 projects. The [comparison database](../database/atm-settings.json) inventories 60 Horizon package IDs across the base, expansion, Frontier, field trial, native trials, Harvest and pack add-ons. Scope includes optional layers, which may require separate setup. It records 11 packages with sampled ATM values, one with overrides and no verified field mapping, 15 mapped packages without an observed override, 23 with no mapped ATM project, and 10 original pack packages. A catalog link identifies Horizon settings documentation where available.
+
+## Differences you may notice
+
+| Area | ATM 8.8 compared with Horizon |
+| --- | --- |
+| Powah | The starter furnator generates 80 FE/t and transfers up to 240 FE/t in ATM. Horizon compiles 20 FE/t and 80 FE/t for those limits. The 20,000 FE buffer, 1,000,000 FE starter cell, 1,000 FE/t cell limit and 500 FE/t cable limit match. |
+| Refined Storage | The ATM controller buffer is 50,000 FE. Horizon compiles 32,000 FE. The ATM disk and grid power draws are recorded without a verified Horizon setting for those fields. |
+| Mekanism ore placement | ATM uses separate profiles per ore, including upper and lower bands, and a salt placement. The Infinity Materials add-on defines a single placed feature each for fluorite, lead, osmium, tin and uranium. See the database for ATM placement parameters and the [Horizon ore definitions](../integrations/materials/build-materials.py) for the port-side distributions. Compare in freshly generated terrain. |
+| Iron Furnaces | The sampled furnace storage tiers, speeds and generation values match. The port emits a recipe XP-cap field that this native pin does not read. |
+| Extreme Reactors and Integrated Dynamics | ATM exposes reactor production multipliers and wider network tuning. The pinned Horizon packages have no verified setting for those fields. The sampled Fluidizer draw of 25 and Integrated Dynamics battery capacity of 1,000,000 match. |
+| Mystical Agriculture | The ATM crop and ore settings are recorded. The Harvest pin has fixed behavior and no registered config hook for them. |
+| Explorer and Nature compasses | Papillon Compass is an alternative. Search-radius and sampling settings use different algorithms, and a matching cap was not established. |
+| FTB Ultimine | The 64-block limit carries over. The implementations apply exhaustion differently, so the two numbers use different scales. |
+| JEI, Lootr, EnderStorage and DimStorage | JEI's ATM client files were found and require a separate item and behavior compatibility review. The pinned DimStorage and EnderStorage archives register their own config files. No corresponding ATM override was observed for either package or for Lootr. |
+
+## Optional data packs and desert pyramids
+
+The comparison also lists 42 feasible registry data packages, including nine already in the 60-package inventory, and five separately pinned world data packs. Those five are Explorify, Nullscape, Structory, Structory Towers, and Towns and Towers. They use data definitions in Horizon. The comparison does not identify Java settings to import for these entries. Explorify and Towns and Towers are format matches rather than exact target-version declarations in the lockfile. [Registry data catalog](../database/content-catalog.json) · [World pack lockfile](../pack/world-packs.json)
+
+ATM10 8.8 ships YUNG's Better Desert Temples 4.1.5 with Java mixins that disable vanilla pyramids by default and handle vanilla pyramid locate commands. Its Java archive has no vanilla pyramid biome-tag replacement. Towns and Towers 1.13.11 replaces that tag with a list that includes the vanilla desert, as does the pinned Horizon data pack. The Horizon Better Desert Temples port uses an empty replacement of the same tag to suppress vanilla pyramids. With both Horizon packs loaded, their order determines which replacement takes effect. [ATM YUNG's file](https://www.curseforge.com/minecraft/mc-mods/yungs-better-desert-temples-neoforge/files/6276955) · [ATM Towns and Towers file](https://www.curseforge.com/minecraft/mc-mods/towns-and-towers/files/8657120)
+
+Explorify's Badlands Pyramid and Desert Shrine use separate IDs. The checked Java and Horizon Explorify archives leave the vanilla desert pyramid biome tag alone. The ATM client ZIP scan found no matching worldgen override in KubeJS data or scripts, normal config or default configs. Its direct config hit references the pyramid loot table as a source for backpack loot. The archive findings establish how the definitions interact. They do not establish observed placement in an ATM save or a Horizon world. [ATM Explorify file](https://www.curseforge.com/minecraft/mc-mods/explorify/files/9509145)
+
+## Reproduce
+
+Download file 10433859 using the CurseForge link and run from the Horizon Infinity repository root with Python 3.11 or newer.
+
+```powershell
+python tools/compare-atm-settings.py PATH_TO_ATM10_8_8_ZIP --check
+```
+
+Pass `--write` to regenerate the comparison database. The tool validates the release ZIP's SHA-256, reads the manifest and selected config entries in place, and records factual setting values. The separately audited Java and Horizon archive findings are recorded with the exact release references. The command leaves Horizon profiles untouched.
+
+The coverage report assigns a row to every locked package or selected original overlay. It inventories observed pack overrides for relevant areas and uses the repository's project mappings, which include independent alternatives. Absence of a reviewed override leaves Java mod defaults, save-specific settings and scripted changes uncertain. A compiled value or matching field is source-level evidence for that field. Whole-mod behavior, generated worlds, recipes and progression can still differ.

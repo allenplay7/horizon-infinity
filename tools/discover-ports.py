@@ -1,10 +1,22 @@
 """Refresh inventory without extracting any original overrides."""
+import argparse
 import concurrent.futures as cf, csv, io, json, re, os, time, zipfile
 from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.parse import quote
+from public_release import world_candidates, matches_evidence, optional_packages, select
+
 root=Path(__file__).resolve().parents[1]
-db=root/'database'
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--edition', help='Select a registry edition for preview')
+parser.add_argument('--output-dir', type=Path, default=root/'database')
+args=parser.parse_args()
+release_profile=select(args.edition)
+db=args.output_dir
+if release_profile['preview'] and db.resolve()==(root/'database').resolve():
+    parser.error('An inactive edition requires a separate --output-dir')
+public_pins=release_profile['pins']
+trial_pins=optional_packages()
 db.mkdir(exist_ok=True)
 cache=Path(os.getenv('INFINITY_CACHE',root/'.cache'))
 cache.mkdir(exist_ok=True)
@@ -59,6 +71,7 @@ lookup={}
 for pid,p in ports.items():
     for k in keys(re.sub('(_horizon|_port|_hzn)$','',pid))|keys(p['name']):
         lookup.setdefault(k,set()).add(pid)
+worlds=world_candidates()
 out=[]
 for r in rows:
     names=keys(r['name'])|keys(r['slug'])
@@ -66,18 +79,14 @@ for r in rows:
     matches=set().union(*(lookup.get(k,set()) for k in names|set(map(norm,java))))
     rule=rules.get(r['slug'],{})
     matches.update(set(rule.get('ports',[]))&ports.keys())
+    world_id="datapack:"+r["slug"]
+    if world_id in worlds:
+        matches.add(world_id)
+        rule=dict(rule, note="Optional world data pack. Check terrain generation in a fresh world.")
     blocked=[r['id'] for r in index['revoked'] if not r.get('sha256') and norm(r['id']) in names|set(map(norm,java))]
     if blocked and not matches:rule=dict(status='Incompatible',note='Withdrawn from Horizon registry: '+', '.join(blocked))
-    if rule.get('status')=='Partial':
-        pins=json.loads((root/'pack/pack.lock.json').read_bytes())
-        native=json.loads((root/'pack/native.lock.json').read_bytes())
-        i=rule['tested']
-        extra=json.loads((root/'pack/expansion.lock.json').read_bytes())['mods']
-        trials=json.loads((root/'pack/next-trials.json').read_bytes())['candidates']
-        extra.update(json.loads((root/'pack/field-trial.json').read_bytes()))
-        current=(trials|pins|native|extra).get(i,{})
-        if (i not in matches or current.get('sha256')!=rule['tested_sha256']
-                or (i in pins or i in extra) and not any(v['sha256']==current['sha256'] for v in ports[i]['versions'])):rule={}
+    if rule.get('status')=='Partial' and not matches_evidence(rule,matches,ports,public_pins,trial_pins):
+        rule={}
     out.append(dict(projectID=r['projectID'],name=r['name'],slug=r['slug'],java=java,ports=sorted(matches),
         status=rule.get('status','Experimental' if matches else 'Missing'),note=rule.get('note','')))
 save('compatibility',out)

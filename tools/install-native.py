@@ -161,6 +161,7 @@ def native_packages(stage):
 
 
 def configuration(home, package_ids, side):
+    CONFIG["seed_native"](home)
     if side == "client":
         CONFIG["apply"](home)
         return
@@ -171,7 +172,7 @@ def configuration(home, package_ids, side):
             if mod_id in package_ids and rule["scope"] == "common" and rule["file"]:
                 relative = Path("config") / rule["file"]
                 (home / relative).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(template / relative, home / relative)
+                CONFIG["seed_missing"](home / relative, (template / relative).read_text("utf8"))
 
 
 def check_dependencies(packages, natives, source):

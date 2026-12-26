@@ -14,12 +14,13 @@ The fresh and reopened solo world each loaded **81 chunks**. Two clients also re
 
 ## Find a mod
 
-The [ATM10 8.8 inventory](docs/ports/available.md) covers 498 projects. We found 184 possible matches. Of the remaining entries, 308 lack a match, 3 were withdrawn and 3 are Java-specific.
+The [ATM10 8.8 inventory](docs/ports/available.md) covers 498 projects. We found 188 possible matches. Of the remaining entries, 304 lack a match, 3 were withdrawn and 3 are Java-specific.
 
 | Guide | What you’ll find |
 | --- | --- |
 | [Survival guide](docs/survival-tech.md) | From an empty inventory to automatic furnace output |
-| [Mod settings](docs/settings.md) | Defaults, supported controls and update guidance for 39 packages |
+| [Mod settings](docs/settings.md) | [ATM10 8.8 settings](docs/atm-settings.md), supported controls and known differences |
+| [Data packs and content](docs/content.md) | Five world packs and every data-only registry package |
 | [What’s installed](docs/ports/included.md) | All 20 public mods, server requirements and optional additions |
 | [Available ports and alternatives](docs/ports/available.md) | Candidate downloads, versions and gameplay evidence |
 | [Mods still to port](docs/ports/missing.md) | Unmatched ATM10 projects, withdrawals and Java-only dependencies |

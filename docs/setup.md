@@ -24,7 +24,7 @@ The expanded server stage contains **12 packages**. Omit `--expanded` to stage t
 
 Run both installers from one checkout to reuse its `.cache`. To share the cache across checkouts or put it on another drive, set `INFINITY_CACHE` to the same directory in each PowerShell session. Staging reuses verified archives from that cache and copies the needed packages into each profile. The launcher profiles can use the same pinned game installation. Keep a single test profile for each release you actively use.
 
-Base configs cap vein mining at 32 blocks and set the map size to 80 pixels. Experimental 2 also seeds AutoPickup's packaged defaults. `python tools/generate-configs.py PATH_TO_PROFILE --expanded` seeds missing files while preserving existing settings. The separately staged native preview can use a mod-only overlay and an existing verified archive cache. [Expansion setup](expansion.md#stage-on-a-native-preview)
+Base configs cap vein mining at 64 blocks and set the map size to 80 pixels. Experimental 2 also seeds AutoPickup's packaged defaults. `python tools/generate-configs.py PATH_TO_PROFILE --expanded` seeds missing files while preserving existing settings. The separately staged native preview can use a mod-only overlay and an existing verified archive cache. [Expansion setup](expansion.md#stage-on-a-native-preview)
 
 ## Play and verify
 

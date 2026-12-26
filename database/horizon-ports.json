@@ -33549,6 +33549,15 @@
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-26",
+        "sha256": "1f33373349e95b173c7578126ccb95aa95d4fec0c7818ee45e312b7b737dc77a",
+        "size": 12847483,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wynncraft_all_in_one-0.26.0/wynncraft_all_in_one.hmod",
+        "version": "0.26.0"
+      },
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
         "sha256": "8fb0eb754fb45845d9594b077c7dd10ea48025aa925b7386911bd0b4ae76b688",
         "size": 12843132,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wynncraft_all_in_one-0.24.0/wynncraft_all_in_one.hmod",

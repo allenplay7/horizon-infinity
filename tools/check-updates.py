@@ -87,6 +87,9 @@ if __name__ == "__main__":
     optional = (load("pack/next-trials.json")["candidates"] | load("pack/native.lock.json")
                 | load("pack/field-trial.json") | load("pack/harvest.json")["packages"]
                 | load("pack/frontier.json")["packages"])
+    for key, pin in load("database/content-catalog.json")["packages"].items():
+        if pin["status"] == "feasible":
+            optional.setdefault(key, pin)
     report = evaluate(load("database/horizon-ports.json"), public, optional)
     (ROOT / "database/candidates.json").write_text(json.dumps(report, indent=2, sort_keys=True)+"\n", "utf8")
     print(len(report), "registry differences inspected")

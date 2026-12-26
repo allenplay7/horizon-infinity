@@ -1,0 +1,87 @@
+"""Check that the public site and optional editions use the same release pins."""
+
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+import tomllib
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from public_release import harvest_packages, load, matches_evidence, select
+
+
+def generate(tool, *args):
+    return subprocess.run(
+        [sys.executable, "-B", str(ROOT / "tools" / tool), *args],
+        capture_output=True, text=True, cwd=ROOT, encoding="utf8",
+    )
+
+
+class PublicReleaseTests(unittest.TestCase):
+    def test_edition_lock_matches_each_manifest(self):
+        for edition in load("pack/public-release.json")["editions"]:
+            release = select(edition)
+            with self.subTest(edition=edition):
+                with ZipFile(ROOT / release["artifact"]) as archive:
+                    manifest = tomllib.loads(archive.read("horizon-modpack.toml").decode())
+                self.assertEqual(manifest["version"], release["version"])
+                self.assertEqual(manifest["game"], release["game"])
+                self.assertEqual(
+                    {mod["id"]: mod["sha256"] for mod in manifest["mods"]},
+                    {mod_id: pin["sha256"] for mod_id, pin in release["pins"].items()},
+                )
+
+    def test_generators_default_to_active_and_separate_harvest(self):
+        release = select()
+        readme = (ROOT / "README.md").read_bytes()
+        harvest = harvest_packages()
+        self.assertTrue(set(harvest).isdisjoint(release["pins"]))
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            dashboard = folder / "index.html"
+            result = generate("generate-lists.py", "--output-dir", directory)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            result = generate("generate-dashboard.py", "--output", str(dashboard))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            table = (folder / "included.md").read_text(encoding="utf8")
+            html = dashboard.read_text(encoding="utf8")
+            self.assertIn(f"The public download pins {len(release['pins'])} registry packages", table)
+            self.assertIn(f"Public release · {release['name']} · {len(release['pins'])} mods", html)
+            for mod_id, pin in harvest.items():
+                with self.subTest(package=mod_id):
+                    self.assertIn(f"<{pin['source']}>", table.split("## Optional Harvest trial")[1])
+                    self.assertIn(f'href="{pin["source"]}"', html.split("Optional Harvest trial packages")[1])
+        self.assertEqual((ROOT / "README.md").read_bytes(), readme)
+
+    def test_inactive_edition_can_only_write_to_separate_outputs(self):
+        metadata = load("pack/public-release.json")
+        for edition in set(metadata["editions"]) - {metadata["active"]}:
+            for tool in ("generate-lists.py", "generate-dashboard.py", "discover-ports.py"):
+                with self.subTest(edition=edition, tool=tool):
+                    result = generate(tool, "--edition", edition)
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertIn("requires a separate", result.stderr)
+
+    def test_discovery_keeps_only_evidence_that_matches_selected_pin(self):
+        older = {"sha256": "older", "kind": "wasm"}
+        current = {"sha256": "current", "kind": "wasm"}
+        rule = {"tested": "example", "tested_sha256": "older"}
+        versions = {"example": {"versions": [older, current]}}
+        self.assertTrue(matches_evidence(rule, {"example"}, versions, {"example": older}, {}))
+        self.assertFalse(matches_evidence(rule, {"example"}, versions, {"example": current}, {"example": older}))
+        self.assertTrue(matches_evidence(rule, {"example"}, versions, {}, {"example": older}))
+        self.assertFalse(matches_evidence(rule, {"example"}, {"example": {"versions": [current]}}, {}, {"example": older}))
+
+    def test_preview_contains_frontier_and_all_e2_pins(self):
+        frontier = select("experimental.3")
+        baseline = select("experimental.2")
+        self.assertEqual(len(frontier["pins"]), 25)
+        self.assertTrue(set(baseline["pins"]) <= set(frontier["pins"]))
+        self.assertEqual(frontier["pins"]["papillon_combat"]["version"], "1.1.0")
+
+
+if __name__ == "__main__":
+    unittest.main()
