@@ -21,7 +21,7 @@ Workshop adds [Carry On, ComputerCraft, Elevator, Gateways, Mekanism Tools, Mini
 
 ## Workshop with Outlands
 
-The `--outlands` option includes the native viewer, the eight [Outlands WASM mods](../pack/outlands.json) and the Frontier Beacon Core add-on. All eleven data archives from Experimental 4 were already in Workshop. The new group also seeds the ATM10 books-only tooltip setting and generates the local ElevatorID resource pack.
+The `--outlands` option includes the native viewer, the eight [Outlands WASM mods](../pack/outlands.json) and the Frontier Beacon Core add-on. All eleven data archives from Experimental 4 were already in Workshop. The new group also seeds the ATM10 books-only tooltip setting and generates local [ElevatorID and XNet resource packs](../integrations/textures/README.md).
 
 One guest connected to a local Windows server, crafted the trophy from five supplied ingredients and earned 34 XP. The trophy, three milestones and XP persisted through a full restart. Searching for `frontier beacon` in native JEI showed the recipe. The first inventory opening took longer than six seconds. [Test record](../tests/workshop-outlands.json)
 

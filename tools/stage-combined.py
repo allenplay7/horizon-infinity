@@ -278,8 +278,13 @@ def prepare(root, sdk, cache, inputs, *, workshop=False, foundry_jei=False, outl
         folder.mkdir(exist_ok=True)
         with (folder / "elevator-chunkmap.zip").open("xb") as output:
             output.write(local_pack)
+        if pins["xnet"]["version"] != "0.2.51":
+            raise ValueError("Review XNet block models for the new version")
+        render = runpy.run_path(str(ROOT / "integrations/textures/build-xnet-models.py"))
+        with (folder / "infinity-xnet.zip").open("xb") as output:
+            output.write(render["prepare"]())
         with (client / "options.txt").open("x", encoding="utf8") as options:
-            options.write('resourcePacks:["file/elevator-chunkmap.zip"]\n')
+            options.write('resourcePacks:["file/elevator-chunkmap.zip","file/infinity-xnet.zip"]\n')
         profiles = verify_profiles(root, reference, workshop=workshop, foundry_jei=foundry_jei, outlands=additions)
     return {"target": target, "native_sources": sources, "profiles": profiles, "world": world_files,
             "excluded": sorted(report["rejected"])}

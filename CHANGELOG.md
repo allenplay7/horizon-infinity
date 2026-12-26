@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Workshop XNet models](integrations/textures/README.md#xnet-antenna-and-redstone-proxies) cover five antenna and proxy blocks, including their item icons.
+
 - [Checked all 62 Outlands packages](docs/outlands-checks.md) and restored the Certus Quartz recipe for Infinity Nexus Miner in the default world. Adjusted the minimap, inventory panel, block tooltip and ping label. Block Meter now defaults to J to leave M for Chunk Map.
 
 - [Outlands](docs/setup.md) now prepares the tested eight-ZIP world on both client and server by default. Use `--bare` for the original registry edition. The existing release files are unchanged.

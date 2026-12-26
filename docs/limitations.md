@@ -15,6 +15,8 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 [Workshop setup and results](combined.md) cover a separate Windows native build. The WASM viewer times out on this group. The native viewer passed recipe search and crafting transfer after an initial delay. An [optional local fix](../integrations/textures/README.md) converts seven ElevatorID textures for ChunkMap. The 113-package guest reported zero missing map colours after restart. Six dedicated atlas errors and nine Lootr advancement errors remain. Lootr’s custom triggers are unavailable. The ComputerCraft port has no full ROM. The seven additional Workshop ports need more survival and long-session testing.
 
+The engine reports five XNet source models with unsupported properties. The [Workshop resource pack](../integrations/textures/README.md#xnet-antenna-and-redstone-proxies) supplies replacement visuals. It cannot change the source diagnostics. Storage Delight's `/storagedelight client` registration also logs a name collision. The solo test still returned 169 catalog entries and a working oak drawer. Dedicated command behavior needs further testing.
+
 The [optional late-game trial](late-crafts.md) still logs the original Vast Star recipe failure before the replacement loads. The new recipe crafted successfully. Removing Vast Star from an initialized world can prevent reopening it.
 
 The [extra structure test](structures.md) covered solo play and one guest on a loopback server. Stage the ZIPs in a fresh world. Illager Warship and Nether Trials come from ATM10 8.8. They use local data conversion without executing Java. Small Structures is optional. The dungeon checks used commands to clear mobs. Combat and loot balance are unverified.
