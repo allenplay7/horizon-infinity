@@ -226,7 +226,7 @@ def pack_contents(registry, release, native):
         lines.append(f"| {link(name, 'https://github.com/horizon-rust/horizon-mods/blob/main/mods/'+key+'.toml')} | {pin['version']} | {side} |")
     if "Outlands" in release["name"]:
         lines.extend(["", "## Included by the Outlands installer", "",
-                      "The [default setup](../setup.md) adds [nine world ZIPs and a local registration companion](../outlands-checks.md#default-world-packs) on both sides. "
+                      "The [default setup](../setup.md) adds [nine world ZIPs and a local registration companion](../outlands-checks.md#default-world-packs) and [13 Expedition quests](../outlands.md#expedition-quests) on both sides. "
                       "It also installs these three [client extras](../client-extras.md). The original registry-only `.hpack` omits these additions.", "",
                       "| Client extra | Version |", "| --- | --- |"])
         extras = json.loads((ROOT / "pack/client-extras.json").read_bytes())["packages"]

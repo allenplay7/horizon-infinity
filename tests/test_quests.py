@@ -1,3 +1,4 @@
+import hashlib
 import importlib.util
 import json
 import tempfile
@@ -15,6 +16,24 @@ SPEC.loader.exec_module(quests)
 class QuestTests(unittest.TestCase):
     def setUp(self):
         self.chapters = quests.load_catalog()
+
+    def test_installed_goals_match_gameplay_record(self):
+        record = json.loads((ROOT / "tests/expedition-gameplay.json").read_bytes())
+        pins = json.loads((ROOT / "pack/content.lock.json").read_bytes())
+        for key, group, field in (("infinity_expedition", "outlands", "baseSha256"),
+                                  ("infinity_expedition_frontier", "workshop", "frontierSha256")):
+            payload = (ROOT / "progression/build" / pins[key]["file"]).read_bytes()
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), record[group][field])
+        base = {g["id"]: g["xp"] for g in quests.goals(self.chapters)
+                if g.get("pack", "base") == "base" and g.get("items")}
+        self.assertEqual(base, record["outlands"]["goals"])
+        for side in ("solo", "dedicated"):
+            run = record["outlands"]["results"][side]
+            self.assertEqual(run["completedAfterReopen"], len(base))
+            self.assertEqual(run["xpAfterReopen"] - run["xpBefore"], sum(base.values()))
+        counts = sorted(g["lootr_claims"] for g in quests.goals(self.chapters) if "lootr_claims" in g)
+        for player in record["workshop"]["players"]:
+            self.assertEqual(player["completed"], [n for n in counts if n <= player["savedClaims"]])
 
     def test_legacy_log_migrates_same_milestones(self):
         expected = [
