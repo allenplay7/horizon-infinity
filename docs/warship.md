@@ -1,5 +1,7 @@
 # Illager Warship local trial
 
+For a fresh regular launcher profile, use the [Outlands option](setup.md#add-the-two-atm10-structures). The steps below cover manual setup.
+
 Illager Warship 1.0.1 by Wario appears in ATM10 8.8 as CurseForge project 1091632, file 6561660. Its NeoForge 1.21.1 manifest declares the Academic Free License v3.0 (AFL-3.0). The original JAR and generated datapack are for local use in this trial. Keep both out of pack releases. [Original release](https://www.curseforge.com/minecraft/mc-mods/illager-warship/files/6561660) · [AFL-3.0 text](https://opensource.org/license/afl-3-0)
 
 Use an existing empty world directory containing only its pre-populated `datapacks` directory. Run from the repository root with the client or server stopped. Omit `--apply` to preview. Supply `--jar PATH-TO-JAR` instead of `--fetch` if you already have the pinned release.

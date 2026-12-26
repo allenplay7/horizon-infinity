@@ -12,6 +12,12 @@ The [optional late-game trial](late-crafts.md) still logs the original Vast Star
 
 The [extra structure test](structures.md) covered solo play and one guest on a loopback server. Stage the ZIPs in a fresh world. Illager Warship and Nether Trials come from ATM10 8.8. They use local data conversion without executing Java. Small Structures is optional. The dungeon checks used commands to clear mobs. Combat and loot balance are unverified.
 
+### Which projects still need a port?
+
+- [Dungeon Crawl](https://www.curseforge.com/minecraft/mc-mods/dungeon-crawl/files/7887320) uses a custom dungeon generator and 189 model files. Its loot tables alone cannot place a dungeon.
+- [Formations Nether](https://www.curseforge.com/minecraft/mc-mods/formations-nether/files/8858626) depends on the custom `formations:simple` generator in all 21 reviewed definitions.
+- [Villages & Pillages](https://www.curseforge.com/minecraft/mc-mods/villages-and-pillages/files/9028199) needs custom waterlogging, pillar and door processors.
+
 ## Public pack
 
 | Issue | What it means for players |

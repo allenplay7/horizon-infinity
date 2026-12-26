@@ -11,7 +11,25 @@ FEATURES = runpy.run_path(str(ROOT / "integrations/features/build-feature-overla
 WORLD = "InfinityOutlandsPlus"
 
 
-def prepare(profile, cache, *, server=False):
+def preflight_structures(jar):
+    """Verify and convert the user's exact JAR before requesting the other source."""
+    nether = runpy.run_path(str(ROOT / "tools/build-nether-trials-local.py"))
+    with jar.open("rb") as stream:
+        nether_payload = nether["convert"](stream.read(nether["SOURCE"]["size"] + 1))
+    warship = runpy.run_path(str(ROOT / "tools/stage-warship.py"))
+    warship_payload = warship["convert"](warship["read_source"](None))
+    return warship_payload, nether_payload
+
+
+def stage_structures(world, payloads):
+    warship_payload, nether_payload = payloads
+    warship = runpy.run_path(str(ROOT / "tools/stage-warship.py"))
+    nether = runpy.run_path(str(ROOT / "tools/build-nether-trials-local.py"))
+    warship["stage"](world, warship_payload, apply=True)
+    nether["write"](world / "datapacks" / nether["FILENAME"], nether_payload)
+
+
+def prepare(profile, cache, *, server=False, atm_structures=None):
     mods = profile / "horizon-mods"
     world = (profile if server else profile / "saves") / WORLD
     options = profile / "horizon-mods.txt"
@@ -29,6 +47,9 @@ def prepare(profile, cache, *, server=False):
         packs = staged / "datapacks"
         payload, review = REGISTRATIONS["prepare_reviewed"](packs, lock)
         FEATURES["HELPERS"]["write"](packs / "infinity_features.zip", entries)
+        if atm_structures is not None:
+            stage_structures(staged, atm_structures)
+        world_pack_count = len(list(packs.glob("*.zip")))
         world.parent.mkdir(exist_ok=True)
         with companion.open("xb") as stream:
             stream.write(payload)
@@ -41,6 +62,6 @@ def prepare(profile, cache, *, server=False):
             if original and not original.endswith(b"\n"):
                 stream.write(b"\n")
             stream.write(("mod." + review["mod_id"] + ":true\n").encode())
-    print(f'{WORLD}: {len(lock)} world packs, {len(entries)-1} feature fixes, '
+    print(f'{WORLD}: {world_pack_count} world ZIPs, {len(entries)-1} feature fixes, '
           f'{len(review["definitions"])} local registrations')
     return review

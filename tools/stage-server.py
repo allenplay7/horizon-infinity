@@ -1,42 +1,93 @@
 """Prepare the server-side subset in a new directory. Never write acceptance or credentials."""
-import runpy,sys,shutil,os,json,tempfile
+import argparse
+import os
 from pathlib import Path
-tools=Path(__file__).resolve().parent
-b=runpy.run_path(str(tools/'build-pack.py'))
-outlands='--outlands' in sys.argv[2:]
-frontier='--frontier' in sys.argv[2:] or outlands
-if '--world-packs' in sys.argv[2:] and not outlands:raise ValueError('--world-packs requires --outlands')
-expanded='--expanded' in sys.argv[2:] or frontier
-if frontier:all_pins=runpy.run_path(str(tools/'build-frontier.py'))['build'](outlands=outlands)
-elif expanded:runpy.run_path(str(tools/'build-expanded.py'))['build']()
-else:b['build']()
-out=Path(sys.argv[1])
-out.mkdir(exist_ok=False,parents=True)
-mods=out/'horizon-mods'
-mods.mkdir()
-pins=b['read']('pack/pack.lock.json')
-server={i:pins[i] for i,v in b['read']('database/dependencies.json').items() if v['side']!='client'}
-if expanded:
-    server.update({i:p for i,p in b['read']('pack/expansion.lock.json')['mods'].items() if p['side']!='client'})
-if frontier:
-    sides=b['read']('database/dependencies.json') | b['read']('pack/expansion.lock.json')['mods'] | b['read']('pack/frontier.json')['packages']
-    if outlands:sides.update(b['read']('pack/outlands.json')['packages'])
-    server={i:p for i,p in all_pins.items() if sides[i]['side']!='client'}
-cache=Path(os.getenv('INFINITY_CACHE',tools.parent/'.cache'))
-for i,v in server.items():
-    f=cache/v['url'].split('/')[-1]
-    assert b['digest'](f.read_bytes())==v['sha256']
-    if "--share" in sys.argv[2:]: (mods/f.name).hardlink_to(f)
-    else: shutil.copy(f,mods)
-(out/'horizon-mods.txt').write_text(''.join('mod.'+i+':true\n' for i in server))
-with tempfile.TemporaryDirectory() as t:
-    runpy.run_path(str(tools/'generate-configs.py'))['apply'](Path(t))
-    for i,r in b['read']('configs/settings.json').items():
-        if i in server and r['scope']=='common' and r['file']:
-            dest=out/'config'/r['file']
-            dest.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copy(Path(t)/'config'/r['file'],dest)
-if expanded:
-    runpy.run_path(str(tools/'generate-configs.py'))['seed_expansion'](out)
-if '--world-packs' in sys.argv[2:]:runpy.run_path(str(tools/'outlands-world.py'))['prepare'](out,cache,server=True)
-print(len(server),'server packages staged')
+import runpy
+import shutil
+import tempfile
+
+TOOLS = Path(__file__).resolve().parent
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("destination", type=Path)
+    parser.add_argument("--outlands", action="store_true")
+    parser.add_argument("--frontier", action="store_true")
+    parser.add_argument("--expanded", action="store_true")
+    parser.add_argument("--world-packs", action="store_true")
+    parser.add_argument("--share", action="store_true")
+    parser.add_argument("--atm-structures", type=Path, metavar="HELLISHTRIALS_JAR",
+                        help="Also stage local Nether Trials and Illager Warship")
+    args = parser.parse_args(argv)
+    if args.atm_structures and not (args.outlands and args.world_packs):
+        parser.error("--atm-structures requires --outlands --world-packs")
+    if args.world_packs and not args.outlands:
+        parser.error("--world-packs requires --outlands")
+    return args
+
+
+def stage(args):
+    out = args.destination
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(out)
+    world_worker = runpy.run_path(str(TOOLS / "outlands-world.py")) if args.world_packs else None
+    structures = world_worker["preflight_structures"](args.atm_structures) if args.atm_structures else None
+    base = runpy.run_path(str(TOOLS / "build-pack.py"))
+    frontier = args.frontier or args.outlands
+    expanded = args.expanded or frontier
+    if frontier:
+        all_pins = runpy.run_path(str(TOOLS / "build-frontier.py"))["build"](outlands=args.outlands)
+    elif expanded:
+        runpy.run_path(str(TOOLS / "build-expanded.py"))["build"]()
+    else:
+        base["build"]()
+
+    out.mkdir(exist_ok=False, parents=True)
+    mods = out / "horizon-mods"
+    mods.mkdir()
+    read = base["read"]
+    pins = read("pack/pack.lock.json")
+    dependencies = read("database/dependencies.json")
+    server = {i: pins[i] for i, v in dependencies.items() if v["side"] != "client"}
+    if expanded:
+        expansion = read("pack/expansion.lock.json")["mods"]
+        server.update({i: p for i, p in expansion.items() if p["side"] != "client"})
+    if frontier:
+        sides = dependencies | expansion | read("pack/frontier.json")["packages"]
+        if args.outlands:
+            sides.update(read("pack/outlands.json")["packages"])
+        server = {i: p for i, p in all_pins.items() if sides[i]["side"] != "client"}
+
+    cache = Path(os.getenv("INFINITY_CACHE", TOOLS.parent / ".cache"))
+    for i, pin in server.items():
+        archive = cache / pin["url"].split("/")[-1]
+        if base["digest"](archive.read_bytes()) != pin["sha256"]:
+            raise ValueError(f"Archive differs from pin: {i}")
+        if args.share:
+            (mods / archive.name).hardlink_to(archive)
+        else:
+            shutil.copy(archive, mods)
+    (out / "horizon-mods.txt").write_text("".join(f"mod.{i}:true\n" for i in server))
+
+    configs = runpy.run_path(str(TOOLS / "generate-configs.py"))
+    with tempfile.TemporaryDirectory() as temporary:
+        settings = Path(temporary)
+        configs["apply"](settings)
+        for i, record in read("configs/settings.json").items():
+            if i in server and record["scope"] == "common" and record["file"]:
+                destination = out / "config" / record["file"]
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(settings / "config" / record["file"], destination)
+    if expanded:
+        configs["seed_expansion"](out)
+    if world_worker is not None:
+        if structures is None:
+            world_worker["prepare"](out, cache, server=True)
+        else:
+            world_worker["prepare"](out, cache, server=True, atm_structures=structures)
+    print(len(server), "server packages staged")
+
+
+if __name__ == "__main__":
+    stage(parse_args())

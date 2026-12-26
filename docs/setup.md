@@ -25,6 +25,25 @@ python tools/install.py --outlands --world-packs
 
 Keep this profile dedicated to **InfinityOutlandsPlus**. The installer generates a local companion and an extra compatibility ZIP. Keep the companion and all six ZIPs enabled. Removing Nullscape can break the save. [World test and screenshots](outlands.md#optional-world-packs)
 
+## Add the two ATM10 structures
+
+This option uses the [current source ZIP](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip) and a **fresh Outlands profile**. It adds [Illager Warship](warship.md) and [Nether Trials & Chambers](nether-trials.md) without compiling any native mods. Keep the eight world ZIPs and the registration companion enabled together.
+
+1. Download [Nether Trials 1.0.5 from CurseForge](https://www.curseforge.com/minecraft/mc-mods/hellish-trials/files/7445277). Keep the file outside the source folder.
+2. In place of the regular install command, run the following from the extracted current source. Adjust the JAR path as needed. The installer checks the original file, downloads the pinned Warship archive and converts both locally. Keep the converted ZIPs private.
+
+```powershell
+$jar = "D:\Downloads\HellishTrials-neoforge-1.0.5.jar"
+python tools/install.py --outlands --world-packs --atm-structures $jar
+& "$env:LOCALAPPDATA/Programs/Horizon Launcher/horizon-launcher.exe" play --instance "Horizon Infinity Experimental 4" --world InfinityOutlandsPlus
+```
+
+For a dedicated server, stage the same option before the first server start. Follow the hosting instructions below with the world name `InfinityOutlandsPlus`.
+
+```powershell
+python tools/stage-server.py NEW_DIRECTORY --outlands --world-packs --atm-structures $jar
+```
+
 ## Host a server
 
 Run this from the same checkout, using a new directory for the server.
@@ -33,7 +52,7 @@ Run this from the same checkout, using a new directory for the server.
 python tools/stage-server.py NEW_DIRECTORY --outlands
 ```
 
-The script stages **50 server packages**. Initialize the server with the same pinned nightly and make your own EULA decision. One Windows guest joined the standard server over loopback. For the additional world packs, add `--world-packs` on both server and guest installers, then set the server world name to `InfinityOutlandsPlus`. The optional configuration has only been tested in solo Outlands.
+The script stages **50 server packages**. Initialize the server with the same pinned nightly and make your own EULA decision. One Windows guest joined the standard server over loopback. For the additional world packs, add `--world-packs` on both server and guest installers, then set the server world name to `InfinityOutlandsPlus`. The two-structure option with all eight ZIPs also passed a solo and a dedicated guest test. [Results](outlands.md#local-atm10-structures)
 
 Use `--frontier` for Experimental 3 with 35 server packages, `--expanded` for the 12-package Experimental 2 server, or omit the flag for the seven-package Experimental 1 server. [Optional native preview setup](native-setup.md) · [Optional Harvest trial](harvest-results.md)
 

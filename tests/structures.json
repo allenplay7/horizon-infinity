@@ -181,5 +181,67 @@
       "minecraft:trial_spawner",
       "minecraft:vault (ominous)"
     ]
+  },
+  "outlands": {
+    "game": "26.4.1",
+    "nightly": "0342a42",
+    "seed": 4242,
+    "registry_packages": {
+      "client": 62,
+      "dedicated": 50
+    },
+    "companions_per_side": 1,
+    "native_mod_build": false,
+    "world_zips": {
+      "explorify.zip": "cb0843ae978063a7778fd4e1c2df34979e651c950ef81c1a239aa51f387c8bde",
+      "illager-warship-local.zip": "5cfd31fb4bde3a93002b15b1c926c1ee5dfbbf3680da19bbfb985f2edf6deae2",
+      "infinity_features.zip": "ea7d67db75d54f49c3849e8920289bf6ec984c30830308035a9b489bd9dc6506",
+      "nether-trials-local.zip": "61a068171c01d4e89bf9217854fdc01105f1c82105ba2ed7ca6240bd17adbee4",
+      "nullscape.zip": "2b47a5abc5d662ca18129ff257dc8f7fa9bbd765af825925064d304bda185b0f",
+      "structory-towers.zip": "685e8a570b25ffefb57bb7a8878349a6651aa7dd8714d70054b045a671ddba93",
+      "structory.zip": "7a1b135c9a35a64fd42f1669b260adc63dd45a2f1dc6fda5d05cd3dede1e36a8",
+      "towns-and-towers.zip": "84d50197a60bd3c286eba7f15c753d85a3fea57794a4b7eb4005578092079088"
+    },
+    "profiles": [
+      "solo",
+      "one whitelisted loopback guest"
+    ],
+    "observed_on_both": {
+      "ship_chest": [
+        -651,
+        69,
+        -612
+      ],
+      "ship_barrel": [
+        -648,
+        71,
+        -593
+      ],
+      "pillagers_in_range": 16,
+      "nether_spawner": [
+        -606,
+        9,
+        960
+      ],
+      "normal_vault": [
+        -625,
+        9,
+        955
+      ],
+      "ominous_vault": [
+        -624,
+        9,
+        952
+      ]
+    },
+    "solo_loot_rolls_to_first_key": {
+      "normal": 2,
+      "ominous": 3
+    },
+    "dedicated_first_guest_name": "rejected by whitelist",
+    "scope": "Both installers ran in temporary directories. Client used the isolated Horizon launcher and preinstalled pinned version. Staged ZIPs matched the runtime tests by hash.",
+    "client_registry_hardlinks": 62,
+    "previous_selection_restored": true,
+    "server_stage_shared": true
   }
 }

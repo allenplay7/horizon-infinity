@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Outlands installers](docs/setup.md#add-the-two-atm10-structures) can now add Illager Warship and Nether Trials locally with a single option. Solo and a dedicated guest saw both structures without a native build.
+
 - [Two local ATM10 conversions and optional camps](docs/structures.md) ran alongside the ten Workshop world packs. The guest rejoined in the Nether after a server restart.
 - A [Survival production line](docs/survival-tech.md#automatic-iron-processing) turned three raw iron into four ingots through a generator, chamber, furnace and hoppers.
 - [Settings checks](docs/atm-settings.md) cover nine profile values and 22 more JEI and Mekanism defaults. The public Experimental 4 archive is unchanged.

@@ -1,22 +1,41 @@
 """Install the preview in a new launcher instance, leaving the previous instance selected."""
 from pathlib import Path
-import os,subprocess,sys,json,runpy,tomllib,zipfile,shutil
+import os,subprocess,json,runpy,tomllib,zipfile,shutil
+import argparse
 root=Path(__file__).resolve().parents[1]
 tools=root/'tools'
-import argparse
-parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('launcher',nargs='?')
-edition=parser.add_mutually_exclusive_group()
-edition.add_argument('--outlands',action='store_true',help='Install Experimental 4 with the reviewed defaults')
-edition.add_argument('--frontier',action='store_true',help='Install the 43-mod Experimental 3 profile')
-edition.add_argument('--expanded',action='store_true',help='Install the 20-mod Experimental 2 profile')
-parser.add_argument('--world-packs', action='store_true', help='Add five reviewed world packs to a new Outlands profile')
-args=parser.parse_args()
-if args.world_packs and not args.outlands:parser.error('--world-packs requires --outlands')
-launcher=args.launcher or str(Path(os.environ['LOCALAPPDATA'])/'Programs/Horizon Launcher/horizon-launcher.exe')
-def cli(*args):
+
+
+def parse_args(argv=None):
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('launcher',nargs='?')
+    edition=parser.add_mutually_exclusive_group()
+    edition.add_argument('--outlands',action='store_true',help='Install Experimental 4 with the reviewed defaults')
+    edition.add_argument('--frontier',action='store_true',help='Install the 43-mod Experimental 3 profile')
+    edition.add_argument('--expanded',action='store_true',help='Install the 20-mod Experimental 2 profile')
+    parser.add_argument('--world-packs', action='store_true', help='Add five reviewed world packs to a new Outlands profile')
+    parser.add_argument('--atm-structures', type=Path, metavar='HELLISHTRIALS_JAR',
+                        help='Also stage local Nether Trials and Illager Warship')
+    args=parser.parse_args(argv)
+    if args.atm_structures and not (args.outlands and args.world_packs):
+        parser.error('--atm-structures requires --outlands --world-packs')
+    if args.world_packs and not args.outlands:
+        parser.error('--world-packs requires --outlands')
+    return args
+
+
+def instance_cli(launcher,*args):
     return json.loads(subprocess.check_output([launcher,'instance',*args,'--json']))
-def install():
+
+
+def install(args):
+    world_worker = runpy.run_path(str(tools/'outlands-world.py')) if args.world_packs else None
+    structures = world_worker['preflight_structures'](args.atm_structures) if args.atm_structures else None
+    launcher=args.launcher or str(Path(os.environ['LOCALAPPDATA'])/'Programs/Horizon Launcher/horizon-launcher.exe')
+
+    def cli(*command):
+        return instance_cli(launcher, *command)
+
     before=cli('list')
     edition_number=4 if args.outlands else 3 if args.frontier else 2 if args.expanded else 1
     name=f'Horizon Infinity Experimental {edition_number}'
@@ -59,8 +78,12 @@ def install():
         configs=runpy.run_path(str(tools/'generate-configs.py'))
         if args.outlands:configs['seed_outlands'](home)
         configs['apply'](home, expanded=edition_number >= 2)
-        if args.world_packs:runpy.run_path(str(tools/'outlands-world.py'))['prepare'](home,cache)
+        if world_worker is not None:
+            if structures is None:
+                world_worker['prepare'](home,cache)
+            else:
+                world_worker['prepare'](home,cache,atm_structures=structures)
         print(name,'installed:',len(pins),'checked files')
     finally:
         if not any(i['id']==previous and i['selected'] for i in cli('list')):cli('select',previous)
-if __name__=='__main__':install()
+if __name__=='__main__':install(parse_args())

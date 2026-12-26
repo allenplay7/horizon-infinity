@@ -1,6 +1,6 @@
 # Nether Trials & Chambers
 
-[Workshop world setup](structures.md) · [Original ATM10 release](https://www.curseforge.com/minecraft/mc-mods/hellish-trials/files/7445277) · [Test record](../tests/structures.json)
+[Outlands installer](setup.md#add-the-two-atm10-structures) · [Workshop world setup](structures.md) · [Original ATM10 release](https://www.curseforge.com/minecraft/mc-mods/hellish-trials/files/7445277) · [Test record](../tests/structures.json)
 
 ![A lantern-lit Nether Trials chamber in Horizon](images/nether-trials.png)
 

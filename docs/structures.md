@@ -1,5 +1,7 @@
 # Extra structures for Workshop
 
+For the regular launcher version, use the [Outlands installer option](setup.md#add-the-two-atm10-structures). The instructions below cover the larger native trial.
+
 [Illager Warship](warship.md) and [Nether Trials & Chambers](nether-trials.md) use the original releases from ATM10 8.8. [Small Structures](https://modrinth.com/datapack/small-structures/version/OcSVVBbP) is an optional addition for players who want more camps and ruins. Skip Small Structures for a closer match to ATM10. These additions leave the public Experimental 4 install unchanged.
 
 ![Illager Warship among icebergs on seed 4242](images/warship.png)

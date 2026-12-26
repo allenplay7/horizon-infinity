@@ -27,6 +27,14 @@ The dedicated test used 50 server packages and one guest over loopback. The serv
 
 [View the Aquite axe recipe on the connected guest](images/outlands-aquite-axe.png)
 
+## Local ATM10 structures
+
+[Current installer instructions](setup.md#add-the-two-atm10-structures) · [Test record](../tests/structures.json) · [Screenshots](structures.md)
+
+The regular Horizon engine ran Illager Warship and Nether Trials on Windows with the 62 client packages, 50 server packages, one registration companion on each side and eight matching world ZIPs. This option uses the installer in the current source tree. The original Experimental 4 release archive predates it. Both installer commands produced the same eight ZIP hashes as the runtime tests. The isolated launcher shared all 62 registry archives through hard links and restored its previous selection.
+
+On seed `4242`, solo play and a guest on the dedicated server confirmed a ship with 16 nearby pillagers, a chest and a barrel. In the Nether, both saw a spawner and two vault variants. Both key types dropped in solo loot-table probes. The tests used commands. The [larger Workshop test](nether-trials.md) also checked key use and the spawner lifecycle.
+
 ## Optional world packs
 
 Use [the world pack installer](setup.md#add-world-packs) before starting a world. This option adds five publisher downloads, a locally built registration companion and a generated compatibility ZIP. Keep them enabled for the life of the save. Removing Nullscape can break the world.
