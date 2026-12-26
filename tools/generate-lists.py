@@ -81,9 +81,6 @@ def candidate_link(mod_id, registry, base, native, *, alternative=False):
     if "release" not in version and asset.netloc == "github.com" and "/releases/download/" in asset.path:
         project, asset_path = asset.path.split("/releases/download/", 1)
         release = f"https://github.com{project}/releases/tag/{asset_path.split('/')[0]}"
-    if mod_id == "mekanism" and "/allenplay7/mekanism-horizon/" in release:
-        release="../native-setup.md"
-        annotations.append("restricted archive")
     name = f"{mod_id} {version['version']}"
     return f"{link(name, release)} ({', '.join(annotations)})"
 

@@ -28,7 +28,7 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 | Area | Evidence and remaining work |
 | --- | --- |
-| Native preview access | The pinned Mekanism source package currently requires separate access. The public 15-mod preview is independent. |
+| Native preview setup | The separate native profile uses exact source archives and requires source review and explicit trust before building. [Mekanism archive](https://github.com/allenplay7/horizon-infinity/releases/tag/native-input-0342a42) · [Native setup](native-setup.md) |
 | Lootr | Horizon rejected nine advancement files using five custom trigger IDs. Two players received independent loot and retained both claims on restart. The upstream advancement rewards remain broken. [Technical diagnosis](../integrations/lootr/README.md) |
 | Foundry | Foundry and the original Iron Furnaces share block and item IDs. Install one only. Foundry’s optional recipe transfer hook targets a different JEI port from the public pack. Six conditional recipes require Allthemodium. |
 | Shared materials | The native preview lacked a silver provider. The optional materials add-on supplies one. All five ores generated in fresh chunks. Silver ingot and silver furnace crafting worked with seeded inputs. Miner tag lookup still needs testing. |
@@ -38,5 +38,7 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 ## What the automation can prove
 
 The [preflight](../integrations/native/README.md) checks package hashes, declared dependencies, namespaces, tags and comparable recipe inputs. It cannot detect every dynamically registered ID, key collision, item duplication loop, side effect or balance issue. GitHub and GitLab searches are bounded. Maintainers still need to review source, licenses and gameplay before promoting a candidate.
+
+Submit individual mod fixes to the relevant upstream port repository. [Upstream projects](port-choices.md#upstream-projects)
 
 [Windows evidence](../tests/windows.json) · [Dedicated restart](../tests/network.json) · [Release gates](../ROADMAP.md)

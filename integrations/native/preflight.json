@@ -2681,7 +2681,7 @@
         "#c:ingots/steel"
       ],
       "recipe_material_tags_without_packaged_item_tag": [],
-      "release": "https://github.com/allenplay7/mekanism-horizon/releases/tag/v0.4.0%2Bhz.0342a42",
+      "release": "https://github.com/allenplay7/horizon-infinity/releases/tag/native-input-0342a42",
       "replace_tag_paths": [],
       "resource_counts": {
         "assets/blockstates": 69,
@@ -2706,7 +2706,7 @@
       },
       "sha256": "61b14432d0fd1404c7e06e6d58e7b75afcac0605a7940b128a493bc596109385",
       "side": "both",
-      "url": "https://github.com/allenplay7/mekanism-horizon/releases/download/v0.4.0%2Bhz.0342a42/mekanism-0.4.0%2Bhz.0342a42.hmod",
+      "url": "https://github.com/allenplay7/horizon-infinity/releases/download/native-input-0342a42/mekanism-0.4.0%2Bhz.0342a42.hmod",
       "version": "0.4.0+hz.0342a42"
     },
     "shulkerboxtooltip_hzn": {
