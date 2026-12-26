@@ -6,6 +6,8 @@ An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage 
 
 Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Launch the prepared **InfinityOutlandsPlus** world. Keep existing saves on their original setup. [Recipe viewer fix and tests](docs/outlands-smoke.md) · [Map disconnect on reopen?](docs/map-recovery.md)
 
+**Using a Refined Storage Importer?** Older builds can lose items when storage fills up. [Check your version and see the fix](docs/outlands-power.md#send-mined-items-straight-to-the-disk).
+
 ## Choose a setup
 
 | Setup | What you get |

@@ -28,7 +28,7 @@ Use these switches on the original install command. You can combine the first th
 | `--no-small-structures` | Skip the extra camps and ruins. |
 | `--no-compression` | Skip Compact Blocks and its recipe ZIP together. Use this on both sides to keep the nine-ZIP layout. |
 | `--no-client-extras` | Skip all three client extras. Use this switch only on clients. |
-| `--stock-storage` | Use the original Refined Storage on both sides. This removes the vertical Miner power connection. |
+| `--stock-storage` | Use the original Refined Storage on both sides. This removes the Miner power connection and [Importer overflow fix](outlands-power.md#importer-checks). |
 | `--stock-jei` | Use the original registry viewer on both client and server. It can time out on reopen. |
 | `--native-jei --trust-native-code` | Choose the [native recipe viewer](outlands-viewer.md#fresh-install) on the full solo setup. Native code runs with your account permissions. |
 | `--world-packs` | Use the earlier six ZIPs without the two ATM10 structures, Small Structures, compression, Expedition or the three client extras. |

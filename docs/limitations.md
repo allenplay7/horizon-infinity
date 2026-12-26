@@ -25,7 +25,7 @@ The engine reports five XNet source models with unsupported properties. The [Wor
 
 The [optional late-game trial](late-crafts.md) still logs the original Vast Star recipe failure before the replacement loads. The new recipe crafted successfully. Removing Vast Star from an initialized world can prevent reopening it.
 
-The [extra structure test](structures.md) covered solo play and one guest on a loopback server. Stage the ZIPs in a fresh world. Illager Warship and Nether Trials come from ATM10 8.8. They use local data conversion without executing Java. Small Structures is optional. The dungeon checks used commands to clear mobs. Combat and loot balance are unverified.
+The [extra structure test](structures.md) covered solo play and one guest on a loopback server. Stage the ZIPs in a fresh world. Illager Warship and Nether Trials come from ATM10 8.8. They use local data conversion without executing Java. Small Structures is enabled by default in full Outlands. Both sides can opt out. The dungeon checks used commands to clear mobs. Combat and loot balance are unverified.
 
 ### Which projects still need a port?
 

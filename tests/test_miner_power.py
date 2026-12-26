@@ -31,6 +31,25 @@ class StorageTests(unittest.TestCase):
         self.assertEqual((before.hex(), after.hex(), length), (STOCK["sha256"], PIN["sha256"], PIN["size"]))
         self.assertEqual(sha256(binary).hexdigest(), PIN["delta_sha256"])
 
+    def test_live_importer_evidence_matches_installer(self):
+        evidence = json.loads((ROOT / "tests/miner-automation.json").read_bytes())
+        self.assertEqual((evidence["archive"], evidence["sha256"], evidence["build"]),
+                         (PIN["file"], PIN["sha256"], PIN["sdk"]))
+        checks = evidence["capacity"]["checks"]
+        self.assertTrue({"missing", "extract_only", "one_space", "full", "restart",
+                         "guest_withdraws_stack", "both_disks_partial"} <= {row[0] for row in checks})
+        for label, before, after in checks:
+            with self.subTest(label=label):
+                self.assertEqual(sum(x or 0 for x in before), sum(x or 0 for x in after))
+                for state in (before, after):
+                    self.assertLessEqual(state[1] or 0, 1024)
+                    self.assertLessEqual(state[2] or 0, 65536)
+        sample = evidence["mining"]["samples"][-1]
+        seconds = (sample["ticks"][1] - sample["ticks"][0]) / 20
+        cycles = sample["damage"][1] - sample["damage"][0]
+        self.assertEqual(sample["miner_fe"][0] - sample["miner_fe"][1], seconds * 15 + cycles * 600)
+        self.assertEqual(sample["crystals"][1], sample["withdrawn_after_restart"])
+
     def test_changed_endpoints_refused_before_install(self):
         for name, expected in (("miner_sha256", "Miner changed"), ("sdk", "pinned Outlands SDK"),
                                ("id", "pinned Outlands SDK"), ("horizon", "pinned Outlands SDK")):
@@ -60,7 +79,8 @@ class StorageTests(unittest.TestCase):
             with ZipFile(original) as before, ZipFile(rebuilt) as after:
                 changed = {name for name in before.namelist() if before.read(name) != after.read(name)}
                 self.assertEqual(changed, {"mod.wasm", "uses.json", "horizon-mod.toml", "Cargo.toml",
-                                           "Cargo.lock", "src/lib.rs", "src/rsextra.rs", "src/autocraft.rs"})
+                                           "Cargo.lock", "src/lib.rs", "src/rsextra.rs", "src/autocraft.rs",
+                                           "src/almacen.rs", "src/red.rs"})
                 for name in ("LICENSE", "LICENSE_REFINED_STORAGE.md"):
                     self.assertEqual(after.read(name), (TOOL["PATCH"] / name).read_bytes())
 

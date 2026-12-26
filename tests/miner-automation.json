@@ -1,0 +1,109 @@
+{
+  "build": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "game": "26.4.1",
+  "archive": "refined_storage_horizon-2.1.9+infinity.3.hmod",
+  "sha256": "a336dd1c996234edd637e44138e43c1bbebcaaa4e91256a90061203b2c9e1f77",
+  "platform": "Windows, loopback server, non-operator Survival guest",
+  "setup": "68 client archives, 53 server archives, ten ZIPs. Server placed the machines and frame, supplied materials, stepped ticks and seeded disk counts. Guest inserted a Basic Component and used the Grid. No void filter.",
+  "previous": {
+    "archive": "refined_storage_horizon-2.1.9+infinity.2.hmod",
+    "sha256": "b00305d1ade9f7eaca34c74f3b66f060447ad2b335418e3b9f49c96a4cc8f8c4",
+    "missing_disk": {
+      "miner_before": 37,
+      "miner_after": 0,
+      "lost": 37
+    },
+    "one_space": {
+      "miner_before": 37,
+      "disk_before": 1023,
+      "miner_after": 0,
+      "disk_after": 1024,
+      "lost": 36
+    }
+  },
+  "mining": {
+    "inputs": "32 Stone Structures, Basic Component, 18 supported AE2 Quartz Clusters, standard Miner under normal Controller, east-facing Importer below Grid, 64k disk",
+    "samples": [
+      {
+        "revision": 2,
+        "ticks": [
+          14755,
+          15155
+        ],
+        "miner_fe": [
+          12425,
+          8525
+        ],
+        "controller_fe": [
+          200,
+          200
+        ],
+        "damage": [
+          0,
+          6
+        ],
+        "crystals": [
+          0,
+          2
+        ],
+        "withdrawn_after_restart": 2
+      },
+      {
+        "revision": 3,
+        "ticks": [
+          15673,
+          16073
+        ],
+        "miner_fe": [
+          8135,
+          4235
+        ],
+        "controller_fe": [
+          200,
+          200
+        ],
+        "damage": [
+          6,
+          12
+        ],
+        "crystals": [
+          0,
+          3
+        ],
+        "withdrawn_after_restart": 3
+      }
+    ],
+    "guest_crystals_after_both_withdrawals": 5,
+    "disk_after_both_withdrawals": 0
+  },
+  "capacity": {
+    "notes": "Separate cobblestone fixture. Before and after counts include both Miner output slots, all disks and guest. Disk fills and space freed between rows are seeded unless a guest withdrawal is listed. Null denotes no disk.",
+    "columns": [
+      "miner",
+      "disk_1k",
+      "disk_64k",
+      "guest"
+    ],
+    "checks": [
+      ["missing", [37, null, null, 0], [37, null, null, 0]],
+      ["extract_only", [37, 0, null, 0], [37, 0, null, 0]],
+      ["writable", [37, 0, null, 0], [0, 37, null, 0]],
+      ["one_space", [37, 1023, null, 0], [36, 1024, null, 0]],
+      ["full", [36, 1024, null, 0], [36, 1024, null, 0]],
+      ["partial", [36, 1003, null, 0], [15, 1024, null, 0]],
+      ["waiting", [15, 1024, null, 0], [15, 1024, null, 0]],
+      ["restart", [15, 1024, null, 0], [15, 1024, null, 0]],
+      ["room_restored", [15, 1009, null, 0], [0, 1024, null, 0]],
+      ["two_output_slots", [83, null, 65505, 0], [52, null, 65536, 0]],
+      ["guest_withdraws_stack", [52, null, 65536, 0], [0, null, 65524, 64]],
+      ["split_disks", [64, 0, 65524, 64], [0, 52, 65536, 64]],
+      ["both_disks_partial", [43, 1009, 65526, 64], [18, 1024, 65536, 64]]
+    ]
+  },
+  "logs": {
+    "client_server_pairs": 3,
+    "mod_load_errors": 0,
+    "traps": 0,
+    "errors": 0
+  }
+}

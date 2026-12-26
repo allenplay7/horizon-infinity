@@ -10,6 +10,12 @@ The installer obtains the registry archive for Refined Storage Horizon 2.1.9 by 
 
 The hook checks the regular Controller, the energy setting, the position below it and both energy handlers. It requests at most 100 FE every 20 ticks, stopping at a 200 FE reserve. Only the standard `infinity_nexus_miner:miner` is eligible. The buffer is shared with the Miner's own operations. Timing and the reserve are Outlands compatibility choices.
 
+## Import safety
+
+[import.rs](import.rs) replaces the two import loops in `red.rs` and `almacen.rs` with one transfer routine. The Grid interface loop in `almacen.rs` is disabled upstream and remains disabled. The old code committed extraction before checking storage. When a disk refused part of a stack, a machine with an output-only slot could reject the return.
+
+Each attempt now uses one host transaction for extraction and storage. Nested disk writes join that transaction. A partial insert rolls back both inventories, then retries once with the amount that fit. A second refusal rolls back again. Only committed items count toward the transfer budget. Explicit excess voiding still consumes items. Third-party external inventories need to honor Horizon's transaction journal.
+
 ## Reproduce
 
 From the repository root with Python 3.11 or later, run the following to verify the download, delta, output hash, SDK usage and all rebuild inputs. The independent recipe audit also needs the pinned Miner archive in the cache.
@@ -29,3 +35,24 @@ cargo horizon-mod fits target/horizon-mod/refined_storage_horizon.hmod --build 0
 ```
 
 The registry build uses SDK `c666da0`. Its package loaded in the test world, but the compatibility checker flagged the container layout. The integration targets the pack's exact SDK and adapts the screen slot positions and neighbor callback. The reviewed archive passed the package check and the build checker reported **made for**. A different toolchain can produce different bytes.
+
+## Run the full-disk regression
+
+Use a disposable full Outlands server bound to `127.0.0.1` with world name `InfinityPress`. The [probe](../../../tools/probe-importer.py) changes the test inventories, advances frozen ticks and leaves its test disk behind. Use a fresh, clear area with no other connected devices. Keep voiding off and the Importer filter empty.
+
+| Position | Block |
+| --- | --- |
+| 273 195 259 | Standard Miner with no frame or component. Burn one coal and leave its slots empty. |
+| 273 196 259 | Normal Controller |
+| 273 196 260 | Grid |
+| 273 196 261 | Empty Disk Drive |
+| 273 195 260 | `refined_storage_horizon:importador[facing=south]` |
+
+Connect a guest in the chunk. Once the Controller has at least 100 FE, run `tick freeze` in the server console. From the repository root, run the first command. Restart the server and client, return to the chunk and freeze ticks again before running the second command.
+
+```powershell
+python tools/probe-importer.py PATH_TO_SERVER_EXE PATH_TO_DISPOSABLE_SERVER start
+python tools/probe-importer.py PATH_TO_SERVER_EXE PATH_TO_DISPOSABLE_SERVER resume
+```
+
+The first run leaves 15 cobblestone in the Miner and 1,024 on the disk. The second checks both values, frees exactly 15 spaces and verifies that the Miner empties and the disk fills again. Run `tick unfreeze` when finished.

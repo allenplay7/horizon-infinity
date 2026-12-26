@@ -52,6 +52,11 @@ def storage_pins(mods, pins):
             or not patched["version"] or patched["version"] == original["version"]
             or not re.fullmatch(r"[a-f0-9]{64}", patched["sha256"])):
         raise ValueError("Unexpected reviewed Refined Storage pin")
+    previous = mods / "refined_storage_horizon-2.1.9+infinity.2.hmod"
+    if previous.name != patched["file"] and previous.is_file():
+        raise ValueError("Found Refined Storage 2.1.9+infinity.2. Importers can lose items when a drive "
+                         "rejects a transfer. Disconnect the Importer and see docs/outlands-power.md. "
+                         "Keep this save separate from a fresh full install.")
     patched_file = mods / patched["file"]
     if not patched_file.exists() and not patched_file.is_symlink():
         return original, original
@@ -330,6 +335,8 @@ def main():
     if active_storage is not None:
         edition = "original registry" if active_storage == original_storage else "reviewed patched"
         print(f'Refined Storage {active_storage["version"]} ({edition}) verified.')
+        if active_storage == original_storage:
+            print("Original storage lacks the Importer overflow fix. See docs/outlands-power.md.")
     if (args.profile / "horizon-mods" / EXPEDITION_FILE).is_file():
         print("Base Infinity Expedition matches.")
     if has_compression:

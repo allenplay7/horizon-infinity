@@ -17,11 +17,24 @@ One coal provides **8,000 FE**. The three-block network used 14 FE per second at
 
 The connection moves up to 100 FE per 20 ticks and stops topping up at 200 FE. The Controller can still hold 32,000 FE from other sources. Its energy indicator can look almost empty during normal operation. Check whether the Grid accepts a stack.
 
+## Send mined items straight to the disk
+
+Put an **Importer** under the Grid, touching the Miner. If the Grid is east of the Controller, the tested Importer faces east with its back against the Miner. Start with an empty filter and leave excess voiding off.
+
+```text
+Controller   Grid       Disk Drive
+Miner        Importer
+```
+
+The mining frame fits below this layout. With the Importer attached, the network used **15 FE per second**. Six mining operations and 20 seconds of network upkeep used 3,900 FE. The Miner produced three Certus Quartz Crystals in that run. Drops vary.
+
+**Older builds can lose machine output when a disk refuses items.** On older builds, disconnect the Importer and transfer output manually if the drive could fill up or reject items. The full installer now keeps rejected items in the Miner and retries when space opens up. Deliberately enabling excess voiding still discards matching overflow.
+
 ## Which installations work?
 
-Use the same build on the host and every client. The full installer uses Refined Storage `2.1.9+infinity.2`. Run `python tools/check-outlands.py PATH_TO_PROFILE --files-only` to see the installed version. Add `--server` when checking a server folder.
+Use the same build on the host and every client. The full installer uses Refined Storage `2.1.9+infinity.3`. Run `python tools/check-outlands.py PATH_TO_PROFILE --files-only` to see the installed version. Add `--server` when checking a server folder.
 
-The original `.hpack`, bare install, six-ZIP option and older profiles keep the original storage port. Adding `--stock-storage` to both installation commands also selects the original. It can receive power from another source but cannot draw from the Miner by itself. Keep existing saves on their current setup.
+The original `.hpack`, bare install and six-ZIP option use the original storage port. Earlier full installs may have the original or `2.1.9+infinity.2`. Only the current full build includes both the power connection and the Importer fix. Adding `--stock-storage` to both installation commands also selects the original. It can receive power from another source but cannot draw from the Miner by itself. Keep existing saves on their current setup.
 
 ## What passed
 
@@ -34,6 +47,23 @@ A non-operator guest used Survival controls on a disposable Windows server with 
 | Storage | The disk retained the original 128 tuff. After 15 more stacks, a restart and 17 withdrawals, the player had all 1,088 and the disk was empty. [Grid after reconnect](images/outlands-grid-return.png) |
 | Fuel and isolation | A guest loaded one coal into an empty Miner and measured 8,000 FE. A sideways Miner, a Miner under a Creative Controller and one under a well-charged Controller kept their energy. |
 
-The 64k disk test went beyond 1,024 items. Filling it to capacity, running the Miner while it supplies power, long sessions and gathering every ingredient in Survival remain open.
+Full Outlands with the updated storage build passed fresh launch and reopen using both the default WASM recipe viewer and the optional native viewer. All four runs joined Chunk Map and saved. The default viewer loaded 5,586 recipes in 23 batches each time.
+
+## Importer checks
+
+The old build lost 37 of 37 cobblestone with no disk and 36 of 37 with one space free. On the updated build, all 13 inventory checks balanced. We seeded disk counts on a disposable server to reach capacity.
+
+| Situation | Result |
+| --- | --- |
+| No disk or read-only disk | All 37 stayed in the Miner. Making the drive writable moved all 37. |
+| One space left | One entered the disk. The remaining 36 waited. |
+| Full 1k disk on restart | The disk held 1,024 and the Miner retained 15. Freeing 15 spaces cleared the queue. |
+| Full 64k disk | The Miner kept 52 across two slots. A guest withdrew 64 from the Grid. The Miner emptied and the disk held 65,524. |
+| Two disks with 25 spaces between them | The disks accepted 10 and 15. All 18 remaining blocks stayed in the Miner. |
+| Mining while powering the network | After a restart the guest retrieved three newly mined crystals, bringing the inventory to five. The disk was empty. |
+
+![Three Certus Quartz Crystals on the Grid after restart and two in the player inventory](images/outlands-import.png)
+
+[Importer measurements](../tests/miner-automation.json) and [repeatable test](../integrations/energy/controller/README.md#run-the-full-disk-regression). External storage, concurrent autocrafting, long sessions and gathering every ingredient in Survival remain open.
 
 [Measurements](../tests/miner-power.json) · [Patch source and credits](../integrations/energy/controller/README.md)

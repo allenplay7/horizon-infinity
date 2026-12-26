@@ -10,7 +10,7 @@ from zipfile import ZipFile
 HERE = Path(__file__).resolve().parent
 STOCK = HERE.parents[2] / ".cache/refined_storage_horizon-2.1.9.hmod"
 SHA256 = "c9c813cb985800a0c646ff717458e7e3066d55a867ef338c2f1e26bc862edfcd"
-VERSION = "2.1.9+infinity.2"
+VERSION = "2.1.9+infinity.3"
 SDK = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 
 
@@ -40,6 +40,19 @@ pub(crate) fn slots_of(v: Vec<Option<[f32; 2]>>) -> Vec<Option<[f32; 2]>> { v }"
             "fn neighbor_changed(&self, level: &mut dyn LevelTicksHost,")
     anchor = "impl BlockEntityPart for Controller {"
     replace("src/autocraft.rs", anchor, anchor + "\n" + (HERE / "feed.rs").read_text(encoding="utf-8"))
+    # Replace both copies of the extract-then-return sequence in the pinned archive.
+    for name, indent, end, call in (
+        ("src/red.rs", " " * 8, "left -= put.min(left);",
+         "let put = almacen::import_slot(host, level, sources, &cap, i, &r, n);"),
+        ("src/almacen.rs", " " * 16, "moves -= 1;",
+         "if import_slot(host, level, sources, &cap, i, &r, n) == 0 { continue; }"),
+    ):
+        text = files[name].decode()
+        extract = text.index("let got = host.transaction(|h, tx| Ok::<u32, ()>(cap.extract(")
+        start = text.rindex(indent + "let Some(proto) = r.to_stack(1)", 0, extract)
+        stop = text.index(indent + end, extract)
+        replace(name, text[start:stop], indent + call + "\n")
+    files["src/almacen.rs"] += b"\n" + (HERE / "import.rs").read_text(encoding="utf-8").encode()
     return files
 
 

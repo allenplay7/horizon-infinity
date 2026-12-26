@@ -416,6 +416,15 @@ class InstalledOutlandsTests(unittest.TestCase):
             self.assertIn(f"Missing {stock_file.name}", errors)
             self.assertIn(f"Extra package {unknown.name}", errors)
 
+    def test_old_storage_names_the_item_loss_risk(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            mods = Path(temporary)
+            previous = mods / "refined_storage_horizon-2.1.9+infinity.2.hmod"
+            previous.write_bytes(b"prior build")
+            with self.assertRaisesRegex(ValueError, "Importers can lose items"):
+                TOOL["storage_pins"](mods, TOOL["expected"]())
+            self.assertEqual(previous.read_bytes(), b"prior build")
+
     def test_storage_pin_can_be_absent_only_for_stock_or_without_storage(self):
         scope = TOOL["check"].__globals__
         stock = TOOL["expected"]()["refined_storage_horizon"]
