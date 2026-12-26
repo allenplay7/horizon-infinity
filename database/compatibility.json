@@ -2446,12 +2446,20 @@
     "java": [
       "illagerwarship"
     ],
+    "local_adapter": {
+      "file_id": 6561660,
+      "game": "26.4.1",
+      "guide": "docs/warship.md",
+      "name": "Illager Warship local data adapter",
+      "project_id": 1091632,
+      "version": "1.0.1"
+    },
     "name": "Illager Warship",
-    "note": "",
+    "note": "Natural ship generation, crew and saved container samples passed. Combat, loot balance and full parity remain unverified. Create the datapack locally from the pinned Java archive.",
     "ports": [],
     "projectID": 1091632,
     "slug": "illager-warship",
-    "status": "Missing"
+    "status": "Partial"
   },
   {
     "java": [
@@ -3822,12 +3830,20 @@
     "java": [
       "hellish_trials"
     ],
+    "local_adapter": {
+      "file_id": 7445277,
+      "game": "26.4.1",
+      "guide": "docs/nether-trials.md",
+      "name": "Nether Trials local data adapter",
+      "project_id": 1414295,
+      "version": "1.0.5"
+    },
     "name": "Nether Trials & Chambers",
-    "note": "",
+    "note": "Generated on solo and dedicated. Both spawner and vault types passed controlled checks. Combat balance and full parity remain unverified.",
     "ports": [],
     "projectID": 1414295,
     "slug": "hellish-trials",
-    "status": "Missing"
+    "status": "Partial"
   },
   {
     "java": [

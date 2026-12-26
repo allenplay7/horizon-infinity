@@ -10,6 +10,8 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 The [optional late-game trial](late-crafts.md) still logs the original Vast Star recipe failure before the replacement loads. The new recipe crafted successfully. Removing Vast Star from an initialized world can prevent reopening it.
 
+The [extra structure test](structures.md) covered solo play and one guest on a loopback server. Stage the ZIPs in a fresh world. Illager Warship and Nether Trials come from ATM10 8.8. They use local data conversion without executing Java. Small Structures is optional. The dungeon checks used commands to clear mobs. Combat and loot balance are unverified.
+
 ## Public pack
 
 | Issue | What it means for players |

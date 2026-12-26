@@ -94,10 +94,12 @@ def candidate_link(mod_id, registry, base, native, *, alternative=False):
 def candidate_cell(row, registry, base, native):
     alternatives = ALTERNATIVES.get(row["slug"], set())
     ids = sorted(row["ports"], key=lambda mod_id: (mod_id not in base and mod_id not in native, mod_id))
-    return "<br>".join(
-        candidate_link(mod_id, registry, base, native, alternative=mod_id in alternatives)
-        for mod_id in ids
-    )
+    candidates = [candidate_link(mod_id, registry, base, native, alternative=mod_id in alternatives)
+                  for mod_id in ids]
+    if adapter := row.get("local_adapter"):
+        guide = "../../" + adapter["guide"]
+        candidates.append(f"{link(adapter['name'], guide)} ({adapter['version']}, {adapter['game']}, local only)")
+    return "<br>".join(candidates)
 
 
 def first_letter(row):
@@ -146,7 +148,7 @@ def make_lists(groups, original, registry, release, native):
     available = [
         "# Mods with Horizon ports or candidates",
         "",
-        f"**{known} of {total} ATM10 projects** have a known port, a registry candidate or a functional alternative.",
+        f"**{known} of {total} ATM10 projects** have a known port, a registry candidate, a functional alternative or a local data adapter.",
         f"Inventory from the {source}. See [mods to port](missing.md) for the remaining projects.",
         "",
         f"- **{counts['partial']} partially tested**. Evidence covers the scenarios listed below.",

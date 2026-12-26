@@ -1,6 +1,7 @@
 """Compare pinned Horizon settings with factual values from the ATM10 8.8 distribution."""
 import argparse
 from collections import defaultdict
+import configparser
 import hashlib
 import json
 from pathlib import Path
@@ -37,7 +38,7 @@ FILES = {
     "jei_hzn": ("jei/jei-client.ini", "jei/blacklist.json"),
     "jei_horizon": ("jei/jei-client.ini", "jei/blacklist.json"),
     "mekanism": ("Mekanism/generators.toml", "Mekanism/world.toml",
-                 "Mekanism/general.toml", "Mekanism/tiers.toml"),
+                 "Mekanism/general.toml", "Mekanism/tiers.toml", "Mekanism/generator-storage.toml"),
     "mekanismtools": ("Mekanism/tools.toml", "Mekanism/tools-client.toml",
                       "Mekanism/tools-materials-startup.toml"),
     "mysticalagriculture": ("mysticalagriculture-common.toml",),
@@ -101,6 +102,12 @@ SELECTED = {
         "machine.energy_battery.capacity", "machine.energy_battery.minEnergyRate",
         "machine.energy_battery.energyRateCapacityFraction",
     ),
+    "jei/jei-client.ini": (
+        "appearance.centerSearch", "bookmarks.addBookmarksToFrontEnabled",
+        "ingredientList.drawBackground", "bookmarkList.drawBackground",
+        "search.modNameSearchMode", "search.tagSearchMode", "search.tooltipSearchMode",
+        "search.resourceLocationSearchMode", "search.creativeTabSearchMode",
+    ),
     "ironfurnaces-common.toml": ("furnaces", "misc.misc.lightupdates"),
     "Mekanism/generators.toml": (
         "heat_generator.heatGeneration", "heat_generator.heatGenerationLava",
@@ -108,7 +115,12 @@ SELECTED = {
         "heat_generator.tankCapacity",
     ),
     "Mekanism/general.toml": ("energy_conversion.feConversionRate",),
-    "Mekanism/tiers.toml": ("energy_cubes.basicCapacity", "energy_cubes.basicOutput"),
+    "Mekanism/generator-storage.toml": ("heatGenerator",),
+    "Mekanism/tiers.toml": (
+        *(f"energy_cubes.{tier}{field}" for tier in ("basic", "advanced", "elite", "ultimate")
+          for field in ("Capacity", "Output")),
+        "fluid_tanks.basicCapacity", "fluid_tanks.basicOutput",
+    ),
     "Mekanism/world.toml": ("enableRegeneration", "userWorldGenVersion", "tin", "osmium", "fluorite", "uranium", "lead", "salt"),
     "mysticalagriculture-common.toml": (
         "General.inferiumDropChance", "General.infusionCrystalUses", "General.growthAcceleratorCooldown",
@@ -201,6 +213,12 @@ def extract(archive, relative):
         return {"costs_limits.max_blocks": int(match.group(1))}
     if relative.endswith(".toml"):
         document = tomllib.loads(raw)
+    elif relative.endswith(".ini"):
+        ini = configparser.ConfigParser(interpolation=None)
+        ini.optionxform = str
+        ini.read_string(raw)
+        document = {section: {key: {"true": True, "false": False}.get(value, value)
+                              for key, value in ini[section].items()} for section in ini.sections()}
     elif relative.endswith(".json5"):
         # This release's hash-pinned Powah file uses JSON plus comments and trailing commas.
         without_comments = re.sub(r"/\*[\s\S]*?\*/|//[^\n]*", "", raw)
@@ -216,6 +234,71 @@ def extract(archive, relative):
             value = value[part]
         values[key] = value
     return values
+
+
+def compare_source_defaults(rows):
+    """Record defaults that already match without adding profile seeds."""
+    def field(mod, filename, key):
+        return rows[mod]["atm_values"][f"overrides/config/{filename}"][key]
+
+    def match(mod, filename, key, horizon_key, actual, evidence, normalize=None):
+        atm = field(mod, filename, key)
+        expected = normalize(atm) if normalize else atm
+        return {
+            "atm_file": f"overrides/config/{filename}", "atm_key": key, "atm_value": atm,
+            "comparable_atm_value": expected, "horizon_default": actual,
+            "horizon_key": horizon_key, "matches": expected == actual, "source": evidence,
+        }
+
+    viewer = [
+        ("appearance.centerSearch", "center_search", False),
+        ("bookmarks.addBookmarksToFrontEnabled", "bookmarks_front", False),
+        ("search.modNameSearchMode", "search_mod_name", "REQUIRE_PREFIX"),
+        ("search.tagSearchMode", "search_tag", "REQUIRE_PREFIX"),
+        ("search.tooltipSearchMode", "search_tooltip", "ENABLED"),
+        ("search.resourceLocationSearchMode", "search_identifier", "DISABLED"),
+        ("search.creativeTabSearchMode", "search_creative_tab", "DISABLED"),
+    ]
+    result = {"jei_hzn": [
+        match("jei_hzn", "jei/jei-client.ini", key, native, default, "jei_hzn/src/model.rs")
+        for key, native, default in viewer
+    ]}
+    for section in ("ingredientList", "bookmarkList"):
+        result["jei_hzn"].append(match(
+            "jei_hzn", "jei/jei-client.ini", f"{section}.drawBackground", "draw_list_background",
+            False, "jei_hzn/src/ui.rs",
+        ))
+
+    mekanism = "mekanism"
+    heat = "mekanism/src/mekanism-core/src/heat_generator.rs"
+    tiers = "Mekanism/tiers.toml"
+    # The Java config stores these values in joules. Horizon stores whole FE.
+    rate = field(mekanism, "Mekanism/general.toml", "energy_conversion.feConversionRate")
+    def forge_energy(joules):
+        return joules / rate
+
+    energy = [
+        match(mekanism, "Mekanism/general.toml", "energy_conversion.feConversionRate",
+              "joules_per_fe", 2.5, heat),
+        match(mekanism, "Mekanism/generator-storage.toml", "heatGenerator",
+              "heat_generator_capacity_fe", 64_000, heat, forge_energy),
+        match(mekanism, "Mekanism/generators.toml", "heat_generator.tankCapacity",
+              "lava_capacity_mb", 24_000, heat),
+        match(mekanism, tiers, "fluid_tanks.basicCapacity", "basic_fluid_tank_capacity_mb",
+              32_000, "mekanism/src/fluid_tank.rs"),
+        match(mekanism, tiers, "fluid_tanks.basicOutput", "basic_fluid_tank_output_mb_per_tick",
+              1_000, "mekanism/src/fluid_tank.rs"),
+    ]
+    for tier, capacity in (("basic", 1_600_000), ("advanced", 6_400_000),
+                           ("elite", 25_600_000), ("ultimate", 102_400_000)):
+        for label, native, amount in (("Capacity", "capacity_fe", capacity),
+                                      ("Output", "output_fe_per_tick", capacity // 1000)):
+            energy.append(match(
+                mekanism, tiers, f"energy_cubes.{tier}{label}", f"{tier}_energy_cube_{native}",
+                amount, "mekanism/src/cube/mod.rs", forge_energy,
+            ))
+    result[mekanism] = energy
+    return result
 
 
 def compare_data_packages():
@@ -351,6 +434,7 @@ def compare(archive):
         return rows[mod]["atm_values"][f"overrides/config/{source_file}"][field]
     settings = [
         ("ench_desc", "enchdesc.json", "only_on_books.value", "ench_desc.json", "only_on_books.value", "adopt-for-new-outlands-profiles"),
+        ("ench_desc", "enchdesc.json", "enabled.value", "ench_desc.json", "enabled.value", "matches-port-default"),
         ("ae2_horizon", "ae2-common.toml", "general.channels", "ae2_horizon/channels.txt", "channels", "matches-port-default"),
         ("gearbox_veinminer", "ftbultimine-server.snbt", "costs_limits.max_blocks", "gearbox_veinminer-common.toml", "max_blocks", "adopt-for-new-profiles"),
         ("ironfurnaces_foundry", "ironfurnaces-common.toml", "misc.misc.lightupdates", "ironfurnaces_foundry.json", "misc.lightupdates", "adopt-for-new-profiles"),
@@ -365,6 +449,8 @@ def compare(archive):
         for mod, java, key, native, field, classification in settings
     ]
     data, worlds = compare_data_packages()
+    for mod, defaults in compare_source_defaults(rows).items():
+        rows[mod]["verified_source_defaults"] = defaults
     return {
         "source": source, "coverage": len(rows), "supported_mappings": actions, "packages": rows,
         "feasible_registry_data": data, "world_data_packs": worlds,

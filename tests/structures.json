@@ -1,0 +1,185 @@
+{
+  "baseline": "late-crafts.json",
+  "guest_packages": 115,
+  "game": "26.4.1",
+  "horizon": "0342a42",
+  "platform": "Windows solo and loopback dedicated",
+  "seed": 4242,
+  "commands": "Separate controlled trials used spectator, teleport, locate, effects, entity queries, mob removal, loot rolls and vault interactions. No command-placed structures in the reported generation checks.",
+  "world_zips": {
+    "explorify.zip": "cb0843ae978063a7778fd4e1c2df34979e651c950ef81c1a239aa51f387c8bde",
+    "illager-warship-local.zip": "5cfd31fb4bde3a93002b15b1c926c1ee5dfbbf3680da19bbfb985f2edf6deae2",
+    "infinity_powah_loot-0.1.0.zip": "dec37605ec6eb8df6c626b7f7e48ccabbea8c20583f23ee2862e4cc985055084",
+    "nullscape.zip": "2b47a5abc5d662ca18129ff257dc8f7fa9bbd765af825925064d304bda185b0f",
+    "structory-towers.zip": "685e8a570b25ffefb57bb7a8878349a6651aa7dd8714d70054b045a671ddba93",
+    "structory.zip": "7a1b135c9a35a64fd42f1669b260adc63dd45a2f1dc6fda5d05cd3dede1e36a8",
+    "supplement-small-structures.zip": "2d25383c4e2007471a40658bae51053d3ca2841fbf21fb2a2cb06bbc3d31ce4f",
+    "towns-and-towers.zip": "84d50197a60bd3c286eba7f15c753d85a3fea57794a4b7eb4005578092079088",
+    "zz_infinity_deserts.zip": "ba48df6246254dc0f8398508da58ac9cbfec7cc9d876f2cfcd9d5651e7707bab",
+    "zz_infinity_regions_recipes.zip": "4bcd854d1dede98af6751e66d1ee3d1881d8175c737f1416a097eee35f951c31",
+    "zzz_infinity_endgame.zip": "535392a7fa9a5a2bb31b653d1b2d358cbb174094bc7dabd5489f58e5e29a221e",
+    "zzz_infinity_features.zip": "c73329070156077c5f155cfa59db8317cd659567a2948f5dc769eb2683ae1709",
+    "nether-trials-local.zip": "61a068171c01d4e89bf9217854fdc01105f1c82105ba2ed7ca6240bd17adbee4"
+  },
+  "before_fix": {
+    "method": "Earlier disposable world with unqualified biome IDs",
+    "natural_search": false,
+    "command_placement": true
+  },
+  "natural_generation": {
+    "illagerwarship:warship": {
+      "locate_xz": [
+        -640,
+        -576
+      ],
+      "chest_count": 3,
+      "barrel_count": 8,
+      "pillagers_within_72_of": [
+        -649.5,
+        80,
+        -592.5
+      ],
+      "pillagers_before_after": [
+        16,
+        16
+      ],
+      "chest_before_and_after": {
+        "position": [
+          -651,
+          69,
+          -612
+        ],
+        "sample": {
+          "minecraft:bread": 3,
+          "minecraft:iron_ingot": 1
+        }
+      },
+      "barrel_before_and_after": {
+        "position": [
+          -648,
+          71,
+          -593
+        ],
+        "sample": {
+          "minecraft:salmon": 1
+        }
+      }
+    },
+    "small_structures:cold/camp": {
+      "locate_xz": [
+        -464,
+        544
+      ],
+      "campfire": [
+        -461,
+        72,
+        547
+      ],
+      "lit": false
+    },
+    "small_structures:regular/camp": {
+      "locate_xz": [
+        96,
+        576
+      ],
+      "campfire": [
+        93,
+        118,
+        578
+      ],
+      "lit": true
+    },
+    "hellish_trials:nether_trial": {
+      "dimension": "minecraft:the_nether",
+      "locate_xz": [
+        -608,
+        960
+      ],
+      "survey_center": [
+        -607.5,
+        50,
+        960.5
+      ],
+      "radius": 76,
+      "trial_spawners": 32,
+      "vaults": 18,
+      "normal": {
+        "spawner": [
+          -606,
+          9,
+          960
+        ],
+        "spawned": 40,
+        "mob": "minecraft:cave_spider",
+        "last_state": "cooldown",
+        "key": "minecraft:trial_key",
+        "rolls_to_first_key": 1,
+        "vault": [
+          -591,
+          9,
+          955
+        ]
+      },
+      "ominous": {
+        "bad_omen_conversion_at": [
+          -626,
+          9,
+          907
+        ],
+        "spawner": [
+          -568,
+          16,
+          966
+        ],
+        "spawned": 8,
+        "mob": "minecraft:magma_cube",
+        "last_state": "cooldown",
+        "dropped_ominous_key_nearby": true,
+        "key": "minecraft:ominous_trial_key",
+        "rolls_to_first_key": 2,
+        "vault": [
+          -592,
+          9,
+          952
+        ]
+      },
+      "vault_checks": "Both consumed a loot-table key, unlocked and entered ejecting. Trial mobs cleared by command. Solo world reopened with corrected loot ZIP."
+    }
+  },
+  "unverified": [
+    "other structure variants",
+    "multiplayer combat and loot balance",
+    "full Survival dungeon clear"
+  ],
+  "server_packages": 104,
+  "dedicated": {
+    "guest_count": 1,
+    "seed": 4242,
+    "world_zip_count": 13,
+    "logged_in": true,
+    "pillagers": 16,
+    "guest_observed_blocks": [
+      "minecraft:chest",
+      "minecraft:barrel",
+      "minecraft:campfire",
+      "minecraft:trial_spawner",
+      "minecraft:vault (normal and ominous)"
+    ],
+    "matching_locates": [
+      "illagerwarship:warship",
+      "small_structures:cold/camp",
+      "hellish_trials:nether_trial"
+    ],
+    "save_flush": true,
+    "rejoin_dimension": "minecraft:the_nether",
+    "rejoin_position": [
+      -607.5,
+      11,
+      960.5
+    ],
+    "rejoin_blocks": [
+      "minecraft:trial_spawner",
+      "minecraft:vault (ominous)"
+    ]
+  }
+}

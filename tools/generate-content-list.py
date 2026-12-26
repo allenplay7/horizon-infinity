@@ -38,6 +38,7 @@ lines = [
     "The scan found 51 data-only projects across 217 checked releases. The tables show the first compatibility check. Actual placement, recipes and progression need testing in the game. An older game label means the publisher did not target this exact version.", "",
     "Rows marked **Included** match the public registry edition by hash. [Outlands results and exclusions](outlands.md) · [Install five world packs](setup.md#add-world-packs)", "",
     "The [largest combined trial](late-crafts.md) loaded **44 of 51** data-only projects. The seven excluded entries are listed below. Towns and Towers runs through its original world ZIP.", "",
+    "[Extra structures for a fresh Workshop world](structures.md) \u00b7 [Illager Warship](warship.md) \u00b7 [Nether Trials](nether-trials.md)", "",
     "## World packs", "",
     "These five ATM10 projects publish ordinary Minecraft data packs. They belong in a new world’s datapacks folder. The files stay with their publishers. The installer verifies both SHA-256 and SHA-512.", "",
     "| Pack | Version | Check against 26.4.1 |", "| --- | --- | --- |"

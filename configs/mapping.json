@@ -1,4 +1,26 @@
 {
+  "hellish-trials": {
+    "local_adapter": {
+      "project_id": 1414295,
+      "file_id": 7445277,
+      "name": "Nether Trials local data adapter",
+      "version": "1.0.5",
+      "game": "26.4.1",
+      "guide": "docs/nether-trials.md"
+    },
+    "note": "Generated on solo and dedicated. Both spawner and vault types passed controlled checks. Combat balance and full parity remain unverified."
+  },
+  "illager-warship": {
+    "local_adapter": {
+      "project_id": 1091632,
+      "file_id": 6561660,
+      "name": "Illager Warship local data adapter",
+      "version": "1.0.1",
+      "game": "26.4.1",
+      "guide": "docs/warship.md"
+    },
+    "note": "Natural ship generation, crew and saved container samples passed. Combat, loot balance and full parity remain unverified. Create the datapack locally from the pinned Java archive."
+  },
   "iron-furnaces": {
     "ports": [
       "ironfurnaces_foundry",

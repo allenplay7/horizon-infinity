@@ -2,7 +2,7 @@
 
 [Compare with ATM10 8.8](atm-settings.md) · [Review the data packages](content.md)
 
-For Experimental 4, run `python tools/generate-configs.py PATH_TO_PROFILE --outlands` before first launch. The installer does this automatically. Enchantment Descriptions now follows the ATM10 books-only setting. Existing files are preserved. [Check the installed values](atm-settings.md#check-your-profile). Item Scroller and Better Double Doors retain their own rule files because ATM10 8.8 supplies no matching overrides.
+For Experimental 4, run `python tools/generate-configs.py PATH_TO_PROFILE --outlands` before first launch. The installer does this automatically. Enchantment Descriptions follows the ATM10 books-only setting and remains enabled by default. Existing files are preserved. Item Scroller and Better Double Doors retain their own rule files because ATM10 8.8 supplies no matching overrides. Workshop's native JEI and Mekanism also have verified port defaults that require no new config files. [Installed config checks](atm-settings.md#check-your-profile) · [Source defaults](atm-settings.md#additional-verified-defaults)
 
 The original field inventory covers **39 distinct package IDs** across the base pack, Experimental 2, the ten-native-mod trial and the field overlay. Papillon Compass is shared by the expansion and candidate list. The references describe pinned versions and include packages whose behavior is fixed or defined by data.
 

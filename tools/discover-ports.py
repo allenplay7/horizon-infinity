@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.parse import quote
 from public_release import world_candidates, matches_evidence, optional_packages, select
+from tracker_local import reviewed_local_adapter
 
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
@@ -78,6 +79,8 @@ for r in rows:
     java=sorted({b['mod_id'] for b in baseline if names & (keys(b['name'])|keys(b['mod_id']))})
     matches=set().union(*(lookup.get(k,set()) for k in names|set(map(norm,java))))
     rule=rules.get(r['slug'],{})
+    adapter=reviewed_local_adapter(r,rule)
+    if rule.get('local_adapter') and not adapter:rule={}
     matches.update(set(rule.get('ports',[]))&ports.keys())
     world_id="datapack:"+r["slug"]
     if world_id in worlds:
@@ -87,9 +90,12 @@ for r in rows:
     if blocked and not matches:rule=dict(status='Incompatible',note='Withdrawn from Horizon registry: '+', '.join(blocked))
     if rule.get('status')=='Partial' and not matches_evidence(rule,matches,ports,public_pins,trial_pins):
         rule={}
-    out.append(dict(projectID=r['projectID'],name=r['name'],slug=r['slug'],java=java,ports=sorted(matches),
-        status=rule.get('status','Experimental' if matches else 'Missing'),note=rule.get('note','')))
+    row=dict(projectID=r['projectID'],name=r['name'],slug=r['slug'],java=java,ports=sorted(matches),
+        status=rule.get('status','Experimental' if matches else 'Missing'),note=rule.get('note',''))
+    if adapter:
+        row.update(status='Partial',local_adapter=adapter,note=rules[r['slug']]['note'])
+    out.append(row)
 save('compatibility',out)
 save('missing-mods',[r for r in out if r['status']=='Missing'])
-print(m['version'],len(rows),len(ports),sum(bool(r['ports']) for r in out))
+print(m['version'],len(rows),len(ports),sum(bool(r['ports'] or r.get('local_adapter')) for r in out))
 

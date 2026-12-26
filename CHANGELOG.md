@@ -1,5 +1,9 @@
 # Unreleased
 
+- [Two local ATM10 conversions and optional camps](docs/structures.md) ran alongside the ten Workshop world packs. The guest rejoined in the Nether after a server restart.
+- A [Survival production line](docs/survival-tech.md#automatic-iron-processing) turned three raw iron into four ingots through a generator, chamber, furnace and hoppers.
+- [Settings checks](docs/atm-settings.md) cover nine profile values and 22 more JEI and Mekanism defaults. The public Experimental 4 archive is unchanged.
+
 - Add [optional Compact Blocks and Vast Star integration](docs/late-crafts.md). Test a 115-package guest, 104-package server and ten world ZIPs. Confirm a nine-block compression round trip and a crafted Vast Star after restart.
 
 - Combine Workshop with Outlands in a [113-package guest and 102-package server trial](docs/combined.md). Keep the existing 33 native projects and nine world packs.

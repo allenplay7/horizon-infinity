@@ -1,10 +1,11 @@
 # ATM10 8.8 settings comparison
 
-Horizon Infinity uses four supported ATM10 settings across its different profiles in its defaults for new profiles. Four other verified fields already match the port defaults.
+Horizon Infinity uses four ATM10 settings when seeding new profiles. Five other fields checked from profile files already match the port defaults.
 
 | Horizon package | Setting | ATM10 8.8 value | Result |
 | --- | --- | --- | --- |
 | Enchantment Descriptions | `only_on_books.value` | `true` | New Outlands profiles show descriptions on enchanted books only. Existing files keep their values. |
+| Enchantment Descriptions | `enabled.value` | `true` | Matches the pinned file default. The in-game display toggle can also disable descriptions. |
 | Gearbox Veinminer | Maximum blocks per activation | 64 | Set the new-profile limit to 64. |
 | Iron Furnaces Foundry | `misc.lightupdates` | `true` | Set for new profiles. This value suppresses furnace light emission while lit. |
 | Mekanism | `heatGeneration` | 800 J input | Set for new profiles. This is the generator's base heat input. |
@@ -22,7 +23,7 @@ python tools/check-atm-defaults.py PATH_TO_PROFILE
 python tools/check-atm-defaults.py PATH_TO_PROFILE --workshop
 ```
 
-Use the first command for Outlands and the second for Workshop with Outlands. The Windows test profiles matched **3 of 3** and **8 of 8** verified fields respectively. These totals cover only the known direct mappings in the table. Other settings and Java scripts need separate evaluation.
+Use the first command for Outlands and the second for Workshop with Outlands. The generated Outlands config fixture matched **4 of 4** fields. The installed Windows Workshop profile matched **9 of 9** fields in a read-only check. The command checks files, while the source comparisons below document port defaults that require no seeding.
 
 ## Differences you may notice
 
@@ -37,6 +38,11 @@ Use the first command for Outlands and the second for Workshop with Outlands. Th
 | Explorer and Nature compasses | Papillon Compass is an alternative. Search-radius and sampling settings use different algorithms, and a matching cap was not established. |
 | FTB Ultimine | The 64-block limit carries over. The implementations apply exhaustion differently, so the two numbers use different scales. |
 | JEI, Lootr, EnderStorage and DimStorage | JEI's ATM client files were found and require a separate item and behavior compatibility review. The pinned DimStorage and EnderStorage archives register their own config files. No corresponding ATM override was observed for either package or for Lootr. |
+
+## Additional verified defaults
+
+- **Native JEI** starts with the search box off-center, adds bookmarks at the end, and draws no ingredient or bookmark background. Its mod-name and tag search require a prefix, tooltip search is enabled, and item ID and creative-tab searches are disabled. These nine ATM settings already match the port's defaults. Those matches cover the individual toggles and search modes. ATM's sort chain and blacklist lack a verified mapping.
+- **Mekanism** uses the same 2.5 J per FE conversion. Basic through Ultimate energy cube capacity and output match at 1.6, 6.4, 25.6 and 102.4 million FE, with corresponding limits of 1,600, 6,400, 25,600 and 102,400 FE/t. The basic fluid tank matches at 32,000 mB and 1,000 mB/t. The heat generator matches at 64,000 FE of energy storage and 24,000 mB of lava storage. These are source-level capacity and rate comparisons.
 
 ## Workshop
 

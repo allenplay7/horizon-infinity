@@ -1,0 +1,116 @@
+{
+  "format": [
+    129,
+    0
+  ],
+  "game": "26.4.1",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "packs": {
+    "amplified-nether": {
+      "dependencies": [],
+      "format": {
+        "id": "amplified_nether",
+        "max_format": [
+          129,
+          0
+        ],
+        "min_format": [
+          129,
+          0
+        ]
+      },
+      "game_versions": [
+        "26.4",
+        "26.4.1"
+      ],
+      "id": "wXiGiyGX",
+      "license": "LicenseRef-Stardust-Labs-License",
+      "reason": "Replaces the Nether noise settings, changes the noise height to 256, and increases vanilla gold, quartz and debris placement. Defer to an explicit terrain and progression variant.",
+      "release": "https://modrinth.com/datapack/amplified-nether/version/acjBwoCr",
+      "sha256": "ad8dc3e8c4218111dd9b633d68d31097a673812959942bec0da84935936c0f46",
+      "sha512": "ebb9c4dd840bf0fc859be4ed868aa6caa8592cc095b21679d20de05c695c0f5ad7195a13a2de11addd5c94e61c2f44592ef8dc33beaf31b6c533a4d5ddb619f8",
+      "size": 89080,
+      "status": "excluded",
+      "url": "https://cdn.modrinth.com/data/wXiGiyGX/versions/acjBwoCr/Amplified_Nether_v1.3.1%2B26.4.zip",
+      "version": "1.3.1+26.4",
+      "version_id": "acjBwoCr"
+    },
+    "better-bites": {
+      "dependencies": [],
+      "format": {
+        "max_format": 999,
+        "min_format": 82,
+        "pack_format": 88
+      },
+      "game_versions": [
+        "26.3",
+        "26.4"
+      ],
+      "id": "ahLoCaYB",
+      "license": "MIT",
+      "reason": "Replaces vanilla stew recipes and cake loot and introduces early Strength and Resistance food. Custom models also need the client resource layer.",
+      "release": "https://modrinth.com/datapack/better-bites/version/rCj44Jzy",
+      "sha256": "2a6819f8a6814f1aca9ea93097098e3c3fdfde39e0b3142640c8f4f199035360",
+      "sha512": "5d50905e6525de8bbf90c7828aa28c845cba759cde47260b85082626aaa0d6e6058e71dc81f36265291855482cfba44b4ac478a921dbb7c0126d6c89a28a5f5e",
+      "size": 28418,
+      "status": "excluded",
+      "url": "https://cdn.modrinth.com/data/ahLoCaYB/versions/rCj44Jzy/BetterBites_v1.1.1.zip",
+      "version": "1.1.1",
+      "version_id": "rCj44Jzy"
+    },
+    "silly-eatables": {
+      "dependencies": [],
+      "format": {
+        "max_format": 129,
+        "min_format": 121
+      },
+      "game_versions": [
+        "26.3",
+        "26.4",
+        "26.4.1"
+      ],
+      "id": "AMZruzFM",
+      "license": "LicenseRef-Silly-Eatables-Usage-License",
+      "reason": "Adds cheap placeable cobweb crafting and repeatable high-tier food effects, changing Workshop progression.",
+      "release": "https://modrinth.com/datapack/silly-eatables/version/NPiuvhSJ",
+      "sha256": "b46ed2bfdcbcdeee4e646ba764c7c442b52f49b6efe8d0b9fb73b5bae824bbe7",
+      "sha512": "5ed5457e5d7a10d0b935e29fcd5c96f07c2e99080aa25c9bd59525ffbb764566459ef40c7a4006b1dba6949f9c92d592da0326479ea536177e4875eed01a6e54",
+      "size": 41085,
+      "status": "excluded",
+      "url": "https://cdn.modrinth.com/data/AMZruzFM/versions/NPiuvhSJ/SillyEatables_v5.1.0_mc26.3-26.4.zip",
+      "version": "v5.1.0",
+      "version_id": "NPiuvhSJ"
+    },
+    "small-structures": {
+      "dependencies": [],
+      "format": {
+        "max_format": 129,
+        "min_format": 88,
+        "pack_format": 129
+      },
+      "game_versions": [
+        "1.21.9",
+        "1.21.10",
+        "1.21.11",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3",
+        "26.4",
+        "26.4.1"
+      ],
+      "id": "lPdj3MdS",
+      "license": "GPL-3.0-only",
+      "release": "https://modrinth.com/datapack/small-structures/version/OcSVVBbP",
+      "sha256": "2d25383c4e2007471a40658bae51053d3ca2841fbf21fb2a2cb06bbc3d31ce4f",
+      "sha512": "0b8d492f79b6ede5dbf7407b480ea9927921c275fe8209375c73a5d30e42323dfab23d6fde8b8f935b2527e1c9d7ca918a8217391285b1ac5e6cde15583d1633",
+      "size": 386791,
+      "status": "fresh-world-trial",
+      "url": "https://cdn.modrinth.com/data/lPdj3MdS/versions/OcSVVBbP/small-structures%2B0.8%2B1.21.9-26.4.zip",
+      "version": "0.8+1.21.9-26.4.1",
+      "version_id": "OcSVVBbP"
+    }
+  },
+  "schema": 1
+}

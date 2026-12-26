@@ -10,6 +10,7 @@ Experimental 4 includes **62 registry mods** for Minecraft 26.4.1 on Horizon Nig
 - [Available ports](docs/ports/available.md) · [Still to port](docs/ports/missing.md) · [All data packs](docs/content.md)
 - [ATM10 setting differences](docs/atm-settings.md) · [Quest log](https://allenplay7.github.io/horizon-infinity/quests.html)
 - [Set up the combined trial](docs/combined.md) with 113 guest packages, then [add the optional late-game recipes](docs/late-crafts.md) for 115 guest packages, 104 server packages and ten world packs
+- [Explore Illager Warship, Nether Trials and optional camps](docs/structures.md) or [start Mekanism in Survival](docs/survival-tech.md#workshop-survival)
 - [Add five world data packs](docs/setup.md#add-world-packs) to a fresh Outlands profile
 - [Changelog](CHANGELOG.md) and [issue tracker](https://github.com/allenplay7/horizon-infinity/issues)
 

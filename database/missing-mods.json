@@ -1531,17 +1531,6 @@
   },
   {
     "java": [
-      "illagerwarship"
-    ],
-    "name": "Illager Warship",
-    "note": "",
-    "ports": [],
-    "projectID": 1091632,
-    "slug": "illager-warship",
-    "status": "Missing"
-  },
-  {
-    "java": [
       "immediatelyfast"
     ],
     "name": "ImmediatelyFast",
@@ -2228,17 +2217,6 @@
     "ports": [],
     "projectID": 1140741,
     "slug": "neoauth",
-    "status": "Missing"
-  },
-  {
-    "java": [
-      "hellish_trials"
-    ],
-    "name": "Nether Trials & Chambers",
-    "note": "",
-    "ports": [],
-    "projectID": 1414295,
-    "slug": "hellish-trials",
     "status": "Missing"
   },
   {

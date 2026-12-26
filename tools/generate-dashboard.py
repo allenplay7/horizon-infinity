@@ -21,7 +21,7 @@ native=read('pack/native.lock.json')
 native.update({k:v for k,v in read('pack/next-trials.json')['candidates'].items() if v['kind']=='native'})
 tested=verified_windows(release)
 total=len(rows)
-metrics={'Identified':sum(bool(r['ports']) for r in rows),'ATM10 matches in this edition':sum(bool(set(r['ports'])&pins.keys()) for r in rows),'Gameplay evidence across profiles':sum(r['status'] in ('Partial','Verified') for r in rows),'Parity verified':sum(r['status']=='Verified' for r in rows),'Missing':sum(r['status']=='Missing' for r in rows)}
+metrics={'Identified':sum(bool(r['ports'] or r.get('local_adapter')) for r in rows),'ATM10 matches in this edition':sum(bool(set(r['ports'])&pins.keys()) for r in rows),'Gameplay evidence across profiles':sum(r['status'] in ('Partial','Verified') for r in rows),'Parity verified':sum(r['status']=='Verified' for r in rows),'Missing':sum(r['status']=='Missing' for r in rows)}
 e=lambda s:html.escape(str(s),quote=True)
 page="""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
 <title>Horizon Infinity · Compatibility</title>
@@ -58,6 +58,9 @@ for r in rows:
         if i in native:
             url=native[i]["release"]
             page+=f'<small><a href="{e(url)}">Native test - {e(native[i]["version"])}</a></small>'
+    if adapter := r.get("local_adapter"):
+        guide = "https://github.com/allenplay7/horizon-infinity/blob/main/" + adapter["guide"]
+        page+=f'<a href="{e(guide)}">{e(adapter["name"])}</a><small>{e(adapter["version"])} · {e(adapter["game"])} · Local only</small>'
     page+='</td></tr>'
 page+="""</tbody></table></div><script>
 const q=document.querySelector('#q'),s=document.querySelector('#s');

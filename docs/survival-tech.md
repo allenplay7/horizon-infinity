@@ -1,6 +1,6 @@
 # Early survival technology
 
-These routes use Iron Furnaces Foundry `0.3.5-dev.17`, Mekanism `0.4.0+hz.0342a42`, and the Infinity Materials package included in the native preview. The recipes and machine behavior below were checked in those exact source archives and the installed materials archive. The [survival run](#from-an-empty-inventory) reached Foundry and automatic extraction. The Mekanism route below combines recipe analysis and separate machine tests.
+These routes use Iron Furnaces Foundry `0.3.5-dev.17`, Mekanism `0.4.0+hz.0342a42`, and the Infinity Materials package included in the native preview. The recipes and machine behavior below were checked in those exact source archives and the installed materials archive. The [survival run](#from-an-empty-inventory) reached Foundry and automatic extraction. A [second Survival run](#workshop-survival) tested Mekanism alongside Vast Ores and Silent's Gems.
 
 ## First upgraded furnace
 
@@ -10,7 +10,7 @@ If copper is easier to reach, eight copper ingots around a vanilla furnace craft
 
 ## First Mekanism product
 
-Make one `mekanism:alloy_infused`. The exact machine and process ingredients are **two vanilla furnaces, four iron ingots, one osmium ingot, one copper ingot, and four redstone dust**. Budget separate tool materials and vanilla smelting fuel to make the ingots. Use an iron pickaxe and mine `mekanism:osmium_ore` or `mekanism:deepslate_osmium_ore` in a freshly generated Overworld chunk with [Infinity Materials](../integrations/materials/README.md) loaded. The ore loot tables drop their ore blocks. Smelt the block directly into `mekanism:ingot_osmium`.
+Make one `mekanism:alloy_infused`. The exact machine and process ingredients are **two vanilla furnaces, four iron ingots, one osmium ingot, one copper ingot, and four redstone dust**. Budget separate tool materials and vanilla smelting fuel to make the ingots. A stone pickaxe worked on regular osmium ore in Workshop. Use an iron pickaxe for the rest of the trip, including redstone. Mine `mekanism:osmium_ore` or `mekanism:deepslate_osmium_ore` in a freshly generated Overworld chunk with [Infinity Materials](../integrations/materials/README.md) loaded. The ore loot tables drop their ore blocks. Smelt the block directly. The native recipe gives `mekanism:ingot_osmium`. Workshop produced `vastores:osmium_ingot`, which worked both in the machine recipe and as a circuit input.
 
 1. Craft the Metallurgic Infuser with the pattern below. `I` is iron ingot, `F` is furnace, `R` is redstone dust, and `O` is osmium ingot.
 
@@ -25,7 +25,7 @@ Make one `mekanism:alloy_infused`. The exact machine and process ingredients are
 
 For a first circuit instead, use one extra osmium ingot in the processing input and **two** redstone dust in the infusion slot. The total for the machine and one circuit is two furnaces, four iron ingots, two osmium ingots and five redstone dust.
 
-## From that machine to ore doubling
+## From the Infuser to ore enrichment
 
 For one Enrichment Chamber and its first run, starting before the Infuser, collect **two furnaces, ten iron ingots, four osmium ingots, four glass, four charcoal, 21 redstone dust, and three raw iron**. These totals exclude vanilla smelting fuel, tool materials, and the optional first infused alloy above.
 
@@ -44,7 +44,7 @@ For repeatable energy, craft a Heat Generator from three iron ingots, one osmium
 
 ## What has run
 
-The [native network record](../tests/native-network.json) covers supplied-input Foundry smelting, coal-powered Mekanism enrichment through a cable, output routing, silver crafting and an ore survey. The [storage record](../tests/storage.json) covers a stocked Foundry furnace feeding a powered ME cell and an Export Bus. Those records establish machine, crafting or generation behavior with fixtures. Mining osmium, crafting the first machines and charging them with redstone dust as one uninterrupted command-free survival session remain unverified.
+The [native network record](../tests/native-network.json) covers supplied-input Foundry smelting, coal-powered Mekanism enrichment through a cable, output routing, silver crafting and an ore survey. The [storage record](../tests/storage.json) covers a stocked Foundry furnace feeding a powered ME cell and an Export Bus. Those records establish machine, crafting or generation behavior with fixtures. The following trial covers mining and charging from an empty inventory.
 
 ## From an empty inventory
 
@@ -56,6 +56,31 @@ We played a new single-player Survival world on Horizon `0342a42` with the optio
 4. Mine five more iron and smelt them. Craft a chest from eight planks, then a hopper from the chest and five iron ingots. Place the hopper directly below the Iron Furnace. Starting with an empty hopper, two raw copper in the furnace produced one, then two ingots in the hopper without manually moving either output. After a second full shutdown and restart, both ingots remained in the hopper and the original two remained in the player inventory.
 
 Inspect the [controller transcript](../tests/journey.jsonl.gz) with a gzip reader. Each JSON line holds one controller action and its reply. [Regression checks](../tests/test_journey.py) inspect the recorded events. They do not replay the game. The transcript records controller actions during play. Opening, saving and closing the client happen separately.
+
+## Workshop Survival
+
+Use the [115-package trial](late-crafts.md) with its ten world ZIPs and seed `4242`. This was an assisted solo run on Windows. Horizon controls searched for blocks, including through walls, and performed movement, tool use and inventory clicks. The player stayed in Survival. No commands, item grants, teleports or clock changes were used in this save.
+
+1. From spawn, walk east to the spruce at `55 65 -24`. Craft a wooden pick, then stone tools. The coal vein near `58 62 -13` supplies the first smelts. Set up a workbench at `62 47 -8` and a furnace next to it.
+2. Mine the iron near `61 48 -9` and `60 34 -13`. Five Mekanism osmium ore around `48 34 -20` and `46 34 -9` yielded five Vast Ores ingots. An iron pick and Gearbox Veinminer collected 14 Silent's Gems sapphires near `56 31 -18`. The redstone vein at `56 12 -27` yielded 23 dust.
+3. Follow the [Infuser recipe](#first-mekanism-product). Run the copper recipe once, remove the alloy and process two osmium ingots. Collect two basic control circuits. The machine and these three operations used ten redstone dust in total.
+4. Craft a Vast Ores hammer from three iron and two sticks. Combine it with one raw iron at a time. Take the hammer back from the grid after each craft. Two raw iron gave four dust. Each dust plus two coal made steel dust. Smelt all four. The Heat Generator recipe also accepted a Vast Ores osmium ingot.
+
+### Automatic iron processing
+
+The same Survival run converted **three raw iron into four ingots**. Set up the line as follows. Keep the front clear so you can open each inventory.
+
+| Position | Block | Setting |
+| --- | --- | --- |
+| `60 49 -11` | Hopper | Point down into the chamber |
+| `60 48 -11` | Enrichment Chamber | Face south. Set Top to In, Bottom to Out, Eject on and Signal ignored. Keep the west FE input enabled. |
+| `59 48 -11` | Heat Generator | Face east into the chamber. No cable is needed. |
+| `60 47 -11` | Furnace | Insert one coal |
+| `60 46 -11` | Hopper | Point down onto solid stone to retain output |
+
+Start at the bottom. Sneak when placing a block against an inventory. Add three raw iron to the upper hopper and three coal to the generator. The furnace received four `mekanism:dust_iron` automatically. After smelting, the lower hopper held four iron ingots. The minimum generator fuel requirement remains unmeasured. After a full restart, the furnace was empty and all four ingots were still in the hopper.
+
+[Download the compressed action log](../tests/workshop-survival.jsonl.gz). To inspect it locally, run `python tools/journey-report.py tests/workshop-survival.jsonl.gz`. The [regression test](../tests/test_journey_report.py) checks the saved observations, including both restarts. The report cannot detect actions outside the recording.
 
 ## Storage prerequisites
 

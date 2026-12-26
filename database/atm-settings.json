@@ -1216,13 +1216,23 @@
       ],
       "atm_values": {
         "overrides/config/jei/blacklist.json": {},
-        "overrides/config/jei/jei-client.ini": {}
+        "overrides/config/jei/jei-client.ini": {
+          "appearance.centerSearch": false,
+          "bookmarkList.drawBackground": false,
+          "bookmarks.addBookmarksToFrontEnabled": false,
+          "ingredientList.drawBackground": false,
+          "search.creativeTabSearchMode": "DISABLED",
+          "search.modNameSearchMode": "REQUIRE_PREFIX",
+          "search.resourceLocationSearchMode": "DISABLED",
+          "search.tagSearchMode": "REQUIRE_PREFIX",
+          "search.tooltipSearchMode": "ENABLED"
+        }
       },
       "horizon_config_catalogs": [
         "configs/settings.json"
       ],
       "note": "ATM supplies client settings and an item blacklist. Porting a blacklist needs recipe-viewer support and Horizon item IDs for the entries. No such mapping was verified.",
-      "status": "override-present-without-verified-mapping",
+      "status": "selected-values-compared",
       "versions": {
         "base": "0.5.0"
       }
@@ -1233,11 +1243,113 @@
       ],
       "atm_values": {
         "overrides/config/jei/blacklist.json": {},
-        "overrides/config/jei/jei-client.ini": {}
+        "overrides/config/jei/jei-client.ini": {
+          "appearance.centerSearch": false,
+          "bookmarkList.drawBackground": false,
+          "bookmarks.addBookmarksToFrontEnabled": false,
+          "ingredientList.drawBackground": false,
+          "search.creativeTabSearchMode": "DISABLED",
+          "search.modNameSearchMode": "REQUIRE_PREFIX",
+          "search.resourceLocationSearchMode": "DISABLED",
+          "search.tagSearchMode": "REQUIRE_PREFIX",
+          "search.tooltipSearchMode": "ENABLED"
+        }
       },
       "horizon_config_catalogs": [],
       "note": "The native Foundry companion uses its own search and overlay settings. ATM item blacklist translation is unverified.",
-      "status": "override-present-without-verified-mapping",
+      "status": "selected-values-compared",
+      "verified_source_defaults": [
+        {
+          "atm_file": "overrides/config/jei/jei-client.ini",
+          "atm_key": "appearance.centerSearch",
+          "atm_value": false,
+          "comparable_atm_value": false,
+          "horizon_default": false,
+          "horizon_key": "center_search",
+          "matches": true,
+          "source": "jei_hzn/src/model.rs"
+        },
+        {
+          "atm_file": "overrides/config/jei/jei-client.ini",
+          "atm_key": "bookmarks.addBookmarksToFrontEnabled",
+          "atm_value": false,
+          "comparable_atm_value": false,
+          "horizon_default": false,
+          "horizon_key": "bookmarks_front",
+          "matches": true,
+          "source": "jei_hzn/src/model.rs"
+        },
+        {
+          "atm_file": "overrides/config/jei/jei-client.ini",
+          "atm_key": "search.modNameSearchMode",
+          "atm_value": "REQUIRE_PREFIX",
+          "comparable_atm_value": "REQUIRE_PREFIX",
+          "horizon_default": "REQUIRE_PREFIX",
+          "horizon_key": "search_mod_name",
+          "matches": true,
+          "source": "jei_hzn/src/model.rs"
+        },
+        {
+          "atm_file": "overrides/config/jei/jei-client.ini",
+          "atm_key": "search.tagSearchMode",
+          "atm_value": "REQUIRE_PREFIX",
+          "comparable_atm_value": "REQUIRE_PREFIX",
+          "horizon_default": "REQUIRE_PREFIX",
+          "horizon_key": "search_tag",
+          "matches": true,
+          "source": "jei_hzn/src/model.rs"
+        },
+        {
+          "atm_file": "overrides/config/jei/jei-client.ini",
+          "atm_key": "search.tooltipSearchMode",
+          "atm_value": "ENABLED",
+          "comparable_atm_value": "ENABLED",
+          "horizon_default": "ENABLED",
+          "horizon_key": "search_tooltip",
+          "matches": true,
+          "source": "jei_hzn/src/model.rs"
+        },
+        {
+          "atm_file": "overrides/config/jei/jei-client.ini",
+          "atm_key": "search.resourceLocationSearchMode",
+          "atm_value": "DISABLED",
+          "comparable_atm_value": "DISABLED",
+          "horizon_default": "DISABLED",
+          "horizon_key": "search_identifier",
+          "matches": true,
+          "source": "jei_hzn/src/model.rs"
+        },
+        {
+          "atm_file": "overrides/config/jei/jei-client.ini",
+          "atm_key": "search.creativeTabSearchMode",
+          "atm_value": "DISABLED",
+          "comparable_atm_value": "DISABLED",
+          "horizon_default": "DISABLED",
+          "horizon_key": "search_creative_tab",
+          "matches": true,
+          "source": "jei_hzn/src/model.rs"
+        },
+        {
+          "atm_file": "overrides/config/jei/jei-client.ini",
+          "atm_key": "ingredientList.drawBackground",
+          "atm_value": false,
+          "comparable_atm_value": false,
+          "horizon_default": false,
+          "horizon_key": "draw_list_background",
+          "matches": true,
+          "source": "jei_hzn/src/ui.rs"
+        },
+        {
+          "atm_file": "overrides/config/jei/jei-client.ini",
+          "atm_key": "bookmarkList.drawBackground",
+          "atm_value": false,
+          "comparable_atm_value": false,
+          "horizon_default": false,
+          "horizon_key": "draw_list_background",
+          "matches": true,
+          "source": "jei_hzn/src/ui.rs"
+        }
+      ],
       "versions": {
         "foundry-jei": "0.10.12+foundry.17"
       }
@@ -1350,6 +1462,9 @@
         "overrides/config/Mekanism/general.toml": {
           "energy_conversion.feConversionRate": 2.5
         },
+        "overrides/config/Mekanism/generator-storage.toml": {
+          "heatGenerator": 160000
+        },
         "overrides/config/Mekanism/generators.toml": {
           "heat_generator.heatGeneration": 800,
           "heat_generator.heatGenerationFluidRate": 10,
@@ -1358,8 +1473,16 @@
           "heat_generator.tankCapacity": 24000
         },
         "overrides/config/Mekanism/tiers.toml": {
+          "energy_cubes.advancedCapacity": 16000000,
+          "energy_cubes.advancedOutput": 16000,
           "energy_cubes.basicCapacity": 4000000,
-          "energy_cubes.basicOutput": 4000
+          "energy_cubes.basicOutput": 4000,
+          "energy_cubes.eliteCapacity": 64000000,
+          "energy_cubes.eliteOutput": 64000,
+          "energy_cubes.ultimateCapacity": 256000000,
+          "energy_cubes.ultimateOutput": 256000,
+          "fluid_tanks.basicCapacity": 32000,
+          "fluid_tanks.basicOutput": 1000
         },
         "overrides/config/Mekanism/world.toml": {
           "enableRegeneration": false,
@@ -1557,6 +1680,138 @@
       ],
       "note": "The heat-generator fields are exposed by the native settings reader. Broader machine, tier and ore tuning has no verified config surface. Horizon ore placement is provided by Infinity Materials.",
       "status": "selected-values-compared",
+      "verified_source_defaults": [
+        {
+          "atm_file": "overrides/config/Mekanism/general.toml",
+          "atm_key": "energy_conversion.feConversionRate",
+          "atm_value": 2.5,
+          "comparable_atm_value": 2.5,
+          "horizon_default": 2.5,
+          "horizon_key": "joules_per_fe",
+          "matches": true,
+          "source": "mekanism/src/mekanism-core/src/heat_generator.rs"
+        },
+        {
+          "atm_file": "overrides/config/Mekanism/generator-storage.toml",
+          "atm_key": "heatGenerator",
+          "atm_value": 160000,
+          "comparable_atm_value": 64000.0,
+          "horizon_default": 64000,
+          "horizon_key": "heat_generator_capacity_fe",
+          "matches": true,
+          "source": "mekanism/src/mekanism-core/src/heat_generator.rs"
+        },
+        {
+          "atm_file": "overrides/config/Mekanism/generators.toml",
+          "atm_key": "heat_generator.tankCapacity",
+          "atm_value": 24000,
+          "comparable_atm_value": 24000,
+          "horizon_default": 24000,
+          "horizon_key": "lava_capacity_mb",
+          "matches": true,
+          "source": "mekanism/src/mekanism-core/src/heat_generator.rs"
+        },
+        {
+          "atm_file": "overrides/config/Mekanism/tiers.toml",
+          "atm_key": "fluid_tanks.basicCapacity",
+          "atm_value": 32000,
+          "comparable_atm_value": 32000,
+          "horizon_default": 32000,
+          "horizon_key": "basic_fluid_tank_capacity_mb",
+          "matches": true,
+          "source": "mekanism/src/fluid_tank.rs"
+        },
+        {
+          "atm_file": "overrides/config/Mekanism/tiers.toml",
+          "atm_key": "fluid_tanks.basicOutput",
+          "atm_value": 1000,
+          "comparable_atm_value": 1000,
+          "horizon_default": 1000,
+          "horizon_key": "basic_fluid_tank_output_mb_per_tick",
+          "matches": true,
+          "source": "mekanism/src/fluid_tank.rs"
+        },
+        {
+          "atm_file": "overrides/config/Mekanism/tiers.toml",
+          "atm_key": "energy_cubes.basicCapacity",
+          "atm_value": 4000000,
+          "comparable_atm_value": 1600000.0,
+          "horizon_default": 1600000,
+          "horizon_key": "basic_energy_cube_capacity_fe",
+          "matches": true,
+          "source": "mekanism/src/cube/mod.rs"
+        },
+        {
+          "atm_file": "overrides/config/Mekanism/tiers.toml",
+          "atm_key": "energy_cubes.basicOutput",
+          "atm_value": 4000,
+          "comparable_atm_value": 1600.0,
+          "horizon_default": 1600,
+          "horizon_key": "basic_energy_cube_output_fe_per_tick",
+          "matches": true,
+          "source": "mekanism/src/cube/mod.rs"
+        },
+        {
+          "atm_file": "overrides/config/Mekanism/tiers.toml",
+          "atm_key": "energy_cubes.advancedCapacity",
+          "atm_value": 16000000,
+          "comparable_atm_value": 6400000.0,
+          "horizon_default": 6400000,
+          "horizon_key": "advanced_energy_cube_capacity_fe",
+          "matches": true,
+          "source": "mekanism/src/cube/mod.rs"
+        },
+        {
+          "atm_file": "overrides/config/Mekanism/tiers.toml",
+          "atm_key": "energy_cubes.advancedOutput",
+          "atm_value": 16000,
+          "comparable_atm_value": 6400.0,
+          "horizon_default": 6400,
+          "horizon_key": "advanced_energy_cube_output_fe_per_tick",
+          "matches": true,
+          "source": "mekanism/src/cube/mod.rs"
+        },
+        {
+          "atm_file": "overrides/config/Mekanism/tiers.toml",
+          "atm_key": "energy_cubes.eliteCapacity",
+          "atm_value": 64000000,
+          "comparable_atm_value": 25600000.0,
+          "horizon_default": 25600000,
+          "horizon_key": "elite_energy_cube_capacity_fe",
+          "matches": true,
+          "source": "mekanism/src/cube/mod.rs"
+        },
+        {
+          "atm_file": "overrides/config/Mekanism/tiers.toml",
+          "atm_key": "energy_cubes.eliteOutput",
+          "atm_value": 64000,
+          "comparable_atm_value": 25600.0,
+          "horizon_default": 25600,
+          "horizon_key": "elite_energy_cube_output_fe_per_tick",
+          "matches": true,
+          "source": "mekanism/src/cube/mod.rs"
+        },
+        {
+          "atm_file": "overrides/config/Mekanism/tiers.toml",
+          "atm_key": "energy_cubes.ultimateCapacity",
+          "atm_value": 256000000,
+          "comparable_atm_value": 102400000.0,
+          "horizon_default": 102400000,
+          "horizon_key": "ultimate_energy_cube_capacity_fe",
+          "matches": true,
+          "source": "mekanism/src/cube/mod.rs"
+        },
+        {
+          "atm_file": "overrides/config/Mekanism/tiers.toml",
+          "atm_key": "energy_cubes.ultimateOutput",
+          "atm_value": 256000,
+          "comparable_atm_value": 102400.0,
+          "horizon_default": 102400,
+          "horizon_key": "ultimate_energy_cube_output_fe_per_tick",
+          "matches": true,
+          "source": "mekanism/src/cube/mod.rs"
+        }
+      ],
       "versions": {
         "native": "0.4.0+hz.0342a42"
       }
@@ -2177,6 +2432,15 @@
       "classification": "adopt-for-new-outlands-profiles",
       "horizon_file": "ench_desc.json",
       "horizon_key": "only_on_books.value",
+      "mod": "ench_desc",
+      "value": true
+    },
+    {
+      "atm_file": "overrides/config/enchdesc.json",
+      "atm_key": "enabled.value",
+      "classification": "matches-port-default",
+      "horizon_file": "ench_desc.json",
+      "horizon_key": "enabled.value",
       "mod": "ench_desc",
       "value": true
     },
