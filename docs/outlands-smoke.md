@@ -2,11 +2,24 @@
 
 [Install](setup.md) · [Choose a viewer](outlands-viewer.md) · [Per-mod gameplay checks](outlands-checks.md) · [Results](../tests/jei-batches.json)
 
-## Full installer with paged map loading
+## Full installer with the tooltip fix
+
+**[All four Windows launches passed](../tests/waila-replies.json).** Both setups loaded 117 chunks on first launch and reopen. Both reopened maps scanned six pages in batches of at most 1 ms. All four saves ended with no pending map regions.
+
+| Recipe viewer | First launch | Reopen |
+| --- | --- | --- |
+| Default WASM | 5,588 recipes in 23 batches | 5,588 recipes in 24 batches |
+| Optional native | Loaded and saved | Reopened and saved |
+
+Both native runs logged a dropped leave notification after the map saved. The native check does not count recipes.
+
+In a separate solo test on seed `4242`, the chest tooltip showed 19 gold ingots, then 33 amethyst shards after the inventory changed. Reopening restored the same 33 shards. Chunk Map recovered one pending region, checked 225 entries over 120 pages and finished the second save with zero regions pending. [Multiplayer checks](outlands-multiplayer.md#block-details-after-a-disconnect)
+
+## Earlier installer with paged map loading
 
 **All four Windows launches passed.** The default and native viewers each opened a new world and reopened it with 117 chunks. The reopened maps scanned six pages, with a longest page of 2 ms on the default run and 1 ms on the native run. Both reopens logged a late leave notification after the map saved with zero regions pending. The default viewer loaded all 5,588 recipes in 23 batches each time.
 
-Fresh and reopened worlds now need a completed [Chunk Map scan](map-recovery.md#folder-scan-results) and a final save with zero regions pending. The check records entries, page count and the longest page. Missing results, unresolved scan errors and unsaved regions fail the run. [Current test record](../tests/map-scan.json)
+Fresh and reopened worlds now need a completed [Chunk Map scan](map-recovery.md#folder-scan-results) and a final save with zero regions pending. The check records entries, page count and the longest page. Missing results, unresolved scan errors and unsaved regions fail the run. [Map scan test record](../tests/map-scan.json)
 
 ## Earlier Infinity Core installer
 

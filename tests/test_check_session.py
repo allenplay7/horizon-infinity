@@ -55,6 +55,14 @@ class CheckSessionTest(unittest.TestCase):
         self.assertNotIn("wasm trap: interrupt", result.stdout)
         self.assertEqual(self.run_tool(log, "--allow", "jei-epoch-budget").returncode, 0)
 
+    def test_waila_rejoin_failure_on_client(self):
+        log = self.root / "latest.log"
+        log.write_text("Horizon: disconnected: a mod's payload handler failed (gearbox_waila)\n")
+        result = self.run_tool(log, "--kind", "error")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("error/waila-disconnect", result.stdout)
+        self.assertIn("server log", result.stdout)
+
     def test_waila_callback_fault_reports_one_actionable_failure(self):
         log = self.root / "supervisor.log"
         log.write_text(

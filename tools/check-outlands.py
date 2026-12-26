@@ -18,7 +18,10 @@ COMPACT_FILE = "compact_blocks-0.1.0.hmod"
 COMPRESSION_FILE = "zzz_infinity_compression.zip"
 EXTRAS_RECEIPT = ".infinity-client-extras.json"
 STORAGE = "refined_storage_horizon"
-MAP = "chunkmap"
+SHARED_PATCHES = {
+    "chunkmap": ("Chunk Map", "pack/map-scan.json"),
+    "gearbox_waila": ("GearBox WAILA", "pack/waila-replies.json"),
+}
 
 
 def read(path):
@@ -67,30 +70,31 @@ def storage_pins(mods, pins):
     return original, patched
 
 
-def map_pins(mods, pins, require_defaults=False):
-    stock = pins.get(MAP)
+def shared_patch_pins(mods, pins, key, require_defaults=False):
+    label, lock = SHARED_PATCHES[key]
+    stock = pins.get(key)
     if stock is None:
         return None, None
     original = {"file": stock["url"].rsplit("/", 1)[-1],
                 "version": stock["version"], "sha256": stock["sha256"]}
     try:
-        reviewed = read("pack/map-scan.json")
+        reviewed = read(lock)
     except FileNotFoundError:
         if require_defaults:
-            raise ValueError("Missing the reviewed Outlands Chunk Map scan pin") from None
+            raise ValueError(f"Missing the reviewed Outlands {label} patch pin") from None
         return original, original
     patched = {field: reviewed[field] for field in ("file", "version", "sha256")}
-    if (reviewed["id"] != MAP or any(reviewed["source"].get(field) != value for field, value in original.items())
+    if (reviewed["id"] != key or any(reviewed["source"].get(field) != value for field, value in original.items())
             or not re.fullmatch(r"[A-Za-z0-9+._-]+", patched["version"])
-            or patched["file"] != f"chunkmap-{patched['version']}.hmod"
+            or patched["file"] != f"{key}-{patched['version']}.hmod"
             or patched["file"].casefold() == original["file"].casefold()
             or not re.fullmatch(r"[a-f0-9]{64}", patched["sha256"])):
-        raise ValueError("Unexpected reviewed Chunk Map pin")
+        raise ValueError(f"Unexpected reviewed {label} pin")
     installed = mods / patched["file"]
     if installed.exists() or installed.is_symlink():
         stock_path = mods / original["file"]
         if stock_path.exists() or stock_path.is_symlink():
-            raise ValueError("Two Chunk Map archives found. Keep only the original or the reviewed scan build.")
+            raise ValueError(f"Two {label} archives found. Keep only the original or the reviewed patch.")
         return original, patched
     return original, patched if require_defaults else original
 
@@ -294,10 +298,11 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
     if active_storage != original_storage:
         del archives[original_storage["file"]]
         archives[active_storage["file"]] = active_storage["sha256"]
-    original_map, active_map = map_pins(mods, pins, require_defaults)
-    if active_map != original_map:
-        del archives[original_map["file"]]
-        archives[active_map["file"]] = active_map["sha256"]
+    for key in SHARED_PATCHES:
+        original, active = shared_patch_pins(mods, pins, key, require_defaults)
+        if active != original:
+            del archives[original["file"]]
+            archives[active["file"]] = active["sha256"]
     if "jei_horizon" in pins:
         editions = viewer["wasm_pins"](pins["jei_horizon"])
         active = viewer["active_pins"](mods, editions)
@@ -381,7 +386,7 @@ def main():
     parser.add_argument("--world", default="InfinityOutlandsPlus")
     parser.add_argument("--native-jei", action="store_true", help="Expect the reversible native viewer layout")
     parser.add_argument("--small-structures", action="store_true", help="Require Small Structures in the world ZIPs")
-    parser.add_argument("--defaults", action="store_true", help="Require the Chunk Map scan build, ten world ZIPs, Expedition with the Core pair, Compact Blocks and all three extras on clients")
+    parser.add_argument("--defaults", action="store_true", help="Require the Chunk Map and GearBox WAILA patches, ten world ZIPs, Expedition with the Core pair, Compact Blocks and all three extras on clients")
     parser.add_argument("--hud", action="store_true",
                         help="Compare client HUD choices with fresh defaults, including intentional customizations")
     logs = parser.add_mutually_exclusive_group()

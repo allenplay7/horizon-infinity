@@ -1,0 +1,23 @@
+{
+  "id": "gearbox_waila",
+  "version": "0.1.2+infinity.1",
+  "file": "gearbox_waila-0.1.2+infinity.1.hmod",
+  "sha256": "24c999bf13afd0d300a8085770c9540d869a2aabfe488ec0c7df9af519f0b284",
+  "size": 4278623,
+  "source": {
+    "version": "0.1.2",
+    "file": "gearbox_waila-0.1.2.hmod",
+    "sha256": "ad998b0afea03431dbd790be7f36f410114f1e8811b587e3cd27ab7afc790c17"
+  },
+  "sdk": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "delta_sha256": "d9238e11cd220ba2a5e85cdf4e60be6b29d0e9717e362361933135aff156aa8c",
+  "lib_sha256": "5dece5466e252d3de8253a953e34463ab88155ff4ac645a5647c0aac79868333",
+  "net_sha256": "9fcb687761bd64e9d4f00d9cf7afbfcbf185effaa95d731000fca43c46b8bb88",
+  "uses_sha256": "d66c145bb03f8aac160358f9ca194405f6ef43b7cfcb72da419d06a3062757c1",
+  "wasm_sha512": "1e1417be2cfd10859dab2d4251b0a90b61dc0d6cc99414719f5bd96b14ba4000e743701617cdc66c91fc0d24a0a26ed8ee62ec12292afa3ab83479c4d8bf87b1",
+  "game": "26.4.1",
+  "side": "both",
+  "kind": "wasm",
+  "api": "0.2"
+}

@@ -18,15 +18,23 @@ We counted items in both inventories and on the disk after each contested withdr
 
 ## Block details after a disconnect
 
-**If chest contents disappear from the tooltip**, check that GearBox WAILA is on. Its default toggle is **K**. Have the host check the server log with this command from the project folder.
+**Fresh full Outlands installs include GearBox WAILA `0.1.2+infinity.1` on both sides.** Leave the tooltip on when you exit. The [pack patch](../integrations/waila/README.md) saves the latest target for each player and answers on the next available server player tick. This can add a tick of delay.
+
+| Windows loopback test | Result |
+| --- | --- |
+| Original registry build | One guest rejoined 20 times. With two guests the second paired disconnect stopped the WAILA group. A guest then failed to rejoin. |
+| Full installer | Both guests rejoined together 30 times, then another 10 times after a Nether round trip. All 80 rejoined sessions received the correct item type from their own target. Neither client nor the server logged a mod trap. |
+| Live changes | A chest updated from 11 to 23 emeralds. A locked barrel hid its contents. After unlocking and returning from the Nether, the guest saw seven diamonds. The count changed to 17 after the other guest quit. The panel also showed zombie health. |
+
+Across this session the server logged `NotNegotiated` for one tooltip reply and 16 Chunk Map tiles. One tile and the tooltip warning appeared between the same two departures. Both guests got fresh details after reconnecting. This test used local clients and does not measure internet latency or larger groups. [Test record](../tests/waila-replies.json)
+
+**If a tooltip is missing**, press **K** to check whether it is enabled. If a guest sees a failed payload handler, have the host scan the server log from the project folder.
 
 ```powershell
 python tools/check-session.py "PATH_TO_SERVER/logs/latest.log" --kind trap
 ```
 
-One server logged a WAILA callback failure with `Missing("host")` between two guests leaving. Horizon stopped the mod group. The log does not identify which player sent the request. Save and restart the server if the group stopped. Toggling the panel on the client cannot restart a failed server group.
-
-**A precaution we tested** was to press **K** to hide the panel, wait one second and then leave. After a server restart, both guests could see 11 emeralds in the same chest. When one guest left this way and the host changed the count to 23, the remaining guest saw 23. The clients and server logged no traps on that retest. This one run cannot establish that the toggle prevents every fault.
+Save and restart the server if the group stopped. Toggling the panel cannot restart a failed server group. Use matching pack versions. The `--stock-waila` comparison option brings back the original behavior.
 
 <details>
 <summary>What the server log and Horizon API tell us</summary>

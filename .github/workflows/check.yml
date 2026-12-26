@@ -36,6 +36,7 @@ jobs:
           python tools/miner-power.py
           python tools/miner-inventory.py
           python tools/map-scan.py
+          python tools/waila-replies.py
           python tools/outlands-power-cost.py --check
           python tools/core.py
           python tools/quests.py --check

@@ -174,21 +174,22 @@ class ViewerTests(unittest.TestCase):
                     else:
                         VIEW["validate"]([self.client, self.server], False)
 
-    def test_mismatched_map_editions_block_viewer_change(self):
+    def test_mismatched_shared_wasm_editions_block_viewer_change(self):
         stock = {"version": "0.3.0", "sha256": "0" * 64}
         patched = {"version": "0.3.0+infinity.1", "sha256": "1" * 64}
-        editions = {self.client: patched, self.server: stock}
-        with patch.dict(SCOPE["FILES"], {"check": lambda *a: "0.5.0"}), patch.dict(SCOPE["CHECK"], {
-            "check": lambda *a, **kw: [],
-            "has_small_structures": lambda *a: True,
-            "map_pins": lambda mods, _: (stock, editions[mods.parent]),
-        }):
-            for target in (None, True):
-                with self.subTest(target=target), self.assertRaisesRegex(ValueError, "same Chunk Map edition"):
-                    CHANGE(self.launcher, self.root, "Test", self.server, target, trust=bool(target))
-            self.assertEqual(self.launcher.builds, 0)
-            editions[self.server] = patched
-            VIEW["validate"]([self.client, self.server], False)
+        for key, (label, _) in SCOPE["CHECK"]["SHARED_PATCHES"].items():
+            editions = {self.client: patched, self.server: stock}
+            with patch.dict(SCOPE["FILES"], {"check": lambda *a: "0.5.0"}), patch.dict(SCOPE["CHECK"], {
+                "check": lambda *a, **kw: [],
+                "has_small_structures": lambda *a: True,
+                "shared_patch_pins": lambda mods, _, mod_id: (stock, editions[mods.parent] if mod_id == key else stock),
+            }):
+                for target in (None, True):
+                    with self.subTest(key=key, target=target), self.assertRaisesRegex(ValueError, f"same {label} edition"):
+                        CHANGE(self.launcher, self.root, "Test", self.server, target, trust=bool(target))
+                self.assertEqual(self.launcher.builds, 0)
+                editions[self.server] = patched
+                VIEW["validate"]([self.client, self.server], False)
 
     def test_pinned_native_source_when_cached(self):
         cache = ROOT / ".cache"

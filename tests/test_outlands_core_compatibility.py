@@ -71,7 +71,8 @@ class OutlandsCoreCompatibility(unittest.TestCase):
         self.registry = CHECK["expected"]()
         self.patches = (
             CHECK["read"]("pack/miner-inventory.json")
-            | {"chunkmap": CHECK["read"]("pack/map-scan.json"),
+            | {"gearbox_waila": CHECK["read"]("pack/waila-replies.json"),
+               "chunkmap": CHECK["read"]("pack/map-scan.json"),
                "jei_horizon": CHECK["read"]("pack/jei-batches.json"),
                "refined_storage_horizon": CHECK["read"]("pack/miner-power.json")}
         )

@@ -133,6 +133,7 @@ class ATMStructureTests(unittest.TestCase):
             ("stock-storage", ("--stock-storage",), True, True),
             ("both-stock", ("--stock-jei", "--stock-storage"), True, True),
             ("stock-map", ("--stock-map",), True, True),
+            ("stock-waila", ("--stock-waila",), True, True),
             ("no-expedition", ("--no-expedition",), True, True),
         )
         for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
@@ -155,7 +156,7 @@ class ATMStructureTests(unittest.TestCase):
     def test_optional_flags_require_full_outlands_and_extras_are_client_only(self):
         for module in (CLIENT, SERVER):
             options = ["--small-structures", "--no-small-structures", "--compression", "--no-compression",
-                       "--stock-jei", "--stock-storage", "--stock-map", "--no-expedition"]
+                       "--stock-jei", "--stock-storage", "--stock-map", "--stock-waila", "--no-expedition"]
             if module is CLIENT:
                 options.extend(("--client-extras", "--no-client-extras"))
             for mode in ((), ("--expanded",), ("--frontier",), ("--outlands", "--bare"),
@@ -260,10 +261,17 @@ class ATMStructureTests(unittest.TestCase):
         patched_map = cache / "chunkmap-0.3.0+infinity.1.hmod"
         patched_map.write_bytes(b"patched map fixture")
         pins["chunkmap"] = {"sha256": digest(stock_map.read_bytes()), "url": f"https://example.org/{stock_map.name}"}
+        stock_waila = cache / "gearbox_waila-0.1.2.hmod"
+        stock_waila.write_bytes(b"stock WAILA fixture")
+        patched_waila = cache / "gearbox_waila-0.1.2+infinity.1.hmod"
+        patched_waila.write_bytes(b"patched WAILA fixture")
+        pins["gearbox_waila"] = {"sha256": digest(stock_waila.read_bytes()), "url": f"https://example.org/{stock_waila.name}"}
         viewer_verify = Mock(return_value=(paged, digest(paged.read_bytes())))
         storage_verify = Mock(return_value=(powered, digest(powered.read_bytes())), side_effect=storage_error)
         map_verify = Mock(return_value=(patched_map, digest(patched_map.read_bytes())))
-        verifiers = {"jei-batches.py": viewer_verify, "miner-power.py": storage_verify, "map-scan.py": map_verify}
+        waila_verify = Mock(return_value=(patched_waila, digest(patched_waila.read_bytes())))
+        verifiers = {"jei-batches.py": viewer_verify, "miner-power.py": storage_verify, "map-scan.py": map_verify,
+                     "waila-replies.py": waila_verify}
         patch_loader = Mock(side_effect=lambda path: {"verify": verifiers[Path(path).name]})
         output = root / "instance"
         dist = root / "dist"
@@ -339,6 +347,7 @@ class ATMStructureTests(unittest.TestCase):
             ("--stock-jei", "jei_horizon", "jei-batches.py", viewer_verify, archive, paged),
             ("--stock-storage", storage_id, "miner-power.py", storage_verify, storage, powered),
             ("--stock-map", "chunkmap", "map-scan.py", map_verify, stock_map, patched_map),
+            ("--stock-waila", "gearbox_waila", "waila-replies.py", waila_verify, stock_waila, patched_waila),
         ):
             if full and not bare and opt_out not in switches:
                 verifier.assert_called_once_with(cache, pins[key])

@@ -65,7 +65,7 @@ def validate(homes, native):
     layouts = set()
     wasm_versions = set()
     storage_editions = set()
-    map_editions = set()
+    shared_editions = {key: set() for key in CHECK["SHARED_PATCHES"]}
     core = CHECK["OPTIONS"]["core_pins"](ROOT)
     for index, home in enumerate(homes):
         server = index == 1
@@ -76,8 +76,9 @@ def validate(homes, native):
         pins = CHECK["expected"](server)
         _, storage = CHECK["storage_pins"](home / "horizon-mods", pins)
         storage_editions.add((storage["file"], storage["sha256"]) if storage else None)
-        _, map_pin = CHECK["map_pins"](home / "horizon-mods", pins)
-        map_editions.add((map_pin["version"], map_pin["sha256"]) if map_pin else None)
+        for key, editions in shared_editions.items():
+            _, active = CHECK["shared_patch_pins"](home / "horizon-mods", pins, key)
+            editions.add((active["version"], active["sha256"]) if active else None)
         layouts.add((
             CHECK["has_small_structures"](home, server, "InfinityOutlandsPlus"),
             (home / "horizon-mods" / CHECK["COMPACT_FILE"]).is_file(),
@@ -90,8 +91,10 @@ def validate(homes, native):
         raise ValueError("Client and server must use the same WASM JEI edition before switching viewers")
     if len(storage_editions) != 1:
         raise ValueError("Client and server must use the same Refined Storage edition")
-    if len(map_editions) != 1:
-        raise ValueError("Client and server must use the same Chunk Map edition")
+    for key, editions in shared_editions.items():
+        if len(editions) != 1:
+            label, _ = CHECK["SHARED_PATCHES"][key]
+            raise ValueError(f"Client and server must use the same {label} edition")
 
 
 def change(launcher, versions, ident, server, target, trust=False):

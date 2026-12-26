@@ -1,5 +1,7 @@
 # Unreleased
 
+- Fixed a [multiplayer disconnect](docs/outlands-multiplayer.md#block-details-after-a-disconnect) that could stop GearBox WAILA and prevent guests from rejoining. Fresh full installs include the patch on both sides.
+
 - Restored [501 block drops](docs/outlands-drops.md) in full Outlands. Both Miner sizes now return inventory once. Assembly checks for other tiers and missing blocks before placing a frame.
 - Verified the [20 starter recipes](docs/outlands-power-cost.md) with supplied vanilla ingredients. Added furnace fuel to the shopping list and checked [wooden frames, hopper feeding, AutoPickup and XP](docs/outlands-field.md).
 

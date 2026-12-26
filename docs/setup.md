@@ -15,7 +15,7 @@ Fresh full installs include [block drop and Miner fixes](outlands-drops.md). Use
 
 **Use InfinityOutlandsPlus.** Creating a different world through the menu skips the prepared world ZIPs. Keep the registration companion and ZIPs enabled for the life of this save. Removing Nullscape can prevent it from opening.
 
-The installer checks 62 registry packages, three client extras, the registration companion, Infinity Core, [Expedition quests](outlands.md#expedition-quests), Compact Blocks and ten world ZIPs. It patches [Chunk Map loading](map-recovery.md), [JEI recipe loading](outlands-viewer.md), [Refined Storage](outlands-power.md) and [Miner inventories](outlands-drops.md). These fixes run without a native build. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
+The installer checks 62 registry packages, three client extras, the registration companion, Infinity Core, [Expedition quests](outlands.md#expedition-quests), Compact Blocks and ten world ZIPs. It patches [WAILA multiplayer replies](outlands-multiplayer.md#block-details-after-a-disconnect), [Chunk Map loading](map-recovery.md), [JEI recipe loading](outlands-viewer.md), [Refined Storage](outlands-power.md) and [Miner inventories](outlands-drops.md). These fixes run without a native build. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
 
 <a id="add-the-tested-extras"></a>
 
@@ -31,6 +31,7 @@ Use these switches on the original install command. You can combine the first th
 | `--no-compression` | Skip Compact Blocks and its recipe ZIP together. Use this on both sides to keep the nine-ZIP layout. |
 | `--no-expedition` | Omit the quest line and both Infinity Core recipes. Use the same switch on client and server. |
 | `--no-client-extras` | Skip all three client extras. Use this switch only on clients. |
+| `--stock-waila` | Use the registry tooltip on both sides. A [disconnect can stop block details](outlands-multiplayer.md#block-details-after-a-disconnect) and prevent rejoining. |
 | `--stock-map` | Use registry Chunk Map on both sides. It scans every saved map folder in one tick. |
 | `--stock-storage` | Use the original Refined Storage on both sides. This removes the Miner power connection and [Importer overflow fix](outlands-power.md#importer-checks). The block-drop and Miner inventory fixes still apply. |
 | `--stock-jei` | Use the original registry viewer on both client and server. It can time out on reopen. |
@@ -46,7 +47,7 @@ Existing saves keep their original world packs. To change only the extras on a s
 | --- | --- |
 | [Native JEI](outlands-viewer.md) | It passed both launches but requires a trusted Windows build. The default viewer works without it. |
 | [Workshop and Harvest](combined.md) | These separate native trials require matching native projects on client and server. Workshop with Outlands selects its own package set and world packs. Vast Star needs the Workshop progression recipes. Removing it broke an earlier test save. |
-| [Other terrain and food packs](structures.md) | Amplified Nether changes terrain. Better Bites and Silly Eatables change food or crafting progression. These combinations need their own world tests. |
+| [Other terrain and food packs](structures.md) | Amplified Nether changes terrain. Better Bites and Silly Eatables change food or crafting progression. Better Bites also needs client assets. The [compatibility review](../pack/supplements.json) excludes all three from the main pack. |
 
 ## Add world packs
 

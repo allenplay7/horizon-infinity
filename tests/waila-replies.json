@@ -1,0 +1,173 @@
+{
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "game": "26.4.1",
+  "platform": "Windows, local loopback",
+  "client_archives": 70,
+  "server_archives": 55,
+  "world_zips": 10,
+  "registry": {
+    "version": "0.1.2",
+    "single_guest_rejoins": 20,
+    "paired_rounds_passed": 1,
+    "failed_paired_disconnect": 2,
+    "server_fault": "Missing(\"host\")",
+    "guest_error": "a mod's payload handler failed (gearbox_waila)"
+  },
+  "full_install": {
+    "version": "0.1.2+infinity.1",
+    "sha256": "24c999bf13afd0d300a8085770c9540d869a2aabfe488ec0c7df9af519f0b284",
+    "guests": 2,
+    "paired_rounds": [
+      30,
+      10
+    ],
+    "correct_target_rejoins": 80,
+    "total_logins": 82,
+    "mod_traps": 0,
+    "exit_warnings": {
+      "waila_reply_not_negotiated": 1,
+      "map_tile_not_negotiated": 16
+    },
+    "visual_checks": {
+      "chest_emeralds": 23,
+      "barrel_locked_contents_hidden": true,
+      "zombie_health": true,
+      "barrel_diamonds_after_dimension_return": 7,
+      "barrel_diamonds_after_guest_quit": 17
+    }
+  },
+  "solo": {
+    "seed": 4242,
+    "chest_gold_ingots": 19,
+    "replaced_with_amethyst_shards": 33,
+    "amethyst_shards_after_reopen": 33,
+    "map_regions_recovered": 1,
+    "final_pending_regions": 0
+  },
+  "default_viewer": [
+    {
+      "stage": "fresh",
+      "crafting": {
+        "recipes": 5588,
+        "slices": 23,
+        "longest_ms": 4
+      },
+      "wasm_counts": [
+        31
+      ],
+      "map_scan": {
+        "entries": 0,
+        "pages": 1,
+        "peak_ms": 0,
+        "loose_files": 0
+      },
+      "map_journal_left": 0,
+      "saved": true,
+      "notices": {
+        "intentional-biome-tags": 2,
+        "silentgems-source": 28,
+        "unread:nullscape/worldgen": 2,
+        "unread:nullscape/worldgen/configured_surface_builder": 2,
+        "unread:structory-towers/tags/worldgen/structure": 1,
+        "unread:structory-towers/worldgen": 1,
+        "unread:structory/tags/worldgen/structure": 1,
+        "unread:structory/worldgen": 1,
+        "unread:structory/worldgen/structure": 1,
+        "unread:towns-and-towers/tags/worldgen/structure": 4
+      },
+      "chunks": 117
+    },
+    {
+      "stage": "reopen",
+      "crafting": {
+        "recipes": 5588,
+        "slices": 24,
+        "longest_ms": 4
+      },
+      "wasm_counts": [
+        31
+      ],
+      "map_scan": {
+        "entries": 7,
+        "pages": 6,
+        "peak_ms": 1,
+        "loose_files": 0
+      },
+      "map_journal_left": 0,
+      "saved": true,
+      "notices": {
+        "intentional-biome-tags": 2,
+        "silentgems-source": 28,
+        "unread:nullscape/worldgen": 2,
+        "unread:nullscape/worldgen/configured_surface_builder": 2,
+        "unread:structory-towers/tags/worldgen/structure": 1,
+        "unread:structory-towers/worldgen": 1,
+        "unread:structory/tags/worldgen/structure": 1,
+        "unread:structory/worldgen": 1,
+        "unread:structory/worldgen/structure": 1,
+        "unread:towns-and-towers/tags/worldgen/structure": 4
+      },
+      "chunks": 117
+    }
+  ],
+  "native_viewer": [
+    {
+      "stage": "fresh",
+      "crafting": null,
+      "wasm_counts": [
+        30
+      ],
+      "map_scan": {
+        "entries": 0,
+        "pages": 1,
+        "peak_ms": 1,
+        "loose_files": 0
+      },
+      "map_journal_left": 0,
+      "saved": true,
+      "notices": {
+        "intentional-biome-tags": 2,
+        "silentgems-source": 28,
+        "unread:nullscape/worldgen": 2,
+        "unread:nullscape/worldgen/configured_surface_builder": 2,
+        "unread:structory-towers/tags/worldgen/structure": 1,
+        "unread:structory-towers/worldgen": 1,
+        "unread:structory/tags/worldgen/structure": 1,
+        "unread:structory/worldgen": 1,
+        "unread:structory/worldgen/structure": 1,
+        "unread:towns-and-towers/tags/worldgen/structure": 4,
+        "late-leave-on-shutdown": 1
+      },
+      "chunks": 117
+    },
+    {
+      "stage": "reopen",
+      "crafting": null,
+      "wasm_counts": [
+        30
+      ],
+      "map_scan": {
+        "entries": 7,
+        "pages": 6,
+        "peak_ms": 1,
+        "loose_files": 0
+      },
+      "map_journal_left": 0,
+      "saved": true,
+      "notices": {
+        "intentional-biome-tags": 2,
+        "silentgems-source": 28,
+        "unread:nullscape/worldgen": 2,
+        "unread:nullscape/worldgen/configured_surface_builder": 2,
+        "unread:structory-towers/tags/worldgen/structure": 1,
+        "unread:structory-towers/worldgen": 1,
+        "unread:structory/tags/worldgen/structure": 1,
+        "unread:structory/worldgen": 1,
+        "unread:structory/worldgen/structure": 1,
+        "unread:towns-and-towers/tags/worldgen/structure": 4,
+        "late-leave-on-shutdown": 1
+      },
+      "chunks": 117
+    }
+  ]
+}

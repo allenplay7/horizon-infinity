@@ -71,6 +71,10 @@ KNOWN = {
         r"wasm mod libjei_horizon\.so stopped its group: .*epoch deadline:",
         "trap", "The recipe list stopped. Restart the client. If the problem returns, see docs/outlands-viewer.md.",
     ),
+    "waila-disconnect": (
+        r"disconnected: a mod's payload handler failed \(gearbox_waila\)",
+        "error", "Ask the host to check the server log for a WAILA fault. See docs/outlands-multiplayer.md#block-details-after-a-disconnect.",
+    ),
     "waila-callback-fault": (
         r"wasm mod libgearbox_waila\.so stopped its group: Callback, depth \d+, active epoch budget \d+: fault:",
         "trap", "If block details stopped after a disconnect, see docs/outlands-multiplayer.md#block-details-after-a-disconnect.",
