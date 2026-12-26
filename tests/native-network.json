@@ -1,0 +1,193 @@
+{
+  "game": "26.4.1",
+  "build": "0342a42",
+  "test": "Windows loopback, two clients, seeded console inputs, live client interactions, server stopped and started",
+  "players": "There are 2 of a max of 20 players online: TestOne, TestTwo",
+  "engineCrashes": 0,
+  "retained": {
+    "verify-lootr": "Lootr recorded a separate claim for both connected players.",
+    "9 64 3": "9, 64, 3 has the following block data: {components: {}, x: 9, y: 64, Items: [{count: 2, Slot: 0b, id: \"minecraft:copper_ingot\"}], z: 3, id: \"minecraft:barrel\"}",
+    "verify-machines": "Mekanism produced two iron ingots through the cable. Foundry delivered two copper ingots to its output barrel.",
+    "10 64 6": "10, 64, 6 has the following block data: {components: {}, x: 10, y: 64, Items: [{count: 4, Slot: 0b, id: \"mekanism:dust_iron\"}], z: 6, id: \"minecraft:barrel\"}",
+    "verify-survival-power": "The enrichment chamber routed exactly four iron dust to its output barrel.",
+    "9 64 0": "9, 64, 0 has the following block data: {mekanism_smelter: {ticks: 0, version: 1}, x: 9, y: 64, Items: [{count: 2, Slot: 1b, id: \"minecraft:iron_ingot\"}], z: 0, id: \"mekanism:energized_smelter\", energy: 8000}"
+  },
+  "loot": {
+    "firstRemainingBeforeSecond": 0,
+    "afterRestart": "Lootr minecraft:overworld 37 68 3: 2 claims, refresh at disabled, decay at disabled.",
+    "TestTwo": 8,
+    "TestOne": 7
+  },
+  "xp": "TestOne has the following entity data: 17",
+  "silver": "TestTwo has the following entity data: [{count: 1, Slot: 8b, id: \"ironfurnaces:silver_furnace\"}]",
+  "oreSurvey": {
+    "blocks": {
+      "mekanism:uranium_ore": {
+        "nearest": null,
+        "count": 0
+      },
+      "mekanism:deepslate_tin_ore": {
+        "nearest": {
+          "distance": 11.807387522077516,
+          "pos": [
+            172,
+            -9,
+            173
+          ]
+        },
+        "count": 127
+      },
+      "mekanism:deepslate_fluorite_ore": {
+        "nearest": {
+          "distance": 2.2392856006200748,
+          "pos": [
+            179,
+            1,
+            174
+          ]
+        },
+        "count": 126
+      },
+      "mekanism:osmium_ore": {
+        "nearest": {
+          "distance": 9.358119466213497,
+          "pos": [
+            185,
+            7,
+            174
+          ]
+        },
+        "count": 173
+      },
+      "mekanism:tin_ore": {
+        "nearest": {
+          "distance": 15.534941259444375,
+          "pos": [
+            165,
+            8,
+            167
+          ]
+        },
+        "count": 185
+      },
+      "mekanism:deepslate_lead_ore": {
+        "nearest": {
+          "distance": 16.4685882834209,
+          "pos": [
+            171,
+            -4,
+            186
+          ]
+        },
+        "count": 141
+      },
+      "mekanism:lead_ore": {
+        "nearest": {
+          "distance": 19.18057350230088,
+          "pos": [
+            187,
+            14,
+            161
+          ]
+        },
+        "count": 39
+      },
+      "mekanism:deepslate_uranium_ore": {
+        "nearest": {
+          "distance": 31.887527345215705,
+          "pos": [
+            184,
+            -19,
+            148
+          ]
+        },
+        "count": 38
+      },
+      "mekanism:fluorite_ore": {
+        "nearest": {
+          "distance": 19.159707720235463,
+          "pos": [
+            171,
+            9,
+            156
+          ]
+        },
+        "count": 39
+      },
+      "mekanism:deepslate_osmium_ore": {
+        "nearest": {
+          "distance": 9.97869730695966,
+          "pos": [
+            186,
+            7,
+            173
+          ]
+        },
+        "count": 257
+      }
+    },
+    "center": [
+      178,
+      0,
+      172
+    ],
+    "source": "New terrain outside spawn, before any test placements in the survey area",
+    "radius": 48
+  },
+  "mods": {
+    "server": [
+      {
+        "id": "ironfurnaces_foundry",
+        "version": "0.3.5-dev.17"
+      },
+      {
+        "id": "lootr",
+        "version": "0.4.7+hz.0342a42"
+      },
+      {
+        "id": "mekanism",
+        "version": "0.4.0+hz.0342a42"
+      }
+    ],
+    "client": [
+      {
+        "id": "ironfurnaces_foundry",
+        "version": "0.3.5-dev.17"
+      },
+      {
+        "id": "lootr",
+        "version": "0.4.7+hz.0342a42"
+      },
+      {
+        "id": "mekanism",
+        "version": "0.4.0+hz.0342a42"
+      }
+    ]
+  },
+  "packages": {
+    "ae2_horizon-0.8.7-preview.12.1.hmod": "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952",
+    "gearbox_veinminer-0.1.3.hmod": "6619fa7613007da607122558f39213d3beafcf6e03a75167bbdbb5bba925c132",
+    "enchantment_descriptions.hmod": "8d294d8e1c406b671f70a00ca69f44357fa4b93eb1a95180e3befc077f08dc05",
+    "appleskin_plus.hmod": "cd1d5bc41d320e9494b0274a0fdfdf5e24d76985eafa7d42527ebabc08d1ba67",
+    "infinity_nexus_core.hmod": "2f775284a3f2f28e41c67b5f29972a7813386c29b02d724d2b549f93cbd464ce",
+    "chunkmap-0.3.0.hmod": "6742347f25ee2a6e34dfbfc1f8c9b1054f675a56ebc1a969ffad61fd52f4b4f0",
+    "inventory_hud_next-1.0.0.hmod": "95298252aa63fb76dbae4b7b31e692d2bb1533125756651eaab399468d5a52a2",
+    "boatiview-1.0.3.hmod": "47c455d7c603f4fb7d2caede82e34dbe63ee2499f7f1eff52286cb41c0ecbb8b",
+    "infinity_expedition_core-0.1.0.hmod": "19a15a6eca24a907a096ed1f019ffc6bc938bba08c2f22112874a9936f7e8482",
+    "jei_horizon-0.5.0.hmod": "588612bdddc31559874a7185d1e8307321382437adbe104dd18fa4c557dd306b",
+    "totem_counter.hmod": "81740634ec66e5a4973ada307d573ad3bd4abd22e2cc20841b93451a5f3258a2",
+    "infinity_nexus_miner.hmod": "59d334a91c88655aedc973a0ba64e68c81529b0e491d291437107435593feac4",
+    "infinity_materials-0.1.0.hmod": "09778ebd17180093ac9eee547c96d1b84f71c7698b5898a7638454e22a274e63",
+    "gearbox_waila-0.1.2.hmod": "ad998b0afea03431dbd790be7f36f410114f1e8811b587e3cd27ab7afc790c17",
+    "shulkerboxtooltip_hzn.hmod": "380bf7ebcfbc21f890716529484c20a47a0717d640927d888dfe8a592a04a9dc",
+    "betterpingdisplay.hmod": "b3a0ee52c8eb5c8139517462a60416716757aedd0b7215fb7664dac7ff179d00",
+    "infinity_expedition_frontier-0.1.0.hmod": "9d31fa11eee9d5c4e143c57893807f21c81fe8b808254f63512cc9f181f53e4f",
+    "snaplook.hmod": "5b73a2f92247fb190b7df1894bf4a80b732a032c3ee0409fa80ffbc511cab387",
+    "infinity_core-0.1.0.hmod": "4d649eba99eb5d3a62c9f5ebcb9844892bacd41552a5eaacc47f67a7fdb4105d",
+    "infinity_expedition-0.1.0.hmod": "00697f6bada3bd4e5893d43c210e5ccddb362a462fd69c1ff1b1ef6495fd9b8e",
+    "infinity_expedition_mechanical-0.1.0.hmod": "2733ca14c2c7ee0ee20cba43ea6dc5c0d13a8fec1fdb68919f7e929f49c33982"
+  },
+  "faults": [
+    "Nine upstream Lootr advancements skipped by Horizon trigger validation"
+  ]
+}

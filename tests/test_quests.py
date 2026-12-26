@@ -1,0 +1,104 @@
+import importlib.util
+import json
+import tempfile
+import tomllib
+import unittest
+from pathlib import Path
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("quests", ROOT / "tools" / "quests.py")
+quests = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(quests)
+
+
+class QuestTests(unittest.TestCase):
+    def setUp(self):
+        self.chapters = quests.load_catalog()
+
+    def test_legacy_log_migrates_same_milestones(self):
+        expected = [
+            ("shelter", "First shelter"),
+            ("measured_cut", "A measured cut"),
+            ("steady_supply", "A steady supply"),
+            ("quartz_survey", "Quartz survey"),
+            ("first_signal", "First signal"),
+            ("routing_test", "Routing test"),
+            ("shift_change", "Shift change"),
+        ]
+        migrated = sorted(
+            (goal["legacy"], goal["id"], goal["title"])
+            for goal in quests.goals(self.chapters)
+            if "legacy" in goal
+        )
+        self.assertEqual([(identifier, title) for _, identifier, title in migrated], expected)
+
+    def test_log_contains_current_catalog_and_all_chapters(self):
+        generated = quests.render_log(self.chapters)
+        published = (ROOT / "docs" / "quests.html").read_bytes().decode("utf-8")
+        self.assertEqual(generated, published)
+        self.assertEqual(len(self.chapters), 15)
+        self.assertTrue(all(chapter["goals"] for chapter in self.chapters))
+        self.assertEqual(len({chapter["title"] for chapter in self.chapters}), 15)
+
+    def test_each_addon_contains_only_compatible_advancements_and_dependencies(self):
+        allowed_namespaces = {
+            "base": {"minecraft", "ae2"},
+            "mechanical": {"mekanism", "mekanismgenerators"},
+            "core": {"infinity_core"},
+            "frontier": {"ironfurnaces"},
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            archives = quests.build_addons(self.chapters, Path(temp))
+            for (profile, (mod, _, required)), archive in zip(quests.MODS.items(), archives, strict=True):
+                with self.subTest(profile=profile), ZipFile(archive) as package:
+                    self.assertIsNone(package.testzip())
+                    metadata = tomllib.loads(package.read("horizon-mod.toml").decode())
+                    self.assertEqual(metadata["id"], mod)
+                    self.assertEqual(metadata["dependencies"], required)
+                    if profile != "base":
+                        self.assertEqual(required["infinity_expedition"], "=0.1.0")
+                    expected = {
+                        goal["id"]: goal
+                        for goal in quests.goals(self.chapters)
+                        if goal.get("pack", "base") == profile and goal.get("items")
+                    }
+                    paths = {"horizon-mod.toml"}
+                    if profile == "base":
+                        path = f"data/{mod}/advancement/root.json"
+                        root = json.loads(package.read(path))
+                        self.assertIn("background", root["display"])
+                        self.assertNotIn("rewards", root)
+                        paths.add(path)
+                    for identifier, goal in expected.items():
+                        path = f"data/{mod}/advancement/{identifier}.json"
+                        paths.add(path)
+                        document = json.loads(package.read(path))
+                        self.assertEqual(document["parent"], quests.ROOT_ADVANCEMENT)
+                        criterion = document["criteria"]["collected_kit"]
+                        self.assertEqual(criterion["trigger"], "minecraft:inventory_changed")
+                        items = [predicate["items"] for predicate in criterion["conditions"]["items"]]
+                        self.assertEqual(items, goal["items"])
+                        self.assertTrue(all(item.split(":")[0] in allowed_namespaces[profile] for item in items))
+                        self.assertEqual(document["rewards"], {"experience": goal["xp"]})
+                    self.assertEqual(set(package.namelist()), paths)
+
+    def test_frontier_uses_a_real_furnace_and_keeps_the_lootr_trial_manual(self):
+        frontier = {
+            goal["id"]: goal
+            for goal in quests.goals(self.chapters)
+            if goal.get("pack") == "frontier"
+        }
+        self.assertEqual(frontier["foundry_upgrade"]["items"], ["ironfurnaces:iron_furnace"])
+        self.assertNotIn("items", frontier["shared_survey"])
+        self.assertNotIn("xp", frontier["shared_survey"])
+
+    def test_addons_are_reproducible(self):
+        with tempfile.TemporaryDirectory() as temp:
+            first = quests.build_addons(self.chapters, Path(temp) / "first")
+            second = quests.build_addons(self.chapters, Path(temp) / "second")
+            self.assertEqual([path.read_bytes() for path in first], [path.read_bytes() for path in second])
+
+
+if __name__ == "__main__":
+    unittest.main()

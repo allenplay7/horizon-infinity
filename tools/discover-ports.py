@@ -66,7 +66,11 @@ for r in rows:
     if blocked and not matches:rule=dict(status='Incompatible',note='Withdrawn from Horizon registry: '+', '.join(blocked))
     if rule.get('status')=='Partial':
         pins=json.loads((root/'pack/pack.lock.json').read_bytes())
-        if not any(i in pins and pins[i] in ports[i]['versions'] for i in matches):rule={}
+        native=json.loads((root/'pack/native.lock.json').read_bytes())
+        i=rule['tested']
+        current=(pins|native).get(i,{})
+        if (i not in matches or current.get('sha256')!=rule['tested_sha256']
+                or (i in pins and current not in ports[i]['versions'])):rule={}
     out.append(dict(projectID=r['projectID'],name=r['name'],slug=r['slug'],java=java,ports=sorted(matches),
         status=rule.get('status','Experimental' if matches else 'Missing'),note=rule.get('note','')))
 save('compatibility',out)

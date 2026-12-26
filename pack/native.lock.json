@@ -1,0 +1,26 @@
+{
+  "ironfurnaces_foundry": {
+    "url": "https://github.com/allenplay7/iron-furnaces-horizon/releases/download/foundry-v0.3.5-dev.17/ironfurnaces_foundry-0.3.5-dev.17.hmod",
+    "sha256": "a8d485fece603b6dd84ad7178635334fc93a521b1b4dd1b55ac002f2ff57ba62",
+    "release": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17",
+    "version": "0.3.5-dev.17",
+    "license": "Apache-2.0",
+    "native": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+  },
+  "lootr": {
+    "url": "https://github.com/allenplay7/lootr-horizon/releases/download/v0.4.7%2Bhz.0342a42/lootr-0.4.7%2Bhz.0342a42.hmod",
+    "sha256": "24b4569b21e3e5311b7054c696fec01d8d601fd6e69f7d1b08f58e38b43a8136",
+    "release": "https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.7%2Bhz.0342a42",
+    "version": "0.4.7+hz.0342a42",
+    "license": "MIT",
+    "native": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+  },
+  "mekanism": {
+    "url": "https://github.com/allenplay7/mekanism-horizon/releases/download/v0.4.0%2Bhz.0342a42/mekanism-0.4.0%2Bhz.0342a42.hmod",
+    "sha256": "61b14432d0fd1404c7e06e6d58e7b75afcac0605a7940b128a493bc596109385",
+    "release": "https://github.com/allenplay7/mekanism-horizon/releases/tag/v0.4.0%2Bhz.0342a42",
+    "version": "0.4.0+hz.0342a42",
+    "native": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+    "license": "MIT"
+  }
+}

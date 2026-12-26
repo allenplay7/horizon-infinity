@@ -2633,14 +2633,14 @@
       "ironfurnaces"
     ],
     "name": "Iron Furnaces",
-    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "note": "Foundry native preview. Automatic input, copper smelting, output and silver furnace crafting passed.",
     "ports": [
       "ironfurnaces",
       "ironfurnaces_foundry"
     ],
     "projectID": 237664,
     "slug": "iron-furnaces",
-    "status": "Experimental"
+    "status": "Partial"
   },
   {
     "java": [
@@ -3017,13 +3017,13 @@
       "lootr"
     ],
     "name": "Lootr (Forge & NeoForge)",
-    "note": "",
+    "note": "Native preview. Independent player inventories and two saved claims after restart. Nine upstream advancements failed.",
     "ports": [
       "lootr"
     ],
     "projectID": 361276,
     "slug": "lootr",
-    "status": "Experimental"
+    "status": "Partial"
   },
   {
     "java": [
@@ -3254,14 +3254,14 @@
       "mekanism"
     ],
     "name": "Mekanism",
-    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "note": "Native preview. Heat generation, enrichment, cable power, smelting and five natural ore types passed with the materials add-on.",
     "ports": [
       "mekanism",
       "mekanism_horizon"
     ],
     "projectID": 268560,
     "slug": "mekanism",
-    "status": "Experimental"
+    "status": "Partial"
   },
   {
     "java": [

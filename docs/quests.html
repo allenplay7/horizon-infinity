@@ -1,19 +1,214 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Infinity · Expedition log</title>
-<style>body{max-width:740px;background:#101720;color:#e2ebf7;margin:auto;padding:5vw;font:17px/1.6 system-ui}a,small,output{color:#88e4d3}h1{font-size:42px;margin-bottom:0}label{display:block;background:#1b2839;padding:18px;margin:10px auto;border-radius:12px}input{accent-color:#68d5ba;margin-right:12px}label:has(:checked){opacity:.58}progress{width:100%;accent-color:#68d5ba}p{color:#aabed3}summary{cursor:pointer}</style>
-<a href="./">← Compatibility</a><h1>Expedition log</h1><p>Use one checklist per browser. Check a milestone when you complete it in survival. Progress stays in this browser. The log grants no in-game items.</p><output></output><progress max=7></progress>
-<main></main><details><summary>Optional Infinity Core challenge</summary><p>Install the separate prototype in a fresh world. Craft two Resonance Relays. Each needs two copper ingots, two redstone dust and one advanced component. Reserve four echo shards, two engineering processors and one nether star for the final craft.</p><pre>Shard   Processor   Shard
-Relay   Star        Relay
-Shard   Processor   Shard</pre></details>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horizon Infinity · Expedition log</title>
+<style>
+:root{color-scheme:dark;--canvas:#101720;--panel:#1b2839;--text:#e2ebf7;--subtle:#b8c9db;--accent:#88e4d3;--line:#33465b}
+*{box-sizing:border-box}
+body{max-width:1000px;margin:auto;padding:clamp(16px,4vw,48px);background:var(--canvas);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+a,output{color:var(--accent)}
+h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.04em;line-height:1;margin:24px 0 12px}
+h2,h3,p{margin:.3em 0}
+p,small{color:var(--subtle)}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:20px 0;padding:12px 16px}
+input{accent-color:var(--accent)}
+fieldset label{display:inline-block;margin-right:1rem}
+input[type=file]{max-width:100%;margin:.5rem 0}
+button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:.45em .75em;font:inherit;cursor:pointer}
+progress{width:100%;accent-color:var(--accent);margin:.5rem 0}
+header{margin-bottom:1.25rem}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:14px;align-items:start}
+section{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+section h2{font-size:1.25rem;margin:0 .1rem}
+.goal{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.goal h3{font-size:1rem;line-height:1.35}
+.goal label{display:flex;align-items:baseline;gap:.5em;cursor:pointer;width:fit-content}
+.goal label input{margin:0;flex:none}
+.goal small{display:block}
+.state{color:var(--accent)}
+.goal .locked{color:var(--subtle);font-size:.85rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+<a href="./">← Compatibility</a>
+<h1>Expedition log</h1>
+<p>Follow the workshop route, then branch into storage, automation and the Infinity Core. Check field tests as you finish them. On an install with the matching quest add-on, inventory milestones award XP in the Infinity Expedition advancement tab. The checks below are saved in this browser.</p>
+<fieldset>
+<legend>Optional installed content</legend>
+<label><input type="checkbox" data-pack="mechanical"> Mekanism preview</label>
+<label><input type="checkbox" data-pack="frontier"> Foundry and Lootr previews</label>
+<label><input type="checkbox" data-pack="core"> Infinity Core prototype</label>
+</fieldset>
+<fieldset>
+<legend>In-game progress</legend>
+<p>Save and exit the world, then select your player’s JSON file from <code>players/advancements</code> inside the world folder. Each import replaces the prior game snapshot and keeps your manual checks. Only Infinity quest completions are saved here.</p>
+<label for="world-progress">Player advancement file</label>
+<input id="world-progress" type="file" accept=".json,application/json">
+<button type="button" id="clear-import">Clear imported progress</button>
+<p id="import-status" role="status"></p>
+</fieldset>
+<output id="summary" aria-live="polite"></output>
+<progress aria-label="Active milestones completed" max="1" value="0"></progress>
+<p id="storage-status" role="status"></p>
+</header>
+<main></main>
+<noscript><p>Enable JavaScript to view the chapter checklist and load your saved progress.</p></noscript>
+<script type="application/json" id="quest-data">{"chapters": [{"title": "Getting started", "goals": [{"id": "shelter", "title": "First shelter", "text": "Build a lit shelter, make a bed and mark home on the map.", "legacy": 0}, {"id": "camp_kit", "title": "Camp kit", "text": "Collect a crafting table, stone pickaxe and torch. Keep them in your inventory to record the kit.", "items": ["minecraft:crafting_table", "minecraft:stone_pickaxe", "minecraft:torch"], "xp": 5, "advancement": "infinity_expedition:camp_kit"}]}, {"title": "Resource gathering", "goals": [{"id": "measured_cut", "title": "A measured cut", "text": "Mine an iron vein and leave a support pillar. Smelt enough iron for a hopper.", "legacy": 1}, {"id": "conductors", "title": "Conductors", "text": "Gather iron and copper ingots alongside redstone dust. Use the recipe viewer to trace a path from these materials to a machine.", "items": ["minecraft:iron_ingot", "minecraft:copper_ingot", "minecraft:redstone"], "xp": 8, "advancement": "infinity_expedition:conductors"}, {"id": "quartz_survey", "title": "Quartz survey", "text": "Locate certus quartz. Use the recipe viewer to trace a path to a processor.", "legacy": 3}]}, {"title": "Basic machinery", "goals": [{"id": "workshop", "title": "Workshop fittings", "text": "Collect a furnace, hopper and chest to build your first processing line.", "items": ["minecraft:furnace", "minecraft:hopper", "minecraft:chest"], "xp": 8, "advancement": "infinity_expedition:workshop"}, {"id": "foundry_upgrade", "title": "Furnace upgrade", "text": "Craft a Foundry iron furnace. Smelt the same batch in it and in a vanilla furnace, then compare fuel use and elapsed time.", "pack": "frontier", "items": ["ironfurnaces:iron_furnace"], "xp": 12, "advancement": "infinity_expedition_frontier:foundry_upgrade"}, {"id": "first_alloy", "title": "First alloy", "text": "Craft a Metallurgic Infuser and use its redstone infusion to make an infused alloy.", "pack": "mechanical", "items": ["mekanism:metallurgic_infuser", "mekanism:alloy_infused"], "xp": 12, "advancement": "infinity_expedition_mechanical:first_alloy"}]}, {"title": "Power generation", "goals": [{"id": "local_power", "title": "Workshop power", "text": "Build an AE2 Vibration Chamber and Energy Cell. Fuel the chamber with coal or charcoal and verify that the cell gains charge.", "items": ["ae2:vibration_chamber", "ae2:energy_cell"], "xp": 12, "advancement": "infinity_expedition:local_power"}, {"id": "heat_power", "title": "Heat into power", "text": "Build a Heat Generator, Basic Universal Cable and Basic Energy Cube. Verify the cube gains charge before adding a machine.", "pack": "mechanical", "items": ["mekanismgenerators:heat_generator", "mekanism:basic_universal_cable", "mekanism:basic_energy_cube"], "xp": 15, "advancement": "infinity_expedition_mechanical:heat_power"}]}, {"title": "Automated processing", "goals": [{"id": "steady_supply", "title": "A steady supply", "text": "Feed a furnace from a hopper and collect its output in a chest. Run a stack through it unattended.", "legacy": 2}, {"id": "enrich_and_smelter", "title": "Ore into feedstock", "text": "Acquire an Enrichment Chamber and Energized Smelter. Route the enriched dust toward the smelter and check the resulting ingots.", "pack": "mechanical", "items": ["mekanism:enrichment_chamber", "mekanism:energized_smelter"], "xp": 15, "advancement": "infinity_expedition_mechanical:enrich_and_smelter"}]}, {"title": "Digital storage", "goals": [{"id": "storage_kit", "title": "Storage kit", "text": "Acquire an ME Drive, a 1k item storage cell and an ME Terminal. Keep the three parts in your inventory to record the kit.", "items": ["ae2:drive", "ae2:item_storage_cell_1k", "ae2:terminal"], "xp": 15, "advancement": "infinity_expedition:storage_kit"}, {"id": "first_signal", "title": "First signal", "text": "Power a small ME network and retrieve a stored item through a terminal.", "legacy": 4}]}, {"title": "Advanced automation", "goals": [{"id": "routing_test", "title": "Routing test", "text": "Connect an import bus to the furnace output. Confirm that its inventory empties and the terminal count rises.", "legacy": 5}, {"id": "pattern_workshop", "title": "Pattern workshop", "text": "Acquire a Pattern Provider, Molecular Assembler and 1k Crafting Storage. Encode a simple crafting pattern and try requesting it through the terminal.", "items": ["ae2:pattern_provider", "ae2:molecular_assembler", "ae2:1k_crafting_storage"], "xp": 18, "advancement": "infinity_expedition:pattern_workshop"}, {"id": "shift_change", "title": "Shift change", "text": "Record your counts. Save and reload, then repeat the test with a second player.", "legacy": 6}]}, {"title": "Chemical engineering", "goals": [{"id": "split_water", "title": "Split water", "text": "Build an Electrolytic Separator and a Basic Chemical Tank. Supply water and power, then check that the hydrogen and oxygen outputs are separate.", "pack": "mechanical", "items": ["mekanism:electrolytic_separator", "mekanism:basic_chemical_tank"], "xp": 20, "advancement": "infinity_expedition_mechanical:split_water"}, {"id": "chemical_loop", "title": "Oxygen line", "text": "Pipe oxygen to a Purification Chamber and run an iron ore sample. Keep the outputs separate until you can account for every stage.", "pack": "mechanical"}]}, {"title": "Agriculture", "goals": [{"id": "field_trial", "title": "Field trial", "text": "Harvest wheat, carrots and potatoes. Plant part of each harvest again before storing the surplus.", "items": ["minecraft:wheat", "minecraft:carrot", "minecraft:potato"], "xp": 8, "advancement": "infinity_expedition:field_trial"}, {"id": "compost_loop", "title": "Compost loop", "text": "Set up input and output hoppers around a composter. Convert surplus seeds into bone meal and use it on a second crop."}]}, {"title": "Magic", "goals": [{"id": "enchanting_basics", "title": "Enchanter's bench", "text": "Acquire an enchanting table, lapis lazuli and a book. Enchant the book and use an anvil to apply it to a suitable item.", "items": ["minecraft:enchanting_table", "minecraft:lapis_lazuli", "minecraft:book"], "xp": 12, "advancement": "infinity_expedition:enchanting_basics"}, {"id": "arcane_network", "title": "Arcane network", "text": "Develop a renewable source of a port's magical resource and feed it to a documented crafting station.", "gate": "Dedicated magic mods are outside the current profiles."}]}, {"title": "Exploration and dimensions", "goals": [{"id": "nether_samples", "title": "Nether samples", "text": "Return from the Nether with quartz and a blaze rod. Record the portal coordinates before your next trip.", "items": ["minecraft:quartz", "minecraft:blaze_rod"], "xp": 15, "advancement": "infinity_expedition:nether_samples"}, {"id": "shared_survey", "title": "Shared survey", "text": "With a second player, locate an unopened Lootr container in a structure. Have each player open the same container and take an item. Save and return to check that each player's claimed slot stays empty.", "pack": "frontier"}, {"id": "end_expedition", "title": "End expedition", "text": "Collect dragon's breath during the fight and bring a shulker shell back from an End city.", "items": ["minecraft:dragon_breath", "minecraft:shulker_shell"], "xp": 25, "advancement": "infinity_expedition:end_expedition"}, {"id": "dark_archive", "title": "Dark archive", "text": "Recover echo shards from an Ancient City. Save four for the Infinity Core.", "items": ["minecraft:echo_shard"], "xp": 15, "advancement": "infinity_expedition:dark_archive"}]}, {"title": "Nuclear technology", "goals": [{"id": "uranium_sample", "title": "Uranium sample", "text": "Obtain a uranium ingot and set aside a labeled chest for nuclear feedstock.", "pack": "mechanical", "items": ["mekanism:ingot_uranium"], "xp": 12, "advancement": "infinity_expedition_mechanical:uranium_sample"}, {"id": "closed_fuel_cycle", "title": "Closed fuel cycle", "text": "Eventually commission a monitored fission plant with independent cooling and waste storage.", "gate": "Requires a compatible fission reactor and verified fuel, cooling and waste systems."}]}, {"title": "Mass production", "goals": [{"id": "bulk_grid", "title": "Bulk grid", "text": "Acquire a 4k Crafting Storage and a 16k item storage cell. Request 64 units of a patterned item and check the resulting count.", "items": ["ae2:4k_crafting_storage", "ae2:item_storage_cell_16k"], "xp": 25, "advancement": "infinity_expedition:bulk_grid"}, {"id": "parallel_smelter", "title": "Parallel smelting", "text": "Craft a Basic Smelting Factory and test two lanes with different inputs. Compare the rate with a standalone Energized Smelter.", "pack": "mechanical", "items": ["mekanism:basic_smelting_factory"], "xp": 25, "advancement": "infinity_expedition_mechanical:parallel_smelter"}]}, {"title": "Endgame crafting", "goals": [{"id": "engineering_stock", "title": "Engineering stock", "text": "Acquire an engineering processor, echo shard and nether star. Set aside two processors and four shards for the final craft.", "items": ["ae2:engineering_processor", "minecraft:echo_shard", "minecraft:nether_star"], "xp": 30, "advancement": "infinity_expedition:engineering_stock"}, {"id": "resonance_relay", "title": "Resonance relay", "text": "Craft two Resonance Relays. Each uses two copper ingots, two redstone dust and one Advanced Component from Infinity Nexus Core.", "pack": "core", "items": ["infinity_core:relay"], "xp": 15, "advancement": "infinity_expedition_core:resonance_relay"}]}, {"title": "The Infinity Core", "goals": [{"id": "infinity_core", "title": "The Infinity Core", "text": "Craft the Core with echo shards in all four corners, engineering processors at top and bottom center, relays at left and right, and the nether star in the center.", "pack": "core", "items": ["infinity_core:infinity_core"], "xp": 50, "advancement": "infinity_expedition_core:infinity_core"}]}]}</script>
 <script>
-const goals=[
-['First shelter','Build a lit shelter, make a bed and mark home on the map.'],
-['A measured cut','Mine an iron vein and leave a support pillar. Smelt enough iron for a hopper.'],
-['A steady supply','Feed a furnace from a hopper and collect its output in a chest. Run a stack through it unattended.'],
-['Quartz survey','Locate certus quartz. Use the recipe viewer to trace a path to a processor.'],
-['First signal','Power a small ME network and retrieve a stored item through a terminal.'],
-['Routing test','Connect an import bus to the furnace output. Confirm that its inventory empties and the terminal count rises.'],
-['Shift change','Record your counts. Save and reload, then repeat the test with a second player.']];
-const key='infinity-expedition-1',main=document.querySelector('main');
-let done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
-function update(){const n=done.filter(Boolean).length;document.querySelector('progress').value=n;document.querySelector('output').textContent=n+' / 7 completed · '+(n===7?'Network steward':n>=3?'Workshop keeper':'Surveyor');try{localStorage.setItem(key,JSON.stringify(done))}catch{}}
-goals.forEach(([title,text],i)=>{const l=document.createElement('label');l.innerHTML='<input type=checkbox><b>'+title+'</b><br>'+text;l.firstChild.checked=!!done[i];l.firstChild.onchange=e=>{done[i]=e.target.checked;update()};main.append(l)});update()</script></html>
+const chapters = JSON.parse(document.querySelector("#quest-data").textContent).chapters;
+const allGoals = chapters.flatMap(chapter => chapter.goals);
+const activeKeys = new Set(allGoals.map(goal => goal.id));
+const autoKeys = new Set(allGoals.filter(goal => goal.advancement).map(goal => goal.id));
+const stateKey = "infinity-expedition-2";
+
+function read(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+const previous = read(stateKey, {});
+const legacy = read("infinity-expedition-1", []);
+const storedList = (values, valid) => Array.isArray(values) ? values.filter(value => valid.has(value)) : [];
+const manual = new Set(storedList(previous.manual, activeKeys));
+if (!Array.isArray(previous.manual) && Array.isArray(legacy)) {
+  allGoals.forEach(goal => {
+    if (Number.isInteger(goal.legacy) && legacy[goal.legacy] === true) manual.add(goal.id);
+  });
+}
+let imported = new Set(storedList(previous.imported, autoKeys));
+const packOptions = [...document.querySelectorAll("[data-pack]")];
+const packNames = {
+  mechanical: "Mekanism preview",
+  frontier: "Foundry and Lootr previews",
+  core: "Infinity Core prototype",
+};
+const packs = new Set(storedList(previous.packs, new Set(Object.keys(packNames))));
+const main = document.querySelector("main");
+const summary = document.querySelector("#summary");
+const progress = document.querySelector("progress");
+const importStatus = document.querySelector("#import-status");
+
+function save() {
+  try {
+    localStorage.setItem(stateKey, JSON.stringify({manual: [...manual], imported: [...imported], packs: [...packs]}));
+  } catch {
+    document.querySelector("#storage-status").textContent = "Browser storage is unavailable. Changes last until you close this page.";
+  }
+}
+
+function node(name, text, className) {
+  const result = document.createElement(name);
+  if (text) result.textContent = text;
+  if (className) result.className = className;
+  return result;
+}
+
+function isActive(goal) {
+  return !goal.gate && (!goal.pack || packs.has(goal.pack));
+}
+
+function isDone(goal) {
+  return manual.has(goal.id) || imported.has(goal.id);
+}
+
+function updateSummary() {
+  const active = allGoals.filter(isActive);
+  const done = active.filter(isDone).length;
+  progress.max = active.length || 1;
+  progress.value = done;
+  summary.textContent = done + " of " + active.length + " active milestones complete";
+}
+
+function render() {
+  const cards = chapters.map(chapter => {
+    const section = node("section");
+    section.append(node("h2", chapter.title));
+    for (const goal of chapter.goals) {
+      const row = node("div", "", "goal");
+      const heading = node("h3", goal.title);
+      row.append(heading, node("p", goal.text));
+      if (!isActive(goal)) {
+        row.append(node("p", goal.gate || "Requires " + packNames[goal.pack] + ". Enable it above when installed.", "locked"));
+      } else if (imported.has(goal.id)) {
+        row.append(node("small", "Completed in game", "state"));
+      } else {
+        const check = node("input");
+        check.type = "checkbox";
+        check.checked = manual.has(goal.id);
+        check.setAttribute("aria-label", "Mark " + goal.title + " complete");
+        check.addEventListener("change", () => {
+          if (check.checked) manual.add(goal.id);
+          else manual.delete(goal.id);
+          save();
+          updateSummary();
+        });
+        const label = node("label");
+        label.append(check, node("span", "Mark complete"));
+        row.append(label);
+      }
+      if (isActive(goal) && goal.advancement) {
+        const items = goal.items.map(item => item.split(":")[1].replaceAll("_", " ")).join(", ");
+        row.append(node("small", goal.xp + " XP in game when your inventory holds " + items + "."));
+      }
+      section.append(row);
+    }
+    return section;
+  });
+  main.replaceChildren(...cards);
+  updateSummary();
+}
+
+packOptions.forEach(box => {
+  box.checked = packs.has(box.dataset.pack);
+  box.addEventListener("change", () => {
+    if (box.checked) packs.add(box.dataset.pack);
+    else packs.delete(box.dataset.pack);
+    save();
+    render();
+  });
+});
+
+const fileInput = document.querySelector("#world-progress");
+let importSequence = 0;
+fileInput.addEventListener("change", async () => {
+  const file = fileInput.files[0];
+  if (!file) return;
+  const sequence = ++importSequence;
+  try {
+    const saved = JSON.parse(await file.text());
+    const records = saved && typeof saved === "object" && !Array.isArray(saved) ? Object.entries(saved) : [];
+    const hasProgress = records.some(([key, value]) => key.includes(":") && typeof value?.done === "boolean");
+    if (!hasProgress && !Number.isInteger(saved?.DataVersion)) {
+      throw new Error("Expected a player's advancement JSON file.");
+    }
+    if (sequence !== importSequence) return;
+    imported = new Set(allGoals.filter(goal => goal.advancement && saved[goal.advancement]?.done === true).map(goal => goal.id));
+    importStatus.textContent = "Imported " + imported.size + " completed Infinity milestones.";
+    save();
+    render();
+  } catch {
+    if (sequence === importSequence) importStatus.textContent = "Choose a readable player advancement JSON file.";
+  }
+});
+document.querySelector("#clear-import").addEventListener("click", () => {
+  importSequence++;
+  fileInput.value = "";
+  imported.clear();
+  importStatus.textContent = "Imported progress cleared.";
+  save();
+  render();
+});
+
+if (imported.size) importStatus.textContent = imported.size + " completed Infinity milestones from the prior import.";
+save();
+render();
+</script>
+</body>
+</html>

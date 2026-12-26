@@ -1,0 +1,24 @@
+# Infinity Expedition
+
+The [expedition log](../docs/quests.html) covers 15 chapters and 34 milestones. Twenty-two milestones award player XP through Horizon advancements when the required items are in the same inventory. The log also tracks field tests, including throughput measurements, machine routing and tests after a save and restart. Chapter order provides a survival route. Each advancement can complete as soon as you satisfy its inventory requirement.
+
+## Install the quest add-ons
+
+Use a Horizon 26.4.1 Infinity profile and a disposable world while testing the preview. Copy the add-ons that match your profile from [build](build/) into its `horizon-mods` folder, then restart Horizon. On a server, install matching add-ons before players join.
+
+| Add-on | Required content |
+| --- | --- |
+| `infinity_expedition-0.1.0.hmod` | Horizon Infinity experimental profile with AE2 Horizon `0.8.7-preview.12.1` |
+| `infinity_expedition_mechanical-0.1.0.hmod` | Base expedition and the separate Mekanism preview `0.4.0+hz.0342a42` |
+| `infinity_expedition_frontier-0.1.0.hmod` | Base expedition with Iron Furnaces Foundry `0.3.5-dev.17` and Lootr `0.4.7+hz.0342a42` |
+| `infinity_expedition_core-0.1.0.hmod` | Base expedition and the separate Infinity Core prototype `0.1.0` |
+
+Open the Infinity Expedition tab in Horizon's Advancements screen. Aim for Camp Kit first by putting a crafting table, a stone pickaxe and a torch in your inventory. Enable Foundry and Lootr in the browser log to follow the furnace upgrade and log a two-player personal-loot trial. The dedicated magic and fission objectives show their missing dependencies in the log. Vanilla enchanting remains available through Enchanter's Bench.
+
+## Import a saved expedition
+
+Save and exit the world. In the expedition log, select the player UUID JSON from the world's `players/advancements` folder and enable the optional content you installed. The log reads the file locally and replaces its previous import. Your manual checks are retained, including checks from the original seven-milestone log on the same browser origin.
+
+## Build
+
+From the pack repository, run `python tools/quests.py` to regenerate the four add-ons and the expedition log from `chapters.json`. The add-ons contain a manifest and original advancement JSON. Run `python tools/quests.py --check` to check the published log against the catalog and `python -m unittest discover -s tests -p test_quests.py` to verify packaging, dependencies, rewards and the legacy checklist mapping.

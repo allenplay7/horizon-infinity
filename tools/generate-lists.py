@@ -1,0 +1,241 @@
+"""Generate the GitHub-friendly ATM10 port lists from the checked-in snapshots."""
+
+import argparse
+from collections import Counter
+from itertools import groupby
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+DESTINATION = ROOT / "docs" / "ports"
+GAME = "26.4.1"
+
+# These candidates cover related functionality. Other matches are name-based
+# port candidates unless the compatibility snapshot records tested behavior.
+ALTERNATIVES = {
+    "ftb-chunks-forge": {"chunkmap"},
+    "ftb-ultimine-forge": {"gearbox_veinminer", "veinsweep"},
+    "jade": {"gearbox_waila"},
+    "journeymap": {"chunkmap", "world_map_waypoints"},
+    "mouse-tweaks": {"mousewheelie"},
+    "pipez": {"infinity_nexus_cables"},
+    "waystones": {"wayfarer_stones", "wayfarer_stones_native"},
+}
+
+FIXED_CATEGORIES = {
+    "Partial": "partial",
+    "Missing": "missing",
+    "Incompatible": "withdrawn",
+    "Unnecessary": "unnecessary",
+}
+
+
+def load(path):
+    return json.loads((ROOT / path).read_bytes())
+
+
+def categorized(row):
+    status = row["status"]
+    if status in FIXED_CATEGORIES:
+        return FIXED_CATEGORIES[status]
+    if status != "Experimental" or not row["ports"]:
+        raise ValueError(f"Unhandled compatibility status on {row['name']}: {status}")
+    alternatives = ALTERNATIVES.get(row["slug"], set())
+    if set(row["ports"]) <= alternatives:
+        return "alternative"
+    return "candidate"
+
+
+def text(value):
+    return re.sub(r"([\\\[\]|*_<>])", r"\\\1", value)
+
+
+def link(label, url):
+    return f"[{text(label)}](<{url}>)"
+
+
+def mod_link(row):
+    return link(row["name"], row["url"])
+
+
+def candidate_link(mod_id, registry, base, native, *, alternative=False):
+    annotations = []
+    if mod_id in base:
+        version = base[mod_id]
+        annotations.append("base pin")
+    elif mod_id in native:
+        version = native[mod_id]
+        annotations.append("native preview")
+    else:
+        versions = registry[mod_id]["versions"]
+        version = next((item for item in versions if item.get("game") == GAME), versions[0])
+    annotations.insert(0, version.get("game") or (GAME if mod_id in native else "game version unspecified"))
+    if alternative:
+        annotations.append("alternative")
+    asset = urlsplit(version["url"])
+    release = version.get("release", version["url"])
+    if "release" not in version and asset.netloc == "github.com" and "/releases/download/" in asset.path:
+        project, asset_path = asset.path.split("/releases/download/", 1)
+        release = f"https://github.com{project}/releases/tag/{asset_path.split('/')[0]}"
+    name = f"{mod_id} {version['version']}"
+    return f"{link(name, release)} ({', '.join(annotations)})"
+
+
+def candidate_cell(row, registry, base, native):
+    alternatives = ALTERNATIVES.get(row["slug"], set())
+    ids = sorted(row["ports"], key=lambda mod_id: (mod_id not in base and mod_id not in native, mod_id))
+    return "<br>".join(
+        candidate_link(mod_id, registry, base, native, alternative=mod_id in alternatives)
+        for mod_id in ids
+    )
+
+
+def first_letter(row):
+    first = row["name"].strip()[0].upper()
+    return first if first in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" else "Other"
+
+
+def alphabetical(rows, heading, format_rows):
+    groups = [(letter, list(group)) for letter, group in groupby(
+        sorted(rows, key=lambda row: (first_letter(row), row["name"].casefold(), row["projectID"])),
+        key=first_letter,
+    )]
+    lines = [f"## {heading}", ""]
+    if not groups:
+        return lines + ["No projects in this category.", ""]
+    lines.extend([" · ".join(f"[{letter}](#{letter.lower()})" for letter, _ in groups), ""])
+    for letter, group in groups:
+        lines.extend([f"### {letter}", "", *format_rows(group), ""])
+    return lines
+
+
+def make_lists(groups, original, registry, base, native):
+    counts = Counter({category: len(rows) for category, rows in groups.items()})
+    total = sum(counts.values())
+    known = counts["partial"] + counts["candidate"] + counts["alternative"]
+    source = link(f"ATM10 {original['version']} manifest", original["source"])
+    preview = [row for row in groups["candidate"] if set(row["ports"]) & native.keys()]
+    other_candidates = [row for row in groups["candidate"] if not set(row["ports"]) & native.keys()]
+
+    def port_table(rows, notes=False):
+        columns = "| ATM10 project | Horizon candidates |"
+        separators = "| --- | --- |"
+        if notes:
+            columns += " Evidence |"
+            separators += " --- |"
+        yield columns
+        yield separators
+        for row in rows:
+            candidates = candidate_cell(row, registry, base, native)
+            result = f"| {mod_link(row)} | {candidates} |"
+            if notes:
+                result += f" {text(row['note'])} |"
+            yield result
+
+    available = [
+        "# Mods with Horizon ports or candidates",
+        "",
+        f"**{known} of {total} ATM10 projects** have a known port, a registry candidate or a functional alternative.",
+        f"Inventory from the {source}. See [mods to port](missing.md) for the remaining projects.",
+        "",
+        f"- **{counts['partial']} partially tested**. Evidence covers the scenarios listed below.",
+        f"- **{counts['candidate']} candidate matches**. These need gameplay tests.",
+        f"- **{counts['alternative']} alternative-only matches**. These projects still lack a tracked direct port.",
+        "",
+        "Candidate links show a version and its declared game target. Base pins are in the experimental profile. "
+        "Native previews require the separate opt-in profile and a matching Horizon build. Other listings are unverified in this pack.",
+        "",
+        "## Partially tested",
+        "",
+        *port_table(groups["partial"], notes=True),
+        "",
+        *(["## Untested native previews", "", *port_table(preview), ""] if preview else []),
+        "## Functional alternatives only",
+        "",
+        *port_table(groups["alternative"]),
+        "",
+        *alphabetical(other_candidates, "Other registry candidates", port_table),
+    ]
+
+    mapped = {mod_id for rows in groups.values() for row in rows for mod_id in row["ports"]}
+    additional = sorted((set(base) | set(native)) - mapped)
+    if additional:
+        available += [
+            f"## Other packages in the Infinity profiles ({len(additional)})",
+            "",
+            "These package pins have no ATM10 project match in the current snapshot.",
+            "",
+            *(f"- {candidate_link(mod_id, registry, base, native)}" for mod_id in additional),
+            "",
+        ]
+
+    open_mods = [row for row in groups["missing"] if "/mc-mods/" in row["url"]]
+    open_assets = [row for row in groups["missing"] if "/mc-mods/" not in row["url"]]
+    missing = [
+        "# Mods to port",
+        "",
+        f"**{counts['missing']} of {total} ATM10 projects** have no Horizon match in the current snapshot.",
+        f"Inventory from the {source}. See [available ports and candidates](available.md) for existing matches and alternatives.",
+        "",
+        f"The open list excludes **{counts['withdrawn']} withdrawn** and **{counts['unnecessary']} unnecessary** projects, listed below.",
+        "",
+        *alphabetical(open_mods, f"Mods with no match ({len(open_mods)})", lambda rows: (f"- {mod_link(row)}" for row in rows)),
+        f"## Visual assets with no match ({len(open_assets)})",
+        "",
+        "The source manifest also includes shaders and resource packs. These need asset compatibility checks.",
+        "",
+        *(f"- {mod_link(row)}" for row in open_assets),
+        "",
+        "## Withdrawn from the registry",
+        "",
+        *(f"- {mod_link(row)} · {text(row['note'])}" for row in groups["withdrawn"]),
+        "",
+        "## Port unnecessary",
+        "",
+        *(f"- {mod_link(row)} · {text(row['note'])}" for row in groups["unnecessary"]),
+        "",
+    ]
+    return {"available.md": "\n".join(available), "missing.md": "\n".join(missing)}, counts
+
+
+def main():
+    args = argparse.ArgumentParser(description=__doc__)
+    args.add_argument("--check", action="store_true", help="Fail if either checked-in list is stale")
+    options = args.parse_args()
+    compatibility = load("database/compatibility.json")
+    original = load("database/atm10-original.json")
+    registry = load("database/horizon-ports.json")
+    base = load("pack/pack.lock.json")
+    native = load("pack/native.lock.json")
+
+    original_projects = {file["projectID"]: file for file in original["files"]}
+    mapped_projects = {row["projectID"] for row in compatibility}
+    if not len(compatibility) == len(original_projects) == len(original["files"]) == len(mapped_projects):
+        raise ValueError("Project IDs must be unique in each input snapshot")
+    if mapped_projects != original_projects.keys():
+        raise ValueError("Compatibility and ATM10 snapshots cover different project IDs")
+    groups = {category: [] for category in (*FIXED_CATEGORIES.values(), "candidate", "alternative")}
+    for row in sorted(compatibility, key=lambda row: row["name"].casefold()):
+        unknown = set(row["ports"]) - registry.keys() - base.keys() - native.keys()
+        if unknown:
+            raise ValueError(f"Unknown port IDs on {row['name']}: {', '.join(sorted(unknown))}")
+        groups[categorized(row)].append({**row, "url": original_projects[row["projectID"]]["url"]})
+
+    rendered, counts = make_lists(groups, original, registry, base, native)
+    if not options.check:
+        DESTINATION.mkdir(parents=True, exist_ok=True)
+    for filename, body in rendered.items():
+        path = DESTINATION / filename
+        content = body.encode()
+        if options.check:
+            if not path.is_file() or path.read_bytes() != content:
+                args.exit(1, f"{path.relative_to(ROOT)} is stale. Run python tools/generate-lists.py.\n")
+        else:
+            path.write_bytes(content)
+    print(sum(counts.values()), "projects:", ", ".join(f"{n} {category}" for category, n in counts.items()))
+
+
+if __name__ == "__main__":
+    main()

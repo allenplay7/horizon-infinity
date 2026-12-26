@@ -1,0 +1,41 @@
+# Known limitations
+
+[Home](../README.md) · [Available ports](ports/available.md) · [Still to port](ports/missing.md) · [Port comparisons](port-choices.md)
+
+These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with one mod or build may have a different outcome on another version.
+
+## Public pack
+
+| Issue | What it means for players |
+| --- | --- |
+| No certified upgrade path | Use a new world. Keep each world with its original profile and backups. |
+| Incomplete survival route | Console tests establish specific machine behavior. Gathering every input and building the full chain without commands still needs testing. |
+| Missing transport recipes | Infinity Nexus Cables uses identical ingredients for gas and fluid cables at tiers 2 to 4. The pack excludes it. [Collision report](../database/rejected-cables.json) |
+| Miner interface | Four runtime sprites already existed at load. Verify the two miner menus before relying on them. |
+| Multiplayer scope | We tested local Windows clients over loopback. A public server, Linux gameplay, long sessions and lag under load remain unverified. |
+| Quest coverage | The in-game rewards are optional add-ons. Some tasks need manual checks, and later chapters depend on additional ports. [Quest guide](../progression/README.md) |
+
+## Horizon and launcher
+
+- **Installation.** The native pack installer resolves packs through Horizon’s registry. The Java pack importer accepts different formats. Until listing, use the [instance installer](setup.md).
+- **Version matching.** Native packages declare a game version, Horizon source revision and mixin revision. Combining arbitrary releases can fail before play. A native mod runs with your account permissions. Review its source before granting trust.
+- **Settings.** Pack overrides allow selected game settings, resource packs and scoped mod storage. The seven observed files under `config/` need the separate settings step. Existing files are preserved.
+- **Port availability.** A withdrawal can make a previously available version unsuitable. Daily scans exclude withdrawn projects and revoked file hashes. Missing means no confirmed match in the sources scanned.
+
+[Launcher implementation](https://github.com/horizon-rust/horizon/blob/0342a42/launcher/src/browser/horizon/pack.rs) · [Archive rules](https://github.com/horizon-rust/horizon/blob/0342a42/crates/horizon-mod-package/src/modpack.rs)
+
+## Mod API and integrations
+
+| Area | Evidence and remaining work |
+| --- | --- |
+| Lootr | Horizon rejected nine advancement files using five custom trigger IDs. Two players received independent loot and retained both claims on restart. The upstream advancement rewards remain broken. [Technical diagnosis](../integrations/lootr/README.md) |
+| Foundry | Foundry and the original Iron Furnaces share block and item IDs. Install one only. Foundry’s optional recipe transfer hook targets a different JEI port from the public pack. Six conditional recipes require Allthemodium. |
+| Shared materials | The native preview lacked a silver provider. The optional materials add-on supplies one. All five ores generated in fresh chunks. Silver ingot and silver furnace crafting worked with seeded inputs. Miner tag lookup still needs testing. |
+| Power and inventories | A powered controller does not establish that every cable, machine and storage bus can exchange items or energy. Test each direction and repeat after a save. |
+| Java scripts | We have no verified KubeJS execution path on this build. Custom content uses original data and Horizon APIs. No ATM10 quests, rewards or scripts are redistributed. |
+
+## What the automation can prove
+
+The [preflight](../integrations/native/README.md) checks package hashes, declared dependencies, namespaces, tags and comparable recipe inputs. It cannot detect every dynamically registered ID, key collision, item duplication loop, side effect or balance issue. GitHub and GitLab searches are bounded. Maintainers still need to review source, licenses and gameplay before promoting a candidate.
+
+[Windows evidence](../tests/windows.json) · [Dedicated restart](../tests/network.json) · [Release gates](../ROADMAP.md)

@@ -4,21 +4,29 @@
       "ironfurnaces_foundry",
       "ironfurnaces"
     ],
-    "note": "Candidate or functional alternative. Requires feature comparison."
+    "note": "Foundry native preview. Automatic input, copper smelting, output and silver furnace crafting passed.",
+    "status": "Partial",
+    "tested": "ironfurnaces_foundry",
+    "tested_sha256": "a8d485fece603b6dd84ad7178635334fc93a521b1b4dd1b55ac002f2ff57ba62"
   },
   "mekanism": {
     "ports": [
       "mekanism_horizon",
       "mekanism"
     ],
-    "note": "Candidate or functional alternative. Requires feature comparison."
+    "note": "Native preview. Heat generation, enrichment, cable power, smelting and five natural ore types passed with the materials add-on.",
+    "status": "Partial",
+    "tested": "mekanism",
+    "tested_sha256": "61b14432d0fd1404c7e06e6d58e7b75afcac0605a7940b128a493bc596109385"
   },
   "applied-energistics-2": {
     "ports": [
       "ae2_horizon"
     ],
     "note": "Controller and drive powered after dedicated restart with 1k cell. Console fixtures. Crafting and automation pending.",
-    "status": "Partial"
+    "status": "Partial",
+    "tested": "ae2_horizon",
+    "tested_sha256": "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952"
   },
   "jei": {
     "ports": [
@@ -97,5 +105,14 @@
       "chunkmap"
     ],
     "note": "Alternative claim and map system"
+  },
+  "lootr": {
+    "ports": [
+      "lootr"
+    ],
+    "status": "Partial",
+    "note": "Native preview. Independent player inventories and two saved claims after restart. Nine upstream advancements failed.",
+    "tested": "lootr",
+    "tested_sha256": "24b4569b21e3e5311b7054c696fec01d8d601fd6e69f7d1b08f58e38b43a8136"
   }
 }
