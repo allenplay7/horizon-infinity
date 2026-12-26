@@ -155,6 +155,18 @@ class OutlandsSmokeTests(unittest.TestCase):
             self.assertEqual(row["notices"], {"silentgems-source": 1})
             self.assertIn("line(s) 4", row["failures"][0])
 
+    def test_dropped_leave_is_only_a_notice_after_clean_map_shutdown(self):
+        start = b"Horizon: wasm mods loaded (31)\nchunkmap: map client joined (fixture)\n"
+        leave = b"Horizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it\n"
+        saved = b"chunkmap: saved 4 map regions on leaving in 68 ms (0 left in the journal)\n"
+        self.logs = start + leave
+        self.assertEqual(TOOL["smoke"](self.game, self.output, self.root), 1)
+        self.logs = start + saved + leave
+        done = self.root / "shutdown"
+        self.assertEqual(TOOL["smoke"](self.game, done, self.root), 0)
+        for row in json.loads((done / "results.json").read_bytes())["runs"]:
+            self.assertEqual(row["notices"], {"late-leave-on-shutdown": 1})
+
     def test_changed_worldgen_counts_fail_but_repeated_loads_are_not_summed(self):
         msg = b"Horizon: data pack worldgen: file/nullscape.zip: worldgen: 2 files the generator does not read\n"
         self.logs = (b"Horizon: wasm mods loaded (31): modules\n"

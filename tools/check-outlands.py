@@ -17,6 +17,7 @@ COMPACT = "compact_blocks"
 COMPACT_FILE = "compact_blocks-0.1.0.hmod"
 COMPRESSION_FILE = "zzz_infinity_compression.zip"
 EXTRAS_RECEIPT = ".infinity-client-extras.json"
+STORAGE = "refined_storage_horizon"
 
 
 def read(path):
@@ -29,6 +30,35 @@ def expected(server=False):
     sides = read("database/dependencies.json") | extra
     pins = read("pack/pack.lock.json") | extra
     return {key: pin for key, pin in pins.items() if not server or sides[key]["side"] != "client"}
+
+
+def storage_pins(mods, pins):
+    """Return the original pin and the edition to verify for this profile."""
+    stock = pins.get(STORAGE)
+    if stock is None:
+        return None, None
+    original = {
+        "file": stock["url"].rsplit("/", 1)[-1],
+        "version": stock["version"],
+        "sha256": stock["sha256"],
+    }
+    try:
+        reviewed = read("pack/miner-power.json")
+    except FileNotFoundError:
+        return original, original
+    patched = {field: reviewed[field] for field in ("file", "version", "sha256")}
+    if (not re.fullmatch(r"refined_storage_horizon-[A-Za-z0-9+._-]+\.hmod", patched["file"])
+            or patched["file"].casefold() == original["file"].casefold()
+            or not patched["version"] or patched["version"] == original["version"]
+            or not re.fullmatch(r"[a-f0-9]{64}", patched["sha256"])):
+        raise ValueError("Unexpected reviewed Refined Storage pin")
+    patched_file = mods / patched["file"]
+    if not patched_file.exists() and not patched_file.is_symlink():
+        return original, original
+    stock_file = mods / original["file"]
+    if stock_file.exists() or stock_file.is_symlink():
+        raise ValueError("Two Refined Storage archives found. Keep only the original or reviewed patched edition.")
+    return original, patched
 
 
 def audit_files(folder, wanted, suffix):
@@ -177,6 +207,10 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
     extras_pins = read("pack/client-extras.json")["packages"]
     extras = tracked_extras(profile, server, extras_pins)
     archives = {pin["url"].split("/")[-1]: pin["sha256"] for pin in pins.values()}
+    original_storage, active_storage = storage_pins(mods, pins)
+    if active_storage != original_storage:
+        del archives[original_storage["file"]]
+        archives[active_storage["file"]] = active_storage["sha256"]
     if "jei_horizon" in pins:
         editions = viewer["wasm_pins"](pins["jei_horizon"])
         active = viewer["active_pins"](mods, editions)
@@ -273,6 +307,8 @@ def main():
     try:
         errors = check(args.profile, args.server, args.world, args.native_jei, args.small_structures,
                        require_defaults=args.defaults, hud=args.hud)
+        pins = expected(args.server)
+        original_storage, active_storage = storage_pins(args.profile / "horizon-mods", pins)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(2, str(exc) + "\n")
     if errors:
@@ -290,7 +326,10 @@ def main():
     packs = (args.profile if args.server else args.profile / "saves") / args.world / "datapacks"
     has_compression = (packs / COMPRESSION_FILE).is_file()
     zip_count = 8 + int(has_small_structures(args.profile, args.server, args.world)) + int(has_compression)
-    print(f"{len(expected(args.server)) - int(args.native_jei)} base packages, companion, enabled settings and {zip_count} world ZIPs match.")
+    print(f"{len(pins) - int(args.native_jei)} base packages, companion, enabled settings and {zip_count} world ZIPs match.")
+    if active_storage is not None:
+        edition = "original registry" if active_storage == original_storage else "reviewed patched"
+        print(f'Refined Storage {active_storage["version"]} ({edition}) verified.')
     if (args.profile / "horizon-mods" / EXPEDITION_FILE).is_file():
         print("Base Infinity Expedition matches.")
     if has_compression:

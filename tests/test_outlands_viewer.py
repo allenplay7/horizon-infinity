@@ -134,6 +134,27 @@ class ViewerTests(unittest.TestCase):
                 with self.subTest(native=native), self.assertRaisesRegex(ValueError, "same WASM JEI edition"):
                     VIEW["validate"]([self.client, self.server], native)
 
+    def test_mismatched_storage_editions_block_checks_and_switches(self):
+        stock = {"file": "refined_storage_horizon-2.1.9.hmod", "sha256": "0" * 64}
+        patched = {"file": "refined_storage_horizon-2.1.9+test.hmod", "sha256": "1" * 64}
+        editions = {self.client: patched, self.server: stock}
+        with patch.dict(SCOPE["FILES"], {"check": lambda *a: "0.5.0"}), patch.dict(SCOPE["CHECK"], {
+            "check": lambda *a, **kw: [],
+            "expected": lambda _: {},
+            "has_small_structures": lambda *a: True,
+            "storage_pins": lambda mods, _: (stock, editions[mods.parent]),
+        }):
+            for native in (False, True):
+                with self.subTest(native=native), self.assertRaisesRegex(ValueError, "same Refined Storage edition"):
+                    VIEW["validate"]([self.client, self.server], native)
+            for target in (None, True):
+                with self.subTest(target=target), self.assertRaisesRegex(ValueError, "same Refined Storage edition"):
+                    CHANGE(self.launcher, self.root, "Test", self.server, target, trust=bool(target))
+            self.assertEqual(self.launcher.builds, 0)
+            self.assert_clean()
+            editions[self.server] = patched
+            VIEW["validate"]([self.client, self.server], False)
+
     def test_mismatched_shared_addons_block_viewer_change(self):
         with patch.dict(SCOPE["FILES"], {"check": lambda *_: None}), patch.dict(
             SCOPE["CHECK"], {"check": lambda *a, **kw: [], "has_small_structures": lambda *a: True}

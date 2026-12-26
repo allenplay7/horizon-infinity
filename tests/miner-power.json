@@ -1,0 +1,354 @@
+{
+  "platform": "Windows",
+  "game": "26.4.1",
+  "build": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "archive": "refined_storage_horizon-2.1.9+infinity.2.hmod",
+  "sha256": "b00305d1ade9f7eaca34c74f3b66f060447ad2b335418e3b9f49c96a4cc8f8c4",
+  "sdk_entries": 1316,
+  "package_check": true,
+  "compatibility_check": "made for",
+  "stock_compatibility": "Registrar::block_container layout flagged by SDK checker, loaded in game",
+  "setup": {
+    "guest": "Survival, non-operator, local loopback",
+    "client_archives": 68,
+    "server_archives": 53,
+    "world_zips": 10,
+    "method": "Administrative placement, supplied items and tick control in a disposable world. Player inventory transfers through normal menus. All three guest sessions checked for load errors and traps.",
+    "control": "Unmodified storage port. Two coal in the Miner. Seeded temporary energy only on the original Controller to confirm upkeep and save the first two stacks. Empty before switching."
+  },
+  "control": {
+    "miner_fe": 16000,
+    "empty_controller_items_accepted": 0,
+    "seeded_controller_fe": [
+      140,
+      126,
+      112
+    ],
+    "stored_tuff": 128,
+    "exhausted_controller_fe": 0,
+    "exhausted_deposit_blocked": true
+  },
+  "patched": {
+    "first_start_columns": [
+      "start_tick",
+      "miner_fe",
+      "controller_fe",
+      "missed_draws",
+      "end_tick"
+    ],
+    "first_start": [
+      [
+        9793,
+        15772,
+        200,
+        0,
+        9797
+      ],
+      [
+        9816,
+        15758,
+        200,
+        0,
+        9820
+      ],
+      [
+        9840,
+        15744,
+        200,
+        0,
+        9844
+      ],
+      [
+        9863,
+        15730,
+        200,
+        0,
+        9867
+      ],
+      [
+        9886,
+        15716,
+        200,
+        0,
+        9890
+      ],
+      [
+        9909,
+        15702,
+        200,
+        0,
+        9913
+      ],
+      [
+        9932,
+        15688,
+        200,
+        0,
+        9936
+      ],
+      [
+        9955,
+        15660,
+        200,
+        0,
+        9959
+      ],
+      [
+        9978,
+        15646,
+        200,
+        0,
+        9982
+      ]
+    ],
+    "measured_window": {
+      "start_tick": 12119,
+      "end_tick": 12319,
+      "miner_fe": [
+        14134,
+        13994
+      ],
+      "controller_fe": [
+        200,
+        200
+      ],
+      "cost_per_20_ticks": 14
+    },
+    "negative_controls": {
+      "miner_under_creative_fe": [
+        500,
+        500
+      ],
+      "miner_to_side_fe": [
+        600,
+        600
+      ],
+      "miner_under_charged_controller_fe": [
+        700,
+        700
+      ],
+      "charged_controller_fe": [
+        32000,
+        31840
+      ]
+    },
+    "small_source": {
+      "miner_fe": [
+        80,
+        0,
+        0
+      ],
+      "controller_fe": [
+        0,
+        56,
+        0
+      ],
+      "missed_draws_at_end": 3
+    },
+    "manual_refuel": {
+      "coal_used": 1,
+      "miner_fe": [
+        0,
+        8000,
+        7784
+      ],
+      "controller_fe": [
+        0,
+        0,
+        200
+      ],
+      "mining_frame": false
+    }
+  },
+  "disk": {
+    "id": "refined_storage_horizon:disco_64k",
+    "item": "minecraft:tuff",
+    "combined_count": 1088,
+    "initial_items_in_guest_inventory": 960,
+    "disk_before_and_after_each_deposit": [
+      128,
+      192,
+      256,
+      320,
+      384,
+      448,
+      512,
+      576,
+      640,
+      704,
+      768,
+      832,
+      896,
+      960,
+      1024,
+      1088
+    ],
+    "disk_after_full_restart": 1088,
+    "disk_after_each_withdrawal": [
+      1024,
+      960,
+      896,
+      832,
+      768,
+      704,
+      640,
+      576,
+      512,
+      448,
+      384,
+      320,
+      256,
+      192,
+      128,
+      64,
+      0
+    ],
+    "final_guest_count": 1088,
+    "final_disk_items": []
+  },
+  "limitations": [
+    "Supplied parts, no full Survival route.",
+    "No simultaneous mining, high-load automation, disk saturation or remote host trial."
+  ],
+  "fresh_installer_default": {
+    "build": "nightly-2026-12-25-0342a42",
+    "world": "InfinityOutlandsPlus",
+    "runs": [
+      {
+        "stage": "fresh",
+        "crafting": {
+          "recipes": 5586,
+          "slices": 23,
+          "longest_ms": 4
+        },
+        "wasm_counts": [
+          31
+        ],
+        "map_joined": true,
+        "saved": true,
+        "notices": {
+          "intentional-biome-tags": 2,
+          "silentgems-source": 28,
+          "unread:nullscape/worldgen": 2,
+          "unread:nullscape/worldgen/configured_surface_builder": 2,
+          "unread:structory-towers/tags/worldgen/structure": 1,
+          "unread:structory-towers/worldgen": 1,
+          "unread:structory/tags/worldgen/structure": 1,
+          "unread:structory/worldgen": 1,
+          "unread:structory/worldgen/structure": 1,
+          "unread:towns-and-towers/tags/worldgen/structure": 4,
+          "late-leave-on-shutdown": 1
+        },
+        "report": {
+          "chunks": 117,
+          "meshed_sections": 2265,
+          "frames": 3486,
+          "generated": 117,
+          "elapsed_seconds": 26.1345579
+        },
+        "failures": []
+      },
+      {
+        "stage": "reopen",
+        "crafting": {
+          "recipes": 5586,
+          "slices": 23,
+          "longest_ms": 4
+        },
+        "wasm_counts": [
+          31
+        ],
+        "map_joined": true,
+        "saved": true,
+        "notices": {
+          "intentional-biome-tags": 2,
+          "silentgems-source": 28,
+          "unread:nullscape/worldgen": 2,
+          "unread:nullscape/worldgen/configured_surface_builder": 2,
+          "unread:structory-towers/tags/worldgen/structure": 1,
+          "unread:structory-towers/worldgen": 1,
+          "unread:structory/tags/worldgen/structure": 1,
+          "unread:structory/worldgen": 1,
+          "unread:structory/worldgen/structure": 1,
+          "unread:towns-and-towers/tags/worldgen/structure": 4,
+          "late-leave-on-shutdown": 1
+        },
+        "report": {
+          "chunks": 117,
+          "meshed_sections": 1909,
+          "frames": 1986,
+          "generated": 117,
+          "elapsed_seconds": 18.3260009
+        },
+        "failures": []
+      }
+    ],
+    "file_errors": 0
+  },
+  "fresh_installer_native_viewer": {
+    "build": "native-0342a42-1724d94a41af",
+    "world": "InfinityOutlandsPlus",
+    "runs": [
+      {
+        "stage": "fresh",
+        "crafting": null,
+        "wasm_counts": [
+          30
+        ],
+        "map_joined": true,
+        "saved": true,
+        "notices": {
+          "intentional-biome-tags": 2,
+          "silentgems-source": 28,
+          "unread:nullscape/worldgen": 2,
+          "unread:nullscape/worldgen/configured_surface_builder": 2,
+          "unread:structory-towers/tags/worldgen/structure": 1,
+          "unread:structory-towers/worldgen": 1,
+          "unread:structory/tags/worldgen/structure": 1,
+          "unread:structory/worldgen": 1,
+          "unread:structory/worldgen/structure": 1,
+          "unread:towns-and-towers/tags/worldgen/structure": 4
+        },
+        "report": {
+          "chunks": 117,
+          "meshed_sections": 2238,
+          "frames": 3506,
+          "generated": 117,
+          "elapsed_seconds": 26.2505114
+        },
+        "failures": []
+      },
+      {
+        "stage": "reopen",
+        "crafting": null,
+        "wasm_counts": [
+          30
+        ],
+        "map_joined": true,
+        "saved": true,
+        "notices": {
+          "intentional-biome-tags": 2,
+          "silentgems-source": 28,
+          "unread:nullscape/worldgen": 2,
+          "unread:nullscape/worldgen/configured_surface_builder": 2,
+          "unread:structory-towers/tags/worldgen/structure": 1,
+          "unread:structory-towers/worldgen": 1,
+          "unread:structory/tags/worldgen/structure": 1,
+          "unread:structory/worldgen": 1,
+          "unread:structory/worldgen/structure": 1,
+          "unread:towns-and-towers/tags/worldgen/structure": 4,
+          "late-leave-on-shutdown": 1
+        },
+        "report": {
+          "chunks": 117,
+          "meshed_sections": 1901,
+          "frames": 2075,
+          "generated": 117,
+          "elapsed_seconds": 21.2422553
+        },
+        "failures": []
+      }
+    ],
+    "file_errors": 0
+  }
+}

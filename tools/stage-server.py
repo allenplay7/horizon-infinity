@@ -52,7 +52,7 @@ def stage(args):
     else:
         base["build"]()
 
-    viewer = OPTIONS["stage_viewer"](args, cache, all_pins if frontier else {})
+    patches = OPTIONS["stage_patches"](args, cache, all_pins if frontier else {})
     out.mkdir(exist_ok=False, parents=True)
     mods = out / "horizon-mods"
     mods.mkdir()
@@ -70,7 +70,7 @@ def stage(args):
         server = {i: p for i, p in all_pins.items() if sides[i]["side"] != "client"}
 
     for i, pin in server.items():
-        archive, expected = OPTIONS["select_archive"](cache, i, pin, viewer)
+        archive, expected = OPTIONS["select_archive"](cache, i, pin, patches)
         if base["digest"](archive.read_bytes()) != expected:
             raise ValueError(f"Archive differs from pin: {i}")
         if args.share:

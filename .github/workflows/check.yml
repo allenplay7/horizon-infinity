@@ -33,6 +33,8 @@ jobs:
           python tools/build-frontier.py --outlands
           python tools/outlands-compression.py
           python tools/jei-batches.py
+          python tools/miner-power.py
+          python tools/outlands-power-cost.py --check
           python tools/core.py
           python tools/quests.py --check
           python tools/generate-workshop-config-index.py --check

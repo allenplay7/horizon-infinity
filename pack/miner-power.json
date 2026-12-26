@@ -1,0 +1,22 @@
+{
+  "id": "refined_storage_horizon",
+  "version": "2.1.9+infinity.2",
+  "file": "refined_storage_horizon-2.1.9+infinity.2.hmod",
+  "sha256": "b00305d1ade9f7eaca34c74f3b66f060447ad2b335418e3b9f49c96a4cc8f8c4",
+  "size": 7073417,
+  "source": {
+    "version": "2.1.9",
+    "file": "refined_storage_horizon-2.1.9.hmod",
+    "sha256": "c9c813cb985800a0c646ff717458e7e3066d55a867ef338c2f1e26bc862edfcd"
+  },
+  "sdk": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "miner_sha256": "59d334a91c88655aedc973a0ba64e68c81529b0e491d291437107435593feac4",
+  "delta_sha256": "ae916f5891328e8fda52af98b8c7d2b0e01965572eac1077c7b7666f5ca86b4a",
+  "uses_sha256": "f2b59a1657f79c51ea92db7b8458f302e5a54d0cd7172b0a4d61e8ff27242707",
+  "wasm_sha512": "9a5fe1ceaa0533c677e3ee0864feff8b2121194cbdc78d86a44e27a4e4faac63840e4225d733973750dc1dce2e0788ff2f646ad4c6432aa6fffa207db07cf101",
+  "game": "26.4.1",
+  "side": "both",
+  "kind": "wasm",
+  "api": "0.2"
+}

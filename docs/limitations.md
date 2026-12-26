@@ -69,7 +69,7 @@ The [extra structure test](structures.md) covered solo play and one guest on a l
 | Lootr | Horizon rejected nine advancement files using five custom trigger IDs. Two players received independent loot and retained both claims on restart. The upstream advancement rewards remain broken. [Upstream QA](https://github.com/allenplay7/lootr-horizon/blob/cce461a/docs/QA-ADVANCEMENT-ADMISSION-0342A42.md) · [Technical diagnosis](../integrations/lootr/README.md) |
 | Foundry | Foundry and the original Iron Furnaces share block and item IDs. Install one only. Foundry’s optional recipe transfer hook targets a different JEI port from the public pack. Six conditional recipes require Allthemodium. |
 | Shared materials | The native preview lacked a silver provider. The optional materials add-on supplies one. All five ores generated in fresh chunks. Silver ingot and silver furnace crafting worked with seeded inputs. Miner tag lookup still needs testing. |
-| Power and inventories | A powered controller does not establish that every cable, machine and storage bus can exchange items or energy. Test each direction and repeat after a save. |
+| Power and inventories | The [coal-fed Miner link](outlands-power.md) supports a regular Refined Storage Controller directly above a standard Miner. It provides up to 100 FE per 20 ticks with a 200 FE reserve. Larger networks, cables and simultaneous mining need separate tests. |
 | Java scripts | We have no verified KubeJS execution path on this build. Custom content uses original data and Horizon APIs. No ATM10 quests, rewards or scripts are redistributed. |
 
 ## What the automation can prove

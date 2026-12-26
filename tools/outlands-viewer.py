@@ -64,13 +64,17 @@ def instance(launcher, ident):
 def validate(homes, native):
     layouts = set()
     wasm_versions = set()
+    storage_editions = set()
     for index, home in enumerate(homes):
+        server = index == 1
         wasm_versions.add(FILES["check"](home, native))
-        errors = CHECK["check"](home, server=index == 1, native_jei=native)
+        errors = CHECK["check"](home, server=server, native_jei=native)
         if errors:
             raise ValueError(f"{home}: " + ", ".join(errors))
+        _, storage = CHECK["storage_pins"](home / "horizon-mods", CHECK["expected"](server))
+        storage_editions.add((storage["file"], storage["sha256"]) if storage else None)
         layouts.add((
-            CHECK["has_small_structures"](home, index == 1, "InfinityOutlandsPlus"),
+            CHECK["has_small_structures"](home, server, "InfinityOutlandsPlus"),
             (home / "horizon-mods" / CHECK["COMPACT_FILE"]).is_file(),
             (home / "horizon-mods" / CHECK["EXPEDITION_FILE"]).is_file(),
         ))
@@ -78,6 +82,8 @@ def validate(homes, native):
         raise ValueError("Client and server must use the same world packs and shared add-ons")
     if len(wasm_versions) != 1:
         raise ValueError("Client and server must use the same WASM JEI edition before switching viewers")
+    if len(storage_editions) != 1:
+        raise ValueError("Client and server must use the same Refined Storage edition")
 
 
 def change(launcher, versions, ident, server, target, trust=False):

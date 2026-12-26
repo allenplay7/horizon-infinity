@@ -105,7 +105,7 @@ def install(args):
         archive=root/'dist/horizon-infinity-0.1.0-experimental.1.hpack'
     with zipfile.ZipFile(archive) as z:m=tomllib.loads(z.read('horizon-modpack.toml').decode())
     if {i['id']:i['sha256'] for i in m['mods']}!={k:v['sha256'] for k,v in pins.items()}:raise ValueError('Lock mismatch')
-    viewer = OPTIONS["stage_viewer"](args, cache, pins)
+    patches = OPTIONS["stage_patches"](args, cache, pins)
     try:
         cli('create',name)
         instance=next(i for i in cli('list') if i['name']==name)
@@ -116,7 +116,7 @@ def install(args):
         mods.mkdir(parents=True,exist_ok=True)
         if any(mods.glob('*.hmod')):raise ValueError('Expected no installed mods')
         for i,v in pins.items():
-            src, expected = OPTIONS["select_archive"](cache, i, v, viewer)
+            src, expected = OPTIONS["select_archive"](cache, i, v, patches)
             dst=mods/src.name
             try:
                 dst.hardlink_to(src)

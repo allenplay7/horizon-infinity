@@ -371,6 +371,62 @@ class InstalledOutlandsTests(unittest.TestCase):
                 paged_file.write_bytes(b"changed")
                 self.assertIn(f"Different SHA-256 for {paged_file.name}", check())
 
+    def test_accepts_one_exact_storage_edition_and_rejects_unknown_packages(self):
+        scope = TOOL["check"].__globals__
+        read = TOOL["read"]
+        key = "refined_storage_horizon"
+        stock = {**TOOL["expected"]()[key], "sha256": hashlib.sha256(b"original fixture").hexdigest()}
+        patched = {
+            "file": "refined_storage_horizon-2.1.9+test.hmod",
+            "version": "2.1.9+test",
+            "sha256": hashlib.sha256(b"patched fixture").hexdigest(),
+        }
+
+        def reviewed(name):
+            if name == "pack/miner-power.json":
+                return patched
+            return read(name)
+
+        with tempfile.TemporaryDirectory() as temporary, patch.dict(scope, {
+            "expected": lambda _: {key: stock},
+            "read": reviewed,
+        }):
+            home = Path(temporary)
+            mods = home / "horizon-mods"
+            mods.mkdir()
+            (home / "horizon-mods.txt").write_text(f"mod.{key}:true\n")
+            stock_file = mods / stock["url"].rsplit("/", 1)[-1]
+            patch_file = mods / patched["file"]
+            original, active = TOOL["storage_pins"](mods, {key: stock})
+            self.assertEqual(original, active)
+            stock_file.write_bytes(b"original fixture")
+            self.assertFalse(any(key in error for error in TOOL["check"](home)))
+            patch_file.write_bytes(b"patched fixture")
+            with self.assertRaisesRegex(ValueError, "Two Refined Storage archives"):
+                TOOL["check"](home)
+            stock_file.unlink()
+            self.assertFalse(any(key in error for error in TOOL["check"](home)))
+            self.assertEqual(TOOL["storage_pins"](mods, {key: stock})[1], patched)
+            patch_file.write_bytes(b"tampered")
+            self.assertIn(f"Different SHA-256 for {patch_file.name}", TOOL["check"](home))
+            patch_file.unlink()
+            unknown = mods / "refined_storage_horizon-unreviewed.hmod"
+            unknown.write_bytes(b"unknown fixture")
+            errors = TOOL["check"](home)
+            self.assertIn(f"Missing {stock_file.name}", errors)
+            self.assertIn(f"Extra package {unknown.name}", errors)
+
+    def test_storage_pin_can_be_absent_only_for_stock_or_without_storage(self):
+        scope = TOOL["check"].__globals__
+        stock = TOOL["expected"]()["refined_storage_horizon"]
+        with tempfile.TemporaryDirectory() as temporary:
+            with patch.dict(scope, {"read": lambda _: self.fail("Unexpected pin lookup")}):
+                self.assertEqual(TOOL["storage_pins"](Path(temporary), {}), (None, None))
+            with patch.dict(scope, {"read": lambda _: Path(temporary, "missing").read_bytes()}):
+                original, active = TOOL["storage_pins"](Path(temporary), {"refined_storage_horizon": stock})
+                self.assertEqual(original, active)
+                self.assertEqual(active["sha256"], stock["sha256"])
+
     def test_tracks_exact_client_extras_alongside_native_viewer(self):
         globals_ = TOOL["check"].__globals__
         read = TOOL["read"]

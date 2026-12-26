@@ -70,11 +70,11 @@ class InstallNativeViewerTests(unittest.TestCase):
         paged = cache / "batched.hmod"
         paged.write_bytes(b"batched fixture")
 
-        def stage_viewer(args, downloads, pins):
+        def stage_patches(args, downloads, pins):
             self.assertEqual(downloads, cache)
             self.assertEqual(pins, pin)
             events.append("verify viewer")
-            return paged, digest(paged.read_bytes())
+            return {"jei_horizon": (paged, digest(paged.read_bytes()))}
 
         pin = {"jei_horizon": {"sha256": digest(stock_mod), "url": "https://example.test/fixture.hmod"}}
         dist = scratch / "dist"
@@ -131,7 +131,7 @@ class InstallNativeViewerTests(unittest.TestCase):
             "root": scratch,
             "runpy": SimpleNamespace(run_path=lambda path: workers[Path(path).name]),
             "instance_cli": cli,
-            "OPTIONS": {**TOOL["OPTIONS"], "stage_viewer": stage_viewer},
+            "OPTIONS": {**TOOL["OPTIONS"], "stage_patches": stage_patches},
             "install_native_viewer": switcher,
         }
         with patch.dict(install.__globals__, globals_), patch.dict("os.environ", {"INFINITY_CACHE": str(cache)}):

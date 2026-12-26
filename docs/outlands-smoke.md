@@ -4,6 +4,10 @@
 
 ## Current ten-ZIP installer
 
+The [storage integration retest](../tests/miner-power.json) repeats these checks with [Miner power](outlands-power.md) available. The earlier viewer comparison used the registry storage package.
+
+Both default solo runs logged a dropped leave notification after Chunk Map finished saving with zero regions pending. The world reopened successfully. The same warning appeared before the storage change. The smoke check reports it as `late-leave-on-shutdown` only after that save message. An earlier occurrence fails the check. The dedicated storage test showed no dropped leave.
+
 **The default viewer passed both launches.** Full Outlands now applies a [recipe loading fix](../integrations/jei/README.md) to JEI on the client and server. The original registry viewer stopped during a previous reopen even though the game reported success.
 
 | Recipe viewer | First launch | Same world after restart |

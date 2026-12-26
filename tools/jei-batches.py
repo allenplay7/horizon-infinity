@@ -13,32 +13,13 @@ PIN = json.loads((ROOT / "pack/jei-batches.json").read_bytes())
 KEY = "jei_horizon"
 
 
+WASM = ROOT / "integrations/wasm"
+REBUILD = runpy.run_path(str(WASM / "materialize.py"))["materialize"]
+
+
 def materialize(cache, stock_pin):
-    source = PIN["source"]
-    if source != {"file": stock_pin["url"].split("/")[-1],
-                  "version": stock_pin["version"], "sha256": stock_pin["sha256"]}:
-        raise ValueError("Unsupported stock JEI release")
-    original = cache / source["file"]
-    if original.is_symlink() or not original.is_file():
-        raise ValueError("Expected the stock JEI archive in the registry cache")
-    stock = original.read_bytes()
-    delta = (PATCH / "viewer.delta").read_bytes()
-    if sha256(stock).hexdigest() != source["sha256"] or sha256(delta).hexdigest() != PIN["delta_sha256"]:
-        raise ValueError("JEI input or patch checksum mismatch")
-    target = cache / PIN["file"]
-    if PIN["file"] != f'{KEY}-{PIN["version"]}.hmod' or target.name != PIN["file"] or target == original:
-        raise ValueError("Invalid JEI output path")
-    if target.is_symlink():
-        raise ValueError("Refusing redirected JEI output")
-    if not target.exists() or sha256(target.read_bytes()).hexdigest() != PIN["sha256"]:
-        data = runpy.run_path(str(PATCH / "delta.py"))["apply_delta"](stock, delta)
-        if len(data) != PIN["size"] or sha256(data).hexdigest() != PIN["sha256"]:
-            raise ValueError("Rebuilt JEI differs from tested bytes")
-        with tempfile.TemporaryDirectory(dir=cache) as temp:
-            staged = Path(temp) / target.name
-            staged.write_bytes(data)
-            staged.replace(target)
-    return target
+    apply = runpy.run_path(str(WASM / "delta.py"))["apply_delta"]
+    return REBUILD(cache, stock_pin, PIN, PATCH / "viewer.delta", apply, "JEI")
 
 
 def verify(cache, stock_pin):

@@ -126,6 +126,7 @@ def audit_log(path, classify, prefix, expected):
     counts = []
     notices = {}
     joined = False
+    map_closed = False
     with path.open(encoding="utf-8-sig", errors="replace") as log:
         for number, line in enumerate(log, 1):
             match = re.search(r"\bwasm mods loaded \((\d+)\)", line)
@@ -133,11 +134,21 @@ def audit_log(path, classify, prefix, expected):
                 counts.append(int(match.group(1)))
             if "chunkmap: map client joined" in line:
                 joined = True
+                map_closed = False
+            if joined and re.search(r"chunkmap: saved [0-9]+ map regions on leaving .*[(]0 left in the journal[)]", line):
+                map_closed = True
             finding = classify(line.rstrip())
             severity = prefix.match(line)
             error = severity and (severity.group(1) or severity.group(2)) in ("ERROR", "FATAL")
             if error:
                 failures.append(number)
+            elif "leave was dropped" in line:
+                # The solo client sometimes tears down its LAN hub before the
+                # disconnect notification arrives. Keep the warning in evidence.
+                if map_closed and "the hub keeps its guest" in line:
+                    notices["late-leave-on-shutdown"] = notices.get("late-leave-on-shutdown", 0) + 1
+                else:
+                    failures.append(number)
             elif "data pack worldgen:" in line and "generator does not read" in line:
                 unread = UNREAD_LINE.search(line.rstrip())
                 if not unread or UNREAD.get(unread.group(1, 2)) != int(unread.group(3)):

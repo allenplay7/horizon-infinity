@@ -19,6 +19,10 @@ The [pins](../pack/outlands.json) cover 11 data archives and eight WASM mods. No
 - Crate Delight, End’s Delight, Nether’s Delight and Ocean’s Delight rely on food companions for complete recipes. Trinket Lantern needs its equipment dependencies. Use the [combined trial](combined.md) for those integrations.
 - Better End Island’s data did not produce a verified replacement on this build. Nether Star Recipe provides a route around the Wither fight, so it stays in the optional group.
 
+## Power a storage network
+
+Place a standard Infinity Nexus Miner under a regular Refined Storage Controller. Add a Grid, Disk Drive and disk, then put coal in the Miner. The ten-ZIP installer includes this power connection. The registry-only edition does not. [Layout and limits](outlands-power.md) / [Shopping list](outlands-power-cost.md)
+
 ## Expedition quests
 
 Open **Advancements** and select **Infinity Expedition**. Keep a crafting table, a stone pickaxe and a torch together in your inventory for **Camp kit** and five XP. The [quest log](quests.html) covers the wider project. Full Outlands includes the 13 base goals. Workshop adds its own goals for machinery and personal loot.

@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Power a normal Refined Storage Controller with coal](docs/outlands-power.md) by placing it directly on a standard Infinity Nexus Miner. The full Outlands installer patches the existing storage port on both sides. Use `--stock-storage` to keep the registry build. [Shopping list](docs/outlands-power-cost.md)
+
 - Fixed the [JEI timeout reproduced on reopen](docs/outlands-smoke.md) by decoding crafting recipes in batches. Fresh full Outlands installs use the fix on both sides. Use `--stock-jei` for the original registry build. Existing profiles keep their viewer.
 - Enabled [Compact Blocks](docs/compression.md) on fresh full Outlands installs. All 51 exchanges passed in both directions. Use `--no-compression` on the client and server to keep the previous nine ZIPs.
 

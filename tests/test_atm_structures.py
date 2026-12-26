@@ -129,6 +129,8 @@ class ATMStructureTests(unittest.TestCase):
             ("positive-small", ("--small-structures",), True, True),
             ("no-compression", ("--no-compression",), True, True),
             ("stock-jei", ("--stock-jei",), True, True),
+            ("stock-storage", ("--stock-storage",), True, True),
+            ("both-stock", ("--stock-jei", "--stock-storage"), True, True),
         )
         for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
             for mode, switches, small, extras in scenarios:
@@ -150,7 +152,7 @@ class ATMStructureTests(unittest.TestCase):
     def test_optional_flags_require_full_outlands_and_extras_are_client_only(self):
         for module in (CLIENT, SERVER):
             options = ["--small-structures", "--no-small-structures", "--compression", "--no-compression",
-                       "--stock-jei"]
+                       "--stock-jei", "--stock-storage"]
             if module is CLIENT:
                 options.extend(("--client-extras", "--no-client-extras"))
             for mode in ((), ("--expanded",), ("--frontier",), ("--outlands", "--bare"),
@@ -227,7 +229,13 @@ class ATMStructureTests(unittest.TestCase):
                 cli.assert_not_called()
                 self.assertFalse(destination.exists())
 
-    def check_forwarding(self, root, module, entry, switches, small_structures, client_extras):
+    def test_storage_verification_failure_prevents_instance_creation(self):
+        for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
+            with self.subTest(entry=entry), tempfile.TemporaryDirectory() as temporary:
+                self.check_forwarding(Path(temporary), module, entry, ("--stock-jei",), True, module is CLIENT,
+                                      storage_error=ValueError("storage patch pin mismatch"))
+
+    def check_forwarding(self, root, module, entry, switches, small_structures, client_extras, *, storage_error=None):
         cache = root / "cache"
         cache.mkdir()
         archive = cache / "jei_horizon-0.5.0.hmod"
@@ -237,15 +245,24 @@ class ATMStructureTests(unittest.TestCase):
         digest = lambda data: hashlib.sha256(data).hexdigest()
         hash_value = digest(archive.read_bytes())
         pins = {"jei_horizon": {"sha256": hash_value, "url": f"https://example.org/{archive.name}"}}
+        storage = cache / "refined_storage_horizon-2.1.9.hmod"
+        storage.write_bytes(b"stock storage fixture")
+        powered = cache / "refined_storage_horizon-2.1.9+infinity.1.hmod"
+        powered.write_bytes(b"patched storage fixture")
+        storage_id = "refined_storage_horizon"
+        pins[storage_id] = {"sha256": digest(storage.read_bytes()), "url": f"https://example.org/{storage.name}"}
         viewer_verify = Mock(return_value=(paged, digest(paged.read_bytes())))
-        viewer_loader = Mock(return_value={"verify": viewer_verify})
+        storage_verify = Mock(return_value=(powered, digest(powered.read_bytes())), side_effect=storage_error)
+        verifiers = {"jei-batches.py": viewer_verify, "miner-power.py": storage_verify}
+        patch_loader = Mock(side_effect=lambda path: {"verify": verifiers[Path(path).name]})
         output = root / "instance"
         dist = root / "dist"
         dist.mkdir()
         with ZipFile(dist / "horizon-infinity-0.1.0-experimental.4.hpack", "w") as pack:
-            pack.writestr("horizon-modpack.toml", f'[[mods]]\nid="jei_horizon"\nsha256="{hash_value}"\n')
+            manifest = "".join(f'[[mods]]\nid="{mod}"\nsha256="{pin["sha256"]}"\n' for mod, pin in pins.items())
+            pack.writestr("horizon-modpack.toml", manifest)
         records = {
-            "pack/pack.lock.json": pins, "database/dependencies.json": {"jei_horizon": {"side": "both"}},
+            "pack/pack.lock.json": pins, "database/dependencies.json": {key: {"side": "both"} for key in pins},
             "pack/expansion.lock.json": {"mods": {}}, "pack/frontier.json": {"packages": {}},
             "pack/outlands.json": {"packages": {}}, "configs/settings.json": {},
         }
@@ -284,8 +301,17 @@ class ATMStructureTests(unittest.TestCase):
         if module is CLIENT:
             globals_patch.update(root=root, instance_cli=cli)
         with patch.dict(module[entry].__globals__, globals_patch), patch.dict("os.environ", env), patch.dict(
-            module["OPTIONS"]["stage_viewer"].__globals__, {"runpy": SimpleNamespace(run_path=viewer_loader)},
+            module["OPTIONS"]["stage_patches"].__globals__, {"runpy": SimpleNamespace(run_path=patch_loader)},
         ):
+            if storage_error is not None:
+                with self.assertRaisesRegex(ValueError, "storage patch pin mismatch"):
+                    module[entry](module["parse_args"](command))
+                storage_verify.assert_called_once_with(cache, pins[storage_id])
+                viewer_verify.assert_not_called()
+                if module is CLIENT:
+                    cli.assert_called_once_with("launcher", "list")
+                self.assertFalse(output.exists())
+                return
             module[entry](module["parse_args"](command))
         if full and not bare and "--no-compression" not in switches:
             compression_preflight.assert_called_once_with(cache)
@@ -298,17 +324,22 @@ class ATMStructureTests(unittest.TestCase):
             compression_stage.assert_not_called()
         expedition = output / "horizon-mods/infinity_expedition-0.1.0.hmod"
         flags = (output / "horizon-mods.txt").read_text(encoding="utf-8").splitlines()
-        if full and not bare and "--stock-jei" not in switches:
-            viewer_verify.assert_called_once_with(cache, pins["jei_horizon"])
-            self.assertEqual(Path(viewer_loader.call_args.args[0]).name, "jei-batches.py")
-            selected, excluded = paged, archive
-        else:
-            viewer_loader.assert_not_called()
-            viewer_verify.assert_not_called()
-            selected, excluded = archive, paged
-        self.assertEqual((output / "horizon-mods" / selected.name).read_bytes(), selected.read_bytes())
-        self.assertFalse((output / "horizon-mods" / excluded.name).exists())
-        self.assertEqual(flags.count("mod.jei_horizon:true"), 1)
+        used_patches = []
+        for opt_out, key, script, verifier, original, patched in (
+            ("--stock-jei", "jei_horizon", "jei-batches.py", viewer_verify, archive, paged),
+            ("--stock-storage", storage_id, "miner-power.py", storage_verify, storage, powered),
+        ):
+            if full and not bare and opt_out not in switches:
+                verifier.assert_called_once_with(cache, pins[key])
+                used_patches.append(script)
+                selected, excluded = patched, original
+            else:
+                verifier.assert_not_called()
+                selected, excluded = original, patched
+            self.assertEqual((output / "horizon-mods" / selected.name).read_bytes(), selected.read_bytes())
+            self.assertFalse((output / "horizon-mods" / excluded.name).exists())
+            self.assertEqual(flags.count(f"mod.{key}:true"), 1)
+        self.assertEqual([Path(event.args[0]).name for event in patch_loader.call_args_list], used_patches)
         if full and not bare:
             self.assertEqual(hashlib.sha256(expedition.read_bytes()).hexdigest(), module["OPTIONS"]["EXPEDITION_SHA256"])
             self.assertEqual(flags.count("mod.infinity_expedition:true"), 1)

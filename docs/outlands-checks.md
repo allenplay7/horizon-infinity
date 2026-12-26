@@ -22,6 +22,10 @@ The [fresh installer](setup.md) also includes [FPS Overlay, Particle Rain and Sm
 
 The solo checks used a disposable world, fixture items and commands. They exercised the original 62 mods with the eight world ZIPs and the corrected Certus condition. The separate Workshop Survival journey used ordinary controls. A single observation tests the named interaction only. The last column lists work that is still open.
 
+## Refined Storage power
+
+A [coal-fed Miner powered an ordinary Controller](outlands-power.md) in the full ten-ZIP install. The Grid and Disk Drive drew 140 FE over 200 ticks. A non-operator guest recovered all 1,088 tuff from a 64k disk after restarting the server. [Crafting list](outlands-power-cost.md) / [Measurements](../tests/miner-power.json)
+
 ## Miner production and extraction
 
 In the [nine-ZIP setup](client-extras.md), the Miner assembled 32 Stone Structure blocks around a Basic Component. We supplied two coal and 18 supported AE2 Quartz Clusters. Three Certus Quartz Crystals survived a solo restart. Shift-clicking moved all three into inventory, emptied the output and triggered the First Certus advancement. A dedicated server confirmed a guest extracted exactly two crystals in a separate test. The output was empty afterwards. [Solo output](images/outlands-miner.png) and [test record](../tests/outlands-extras.json)
@@ -32,7 +36,7 @@ Use **Ctrl+O** to hide the item list if it covers the status panel. This worked 
 
 On the nine-ZIP server, the guest used a crafting table in Survival mode with supplied ingredients. Eleven grid operations produced the expected counts and left empty grids. The server confirmed the outputs in the guest inventory. Two furnaces ran separate smelting tests. This batch used the [native viewer](outlands-viewer.md) and all three [client extras](client-extras.md). The crafting checks used manual grid placement.
 
-For Refined Storage we supplied a Creative Controller, Grid, Disk Drive and 1k disk. The guest stored the diamonds from Vein Miner and crystals from Infinity Nexus Miner. After a full client and server restart, both stacks were still on the disk. The guest retrieved all five items. The server confirmed exact player counts and an empty disk. [Grid after restart](images/outlands-storage.png)
+In this earlier Refined Storage test we supplied a Creative Controller, Grid, Disk Drive and 1k disk. The guest stored the diamonds from Vein Miner and crystals from Infinity Nexus Miner. After a full client and server restart, both stacks were still on the disk. The guest retrieved all five items. The server confirmed exact player counts and an empty disk. [Grid after restart](images/outlands-storage.png)
 
 [Door, path, hedge and HUD](images/outlands-door.png) · [Machine-readable results](../tests/outlands-extras.json)
 
@@ -80,7 +84,7 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Nismo's Better Double Doors | Workshop with Outlands: one oak door opened by default, non-operator rejected, and both doors opened after the operator enabled pairing. | Other door pairs and behavior in base Outlands. |
 | Papillon Combat Animations | On 1.1.0 a charged axe aimed at a zombie [hit a nearby guest twice in two open tests](outlands-multiplayer.md). A wall blocked the side hit. [Both co-op settings](outlands-multiplayer.md#protect-teammates) prevented side and direct player damage. | Combo timing and a comparison without the mod. |
 | Papillon Compass | Crafted a compass from four shards and a compass. [Cold Camp](images/outlands-compass-menu.png) matched the structure lookup. The [target survived restart](images/outlands-compass-camp.png). | Biome targets and other dimensions. |
-| Refined Storage Horizon | Server recognized all 443 recipe IDs. Earlier trial: controller reopened after server restart. [Stored and withdrew](images/outlands-storage.png) three diamonds and two Certus crystals after a server restart. [24 simultaneous withdrawal attempts](outlands-multiplayer.md) each left one shell across both guests and the disk. | Test a normally powered network and larger disks. |
+| Refined Storage Horizon | Server recognized all 443 recipe IDs. Earlier trial: controller reopened after server restart. [Stored and withdrew](images/outlands-storage.png) three diamonds and two Certus crystals after a server restart. [24 simultaneous withdrawal attempts](outlands-multiplayer.md) each left one shell across both guests and the disk. | [Normal Controller and 64k disk passed](outlands-power.md). Test a full disk and concurrent autocrafting. |
 | Repurposed Structures | Server located `repurposed_structures:igloo_stone` at X -1632, Z -2032. Base Outlands: ten mineshaft start pools skipped due to oversized weights. Optional overlay removed those warnings in the solo run. Found the [stone igloo](images/outlands-igloo.png) with gray glass and a blast furnace. | Other variants and loot. |
 | Right-Click Crops | Carrots, potatoes and beetroots reset from mature to age zero. One harvest yielded one carrot, four potatoes, one beetroot and two seeds. All three crops and the harvested items persisted. Wheat passed in an earlier trial. | Tool use and modded crops. |
 | Salvage | Server recognized all 29 recipe IDs. Outlands dedicated: bow-to-string recipe unlocked by command. Smelting a stone axe recovered two cobblestone. | Other tools and damaged items. |

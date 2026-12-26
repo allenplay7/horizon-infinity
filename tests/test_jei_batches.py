@@ -13,7 +13,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = runpy.run_path(str(ROOT / "tools/jei-batches.py"))
-DELTA = runpy.run_path(str(ROOT / "integrations/jei/delta.py"))
+DELTA = runpy.run_path(str(ROOT / "integrations/wasm/delta.py"))
 
 
 def digest(payload):
