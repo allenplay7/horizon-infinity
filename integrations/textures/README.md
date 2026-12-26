@@ -18,6 +18,6 @@ The following command makes a local resource pack containing non-interlaced enco
 python -B integrations/textures/build-elevator-textures.py .cache/elevatorid.hmod --output PATH_TO_SCRATCH/elevator-chunkmap.zip
 ```
 
-Put the resulting ZIP in each test guest’s `resourcepacks` directory and enable it in **Options → Resource Packs**. Place it above other packs that override those seven textures only when you want to use the locked ElevatorID colours. Keep the original ElevatorID package installed and leave the dedicated server unchanged.
+The `stage-combined.py --outlands` option prepares and enables this ZIP automatically. For manual setup, put the resulting ZIP in each test guest’s `resourcepacks` directory and enable it in **Options → Resource Packs**. Place it above other packs that override those seven textures only when you want to use the locked ElevatorID colours. Keep the original ElevatorID package installed and leave the dedicated server unchanged.
 
-Three offline checks passed. An independent image decoder produced identical RGB samples for every original and replacement. Guest rendering and ChunkMap colour after enabling the pack still need a runtime check.
+Three offline checks passed. An independent image decoder produced identical RGB samples for every original and replacement. In the [Workshop with Outlands trial](../../tests/workshop-outlands.json), the black elevator remained under the guest at login. The previous missing-texture warning disappeared. ChunkMap reported 60 block colours with zero missing on rejoin. The dedicated atlas messages persisted.

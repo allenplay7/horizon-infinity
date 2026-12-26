@@ -39,6 +39,19 @@ class BindTests(unittest.TestCase):
     def bind(self, **args):
         return BIND["bind"](self.root, self.build, self.res, **args)
 
+    def test_outlands_binding_requires_native_viewer_and_all_nine_additions(self):
+        self.bind(outlands=True)
+        BIND["CHECK"]["native_pins"].assert_called_once_with(
+            automation=True, workshop=True, foundry_jei=True)
+        kwargs = BIND["COMBINED"]["verify_profiles"].call_args.kwargs
+        self.assertTrue(kwargs["workshop"] and kwargs["foundry_jei"])
+        pins = kwargs["outlands"]
+        self.assertEqual(len(pins), 9)
+        self.assertIn("librarian_filter", pins)
+        self.assertEqual(pins["infinity_workshop_capstone"]["sha256"],
+                         BIND["COMBINED"]["CAPSTONE_HASH"])
+        self.assertEqual(self.config.read_bytes(), self.original)
+
     def test_verify_and_bind(self):
         paths = self.bind()
         self.assertEqual(self.config.read_bytes(), self.original)

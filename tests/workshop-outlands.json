@@ -1,0 +1,109 @@
+{
+  "game": "26.4.1",
+  "nightly": "0342a42",
+  "native_projects": 33,
+  "profile_fingerprints": {
+    "server": {
+      "archives": 69,
+      "sha256_of_sorted_id_version_hash_map": "298b75cf4a644a42330ebb595e6c9c36c0a2e92651ced45c4634e2d681c583cd"
+    },
+    "client": {
+      "archives": 80,
+      "sha256_of_sorted_id_version_hash_map": "cecf2cefea8d180b0f1f8197facf56b812d11ab3651af40b25bcbbdc0799b3de"
+    }
+  },
+  "world_packs": 9,
+  "server_packages": 102,
+  "guest_packages": 113,
+  "concurrent_guests": 1,
+  "scope": "Windows local dedicated server, existing Workshop world and one guest. Supplied ingredients and manual crafting table input. No survival completion claim.",
+  "additions": {
+    "blockmeter": "336a7717c62462493da3954e5dcb99bbcf5ed972bb172cdd094d68c1414e9e7b",
+    "clickthrough": "f5c54cd4aeb5e41de7812b78b045857d51ce4317c73e0818ac290ce9fdbb4173",
+    "clumps": "43af825f42673998c648483b5d8b74984f60c7f0b84f4df23b332aafe09f7929",
+    "durabilityviewer": "aaa616735757b90a6f87621571c44b2bafa43264682422b5ca19662ec1181c9e",
+    "item_scroller": "997fbf4f3165ff218d791ff7f6fa9821e51d7aa98e668c2e54b28cb89908facb",
+    "librarian_filter": "cd7d765f4ce39daa3e3c9b6896c84f9e7b4b93171a153dc0ff4c44004b7822dc",
+    "nismos_better_double_doors": "309b65e6f4e4734cf7c135b9577d5a4d7a786db5e4b11c10f1473516bbc64be0",
+    "zoom": "f56b90e6af96e0b79fda53ffe61d7b3da4b2ff702120abd45162c70184eb452e",
+    "infinity_workshop_capstone": "0e583a5d865936c7d4f6b97a003cc9f21d3e3265ee134d0800fe6ea07ecb4216"
+  },
+  "capstone": {
+    "id": "infinity_workshop_capstone:frontier_beacon_core",
+    "ingredients_consumed": 5,
+    "crafted": 1,
+    "advancements": [
+      "signal_cabinet",
+      "deep_access",
+      "beacon_core"
+    ],
+    "xp_before": {
+      "levels": 3,
+      "points": 6
+    },
+    "xp_after": {
+      "levels": 5,
+      "points": 12
+    },
+    "total_xp_awarded": 34,
+    "after_restart": {
+      "server_hotbar_count": 1,
+      "client_hotbar_count": 1,
+      "all_advancements": true,
+      "levels": 5,
+      "points": 12,
+      "jei_search": "frontier beacon",
+      "recipe_view": true
+    }
+  },
+  "doors": {
+    "default": "single door opened",
+    "non_operator": "permission denied",
+    "operator_on": "both adjacent oak doors opened",
+    "setting_restored": true,
+    "temporary_operator_removed": true
+  },
+  "textures": {
+    "pack_sha256": "c322a4b93e731b1a421c58ee262caf66f50f0ab782e879012cec7b16a94b5469",
+    "baseline_missing": "elevatorid:elevator_black",
+    "reopen_missing_colours": 0,
+    "reopen_colours": 60
+  },
+  "runs": {
+    "expedition": {
+      "chunks": 81,
+      "elapsed_seconds": 89.5593179,
+      "error": null,
+      "frames": 9221,
+      "generated": 81,
+      "meshed_sections": 1253,
+      "player": [
+        -2.5,
+        160.0,
+        6.5
+      ]
+    },
+    "expedition-reopen": {
+      "chunks": 81,
+      "elapsed_seconds": 64.6061306,
+      "error": null,
+      "frames": 6297,
+      "generated": 81,
+      "meshed_sections": 1202,
+      "player": [
+        -2.5,
+        160.0,
+        6.5
+      ]
+    }
+  },
+  "remaining": {
+    "server_atlas_errors": 6,
+    "lootr_advance_errors": 9,
+    "client_missing_models": [
+      "regions_unexplored:block/blue_crystalite",
+      "minecraft:builtin/generated"
+    ],
+    "native_jei_first_inventory_delay": "over 6 seconds"
+  }
+}

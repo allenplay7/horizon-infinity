@@ -257,7 +257,9 @@ def pack_contents(registry, release, native):
                 name = "Hippeds JEI with Foundry Item Guide"
             lines.append(f"| {label} | {link(name, pin.get('release') or pin['source'])} | {pin['version']} |")
     lines.extend(["", "The combined trial includes Harvest Quartermaster. Workshop also adds Infinity Workshop "
-                  "for refined glowstone crafting.", "", "## Original content", "",
+                  "for refined glowstone crafting. [Workshop with Outlands](../combined.md#workshop-with-outlands) "
+                  "includes eight more WASM packages and the [Frontier Beacon Core](../../progression/endgame/README.md). "
+                  "The tested guest has 113 packages and the server has 102. The nine world ZIPs are counted separately.", "", "## Original content", "",
                   "The optional native preview also loads six data packages. [Quest guide](../../progression/README.md) · [Exact hashes](../../pack/content.lock.json)", ""])
     lines.extend(f"- {pin['file']}" for pin in load("pack/content.lock.json").values())
     return chr(10).join(lines) + chr(10)

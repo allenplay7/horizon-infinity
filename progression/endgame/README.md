@@ -2,7 +2,7 @@
 
 Build a **Frontier Beacon Core** by combining four Workshop technologies with Netherite. The core is a trophy item for a finished build. It has no beacon effect or crafting return, and remains separate from the original Infinity Core recipe. Three milestones award 34 XP in the existing Infinity Expedition tab.
 
-Install [the data-only add-on](build/infinity_workshop_capstone-0.1.0.hmod) on a stopped disposable Workshop profile, alongside Infinity Expedition, Infinity Materials and the Infinity Workshop material integration. Match the add-on on both sides in multiplayer.
+The [Workshop with Outlands installer](../../docs/combined.md#workshop-with-outlands) includes this add-on. For the earlier 104-package group, install [the data-only add-on](build/infinity_workshop_capstone-0.1.0.hmod) on a stopped disposable Workshop profile, alongside Infinity Expedition, Infinity Materials and the Infinity Workshop material integration. Match the add-on on both sides in multiplayer.
 
 ## Build the parts
 
@@ -29,4 +29,4 @@ python progression/endgame/build-capstone.py
 python -m unittest discover -s tests -p test_capstone.py
 ```
 
-To repeat the output check against local inputs, pass `--sources PATH_TO_WORKSHOP_NATIVE_SOURCE --vanilla-recipes PATH_TO_EXPORTED_MINECRAFT_RECIPE_DIR`. The check covers eight result IDs including the intermediate Storage Terminal, osmium smelting and the Workshop ingot. The ore's generation and collection routes were reviewed in local package data. A fresh survival run, actual crafting of the new core, and advancement payout have yet to be measured. [Existing Workshop evidence](../../tests/workshop-results.json) · [Ore generation integration](../../integrations/materials/README.md)
+To repeat the output check against local inputs, pass `--sources PATH_TO_WORKSHOP_NATIVE_SOURCE --vanilla-recipes PATH_TO_EXPORTED_MINECRAFT_RECIPE_DIR`. The check covers eight result IDs including the intermediate Storage Terminal, osmium smelting and the Workshop ingot. The ore's generation and collection routes were reviewed in local package data. One guest crafted the core using supplied inputs, earned all three milestones and received 34 XP. All three milestones, the XP and the item persisted after restart. The full survival route remains unverified. [Recipe screenshot](../../docs/images/workshop-capstone.png) · [Restart evidence](../../tests/workshop-outlands.json) [Existing Workshop evidence](../../tests/workshop-results.json) · [Ore generation integration](../../integrations/materials/README.md)

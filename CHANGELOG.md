@@ -1,3 +1,8 @@
+# Unreleased
+
+- Combine Workshop with Outlands in a [113-package guest and 102-package server trial](docs/combined.md). Keep the existing 33 native projects and nine world packs.
+- Verify manual trophy crafting, three milestones and 34 XP through restart. Confirm paired doors and the ElevatorID map fix.
+
 # 0.1.0-experimental.4
 
 - Add 19 registry packages for a total of 62, with 50 on the dedicated server. [Outlands results](docs/outlands.md)

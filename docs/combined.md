@@ -1,10 +1,10 @@
 # Combined multiplayer trial
 
-Optional extras include the [Frontier Beacon Core](../progression/endgame/README.md) and [ElevatorID map textures](../integrations/textures/README.md). Both are separate from the tested package counts.
+The largest trial now includes the [Frontier Beacon Core](../progression/endgame/README.md) and [ElevatorID map texture fix](../integrations/textures/README.md).
 
 [Home](../README.md) · [Windows release](setup.md) · [Earlier multiplayer results](harvest-results.md) · [ATM10 settings](atm-settings.md)
 
-Use **Experimental 3** for the regular launcher install. This page is for testers building native code on Windows. Use a fresh world on Horizon Nightly `0342a42` for Minecraft 26.4.1.
+Use **Experimental 4** for the regular launcher install. This page is for testers building native code on Windows. Use a fresh world on Horizon Nightly `0342a42` for Minecraft 26.4.1.
 
 ## Choose one group
 
@@ -13,12 +13,23 @@ Use **Experimental 3** for the regular launcher install. This page is for tester
 | Harvest with Automation and six new quests | 96 | 89 | 25 | 9 |
 | Workshop with WASM JEI | 104 | 97 | 32 | 9 |
 | Workshop with native JEI | 104 | 97 | 33 | 9 |
+| **Workshop with Outlands** | **113** | **102** | **33** | **9** |
 
-The guest and server counts include the native projects. Both groups include the [Harvest quest chapter](../progression/README.md#harvest-quartermaster). Fresh installs omit VastStar because its recipes require Vast Adventures. **Keep existing worlds on their original mod list.** A previous save refused to open when VastStar was removed.
+The guest and server counts include the native projects. All groups include the [Harvest quest chapter](../progression/README.md#harvest-quartermaster). Fresh installs omit VastStar because its recipes require Vast Adventures. **Keep existing worlds on their original mod list.** A previous save refused to open when VastStar was removed.
 
 Workshop adds [Carry On, ComputerCraft, Elevator, Gateways, Mekanism Tools, Mining Gadgets and Tom’s Simple Storage](../pack/workshop.json). Mekanism Generators duplicates the heat generator supplied by Mekanism and stays out.
 
-## What worked together
+## Workshop with Outlands
+
+The `--outlands` option includes the native viewer, the eight [Outlands WASM mods](../pack/outlands.json) and the Frontier Beacon Core add-on. All eleven data archives from Experimental 4 were already in Workshop. The new group also seeds the ATM10 books-only tooltip setting and generates the local ElevatorID resource pack.
+
+One guest connected to a local Windows server, crafted the trophy from five supplied ingredients and earned 34 XP. The trophy, three milestones and XP persisted through a full restart. Searching for `frontier beacon` in native JEI showed the recipe. The first inventory opening took longer than six seconds. [Test record](../tests/workshop-outlands.json)
+
+A single oak door opened by default. An operator used `/doubledoors on` and both doors then opened together. The operator permission and test setting were restored. ChunkMap reported 60 block colours with none missing on rejoin. The server still logged six atlas errors and nine Lootr advancement errors. Survival acquisition and multiplayer load testing remain open.
+
+![The new trophy recipe in native JEI after restart](images/workshop-capstone.png)
+
+## Earlier Workshop results
 
 Two guests joined a dedicated server on the same Windows computer. The 32-project build passed 34 library checks. After a save and restart, the server resolved 52 registry checks, two scoreboard objectives and all 17 structure searches. Nine probes still need gameplay checks. The quest trial used supplied items. All six milestones completed and remained complete on rejoin, with 33 XP total. [Trial evidence](../tests/workshop-results.json)
 
@@ -49,10 +60,10 @@ Use Python 3.11 or later and curl. Open PowerShell in the current main branch’
 
 ```powershell
 $sdk = "C:\path\to\sdk\0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
-python -B tools/stage-combined.py .\trial --sdk $sdk --foundry-jei
+python -B tools/stage-combined.py .\trial --sdk $sdk --outlands
 ```
 
-Use `--foundry-jei` for native JEI throughout. Substitute `--workshop` for the 32-project comparison. Omit both for the 25-project group. To reuse local inputs, add `--archives PATH_TO_HMOD_FOLDER`. Missing files download from their pinned publishers. If the output folder already exists, the command stops. Keep the one completed stage for future builds.
+Use `--outlands` for the largest group. Substitute `--foundry-jei` for the previous 104-package native viewer group or `--workshop` for the 32-project comparison. Omit these flags for the 25-project group. To reuse local inputs, add `--archives PATH_TO_HMOD_FOLDER`. Missing files download from their pinned publishers. If the output folder already exists, the command stops. Keep the one completed stage for future builds.
 
 | Output | What to do with it |
 | --- | --- |
@@ -75,7 +86,7 @@ python tools/check-trial.py .\trial\native-source $clientBuild --foundry-jei
 Use `--automation` for the smaller group with `check-trial.py`. For a single Windows machine, share the verified client engine with the dedicated server to avoid an extra build. Set `$resources` to the prepared 26.4.1 folder containing `assets`, `data` and `worldgen`. The staged server has a placeholder engine path to guard against accidentally launching the stock game.
 
 ```powershell
-python tools/bind-combined.py .\trial --client $clientBuild --resources $resources --foundry-jei --apply
+python tools/bind-combined.py .\trial --client $clientBuild --resources $resources --outlands --apply
 ```
 
-Use the same viewer option as staging. Omit both flags for the smaller group here. Omit `--apply` to preview. Run this before the first server startup. It checks the source and library receipts, the guest and server packages, and all nine world ZIPs. Use the pinned Horizon server supervisor with the `trial/server` directory. See [hosting](https://github.com/horizon-rust/horizon/blob/0342a42/docs/hosting.md) for the EULA and startup commands. Start on loopback and check that all players can rejoin after saving and restarting.
+Use the same group flag for staging and binding. For `check-trial.py`, both Outlands and the original native JEI group use `--foundry-jei` because they share their native build. Omit `--apply` to preview. Run this before the first server startup. It checks the source and library receipts, the guest and server packages, and all nine world ZIPs. Use the pinned Horizon server supervisor with the `trial/server` directory. See [hosting](https://github.com/horizon-rust/horizon/blob/0342a42/docs/hosting.md) for the EULA and startup commands. Start on loopback and check that all players can rejoin after saving and restarting.

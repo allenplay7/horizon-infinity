@@ -18,6 +18,9 @@ QUEST = "infinity_expedition_harvest"
 MATERIAL = "infinity_workshop"
 MATERIAL_HASH = "d1b0b1c72453eb474284368335dde572a45e4710097eab6abbf2b52c5e70e37e"
 QUEST_HASH = "e717cd78c2a6f42e6930bf9f1f7b9a89bded2cc8ac14fc459ccaf4027ec2be1f"
+CAPSTONE = "infinity_workshop_capstone"
+CAPSTONE_PATH = Path("progression/endgame/build/infinity_workshop_capstone-0.1.0.hmod")
+CAPSTONE_HASH = "0e583a5d865936c7d4f6b97a003cc9f21d3e3265ee134d0800fe6ea07ecb4216"
 
 
 def tool(name):
@@ -33,7 +36,24 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def archives(folder, cache, local, *, workshop=False, foundry_jei=False):
+def outlands_pins():
+    lock = read("pack/outlands.json")
+    base = read("pack/frontier.json")
+    if lock["api"] != "0.2" or any(lock[key] != base[key] for key in ("horizon", "game", "sdk_files")):
+        raise ValueError("Outlands target differs from the pinned Horizon SDK")
+    pins = {key: pin for key, pin in lock["packages"].items() if pin["kind"] == "wasm"}
+    sides = [pin["side"] for pin in pins.values()]
+    if sorted(sides) != ["both"] * 3 + ["client"] * 4 + ["server"]:
+        raise ValueError("Expected eight Outlands WASM pins and their reviewed sides")
+    return pins
+
+
+def outlands_for_side(pins, side):
+    # A desktop profile also runs an integrated server.
+    return {key: pin for key, pin in pins.items() if side == "client" or pin["side"] != "client"}
+
+
+def archives(folder, cache, local, *, workshop=False, foundry_jei=False, outlands=False):
     """One verified download per missing input. Hand temporary hard links to all stages."""
     release_name = tool("trial-sources")["released_filename"]
     cache.mkdir(exist_ok=True, parents=True)
@@ -48,6 +68,14 @@ def archives(folder, cache, local, *, workshop=False, foundry_jei=False):
 
     if foundry_jei:
         pins.update(read("pack/foundry-jei.json")["packages"])
+    if outlands:
+        additions = outlands_pins()
+        if pins.keys() & additions.keys():
+            raise ValueError("Outlands pin repeats a prior package ID")
+        pins.update(additions)
+        names = [release_name(pin["url"]).casefold() for pin in pins.values()]
+        if len(names) != len(set(names)):
+            raise ValueError("Outlands inputs have duplicate archive filenames")
 
     def obtain(item):
         key, pin = item
@@ -75,7 +103,7 @@ def archives(folder, cache, local, *, workshop=False, foundry_jei=False):
         list(workers.map(obtain, pins.items()))
 
 
-def verify_profiles(root, reference, *, workshop=False, foundry_jei=False):
+def verify_profiles(root, reference, *, workshop=False, foundry_jei=False, outlands=None):
     expected = reference["profiles"]
     profiles = {}
     harvest = tool("stage-harvest")
@@ -99,11 +127,75 @@ def verify_profiles(root, reference, *, workshop=False, foundry_jei=False):
             del wanted["jei_horizon"]
             if "jei_horizon" in flags:
                 raise ValueError("Unexpected WASM viewer flag")
+        if outlands:
+            for key, pin in outlands_for_side(outlands, side).items():
+                wanted[key] = {field: pin[field] for field in ("version", "sha256")}
         if wanted != actual:
             diff = sorted(k for k in wanted.keys() | actual.keys() if wanted.get(k) != actual.get(k))
             raise ValueError(f"Unexpected {side} package set: {diff}")
         profiles[side] = actual
     return profiles
+
+
+def add_outlands(homes, source, inputs, cache):
+    frontier = tool("build-frontier")
+    expand = frontier["EXPAND"]
+    lock = read("pack/outlands.json")
+    registry = read("database/horizon-ports.json")
+    calls = frontier["load_sdk"](cache, "calls.json", lock["sdk_files"]["calls.json"])
+    surface = frontier["load_sdk"](cache, "surface.json", lock["sdk_files"]["surface.json"])
+    allowed = {lock["horizon"], *(calls["loads"]["sdks"] if calls["loads"]["unused_calls"] else [])}
+    hashes = dict(frontier["surface_hashes"](surface))
+    pins = outlands_pins()
+    incoming = {}
+    for key, pin in pins.items():
+        frontier["check_registry"](key, pin, registry[key])
+        if expand["download_name"](pin["url"]) != pin["file"]:
+            raise ValueError(f"Outlands archive filename differs for {key}")
+        path = inputs / pin["file"]
+        package = frontier["check_archive"](key, pin, path)
+        with ZipFile(path) as archive:
+            usage = archive.read("uses.json")
+        if hashlib.sha256(usage).hexdigest() != pin["uses_sha256"]:
+            raise ValueError(f"Outlands SDK metadata differs for {key}")
+        if pin.get("wasm_denied_imports_unused") and not calls["loads"]["unused_calls"]:
+            raise ValueError(f"Outlands SDK cannot ignore unused imports for {key}")
+        frontier["check_sdk"](key, json.loads(usage), pin["sdk"], allowed, hashes)
+        incoming[key] = package
+
+    capstone = ROOT / CAPSTONE_PATH
+    pins[CAPSTONE] = {
+        "version": "0.1.0", "sha256": CAPSTONE_HASH, "size": capstone.stat().st_size,
+        "file": capstone.name, "side": "both", "api": "0.2", "kind": "data",
+    }
+    incoming[CAPSTONE] = expand["inspect"](capstone, CAPSTONE, pins[CAPSTONE])
+    # Native prerequisites have already been checked against the locked source receipts.
+    native = [
+        expand["Package"](path.parent, tomllib.loads(path.read_text("utf8")), {}, [])
+        for path in sorted(source.glob("*/horizon-mod.toml"))
+    ]
+    plans = []
+    for side, home in homes:
+        existing = expand["base_packages"](home)
+        _, flags = tool("stage-harvest")["read_flags"](home / "horizon-mods.txt")
+        selected = [incoming[key] for key in outlands_for_side(pins, side)]
+        if any(package.id in flags for package in selected):
+            raise ValueError(f"Outlands flag is already present for {side}")
+        if side == "client":
+            # Check integrated placement and the client lane separately.
+            expand["verify_side"](existing + native, selected)
+        applicable = {side, "both"}
+        expand["verify_side"](
+            [p for p in existing + native if p.manifest["side"] in applicable],
+            [p for p in selected if p.manifest["side"] in applicable],
+        )
+        plans.append((home, selected))
+    for home, selected in plans:
+        for package in selected:
+            (home / "horizon-mods" / package.path.name).hardlink_to(package.path)
+        with (home / "horizon-mods.txt").open("ab") as stream:
+            stream.write("".join(f"\nmod.{package.id}:true\n" for package in selected).encode())
+    return pins
 
 
 def remove_trial_viewer(home):
@@ -121,9 +213,9 @@ def remove_trial_viewer(home):
     flags.write_bytes(b"".join(line for line in lines if line != matches[0]))
 
 
-def prepare(root, sdk, cache, inputs, *, workshop=False, foundry_jei=False):
+def prepare(root, sdk, cache, inputs, *, workshop=False, foundry_jei=False, outlands=False):
     trial = tool("stage-trial")
-    trial["stage"](root, inputs, share=True)
+    trial["stage"](root, inputs, share=True, outlands=outlands)
     source, client, server = (root / part for part in ("native-source", "client", "server"))
     homes = [("server", server), ("client", client)]
     harvest = tool("stage-harvest")
@@ -177,11 +269,24 @@ def prepare(root, sdk, cache, inputs, *, workshop=False, foundry_jei=False):
     if ({k: v["version"] for k, v in pins.items()} != expected
             or {p.name for p in source.iterdir() if p.is_dir()} != set(expected)):
         raise ValueError("Native projects differ from the Automation build")
+    if outlands:
+        additions = add_outlands(homes, source, inputs, cache)
+        textures = runpy.run_path(str(ROOT / "integrations/textures/build-elevator-textures.py"))
+        elevator = read("pack/workshop.json")["packages"]["elevatorid"]
+        local_pack = textures["prepare"](inputs / tool("trial-sources")["released_filename"](elevator["url"]))
+        folder = client / "resourcepacks"
+        folder.mkdir(exist_ok=True)
+        with (folder / "elevator-chunkmap.zip").open("xb") as output:
+            output.write(local_pack)
+        with (client / "options.txt").open("x", encoding="utf8") as options:
+            options.write('resourcePacks:["file/elevator-chunkmap.zip"]\n')
+        profiles = verify_profiles(root, reference, workshop=workshop, foundry_jei=foundry_jei, outlands=additions)
     return {"target": target, "native_sources": sources, "profiles": profiles, "world": world_files,
             "excluded": sorted(report["rejected"])}
 
 
-def stage(destination, sdk, local=None, *, workshop=False, foundry_jei=False):
+def stage(destination, sdk, local=None, *, workshop=False, foundry_jei=False, outlands=False):
+    foundry_jei = foundry_jei or outlands
     workshop = workshop or foundry_jei
     if destination.exists() or destination.is_symlink():
         raise FileExistsError("Keep the existing stage and its saves. Choose an unused destination.")
@@ -191,8 +296,9 @@ def stage(destination, sdk, local=None, *, workshop=False, foundry_jei=False):
     with tempfile.TemporaryDirectory(prefix="combined-", dir=destination.parent) as tmp:
         temp = Path(tmp)
         inputs, root = temp / "inputs", temp / "trial"
-        archives(inputs, cache / "combined", local, workshop=workshop, foundry_jei=foundry_jei)
-        receipt = prepare(root, sdk, cache, inputs, workshop=workshop, foundry_jei=foundry_jei)
+        additions = {"outlands": True} if outlands else {}
+        archives(inputs, cache / "combined", local, workshop=workshop, foundry_jei=foundry_jei, **additions)
+        receipt = prepare(root, sdk, cache, inputs, workshop=workshop, foundry_jei=foundry_jei, **additions)
         (root / "combined.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", "utf8")
         if destination.exists() or destination.is_symlink():
             raise FileExistsError("Destination changed during staging")
@@ -207,9 +313,11 @@ if __name__ == "__main__":
     parser.add_argument("--archives", type=Path, help="Reuse verified local .hmod files on this drive")
     parser.add_argument("--workshop", action="store_true", help="include seven additional native projects")
     parser.add_argument("--foundry-jei", action="store_true", help="Workshop with native JEI in place of WASM JEI")
+    parser.add_argument("--outlands", action="store_true", help="Foundry JEI with eight Outlands WASM mods and Workshop Capstone")
     args = parser.parse_args()
     try:
-        result = stage(args.destination.absolute(), args.sdk, args.archives, workshop=args.workshop, foundry_jei=args.foundry_jei)
+        result = stage(args.destination.absolute(), args.sdk, args.archives, workshop=args.workshop,
+                       foundry_jei=args.foundry_jei, outlands=args.outlands)
     except (ValueError, OSError, KeyError, BadZipFile, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Combined staging failed: {error}\n")
     for side, packages in result["profiles"].items():

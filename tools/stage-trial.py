@@ -20,7 +20,7 @@ expand = tool("expand")
 read = installer["BUILD"]["read"]
 
 
-def prepare(root, sources, runtime, *, share=False):
+def prepare(root, sources, runtime, *, share=False, outlands=False):
     packages = [expand["inspect"](path) for path in runtime]
     native = [expand["Package"](manifest.parent, tomllib.loads(manifest.read_text("utf8")), {}, [])
               for manifest in sources.glob("*/horizon-mod.toml")]
@@ -51,13 +51,15 @@ def prepare(root, sources, runtime, *, share=False):
                     shutil.copyfile(package.path, target)
         ids = {p.id for p in selected}
         (home / "horizon-mods.txt").write_text(installer["flags"](ids), "utf8")
+        if outlands and side == "client":
+            installer["CONFIG"]["seed_outlands"](home)
         installer["configuration"](home, ids, side)
         if "autopickup" in ids:
             installer["CONFIG"]["seed_expansion"](home)
         print(side, len(ids), "runtime files plus", len(native), "native projects")
 
 
-def stage(destination, archives=None, *, share=False):
+def stage(destination, archives=None, *, share=False, outlands=False):
     if destination.exists() or destination.is_symlink():
         raise FileExistsError("Reuse the existing stage or supply an unused path")
     destination.parent.mkdir(exist_ok=True, parents=True)
@@ -73,7 +75,7 @@ def stage(destination, archives=None, *, share=False):
         tool("trial-sources")["stage"](source, archives)
         tool("field-trial")["stage"](scratch / "field")
         paths.extend(sorted((scratch / "field").glob("*.hmod")))
-        prepare(folder, source, paths, share=share)
+        prepare(folder, source, paths, share=share, outlands=outlands)
         folder.rename(destination)
 
 

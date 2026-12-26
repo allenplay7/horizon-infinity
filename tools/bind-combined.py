@@ -12,7 +12,8 @@ COMBINED = runpy.run_path(str(TOOLS / "stage-combined.py"))
 PLACEHOLDER = "REQUIRES_VERIFIED_NATIVE_BUILD.exe"
 
 
-def bind(root, build, resources, *, workshop=False, foundry_jei=False, apply=False):
+def bind(root, build, resources, *, workshop=False, foundry_jei=False, outlands=False, apply=False):
+    foundry_jei = foundry_jei or outlands
     workshop = workshop or foundry_jei
     source, server = root / "native-source", root / "server"
     config = server / "server.toml"
@@ -31,7 +32,14 @@ def bind(root, build, resources, *, workshop=False, foundry_jei=False, apply=Fal
     reference = COMBINED["read"]("tests/combined-trial.json")
     if {p.name: COMBINED["digest"](p) for p in packs.iterdir()} != reference["world"]:
         raise ValueError("World packs differ from verified inputs")
-    COMBINED["verify_profiles"](root, reference, workshop=workshop, foundry_jei=foundry_jei)
+    additional = {}
+    if outlands:
+        pins = COMBINED["outlands_pins"]()
+        pins[COMBINED["CAPSTONE"]] = {
+            "version": "0.1.0", "sha256": COMBINED["CAPSTONE_HASH"], "side": "both",
+        }
+        additional["outlands"] = pins
+    COMBINED["verify_profiles"](root, reference, workshop=workshop, foundry_jei=foundry_jei, **additional)
     executable = (build / "horizon-client.exe").resolve(strict=True)
     resources = resources.resolve(strict=True)
     if (not executable.is_file() or executable.parent != build.resolve()
@@ -68,9 +76,10 @@ if __name__ == "__main__":
     cli.add_argument("--workshop", action="store_true")
     cli.add_argument("--apply", action="store_true")
     cli.add_argument("--foundry-jei", action="store_true")
+    cli.add_argument("--outlands", action="store_true")
     args = cli.parse_args()
     try:
-        paths = bind(args.stage, args.client, args.resources, workshop=args.workshop, foundry_jei=args.foundry_jei, apply=args.apply)
+        paths = bind(args.stage, args.client, args.resources, workshop=args.workshop, foundry_jei=args.foundry_jei, outlands=args.outlands, apply=args.apply)
     except (ValueError, KeyError, OSError) as exc:
         cli.exit(1, f"Engine selection refused: {exc}\n")
     print("Configured" if args.apply else "Verified without changes", paths["path"])

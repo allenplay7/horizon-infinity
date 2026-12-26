@@ -6,7 +6,7 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 ## Combined multiplayer trial
 
-[Workshop setup and results](combined.md) cover a separate Windows native build. The WASM viewer times out on this group. The native viewer passed recipe search and crafting transfer after an initial delay. An [optional local fix](../integrations/textures/README.md) converts seven ElevatorID textures for ChunkMap. Its effect in game is unverified. Six dedicated atlas warnings remain. Lootr’s custom triggers are unavailable. The ComputerCraft port has no full ROM. The seven additional Workshop ports need more survival and long-session testing.
+[Workshop setup and results](combined.md) cover a separate Windows native build. The WASM viewer times out on this group. The native viewer passed recipe search and crafting transfer after an initial delay. An [optional local fix](../integrations/textures/README.md) converts seven ElevatorID textures for ChunkMap. The 113-package guest reported zero missing map colours after restart. Six dedicated atlas errors and nine Lootr advancement errors remain. Lootr’s custom triggers are unavailable. The ComputerCraft port has no full ROM. The seven additional Workshop ports need more survival and long-session testing.
 
 ## Public pack
 

@@ -12,6 +12,8 @@ Outlands keeps the 43 Frontier packages and adds 19 more. Use a new world with M
 | Trading and experience | Librarian Filter and Clumps |
 | Client tools and time | Zoom, Durability Viewer and Day Counter |
 
+Paired doors are off by default. An operator can use `/doubledoors on` in player chat to enable them for a world. The [Workshop group](combined.md#workshop-with-outlands) verified both settings.
+
 The [pins](../pack/outlands.json) cover 11 data archives and eight WASM mods. No native compilation is required. The pack includes 34 of the 41 data-only projects that passed the catalog’s first checks. The other seven have specific tradeoffs.
 
 - Crate Delight, End’s Delight, Nether’s Delight and Ocean’s Delight rely on food companions for complete recipes. Trinket Lantern needs its equipment dependencies. Use the [combined trial](combined.md) for those integrations.
