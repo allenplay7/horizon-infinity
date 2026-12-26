@@ -65,7 +65,7 @@ KNOWN = {
     ),
     "jei-epoch-budget": (
         r"wasm mod libjei_horizon\.so stopped its group: .*epoch deadline:",
-        "trap", "Retest JEI on a fresh world and after reopening it.",
+        "trap", "The recipe list stopped. Restart the client. If the problem returns, see docs/outlands-viewer.md.",
     ),
 }
 PREFIX = re.compile(

@@ -48,7 +48,7 @@ python tools/check-atm-defaults.py PATH_TO_PROFILE
 python tools/check-session.py PATH_TO_PROFILE/logs/latest.log --kind trap --kind mod-load
 ```
 
-The first two checks require all nine ZIPs and all three extras on clients. Omit `--defaults` to check an older eight-ZIP profile or a custom selection of client extras. They read package hashes, enable flags and the world folder without changing anything. A correct file set can still fail at runtime. Run the last command after entering the world. Remove both `--kind` filters to review other warnings. A nonzero exit flags findings or a file the checker could not read. [Known issues](limitations.md)
+The first two checks require nine ZIPs on both sides and all three extras on clients. If `logs/latest.log` exists, the checker also reports stopped mods, load failures and errors from that session. Add `--last-session` to require a nonempty log or `--files-only` for an installation check before playing. A clean log cannot confirm every feature worked. Omit `--defaults` to check an older eight-ZIP profile or a custom selection of client extras. They read package hashes, enable flags and the world folder without changing anything. The last command checks a log separately. Remove both `--kind` filters to review other warnings. A nonzero exit flags findings or a file the checker could not read. [Known issues](limitations.md)
 
 ## Local ATM10 structures
 

@@ -41,7 +41,7 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Additional Lights | Server recognized all 52 recipe IDs. Crafted four blackstone lamps. The placed lamp measured block light 15. | Other styles and switching. |
 | AppleSkin + | Visible yellow markers on the food bar. The exact saturation calculation remains unchecked. | Hunger and saturation overlays. |
 | Applied Energistics 2 (unofficial Horizon port) | Server recognized all 526 recipe IDs. Server located `ae2:meteorite` at X 112, Z 144. Earlier trials: online controller, powered drive and 1k cell in registry multiplayer. Native preview imported, persisted and exported two ingots. | Survival sourcing and broader automation. |
-| AutoPickup | Earlier trial: two oak logs collected and retained after restart. | Full inventory and varied drops. |
+| AutoPickup | With all 36 slots full, one oak log stayed on the ground. With room available, one birch log went straight into inventory. Walking to the oak log recovered it. Both logs survived restart. | Partially filled stacks and tool drops. |
 | Better Ping Display | Latency text appeared in the player list. The original label overlapped the guest name. The shorter label still sits close to the name and bars. | Ping display in multiplayer. |
 | Block Meter | M opened Chunk Map with the original controls. After moving Block Meter to J, a temporary Y binding for measurement produced an outline. Mouse 4 remains the default measurement key. | Measure a block span and change mode. |
 | Boat Item View | A held diamond pickaxe remained visible while rowing an oak boat. | Held-item rendering while boating. |
@@ -73,10 +73,10 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | MVS - Moog's Voyager Structures | Server located `mvs:acacia_tree` at X 1472, Z -864. Opened mushroom pond loot and a sealed rare barrel at separate sites. | Access and balance in Survival. |
 | Nismo's Better Double Doors | Workshop with Outlands: one oak door opened by default, non-operator rejected, and both doors opened after the operator enabled pairing. | Other door pairs and behavior in base Outlands. |
 | Papillon Combat Animations | On 1.1.0 a charged axe aimed at a zombie [hit a nearby guest twice in two open tests](outlands-multiplayer.md). A wall blocked the side hit. | Combo timing and a comparison without the mod. |
-| Papillon Compass | Server recognized the single recipe ID. Earlier trial: compass menu opened. | Targeting and persistence. |
+| Papillon Compass | Crafted a compass from four shards and a compass. [Cold Camp](images/outlands-compass-menu.png) matched the structure lookup. The [target survived restart](images/outlands-compass-camp.png). | Biome targets and other dimensions. |
 | Refined Storage Horizon | Server recognized all 443 recipe IDs. Earlier trial: controller reopened after server restart. [Stored and withdrew](images/outlands-storage.png) three diamonds and two Certus crystals after a server restart. [24 simultaneous withdrawal attempts](outlands-multiplayer.md) each left one shell across both guests and the disk. | Test a normally powered network and larger disks. |
 | Repurposed Structures | Server located `repurposed_structures:igloo_stone` at X -1632, Z -2032. Base Outlands: ten mineshaft start pools skipped due to oversized weights. Optional overlay removed those warnings in the solo run. Found the [stone igloo](images/outlands-igloo.png) with gray glass and a blast furnace. | Other variants and loot. |
-| Right-Click Crops | Earlier field trial: empty-hand click harvested one wheat and replanted at age zero. Both persisted. | Other supported plants and tools. |
+| Right-Click Crops | Carrots, potatoes and beetroots reset from mature to age zero. One harvest yielded one carrot, four potatoes, one beetroot and two seeds. All three crops and the harvested items persisted. Wheat passed in an earlier trial. | Tool use and modded crops. |
 | Salvage | Server recognized all 29 recipe IDs. Outlands dedicated: bow-to-string recipe unlocked by command. Smelting a stone axe recovered two cobblestone. | Other tools and damaged items. |
 | Shulker Box Tooltip | Shift preview combined two diamond stacks of three and four into seven. | Preview empty, filled and nested containers. |
 | Silent's Gems | Server recognized all 42 recipe IDs. Base Outlands: 28 configured-feature sources unread and 11 placements unavailable. Optional overlay removed the placement warnings, but direct ruby and garnet placement commands still did not resolve. | Natural ore placement in all dimensions. |
@@ -102,6 +102,9 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Zoom | Holding Z magnified the terrain. Releasing Z restored the original view. | Activate, adjust and reset camera zoom. |
 
 ## Controls
+
+- To read the **Papillon Compass**, press **Ctrl+M** and close the full map with **Esc**. This hides the minimap that covers the compass distance. Repeat to restore it.
+- Right-click the crafted compass while looking into the air. Choose **Structures**, click the search box and type `small`. **Cold Camp** returned X -464, Z 544 on the seed 4242 test world, matching `/locate structure small_structures:cold/camp`. We teleported to the snowy camp and confirmed the distance changed from 558 blocks to seven. The compass points to the structure origin. The unlit campfire was at -461, 72, 547.
 
 - Press **M** for Chunk Map and **J** to toggle Block Meter. Use Mouse 4 to mark a corner. Existing key choices take priority. Change bindings under Options, Controls, Key Binds.
 - For Item Scroller, open Mods, Item Scroller, Config and turn on **Enable gameplay shortcuts** if permitted by your server.

@@ -142,6 +142,26 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
     return errors
 
 
+def check_latest(profile, required=False):
+    log = profile / "logs/latest.log"
+    if not log.exists() and not log.is_symlink() and not required:
+        print("No latest.log yet. Only files were checked. Run again after entering a world.")
+        return 0
+    if log.is_symlink() or not log.is_file():
+        print("Expected a regular session log at", log)
+        return 2
+    try:
+        if not log.stat().st_size:
+            print("The latest session log is empty. Start a world before checking.")
+            return 2
+    except OSError as exc:
+        print("Could not inspect latest.log", exc)
+        return 2
+    print("Checking the last recorded session. It may predate installation changes.")
+    scan_log = runpy.run_path(str(ROOT / "tools/check-session.py"))["main"]
+    return scan_log([str(log), "--kind", "trap", "--kind", "mod-load", "--kind", "error"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", type=Path)
@@ -150,6 +170,9 @@ def main():
     parser.add_argument("--native-jei", action="store_true", help="Expect the reversible native viewer layout")
     parser.add_argument("--small-structures", action="store_true", help="Require the complete nine-ZIP layout")
     parser.add_argument("--defaults", action="store_true", help="Require nine world ZIPs and all three extras on clients")
+    logs = parser.add_mutually_exclusive_group()
+    logs.add_argument("--files-only", action="store_true", help="Ignore the last recorded session")
+    logs.add_argument("--last-session", action="store_true", help="Require logs/latest.log even on fresh profiles")
     args = parser.parse_args()
     try:
         errors = check(args.profile, args.server, args.world, args.native_jei, args.small_structures,
@@ -165,7 +188,8 @@ def main():
     extras = tracked_extras(args.profile, args.server, read("pack/client-extras.json")["packages"])
     if extras:
         print(f"{len(extras)} tracked client extras match.")
-    print("Check the game log separately for runtime failures.")
+    if not args.files_only:
+        raise SystemExit(check_latest(args.profile, args.last_session))
 
 
 if __name__ == "__main__":

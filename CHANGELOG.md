@@ -1,5 +1,7 @@
 # Unreleased
 
+- The [installed profile checker](docs/outlands.md#verify-your-installation) also checks the last log for stopped mods and errors. Verified [compass targeting, crop harvesting and pickup with a full inventory](docs/outlands-checks.md), plus [rain, snow and inventory animation](docs/client-extras.md).
+
 - Fresh Outlands installs now include nine world ZIPs and three client extras. [Choose a lighter setup](docs/setup.md#add-the-tested-extras) or check the full install with `--defaults`. Existing worlds stay on their original selection.
 - [Two-player tests](docs/outlands-multiplayer.md) covered shared storage, combat and claim ownership. Adjusted fresh HUD settings to keep the totem count, active effects and tooltip clear of other controls.
 

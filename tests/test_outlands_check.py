@@ -13,6 +13,24 @@ TOOL = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/check-out
 
 
 class InstalledOutlandsTests(unittest.TestCase):
+    def test_latest_session_finds_stopped_mod_even_if_files_match(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            profile = Path(tmp)
+            log = profile / "logs/latest.log"
+            self.assertEqual(TOOL["check_latest"](profile), 0)
+            self.assertEqual(TOOL["check_latest"](profile, required=True), 2)
+            log.parent.mkdir()
+            log.touch()
+            self.assertEqual(TOOL["check_latest"](profile), 2)
+            log.write_text("[04:15:00] [Render thread/INFO]: Horizon: wasm mods loaded (31)\n")
+            self.assertEqual(TOOL["check_latest"](profile), 0)
+            with log.open("a") as output:
+                output.write("[04:15:01] [Render thread/INFO]: wasm mod libjei_horizon.so "
+                             "stopped its group: Hook, depth 1, epoch deadline: budget")
+            self.assertEqual(TOOL["check_latest"](profile), 1)
+            log.write_text("Horizon: disconnected: a mod's payload handler failed (chunkmap)")
+            self.assertEqual(TOOL["check_latest"](profile), 1)
+
     def test_target_sets(self):
         guest, host = TOOL["expected"](), TOOL["expected"](True)
         self.assertEqual((len(guest), len(host)), (62, 50))
