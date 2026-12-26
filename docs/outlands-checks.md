@@ -22,6 +22,10 @@ The [fresh installer](setup.md) also includes [FPS Overlay, Particle Rain and Sm
 
 The solo checks used a disposable world, fixture items and commands. They exercised the original 62 mods with the eight world ZIPs and the corrected Certus condition. The separate Workshop Survival journey used ordinary controls. A single observation tests the named interaction only. The last column lists work that is still open.
 
+## Crafting and block recovery
+
+A Survival guest crafted [all 20 starter recipes](outlands-power-cost.md), placed the machines and recovered all six stored items after restart. [Field tests](outlands-field.md) cover hopper feeding, XP, inventory overflow and the wooden Miner frame. [Block recovery](outlands-drops.md) covers 501 loot tables and player breaks with filled machines.
+
 ## Refined Storage power
 
 A [coal-fed Miner powered an ordinary Controller](outlands-power.md) in the full ten-ZIP install. The Grid and Disk Drive drew 140 FE over 200 ticks. A non-operator guest recovered all 1,088 tuff from a 64k disk after restarting the server. [Crafting list](outlands-power-cost.md) / [Measurements](../tests/miner-power.json)
@@ -53,21 +57,21 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Additional Lights | Server recognized all 52 recipe IDs. Crafted four blackstone lamps. The placed lamp measured block light 15. | Other styles and switching. |
 | AppleSkin + | Visible yellow markers on the food bar. The exact saturation calculation remains unchecked. | Hunger and saturation overlays. |
 | Applied Energistics 2 (unofficial Horizon port) | Server recognized all 526 recipe IDs. Server located `ae2:meteorite` at X 112, Z 144. Earlier trials: online controller, powered drive and 1k cell in registry multiplayer. Native preview imported, persisted and exported two ingots. | Survival sourcing and broader automation. |
-| AutoPickup | With all 36 slots full, one oak log stayed on the ground. With room available, one birch log went straight into inventory. Walking to the oak log recovered it. Both logs survived restart. | Partially filled stacks and tool drops. |
+| AutoPickup | With all 36 slots full, one oak log stayed on the ground. With room available, one birch log went straight into inventory. Walking to the oak log recovered it. Both logs survived restart. | [Partial stack passed](outlands-field.md). Check damaged tool drops. |
 | Better Ping Display | Latency text appeared in the player list. The original label overlapped the guest name. The shorter label still sits close to the name and bars. | Spacing with longer names and higher latency. |
 | Block Meter | M opened Chunk Map with the original controls. After moving Block Meter to J, a temporary Y binding for measurement produced an outline. Mouse 4 remains the default measurement key. | Measure a block span and change mode. |
 | Boat Item View | A held diamond pickaxe remained visible while rowing an oak boat. | Offhand items and a second passenger. |
 | Chunk Map | Workshop texture trial: 60 map colours loaded after a local ElevatorID texture fix, with zero missing colours reported on reopen. The [multiplayer map](images/outlands-camp.png) showed the snow and meadow biomes after changing dimensions. A waypoint survived a restart after [offline recovery](map-recovery.md). Claims survived a restart and [blocked a guest from unclaiming](images/outlands-claim.png). Chests and blocks remained accessible. | Test other map sizes and multiplayer recovery. |
 | ClickThrough | A normal click on a wall sign opened the chest behind it. | Item frames and sneak interactions. |
-| Clumps | Two overlapping XP orbs valued 2 and 3 became one orb valued 5 with count 1. | Larger groups and XP pickup totals. |
+| Clumps | Two overlapping XP orbs valued 2 and 3 became one orb valued 5 with count 1. | [32,768 XP preserved](outlands-field.md). Check mixed larger groups. |
 | Crystalix | Server recognized all 4 recipe IDs. Crafted four bordered glass blocks using ordinary glass and iron. Placed a block beside an Xtones tile. | Transparency settings and other variants. |
 | Day Counter | Outlands dedicated: command reported 24,000 ticks per day. Advanced time to tick 23,980. The HUD rolled from Day 0 to [Day 1](images/outlands-door.png) when the timeline rolled over. Day 1 persisted after restarting. | Other dimensions and longer sessions. |
 | Durability Viewer | This viewer cannot read equipment on a remote guest. The earlier percentage display came from Inventory HUD Next. [Details](outlands-hud.md#tool-wear-and-repair) | Standalone rendering on this nightly. |
 | Enchantment Descriptions | A Sharpness II book showed the damage explanation beneath its enchantment. | Multiple enchantments on one book. |
 | Factory Blocks | Server recognized the single recipe ID. Four iron ingots and four stone produced 32 Factory blocks. Placed one by the trapdoor. | Other finishes. |
-| Flesh to Leather | Server recognized the single recipe ID. Outlands dedicated: zombie-flesh recipe unlocked by command. The furnace consumed one rotten flesh and returned one leather. | Automated feeding and XP. |
+| Flesh to Leather | Server recognized the single recipe ID. Outlands dedicated: zombie-flesh recipe unlocked by command. The furnace consumed one rotten flesh and returned one leather. | [Hopper feeding and seven XP passed](outlands-field.md). Check output extraction. |
 | GearBox WAILA | Identified snow with a shovel icon. The tooltip cleared [two guest rows](images/outlands-pair-hud.png) and displayed zombie health. [Camp chest](images/outlands-hot-camp.png) grouped nine occupied slots into five item types. | Longer player lists. |
-| Infinity Nexus Core | Server recognized all 16 recipe IDs. Earlier trial: three advanced components appeared in player inventory in a server fixture. | Survival crafting and component use. |
+| Infinity Nexus Core | Server recognized all 16 recipe IDs. Earlier trial: three advanced components appeared in player inventory in a server fixture. | [Both early components crafted](outlands-field.md). Check higher grades. |
 | Infinity Nexus Miner | 66 of 123 recipe IDs resolved after fixing the Certus condition. The remaining 57 depend on absent integrations. Frontier logged four duplicate runtime sprites and skipped their registrations. | [Production and extraction passed](#miner-production-and-extraction). Check Fortune and higher tiers. |
 | Inventory HUD Next | Four bread appeared on the inventory panel. [Mining, repair and tool break](outlands-hud.md#tool-wear-and-repair) matched the server. Press I to toggle the gear panel. | Other scales and unusual equipment. |
 | Item Scroller | With shortcuts enabled, scrolling moved one stone from a chest and transferred one emerald in each direction. Shortcuts start off. | Full destination slots and split stacks. |

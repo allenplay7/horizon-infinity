@@ -34,6 +34,7 @@ jobs:
           python tools/outlands-compression.py
           python tools/jei-batches.py
           python tools/miner-power.py
+          python tools/miner-inventory.py
           python tools/outlands-power-cost.py --check
           python tools/core.py
           python tools/quests.py --check

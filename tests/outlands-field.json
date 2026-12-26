@@ -1,0 +1,78 @@
+{
+  "game": "26.4.1",
+  "nightly": "0342a42",
+  "platform": "Windows",
+  "pack_commit": "d7b9527",
+  "world_zips": 10,
+  "guest": "Non-operator Survival guest on a disposable dedicated server",
+  "starter": "starter-crafts.json",
+  "flesh_to_leather": {
+    "furnace": "minecraft:furnace",
+    "top_hopper_rotten_flesh": 20,
+    "side_hopper_coal_from_starter_disk": 3,
+    "first_smelt_leather": 1,
+    "both_hoppers_empty_after_smelt": true,
+    "leather_shift_clicked": 20,
+    "player_xp_total_before": 18,
+    "player_xp_total_after": 25,
+    "long_waits_accelerated_with_tick_sprint": true
+  },
+  "autopickup": {
+    "master_and_blocks": "enabled by default",
+    "occupied_inventory_slots": 36,
+    "player_position": [266.56, 195, 265.45],
+    "cluster_position": [270, 195, 265],
+    "support": "minecraft:smooth_stone",
+    "tool": "minecraft:iron_pickaxe",
+    "tool_remaining_uses_before": 250,
+    "tool_remaining_uses_after": 249,
+    "break_ticks": 8,
+    "shards_before": 63,
+    "shards_in_inventory_after_break": 64,
+    "ground_stacks_after_break": 1,
+    "shards_on_ground_after_break": 3,
+    "filler_stack_removed_to_free_slot": 64,
+    "shards_after_walking_over_drop": 67,
+    "ground_stacks_after_pickup": 0
+  },
+  "clumps": {
+    "summoned_orb_values": [32767, 1],
+    "summon_position": [282.5, 195, 265.5],
+    "no_gravity": true,
+    "guest_distance_during_merge": "greater than 8 blocks",
+    "merged_orbs": 1,
+    "merged_value": 16384,
+    "merged_count": 2,
+    "player_moved_by_server_for_pickup": true,
+    "player_xp_total_before": 25,
+    "player_xp_total_after": 32793,
+    "orbs_after_pickup": 0
+  },
+  "miner": {
+    "supplied_redstone_component_materials": {
+      "minecraft:iron_ingot": 6,
+      "minecraft:copper_ingot": 2,
+      "minecraft:redstone": 2
+    },
+    "supplied_wood_structure_materials": {
+      "minecraft:oak_planks": 128,
+      "minecraft:polished_deepslate": 128,
+      "minecraft:amethyst_shard": 32
+    },
+    "wood_structures_assembled": 32,
+    "coal_ore_fixture": {"blocks": 27, "horizontal_shape": [3, 3], "depths": [2, 3, 4]},
+    "started_with_existing_coal_power": true,
+    "first_collection_at_cycle": 16,
+    "coal_in_first_collection": 16,
+    "mined_coal_fed_back_as_fuel": 10,
+    "second_observation_at_cycle": 178,
+    "additional_coal_at_second_observation": 162,
+    "amber_crystals_at_second_observation": 2,
+    "redstone_component_damage_at_second_observation": 178,
+    "coal_ore_blocks_remaining": 27,
+    "basic_components_crafted_from_used_redstone_component": 1,
+    "stone_structures_crafted_from_mined_amber": {"ordinary_recipe": 1, "wood_upgrade_recipe": 1},
+    "stone_structures_needed_for_tier_two": 32,
+    "tier_two_frame_assembled": false
+  }
+}

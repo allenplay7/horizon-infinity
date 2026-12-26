@@ -1,0 +1,78 @@
+{
+  "game": "26.4.1",
+  "nightly": "0342a42",
+  "pack_commit": "d7b9527",
+  "profile": {
+    "edition": "Full Outlands",
+    "client_archives": 68,
+    "server_archives": 53,
+    "world_zips": 10
+  },
+  "scope": "A fresh non-operator Survival guest started with an empty inventory on a disposable dedicated server. The server supplied the complete vanilla ingredient list and placed the crafting table and furnace. The guest made the listed items through the crafting and furnace screens and placed the crafted blocks as a player. Ingredient acquisition was not tested.",
+  "supplied": {
+    "minecraft:amethyst_shard": 1,
+    "minecraft:barrel": 1,
+    "minecraft:chest": 1,
+    "minecraft:coal": 7,
+    "minecraft:copper_block": 3,
+    "minecraft:diamond": 2,
+    "minecraft:ender_pearl": 2,
+    "minecraft:glass": 8,
+    "minecraft:glowstone_dust": 1,
+    "minecraft:gold_ingot": 2,
+    "minecraft:iron_ingot": 32,
+    "minecraft:netherite_pickaxe": 2,
+    "minecraft:oak_planks": 4,
+    "minecraft:polished_deepslate": 4,
+    "minecraft:quartz": 24,
+    "minecraft:redstone": 10,
+    "minecraft:slime_ball": 1,
+    "minecraft:stone": 3,
+    "minecraft:string": 2
+  },
+  "recipe_outputs": {
+    "refined_storage_horizon:hierro_enriquecido": 40,
+    "refined_storage_horizon:aglutinante_procesador": 8,
+    "refined_storage_horizon:silicio": 13,
+    "refined_storage_horizon:procesador_crudo_avanzado": 2,
+    "refined_storage_horizon:procesador_avanzado": 2,
+    "refined_storage_horizon:carcasa_maquina": 3,
+    "refined_storage_horizon:controlador_red": 1,
+    "refined_storage_horizon:drive_almacen": 1,
+    "refined_storage_horizon:procesador_crudo_mejorado": 2,
+    "refined_storage_horizon:procesador_mejorado": 2,
+    "refined_storage_horizon:procesador_crudo_basico": 2,
+    "refined_storage_horizon:procesador_basico": 2,
+    "refined_storage_horizon:nucleo_construccion": 1,
+    "refined_storage_horizon:nucleo_destruccion": 1,
+    "refined_storage_horizon:panel_almacen_1": 1,
+    "refined_storage_horizon:carcasa_disco": 1,
+    "refined_storage_horizon:pieza_almacen_1k": 1,
+    "refined_storage_horizon:disco_1k": 1,
+    "infinity_nexus_miner:wood_structure": 1,
+    "infinity_nexus_miner:miner": 1
+  },
+  "smelting": {"operations": 19, "coal_used": 3},
+  "power": {
+    "miner_coal_used": 1,
+    "sample_seconds": 3,
+    "ordinary_controller_fe": 200,
+    "miner_fe": 7772
+  },
+  "disk": {
+    "id": "refined_storage_horizon:disco_1k",
+    "deposited": {
+      "refined_storage_horizon:aglutinante_procesador": 2,
+      "refined_storage_horizon:hierro_enriquecido": 1,
+      "minecraft:coal": 3
+    },
+    "reopened_client_and_server": true,
+    "inventory_before_withdrawal": [],
+    "recovered_by_shift_click": {
+      "refined_storage_horizon:aglutinante_procesador": 2,
+      "refined_storage_horizon:hierro_enriquecido": 1,
+      "minecraft:coal": 3
+    },
+    "disk_after_withdrawal": []
+  }
+}

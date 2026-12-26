@@ -1,0 +1,220 @@
+{
+  "game": "26.4.1",
+  "build": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "fixture": "Windows loopback, non-operator Survival client, ten world ZIPs. Admin-supplied blocks, inventory fixtures and tick control.",
+  "feature_zip": {
+    "file": "infinity_features.zip",
+    "sha256": "1ff96dd2ce8c72ee6547c365b99e7bb90cf77cd954921cb9bddce6e0ab1241da"
+  },
+  "group": {
+    "infinity_nexus_core": "5111a9829e34a5834c96c7cadea50d73cb892ecc5faea9297a7fcbdd048bab00",
+    "infinity_nexus_miner": "315f0d235f0117fff991ee4ea9578a79f551032a81c1f7288a8c109692d2d406"
+  },
+  "checks": {
+    "loot_tables": {
+      "ae2": 90,
+      "refined_storage_horizon": 370,
+      "infinity_nexus_miner": 41
+    },
+    "direct_rolls": 501,
+    "failed_rolls": 0,
+    "method": "Loot insert in batches of up to 22 into an empty barrel. Check every item ID, quantity and batch membership. Final ZIP with empty-block marker. Same loot data on original and rebuilt Nexus group."
+  },
+  "player_breaks": {
+    "wood_structure": {
+      "before_iron_axe": 0,
+      "before_netherite_axe": 0,
+      "after_iron_axe": 1,
+      "after_netherite_axe": 1,
+      "after_iron_pickaxe": 0
+    },
+    "stone_structure_iron_pickaxe": 1,
+    "me_chest": {
+      "block": 1,
+      "item_storage_cell_1k": 1
+    },
+    "black_covered_cable": 1,
+    "storage_bus": 1,
+    "interface": {
+      "block": 1,
+      "carrots": 7
+    },
+    "rs_drive": {
+      "block": 1,
+      "disk_1k": 1,
+      "disk_processor_bindings": 2
+    },
+    "rs_integrated_1k": {
+      "initial_trial": "Player harvest retained 2 bindings. A second harvest retained the updated count of 11. A command destruction dropped the disk and the newly placed block made a second disk.",
+      "final_player_harvest": {
+        "loaded_block": 1,
+        "loose_disk": 0,
+        "bindings_after_replacement": 2
+      },
+      "final_command_destruction": {
+        "empty_block": 1,
+        "loose_disk": 1,
+        "bindings_in_loose_disk": 2,
+        "new_disk_after_replacement_and_restart": 0
+      }
+    },
+    "miner": {
+      "loaded": {
+        "coal": 162,
+        "basic_component": 1
+      },
+      "before": {
+        "coal": 324,
+        "basic_component": 2
+      },
+      "after": {
+        "coal": 162,
+        "basic_component": 1
+      },
+      "machine_count_after": 1,
+      "ground_stacks_after": 0
+    },
+    "compact_miner": {
+      "loaded": {
+        "flint": 13
+      },
+      "before": {
+        "flint": 26
+      },
+      "after": {
+        "flint": 13
+      },
+      "machine_count_after": 1,
+      "ground_stacks_after": 0
+    }
+  },
+  "assembly": {
+    "original": "Inserting 2 stone parts over a 32-piece wood frame consumed both, replaced two wood blocks without returning them and left an incomplete frame.",
+    "final_columns": [
+      "wood",
+      "stone",
+      "vacancies",
+      "stone_in_slot"
+    ],
+    "final_cases": [
+      [
+        "mixed",
+        [
+          26,
+          2,
+          4,
+          32
+        ],
+        [
+          26,
+          2,
+          4,
+          32
+        ]
+      ],
+      [
+        "short",
+        [
+          0,
+          0,
+          32,
+          31
+        ],
+        [
+          0,
+          0,
+          32,
+          31
+        ]
+      ],
+      [
+        "complete",
+        [
+          0,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          32,
+          0,
+          0
+        ]
+      ],
+      [
+        "repair",
+        [
+          0,
+          31,
+          1,
+          1
+        ],
+        [
+          0,
+          32,
+          0,
+          0
+        ]
+      ]
+    ],
+    "operation": {
+      "input_coal": 1,
+      "initial_fe": 8000,
+      "mined_coal": 6,
+      "component_damage": 6,
+      "controller_fe": 200
+    }
+  },
+  "limits": [
+    "Direct rolls do not exercise every player harvest hook.",
+    "Excluded modified or multi-item loot entries.",
+    "No in-place upgrade or public server tested."
+  ],
+  "solo": {
+    "default_wasm": [
+      {
+        "stage": "fresh",
+        "crafting": {
+          "recipes": 5586,
+          "slices": 23,
+          "longest_ms": 4
+        },
+        "map_joined": true,
+        "saved": true,
+        "failures": [],
+        "late_leave_on_shutdown": 1
+      },
+      {
+        "stage": "reopen",
+        "crafting": {
+          "recipes": 5586,
+          "slices": 23,
+          "longest_ms": 4
+        },
+        "map_joined": true,
+        "saved": true,
+        "failures": [],
+        "late_leave_on_shutdown": 0
+      }
+    ],
+    "native_jei": [
+      {
+        "stage": "fresh",
+        "crafting": null,
+        "map_joined": true,
+        "saved": true,
+        "failures": [],
+        "late_leave_on_shutdown": 1
+      },
+      {
+        "stage": "reopen",
+        "crafting": null,
+        "map_joined": true,
+        "saved": true,
+        "failures": [],
+        "late_leave_on_shutdown": 0
+      }
+    ]
+  }
+}

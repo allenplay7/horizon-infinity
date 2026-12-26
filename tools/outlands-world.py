@@ -1,4 +1,5 @@
 """Assemble the local Outlands world in a new instance, before first launch."""
+import hashlib
 import json
 from pathlib import Path
 import runpy
@@ -68,6 +69,7 @@ def stage_structures(world, payloads):
 
 
 CERTUS = "data/infinity_nexus_miner/recipe/miner/ae2/certus_crystal.json"
+FEATURE_ZIP = "infinity_features.zip"
 
 
 def patch_certus(entries, mods):
@@ -77,6 +79,9 @@ def patch_certus(entries, mods):
     for name in ("ae2_horizon", "infinity_nexus_miner"):
         pin = pins[name]
         path = mods / pin["url"].split("/")[-1]
+        if name == "infinity_nexus_miner" and not path.exists():
+            pin = json.loads((ROOT / "pack/miner-inventory.json").read_bytes())[name]
+            path = mods / pin["file"]
         FEATURES["HELPER_CHECK"](path, name, pin)
         paths[name] = path
     with ZipFile(paths["infinity_nexus_miner"]) as miner:
@@ -89,6 +94,40 @@ def patch_certus(entries, mods):
         raise ValueError("Review the Certus mining integration before updating")
     recipe["neoforge:conditions"][0]["modid"] = "ae2_horizon"
     entries[CERTUS] = recipe
+    return paths
+
+
+def patch_block_drops(entries, mods, sources):
+    stock = json.loads((ROOT / "pack/expansion.lock.json").read_bytes())["mods"]["refined_storage_horizon"]
+    patched = json.loads((ROOT / "pack/miner-power.json").read_bytes())
+    stock_archive, patched_archive = (mods / pin["file"] for pin in (stock, patched))
+    if patched_archive.exists() or patched_archive.is_symlink():
+        if stock_archive.exists() or stock_archive.is_symlink():
+            raise ValueError("Expected one Refined Storage archive for the self-drop repairs")
+        storage, pin = patched_archive, patched
+    else:
+        storage, pin = stock_archive, stock
+    FEATURES["HELPER_CHECK"](storage, "refined_storage_horizon", pin)
+    repair = runpy.run_path(str(ROOT / "integrations/features/self_drops.py"))["repairs"]
+    repaired = repair({**sources, "refined_storage_horizon": storage})
+    if entries.keys() & repaired.keys():
+        raise ValueError("Self-drop repair would overwrite an existing compatibility entry")
+    entries.update({name: json.loads(payload) for name, payload in repaired.items()})
+
+
+def feature_entries(mods, full):
+    entries = FEATURES["prepare"](mods / "silentgems.hmod", mods / "repurposed_structures.hmod")
+    if full:
+        sources = patch_certus(entries, mods)
+        patch_block_drops(entries, mods, sources)
+    return entries
+
+
+def verify_feature(feature):
+    pin = json.loads((ROOT / "pack/block-drops.json").read_bytes())
+    if (pin["file"] != feature.name
+            or hashlib.sha256(feature.read_bytes()).hexdigest() != pin["sha256"]):
+        raise ValueError("Generated Outlands feature ZIP differs from the reviewed self-drop pin")
 
 
 def prepare(profile, cache, *, server=False, atm_structures=None, small_structures=False):
@@ -105,16 +144,16 @@ def prepare(profile, cache, *, server=False, atm_structures=None, small_structur
     if REGISTRATIONS["MOD_ID"].encode() in original:
         raise ValueError("Companion already configured")
     lock = json.loads((ROOT / "pack/world-packs.json").read_bytes())
-    entries = FEATURES["prepare"](mods / "silentgems.hmod", mods / "repurposed_structures.hmod")
-    if atm_structures is not None:
-        patch_certus(entries, mods)
+    entries = feature_entries(mods, atm_structures is not None)
     with tempfile.TemporaryDirectory(dir=profile) as scratch:
         staged = Path(scratch) / WORLD
         STAGE["stage"](staged, cache, apply=True, verbose=False)
         packs = staged / "datapacks"
         payload, review = REGISTRATIONS["prepare_reviewed"](packs, lock)
-        FEATURES["HELPERS"]["write"](packs / "infinity_features.zip", entries)
+        feature = packs / FEATURE_ZIP
+        FEATURES["HELPERS"]["write"](feature, entries)
         if atm_structures is not None:
+            verify_feature(feature)
             stage_structures(staged, atm_structures)
         if small_structures:
             supplements = runpy.run_path(str(ROOT / "tools/stage-supplements.py"))

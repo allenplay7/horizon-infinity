@@ -104,10 +104,41 @@ def has_small_structures(profile, server, world):
     return path.exists() or path.is_symlink()
 
 
+def select_miner_pair(mods, pins, archives, require_defaults):
+    keys = {"infinity_nexus_core", "infinity_nexus_miner"}
+    if not keys.intersection(pins):
+        return
+    if not keys.issubset(pins):
+        raise ValueError("The Miner and Core must be installed together")
+    pair = read("pack/miner-inventory.json")
+    active = {key for key in keys if (mods / pair[key]["file"]).exists()}
+    if not active and not require_defaults:
+        return
+    if active and active != keys:
+        raise ValueError("Expected the matched Outlands Miner and Core. Keep older saves on their original profile.")
+    for key in keys:
+        original = pins[key]["url"].rsplit("/", 1)[-1]
+        if active and ((mods / original).exists() or (mods / original).is_symlink()):
+            raise ValueError("Both original and patched Infinity Nexus packages found")
+        del archives[original]
+        archives[pair[key]["file"]] = pair[key]["sha256"]
+
+
 def world_pins():
     wanted = read("tests/structures.json")["outlands"]["world_zips"]
     wanted["infinity_features.zip"] = read("tests/outlands-review.json")["retest"]["feature_zip_sha256"]
     return wanted
+
+
+def select_feature_pin(packs, wanted, require_defaults):
+    filename = "infinity_features.zip"
+    pin = read("pack/block-drops.json")
+    if pin["file"] != filename or not re.fullmatch(r"[a-f0-9]{64}", pin["sha256"]):
+        raise ValueError("Invalid reviewed Outlands self-drop ZIP pin")
+    feature = packs / filename
+    if require_defaults or (not feature.is_symlink() and feature.is_file()
+                            and hashlib.sha256(feature.read_bytes()).hexdigest() == pin["sha256"]):
+        wanted[filename] = pin["sha256"]
 
 
 def add_compression_pins(pins, archives, world):
@@ -212,6 +243,7 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
     extras_pins = read("pack/client-extras.json")["packages"]
     extras = tracked_extras(profile, server, extras_pins)
     archives = {pin["url"].split("/")[-1]: pin["sha256"] for pin in pins.values()}
+    select_miner_pair(mods, pins, archives, require_defaults)
     original_storage, active_storage = storage_pins(mods, pins)
     if active_storage != original_storage:
         del archives[original_storage["file"]]
@@ -225,6 +257,7 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
     archives.update({pin["file"]: pin["sha256"] for pin in extras.values()})
     packs = (profile if server else profile / "saves") / world / "datapacks"
     wanted = world_pins()
+    select_feature_pin(packs, wanted, require_defaults)
     if require_defaults or small_structures or has_small_structures(profile, server, world):
         pin = read("pack/supplements.json")["packs"]["small-structures"]
         wanted[SMALL_STRUCTURES] = pin["sha256"]

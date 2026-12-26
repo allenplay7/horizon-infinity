@@ -2,6 +2,7 @@
 from contextlib import nullcontext, redirect_stderr
 import hashlib
 import io
+import json
 from pathlib import Path
 import runpy
 import tempfile
@@ -434,13 +435,21 @@ class ATMStructureTests(unittest.TestCase):
 
             modules = {"stage-supplements.py": {"stage": stage_small}, "stage-warship.py": {"stage": stage_warship},
                        "build-nether-trials-local.py": {"FILENAME": "nether-trials-local.zip", "write": write_nether}}
+            verified_sources = {"ae2_horizon": profile / "ae2.hmod", "infinity_nexus_miner": profile / "miner.hmod"}
+            drops = Mock()
+            feature_pin = Mock()
             with patch.dict(globals_, {
                 "STAGE": {"stage": base}, "REGISTRATIONS": reg, "FEATURES": features,
-                "patch_certus": Mock(),
+                "patch_certus": Mock(return_value=verified_sources),
+                "patch_block_drops": drops, "verify_feature": feature_pin,
                 "runpy": SimpleNamespace(run_path=lambda path: modules[Path(path).name]),
             }):
+                WORLD["feature_entries"](profile / "horizon-mods", False)
+                drops.assert_not_called()
                 WORLD["prepare"](profile, profile, server=True, atm_structures=(b"warship", b"nether"),
                                  small_structures=True)
+                drops.assert_called_once_with({"metadata": {}}, profile / "horizon-mods", verified_sources)
+                self.assertEqual(feature_pin.call_args.args[0].name, "infinity_features.zip")
             packs = profile / WORLD["WORLD"] / "datapacks"
             self.assertEqual({p.name for p in packs.iterdir()}, {
                 "explorify.zip", "nullscape.zip", "structory.zip", "structory-towers.zip", "towns-and-towers.zip",
@@ -448,6 +457,31 @@ class ATMStructureTests(unittest.TestCase):
                 "supplement-small-structures.zip",
             })
             self.assertEqual((packs / "nether-trials-local.zip").read_bytes(), b"nether")
+
+    def test_drop_overlay_verifies_installed_storage_and_reuses_certus_sources(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            mods = Path(temporary)
+            sources = {"ae2_horizon": mods / "ae2.hmod", "infinity_nexus_miner": mods / "miner.hmod"}
+            read = lambda relative: json.loads((ROOT / relative).read_bytes())
+            stock = read("pack/expansion.lock.json")["mods"]["refined_storage_horizon"]
+            patched = read("pack/miner-power.json")
+            repaired = {"data/example/loot_table/blocks/test.json": b'{"pools": []}'}
+            for pin in (stock, patched):
+                with self.subTest(file=pin["file"]):
+                    archive = mods / pin["file"]
+                    archive.touch()
+                    verify = Mock()
+                    convert = Mock(return_value=repaired)
+                    with patch.dict(WORLD["patch_block_drops"].__globals__, {
+                        "FEATURES": {"HELPER_CHECK": verify},
+                        "runpy": SimpleNamespace(run_path=Mock(return_value={"repairs": convert})),
+                    }):
+                        entries = {}
+                        WORLD["patch_block_drops"](entries, mods, sources)
+                    verify.assert_called_once_with(archive, "refined_storage_horizon", pin)
+                    convert.assert_called_once_with({**sources, "refined_storage_horizon": archive})
+                    self.assertEqual(entries, {name: json.loads(data) for name, data in repaired.items()})
+                    archive.unlink()
 
 
 if __name__ == "__main__":

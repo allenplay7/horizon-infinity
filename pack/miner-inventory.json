@@ -1,0 +1,48 @@
+{
+  "infinity_nexus_core": {
+    "id": "infinity_nexus_core",
+    "version": "1.0.1+infinity.1",
+    "file": "infinity_nexus_core-1.0.1+infinity.1.hmod",
+    "sha256": "5111a9829e34a5834c96c7cadea50d73cb892ecc5faea9297a7fcbdd048bab00",
+    "size": 4282483,
+    "source": {
+      "file": "infinity_nexus_core.hmod",
+      "version": "1.0.1",
+      "sha256": "2f775284a3f2f28e41c67b5f29972a7813386c29b02d724d2b549f93cbd464ce"
+    },
+    "sdk": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+    "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+    "linked": {},
+    "delta_sha256": "b5f3812341179f72d9890fa6e675c99fc07928cab7f006c291a908c208ff2c50",
+    "uses_sha256": null,
+    "wasm_sha512": "f8289829a61b65edb7d2c9f057ed1165f445690eb5fd98ec91144640e1930b9c66b7d314b5c41583ecc37178c36beb9a89c66989d441ad3398da7502a7fb6f02",
+    "game": "26.4.1",
+    "side": "both",
+    "kind": "wasm",
+    "api": "0.2"
+  },
+  "infinity_nexus_miner": {
+    "id": "infinity_nexus_miner",
+    "version": "1.0.2+infinity.1",
+    "file": "infinity_nexus_miner-1.0.2+infinity.1.hmod",
+    "sha256": "315f0d235f0117fff991ee4ea9578a79f551032a81c1f7288a8c109692d2d406",
+    "size": 4562795,
+    "source": {
+      "file": "infinity_nexus_miner.hmod",
+      "version": "1.0.2",
+      "sha256": "59d334a91c88655aedc973a0ba64e68c81529b0e491d291437107435593feac4"
+    },
+    "sdk": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+    "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+    "linked": {
+      "infinity_nexus_core": "f8289829a61b65edb7d2c9f057ed1165f445690eb5fd98ec91144640e1930b9c66b7d314b5c41583ecc37178c36beb9a89c66989d441ad3398da7502a7fb6f02"
+    },
+    "delta_sha256": "78eae05c004541d8b32d7a3277f32a202baefe6ec95595a9ce9e3d30ac27f7b4",
+    "uses_sha256": "18cef9b0ae0efe20ac52d822ff54924de359e39ebe6ffabdaa944ac741b328c3",
+    "wasm_sha512": "f79f283b0d48a4b501b0ec2c71e60b512f3dc6b31b4bbb0b92aa9b6daddb5215fc53823b289d5917e160532b2060cf70d68fc957fe75dd6c45aaf9189a9899f0",
+    "game": "26.4.1",
+    "side": "both",
+    "kind": "wasm",
+    "api": "0.2"
+  }
+}

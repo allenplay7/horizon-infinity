@@ -39,6 +39,9 @@ def stage_patches(args, cache, pins):
         if not stock:
             worker = runpy.run_path(str(Path(__file__).with_name(script)))
             patches[key] = worker["verify"](cache, pins[key])
+    if "infinity_nexus_miner" in pins or "infinity_nexus_core" in pins:
+        worker = runpy.run_path(str(Path(__file__).with_name("miner-inventory.py")))
+        patches.update(worker["verify"](cache, pins))
     return patches
 
 

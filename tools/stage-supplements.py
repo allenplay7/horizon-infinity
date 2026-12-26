@@ -136,7 +136,9 @@ def stage(profile, world, native_source, names, *, apply=False, cache=None, stoc
         baseline.append((directory.name, index_data(files, lambda p: (directory / p).read_bytes(), directory.name)))
     if stock_outlands:
         verifier = runpy.run_path(str(ROOT / "tools/check-outlands.py"))
-        problems = verifier["audit_files"](datapacks, verifier["world_pins"](), ".zip")
+        wanted = verifier["world_pins"]()
+        verifier["select_feature_pin"](datapacks, wanted, require_defaults=False)
+        problems = verifier["audit_files"](datapacks, wanted, ".zip")
         if problems:
             raise ValueError("Small Structures requires the complete eight-ZIP Outlands baseline. "
                              + "; ".join(problems))

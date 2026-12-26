@@ -52,6 +52,28 @@ class InstalledOutlandsTests(unittest.TestCase):
         viewer = TOOL["read"]("pack/foundry-jei.json")["packages"]["jei_hzn"]
         self.assertEqual(data["native_viewer_eight_zips"]["version"], viewer["version"])
 
+    def test_self_drop_zip_is_required_only_for_default_verification(self):
+        filename = "infinity_features.zip"
+        legacy = hashlib.sha256(b"old feature fixture").hexdigest()
+        repaired = hashlib.sha256(b"new feature fixture").hexdigest()
+        select = TOOL["select_feature_pin"]
+        with tempfile.TemporaryDirectory() as temporary, patch.dict(select.__globals__, {
+            "read": lambda _: {"file": filename, "sha256": repaired},
+        }):
+            packs = Path(temporary)
+            feature = packs / filename
+            for body, strict, accepted in (
+                (b"old feature fixture", False, True), (b"old feature fixture", True, False),
+                (b"new feature fixture", False, True), (b"new feature fixture", True, True),
+                (b"modified fixture", False, False),
+            ):
+                with self.subTest(body=body, strict=strict):
+                    feature.write_bytes(body)
+                    wanted = {filename: legacy}
+                    select(packs, wanted, strict)
+                    errors = TOOL["audit_files"](packs, wanted, ".zip")
+                    self.assertEqual(errors, [] if accepted else [f"Different SHA-256 for {filename}"])
+
     def test_pair_record_agrees_with_tested_setup_and_samples(self):
         data = TOOL["read"]("tests/outlands-pair.json")
         setup = TOOL["read"]("tests/outlands-extras.json")
@@ -226,6 +248,29 @@ class InstalledOutlandsTests(unittest.TestCase):
                     worker["patch_certus"](entries, folder)
             source["neoforge:conditions"][0]["modid"] = "ae2_horizon"
             self.assertEqual(entries, {key: source})
+
+    def test_miner_group_is_atomic_and_keeps_legacy_profiles_distinct(self):
+        pair = TOOL["read"]("pack/miner-inventory.json")
+        pins = TOOL["expected"]()
+        with tempfile.TemporaryDirectory() as tmp:
+            mods = Path(tmp)
+            stock = {pins[key]["url"].rsplit("/", 1)[-1]: pins[key]["sha256"] for key in pair}
+            def selection(strict=False):
+                wanted = stock.copy()
+                TOOL["select_miner_pair"](mods, pins, wanted, strict)
+                return wanted
+
+            new = {pin["file"]: pin["sha256"] for pin in pair.values()}
+            self.assertEqual(selection(), stock)
+            self.assertEqual(selection(True), new)
+            (mods / pair["infinity_nexus_miner"]["file"]).touch()
+            with self.assertRaisesRegex(ValueError, "matched Outlands Miner"):
+                selection()
+            (mods / pair["infinity_nexus_core"]["file"]).touch()
+            self.assertEqual(selection(), new)
+            (mods / next(iter(stock))).touch()
+            with self.assertRaisesRegex(ValueError, "Both original and patched"):
+                selection()
 
     def test_default_check_catches_silently_missing_supplements(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,5 +1,8 @@
 # Unreleased
 
+- Restored [501 block drops](docs/outlands-drops.md) in full Outlands. Both Miner sizes now return inventory once. Assembly checks for other tiers and missing blocks before placing a frame.
+- Verified the [20 starter recipes](docs/outlands-power-cost.md) with supplied vanilla ingredients. Added furnace fuel to the shopping list and checked [wooden frames, hopper feeding, AutoPickup and XP](docs/outlands-field.md).
+
 - Fixed [lost machine output](docs/outlands-power.md#send-mined-items-straight-to-the-disk) when a Refined Storage Importer encounters a missing, full or read-only disk in full Outlands. Both client and server use the updated storage build.
 
 - [Power a normal Refined Storage Controller with coal](docs/outlands-power.md) by placing it directly on a standard Infinity Nexus Miner. The full Outlands installer patches the existing storage port on both sides. Use `--stock-storage` to keep the registry build. [Shopping list](docs/outlands-power-cost.md)

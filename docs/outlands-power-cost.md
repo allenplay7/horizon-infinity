@@ -3,14 +3,23 @@
 [Build the powered network](outlands-power.md) / [Install Outlands](setup.md)
 
 Derived from the locked Refined Storage 2.1.9 and Infinity Nexus Miner 1.0.2 recipes.
-Vanilla items count as finished ingredients. Include fuel for the furnace separately if using fuel-based smelting.
+Vanilla items count as finished ingredients. The totals include furnace fuel for the modded parts.
 The list covers ordinary undyed parts. Place the Grid and Disk Drive next to the Controller and insert the 1k disk.
 
 | Crafting goal | Vanilla ingredients | Left after crafting |
 | --- | --- | --- |
-| Controller, Disk Drive, Grid and 1k disk | 1 chest, 2 diamonds, 8 glass, 1 glowstone dust, 2 gold ingots, 32 iron ingots, 24 Nether quartz, 10 redstone dust, 1 slimeball, 3 stone, 2 string | 2 Processor Binding, 1 Quartz Enriched Iron |
+| Controller, Disk Drive, Grid and 1k disk | 1 chest, 3 coal, 2 diamonds, 8 glass, 1 glowstone dust, 2 gold ingots, 32 iron ingots, 24 Nether quartz, 10 redstone dust, 1 slimeball, 3 stone, 2 string | 2 Processor Binding, 1 Quartz Enriched Iron |
 | Miner and one coal | 4 planks, 1 amethyst shard, 1 barrel, 1 coal, 3 copper blocks, 2 ender pearls, 2 netherite pickaxes, 4 polished deepslate | None |
-| Both goals | 4 planks, 1 amethyst shard, 1 barrel, 1 chest, 1 coal, 3 copper blocks, 2 diamonds, 2 ender pearls, 8 glass, 1 glowstone dust, 2 gold ingots, 32 iron ingots, 2 netherite pickaxes, 4 polished deepslate, 24 Nether quartz, 10 redstone dust, 1 slimeball, 3 stone, 2 string | See leftovers above. |
+| Both goals | 4 planks, 1 amethyst shard, 1 barrel, 1 chest, 4 coal, 3 copper blocks, 2 diamonds, 2 ender pearls, 8 glass, 1 glowstone dust, 2 gold ingots, 32 iron ingots, 2 netherite pickaxes, 4 polished deepslate, 24 Nether quartz, 10 redstone dust, 1 slimeball, 3 stone, 2 string | See leftovers above. |
+
+## Furnace order
+
+Set aside **3 coal for the furnace** and **one coal for the Miner**. The 19 smelts take 3,800 ticks (190 seconds at 20 TPS) in one standard furnace. Long pauses between batches can burn extra fuel.
+
+1. Start 13 Nether quartz with two coal. Keep the other 11 quartz for crafting.
+2. Make the enriched iron, binding, casings and Miner while the quartz smelts.
+3. Use six silicon to craft two raw processors of each grade. Save seven silicon for the Controller and disk part.
+4. Add the third coal and smelt the three pairs in succession. Collect each pair before switching grades.
 
 ## Crafting and smelting
 
@@ -39,7 +48,15 @@ The list covers ordinary undyed parts. Place the Grid and Disk Drive next to the
 | Wood Structure (`wood_structure`) | 1 | `BAB/ACA/BAB` · A `polished_deepslate`, B `planks`, C `amethyst_shard` |
 | Miner (`miner`) | 1 | `ABA/CDC/EEE` · A `netherite_pickaxe`, B `barrel`, C `ender_pearl`, D `wood_structure`, E `copper_block` |
 
-## What this establishes
+## Dedicated Survival crafting check
 
-The Miner fuel slot can consume coal before the structure check. One coal is rated at 8,000 energy in the Miner's own buffer. Structure blocks and components are needed for mining runs and are outside this shopping list.
-This audit covers ingredients. The [power and storage test](outlands-power.md) used a 64k disk and supplied items. Gathering every ingredient in Survival remains unverified.
+A fresh non-operator Survival guest started with an empty inventory on Nightly `0342a42` (pack commit `d7b9527`). Full Outlands had 68 client archives, 53 server archives and 10 world ZIPs.
+The server supplied the vanilla ingredients, with four oak planks for the plank tag and seven coal in total. It also supplied the crafting table and furnace. Gathering the ingredients in Survival remains unverified.
+
+The guest made and counted all **20 recipe outputs** through the crafting and furnace screens. The 19 smelts used 3 coal. The guest placed the crafted blocks and fed 1 coal into the Miner. After 3 seconds, the ordinary Controller held 200 FE and the Miner held 7,772 FE.
+
+The guest deposited 3 coal, 2 Processor Binding, 1 Quartz Enriched Iron into the crafted 1k disk. After restarting the client and server, the guest started with an empty inventory and shift-clicked all 6 items back out. The disk was empty afterwards.
+
+[Crafting the Miner](images/craft-miner.png) · [Crafting the Grid](images/craft-grid.png) · [Test record](../tests/starter-crafts.json)
+
+The Miner can burn coal before the structure check. One coal supplies 8,000 FE to its own buffer. Mining runs require structure blocks and a component outside this shopping list.

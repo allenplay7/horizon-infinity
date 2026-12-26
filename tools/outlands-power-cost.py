@@ -13,6 +13,7 @@ from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "docs/outlands-power-cost.md"
+RECEIPT = ROOT / "tests/starter-crafts.json"
 RS = "refined_storage_horizon"
 MINER = "infinity_nexus_miner"
 TARGETS = {
@@ -39,6 +40,7 @@ class Recipe:
     key: dict | None = None
     smelt: bool = False
     label: str = ""
+    cooking_ticks: int = 0
 
 
 def recipe(data):
@@ -55,7 +57,10 @@ def recipe(data):
     if kind == "minecraft:crafting_shapeless":
         return Recipe(identifier, count, Counter(data["ingredients"]))
     if kind == "minecraft:smelting":
-        return Recipe(identifier, count, Counter([data["ingredient"]]), smelt=True)
+        ticks = data.get("cookingtime", 200)
+        if type(ticks) is not int or ticks < 1:
+            raise ValueError(f"Invalid cooking time for {identifier}")
+        return Recipe(identifier, count, Counter([data["ingredient"]]), smelt=True, cooking_ticks=ticks)
     raise ValueError(f"Unsupported recipe type for {identifier}: {kind}")
 
 
@@ -132,12 +137,27 @@ def amounts(counts, *, code=False):
     return ", ".join(f"{quantity} {name(item)}" for item, quantity in sorted(counts.items())) or "None"
 
 
+def furnace_load(recipes, crafted):
+    """Total furnace operations, ticks and minimum whole coal with no idle burn."""
+    operations = ticks = 0
+    for item, quantity in crafted.items():
+        entry = recipes[item]
+        if entry.smelt:
+            batches, remainder = divmod(quantity, entry.count)
+            if remainder:
+                raise ValueError(f"Partial smelting batch for {item}")
+            operations += batches
+            ticks += batches * entry.cooking_ticks
+    return operations, ticks, (ticks + 1599) // 1600
+
+
 def render(recipes, versions):
+    receipt = json.loads(RECEIPT.read_bytes())
     lines = [
         "# Outlands storage and Miner shopping list", "",
         "[Build the powered network](outlands-power.md) / [Install Outlands](setup.md)", "",
         f"Derived from the locked Refined Storage {versions[RS]} and Infinity Nexus Miner {versions[MINER]} recipes.",
-        "Vanilla items count as finished ingredients. Include fuel for the furnace separately if using fuel-based smelting.",
+        "Vanilla items count as finished ingredients. The totals include furnace fuel for the modded parts.",
         "The list covers ordinary undyed parts. Place the Grid and Disk Drive next to the Controller and insert the 1k disk.",
         "", "| Crafting goal | Vanilla ingredients | Left after crafting |", "| --- | --- | --- |",
     ]
@@ -145,10 +165,22 @@ def render(recipes, versions):
     crafted = Counter()
     for label, targets in TARGETS.items():
         leaves, produced, spare = cost(recipes, targets)
+        operations, ticks, fuel = furnace_load(recipes, produced)
+        if fuel:
+            leaves["minecraft:coal"] += fuel
         total.update(leaves)
         crafted.update(produced)
         lines.append(f"| {label} | {amounts(leaves)} | {amounts(spare)} |")
+    operations, ticks, fuel = furnace_load(recipes, crafted)
     lines.extend((f"| Both goals | {amounts(total)} | See leftovers above. |", "",
+                  "## Furnace order", "",
+                  f"Set aside **{fuel} coal for the furnace** and **one coal for the Miner**. "
+                  f"The {operations} smelts take {ticks:,} ticks ({ticks / 20:g} seconds at 20 TPS) in one standard furnace. "
+                  "Long pauses between batches can burn extra fuel.", "",
+                  "1. Start 13 Nether quartz with two coal. Keep the other 11 quartz for crafting.",
+                  "2. Make the enriched iron, binding, casings and Miner while the quartz smelts.",
+                  "3. Use six silicon to craft two raw processors of each grade. Save seven silicon for the Controller and disk part.",
+                  "4. Add the third coal and smelt the three pairs in succession. Collect each pair before switching grades.", "",
                   "## Crafting and smelting", "",
                   "`/` separates crafting rows. A dot marks an empty slot. The middle column counts finished items. Ingredients and layouts show one batch. IDs omit the namespace.",
                   "", "| Result | Make | Layout and ingredients |", "| --- | ---: | --- |"))
@@ -164,9 +196,26 @@ def render(recipes, versions):
         item_id = item.split(":", 1)[1]
         label = entry.label or item_id.replace("_", " ").title()
         lines.append(f"| {label} (`{item_id}`) | {quantity} | {detail} |")
-    lines.extend(("", "## What this establishes", "",
-                  "The Miner fuel slot can consume coal before the structure check. One coal is rated at 8,000 energy in the Miner's own buffer. Structure blocks and components are needed for mining runs and are outside this shopping list.",
-                  "This audit covers ingredients. The [power and storage test](outlands-power.md) used a 64k disk and supplied items. Gathering every ingredient in Survival remains unverified.", ""))
+    profile = receipt["profile"]
+    power = receipt["power"]
+    disk = receipt["disk"]
+    smelting = receipt["smelting"]
+    lines.extend(("", "## Dedicated Survival crafting check", "",
+                  f'A fresh non-operator Survival guest started with an empty inventory on Nightly `{receipt["nightly"]}` '
+                  f'(pack commit `{receipt["pack_commit"]}`). Full Outlands had {profile["client_archives"]} client archives, '
+                  f'{profile["server_archives"]} server archives and {profile["world_zips"]} world ZIPs.',
+                  "The server supplied the vanilla ingredients, with four oak planks for the plank tag and seven coal in total. "
+                  "It also supplied the crafting table and furnace. Gathering the ingredients in Survival remains unverified.", "",
+                  f'The guest made and counted all **{len(receipt["recipe_outputs"])} recipe outputs** through the crafting and furnace screens. '
+                  f'The {smelting["operations"]} smelts used {smelting["coal_used"]} coal. The guest placed the crafted blocks and fed '
+                  f'{power["miner_coal_used"]} coal into the Miner. After {power["sample_seconds"]} seconds, the ordinary Controller '
+                  f'held {power["ordinary_controller_fe"]} FE and the Miner held {power["miner_fe"]:,} FE.', "",
+                  f'The guest deposited {amounts(disk["deposited"])} into the crafted 1k disk. After restarting the client and server, '
+                  f'the guest started with an empty inventory and shift-clicked all {sum(disk["recovered_by_shift_click"].values())} '
+                  "items back out. The disk was empty afterwards.", "",
+                  "[Crafting the Miner](images/craft-miner.png) · [Crafting the Grid](images/craft-grid.png) · [Test record](../tests/starter-crafts.json)", "",
+                  "The Miner can burn coal before the structure check. One coal supplies 8,000 FE to its own buffer. "
+                  "Mining runs require structure blocks and a component outside this shopping list.", ""))
     return "\n".join(lines)
 
 

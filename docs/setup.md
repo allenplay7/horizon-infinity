@@ -11,9 +11,11 @@ python tools/install.py --outlands
 & "$env:LOCALAPPDATA/Programs/Horizon Launcher/horizon-launcher.exe" play --instance "Horizon Infinity Experimental 4" --world InfinityOutlandsPlus
 ```
 
+Fresh full installs include [block drop and Miner fixes](outlands-drops.md). Use matching versions on both sides.
+
 **Use InfinityOutlandsPlus.** Creating a different world through the menu skips the prepared world ZIPs. Keep the registration companion and ZIPs enabled for the life of this save. Removing Nullscape can prevent it from opening.
 
-The installer checks 62 registry packages, three client extras, the registration companion, [Expedition quests](outlands.md#expedition-quests), Compact Blocks and ten world ZIPs. It applies two local fixes for [JEI recipe loading](outlands-viewer.md) and [Miner power for Refined Storage](outlands-power.md). Neither needs a native build. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
+The installer checks 62 registry packages, three client extras, the registration companion, [Expedition quests](outlands.md#expedition-quests), Compact Blocks and ten world ZIPs. It patches [JEI recipe loading](outlands-viewer.md), [Refined Storage](outlands-power.md) and [Miner inventories](outlands-drops.md). These fixes run without a native build. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
 
 <a id="add-the-tested-extras"></a>
 
@@ -66,7 +68,7 @@ Run this from the same checkout with a new directory on the cache drive. The `--
 python tools/stage-server.py NEW_DIRECTORY --outlands --share
 ```
 
-This stages 50 base packages with both compatibility fixes, the registration companion, Expedition, Compact Blocks and the same ten ZIPs. Initialize the server with the pinned nightly, review the EULA and set the world name to **InfinityOutlandsPlus** before first start. Match the world options, JEI and Refined Storage versions on both sides. The three client extras stay off the server. For `--bare`, choose your own new world. [Multiplayer results](outlands.md#local-atm10-structures)
+This stages 50 base packages with the same gameplay fixes, the registration companion, Expedition, Compact Blocks and the same ten ZIPs. Initialize the server with the pinned nightly, review the EULA and set the world name to **InfinityOutlandsPlus** before first start. Match the world options, JEI, Refined Storage and both Infinity Nexus packages on the client and server. The three client extras stay off the server. For `--bare`, choose your own new world. [Multiplayer results](outlands.md#local-atm10-structures)
 
 Use `--frontier` for Experimental 3 with 35 server packages, `--expanded` for the 12-package Experimental 2 server, or omit the flag for the seven-package Experimental 1 server. [Optional native preview setup](native-setup.md) · [Optional Harvest trial](harvest-results.md)
 
