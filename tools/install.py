@@ -7,23 +7,26 @@ import argparse
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('launcher',nargs='?')
 edition=parser.add_mutually_exclusive_group()
+edition.add_argument('--outlands',action='store_true',help='Install Experimental 4 with the reviewed defaults')
 edition.add_argument('--frontier',action='store_true',help='Install the 43-mod Experimental 3 profile')
 edition.add_argument('--expanded',action='store_true',help='Install the 20-mod Experimental 2 profile')
+parser.add_argument('--world-packs', action='store_true', help='Add five reviewed world packs to a new Outlands profile')
 args=parser.parse_args()
+if args.world_packs and not args.outlands:parser.error('--world-packs requires --outlands')
 launcher=args.launcher or str(Path(os.environ['LOCALAPPDATA'])/'Programs/Horizon Launcher/horizon-launcher.exe')
 def cli(*args):
     return json.loads(subprocess.check_output([launcher,'instance',*args,'--json']))
 def install():
     before=cli('list')
-    edition_number=3 if args.frontier else 2 if args.expanded else 1
+    edition_number=4 if args.outlands else 3 if args.frontier else 2 if args.expanded else 1
     name=f'Horizon Infinity Experimental {edition_number}'
     if any(i['name']==name for i in before):raise ValueError('Instance already exists. Keep its saves and settings.')
     previous=next(i['id'] for i in before if i['selected'])
     b=runpy.run_path(str(tools/'build-pack.py'))
-    if args.frontier:
+    if args.frontier or args.outlands:
         frontier=runpy.run_path(str(tools/'build-frontier.py'))
-        pins=frontier['build']()
-        archive=root/'dist/horizon-infinity-0.1.0-experimental.3.hpack'
+        pins=frontier['build'](outlands=args.outlands)
+        archive=root/f'dist/horizon-infinity-0.1.0-experimental.{edition_number}.hpack'
     elif args.expanded:
         expanded=runpy.run_path(str(tools/'build-expanded.py'))
         pins=expanded['build']()
@@ -46,10 +49,17 @@ def install():
         if any(mods.glob('*.hmod')):raise ValueError('Expected no installed mods')
         for i,v in pins.items():
             src=cache/v['url'].split('/')[-1]
-            dst=shutil.copy(src,mods)
+            dst=mods/src.name
+            try:
+                dst.hardlink_to(src)
+            except OSError:
+                shutil.copy(src,dst)
             if b['digest'](Path(dst).read_bytes())!=v['sha256']:raise ValueError(i)
         (home/'horizon-mods.txt').write_text(''.join('mod.'+i+':true\n' for i in pins))
-        runpy.run_path(str(tools/'generate-configs.py'))['apply'](home, expanded=args.expanded or args.frontier)
+        configs=runpy.run_path(str(tools/'generate-configs.py'))
+        if args.outlands:configs['seed_outlands'](home)
+        configs['apply'](home, expanded=edition_number >= 2)
+        if args.world_packs:runpy.run_path(str(tools/'outlands-world.py'))['prepare'](home,cache)
         print(name,'installed:',len(pins),'checked files')
     finally:
         if not any(i['id']==previous and i['selected'] for i in cli('list')):cli('select',previous)

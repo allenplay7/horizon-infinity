@@ -2,9 +2,9 @@
 
 [Data packages](../content.md) · [Install on Windows](../setup.md) · [All ATM10 matches](available.md) · [Missing ports](missing.md)
 
-## Experimental 3 · Frontier
+## Experimental 4 · Outlands
 
-The public download pins 43 registry packages for Minecraft 26.4.1. A dedicated server uses the shared and server rows. AutoPickup is optional for guests.
+The public download pins 62 registry packages for Minecraft 26.4.1. A dedicated server uses the shared and server rows. AutoPickup is optional for guests.
 
 | Package | Version | Where it runs |
 | --- | --- | --- |
@@ -13,37 +13,55 @@ The public download pins 43 registry packages for Minecraft 26.4.1. A dedicated 
 | [Applied Energistics 2 (unofficial Horizon port)](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/ae2_horizon.toml>) | 0.8.7-preview.12.1 | Shared |
 | [AutoPickup](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/autopickup.toml>) | 1.4.21 | Server |
 | [Better Ping Display](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterpingdisplay.toml>) | 1.0.2 | Client |
+| [Block Meter](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/blockmeter.toml>) | 0.1.0 | Client |
 | [Boat Item View](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/boatiview.toml>) | 1.0.3 | Client |
 | [Chunk Map](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/chunkmap.toml>) | 0.3.0 | Shared |
+| [ClickThrough](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/clickthrough.toml>) | 0.3.1 | Shared |
+| [Clumps](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/clumps.toml>) | 26.3.2 | Shared |
 | [Crystalix](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/crystalix.toml>) | 0.2.3 | Shared |
+| [Day Counter](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/day_counter.toml>) | 1.0.0 | Shared |
+| [Durability Viewer](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/durabilityviewer.toml>) | 1.13.1 | Client |
 | [Enchantment Descriptions](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/ench_desc.toml>) | 1.0.5 | Client |
 | [Factory Blocks](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/factory_blocks.toml>) | 1.4.2 | Shared |
+| [Flesh to Leather](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/flesh_to_leather.toml>) | 1.0.0 | Shared |
 | [GearBox WAILA](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/gearbox_waila.toml>) | 0.1.2 | Shared |
 | [Infinity Nexus Core](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/infinity_nexus_core.toml>) | 1.0.1 | Shared |
 | [Infinity Nexus Miner](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/infinity_nexus_miner.toml>) | 1.0.2 | Shared |
 | [Inventory HUD Next](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/inventory_hud_next.toml>) | 1.0.0 | Client |
+| [Item Scroller](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/item_scroller.toml>) | 0.5.1 | Client |
 | [Jei](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/jei_horizon.toml>) | 0.5.0 | Shared |
+| [Karak Tea](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/karak_house.toml>) | 0.2.0 | Shared |
+| [Kotost Gems](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/kotost_gems.toml>) | 0.2.0 | Shared |
+| [Kotost Mage Items](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/kotost_mage_items.toml>) | 0.6.2 | Shared |
+| [Librarian Filter](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/librarian_filter.toml>) | 0.1.0 | Server |
 | [Macaw's Doors](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/mcwdoors.toml>) | 0.1.0 | Shared |
 | [Macaw's Fences and Walls](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/mcwfences.toml>) | 1.0.1 | Shared |
 | [Macaw's Paths and Pavings](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/mcwpaths.toml>) | 0.1.0 | Shared |
 | [Macaw's Trapdoors](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/mcwtrpdoors.toml>) | 1.1.5 | Shared |
+| [More Villages](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/villages.toml>) | 1.0.0 | Shared |
 | [MoStructures](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/mostructures.toml>) | 0.1.1 | Shared |
 | [MVS - Moog's Voyager Structures](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/mvs.toml>) | 0.1.0 | Shared |
+| [Nismo's Better Double Doors](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/nismos_better_double_doors.toml>) | 1.0.1 | Shared |
 | [Papillon Combat Animations](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/papillon_combat.toml>) | 1.1.0 | Shared |
 | [Papillon Compass](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/papillon_compass.toml>) | 1.0.0 | Shared |
 | [Refined Storage Horizon](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/refined_storage_horizon.toml>) | 2.1.9 | Shared |
 | [Repurposed Structures](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/repurposed_structures.toml>) | 0.1.11 | Shared |
 | [Right-Click Crops](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/right_click_crops.toml>) | 2.0.1 | Shared |
+| [Salvage](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/salvage.toml>) | 1.2.0 | Shared |
 | [Shulker Box Tooltip](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/shulkerboxtooltip_hzn.toml>) | 1.0.3 | Client |
 | [Silent's Gems](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/silentgems.toml>) | 5.2.0 | Shared |
+| [Silk touch spawners](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/silk_spawners.toml>) | 1.3.0 | Shared |
 | [Simply Light](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/simplylight.toml>) | 0.2.3 | Shared |
 | [SnapLook](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/snaplook.toml>) | 0.1.1 | Client |
 | [Totem Counter](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/totemcounter.toml>) | 1.1.8 | Client |
 | [Underground Villages Mod](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/underground_villages.toml>) | 0.1.2 | Shared |
+| [useful armory](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/useful_armory.toml>) | 0.1.6 | Shared |
 | [Vast Compressed](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastcompressed.toml>) | 0.1.1 | Shared |
+| [Vast Depths](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastdepths.toml>) | 0.4.2 | Shared |
 | [Vast Ores](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastores.toml>) | 0.4.1 | Shared |
 | [Vast Unify](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastunify.toml>) | 0.1.0 | Shared |
 | [Vein Miner](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/gearbox_veinminer.toml>) | 0.1.3 | Shared |
+| [Wild Ruins](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/wildruins.toml>) | 1.0.0 | Shared |
 | [Xtones Reworked](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/xtonesreworked.toml>) | 1.1.1-1.21.1 | Shared |
 | [YUNG's Better Desert Temples](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterdeserttemples.toml>) | 0.2.4 | Shared |
 | [YUNG's Better Jungle Temples](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterjungletemples.toml>) | 0.2.0 | Shared |
@@ -51,6 +69,7 @@ The public download pins 43 registry packages for Minecraft 26.4.1. A dedicated 
 | [YUNG's Better Ocean Monuments](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/betteroceanmonuments.toml>) | 0.2.2 | Shared |
 | [YUNG's Better Strongholds](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterstrongholds.toml>) | 0.2.6 | Shared |
 | [YUNG's Better Witch Huts](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterwitchhuts.toml>) | 0.2.0 | Shared |
+| [Zoom](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/zoom.toml>) | 3.0.5 | Client |
 
 ## Native preview
 

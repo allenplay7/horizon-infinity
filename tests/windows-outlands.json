@@ -1,0 +1,189 @@
+{
+  "sha256": "03e0b1048b27ee95494633b3132c7d3db539afc16f58851d8cd4286e1b51f5bb",
+  "build": "nightly-2026-12-25-0342a42",
+  "seed": 4242,
+  "runs": [
+    {
+      "stage": "fresh",
+      "mods": 62,
+      "report": {
+        "chunks": 81,
+        "elapsed_seconds": 33.9950372,
+        "error": null,
+        "frames": 2531,
+        "generated": 81,
+        "meshed_sections": 1270,
+        "player": [
+          0.5,
+          64.0,
+          0.5
+        ]
+      },
+      "stopped_groups": [
+        "libjei_horizon.so"
+      ],
+      "unread_worldgen": 28,
+      "invalid_templates": 10,
+      "placed_feature_warning": true
+    },
+    {
+      "stage": "reopen",
+      "mods": 62,
+      "report": {
+        "chunks": 69,
+        "elapsed_seconds": 12.6133717,
+        "error": null,
+        "frames": 446,
+        "generated": 69,
+        "meshed_sections": 545,
+        "player": [
+          0.5,
+          64.0,
+          0.5
+        ]
+      },
+      "stopped_groups": [],
+      "unread_worldgen": 28,
+      "invalid_templates": 10,
+      "placed_feature_warning": true
+    },
+    {
+      "stage": "retry",
+      "mods": 62,
+      "report": {
+        "chunks": 81,
+        "elapsed_seconds": 22.3905002,
+        "error": null,
+        "frames": 1611,
+        "generated": 81,
+        "meshed_sections": 1456,
+        "player": [
+          0.5,
+          64.0,
+          0.5
+        ]
+      },
+      "stopped_groups": [],
+      "unread_worldgen": 28,
+      "invalid_templates": 10,
+      "placed_feature_warning": true
+    },
+    {
+      "stage": "guest",
+      "mods": 62,
+      "report": {
+        "chunks": 81,
+        "elapsed_seconds": 55.8169398,
+        "error": null,
+        "frames": 6419,
+        "generated": 81,
+        "meshed_sections": 1662,
+        "player": [
+          5.5,
+          64.0,
+          1.5
+        ]
+      },
+      "stopped_groups": [],
+      "unread_worldgen": 28,
+      "invalid_templates": 0,
+      "placed_feature_warning": false
+    },
+    {
+      "stage": "plus",
+      "mods": 63,
+      "report": {
+        "chunks": 81,
+        "elapsed_seconds": 36.2129132,
+        "error": null,
+        "frames": 2798,
+        "generated": 81,
+        "meshed_sections": 1515,
+        "player": [
+          0.5,
+          64.0,
+          0.5
+        ]
+      },
+      "stopped_groups": [],
+      "unread_worldgen": 28,
+      "invalid_templates": 0,
+      "placed_feature_warning": false
+    },
+    {
+      "stage": "plus-reopen",
+      "mods": 63,
+      "report": {
+        "chunks": 81,
+        "elapsed_seconds": 56.9176087,
+        "error": null,
+        "frames": 4996,
+        "generated": 269,
+        "meshed_sections": 4791,
+        "player": [
+          6947.5,
+          87.0,
+          -1507.5
+        ]
+      },
+      "stopped_groups": [],
+      "unread_worldgen": 28,
+      "invalid_templates": 0,
+      "placed_feature_warning": false
+    }
+  ],
+  "observations": {
+    "fresh": "JEI hook exceeded its 100 ms budget. Engine reported no error. Dedicated server was starting concurrently.",
+    "retry": "Second new solo world, server stopped. JEI @useful showed three pages. Opened Aquite axe crafting view.",
+    "guest": "One guest joined loopback and repeated the JEI check. Server located a Wild Ruins campsite and a Colombages village.",
+    "plus": "Five downloaded ZIPs and one generated ZIP enabled on both opens. Direct /place feature for Silent Gems ruby and garnet did not resolve.",
+    "plus-reopen": "Spectator visits to Wild Ruins campsite and Towns and Towers village."
+  },
+  "server": {
+    "packages": 50,
+    "players": 1,
+    "wasm": 16,
+    "recipes_unlocked_by_command": [
+      "flesh_to_leather:zombie_flesh_to_leather",
+      "salvage:bow_to_string",
+      "useful_armory:aquiteaxerecipe",
+      "kotost_mage_items:mage_dress"
+    ],
+    "daycounter_ticks_per_day": 24000,
+    "shutdown": "saved players and all three dimensions"
+  },
+  "optional_world": {
+    "local_companion_sha256": "01b69041de38eb2f3b61a6f68f9dfbcb5f6379aef4468425ba7a9a62d714c0aa",
+    "overlay_sha256": "ea7d67db75d54f49c3849e8920289bf6ec984c30830308035a9b489bd9dc6506",
+    "locate_xz": {
+      "wildruins:campsite": [
+        304,
+        -128
+      ],
+      "villages:village_colombages": [
+        352,
+        288
+      ],
+      "explorify:campsite": [
+        0,
+        544
+      ],
+      "nullscape:crystal_peaks": [
+        -736,
+        -768
+      ],
+      "structory:abandoned_chapel": [
+        -1200,
+        1024
+      ],
+      "structory_towers:farmer_outpost": [
+        -1184,
+        768
+      ],
+      "towns_and_towers:village_sunflower_plains": [
+        6944,
+        -1488
+      ]
+    }
+  }
+}

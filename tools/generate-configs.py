@@ -36,6 +36,23 @@ def seed_native(profile):
         seed_missing(profile / "config" / relative, json.dumps(defaults, indent=2) + "\n")
 
 
+def seed_outlands(profile):
+    settings = json.loads((root / "settings.json").read_bytes())
+    overrides = json.loads((root / "atm10.json").read_bytes())["outlands"]
+    for mod, values in overrides.items():
+        filename = settings[mod]["file"]
+        destination = profile / "config" / filename
+        if destination.exists():
+            continue
+        document = json.loads((root / "defaults" / filename).read_bytes())
+        for key, value in values.items():
+            original = document[key]["value"]
+            if type(original) is not type(value):
+                raise ValueError(f"Wrong setting type for {mod}.{key}")
+            document[key]["value"] = value
+        seed_missing(destination, json.dumps(document, indent=2) + "\n")
+
+
 def apply(profile, expanded=False):
     for i,r in json.loads((root/'settings.json').read_bytes()).items():
         if not r['file']:continue
@@ -67,8 +84,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Seed missing Horizon Infinity config files.')
     parser.add_argument('profile', type=Path)
     parser.add_argument('--expanded', action='store_true')
+    parser.add_argument('--outlands', action='store_true', help='Seed missing Outlands client defaults')
     parser.add_argument('--native', action='store_true', help='Seed missing Foundry and Mekanism settings too')
     options = parser.parse_args()
-    apply(options.profile, expanded=options.expanded)
+    if options.outlands:
+        seed_outlands(options.profile)
+    apply(options.profile, expanded=options.expanded or options.outlands)
     if options.native:
         seed_native(options.profile)

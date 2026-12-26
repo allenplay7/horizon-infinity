@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+import argparse
 import json
 import os
 from pathlib import Path
@@ -98,12 +99,18 @@ def check_archive(mod_id, pin, path):
     return EXPAND["inspect"](path, mod_id, reviewed)
 
 
-def render_manifest(pins):
+OUTLANDS_VERSION = "0.1.0-experimental.4"
+
+
+def render_manifest(pins, *, outlands=False):
+    version = OUTLANDS_VERSION if outlands else VERSION
+    label = "Outlands" if outlands else "Frontier"
+    pack_id = "horizon_infinity_" + label.lower()
     header = (ROOT / "pack/horizon-modpack.toml").read_text("utf8").split("[[mods]]", 1)[0]
     header = (
-        header.replace("horizon_infinity_experimental", "horizon_infinity_frontier")
-        .replace("Infinity | Experimental", "Infinity | Frontier")
-        .replace("0.1.0-experimental.1", VERSION)
+        header.replace("horizon_infinity_experimental", pack_id)
+        .replace("Infinity | Experimental", "Infinity | " + label)
+        .replace("0.1.0-experimental.1", version)
     ).rstrip() + "\n"
     manifest = header + "".join(
         f'\n[[mods]]\nid = "{key}"\nversion = "{pin["version"]}"\nsha256 = "{pin["sha256"]}"\n'
@@ -111,7 +118,7 @@ def render_manifest(pins):
     )
     fields = tomllib.loads(manifest)
     if (fields["id"], fields["version"], fields["game"]) != (
-        "horizon_infinity_frontier", VERSION, GAME
+        pack_id, version, GAME
     ) or fields["mods"] != [
         {"id": key, "version": pin["version"], "sha256": pin["sha256"]}
         for key, pin in sorted(pins.items())
@@ -163,10 +170,23 @@ def verify(packages, incoming):
     return EXPAND["verify_side"](existing, changed)
 
 
-def build(output=None, cache=None):
+def add_outlands(frontier_pins, extra):
+    if extra["game"] != GAME or extra["horizon"] != BUILD:
+        raise ValueError("Outlands target differs from Frontier")
+    additions = extra["packages"]
+    if not additions or additions.keys() & frontier_pins.keys():
+        raise ValueError("Outlands must extend Frontier without replacing packages")
+    for mod_id, pin in additions.items():
+        if pin["kind"] not in {"wasm", "data"} or pin["side"] not in {"both", "client", "server"}:
+            raise ValueError(f"{mod_id} has an unsupported package kind or side")
+    return frontier_pins | additions
+
+
+def build(output=None, cache=None, *, outlands=False):
+    version = OUTLANDS_VERSION if outlands else VERSION
     read = BASE["read"]
     cache = cache or Path(os.getenv("INFINITY_CACHE", ROOT / ".cache"))
-    output = output or ROOT / f"dist/horizon-infinity-{VERSION}.hpack"
+    output = output or ROOT / f"dist/horizon-infinity-{version}.hpack"
     frontier = read("pack/frontier.json")
     original = read("pack/pack.lock.json")
     expansion = read("pack/expansion.lock.json")["mods"]
@@ -181,6 +201,10 @@ def build(output=None, cache=None):
         raise ValueError("Frontier must preserve all E2 pins except the Papillon Combat upgrade")
     check_content_scope(frontier, baseline, read("database/content-catalog.json")["packages"])
     pins = baseline | incoming
+    if outlands:
+        extra = read("pack/outlands.json")
+        pins = add_outlands(pins, extra)
+        incoming = incoming | extra["packages"]
     for mod_id, pin in pins.items():
         check_registry(mod_id, pin, registry[mod_id])
         if "file" in pin and pin["file"] != EXPAND["download_name"](pin["url"]):
@@ -220,7 +244,7 @@ def build(output=None, cache=None):
         with ZipFile(temporary, "w") as archive:
             entry = ZipInfo("horizon-modpack.toml")
             entry.create_system = 0
-            archive.writestr(entry, render_manifest(pins))
+            archive.writestr(entry, render_manifest(pins, outlands=outlands))
         digest = BASE["digest"](temporary.read_bytes())
         checksum = temporary.with_suffix(".hpack.sha256")
         checksum.write_bytes(f"{digest}  {output.name}\n".encode())
@@ -233,4 +257,6 @@ def build(output=None, cache=None):
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--outlands", action="store_true", help="Build Experimental 4")
+    build(outlands=parser.parse_args().outlands)

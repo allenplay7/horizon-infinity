@@ -1,5 +1,8 @@
 """Render a compact inventory from the reviewed package metadata."""
 import json
+from public_release import select
+
+public = select()["pins"]
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +20,8 @@ for key, row in catalog["packages"].items():
             "regions_unexplored":"Use the desert overlay below. The port lacks natural biome placement.",
             "towns_and_towers_horizon":"The wrapper needs a Java archive. Use the standalone world pack instead."
         }.get(key, row["blockers"][0].replace("|", "/"))
+    if key in public and public[key]["sha256"] == row["sha256"]:
+        note = "**Included**. " + note
     url = "https://github.com/horizon-rust/horizon-mods/blob/main/mods/" + key + ".toml"
     sections[group].append(f"| [{row['name']}]({url}) | {row['version']} | {row['game']} | {note} |")
 
@@ -24,6 +29,7 @@ lines = [
     "# Data packs and content", "",
     "**Experimental group test.** [Public download contents](ports/included.md) · [Settings compared to ATM10](atm-settings.md) · [Test instructions](#test-together)", "",
     "The scan found 51 data-only projects across 217 checked releases. The tables show the first compatibility check. Actual placement, recipes and progression need testing in the game. An older game label means the publisher did not target this exact version.", "",
+    "Rows marked **Included** match the public registry edition by hash. [Outlands results and exclusions](outlands.md) · [Install five world packs](setup.md#add-world-packs)", "",
     "## World packs", "",
     "These five ATM10 projects publish ordinary Minecraft data packs. They belong in a new world’s datapacks folder. The files stay with their publishers. The installer verifies both SHA-256 and SHA-512.", "",
     "| Pack | Version | Check against 26.4.1 |", "| --- | --- | --- |"

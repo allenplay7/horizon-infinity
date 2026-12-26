@@ -6,7 +6,7 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 ## Combined multiplayer trial
 
-[Workshop setup and results](combined.md) cover a separate Windows native build. The WASM viewer times out on this group. The native viewer passed recipe search and crafting transfer after an initial delay. Some item textures still fail to load. Lootr’s custom triggers are unavailable. The ComputerCraft port has no full ROM. The seven additional Workshop ports need more survival and long-session testing.
+[Workshop setup and results](combined.md) cover a separate Windows native build. The WASM viewer times out on this group. The native viewer passed recipe search and crafting transfer after an initial delay. An [optional local fix](../integrations/textures/README.md) converts seven ElevatorID textures for ChunkMap. Its effect in game is unverified. Six dedicated atlas warnings remain. Lootr’s custom triggers are unavailable. The ComputerCraft port has no full ROM. The seven additional Workshop ports need more survival and long-session testing.
 
 ## Public pack
 
@@ -14,6 +14,7 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 | --- | --- |
 | Limited upgrade testing | One [additive test](trial-results.md#adding-mods-to-an-existing-world) passed on the same nightly. No certified upgrade path. Keep the original world and backups with their profile. |
 | Incomplete survival route | A [Survival run](survival-tech.md#from-an-empty-inventory) reached an Iron Furnace and automatic hopper extraction with resource searches. End-to-end power generation and digital storage still need a command-free run. |
+| Experimental 4 coverage | [Outlands](outlands.md) has a confirmed intermittent 100 ms JEI timeout. Restart if the recipe list disappears. One Windows guest joined a local server. The optional world pack installer has solo coverage only. |
 | Experimental 3 coverage | The 43-mod Windows solo profile opened and reopened one disposable world. Startup checks leave survival progression, recipe behavior, performance under load and E3 multiplayer unverified. [Frontier results](frontier.md) |
 | Silent’s Gems ores | The E3 smoke runs reported 28 unread worldgen inputs and 11 unavailable placed features. Availability of its ores in survival remains unverified. |
 | Repurposed Structures mineshafts | Horizon skipped ten mineshaft start pools with out-of-range placement weights. The smoke test did not check other variants. |

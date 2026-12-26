@@ -4,6 +4,8 @@
 
 The scan found 51 data-only projects across 217 checked releases. The tables show the first compatibility check. Actual placement, recipes and progression need testing in the game. An older game label means the publisher did not target this exact version.
 
+Rows marked **Included** match the public registry edition by hash. [Outlands results and exclusions](outlands.md) · [Install five world packs](setup.md#add-world-packs)
+
 ## World packs
 
 These five ATM10 projects publish ordinary Minecraft data packs. They belong in a new world’s datapacks folder. The files stay with their publishers. The installer verifies both SHA-256 and SHA-512.
@@ -22,52 +24,52 @@ Nullscape changes the End. Three Stardust packs share a map icon metadata file, 
 
 | Project | Version | Game | Notes |
 | --- | --- | --- | --- |
-| [Additional Lights](https://github.com/horizon-rust/horizon-mods/blob/main/mods/additional_lights.toml) | 3.1.5 | 26.3 | Both sides |
-| [YUNG's Better Desert Temples](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterdeserttemples.toml) | 0.2.4 | 26.3 | Both sides |
+| [Additional Lights](https://github.com/horizon-rust/horizon-mods/blob/main/mods/additional_lights.toml) | 3.1.5 | 26.3 | **Included**. Both sides |
+| [YUNG's Better Desert Temples](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterdeserttemples.toml) | 0.2.4 | 26.3 | **Included**. Both sides |
 | [YUNG's Better End Island](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterendisland.toml) | 0.2.2 | 26.3 | Both sides |
-| [YUNG's Better Nether Fortresses](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterfortresses.toml) | 0.2.4 | 26.3 | Both sides |
-| [YUNG's Better Jungle Temples](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterjungletemples.toml) | 0.2.0 | 26.3 | Both sides |
-| [YUNG's Better Ocean Monuments](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betteroceanmonuments.toml) | 0.2.2 | 26.3 | Both sides |
-| [YUNG's Better Strongholds](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterstrongholds.toml) | 0.2.6 | 26.4.1 | Both sides |
-| [YUNG's Better Witch Huts](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterwitchhuts.toml) | 0.2.0 | 26.3 | Both sides |
+| [YUNG's Better Nether Fortresses](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterfortresses.toml) | 0.2.4 | 26.3 | **Included**. Both sides |
+| [YUNG's Better Jungle Temples](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterjungletemples.toml) | 0.2.0 | 26.3 | **Included**. Both sides |
+| [YUNG's Better Ocean Monuments](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betteroceanmonuments.toml) | 0.2.2 | 26.3 | **Included**. Both sides |
+| [YUNG's Better Strongholds](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterstrongholds.toml) | 0.2.6 | 26.4.1 | **Included**. Both sides |
+| [YUNG's Better Witch Huts](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterwitchhuts.toml) | 0.2.0 | 26.3 | **Included**. Both sides |
 | [Crate Delight](https://github.com/horizon-rust/horizon-mods/blob/main/mods/cratedelight.toml) | 26.7.1-horizon.3 | 26.3 | Both sides |
-| [Crystalix](https://github.com/horizon-rust/horizon-mods/blob/main/mods/crystalix.toml) | 0.2.3 | 26.3 | Both sides |
+| [Crystalix](https://github.com/horizon-rust/horizon-mods/blob/main/mods/crystalix.toml) | 0.2.3 | 26.3 | **Included**. Both sides |
 | [End's Delight](https://github.com/horizon-rust/horizon-mods/blob/main/mods/ends_delight.toml) | 2.5-horizon.5 | 26.4.1 | Both sides |
-| [Factory Blocks](https://github.com/horizon-rust/horizon-mods/blob/main/mods/factory_blocks.toml) | 1.4.2 | 26.3 | Both sides |
-| [Macaw's Doors](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mcwdoors.toml) | 0.1.0 | 26.3 | Both sides |
-| [Macaw's Fences and Walls](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mcwfences.toml) | 1.0.1 | 26.3 | Both sides |
-| [Macaw's Paths and Pavings](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mcwpaths.toml) | 0.1.0 | 26.3 | Both sides |
-| [Macaw's Trapdoors](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mcwtrpdoors.toml) | 1.1.5 | 26.3 | Both sides |
-| [MoStructures](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mostructures.toml) | 0.1.1 | 26.3 | Both sides |
-| [MVS - Moog's Voyager Structures](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mvs.toml) | 0.1.0 | 26.3 | Both sides |
+| [Factory Blocks](https://github.com/horizon-rust/horizon-mods/blob/main/mods/factory_blocks.toml) | 1.4.2 | 26.3 | **Included**. Both sides |
+| [Macaw's Doors](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mcwdoors.toml) | 0.1.0 | 26.3 | **Included**. Both sides |
+| [Macaw's Fences and Walls](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mcwfences.toml) | 1.0.1 | 26.3 | **Included**. Both sides |
+| [Macaw's Paths and Pavings](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mcwpaths.toml) | 0.1.0 | 26.3 | **Included**. Both sides |
+| [Macaw's Trapdoors](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mcwtrpdoors.toml) | 1.1.5 | 26.3 | **Included**. Both sides |
+| [MoStructures](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mostructures.toml) | 0.1.1 | 26.3 | **Included**. Both sides |
+| [MVS - Moog's Voyager Structures](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mvs.toml) | 0.1.0 | 26.3 | **Included**. Both sides |
 | [Nether's Delight Refabricated](https://github.com/horizon-rust/horizon-mods/blob/main/mods/nethersdelight.toml) | 4.1.1-horizon.5 | 26.4.1 | Both sides |
 | [Ocean's Delight](https://github.com/horizon-rust/horizon-mods/blob/main/mods/oceansdelight.toml) | 1.0.2-horizon.4 | 26.4.1 | Both sides |
-| [Repurposed Structures](https://github.com/horizon-rust/horizon-mods/blob/main/mods/repurposed_structures.toml) | 0.1.11 | 26.3 | Both sides |
-| [Silent's Gems](https://github.com/horizon-rust/horizon-mods/blob/main/mods/silentgems.toml) | 5.2.0 | 26.3 | Both sides |
-| [Simply Light](https://github.com/horizon-rust/horizon-mods/blob/main/mods/simplylight.toml) | 0.2.3 | 26.3 | Both sides |
-| [Underground Villages Mod](https://github.com/horizon-rust/horizon-mods/blob/main/mods/underground_villages.toml) | 0.1.2 | 26.3 | Both sides |
-| [Vast Compressed](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastcompressed.toml) | 0.1.1 | 26.3 | Both sides |
-| [Vast Ores](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastores.toml) | 0.4.1 | 26.3 | Both sides |
-| [Vast Unify](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastunify.toml) | 0.1.0 | 26.3 | Both sides |
-| [Xtones Reworked](https://github.com/horizon-rust/horizon-mods/blob/main/mods/xtonesreworked.toml) | 1.1.1-1.21.1 | 26.3 | Both sides |
+| [Repurposed Structures](https://github.com/horizon-rust/horizon-mods/blob/main/mods/repurposed_structures.toml) | 0.1.11 | 26.3 | **Included**. Both sides |
+| [Silent's Gems](https://github.com/horizon-rust/horizon-mods/blob/main/mods/silentgems.toml) | 5.2.0 | 26.3 | **Included**. Both sides |
+| [Simply Light](https://github.com/horizon-rust/horizon-mods/blob/main/mods/simplylight.toml) | 0.2.3 | 26.3 | **Included**. Both sides |
+| [Underground Villages Mod](https://github.com/horizon-rust/horizon-mods/blob/main/mods/underground_villages.toml) | 0.1.2 | 26.3 | **Included**. Both sides |
+| [Vast Compressed](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastcompressed.toml) | 0.1.1 | 26.3 | **Included**. Both sides |
+| [Vast Ores](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastores.toml) | 0.4.1 | 26.3 | **Included**. Both sides |
+| [Vast Unify](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastunify.toml) | 0.1.0 | 26.3 | **Included**. Both sides |
+| [Xtones Reworked](https://github.com/horizon-rust/horizon-mods/blob/main/mods/xtonesreworked.toml) | 1.1.1-1.21.1 | 26.3 | **Included**. Both sides |
 
 ## Other content (13)
 
 | Project | Version | Game | Notes |
 | --- | --- | --- | --- |
-| [Day Counter](https://github.com/horizon-rust/horizon-mods/blob/main/mods/day_counter.toml) | 1.0.0 | 26.3 | Both sides |
-| [Flesh to Leather](https://github.com/horizon-rust/horizon-mods/blob/main/mods/flesh_to_leather.toml) | 1.0.0 | 26.3 | Both sides |
-| [Karak Tea](https://github.com/horizon-rust/horizon-mods/blob/main/mods/karak_house.toml) | 0.2.0 | 26.3 | Both sides |
-| [Kotost Gems](https://github.com/horizon-rust/horizon-mods/blob/main/mods/kotost_gems.toml) | 0.2.0 | 26.3 | Both sides |
-| [Kotost Mage Items](https://github.com/horizon-rust/horizon-mods/blob/main/mods/kotost_mage_items.toml) | 0.6.2 | 26.3 | Both sides |
+| [Day Counter](https://github.com/horizon-rust/horizon-mods/blob/main/mods/day_counter.toml) | 1.0.0 | 26.3 | **Included**. Both sides |
+| [Flesh to Leather](https://github.com/horizon-rust/horizon-mods/blob/main/mods/flesh_to_leather.toml) | 1.0.0 | 26.3 | **Included**. Both sides |
+| [Karak Tea](https://github.com/horizon-rust/horizon-mods/blob/main/mods/karak_house.toml) | 0.2.0 | 26.3 | **Included**. Both sides |
+| [Kotost Gems](https://github.com/horizon-rust/horizon-mods/blob/main/mods/kotost_gems.toml) | 0.2.0 | 26.3 | **Included**. Both sides |
+| [Kotost Mage Items](https://github.com/horizon-rust/horizon-mods/blob/main/mods/kotost_mage_items.toml) | 0.6.2 | 26.3 | **Included**. Both sides |
 | [Nether Star Crafting](https://github.com/horizon-rust/horizon-mods/blob/main/mods/netherstarrecipe.toml) | 1.0.0 | 26.3 | Both sides |
-| [Salvage](https://github.com/horizon-rust/horizon-mods/blob/main/mods/salvage.toml) | 1.2.0 | 26.3 | Both sides |
-| [Silk touch spawners](https://github.com/horizon-rust/horizon-mods/blob/main/mods/silk_spawners.toml) | 1.3.0 | 26.3 | Both sides |
+| [Salvage](https://github.com/horizon-rust/horizon-mods/blob/main/mods/salvage.toml) | 1.2.0 | 26.3 | **Included**. Both sides |
+| [Silk touch spawners](https://github.com/horizon-rust/horizon-mods/blob/main/mods/silk_spawners.toml) | 1.3.0 | 26.3 | **Included**. Both sides |
 | [Wearable lanterns](https://github.com/horizon-rust/horizon-mods/blob/main/mods/trinketlantern.toml) | 1.0.1-horizon.3 | 26.4.1 | Both sides |
-| [useful armory](https://github.com/horizon-rust/horizon-mods/blob/main/mods/useful_armory.toml) | 0.1.6 | 26.3 | Both sides |
-| [Vast Depths](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastdepths.toml) | 0.4.2 | 26.3 | Both sides |
-| [More Villages](https://github.com/horizon-rust/horizon-mods/blob/main/mods/villages.toml) | 1.0.0 | 26.3 | Both sides |
-| [Wild Ruins](https://github.com/horizon-rust/horizon-mods/blob/main/mods/wildruins.toml) | 1.0.0 | 26.3 | Both sides |
+| [useful armory](https://github.com/horizon-rust/horizon-mods/blob/main/mods/useful_armory.toml) | 0.1.6 | 26.3 | **Included**. Both sides |
+| [Vast Depths](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastdepths.toml) | 0.4.2 | 26.3 | **Included**. Both sides |
+| [More Villages](https://github.com/horizon-rust/horizon-mods/blob/main/mods/villages.toml) | 1.0.0 | 26.3 | **Included**. Both sides |
+| [Wild Ruins](https://github.com/horizon-rust/horizon-mods/blob/main/mods/wildruins.toml) | 1.0.0 | 26.3 | **Included**. Both sides |
 
 ## Needs integration (10)
 

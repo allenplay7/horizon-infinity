@@ -7,7 +7,7 @@ Inventory from the [ATM10 8.8 manifest](<https://www.curseforge.com/minecraft/mo
 - **163 candidate matches**. These need gameplay tests.
 - **16 alternative-only matches**. These projects still lack a tracked direct port.
 
-Candidate links show the declared game target. Registry edition pins are in Experimental 3 · Frontier. Native previews require the separate opt-in profile and a matching Horizon build. Other listings are unverified in this pack.
+Candidate links show the declared game target. Registry edition pins are in Experimental 4 · Outlands. Native previews require the separate opt-in profile and a matching Horizon build. Other listings are unverified in this pack.
 
 ## Partially tested
 
@@ -82,7 +82,7 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 | [Charging Gadgets](<https://www.curseforge.com/minecraft/mc-mods/charging-gadgets>) | [charginggadgets 0.2.15](<https://github.com/horizon-rust/horizon-mods/releases/tag/charginggadgets-0.2.15>) (26.3) |
 | [Chisel Reborn \[Forge/Fabric/NeoForge\]](<https://www.curseforge.com/minecraft/mc-mods/chisel-reborn>) | [chisel 0.2.74](<https://github.com/horizon-rust/horizon-mods/releases/tag/chisel-0.2.74>) (26.4.1) |
 | [Cloud Glass](<https://www.curseforge.com/minecraft/mc-mods/cloud-glass>) | [cloudglass 0.2.6](<https://github.com/horizon-rust/horizon-mods/releases/tag/cloudglass-0.2.6>) (26.4.1) |
-| [Clumps](<https://www.curseforge.com/minecraft/mc-mods/clumps>) | [clumps 26.3.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/clumps-26.3.2>) (26.3) |
+| [Clumps](<https://www.curseforge.com/minecraft/mc-mods/clumps>) | [clumps 26.3.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/clumps-26.3.2>) (26.3, registry edition pin) |
 | [Comforts](<https://www.curseforge.com/minecraft/mc-mods/comforts>) | [comforts 0.2.15](<https://github.com/horizon-rust/horizon-mods/releases/tag/comforts-0.2.15>) (26.4.1) |
 | [Compact Machines](<https://www.curseforge.com/minecraft/mc-mods/compact-machines>) | [compactmachines 0.2.34](<https://github.com/horizon-rust/horizon-mods/releases/tag/compactmachines-0.2.34>) (26.4.1) |
 | [Construction Sticks](<https://www.curseforge.com/minecraft/mc-mods/construction-sticks>) | [constructionstick 0.2.34](<https://github.com/horizon-rust/horizon-mods/releases/tag/constructionstick-0.2.34>) (26.4.1) |
@@ -326,24 +326,42 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 | [YUNG's Better Witch Huts (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-witch-huts-neoforge>) | [betterwitchhuts 0.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterwitchhuts-0.2.0>) (26.3, registry edition pin) |
 | [YUNG's Extras (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-extras-neoforge>) | [yungsextras 0.2.10](<https://github.com/horizon-rust/horizon-mods/releases/tag/yungsextras-0.2.10>) (26.3) |
 
-## Other packages in the Infinity profiles (17)
+## Other packages in the Infinity profiles (35)
 
 These package pins have no ATM10 project match in the current snapshot.
 
 - [autopickup 1.4.21](<https://github.com/horizon-rust/horizon-mods/releases/tag/autopickup-1.4.21>) (26.4.1, registry edition pin)
 - [betterpingdisplay 1.0.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterpingdisplay-1.0.2>) (26.4.1, registry edition pin)
+- [blockmeter 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/blockmeter-0.1.0>) (26.3, registry edition pin)
 - [boatiview 1.0.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/boatiview-1.0.3>) (26.4.1, registry edition pin)
+- [clickthrough 0.3.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/clickthrough-0.3.1>) (26.3, registry edition pin)
+- [day\_counter 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/day_counter-1.0.0>) (26.3, registry edition pin)
+- [durabilityviewer 1.13.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/durabilityviewer-1.13.1>) (26.3, registry edition pin)
 - [easymagic 0.4.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/easymagic-0.4.3>) (26.4.1, native trial)
+- [flesh\_to\_leather 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/flesh_to_leather-1.0.0>) (26.3, registry edition pin)
 - [grindenchantments 0.4.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/grindenchantments-0.4.2>) (26.4.1, native trial)
 - [infinity\_nexus\_core 1.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_core-1.0.1>) (26.4.1, registry edition pin)
 - [infinity\_nexus\_miner 1.0.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_miner-1.0.2>) (26.4.1, registry edition pin)
 - [inventory\_hud\_next 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/inventory_hud_next-1.0.0>) (26.4.1, registry edition pin)
+- [item\_scroller 0.5.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/item_scroller-0.5.1>) (26.3, registry edition pin)
+- [karak\_house 0.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/karak_house-0.2.0>) (26.3, registry edition pin)
+- [kotost\_gems 0.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/kotost_gems-0.2.0>) (26.3, registry edition pin)
+- [kotost\_mage\_items 0.6.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/kotost_mage_items-0.6.2>) (26.3, registry edition pin)
+- [librarian\_filter 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/librarian_filter-0.1.0>) (26.3, registry edition pin)
+- [nismos\_better\_double\_doors 1.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/nismos_better_double_doors-1.0.1>) (26.3, registry edition pin)
 - [papillon\_combat 1.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_combat-1.1.0>) (26.4.1, registry edition pin)
 - [right\_click\_crops 2.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/right_click_crops-2.0.1>) (26.3, registry edition pin)
+- [salvage 1.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/salvage-1.2.0>) (26.3, registry edition pin)
 - [shulkerboxtooltip\_hzn 1.0.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/shulkerboxtooltip_hzn-1.0.3>) (26.4.1, registry edition pin)
+- [silk\_spawners 1.3.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/silk_spawners-1.3.0>) (26.3, registry edition pin)
 - [snaplook 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/snaplook-0.1.1>) (26.4.1, registry edition pin)
 - [things 0.4.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/things-0.4.3>) (26.4.1, native trial)
 - [totemcounter 1.1.8](<https://github.com/horizon-rust/horizon-mods/releases/tag/totemcounter-1.1.8>) (26.4.1, registry edition pin)
 - [trinkets 0.4.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/trinkets-0.4.4>) (26.4.1, native trial)
 - [universalbonemeal 0.4.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/universalbonemeal-0.4.2>) (26.4.1, native trial)
+- [useful\_armory 0.1.6](<https://github.com/horizon-rust/horizon-mods/releases/tag/useful_armory-0.1.6>) (26.3, registry edition pin)
+- [vastdepths 0.4.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/vastdepths-0.4.2>) (26.3, registry edition pin)
+- [villages 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/villages-1.0.0>) (26.3, registry edition pin)
+- [wildruins 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/wildruins-1.0.0>) (26.3, registry edition pin)
 - [yungsbridges 0.4.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/yungsbridges-0.4.2>) (26.4.1, native trial)
+- [zoom 3.0.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/zoom-3.0.5>) (26.3, registry edition pin)

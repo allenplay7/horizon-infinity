@@ -8,24 +8,32 @@ base=Path(tempfile.mkdtemp(prefix="infinity-",dir=os.environ.get("INFINITY_TEST_
 print(base,flush=True)
 folder=base/'horizon-mods'
 folder.mkdir()
-lock=build['read']('pack/pack.lock.json')
-expanded='--expanded' in sys.argv[2:]
-archive=root/'dist'/('horizon-infinity-0.1.0-experimental.2.hpack' if expanded else 'horizon-infinity-0.1.0-experimental.1.hpack')
-wasm=len(lock)
-if expanded:
-    extra=build['read']('pack/expansion.lock.json')['mods']
-    lock.update(extra)
-    wasm+=sum(item['kind']=='wasm' for item in extra.values())
+outlands='--outlands' in sys.argv[2:]
+expanded='--expanded' in sys.argv[2:] or outlands
+if outlands:
+    lock=runpy.run_path(str(root/'tools/build-frontier.py'))['build'](outlands=True)
+else:
+    lock=build['read']('pack/pack.lock.json')
+    if expanded:
+        lock.update(build['read']('pack/expansion.lock.json')['mods'])
+version=4 if outlands else 2 if expanded else 1
+archive=root/'dist'/f'horizon-infinity-0.1.0-experimental.{version}.hpack'
+wasm=sum(item.get('kind','wasm')=='wasm' for item in lock.values())
 with zipfile.ZipFile(archive) as z:
     pins=tomllib.loads(z.read('horizon-modpack.toml').decode())['mods']
     assert len(pins)==len(lock)
 for v in pins:
     f=lock[v['id']]
     assert v['sha256']==f['sha256'] and v['version']==f['version']
-    build['inspect']((v['id'],f))
-    shutil.copy(Path(os.getenv('INFINITY_CACHE',root/'.cache'))/f['url'].split('/')[-1],folder)
+    if not outlands:
+        build['inspect']((v['id'],f))
+    src=Path(os.getenv('INFINITY_CACHE',root/'.cache'))/f['url'].split('/')[-1]
+    try:
+        (folder/src.name).hardlink_to(src)
+    except OSError:
+        shutil.copy(src,folder)
 (base/'horizon-mods.txt').write_text(''.join('mod.'+i+':true\n' for i in lock))
-subprocess.run([sys.executable,str(root/'tools/generate-configs.py'),str(base)]+(['--expanded'] if expanded else []),check=True)
+subprocess.run([sys.executable,str(root/'tools/generate-configs.py'),str(base)]+(['--outlands'] if outlands else ['--expanded'] if expanded else []),check=True)
 evidence=[]
 for stage in ['fresh','reopen']:
     with (base/(stage+'.log')).open('wb') as log:
@@ -36,6 +44,8 @@ for stage in ['fresh','reopen']:
     assert (base/'saves/InfinityLab/level.dat').is_file()
     log=(base/(stage+'.log')).read_text('utf8',errors='replace')
     assert f'wasm mods loaded ({wasm})' in log and 'map client joined' in log
+    failures=[line for line in log.splitlines() if 'stopped its group' in line or 'wasm trap:' in line]
+    if failures:raise RuntimeError(f'{stage} runtime failure: {failures[0]}')
     evidence.append(dict(stage=stage,mods=len(lock),report=report))
     print(evidence[-1],flush=True)
 (base/'results.json').write_text(json.dumps(dict(sha256=build['digest'](archive.read_bytes()),build=game.name,runs=evidence),indent=2))

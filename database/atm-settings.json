@@ -1,5 +1,5 @@
 {
-  "coverage": 90,
+  "coverage": 110,
   "desert_pyramid_evidence": {
     "observations": {
       "explorify": {
@@ -575,6 +575,15 @@
         "harvest": "0.2.38"
       }
     },
+    "blockmeter": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "0.1.0"
+      }
+    },
     "boatiview": {
       "atm_project_slugs": [],
       "atm_values": {},
@@ -608,6 +617,26 @@
       "status": "no-pack-override-observed",
       "versions": {
         "base": "0.3.0"
+      }
+    },
+    "clickthrough": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "0.3.1"
+      }
+    },
+    "clumps": {
+      "atm_project_slugs": [
+        "clumps"
+      ],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-pack-override-observed",
+      "versions": {
+        "outlands": "26.3.2"
       }
     },
     "computercraft": {
@@ -661,6 +690,15 @@
         "frontier": "0.2.3"
       }
     },
+    "day_counter": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "1.0.0"
+      }
+    },
     "dimstorage": {
       "atm_project_slugs": [
         "dimstorage"
@@ -671,6 +709,15 @@
       "status": "no-pack-override-observed",
       "versions": {
         "harvest": "0.2.37"
+      }
+    },
+    "durabilityviewer": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "1.13.1"
       }
     },
     "easymagic": {
@@ -718,9 +765,10 @@
         }
       },
       "horizon_config_catalogs": [
-        "configs/settings.json"
+        "configs/settings.json",
+        "configs/atm10.json"
       ],
-      "note": "ATM's two display settings are recorded. No equivalent configurable fields were verified for this Horizon pin.",
+      "note": "The pinned port reads only_on_books with the same enchanted-book filter as ATM. The Outlands client seed applies true to missing files. Java keybind controls are absent, and the enchanting-table tooltip hook is unavailable.",
       "status": "selected-values-compared",
       "versions": {
         "base": "1.0.5"
@@ -776,6 +824,15 @@
       "status": "no-pack-override-observed",
       "versions": {
         "harvest": "0.5.6"
+      }
+    },
+    "flesh_to_leather": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "1.0.0"
       }
     },
     "functionalstorage": {
@@ -968,6 +1025,15 @@
         "workshop-addon": "0.1.0"
       }
     },
+    "infinity_workshop_capstone": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "original-pack-content",
+      "versions": {
+        "capstone-addon": "0.1.0"
+      }
+    },
     "integrateddynamics": {
       "atm_project_slugs": [
         "integrated-dynamics"
@@ -1074,12 +1140,22 @@
         }
       },
       "horizon_config_catalogs": [
-        "configs/trial-settings.json"
+        "configs/trial-settings.json",
+        "configs/atm10.json"
       ],
       "note": "Speed and energy fields are readable in the port. The same true lightupdates value suppresses active light on both implementations. Horizon emits an XP-cap option but the pinned source does not read it.",
       "status": "selected-values-compared",
       "versions": {
         "native": "0.3.5-dev.17"
+      }
+    },
+    "item_scroller": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "0.5.1"
       }
     },
     "jei_horizon": {
@@ -1112,6 +1188,42 @@
       "status": "override-present-without-verified-mapping",
       "versions": {
         "foundry-jei": "0.10.12+foundry.17"
+      }
+    },
+    "karak_house": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "0.2.0"
+      }
+    },
+    "kotost_gems": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "0.2.0"
+      }
+    },
+    "kotost_mage_items": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "0.6.2"
+      }
+    },
+    "librarian_filter": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "0.1.0"
       }
     },
     "lootr": {
@@ -1381,7 +1493,8 @@
         "tank_capacity_mb": 24000
       },
       "horizon_config_catalogs": [
-        "configs/trial-settings.json"
+        "configs/trial-settings.json",
+        "configs/atm10.json"
       ],
       "note": "The heat-generator fields are exposed by the native settings reader. Broader machine, tier and ore tuning has no verified config surface. Horizon ore placement is provided by Infinity Materials.",
       "status": "selected-values-compared",
@@ -1492,6 +1605,15 @@
       "status": "no-mapped-atm-project",
       "versions": {
         "harvest": "4.1.1-horizon.5"
+      }
+    },
+    "nismos_better_double_doors": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "1.0.1"
       }
     },
     "occultism_horizon": {
@@ -1668,6 +1790,15 @@
         "frontier": "2.0.1"
       }
     },
+    "salvage": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "1.2.0"
+      }
+    },
     "shulkerboxtooltip_hzn": {
       "atm_project_slugs": [],
       "atm_values": {},
@@ -1688,6 +1819,15 @@
       "status": "no-pack-override-observed",
       "versions": {
         "frontier": "5.2.0"
+      }
+    },
+    "silk_spawners": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "1.3.0"
       }
     },
     "simplylight": {
@@ -1799,6 +1939,15 @@
         "next": "0.4.2"
       }
     },
+    "useful_armory": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "0.1.6"
+      }
+    },
     "vastcompressed": {
       "atm_project_slugs": [
         "allthecompressed"
@@ -1808,6 +1957,15 @@
       "status": "no-pack-override-observed",
       "versions": {
         "frontier": "0.1.1"
+      }
+    },
+    "vastdepths": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "0.4.2"
       }
     },
     "vastores": {
@@ -1830,6 +1988,24 @@
       "status": "no-pack-override-observed",
       "versions": {
         "frontier": "0.1.0"
+      }
+    },
+    "villages": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "1.0.0"
+      }
+    },
+    "wildruins": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "1.0.0"
       }
     },
     "xnet": {
@@ -1864,6 +2040,15 @@
       "versions": {
         "next": "0.4.2"
       }
+    },
+    "zoom": {
+      "atm_project_slugs": [],
+      "atm_values": {},
+      "horizon_config_catalogs": [],
+      "status": "no-mapped-atm-project",
+      "versions": {
+        "outlands": "3.0.5"
+      }
     }
   },
   "source": {
@@ -1877,6 +2062,15 @@
     "sha256": "3127cb3e9341358438dd8702f3a5487fe99a4194789484d3a43c35949e8483e9"
   },
   "supported_mappings": [
+    {
+      "atm_file": "overrides/config/enchdesc.json",
+      "atm_key": "only_on_books.value",
+      "classification": "adopt-for-new-outlands-profiles",
+      "horizon_file": "ench_desc.json",
+      "horizon_key": "only_on_books.value",
+      "mod": "ench_desc",
+      "value": true
+    },
     {
       "atm_file": "overrides/config/ae2-common.toml",
       "atm_key": "general.channels",

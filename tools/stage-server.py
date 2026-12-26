@@ -3,9 +3,11 @@ import runpy,sys,shutil,os,json,tempfile
 from pathlib import Path
 tools=Path(__file__).resolve().parent
 b=runpy.run_path(str(tools/'build-pack.py'))
-frontier='--frontier' in sys.argv[2:]
+outlands='--outlands' in sys.argv[2:]
+frontier='--frontier' in sys.argv[2:] or outlands
+if '--world-packs' in sys.argv[2:] and not outlands:raise ValueError('--world-packs requires --outlands')
 expanded='--expanded' in sys.argv[2:] or frontier
-if frontier:all_pins=runpy.run_path(str(tools/'build-frontier.py'))['build']()
+if frontier:all_pins=runpy.run_path(str(tools/'build-frontier.py'))['build'](outlands=outlands)
 elif expanded:runpy.run_path(str(tools/'build-expanded.py'))['build']()
 else:b['build']()
 out=Path(sys.argv[1])
@@ -18,6 +20,7 @@ if expanded:
     server.update({i:p for i,p in b['read']('pack/expansion.lock.json')['mods'].items() if p['side']!='client'})
 if frontier:
     sides=b['read']('database/dependencies.json') | b['read']('pack/expansion.lock.json')['mods'] | b['read']('pack/frontier.json')['packages']
+    if outlands:sides.update(b['read']('pack/outlands.json')['packages'])
     server={i:p for i,p in all_pins.items() if sides[i]['side']!='client'}
 cache=Path(os.getenv('INFINITY_CACHE',tools.parent/'.cache'))
 for i,v in server.items():
@@ -35,4 +38,5 @@ with tempfile.TemporaryDirectory() as t:
             shutil.copy(Path(t)/'config'/r['file'],dest)
 if expanded:
     runpy.run_path(str(tools/'generate-configs.py'))['seed_expansion'](out)
+if '--world-packs' in sys.argv[2:]:runpy.run_path(str(tools/'outlands-world.py'))['prepare'](out,cache,server=True)
 print(len(server),'server packages staged')

@@ -1,0 +1,420 @@
+{
+  "api": "0.2",
+  "experimental_only": true,
+  "game": "26.4.1",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "packages": {
+    "blockmeter": {
+      "api": "0.2",
+      "file": "blockmeter-0.1.0.hmod",
+      "game": "26.3",
+      "kind": "wasm",
+      "license": "MIT",
+      "published": "2026-12-24",
+      "sdk": "c666da0ce8ba97d5542e9d321d40f9df10455e29",
+      "sha256": "336a7717c62462493da3954e5dcb99bbcf5ed972bb172cdd094d68c1414e9e7b",
+      "side": "client",
+      "size": 3821401,
+      "source": "https://github.com/BlackD14/blockmeter_horizon",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/blockmeter-0.1.0/blockmeter-0.1.0.hmod",
+      "uses_sha256": "1f7dfe7f1e4a1ccb9dc506681aabca9d1805db85715642fcf60c35c87185a97d",
+      "version": "0.1.0",
+      "wasm_sha512": "56adece115e40871d8cbadde29788c8e552067f8fb9d234e4699a0cdf018b08bca4fe46d2bfaabc307121f1a29466aad0ffb43695095889525e1fcfdd04a02ae"
+    },
+    "clickthrough": {
+      "api": "0.2",
+      "file": "clickthrough-0.3.1.hmod",
+      "game": "26.3",
+      "kind": "wasm",
+      "license": "MIT",
+      "published": "2026-11-23",
+      "sdk": "f1bb66f353cf67f2aa4665293fc75c8d91186fc7",
+      "sha256": "f5c54cd4aeb5e41de7812b78b045857d51ce4317c73e0818ac290ce9fdbb4173",
+      "side": "both",
+      "size": 2916996,
+      "source": "https://github.com/RaggedyBlueBox/horizon-clickthrough",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/clickthrough-0.3.1/clickthrough-0.3.1.hmod",
+      "uses_sha256": "352e0de44bfaf1120eac509dff938ed74b9751149eb15d9faaf5af4795d6857c",
+      "version": "0.3.1",
+      "wasm_denied_imports_unused": [
+        "ClientHost::clipboard_text",
+        "ClientHost::set_clipboard_text"
+      ],
+      "wasm_sha512": "8dea235dd197bb45af6717d53e022522c1dfb1e9f20c54fd24924ce44f531c6dd47f4f7f9152ceb4ff44bcabe1e8d5e6667e39b76cd005fbf1a73e272bfa55d6"
+    },
+    "clumps": {
+      "api": "0.2",
+      "file": "clumps.hmod",
+      "game": "26.3",
+      "kind": "wasm",
+      "license": "MIT",
+      "published": "2026-11-22",
+      "sdk": "f1bb66f353cf67f2aa4665293fc75c8d91186fc7",
+      "sha256": "43af825f42673998c648483b5d8b74984f60c7f0b84f4df23b332aafe09f7929",
+      "side": "both",
+      "size": 2905828,
+      "source": "https://github.com/GoldenRose01/Clumps/tree/horizon-port/horizon",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/clumps-26.3.2/clumps.hmod",
+      "uses_sha256": "f068dbf90d76ef50c090c7b8a207126af5e0fd7fa854914dac4cb04feb3d1021",
+      "version": "26.3.2",
+      "wasm_denied_imports_unused": [
+        "ClientHost::clipboard_text",
+        "ClientHost::set_clipboard_text"
+      ],
+      "wasm_sha512": "8fa0f4ec41ec399b6f7b722564af32fb86d97f96343381082201cc65b24f615ec5090169aa264550ce83d05ee58b70e73be52a75d0ffe6d49e1359afb24e1198"
+    },
+    "day_counter": {
+      "api": "0.2",
+      "file": "day_counter-1.0.0.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "published": "2026-11-21",
+      "sha256": "fd07ec5e5e316756e95600523f3ad5d664e5fabcf1c1b42c6fc3b3af3835f5f5",
+      "side": "both",
+      "size": 1532,
+      "source": "https://github.com/CGRLabs/day-counter",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/day_counter-1.0.0/day_counter-1.0.0.hmod",
+      "version": "1.0.0"
+    },
+    "durabilityviewer": {
+      "api": "0.2",
+      "file": "durabilityviewer.hmod",
+      "game": "26.3",
+      "kind": "wasm",
+      "license": "MIT",
+      "published": "2026-11-22",
+      "sdk": "f1bb66f353cf67f2aa4665293fc75c8d91186fc7",
+      "sha256": "aaa616735757b90a6f87621571c44b2bafa43264682422b5ca19662ec1181c9e",
+      "side": "client",
+      "size": 2908531,
+      "source": "https://github.com/GoldenRose01/DurabilityViewer/tree/horizon-port/horizon",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/durabilityviewer-1.13.1/durabilityviewer.hmod",
+      "uses_sha256": "630e1feb696fc7946cf2d8dcb45d668b73c73a039490de2b9f30508b030385b0",
+      "version": "1.13.1",
+      "wasm_denied_imports_unused": [
+        "ClientHost::clipboard_text",
+        "ClientHost::set_clipboard_text"
+      ],
+      "wasm_sha512": "3245835c4d32bb162bd6d7a733455282aa249be7ad60212cbf6d8123a010f994997b214deccb5f6c51107a0b3e97a8cd1a426aecff6778296814aab38fd802a5"
+    },
+    "flesh_to_leather": {
+      "api": "0.2",
+      "file": "flesh_to_leather-1.0.0.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "published": "2026-11-09",
+      "sha256": "2caac39306a051b53ae489137fa2a3a204fc8f156860fcbc4568275392a7e5c6",
+      "side": "both",
+      "size": 812,
+      "source": "https://github.com/CGRLabs/flesh-to-leather",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/flesh_to_leather-1.0.0/flesh_to_leather-1.0.0.hmod",
+      "version": "1.0.0"
+    },
+    "item_scroller": {
+      "api": "0.2",
+      "file": "item_scroller-0.5.1.hmod",
+      "game": "26.3",
+      "kind": "wasm",
+      "license": "LGPL-3.0-only",
+      "published": "2026-11-24",
+      "sdk": "0a875da91dbb0fdcb7ba8c42c11341aa229af51a",
+      "sha256": "997fbf4f3165ff218d791ff7f6fa9821e51d7aa98e668c2e54b28cb89908facb",
+      "side": "client",
+      "size": 3028750,
+      "source": "https://github.com/caskh/item-scroller",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/item_scroller-0.5.1/item_scroller-0.5.1.hmod",
+      "uses_sha256": "981ee48c12dd7fd862611a9e61568bb8c1ede4a7c081270bff791f70be4001fe",
+      "version": "0.5.1",
+      "wasm_denied_imports_unused": [
+        "ClientHost::clipboard_text",
+        "ClientHost::set_clipboard_text"
+      ],
+      "wasm_sha512": "bd199ac79b646d6defd8a89f2f2327510952c9cccf741c68a606530b0dd74c1f279e0a8bf9f625cf1ecca185fcfe4b37dccd57bec31cbaede0712ca9946fe678"
+    },
+    "karak_house": {
+      "api": "0.2",
+      "file": "karak_house-0.2.0.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "published": "2026-11-07",
+      "sha256": "ea0db324ecfab441994811829cd3cd544b522576438a2f597a9f956b71f57b64",
+      "side": "both",
+      "size": 104846,
+      "source": "https://github.com/Kian-hdr/karak-tea-minecraft",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/karak_house-0.2.0/karak_house-0.2.0.hmod",
+      "version": "0.2.0"
+    },
+    "kotost_gems": {
+      "api": "0.2",
+      "file": "kotost_gems-0.2.0.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "GPL-3.0-or-later",
+      "published": "2026-11-14",
+      "sha256": "e3aad2eebf6d82ffdd367e28db1f76f56d3c5339bf019175a12893d1fd11412c",
+      "side": "both",
+      "size": 60790,
+      "source": "https://github.com/Leks2000/kotost-skilltree",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_gems-0.2.0/kotost_gems-0.2.0.hmod",
+      "version": "0.2.0"
+    },
+    "kotost_mage_items": {
+      "api": "0.2",
+      "file": "kotost_mage_items-0.6.2.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "published": "2026-11-12",
+      "sha256": "30ac207a97283ec84af6cc49dc4e5494c183aad2e568e1568560a535e8f121ce",
+      "side": "both",
+      "size": 8749,
+      "source": "https://github.com/Leks2000/kotost-mage",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_mage_items-0.6.2/kotost_mage_items-0.6.2.hmod",
+      "version": "0.6.2"
+    },
+    "librarian_filter": {
+      "api": "0.2",
+      "file": "librarian_filter.hmod",
+      "game": "26.3",
+      "kind": "wasm",
+      "license": "CC0-1.0",
+      "published": "2026-12-18",
+      "sdk": "7ec3f5b46c2cd06bff377e8080bffef3e7edff19",
+      "sha256": "cd7d765f4ce39daa3e3c9b6896c84f9e7b4b93171a153dc0ff4c44004b7822dc",
+      "side": "server",
+      "size": 3377534,
+      "source": "https://github.com/jiaozhu114/librarian-filter-horizon",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/librarian_filter-0.1.0/librarian_filter.hmod",
+      "uses_sha256": "4eb7611423ca6a5518d9b13ac416920e8b982d6d12c8a2a35b953ce32d9fd883",
+      "version": "0.1.0",
+      "wasm_sha512": "59bc81d355eb16f252ec13db59f76ed02617ed986b45939d11e8e5687a7d0b1535f7c89fb65d2578cb27c7115debdc6f708161a385704fdb7a5745c3690bd724"
+    },
+    "nismos_better_double_doors": {
+      "api": "0.2",
+      "file": "nismos_better_double_doors.hmod",
+      "game": "26.3",
+      "kind": "wasm",
+      "license": "CC-BY-NC-SA-4.0",
+      "published": "2026-12-12",
+      "sdk": "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be",
+      "sha256": "309b65e6f4e4734cf7c135b9577d5a4d7a786db5e4b11c10f1473516bbc64be0",
+      "side": "both",
+      "size": 3042817,
+      "source": "https://github.com/anthonykour/nismos-better-double-doors",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/nismos_better_double_doors-1.0.1/nismos_better_double_doors.hmod",
+      "uses_sha256": "dab714cb1b1796bf7a5c2577b07420b8399eab2ad7df05fc466181ac6742950c",
+      "version": "1.0.1",
+      "wasm_denied_imports_unused": [
+        "ClientHost::clipboard_text",
+        "ClientHost::set_clipboard_text"
+      ],
+      "wasm_sha512": "489c6c79b3f89bd7c6156ad6e8410353af3e3d12aab5184c72ae6134b81003116c271e8db09efea198afeada062c4ee3dfc78fcef40fa7c3ba81b22b53f45380"
+    },
+    "salvage": {
+      "api": "0.2",
+      "file": "salvage-1.2.0.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "published": "2026-11-12",
+      "sha256": "6aa95ed89c3e23f20c47a87543eafa123b96bc3e1c3f231e6fc72359c26726f6",
+      "side": "both",
+      "size": 9398,
+      "source": "https://github.com/CGRLabs/salvage",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/salvage-1.2.0/salvage-1.2.0.hmod",
+      "version": "1.2.0"
+    },
+    "silk_spawners": {
+      "api": "0.2",
+      "file": "silk_spawners-1.3.0.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "published": "2026-11-15",
+      "sha256": "8e5299ed7459298290303d44cb5f45407f21c0e7fd995a8980457468c55b6f82",
+      "side": "both",
+      "size": 4710,
+      "source": "https://github.com/Haidar3x3/Silk-spawners",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/silk_spawners-1.3.0/silk_spawners-1.3.0.hmod",
+      "version": "1.3.0"
+    },
+    "useful_armory": {
+      "api": "0.2",
+      "file": "useful_armory-0.1.6.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "published": "2026-11-12",
+      "sha256": "5013bd4fd853d30506a39686c51d163f32e047eca375079e177ac2a988b50218",
+      "side": "both",
+      "size": 321514,
+      "source": "https://github.com/snipeparparalt2/useful-armory-horizon",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/useful_armory-0.1.6/useful_armory-0.1.6.hmod",
+      "version": "0.1.6"
+    },
+    "vastdepths": {
+      "api": "0.2",
+      "file": "vastdepths-0.4.2.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "published": "2026-11-11",
+      "sha256": "295bdcfe744f61acbabcdae483f4faa9dab7115b3f8f19f04bba00f740ce0d02",
+      "side": "both",
+      "size": 143710,
+      "source": "https://github.com/voltzz900/vast-ores",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/vastdepths-0.4.2/vastdepths-0.4.2.hmod",
+      "version": "0.4.2"
+    },
+    "villages": {
+      "api": "0.2",
+      "file": "villages-1.0.0.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "published": "2026-12-24",
+      "sha256": "d433de8fbaf3d197788efef2f893dc4401215ba2b199c021b368a7b7a26e548c",
+      "side": "both",
+      "size": 84395,
+      "source": "https://github.com/AoiShidaStr/horizon-mods-aoishida/tree/main/villages",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/villages-1.0.0/villages-1.0.0.hmod",
+      "version": "1.0.0"
+    },
+    "wildruins": {
+      "api": "0.2",
+      "file": "wildruins-1.0.0.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "published": "2026-12-24",
+      "sha256": "e74940b104599fba2ed0d97df365fb372dcfbd19b987c19b051e51620b8435ae",
+      "side": "both",
+      "size": 30129,
+      "source": "https://github.com/AoiShidaStr/horizon-mods-aoishida/tree/main/wildruins",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wildruins-1.0.0/wildruins-1.0.0.hmod",
+      "version": "1.0.0"
+    },
+    "zoom": {
+      "api": "0.2",
+      "file": "zoom-3.0.5.hmod",
+      "game": "26.3",
+      "kind": "wasm",
+      "license": "MIT",
+      "published": "2026-12-21",
+      "sdk": "c666da0ce8ba97d5542e9d321d40f9df10455e29",
+      "sha256": "f56b90e6af96e0b79fda53ffe61d7b3da4b2ff702120abd45162c70184eb452e",
+      "side": "client",
+      "size": 3803008,
+      "source": "https://github.com/horizon-rust/horizon-mods/tree/main/native/zoom",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/zoom-3.0.5/zoom-3.0.5.hmod",
+      "uses_sha256": "b9d19b189c80bf5561725e124c4ee5bed35b24ad53547db8e27bc43296066098",
+      "version": "3.0.5",
+      "wasm_sha512": "a60d08ef9666bf5728029e01dd1a11d886a906da6d96b386c9a2e5c06c6a445e36c2962a9813495c4f8e50f02892dc1b46c97fbd90507d71b3da6df859ac579a"
+    }
+  },
+  "sdk_files": {
+    "calls.json": {
+      "sha256": "8a46237886b9dad87798a1a0b40ad204d2384d01d1956107299e77072757c330",
+      "size": 1238377
+    },
+    "surface.json": {
+      "sha256": "04d4a61635e125057c8e72dbb7e7350ebc5f20b800c850f7f9fd1597a5e0460f",
+      "size": 9823878
+    }
+  },
+  "standalone_companions": {
+    "vastdepths": [
+      "vastores"
+    ]
+  },
+  "verification": {
+    "baseline_registry_pins": 43,
+    "combined_dependency_and_collision_check": true,
+    "packages": {
+      "blockmeter": {
+        "dependencies": {},
+        "incompatible": {},
+        "linked": {},
+        "note": "Client-side block-aligned measurements.",
+        "source_sdk_calls_checked": true
+      },
+      "clickthrough": {
+        "dependencies": {},
+        "incompatible": {},
+        "linked": {},
+        "note": "Access containers through wall signs and banners. Sneak preserves the original interaction.",
+        "source_sdk_calls_checked": false
+      },
+      "clumps": {
+        "dependencies": {},
+        "incompatible": {},
+        "linked": {},
+        "note": "XP orb coalescing. Avoid adding a second XP clumping mod.",
+        "source_sdk_calls_checked": false
+      },
+      "durabilityviewer": {
+        "dependencies": {},
+        "incompatible": {},
+        "linked": {},
+        "note": "Client-side durability readout. Check HUD placement.",
+        "source_sdk_calls_checked": false
+      },
+      "item_scroller": {
+        "dependencies": {},
+        "incompatible": {},
+        "linked": {},
+        "note": "Inventory movement and crafting refill. Check inventory keys alongside JEI.",
+        "source_sdk_calls_checked": false
+      },
+      "karak_house": {
+        "dependencies": {},
+        "incompatible": {},
+        "linked": {},
+        "note": "Village pool additions and drinks. Verify placement and effects."
+      },
+      "librarian_filter": {
+        "dependencies": {},
+        "incompatible": {},
+        "linked": {},
+        "note": "Server-side enchantment search for librarian trades.",
+        "source_sdk_calls_checked": true
+      },
+      "nismos_better_double_doors": {
+        "dependencies": {},
+        "incompatible": {},
+        "linked": {},
+        "note": "Opt-in paired doors. Test standard and Macaw doors.",
+        "source_sdk_calls_checked": false
+      },
+      "vastdepths": {
+        "dependencies": {},
+        "incompatible": {},
+        "linked": {},
+        "note": "Three end-game ores and gear lines. E3 includes the documented Vast Ores prerequisite."
+      },
+      "villages": {
+        "dependencies": {},
+        "incompatible": {},
+        "linked": {},
+        "note": "Three village styles. Check locate, generation and neighboring village mods."
+      },
+      "wildruins": {
+        "dependencies": {},
+        "incompatible": {},
+        "linked": {},
+        "note": "Distinct Overworld structures. Check placement in new chunks."
+      },
+      "zoom": {
+        "dependencies": {},
+        "incompatible": {},
+        "linked": {},
+        "note": "Configurable zoom. Check bindings alongside Snaplook.",
+        "source_sdk_calls_checked": true
+      }
+    },
+    "runtime": "Unverified. No pack build or game launch performed."
+  }
+}

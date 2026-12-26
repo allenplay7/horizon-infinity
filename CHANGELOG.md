@@ -1,3 +1,11 @@
+# 0.1.0-experimental.4
+
+- Add 19 registry packages for a total of 62, with 50 on the dedicated server. [Outlands results](docs/outlands.md)
+- Add a five-pack world option with a local registration companion and 88 worldgen fixes. [Windows setup](docs/setup.md)
+- Match the ATM10 enchanted-book tooltip setting on new Outlands profiles. Preserve existing settings.
+- Catch stopped WASM groups in the smoke test. JEI timed out on one fresh run. Recipe search worked in the next fresh world and on a local server.
+- Add an optional [Workshop capstone](progression/endgame/README.md) and [map texture generator](integrations/textures/README.md).
+
 # 0.1.0-experimental.3
 
 - Expand the public profile to 43 registry packages. Add building, exploration, materials and crop-harvesting content, and pin Papillon Combat 1.1.0. [Frontier package list](docs/ports/included.md)

@@ -16,6 +16,7 @@ LAYERS = (
     ("base", "pack.lock.json", None),
     ("expanded", "expansion.lock.json", "mods"),
     ("frontier", "frontier.json", "packages"),
+    ("outlands", "outlands.json", "packages"),
     ("field", "field-trial.json", None),
     ("native", "native.lock.json", None),
     ("next", "next-trials.json", "candidates"),
@@ -57,7 +58,7 @@ NOTES = {
     "rftoolsbase": "The port registers rftoolsbase-server.toml. The ATM client distribution has no matching RFTools config file, so keep the port default.",
     "rftoolsbuilder": "No corresponding ATM override or registered configuration hook was found.",
     "dimstorage": "The Harvest native registers dimstorage-server.toml. No corresponding override was found in the ATM distribution.",
-    "ench_desc": "ATM's two display settings are recorded. No equivalent configurable fields were verified for this Horizon pin.",
+    "ench_desc": "The pinned port reads only_on_books with the same enchanted-book filter as ATM. The Outlands client seed applies true to missing files. Java keybind controls are absent, and the enchanting-table tooltip hook is unavailable.",
     "enderstorage": "The Harvest native registers enderstorage.cfg. No corresponding override was found in the ATM distribution.",
     "gearbox_veinminer": "Independent alternative to FTB Ultimine. Block count has equivalent meaning. Exhaustion constants use different operations, so the ATM number cannot be copied.",
     "infinity_materials": "Original pack ore placements use one compiled data feature per material with fixed distributions. See Mekanism for the Java ore groups. These affect newly generated chunks.",
@@ -155,6 +156,7 @@ def locked_packages():
         for mod, record in (lock[container] if container else lock).items():
             packages[mod][label] = record["version"]
     for layer, addon in (
+        ("capstone", "progression/endgame/build/infinity_workshop_capstone-0.1.0.hmod"),
         ("combined", "progression/build/infinity_expedition_harvest-0.1.0.hmod"),
         ("workshop", "integrations/materials/build/infinity_workshop-0.1.0.hmod"),
     ):
@@ -299,6 +301,9 @@ def compare(archive):
         index = local_json(f"configs/{filename}")
         for mod in index:
             settings_index[mod].append(f"configs/{filename}")
+    atm_seed = local_json("configs/atm10.json")
+    for mod in atm_seed["native"].keys() | atm_seed["outlands"].keys():
+        settings_index[mod].append("configs/atm10.json")
     packages = locked_packages()
     rows = {}
     for mod, versions in sorted(packages.items()):
@@ -333,6 +338,7 @@ def compare(archive):
     def value(mod, source_file, field):
         return rows[mod]["atm_values"][f"overrides/config/{source_file}"][field]
     settings = [
+        ("ench_desc", "enchdesc.json", "only_on_books.value", "ench_desc.json", "only_on_books.value", "adopt-for-new-outlands-profiles"),
         ("ae2_horizon", "ae2-common.toml", "general.channels", "ae2_horizon/channels.txt", "channels", "matches-port-default"),
         ("gearbox_veinminer", "ftbultimine-server.snbt", "costs_limits.max_blocks", "gearbox_veinminer-common.toml", "max_blocks", "adopt-for-new-profiles"),
         ("ironfurnaces_foundry", "ironfurnaces-common.toml", "misc.misc.lightupdates", "ironfurnaces_foundry.json", "misc.lightupdates", "adopt-for-new-profiles"),

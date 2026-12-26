@@ -1,5 +1,5 @@
 {
-  "active": "experimental.3",
+  "active": "experimental.4",
   "editions": {
     "experimental.2": {
       "name": "Experimental 2",
@@ -27,6 +27,27 @@
         },
         {
           "path": "pack/frontier.json",
+          "key": "packages"
+        }
+      ]
+    },
+    "experimental.4": {
+      "name": "Experimental 4 \u00b7 Outlands",
+      "version": "0.1.0-experimental.4",
+      "game": "26.4.1",
+      "artifact": "dist/horizon-infinity-0.1.0-experimental.4.hpack",
+      "evidence": "tests/windows-outlands.json",
+      "lock_layers": [
+        {
+          "path": "pack/expansion.lock.json",
+          "key": "mods"
+        },
+        {
+          "path": "pack/frontier.json",
+          "key": "packages"
+        },
+        {
+          "path": "pack/outlands.json",
           "key": "packages"
         }
       ]

@@ -18,6 +18,7 @@ LOCKS = (
     ("registry", "pack.lock.json", None),
     ("expanded", "expansion.lock.json", "mods"),
     ("frontier", "frontier.json", "packages"),
+    ("outlands", "outlands.json", "packages"),
     ("foundry-jei", "foundry-jei.json", "packages"),
     ("workshop", "workshop.json", "packages"),
     ("automation", "automation.json", "packages"),

@@ -1,16 +1,17 @@
 # ATM10 8.8 settings comparison
 
-Horizon Infinity uses three supported ATM10 settings in its defaults for new profiles. Four other verified fields already match the port defaults.
+Horizon Infinity uses four supported ATM10 settings across its different profiles in its defaults for new profiles. Four other verified fields already match the port defaults.
 
 | Horizon package | Setting | ATM10 8.8 value | Result |
 | --- | --- | --- | --- |
+| Enchantment Descriptions | `only_on_books.value` | `true` | New Outlands profiles show descriptions on enchanted books only. Existing files keep their values. |
 | Gearbox Veinminer | Maximum blocks per activation | 64 | Set the new-profile limit to 64. |
 | Iron Furnaces Foundry | `misc.lightupdates` | `true` | Set for new profiles. This value suppresses furnace light emission while lit. |
 | Mekanism | `heatGeneration` | 800 J input | Set for new profiles. This is the generator's base heat input. |
 | Mekanism | Lava, Nether and fluid heat settings | 30, 100, 10 | Match the pinned port defaults. |
 | Applied Energistics 2 | Channels | `DEFAULT` | Matches the pinned port default. |
 
-The ATM10 8.8 client distribution for Java 1.21.1 and NeoForge 21.1.268 lists 498 projects. The comparison inventories 90 Horizon package IDs, including all seven Workshop ports, the native viewer option and both new pack add-ons. The E3 profile supplies 43 of those packages. Each record identifies the pinned layer, observed override status and available Horizon settings documentation. [ATM10 distribution](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859) · [Comparison database](../database/atm-settings.json)
+The ATM10 8.8 client distribution for Java 1.21.1 and NeoForge 21.1.268 lists 498 projects. The comparison inventories 110 Horizon package IDs, including all seven Workshop ports, the native viewer option and the optional Workshop capstone. The E4 profile supplies 62 of those packages. Each record identifies the pinned layer, observed override status and available Horizon settings documentation. [ATM10 distribution](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859) · [Comparison database](../database/atm-settings.json)
 
 ## Differences you may notice
 

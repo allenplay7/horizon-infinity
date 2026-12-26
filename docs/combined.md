@@ -1,5 +1,7 @@
 # Combined multiplayer trial
 
+Optional extras include the [Frontier Beacon Core](../progression/endgame/README.md) and [ElevatorID map textures](../integrations/textures/README.md). Both are separate from the tested package counts.
+
 [Home](../README.md) · [Windows release](setup.md) · [Earlier multiplayer results](harvest-results.md) · [ATM10 settings](atm-settings.md)
 
 Use **Experimental 3** for the regular launcher install. This page is for testers building native code on Windows. Use a fresh world on Horizon Nightly `0342a42` for Minecraft 26.4.1.
