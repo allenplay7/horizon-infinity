@@ -20,7 +20,7 @@ For an offline base stage, pass `--native-archives <directory> --wasm-archives <
 Reuse an installed disposable client preview instance and a separate disposable server profile, or copy the matching staged base packages, flags and configs into each profile once. To include the Experimental 2 extras, run this once against the unexpanded base profiles:
 
 ```powershell
-python tools/expand.py .\trial-extras --client CLIENT_BASE --server SERVER_BASE --extras-only
+python tools/expand.py .\trial-extras --client CLIENT_BASE --server SERVER_BASE --extras-only --share
 ```
 
 Copy the matching overlay archives from `trial-extras/client/horizon-mods` and `trial-extras/server/horizon-mods` into the respective trial profile's `horizon-mods`. Enable the intended IDs in `horizon-mods.txt` using `mod.<id>:true`. The [expansion lock](../pack/expansion.lock.json) also provides the exact URLs and hashes for manual staging. Keep shared packages aligned for both guests and the server. AutoPickup can stay server-side for a dedicated trial.
@@ -50,3 +50,5 @@ python tools/check-trial.py $source $clientBuild --server .\trial-engine
 ## Read the results
 
 Check both `native-mods.json` receipts against the [base pins](../pack/native.lock.json) and [candidate pins](../pack/next-trials.json). The receipts should show the exact Horizon commit, all ten IDs at the expected versions, and an empty `left_out` list. A successful compile covers build compatibility. See the [two-player trial results](trial-results.md) for the checks that passed and the remaining gaps. Use fresh trial worlds and follow the [feature checks](next-trials.md), including a save, restart and reconnect for each feature group.
+
+The optional `--share` flag stores identical client and server archives once inside the new trial stage. Both sides refer to the same bytes. Replace a package as a whole when updating. Never edit a linked archive in place. The source profiles stay independent.

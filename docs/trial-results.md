@@ -27,3 +27,21 @@ python tools/probe-trial.py --dir $serverDirectory --server $serverExecutable
 Use bone meal on the cactus, equip the glove while facing open sky, and inspect the equipment screen with G. Use separate swords for the enchanting table and grindstone. For bridges, set `YUNGSBRIDGES_LOG=1` before starting the server and explore fresh river terrain. Record the generated template and compare its blocks after reconnecting.
 
 The [test record](../tests/native-trial.json) includes build identities and observations. Longer sessions, full survival progression, visual fidelity and migration from other profiles remain unverified.
+
+## Short performance check
+
+Two stationary clients and a dedicated server shared one Windows laptop. During a minute with 172 loaded chunks, the median was **20.0 TPS** and the highest sampled server memory use was **873 MiB**. The largest reported 95th-percentile tick time was 23 ms. One client averaged 120 FPS over seven seconds at 800 × 540 and render distance 3. These measurements do not predict performance at normal settings or after extended play. [Samples and hardware](../tests/short-performance.json)
+
+Run `python tools/sample-server.py SERVER_EXECUTABLE SERVER_DIRECTORY NEW_REPORT.json --seconds 60` to repeat the server measurement. Use `horizon-ctl bench 7` on the connected client for the frame benchmark.
+
+## Field trial
+
+Three more packages joined the same test world, bringing the totals to **31 on the server and 38 per guest**. Both players rejoined after another shutdown and restart. Two of the three packages were published for Minecraft 26.3. Keep this combination separate from release worlds.
+
+| Package | Result on 26.4.1 |
+| --- | --- |
+| [Right-Click Crops 2.0.1](https://github.com/AyanoKaito/horizon-right-click-crops) | An empty-hand right click on mature wheat yielded one wheat and replanted at age zero. Both the harvested item and the crop persisted. Other plant families remain untested. |
+| [Mo’ Structures 0.1.1](https://github.com/AdLf0208/mostructures) | The server located an air balloon in new terrain. Both surveys found 119 pink wool, 82 lime wool, one furnace and the same seven other block counts. Loot tables remain untested. |
+| [Wearable Lanterns 1.0.1-horizon.3](https://github.com/lavoide/horizon-ports/tree/main/trinketlantern) | The lantern equipped in Trinkets slot 310 and stayed there. Emitted light requires Radiant Gear, which was absent. |
+
+Use `python tools/field-trial.py NEW_OVERLAY` to stage the [three pinned packages](../pack/field-trial.json) once. Only use this overlay on the ten-native-project trial with Trinkets installed. Add the three files to each trial profile’s `horizon-mods` and enable their IDs. The overlay is outside the public download.

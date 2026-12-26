@@ -1,0 +1,112 @@
+{
+  "players": 2,
+  "samples": [
+    {
+      "second": 0.01,
+      "tps": 19.991,
+      "chunks": 172,
+      "p95_ms": 22.97,
+      "rss_mib": 873.0
+    },
+    {
+      "second": 5.01,
+      "tps": 20.003,
+      "chunks": 172,
+      "p95_ms": 4.101,
+      "rss_mib": 873.1
+    },
+    {
+      "second": 10.01,
+      "tps": 20.0,
+      "chunks": 172,
+      "p95_ms": 4.013,
+      "rss_mib": 873.1
+    },
+    {
+      "second": 15.01,
+      "tps": 20.002,
+      "chunks": 172,
+      "p95_ms": 4.014,
+      "rss_mib": 873.1
+    },
+    {
+      "second": 20.01,
+      "tps": 19.999,
+      "chunks": 172,
+      "p95_ms": 4.916,
+      "rss_mib": 873.2
+    },
+    {
+      "second": 25.01,
+      "tps": 20.009,
+      "chunks": 172,
+      "p95_ms": 4.699,
+      "rss_mib": 873.2
+    },
+    {
+      "second": 30.01,
+      "tps": 19.953,
+      "chunks": 172,
+      "p95_ms": 4.112,
+      "rss_mib": 872.6
+    },
+    {
+      "second": 35.01,
+      "tps": 20.002,
+      "chunks": 172,
+      "p95_ms": 4.254,
+      "rss_mib": 872.6
+    },
+    {
+      "second": 40.01,
+      "tps": 20.002,
+      "chunks": 172,
+      "p95_ms": 3.815,
+      "rss_mib": 872.6
+    },
+    {
+      "second": 45.02,
+      "tps": 20.003,
+      "chunks": 172,
+      "p95_ms": 4.513,
+      "rss_mib": 872.5
+    },
+    {
+      "second": 50.01,
+      "tps": 20.0,
+      "chunks": 172,
+      "p95_ms": 3.923,
+      "rss_mib": 872.5
+    },
+    {
+      "second": 55.01,
+      "tps": 20.005,
+      "chunks": 172,
+      "p95_ms": 3.636,
+      "rss_mib": 872.6
+    },
+    {
+      "second": 60.01,
+      "tps": 20.0,
+      "chunks": 172,
+      "p95_ms": 3.599,
+      "rss_mib": 872.6
+    }
+  ],
+  "median_tps": 20.002,
+  "max_reported_p95_ms": 22.97,
+  "peak_sampled_rss_mib": 873.2,
+  "fixture": "Ten native mods, expansion, original content. Two stationary clients and dedicated server on the same Windows laptop. Cached world, 800 x 540, render distance 3, RTX 4060 Laptop GPU, Vulkan. Short check only.",
+  "one_client_bench": {
+    "seconds": 7,
+    "frames": 840,
+    "avg_fps": 119.97,
+    "cpu": {
+      "avg_ms": 2.626165956968353,
+      "max_ms": 8.0787992477417,
+      "p50_ms": 2.039599895477295,
+      "p95_ms": 5.336299896240234,
+      "p99_ms": 6.506400108337402
+    }
+  }
+}

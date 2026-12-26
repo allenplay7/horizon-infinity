@@ -135,5 +135,11 @@
     "tested": "occultism_horizon",
     "tested_sha256": "9580efd43fee20be96be400ad2077acc6c00819d6e43015bbcad0c57a0ff1029",
     "note": "Optional ten-mod native trial. Spirit Fire converted a diamond into a Spirit Attuned Gem and the Dictionary opened. Ritual progression untested."
+  },
+  "mo-structures": {
+    "status": "Partial",
+    "tested": "mostructures",
+    "tested_sha256": "dfb5e10ae2d7e54a149e733f2c285b5514d0a2689f5e9a31679f032971a12e1a",
+    "note": "Optional trial of the 26.3 data package on 26.4.1. Located a new balloon and surveyed its wool and furnace. Other structures and loot untested."
   }
 }

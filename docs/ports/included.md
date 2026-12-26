@@ -53,6 +53,14 @@ The public download pins 20 registry packages. Single-player uses all of them. A
 | [universalbonemeal](<https://github.com/horizon-rust/horizon-mods/releases/tag/universalbonemeal-0.4.2>) | 0.4.2 |
 | [yungsbridges](<https://github.com/horizon-rust/horizon-mods/releases/tag/yungsbridges-0.4.2>) | 0.4.2 |
 
+## Optional field trial
+
+[Gameplay results](../trial-results.md#field-trial) · [Checksums](../../pack/field-trial.json)
+
+- [right\_click\_crops](<https://github.com/AyanoKaito/horizon-right-click-crops>) 2.0.1 (targets 26.3)
+- [mostructures](<https://github.com/AdLf0208/mostructures>) 0.1.1 (targets 26.3)
+- [trinketlantern](<https://github.com/lavoide/horizon-ports/tree/main/trinketlantern>) 1.0.1-horizon.3 (targets 26.4.1)
+
 ## Original content
 
 The optional native preview also loads six data packages. [Quest guide](../../progression/README.md) · [Exact hashes](../../pack/content.lock.json)

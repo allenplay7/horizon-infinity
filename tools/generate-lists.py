@@ -222,6 +222,9 @@ def pack_contents(registry, base, native):
         for key,pin in sorted(native.items()):
             if (pin.get("kind")=="native") == trial:
                 lines.append(f"| {link(key, pin['release'])} | {pin['version']} |")
+    lines.extend(["", "## Optional field trial", "", "[Gameplay results](../trial-results.md#field-trial) · [Checksums](../../pack/field-trial.json)", ""])
+    for key,pin in load("pack/field-trial.json").items():
+        lines.append(f"- {link(key,pin['source'])} {pin['version']} (targets {pin['game']})")
     lines.extend(["","## Original content", "",
                   "The optional native preview also loads six data packages. [Quest guide](../../progression/README.md) · [Exact hashes](../../pack/content.lock.json)", ""])
     lines.extend(f"- {pin['file']}" for pin in load("pack/content.lock.json").values())

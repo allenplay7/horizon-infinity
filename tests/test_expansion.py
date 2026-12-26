@@ -88,13 +88,16 @@ class ExpansionTests(unittest.TestCase):
         stage = ENV["stage"]
         output = self.root / "staged"
         with patch.dict(stage.__globals__, {"LOCK": lock}):
-            stage(output, self.base, self.base, archives=self.archives, extras_only=True)
+            stage(output, self.base, self.base, archives=self.archives, extras_only=True, share=True)
             with self.assertRaises(FileExistsError):
                 stage(output, self.base, self.base, archives=self.archives)
         self.assertEqual({p.name for p in (output / "client" / "horizon-mods").iterdir()},
                          {overlay.name, server.name})
         self.assertEqual({p.name for p in (output / "server" / "horizon-mods").iterdir()},
                          {server.name})
+        staged = output / "server" / "horizon-mods" / server.name
+        self.assertTrue(staged.samefile(output / "client" / "horizon-mods" / server.name))
+        self.assertFalse(staged.samefile(server))
         self.assertEqual([p.name for p in self.base.iterdir()], [base.name])
 
 

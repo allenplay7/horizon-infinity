@@ -3451,13 +3451,13 @@
       "mostructures"
     ],
     "name": "Mo' Structures (NeoForge/Fabric)",
-    "note": "",
+    "note": "Optional trial of the 26.3 data package on 26.4.1. Located a new balloon and surveyed its wool and furnace. Other structures and loot untested.",
     "ports": [
       "mostructures"
     ],
     "projectID": 378266,
     "slug": "mo-structures",
-    "status": "Experimental"
+    "status": "Partial"
   },
   {
     "java": [

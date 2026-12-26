@@ -1,0 +1,47 @@
+{
+  "right_click_crops": {
+    "api": "0.2",
+    "game": "26.3",
+    "published": "2026-11-19",
+    "sha256": "e6b741f6d45f0d498eaf8fddbef5a517955befbedacca0093a4a5b3e64d8b1a1",
+    "size": 2989232,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/right_click_crops-2.0.1/right_click_crops-2.0.1.hmod",
+    "version": "2.0.1",
+    "kind": "wasm",
+    "file": "right_click_crops-2.0.1.hmod",
+    "side": "both",
+    "source": "https://github.com/AyanoKaito/horizon-right-click-crops",
+    "license": "MIT",
+    "wasm_sha512": "726398d696b4b7ae849fa1d6a77a6066151075e89c1843e2985f0a94b3f40717d2454468444e7fa1b5420f930992487fee8323a5ae653fe8869c7cb866a1f5b1"
+  },
+  "mostructures": {
+    "api": "0.2",
+    "game": "26.3",
+    "published": "2026-12-15",
+    "sha256": "dfb5e10ae2d7e54a149e733f2c285b5514d0a2689f5e9a31679f032971a12e1a",
+    "size": 744083,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mostructures-0.1.1/mostructures.hmod",
+    "version": "0.1.1",
+    "kind": "data",
+    "file": "mostructures.hmod",
+    "side": "both",
+    "source": "https://github.com/AdLf0208/mostructures",
+    "license": "LGPL-3.0-only",
+    "wasm_sha512": null
+  },
+  "trinketlantern": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "published": "2026-12-25",
+    "sha256": "70300534395e401c231135e5cb52defed042ae619cb7cf3586d5b257b4528390",
+    "size": 16063,
+    "url": "https://github.com/horizon-rust/horizon-mods/releases/download/trinketlantern-1.0.1-horizon.3/trinketlantern.hmod",
+    "version": "1.0.1-horizon.3",
+    "kind": "data",
+    "file": "trinketlantern.hmod",
+    "side": "both",
+    "source": "https://github.com/lavoide/horizon-ports/tree/main/trinketlantern",
+    "license": "MIT",
+    "wasm_sha512": null
+  }
+}

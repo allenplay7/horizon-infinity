@@ -74,6 +74,7 @@ for r in rows:
         i=rule['tested']
         extra=json.loads((root/'pack/expansion.lock.json').read_bytes())['mods']
         trials=json.loads((root/'pack/next-trials.json').read_bytes())['candidates']
+        extra.update(json.loads((root/'pack/field-trial.json').read_bytes()))
         current=(trials|pins|native|extra).get(i,{})
         if (i not in matches or current.get('sha256')!=rule['tested_sha256']
                 or (i in pins or i in extra) and not any(v['sha256']==current['sha256'] for v in ports[i]['versions'])):rule={}

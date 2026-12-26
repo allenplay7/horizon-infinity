@@ -172,7 +172,7 @@ def verify_side(base, extras):
     return additive_overlaps
 
 
-def stage(destination, client, server, *, archives=None, extras_only=False):
+def stage(destination, client, server, *, archives=None, extras_only=False, share=False):
     if destination.exists() or destination.is_symlink():
         raise FileExistsError(f"Choose a new staging directory: {destination}")
     lock = json.loads(LOCK.read_bytes())
@@ -205,7 +205,15 @@ def stage(destination, client, server, *, archives=None, extras_only=False):
             mod_folder = partial / side / "horizon-mods"
             mod_folder.mkdir(parents=True)
             for package in (extras if extras_only else base + extras):
-                shutil.copyfile(package.path, mod_folder / package.path.name)
+                dest = mod_folder / package.path.name
+                # Never link to installed packages or an external cache. Only the
+                # two new, disposable stages can share a read-only artifact.
+                sibling = partial / "client" / "horizon-mods" / package.path.name
+                if (share and side == "server" and sibling.is_file()
+                        and AUDIT["file_digest"](sibling) == AUDIT["file_digest"](package.path)):
+                    dest.hardlink_to(sibling)
+                else:
+                    shutil.copyfile(package.path, dest)
             report["sides"][side] = {
                 "base": sorted(package.id for package in base),
                 "expansion": {package.id: package.path.name for package in extras},
@@ -223,7 +231,8 @@ if __name__ == "__main__":
     parser.add_argument("--server", type=Path, required=True, help="Base server profile or its horizon-mods directory")
     parser.add_argument("--archives", type=Path, help="Use a directory of already downloaded archives")
     parser.add_argument("--extras-only", action="store_true", help="Check against both base profiles and copy only expansion archives")
+    parser.add_argument("--share", action="store_true", help="Hard-link identical packages within this new disposable stage. Replace files instead of editing in place.")
     args = parser.parse_args()
-    result = stage(args.destination, args.client, args.server, archives=args.archives, extras_only=args.extras_only)
+    result = stage(args.destination, args.client, args.server, archives=args.archives, extras_only=args.extras_only, share=args.share)
     for side, summary in result["sides"].items():
         print(f"{side}: {len(summary['expansion'])} expansion packages at {args.destination / side / 'horizon-mods'}")
