@@ -359,27 +359,180 @@
         "tag": "v1.0.0"
       }
     ],
-    "ironfurnaces_foundry": {
-      "unavailable": 403
-    },
-    "jei_horizon": {
-      "unavailable": 403
-    },
-    "lootr": {
-      "unavailable": 403
-    },
-    "mekanism_horizon": {
-      "unavailable": 403
-    },
-    "shulkerboxtooltip_hzn": {
-      "unavailable": 403
-    },
-    "snaplook": {
-      "unavailable": 403
-    },
-    "totemcounter": {
-      "unavailable": 403
-    }
+    "ironfurnaces_foundry": [
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17",
+        "tag": "foundry-v0.3.5-dev.17"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.4",
+        "tag": "foundry-v0.3.4"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.3",
+        "tag": "foundry-v0.3.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/v0.3.2",
+        "tag": "v0.3.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/v0.3.1",
+        "tag": "v0.3.1"
+      }
+    ],
+    "jei_horizon": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/jei-horizon/releases/tag/v0.5.1",
+        "tag": "v0.5.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/jei-horizon/releases/tag/v0.5.0",
+        "tag": "v0.5.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/jei-horizon/releases/tag/v0.4.10",
+        "tag": "v0.4.10"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/jei-horizon/releases/tag/v0.4.9",
+        "tag": "v0.4.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/jei-horizon/releases/tag/v0.4.8",
+        "tag": "v0.4.8"
+      }
+    ],
+    "lootr": [
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.7%2Bhz.0342a42",
+        "tag": "v0.4.7+hz.0342a42"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.7",
+        "tag": "v0.4.7"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.6",
+        "tag": "v0.4.6"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.5",
+        "tag": "v0.4.5"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.4",
+        "tag": "v0.4.4"
+      }
+    ],
+    "mekanism_horizon": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/build-20261226-dde7d74",
+        "tag": "build-20261226-dde7d74"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/build-20261226-938903e",
+        "tag": "build-20261226-938903e"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/v0.6.0",
+        "tag": "v0.6.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/showcase-world-v3",
+        "tag": "showcase-world-v3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/build-20261225-f405920",
+        "tag": "build-20261225-f405920"
+      }
+    ],
+    "shulkerboxtooltip_hzn": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.3",
+        "tag": "v1.0.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.2",
+        "tag": "v1.0.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.1",
+        "tag": "v1.0.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.0",
+        "tag": "v1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v0.1.11",
+        "tag": "v0.1.11"
+      }
+    ],
+    "snaplook": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Kartvya69/SnapLook/releases/tag/v0.1.1",
+        "tag": "v0.1.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Kartvya69/SnapLook/releases/tag/v0.1.0",
+        "tag": "v0.1.0"
+      }
+    ],
+    "totemcounter": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.8",
+        "tag": "v1.1.8"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.7",
+        "tag": "v1.1.7"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.6",
+        "tag": "v1.1.6"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.5",
+        "tag": "v1.1.5"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.4",
+        "tag": "v1.1.4"
+      }
+    ]
   },
   "updates": {}
 }
