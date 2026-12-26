@@ -15,7 +15,7 @@ Use **Experimental 4** for the regular launcher install. This page is for tester
 | Workshop with native JEI | 104 | 97 | 33 | 9 |
 | **Workshop with Outlands** | **113** | **102** | **33** | **9** |
 
-The guest and server counts include the native projects. All groups include the [Harvest quest chapter](../progression/README.md#harvest-quartermaster). Fresh installs omit VastStar because its recipes require Vast Adventures. **Keep existing worlds on their original mod list.** A previous save refused to open when VastStar was removed.
+The guest and server counts include the native projects. All groups include the [Harvest quest chapter](../progression/README.md#harvest-quartermaster). The base groups omit Vast Star because its recipes require Vast Adventures. The [optional late-game recipes](late-crafts.md) add it after binding, alongside Compact Blocks. This brings the largest trial to 115 guest packages, 104 server packages and ten world ZIPs. **Keep existing worlds on their original mod list.** A previous save refused to open when VastStar was removed.
 
 Workshop adds [Carry On, ComputerCraft, Elevator, Gateways, Mekanism Tools, Mining Gadgets and Tom’s Simple Storage](../pack/workshop.json). Mekanism Generators duplicates the heat generator supplied by Mekanism and stays out.
 

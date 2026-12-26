@@ -147,7 +147,7 @@ Automation extends Harvest. Workshop adds seven more native ports. Choose only o
 | Workshop | [Tom's Simple Storage](<https://github.com/lavoide/horizon-ports/tree/main/toms_storage>) | 0.4.1 |
 | Native viewer | [Hippeds JEI with Foundry Item Guide](<https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17>) | 0.10.12+foundry.17 |
 
-The combined trial includes Harvest Quartermaster. Workshop also adds Infinity Workshop for refined glowstone crafting. [Workshop with Outlands](../combined.md#workshop-with-outlands) includes eight more WASM packages and the [Frontier Beacon Core](../../progression/endgame/README.md). The tested guest has 113 packages and the server has 102. The nine world ZIPs are counted separately.
+The combined trial includes Harvest Quartermaster. Workshop also adds Infinity Workshop for refined glowstone crafting. [Workshop with Outlands](../combined.md#workshop-with-outlands) includes eight more WASM packages and the [Frontier Beacon Core](../../progression/endgame/README.md). The tested guest has 113 packages and the server has 102. [Compact Blocks and Vast Star](../late-crafts.md) raise those counts to 115 and 104, with ten world ZIPs.
 
 ## Original content
 

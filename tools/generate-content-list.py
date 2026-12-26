@@ -1,22 +1,29 @@
 """Render a compact inventory from the reviewed package metadata."""
 import json
+from pathlib import Path
 from public_release import select
 
 public = select()["pins"]
-from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 catalog = json.loads((ROOT / "database/content-catalog.json").read_bytes())
 worlds = json.loads((ROOT / "pack/world-packs.json").read_bytes())
-sections = {"ATM10 matches": [], "Other content": [], "Needs integration": []}
+late = json.loads((ROOT / "tests/late-crafts.json").read_bytes())
+sections = {"ATM10 matches": [], "Other content": [], "Included with integration": [], "Outside the trial": []}
 for key, row in catalog["packages"].items():
     group = "ATM10 matches" if row["atm10"] or row["indirect_atm10"] else "Other content"
     note = {"both":"Both sides", "client":"Client", "server":"Server"}[row["side"]]
     if row["status"] == "blocked":
-        group = "Needs integration"
+        group = "Included with integration" if key in late["catalog_matches"] else "Outside the trial"
         note = {
             "mifa":"Needs Industrial Foregoing, which targets an older native build.",
-            "compact_blocks":"17 recipes conflict with VastCompressed.",
+            "compact_blocks":"[Optional stonecutter exchange](late-crafts.md) resolves 17 competing recipes.",
+            "vaststar":"[Optional Valor Core recipe](late-crafts.md) replaces nine missing Vast Adventures inputs.",
+            "arsenal":"Gameplay requires Arsenal Core. No compatible core found.",
+            "deepbore_quarry":"The newer all-in-one native package targets an older 26.3 build.",
+            "wayfarer_stones":"The combined native release targets 26.3 and older mixins.",
+            "vastpacks":"The Vast Backpacks successor targets an older SDK.",
+            "voltz":"Voltz Core was found only in the archived Native V1 format.",
             "regions_unexplored":"Use the desert overlay below. The port lacks natural biome placement.",
             "towns_and_towers_horizon":"The wrapper needs a Java archive. Use the standalone world pack instead."
         }.get(key, row["blockers"][0].replace("|", "/"))
@@ -30,6 +37,7 @@ lines = [
     "**Experimental group test.** [Public download contents](ports/included.md) · [Settings compared to ATM10](atm-settings.md) · [Test instructions](#test-together)", "",
     "The scan found 51 data-only projects across 217 checked releases. The tables show the first compatibility check. Actual placement, recipes and progression need testing in the game. An older game label means the publisher did not target this exact version.", "",
     "Rows marked **Included** match the public registry edition by hash. [Outlands results and exclusions](outlands.md) · [Install five world packs](setup.md#add-world-packs)", "",
+    "The [largest combined trial](late-crafts.md) loaded **44 of 51** data-only projects. The seven excluded entries are listed below. Towns and Towers runs through its original world ZIP.", "",
     "## World packs", "",
     "These five ATM10 projects publish ordinary Minecraft data packs. They belong in a new world’s datapacks folder. The files stay with their publishers. The installer verifies both SHA-256 and SHA-512.", "",
     "| Pack | Version | Check against 26.4.1 |", "| --- | --- | --- |"

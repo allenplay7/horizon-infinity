@@ -6,6 +6,8 @@ The scan found 51 data-only projects across 217 checked releases. The tables sho
 
 Rows marked **Included** match the public registry edition by hash. [Outlands results and exclusions](outlands.md) · [Install five world packs](setup.md#add-world-packs)
 
+The [largest combined trial](late-crafts.md) loaded **44 of 51** data-only projects. The seven excluded entries are listed below. Towns and Towers runs through its original world ZIP.
+
 ## World packs
 
 These five ATM10 projects publish ordinary Minecraft data packs. They belong in a new world’s datapacks folder. The files stay with their publishers. The installer verifies both SHA-256 and SHA-512.
@@ -71,20 +73,25 @@ Nullscape changes the End. Three Stardust packs share a map icon metadata file, 
 | [More Villages](https://github.com/horizon-rust/horizon-mods/blob/main/mods/villages.toml) | 1.0.0 | 26.3 | **Included**. Both sides |
 | [Wild Ruins](https://github.com/horizon-rust/horizon-mods/blob/main/mods/wildruins.toml) | 1.0.0 | 26.3 | **Included**. Both sides |
 
-## Needs integration (10)
+## Included with integration (3)
 
 | Project | Version | Game | Notes |
 | --- | --- | --- | --- |
-| [Arsenal (assets)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/arsenal.toml) | 0.2.1 | 26.3 | Publisher requires the separate native component arsenal_core for gameplay. |
-| [Compact Blocks](https://github.com/horizon-rust/horizon-mods/blob/main/mods/compact_blocks.toml) | 0.1.0 | 26.3 | 17 recipes conflict with VastCompressed. |
-| [Deepbore Quarry (assets)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/deepbore_quarry.toml) | 0.1.0 | 26.3 | Publisher requires the separate native component deepbore_quarry_native for gameplay. |
-| [More Industrial Foregoing Addons](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mifa.toml) | 0.2.4 | 26.3 | Needs Industrial Foregoing, which targets an older native build. |
+| [Compact Blocks](https://github.com/horizon-rust/horizon-mods/blob/main/mods/compact_blocks.toml) | 0.1.0 | 26.3 | [Optional stonecutter exchange](late-crafts.md) resolves 17 competing recipes. |
 | [Regions Unexplored](https://github.com/horizon-rust/horizon-mods/blob/main/mods/regions_unexplored.toml) | 0.5.12 | 26.3 | Use the desert overlay below. The port lacks natural biome placement. |
+| [Vast Star](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vaststar.toml) | 0.1.1 | 26.3 | [Optional Valor Core recipe](late-crafts.md) replaces nine missing Vast Adventures inputs. |
+
+## Outside the trial (7)
+
+| Project | Version | Game | Notes |
+| --- | --- | --- | --- |
+| [Arsenal (assets)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/arsenal.toml) | 0.2.1 | 26.3 | Gameplay requires Arsenal Core. No compatible core found. |
+| [Deepbore Quarry (assets)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/deepbore_quarry.toml) | 0.1.0 | 26.3 | The newer all-in-one native package targets an older 26.3 build. |
+| [More Industrial Foregoing Addons](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mifa.toml) | 0.2.4 | 26.3 | Needs Industrial Foregoing, which targets an older native build. |
 | [Towns and Towers (Horizon loader)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/towns_and_towers_horizon.toml) | 1.13.13 | 26.3 | The wrapper needs a Java archive. Use the standalone world pack instead. |
-| [Vast Packs (content)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastpacks.toml) | 0.1.0 | 26.3 | Publisher requires the separate native component vastpacks_native for gameplay. |
-| [Vast Star](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vaststar.toml) | 0.1.1 | 26.3 | Publisher requires the separate native component vastadventures for gameplay. |
-| [Voltz (assets)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/voltz.toml) | 0.3.0 | 26.3 | Publisher requires the separate native component voltz_core for gameplay. |
-| [Wayfarer Stones (assets)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/wayfarer_stones.toml) | 0.6.1 | 26.3 | Publisher requires the separate native component wayfarer_stones_native for gameplay. |
+| [Vast Packs (content)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vastpacks.toml) | 0.1.0 | 26.3 | The Vast Backpacks successor targets an older SDK. |
+| [Voltz (assets)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/voltz.toml) | 0.3.0 | 26.3 | Voltz Core was found only in the archived Native V1 format. |
+| [Wayfarer Stones (assets)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/wayfarer_stones.toml) | 0.6.1 | 26.3 | The combined native release targets 26.3 and older mixins. |
 
 ## Test together
 

@@ -1,0 +1,133 @@
+{
+  "game": "26.4.1",
+  "nightly": "0342a42",
+  "stage": "Workshop with Outlands plus optional Compact Blocks and Vast Star",
+  "native_projects": 33,
+  "world_zip_count": 10,
+  "concurrent_guests": 1,
+  "scope": "Existing disposable Windows world, supplied ingredients, normal crafting and stonecutter slots. No claim of survival acquisition.",
+  "client": {
+    "total": 115,
+    "hmods": 82
+  },
+  "catalog_matches": [
+    "additional_lights",
+    "betterdeserttemples",
+    "betterendisland",
+    "betterfortresses",
+    "betterjungletemples",
+    "betteroceanmonuments",
+    "betterstrongholds",
+    "betterwitchhuts",
+    "compact_blocks",
+    "cratedelight",
+    "crystalix",
+    "day_counter",
+    "ends_delight",
+    "factory_blocks",
+    "flesh_to_leather",
+    "karak_house",
+    "kotost_gems",
+    "kotost_mage_items",
+    "mcwdoors",
+    "mcwfences",
+    "mcwpaths",
+    "mcwtrpdoors",
+    "mostructures",
+    "mvs",
+    "nethersdelight",
+    "netherstarrecipe",
+    "oceansdelight",
+    "regions_unexplored",
+    "repurposed_structures",
+    "salvage",
+    "silentgems",
+    "silk_spawners",
+    "simplylight",
+    "trinketlantern",
+    "underground_villages",
+    "useful_armory",
+    "vastcompressed",
+    "vastdepths",
+    "vastores",
+    "vaststar",
+    "vastunify",
+    "villages",
+    "wildruins",
+    "xtonesreworked"
+  ],
+  "excluded": [
+    "arsenal",
+    "deepbore_quarry",
+    "mifa",
+    "towns_and_towers_horizon",
+    "vastpacks",
+    "voltz",
+    "wayfarer_stones"
+  ],
+  "pins": {
+    "vastcompressed": "827bacfddf297e32480eb5fce18904dc1724b4470debf5f667f0b6ad67c15cdf",
+    "compact_blocks": "5e0920e6858c772d0102a39fb7cb4ea011051966dc16d524eb686b66b08e0531",
+    "vaststar": "65fad9ffe488b425dd5ee1ac02c86e5edafb784a57ca2b3fa5f396ae178b6c7c",
+    "infinity_workshop_capstone": "0e583a5d865936c7d4f6b97a003cc9f21d3e3265ee134d0800fe6ea07ecb4216"
+  },
+  "server": {
+    "total": 104,
+    "hmods": 71
+  },
+  "world_overlay_sha256": "535392a7fa9a5a2bb31b653d1b2d358cbb174094bc7dabd5489f58e5e29a221e",
+  "client_runs": {
+    "forge115": {
+      "chunks": 81,
+      "elapsed_seconds": 89.3275293,
+      "error": null,
+      "frames": 9146,
+      "generated": 98,
+      "meshed_sections": 1638,
+      "player": [
+        -2.5,
+        160.0,
+        6.5
+      ]
+    },
+    "forge115-reopen": {
+      "chunks": 81,
+      "elapsed_seconds": 11.0688271,
+      "error": null,
+      "frames": 796,
+      "generated": 81,
+      "meshed_sections": 1176,
+      "player": [
+        -2.5,
+        160.0,
+        6.5
+      ]
+    }
+  },
+  "stonecutter_round_trip": [
+    "9 minecraft:andesite",
+    "1 vastcompressed:andesite_1",
+    "1 compact_blocks:compact_andesite",
+    "1 vastcompressed:andesite_1",
+    "9 minecraft:andesite"
+  ],
+  "crafting": [
+    "Supplied the nine inputs to the replacement recipe, including a Frontier Beacon Core.",
+    "Took one vaststar:valor_core in slot 200. The dragon breath returned a glass bottle.",
+    "Used the crafted Valor Core with eight supplied ingredients to craft one vaststar:vast_star in the original recipe."
+  ],
+  "after_restart": {
+    "inventory": {
+      "minecraft:andesite": 9,
+      "minecraft:glass_bottle": 1,
+      "vaststar:vast_star": 1
+    },
+    "server_confirmed_andesite_and_star": true,
+    "world_zip_count": 10
+  },
+  "warnings": [
+    "The loader rejects the original Valor Core recipe before the world data pack supplies its replacement. This is still logged on restart.",
+    "Only andesite tested interactively. Other conversion pairs are checked statically.",
+    "Keep these mods installed for existing worlds."
+  ]
+}

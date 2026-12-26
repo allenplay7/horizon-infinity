@@ -1,0 +1,39 @@
+# Optional late-game recipes
+
+[Workshop setup](combined.md) · [All data projects](content.md) · [Test results](../tests/late-crafts.json)
+
+This Windows trial adds Compact Blocks and Vast Star to Workshop with Outlands. The guest loads **115 packages** and the server loads **104**. The world uses ten ZIPs. The two original mod archives stay intact. A local world data pack supplies the recipe changes.
+
+## Install before starting the server
+
+1. Follow [Workshop with Outlands](combined.md) through the `bind-combined.py --outlands --apply` step. Leave both programs stopped.
+2. In the same repository folder, run the first command to check the exact package set. Run the second command to add the two mods and their world recipes.
+
+```powershell
+python integrations/recipes/compact.py .\trial
+python integrations/recipes/compact.py .\trial --apply
+```
+
+3. Use the updated guest and server together. Keep both mods and `zzz_infinity_endgame.zip` enabled for this save.
+
+**Start a fresh world.** An earlier trial save refused to open after Vast Star was removed. The script uses hard links and requires the cache and trial directories on the same drive.
+
+## Compact Blocks
+
+Use a 3×3 crafting grid to compress nine ordinary blocks into the first VastCompressed tier. Put that block in a stonecutter to switch to Compact Blocks. The exchange also works in reverse. Both families keep their normal unpacking recipes. The pack checks each of the first three tiers for 17 materials, covering 51 block pairs.
+
+In the dedicated test, nine andesite became one VastCompressed block. The guest converted it to a Compact Blocks variant and back, then unpacked exactly nine andesite. The other materials have static recipe checks only.
+
+## Vast Star
+
+The original Valor Core requires nine items from Vast Adventures. This optional recipe lets players use a [Frontier Beacon Core](../progression/endgame/README.md) instead, along with eight other ingredients. The other eight Vast Star recipes stay unchanged.
+
+| Left | Middle | Right |
+| --- | --- | --- |
+| Echo Shard | Dragon’s Breath | Echo Shard |
+| Heart of the Sea | Frontier Beacon Core | Heart of the Sea |
+| Netherite Ingot | Totem of Undying | Netherite Ingot |
+
+Horizon reports the missing item `vastadventures:gem_solar` while reading the mod. The world data pack loads later and supplies the replacement. A connected guest [crafted the Valor Core](images/valor-core.png) and used it in the original Vast Star recipe. The server and client confirmed one star and nine andesite after restart. The test used supplied inputs. Gathering and crafting the entire chain in survival remains unverified.
+
+![Vast Star in the crafting table output on a dedicated server](images/vast-star.png)

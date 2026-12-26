@@ -1,5 +1,7 @@
 # Unreleased
 
+- Add [optional Compact Blocks and Vast Star integration](docs/late-crafts.md). Test a 115-package guest, 104-package server and ten world ZIPs. Confirm a nine-block compression round trip and a crafted Vast Star after restart.
+
 - Combine Workshop with Outlands in a [113-package guest and 102-package server trial](docs/combined.md). Keep the existing 33 native projects and nine world packs.
 - Verify manual trophy crafting, three milestones and 34 XP through restart. Confirm paired doors and the ElevatorID map fix.
 

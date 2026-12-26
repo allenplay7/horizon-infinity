@@ -259,7 +259,7 @@ def pack_contents(registry, release, native):
     lines.extend(["", "The combined trial includes Harvest Quartermaster. Workshop also adds Infinity Workshop "
                   "for refined glowstone crafting. [Workshop with Outlands](../combined.md#workshop-with-outlands) "
                   "includes eight more WASM packages and the [Frontier Beacon Core](../../progression/endgame/README.md). "
-                  "The tested guest has 113 packages and the server has 102. The nine world ZIPs are counted separately.", "", "## Original content", "",
+                  "The tested guest has 113 packages and the server has 102. [Compact Blocks and Vast Star](../late-crafts.md) raise those counts to 115 and 104, with ten world ZIPs.", "", "## Original content", "",
                   "The optional native preview also loads six data packages. [Quest guide](../../progression/README.md) · [Exact hashes](../../pack/content.lock.json)", ""])
     lines.extend(f"- {pin['file']}" for pin in load("pack/content.lock.json").values())
     return chr(10).join(lines) + chr(10)
