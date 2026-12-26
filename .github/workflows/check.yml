@@ -31,6 +31,7 @@ jobs:
           python tools/build-expanded.py
           python tools/build-frontier.py
           python tools/build-frontier.py --outlands
+          python tools/outlands-compression.py
           python tools/core.py
           python tools/quests.py --check
           python tools/generate-workshop-config-index.py --check
