@@ -117,5 +117,17 @@
     "note": "Native preview. Independent player inventories and two saved claims after restart. Nine upstream advancements failed.",
     "tested": "lootr",
     "tested_sha256": "24b4569b21e3e5311b7054c696fec01d8d601fd6e69f7d1b08f58e38b43a8136"
+  },
+  "refined-storage": {
+    "status": "Partial",
+    "tested": "refined_storage_horizon",
+    "tested_sha256": "c9c813cb985800a0c646ff717458e7e3066d55a867ef338c2f1e26bc862edfcd",
+    "note": "Creative Controller placed and reopened after dedicated restart. Disk storage and autocrafting untested."
+  },
+  "yungs-better-strongholds-neoforge": {
+    "status": "Partial",
+    "tested": "betterstrongholds",
+    "tested_sha256": "4de527d4dfa7a8f4adc6d5c6389b05c3825d3a25fc3af8ae2adc53e7a4880ffb",
+    "note": "Fresh server located a custom stronghold. Interior and loot untested."
   }
 }

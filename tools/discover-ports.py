@@ -72,9 +72,10 @@ for r in rows:
         pins=json.loads((root/'pack/pack.lock.json').read_bytes())
         native=json.loads((root/'pack/native.lock.json').read_bytes())
         i=rule['tested']
-        current=(pins|native).get(i,{})
+        extra=json.loads((root/'pack/expansion.lock.json').read_bytes())['mods']
+        current=(pins|native|extra).get(i,{})
         if (i not in matches or current.get('sha256')!=rule['tested_sha256']
-                or (i in pins and current not in ports[i]['versions'])):rule={}
+                or (i in pins or i in extra) and not any(v['sha256']==current['sha256'] for v in ports[i]['versions'])):rule={}
     out.append(dict(projectID=r['projectID'],name=r['name'],slug=r['slug'],java=java,ports=sorted(matches),
         status=rule.get('status','Experimental' if matches else 'Missing'),note=rule.get('note','')))
 save('compatibility',out)

@@ -146,7 +146,7 @@ def make_lists(groups, original, registry, base, native):
         f"- **{counts['candidate']} candidate matches**. These need gameplay tests.",
         f"- **{counts['alternative']} alternative-only matches**. These projects still lack a tracked direct port.",
         "",
-        "Candidate links show a version and its declared game target. Base pins are in the experimental profile. "
+        "Candidate links show a version and its declared game target. Base pins are in Experimental 2. "
         "Native previews require the separate opt-in profile and a matching Horizon build. Other listings are unverified in this pack.",
         "",
         "## Partially tested",
@@ -209,7 +209,7 @@ def main():
     compatibility = load("database/compatibility.json")
     original = load("database/atm10-original.json")
     registry = load("database/horizon-ports.json")
-    base = load("pack/pack.lock.json")
+    base = load("pack/pack.lock.json") | load("pack/expansion.lock.json")["mods"]
     native = load("pack/native.lock.json")
 
     original_projects = {file["projectID"]: file for file in original["files"]}

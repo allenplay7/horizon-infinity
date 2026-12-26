@@ -1,0 +1,76 @@
+{
+  "game": "26.4.1",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "mods": {
+    "autopickup": {
+      "api": "0.2",
+      "file": "autopickup-horizon-1.4.21.hmod",
+      "game": "26.4.1",
+      "kind": "wasm",
+      "published": "2026-12-24",
+      "sha256": "05df5ef81c3aff19d1bd02b67e24c666417906d922cf041edd501c3be963f872",
+      "side": "server",
+      "size": 4206157,
+      "source": "https://github.com/Lukarbonite/AutoPickup/tree/multi-version/horizon",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/autopickup-1.4.21/autopickup-horizon-1.4.21.hmod",
+      "version": "1.4.21",
+      "wasm_sha512": "86d914c890b6946bf907af1b91a5dd3be949283245f02507fe9197981399c2dfc9efd74e4c91dfb814bb384a6099b59bcc7d647f6deff36ae21eaf833582d71b"
+    },
+    "betterstrongholds": {
+      "api": "0.2",
+      "file": "betterstrongholds.hmod",
+      "game": "26.4.1",
+      "kind": "data",
+      "published": "2026-12-25",
+      "sha256": "4de527d4dfa7a8f4adc6d5c6389b05c3825d3a25fc3af8ae2adc53e7a4880ffb",
+      "side": "both",
+      "size": 275262,
+      "source": "https://github.com/AdLf0208/betterstrongholds",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betterstrongholds-0.2.6/betterstrongholds.hmod",
+      "version": "0.2.6"
+    },
+    "papillon_combat": {
+      "api": "0.2",
+      "file": "papillon_combat-1.0.0.hmod",
+      "game": "26.4.1",
+      "kind": "wasm",
+      "published": "2026-12-25",
+      "sha256": "582fdfe4b73ea61a50c2bedcecfc2af96b0ae8e81d9fa9e8790d043f69d96f69",
+      "side": "both",
+      "size": 4207399,
+      "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_combat",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_combat-1.0.0/papillon_combat-1.0.0.hmod",
+      "version": "1.0.0",
+      "wasm_sha512": "68b23f8b7a46e61a6ac2462d2726eeb37fb737909043e92a2ba0ec95a65d6d647da61d75239c1091b31a893f38ca6379078d26467a07ef3eb40a1e9e499eb3a7"
+    },
+    "papillon_compass": {
+      "api": "0.2",
+      "file": "papillon_compass-1.0.0.hmod",
+      "game": "26.4.1",
+      "kind": "wasm",
+      "published": "2026-12-25",
+      "sha256": "3ee53bcd73ee318f55e8d0db6fc9a1a3143923752db096d4252442d04bf59530",
+      "side": "both",
+      "size": 4285142,
+      "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_compass",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_compass-1.0.0/papillon_compass-1.0.0.hmod",
+      "version": "1.0.0",
+      "wasm_sha512": "2f7fc8ef28f7f5b03bc465589d97a1bd4784ad4af40fba4e481f966bc48e2772c810604d66504faf55281af91294f0ac39bd83557b5552afe5a5c607f038460d"
+    },
+    "refined_storage_horizon": {
+      "api": "0.2",
+      "file": "refined_storage_horizon-2.1.9.hmod",
+      "game": "26.4.1",
+      "kind": "wasm",
+      "published": "2026-12-26",
+      "sha256": "c9c813cb985800a0c646ff717458e7e3066d55a867ef338c2f1e26bc862edfcd",
+      "side": "both",
+      "size": 6714055,
+      "source": "https://github.com/redere1234/refined-storage-horizon",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/refined_storage_horizon-2.1.9/refined_storage_horizon-2.1.9.hmod",
+      "version": "2.1.9",
+      "wasm_sha512": "ce73ddfd96854bd228eb558cc67ceba219f9c88d55df37c928ee3a91139661d99b71997e3fa3f78a2e7bfa6653701f5a203ac13021ebbe62f59357eb1d8a7b10"
+    }
+  },
+  "nightly": "nightly-2026-12-25-0342a42"
+}

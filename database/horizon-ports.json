@@ -23318,6 +23318,15 @@
       {
         "api": "0.2",
         "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "2c70afe7ffbf71e9b2c79a86a04cc667d68af717f4f24d44a656d04740f49239",
+        "size": 4212972,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_combat-1.1.0/papillon_combat-1.1.0.hmod",
+        "version": "1.1.0"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
         "published": "2026-12-25",
         "sha256": "582fdfe4b73ea61a50c2bedcecfc2af96b0ae8e81d9fa9e8790d043f69d96f69",
         "size": 4207399,
@@ -23349,6 +23358,15 @@
     "name": "Papillon Kill Animations",
     "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_kill",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "737eecadba7734b4a5e3488df42112893ef6b4d488792717a8a6bcd820857f75",
+        "size": 4224320,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_kill-1.1.0/papillon_kill-1.1.0.hmod",
+        "version": "1.1.0"
+      },
       {
         "api": "0.2",
         "game": "26.4.1",
@@ -28052,6 +28070,15 @@
     "name": "Seed Heart",
     "source": "https://github.com/glitchsnake/seedheart",
     "versions": [
+      {
+        "api": "native-1/4d72ee15124290ff73153c4e6ae696e730b69484/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "eb1b6f53b1d6a55ad960553f97bc93412c4c3cb1599c6c901e17b103385c9744",
+        "size": 36893,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/seedheart-0.1.2/seedheart-0.1.2.hmod",
+        "version": "0.1.2"
+      },
       {
         "api": "native-1/4d72ee15124290ff73153c4e6ae696e730b69484/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -33509,6 +33536,15 @@
     "name": "Wynncraft All in One (unofficial)",
     "source": "https://github.com/Csanad213/wynncraft-all-in-one-horizon",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "8fb0eb754fb45845d9594b077c7dd10ea48025aa925b7386911bd0b4ae76b688",
+        "size": 12843132,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wynncraft_all_in_one-0.24.0/wynncraft_all_in_one.hmod",
+        "version": "0.24.0"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",

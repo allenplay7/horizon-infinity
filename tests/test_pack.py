@@ -15,20 +15,20 @@ class Safety(unittest.TestCase):
         with self.assertRaises(ValueError):resolve({i:{'version':'1.0.1','dependencies':{j:'^1'}} for i,j in [('a','b'),('b','a')]})
     def test_network_evidence(self):
         record=read('tests/network.json')
-        self.assertEqual(record['pack'],hashlib.sha256(next((root/'dist').glob('*.hpack')).read_bytes()).hexdigest())
+        self.assertEqual(record['pack'],hashlib.sha256((root/'dist/horizon-infinity-0.1.0-experimental.1.hpack').read_bytes()).hexdigest())
         self.assertIn('state=online',record['controller']['state'])
         self.assertIn('powered=true',record['drive']['state'])
         self.assertIn('ae2:item_storage_cell_1k',record['cell'])
         self.assertIn('minecraft:iron_ingot',record['chest'])
     def test_sha256_file(self):
-        pack=next((root/'dist').glob('*.hpack'))
+        pack=(root/'dist/horizon-infinity-0.1.0-experimental.1.hpack')
         expected=hashlib.sha256(pack.read_bytes()).hexdigest()+'  '+pack.name+'\n'
         self.assertEqual((root/'dist'/(pack.name+'.sha256')).read_bytes(),expected.encode())
     def test_link(self):
         with self.assertRaises(ValueError):resolve({'x':{'wasm':{'linked':{'lib':'bad'}}},'lib':{'wasm':{'sha512':'good'}}})
     def test_identity(self):
         pins=read('pack/pack.lock.json')
-        with zipfile.ZipFile(next((root/'dist').glob('*.hpack'))) as z:
+        with zipfile.ZipFile((root/'dist/horizon-infinity-0.1.0-experimental.1.hpack')) as z:
             self.assertEqual(z.namelist(),['horizon-modpack.toml'])
             m=tomllib.loads(z.read(z.namelist()[0]).decode())
             self.assertEqual(len(m['mods']),len(pins))

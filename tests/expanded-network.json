@@ -1,0 +1,17 @@
+{
+  "game": "26.4.1",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "environment": "Windows, fresh disposable world, localhost dedicated server with two clients, console fixtures",
+  "locks": ["pack/pack.lock.json", "pack/native.lock.json", "pack/content.lock.json", "pack/expansion.lock.json"],
+  "server": {"native": 3, "wasm": 11, "data": 7},
+  "each_guest": {"native": 3, "wasm": 18, "data": 7},
+  "players": {"before": 2, "after_server_and_client_restart": 2},
+  "checks": {
+    "autopickup": "Two oak logs taken into TestTwo inventory. Second block at (44,105,40), player at (40.5,105,40.5), no dropped items left. Both logs still held after restart.",
+    "betterstrongholds": "locate structure betterstrongholds:stronghold returned (-864, ~, -1280). Interior and loot unverified.",
+    "papillon_compass": "TestOne used a compass with papillon_compass custom data. Biomes, Structures and Clear target controls appeared. Structures click accepted. Compass retained after restart. Craft and navigation untested.",
+    "papillon_combat": "One iron sword attack after cooldown. Two adjacent targets fell from 10 health to 4 and 9. A vanilla sweep could give similar results. Combo and animation unverified.",
+    "refined_storage_horizon": "TestTwo placed a Creative Controller at (41,105,40), opened the container, rejoined after server restart, and reopened it. Block entity controlador_red retained fallos_energia=0. No powered disk test."
+  },
+  "known_issue": "Nine Lootr advancements rejected on both boots."
+}

@@ -1,7 +1,19 @@
-import json,tomllib,re,sys
+import argparse
+import json,tomllib,re
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]/'configs'
-def apply(profile):
+
+
+def seed_missing(destination, text):
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with destination.open('x', encoding='utf8') as file:
+            file.write(text)
+    except FileExistsError:
+        pass
+
+
+def apply(profile, expanded=False):
     for i,r in json.loads((root/'settings.json').read_bytes()).items():
         if not r['file']:continue
         dest=profile/'config'/r['file']
@@ -12,6 +24,25 @@ def apply(profile):
             if type(n)!=int or not lo<=n<=hi:raise ValueError(k)
             text=re.sub('^'+re.escape(k)+r' = .*$',f'{k} = {n}',text,flags=re.M)
             assert tomllib.loads(text)[k]==n
-        dest.parent.mkdir(parents=True,exist_ok=True)
-        with dest.open('x',encoding='utf8') as f:f.write(text)
-if __name__=='__main__':apply(Path(sys.argv[1]))
+        seed_missing(dest, text)
+
+    if expanded:
+        seed_expansion(profile)
+
+
+def seed_expansion(profile):
+    records = json.loads((root / 'expansion.json').read_bytes())
+    for record in records.values():
+        filename = record['file']
+        if filename is None:
+            continue
+        defaults = json.dumps(record['defaults'], indent=2) + '\n'
+        seed_missing(profile / 'config' / filename, defaults)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Seed missing Horizon Infinity config files.')
+    parser.add_argument('profile', type=Path)
+    parser.add_argument('--expanded', action='store_true')
+    options = parser.parse_args()
+    apply(options.profile, expanded=options.expanded)

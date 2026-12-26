@@ -10,6 +10,8 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 | --- | --- |
 | No certified upgrade path | Use a new world. Keep each world with its original profile and backups. |
 | Incomplete survival route | Console tests establish specific machine behavior. Gathering every input and building the full chain without commands still needs testing. |
+| Experimental 2 coverage | The 20-mod registry profile generated and reopened one solo world. On the expanded native profile two local guests rejoined and the Refined Storage controller reopened. Grid transfers, disks and autocrafting still need dedicated tests. [Solo record](../tests/windows-expanded.json) · [Dedicated record](../tests/expanded-network.json) |
+| Exploration and combat | The compass menu opened, a stronghold was located and one sword swing hit two mobs. The combat result may also be explained by vanilla sweeping. Compass target persistence, stronghold exploration and Papillon combo and animation checks remain open. [Expansion results](expansion.md#what-we-tested) |
 | Missing transport recipes | Infinity Nexus Cables uses identical ingredients for gas and fluid cables at tiers 2 to 4. The pack excludes it. [Collision report](../database/rejected-cables.json) |
 | Miner interface | Four runtime sprites already existed at load. Verify the two miner menus before relying on them. |
 | Multiplayer scope | We tested local Windows clients over loopback. A public server, Linux gameplay, long sessions and lag under load remain unverified. |
@@ -19,7 +21,7 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 - **Installation.** The native pack installer resolves packs through Horizon’s registry. The Java pack importer accepts different formats. Until listing, use the [instance installer](setup.md).
 - **Version matching.** Native packages declare a game version, Horizon source revision and mixin revision. Combining arbitrary releases can fail before play. A native mod runs with your account permissions. Review its source before granting trust.
-- **Settings.** Pack overrides allow selected game settings, resource packs and scoped mod storage. The seven observed files under `config/` need the separate settings step. Existing files are preserved.
+- **Settings.** Pack overrides allow selected game settings, resource packs and scoped mod storage. The installer seeds seven base config files and, in Experimental 2, one AutoPickup file. Existing files are preserved.
 - **Port availability.** A withdrawal can make a previously available version unsuitable. Daily scans exclude withdrawn projects and revoked file hashes. Missing means no confirmed match in the sources scanned.
 
 [Launcher implementation](https://github.com/horizon-rust/horizon/blob/0342a42/launcher/src/browser/horizon/pack.rs) · [Archive rules](https://github.com/horizon-rust/horizon/blob/0342a42/crates/horizon-mod-package/src/modpack.rs)
@@ -29,7 +31,7 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 | Area | Evidence and remaining work |
 | --- | --- |
 | Native preview setup | The separate native profile uses exact source archives and requires source review and explicit trust before building. [Mekanism archive](https://github.com/allenplay7/horizon-infinity/releases/tag/native-input-0342a42) · [Native setup](native-setup.md) |
-| Lootr | Horizon rejected nine advancement files using five custom trigger IDs. Two players received independent loot and retained both claims on restart. The upstream advancement rewards remain broken. [Technical diagnosis](../integrations/lootr/README.md) |
+| Lootr | Horizon rejected nine advancement files using five custom trigger IDs. Two players received independent loot and retained both claims on restart. The upstream advancement rewards remain broken. [Upstream QA](https://github.com/allenplay7/lootr-horizon/blob/cce461a/docs/QA-ADVANCEMENT-ADMISSION-0342A42.md) · [Technical diagnosis](../integrations/lootr/README.md) |
 | Foundry | Foundry and the original Iron Furnaces share block and item IDs. Install one only. Foundry’s optional recipe transfer hook targets a different JEI port from the public pack. Six conditional recipes require Allthemodium. |
 | Shared materials | The native preview lacked a silver provider. The optional materials add-on supplies one. All five ores generated in fresh chunks. Silver ingot and silver furnace crafting worked with seeded inputs. Miner tag lookup still needs testing. |
 | Power and inventories | A powered controller does not establish that every cable, machine and storage bus can exchange items or energy. Test each direction and repeat after a save. |

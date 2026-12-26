@@ -1,0 +1,183 @@
+{
+  "experimental_only": true,
+  "target": {
+    "game": "26.4.1",
+    "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+    "api": "0.2"
+  },
+  "candidates": {
+    "occultism_horizon": {
+      "area": "magic",
+      "version": "0.14.0-alpha.1",
+      "kind": "native",
+      "side": "both",
+      "license": "MIT AND CC-BY-3.0",
+      "native": {
+        "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "requires_native_compilation": true,
+      "requires_native_code_trust": true,
+      "dependencies": {},
+      "incompatible": {
+        "occultism": "*"
+      },
+      "source": "https://github.com/Dawnforger/occultism-horizon",
+      "registry": "https://github.com/horizon-rust/horizon-mods/blob/main/mods/occultism_horizon.toml",
+      "origin": "upstream developer release",
+      "release": "https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.14.0-alpha.1",
+      "url": "https://github.com/Dawnforger/occultism-horizon/releases/download/v0.14.0-alpha.1/occultism_horizon-0.14.0-alpha.1.hmod",
+      "sha256": "9580efd43fee20be96be400ad2077acc6c00819d6e43015bbcad0c57a0ff1029"
+    },
+    "easymagic": {
+      "area": "magic",
+      "version": "0.4.3",
+      "kind": "native",
+      "side": "both",
+      "license": "MPL-2.0",
+      "native": {
+        "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "requires_native_compilation": true,
+      "requires_native_code_trust": true,
+      "dependencies": {},
+      "incompatible": {},
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/easymagic",
+      "registry": "https://github.com/horizon-rust/horizon-mods/blob/main/mods/easymagic.toml",
+      "origin": "Horizon registry release",
+      "release": "https://github.com/horizon-rust/horizon-mods/releases/tag/easymagic-0.4.3",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/easymagic-0.4.3/easymagic.hmod",
+      "sha256": "34c164fde6abfc593ea03f97cf4ee340e80473c3b17ac83459e140298402be28"
+    },
+    "grindenchantments": {
+      "area": "magic",
+      "version": "0.4.2",
+      "kind": "native",
+      "side": "both",
+      "license": "LGPL-3.0-or-later",
+      "native": {
+        "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "requires_native_compilation": true,
+      "requires_native_code_trust": true,
+      "dependencies": {},
+      "incompatible": {},
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/grindenchantments",
+      "registry": "https://github.com/horizon-rust/horizon-mods/blob/main/mods/grindenchantments.toml",
+      "origin": "Horizon registry release",
+      "release": "https://github.com/horizon-rust/horizon-mods/releases/tag/grindenchantments-0.4.2",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/grindenchantments-0.4.2/grindenchantments.hmod",
+      "sha256": "19f0c069883c8aa5c5f1c063e99a8d80f0d47e571fc095f3f3733f3cc3119fd5"
+    },
+    "universalbonemeal": {
+      "area": "farming",
+      "version": "0.4.2",
+      "kind": "native",
+      "side": "both",
+      "license": "MPL-2.0",
+      "native": {
+        "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "requires_native_compilation": true,
+      "requires_native_code_trust": true,
+      "dependencies": {},
+      "incompatible": {},
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/universalbonemeal",
+      "registry": "https://github.com/horizon-rust/horizon-mods/blob/main/mods/universalbonemeal.toml",
+      "origin": "Horizon registry release",
+      "release": "https://github.com/horizon-rust/horizon-mods/releases/tag/universalbonemeal-0.4.2",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/universalbonemeal-0.4.2/universalbonemeal.hmod",
+      "sha256": "8c7ec23745e56fad4256ed57ac641da12c4038a02da02e37ba334d86003dd41b"
+    },
+    "papillon_compass": {
+      "area": "exploration",
+      "version": "1.0.0",
+      "kind": "wasm",
+      "side": "both",
+      "license": "MIT",
+      "native": null,
+      "requires_native_compilation": false,
+      "requires_native_code_trust": false,
+      "dependencies": {},
+      "incompatible": {},
+      "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_compass",
+      "registry": "https://github.com/horizon-rust/horizon-mods/blob/main/mods/papillon_compass.toml",
+      "origin": "Horizon registry release",
+      "release": "https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_compass-1.0.0",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_compass-1.0.0/papillon_compass-1.0.0.hmod",
+      "sha256": "3ee53bcd73ee318f55e8d0db6fc9a1a3143923752db096d4252442d04bf59530"
+    },
+    "yungsbridges": {
+      "area": "exploration",
+      "version": "0.4.2",
+      "kind": "native",
+      "side": "both",
+      "license": "LGPL-3.0-only",
+      "native": {
+        "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "requires_native_compilation": true,
+      "requires_native_code_trust": true,
+      "dependencies": {},
+      "incompatible": {},
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/yungsbridges",
+      "registry": "https://github.com/horizon-rust/horizon-mods/blob/main/mods/yungsbridges.toml",
+      "origin": "Horizon registry release",
+      "release": "https://github.com/horizon-rust/horizon-mods/releases/tag/yungsbridges-0.4.2",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/yungsbridges-0.4.2/yungsbridges.hmod",
+      "sha256": "afd0948c51c5afeda7c4cfb061a1fa912df5b9e2fdd72c96fc8661ca3e1ae4f2"
+    },
+    "things": {
+      "area": "magic and exploration equipment",
+      "version": "0.4.3",
+      "kind": "native",
+      "side": "both",
+      "license": "MIT",
+      "native": {
+        "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "requires_native_compilation": true,
+      "requires_native_code_trust": true,
+      "dependencies": {
+        "trinkets": {
+          "version": "^0.4",
+          "optional": true,
+          "reason": "Things' trinkets (socks, gloves, necklaces, the Monocle) are worn in Trinkets' slots (the G menu). Without it the tools still work."
+        }
+      },
+      "incompatible": {},
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/things",
+      "registry": "https://github.com/horizon-rust/horizon-mods/blob/main/mods/things.toml",
+      "origin": "Horizon registry release",
+      "release": "https://github.com/horizon-rust/horizon-mods/releases/tag/things-0.4.3",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/things-0.4.3/things.hmod",
+      "sha256": "ddb6bcb4fc93b23b328d68b8ad9448e752d67786bf75b3d2a480c80312701f8a"
+    },
+    "trinkets": {
+      "area": "equipment dependency",
+      "version": "0.4.4",
+      "kind": "native",
+      "side": "both",
+      "license": "MIT",
+      "native": {
+        "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "requires_native_compilation": true,
+      "requires_native_code_trust": true,
+      "dependencies": {},
+      "incompatible": {},
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/trinkets",
+      "registry": "https://github.com/horizon-rust/horizon-mods/blob/main/mods/trinkets.toml",
+      "origin": "Horizon registry release",
+      "release": "https://github.com/horizon-rust/horizon-mods/releases/tag/trinkets-0.4.4",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/trinkets-0.4.4/trinkets.hmod",
+      "sha256": "4370de9b00d277011568a7e4fc1a28fee40a286a83655f2af0bc0dd4c9fcc0b2"
+    }
+  }
+}

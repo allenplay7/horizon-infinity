@@ -2,13 +2,13 @@
 
 A community technology modpack for Horizon, inspired by All the Mods 10. Build an ME storage network, automate a furnace and explore with friends.
 
-**[Download the experimental pack](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.1)** · [Install on Windows](docs/setup.md) · [Search all mods](https://allenplay7.github.io/horizon-infinity/)
+**[Download Experimental 2](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.2)** · [Install on Windows](docs/setup.md) · [Search all mods](https://allenplay7.github.io/horizon-infinity/) · [Experimental 1](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.1)
 
 ## What can I play?
 
-The public preview includes **15 mods** for Horizon 26.4.1, nightly `0342a42`. Start a new world. Two local clients have rejoined a dedicated server with an ME drive, storage cell and player inventory intact. Keep existing worlds backed up.
+Experimental 2 includes **20 registry mods** for Horizon 26.4.1, nightly `0342a42`. It adds AutoPickup, Better Strongholds, Papillon Compass, Papillon Combat Animations and Refined Storage Horizon. Run `python tools/install.py --expanded` and start a new world. The [15-mod Experimental 1](docs/setup.md#install-on-windows) remains available for existing profiles.
 
-The **[native test profile](docs/native-setup.md)** adds Foundry, Mekanism, Lootr and six original add-ons. Stage it separately with the exact pinned inputs, including the [Mekanism source archive](https://github.com/allenplay7/horizon-infinity/releases/tag/native-input-0342a42). We tested [two-player loot, powered processing and automatic ME storage](docs/results.md) on the same nightly.
+The fresh and reopened solo world each loaded **81 chunks**. Two clients also rejoined the expanded **[native test profile](docs/native-setup.md)** after a dedicated-server restart. That profile adds Foundry, Mekanism, Lootr and six original add-ons. [Expansion results](docs/expansion.md#what-we-tested) · [Native machine and loot tests](docs/results.md)
 
 ## Find a mod
 

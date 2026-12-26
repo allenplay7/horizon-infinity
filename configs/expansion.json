@@ -1,0 +1,59 @@
+{
+  "autopickup": {
+    "schema": 1,
+    "file": "autopickup/global_config.json",
+    "scope": "server or integrated host",
+    "defaults": {
+      "autoPickup": true,
+      "autoPickupBlocks": true,
+      "autoPickupBlockXp": true,
+      "autoPickupMobLoot": false,
+      "autoPickupMobXp": false,
+      "autoPickupSplitMobLoot": false,
+      "autoPickupSplitMobXp": false,
+      "allowMaster": true,
+      "allowBlocks": true,
+      "allowBlockXp": true,
+      "allowMobLoot": true,
+      "allowMobXp": true,
+      "allowSplitMobLoot": true,
+      "allowSplitMobXp": true
+    },
+    "evidence": "The bundled Rust schema and the fresh dedicated-server config agree. Per-player preferences and operator overrides are managed by AutoPickup."
+  },
+  "betterstrongholds": {
+    "schema": 1,
+    "file": null,
+    "scope": "worldgen data",
+    "defaults": {},
+    "evidence": "The content archive contains worldgen data and declares no mod settings. No config appeared in either runtime profile."
+  },
+  "papillon_combat": {
+    "schema": 1,
+    "file": null,
+    "scope": "Horizon mod settings",
+    "defaults": {
+      "body": true,
+      "hand": true
+    },
+    "evidence": "The package registers animation toggles through Horizon's settings API. Neither runtime profile exposed a standalone config file."
+  },
+  "papillon_compass": {
+    "schema": 1,
+    "file": null,
+    "scope": "Horizon mod settings",
+    "defaults": {
+      "hud": true
+    },
+    "evidence": "The package registers the HUD toggle through Horizon's settings API. Neither runtime profile exposed a standalone config file."
+  },
+  "refined_storage_horizon": {
+    "schema": 1,
+    "file": null,
+    "scope": "Horizon mod settings",
+    "defaults": {
+      "usar_energia": true
+    },
+    "evidence": "The package registers its energy toggle through Horizon's settings API. Neither runtime profile exposed a standalone config file."
+  }
+}

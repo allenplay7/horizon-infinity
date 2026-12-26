@@ -3,19 +3,29 @@ from pathlib import Path
 import os,subprocess,sys,json,runpy,tomllib,zipfile,shutil
 root=Path(__file__).resolve().parents[1]
 tools=root/'tools'
-launcher=sys.argv[1] if len(sys.argv)>1 else str(Path(os.environ['LOCALAPPDATA'])/'Programs/Horizon Launcher/horizon-launcher.exe')
+import argparse
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('launcher',nargs='?')
+parser.add_argument('--expanded',action='store_true',help='Install the 20-mod Experimental 2 profile')
+args=parser.parse_args()
+launcher=args.launcher or str(Path(os.environ['LOCALAPPDATA'])/'Programs/Horizon Launcher/horizon-launcher.exe')
 def cli(*args):
     return json.loads(subprocess.check_output([launcher,'instance',*args,'--json']))
 def install():
     before=cli('list')
-    name='Horizon Infinity Experimental 1'
+    name='Horizon Infinity Experimental 2' if args.expanded else 'Horizon Infinity Experimental 1'
     if any(i['name']==name for i in before):raise ValueError('Instance already exists. Keep its saves and settings.')
     previous=next(i['id'] for i in before if i['selected'])
     b=runpy.run_path(str(tools/'build-pack.py'))
-    b['build']()
-    archive=next((root/'dist').glob('*.hpack'))
+    if args.expanded:
+        expanded=runpy.run_path(str(tools/'build-expanded.py'))
+        pins=expanded['build']()
+        archive=expanded['archive']
+    else:
+        b['build']()
+        pins=b['read']('pack/pack.lock.json')
+        archive=root/'dist/horizon-infinity-0.1.0-experimental.1.hpack'
     with zipfile.ZipFile(archive) as z:m=tomllib.loads(z.read('horizon-modpack.toml').decode())
-    pins=b['read']('pack/pack.lock.json')
     if {i['id']:i['sha256'] for i in m['mods']}!={k:v['sha256'] for k,v in pins.items()}:raise ValueError('Lock mismatch')
     cache=Path(os.getenv('INFINITY_CACHE',root/'.cache'))
     try:
@@ -32,7 +42,7 @@ def install():
             dst=shutil.copy(src,mods)
             if b['digest'](Path(dst).read_bytes())!=v['sha256']:raise ValueError(i)
         (home/'horizon-mods.txt').write_text(''.join('mod.'+i+':true\n' for i in pins))
-        runpy.run_path(str(tools/'generate-configs.py'))['apply'](home)
+        runpy.run_path(str(tools/'generate-configs.py'))['apply'](home, expanded=args.expanded)
         print(name,'installed:',len(pins),'checked files')
     finally:
         if not any(i['id']==previous and i['selected'] for i in cli('list')):cli('select',previous)

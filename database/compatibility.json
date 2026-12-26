@@ -4360,14 +4360,14 @@
       "refinedstorage"
     ],
     "name": "Refined Storage",
-    "note": "",
+    "note": "Creative Controller placed and reopened after dedicated restart. Disk storage and autocrafting untested.",
     "ports": [
       "refined_storage_horizon",
       "refinedstorage"
     ],
     "projectID": 243076,
     "slug": "refined-storage",
-    "status": "Experimental"
+    "status": "Partial"
   },
   {
     "java": [
@@ -5730,13 +5730,13 @@
       "betterstrongholds"
     ],
     "name": "YUNG's Better Strongholds (NeoForge) [1.20.4 - 1.21.1 ONLY]",
-    "note": "",
+    "note": "Fresh server located a custom stronghold. Interior and loot untested.",
     "ports": [
       "betterstrongholds"
     ],
     "projectID": 1015105,
     "slug": "yungs-better-strongholds-neoforge",
-    "status": "Experimental"
+    "status": "Partial"
   },
   {
     "java": [

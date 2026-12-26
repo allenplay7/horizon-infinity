@@ -3,11 +3,11 @@
 **184 of 498 ATM10 projects** have a known port, a registry candidate or a functional alternative.
 Inventory from the [ATM10 8.8 manifest](<https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859>). See [mods to port](missing.md) for the remaining projects.
 
-- **5 partially tested**. Evidence covers the scenarios listed below.
-- **163 candidate matches**. These need gameplay tests.
+- **7 partially tested**. Evidence covers the scenarios listed below.
+- **161 candidate matches**. These need gameplay tests.
 - **16 alternative-only matches**. These projects still lack a tracked direct port.
 
-Candidate links show a version and its declared game target. Base pins are in the experimental profile. Native previews require the separate opt-in profile and a matching Horizon build. Other listings are unverified in this pack.
+Candidate links show a version and its declared game target. Base pins are in Experimental 2. Native previews require the separate opt-in profile and a matching Horizon build. Other listings are unverified in this pack.
 
 ## Partially tested
 
@@ -18,6 +18,8 @@ Candidate links show a version and its declared game target. Base pins are in th
 | [Just Enough Items (JEI)](<https://www.curseforge.com/minecraft/mc-mods/jei>) | [jei\_horizon 0.5.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/jei_horizon-0.5.0>) (26.4.1, base pin)<br>[jei\_hzn 0.10.12](<https://github.com/horizon-rust/horizon-mods/releases/tag/jei_hzn-0.10.12>) (26.3) | JEI Horizon. Searched and opened recipes for the Silver Furnace, Enrichment Chamber, ME Controller and Infinity Core. Transfer pending. |
 | [Lootr (Forge & NeoForge)](<https://www.curseforge.com/minecraft/mc-mods/lootr>) | [lootr 0.4.7+hz.0342a42](<https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.7%2Bhz.0342a42>) (26.4.1, native preview) | Native preview. Independent player inventories and two saved claims after restart. Nine upstream advancements failed. |
 | [Mekanism](<https://www.curseforge.com/minecraft/mc-mods/mekanism>) | [mekanism 0.4.0+hz.0342a42](<https://github.com/allenplay7/horizon-infinity/releases/tag/native-input-0342a42>) (26.4.1, native preview)<br>[mekanism\_horizon 0.6.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mekanism_horizon-0.6.0>) (26.4.1) | Native preview. Heat generation, enrichment, cable power, smelting and five natural ore types passed with the materials add-on. |
+| [Refined Storage](<https://www.curseforge.com/minecraft/mc-mods/refined-storage>) | [refined\_storage\_horizon 2.1.9](<https://github.com/horizon-rust/horizon-mods/releases/tag/refined_storage_horizon-2.1.9>) (26.4.1, base pin)<br>[refinedstorage 0.2.50](<https://github.com/horizon-rust/horizon-mods/releases/tag/refinedstorage-0.2.50>) (26.3) | Creative Controller placed and reopened after dedicated restart. Disk storage and autocrafting untested. |
+| [YUNG's Better Strongholds (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-strongholds-neoforge>) | [betterstrongholds 0.2.6](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterstrongholds-0.2.6>) (26.4.1, base pin) | Fresh server located a custom stronghold. Interior and loot untested. |
 
 ## Functional alternatives only
 
@@ -29,12 +31,12 @@ Candidate links show a version and its declared game target. Base pins are in th
 | [Colorful Hearts](<https://www.curseforge.com/minecraft/mc-mods/colorful-hearts>) | [colored\_bars 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/colored_bars-0.1.0>) (26.3, alternative) |
 | [Corail Tombstone](<https://www.curseforge.com/minecraft/mc-mods/corail-tombstone>) | [universalgraves 0.4.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/universalgraves-0.4.4>) (26.4.1, alternative) |
 | [Crafting on a stick](<https://www.curseforge.com/minecraft/mc-mods/crafting-on-a-stick>) | [portable\_crafting 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/portable_crafting-0.1.0>) (26.3, alternative) |
-| [Explorer's Compass](<https://www.curseforge.com/minecraft/mc-mods/explorers-compass>) | [papillon\_compass 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_compass-1.0.0>) (26.4.1, alternative) |
+| [Explorer's Compass](<https://www.curseforge.com/minecraft/mc-mods/explorers-compass>) | [papillon\_compass 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_compass-1.0.0>) (26.4.1, base pin, alternative) |
 | [FTB Chunks (NeoForge)](<https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge>) | [chunkmap 0.3.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/chunkmap-0.3.0>) (26.4.1, base pin, alternative) |
 | [FTB Ultimine (NeoForge)](<https://www.curseforge.com/minecraft/mc-mods/ftb-ultimine-forge>) | [gearbox\_veinminer 0.1.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/gearbox_veinminer-0.1.3>) (26.4.1, base pin, alternative)<br>[horizon\_ultimine 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/horizon_ultimine-1.0.0>) (26.3, alternative)<br>[veinsweep 0.6.8](<https://github.com/horizon-rust/horizon-mods/releases/tag/veinsweep-0.6.8>) (26.3, alternative) |
 | [JourneyMap](<https://www.curseforge.com/minecraft/mc-mods/journeymap>) | [chunkmap 0.3.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/chunkmap-0.3.0>) (26.4.1, base pin, alternative)<br>[world\_map\_waypoints 0.2.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/world_map_waypoints-0.2.1>) (26.3, alternative) |
 | [Just Zoom](<https://www.curseforge.com/minecraft/mc-mods/just-zoom>) | [zoomify\_port 2.17.2-horizon.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/zoomify_port-2.17.2-horizon.2>) (26.4.1, alternative) |
-| [Nature's Compass](<https://www.curseforge.com/minecraft/mc-mods/natures-compass>) | [papillon\_compass 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_compass-1.0.0>) (26.4.1, alternative) |
+| [Nature's Compass](<https://www.curseforge.com/minecraft/mc-mods/natures-compass>) | [papillon\_compass 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_compass-1.0.0>) (26.4.1, base pin, alternative) |
 | [Pipez](<https://www.curseforge.com/minecraft/mc-mods/pipez>) | [infinity\_nexus\_cables 1.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_cables-1.0.1>) (26.4.1, alternative)<br>[pipes 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/pipes-1.0.0>) (26.3, alternative) |
 | [Simple Magnets](<https://www.curseforge.com/minecraft/mc-mods/simple-magnets>) | [magnet\_inventory 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/magnet_inventory-0.1.0>) (26.3, alternative) |
 | [TrashSlot](<https://www.curseforge.com/minecraft/mc-mods/trashslot>) | [inventory\_trash 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/inventory_trash-0.1.0>) (26.3, alternative) |
@@ -239,7 +241,6 @@ Candidate links show a version and its declared game target. Base pins are in th
 | --- | --- |
 | [Ranged Pumps](<https://www.curseforge.com/minecraft/mc-mods/ranged-pumps>) | [rangedpumps 0.2.10](<https://github.com/horizon-rust/horizon-mods/releases/tag/rangedpumps-0.2.10>) (26.3) |
 | [Redstone Pen](<https://www.curseforge.com/minecraft/mc-mods/redstone-pen>) | [redstonepen 0.2.27](<https://github.com/horizon-rust/horizon-mods/releases/tag/redstonepen-0.2.27>) (26.4.1) |
-| [Refined Storage](<https://www.curseforge.com/minecraft/mc-mods/refined-storage>) | [refined\_storage\_horizon 2.1.9](<https://github.com/horizon-rust/horizon-mods/releases/tag/refined_storage_horizon-2.1.9>) (26.4.1)<br>[refinedstorage 0.2.50](<https://github.com/horizon-rust/horizon-mods/releases/tag/refinedstorage-0.2.50>) (26.3) |
 | [Refined Storage - Quartz Arsenal](<https://www.curseforge.com/minecraft/mc-mods/refined-storage-quartz-arsenal>) | [refinedstorage\_quartz\_arsenal 0.2.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/refinedstorage_quartz_arsenal-0.2.2>) (26.3) |
 | [Refined Types](<https://www.curseforge.com/minecraft/mc-mods/refined-types>) | [refinedtypes 0.1.11](<https://github.com/horizon-rust/horizon-mods/releases/tag/refinedtypes-0.1.11>) (26.3) |
 | [Regions Unexplored](<https://www.curseforge.com/minecraft/mc-mods/regions-unexplored>) | [regions\_unexplored 0.5.12](<https://github.com/horizon-rust/horizon-mods/releases/tag/regions_unexplored-0.5.12>) (26.3) |
@@ -318,19 +319,20 @@ Candidate links show a version and its declared game target. Base pins are in th
 | [YUNG's Better Mineshafts (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-mineshafts-neoforge>) | [bettermineshafts 0.2.18](<https://github.com/horizon-rust/horizon-mods/releases/tag/bettermineshafts-0.2.18>) (26.3) |
 | [YUNG's Better Nether Fortresses (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-nether-fortresses-neoforge>) | [betterfortresses 0.2.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterfortresses-0.2.4>) (26.3) |
 | [YUNG's Better Ocean Monuments (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-ocean-monuments-neoforge>) | [betteroceanmonuments 0.2.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/betteroceanmonuments-0.2.2>) (26.3) |
-| [YUNG's Better Strongholds (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-strongholds-neoforge>) | [betterstrongholds 0.2.6](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterstrongholds-0.2.6>) (26.4.1) |
 | [YUNG's Better Witch Huts (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-witch-huts-neoforge>) | [betterwitchhuts 0.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterwitchhuts-0.2.0>) (26.3) |
 | [YUNG's Extras (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-extras-neoforge>) | [yungsextras 0.2.10](<https://github.com/horizon-rust/horizon-mods/releases/tag/yungsextras-0.2.10>) (26.3) |
 
-## Other packages in the Infinity profiles (8)
+## Other packages in the Infinity profiles (10)
 
 These package pins have no ATM10 project match in the current snapshot.
 
+- [autopickup 1.4.21](<https://github.com/horizon-rust/horizon-mods/releases/tag/autopickup-1.4.21>) (26.4.1, base pin)
 - [betterpingdisplay 1.0.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterpingdisplay-1.0.2>) (26.4.1, base pin)
 - [boatiview 1.0.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/boatiview-1.0.3>) (26.4.1, base pin)
 - [infinity\_nexus\_core 1.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_core-1.0.1>) (26.4.1, base pin)
 - [infinity\_nexus\_miner 1.0.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_miner-1.0.2>) (26.4.1, base pin)
 - [inventory\_hud\_next 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/inventory_hud_next-1.0.0>) (26.4.1, base pin)
+- [papillon\_combat 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_combat-1.0.0>) (26.4.1, base pin)
 - [shulkerboxtooltip\_hzn 1.0.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/shulkerboxtooltip_hzn-1.0.3>) (26.4.1, base pin)
 - [snaplook 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/snaplook-0.1.1>) (26.4.1, base pin)
 - [totemcounter 1.1.8](<https://github.com/horizon-rust/horizon-mods/releases/tag/totemcounter-1.1.8>) (26.4.1, base pin)

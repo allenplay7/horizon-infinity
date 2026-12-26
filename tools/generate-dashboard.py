@@ -5,10 +5,12 @@ def read(p):return json.loads((root/p).read_bytes())
 rows=read('database/compatibility.json')
 ports=read('database/horizon-ports.json')
 original=read('database/atm10-original.json')
-pins=read('pack/pack.lock.json')
+extra=read('pack/expansion.lock.json')['mods']
+pins=read('pack/pack.lock.json') | extra
+sides=read('database/dependencies.json') | extra
 native=read('pack/native.lock.json')
-evidence=read('tests/windows.json')
-tested=evidence['sha256']==hashlib.sha256(next((root/'dist').glob('*.hpack')).read_bytes()).hexdigest()
+evidence=read('tests/windows-expanded.json') if (root/'tests/windows-expanded.json').exists() else {}
+tested=evidence.get('sha256')==hashlib.sha256((root/'dist/horizon-infinity-0.1.0-experimental.2.hpack').read_bytes()).hexdigest()
 total=len(rows)
 metrics={'Identified':sum(bool(r['ports']) for r in rows),'Included equivalents':sum(bool(set(r['ports'])&pins.keys()) for r in rows),'Gameplay evidence':sum(r['status'] in ('Partial','Verified') for r in rows),'Parity verified':sum(r['status']=='Verified' for r in rows),'Missing':sum(r['status']=='Missing' for r in rows)}
 e=lambda s:html.escape(str(s),quote=True)
@@ -20,11 +22,11 @@ page="""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport con
 <h1>Horizon Infinity</h1>"""
 page+=f'<p><a href="quests.html">Expedition log</a> · Unofficial · <a href="{e(original["source"])}">ATM10 {e(original["version"])}</a> · {total} projects · {len(ports)} registry mods · 26.4.1</p><section>'
 for title,n in metrics.items():page+=f'<article><small>{title}</small><b>{n}</b>{100*n/total:.1f}%</article>'
-page+='</section><strong>0.1.0 experimental · 15 mods</strong><p>'
+page+='</section><strong>0.1.0 Experimental 2 · 20 mods</strong><p>'
 page+=('Windows smoke tests passed 2/2 (100%). New survival world and restart.' if tested else 'Windows retest pending.')
 page+=' Full gameplay compatibility is unmeasured. A candidate may cover only part of a Java mod. Highlighted ports are bundled.</p>'
 page+='<details><summary>Pack contents and release blockers</summary><ul>'
-for i,v in pins.items():page+=f'<li>{e(ports[i]["name"])} · {e(v["version"])} · {e(read("database/dependencies.json")[i]["side"])}</li>'
+for i,v in pins.items():page+=f'<li>{e(ports[i]["name"])} · {e(v["version"])} · {e(sides[i]["side"])}</li>'
 page+='</ul>Cables failed three crafting checks. The separate native build adds Mekanism, Foundry and Lootr. Personal loot works. Nine Lootr achievements failed validation. Two local clients rejoined a Windows dedicated server. AE2 power and hopper smelting passed with console fixtures. Survival automation remains open.</details><nav><input id=q placeholder="Find a mod or port" aria-label="Find a mod or port"><select id=s aria-label="Filter"><option value="">All statuses</option><option>Included</option>'
 for status in sorted({r['status'] for r in rows}):page+='<option>'+e(status)+'</option>'
 page+=f'</select><span id=count>{total} results</span></nav><div><table><thead><tr><th>Original project</th><th>Assessment</th><th>Horizon candidates</th></tr></thead><tbody>'
