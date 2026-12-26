@@ -72,6 +72,10 @@ def install(args):
             cache, jar=args.atm_structures, include_structures=not args.world_packs or args.atm_structures is not None,
             **({"small_structures": True} if args.small_structures else {}),
         )
+    compression = None
+    if args.compression:
+        compression = runpy.run_path(str(tools / "outlands-compression.py"))
+        compression_payload = compression["preflight"](cache)
     extras = None
     if args.client_extras:
         extras = runpy.run_path(str(tools / "stage-client-extras.py"))
@@ -133,10 +137,12 @@ def install(args):
         if extras is not None:
             installed = extras["stage"](home, cache=cache)
             print(f"Installed client extras: {', '.join(installed)}")
+        if compression is not None:
+            compression["stage"](home, compression_payload)
         if args.native_jei:
             build = install_native_viewer(launcher, instance["id"])
             print(f"Verified native JEI for the new Outlands instance at {build}.")
-        print(name,'installed:',len(enabled),'checked files')
+        print(name,'installed:',len(list(mods.glob('*.hmod'))),'archives')
         if world_worker is not None:
             print('Start the prepared world with this PowerShell command')
             print(f'& "{launcher}" play --instance "{name}" --world InfinityOutlandsPlus')

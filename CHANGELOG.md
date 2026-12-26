@@ -1,5 +1,7 @@
 # Unreleased
 
+- Enabled [Compact Blocks](docs/compression.md) on fresh full Outlands installs. All 51 exchanges passed in both directions. Use `--no-compression` on the client and server to keep the previous nine ZIPs.
+
 - Included [13 Expedition quests](docs/outlands.md#expedition-quests) in the full Outlands installer for clients and hosts.
 - Updated [Workshop Frontier](docs/workshop-checks.md) to track five personal loot milestones. Checked separate loot inventories after restart and sampled the six texture atlases flagged by the dedicated server.
 

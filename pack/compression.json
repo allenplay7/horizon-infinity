@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "compact_blocks": {
+      "file": "compact_blocks-0.1.0.hmod",
+      "version": "0.1.0",
+      "sha256": "5e0920e6858c772d0102a39fb7cb4ea011051966dc16d524eb686b66b08e0531"
+    },
+    "vastcompressed": {
+      "file": "vastcompressed-0.1.1.hmod",
+      "version": "0.1.1",
+      "sha256": "827bacfddf297e32480eb5fce18904dc1724b4470debf5f667f0b6ad67c15cdf"
+    }
+  },
+  "overlay": {
+    "sha256": "a81ff84630802175364b9d7b6249aa03c8e9ba9a06f7400853728fda021ec0a3",
+    "file": "zzz_infinity_compression.zip"
+  },
+  "materials": [
+    "andesite",
+    "basalt",
+    "blackstone",
+    "calcite",
+    "cobbled_deepslate",
+    "cobblestone",
+    "diorite",
+    "dirt",
+    "end_stone",
+    "granite",
+    "gravel",
+    "netherrack",
+    "red_sand",
+    "sand",
+    "soul_sand",
+    "stone",
+    "tuff"
+  ],
+  "tiers": 3
+}

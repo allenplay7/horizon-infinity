@@ -21,6 +21,8 @@ python integrations/recipes/compact.py .\trial --apply
 
 ## Compact Blocks
 
+For the regular installer, see [Outlands compression](compression.md). Keep the two setups separate. Workshop combines these exchanges with a Valor Core recipe in one ZIP.
+
 Use a 3×3 crafting grid to compress nine ordinary blocks into the first VastCompressed tier. Put that block in a stonecutter to switch to Compact Blocks. The exchange also works in reverse. Both families keep their normal unpacking recipes. The pack checks each of the first three tiers for 17 materials, covering 51 block pairs.
 
 In the dedicated test, nine andesite became one VastCompressed block. The guest converted it to a Compact Blocks variant and back, then unpacked exactly nine andesite. The other materials have static recipe checks only.

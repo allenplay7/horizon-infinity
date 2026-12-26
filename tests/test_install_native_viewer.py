@@ -109,6 +109,7 @@ class InstallNativeViewerTests(unittest.TestCase):
         switcher = Mock(side_effect=switch)
         workers = {
             "outlands-world.py": {"preflight": Mock(return_value=(b"a", b"b")), "prepare": world},
+            "outlands-compression.py": {"preflight": Mock(), "stage": Mock(side_effect=lambda *_: events.append("stage compression"))},
             "build-pack.py": {"digest": digest},
             "build-frontier.py": {"build": Mock(return_value=pin)},
             "generate-configs.py": {"seed_outlands": Mock(), "apply": Mock()},
@@ -134,7 +135,8 @@ class InstallNativeViewerTests(unittest.TestCase):
         self.assertEqual(switcher.call_count, int(mode != "stock"))
         if mode != "stock":
             self.assertLess(events.index("stage world"), events.index("stage extras"))
-            self.assertLess(events.index("stage extras"), events.index("switch"))
+            self.assertLess(events.index("stage extras"), events.index("stage compression"))
+            self.assertLess(events.index("stage compression"), events.index("switch"))
         if mode == "failed":
             self.assertNotIn("installed:", output.getvalue())
             self.assertNotIn(" play ", output.getvalue())

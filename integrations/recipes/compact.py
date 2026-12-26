@@ -69,7 +69,7 @@ def star_package(path):
     return replace(star, recipes=kept + [(signature[0], signature[1], VALOR_PATH)])
 
 
-def prepare(compact, vast):
+def prepare(compact, vast, *, with_valor=True):
     package = inspect(compact, MOD)
     inspect(vast, "vastcompressed")
     changes, replaced = {}, set()
@@ -99,7 +99,8 @@ def prepare(compact, vast):
     if len(changes) != 102 or len(kept) != 85 or len(package.recipes) != 102:
         raise ValueError("Unexpected compression family")
     # Stonecutting offers individual choices. Check all remaining ordinary crafting inputs.
-    changes[VALOR_PATH] = VALOR
+    if with_valor:
+        changes[VALOR_PATH] = VALOR
     data = io.BytesIO()
     metadata = {"pack": {"min_format": [129, 0], "max_format": [129, 0],
                          "description": "Infinity compression conversions"}}

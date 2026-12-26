@@ -17,7 +17,7 @@ for key, row in catalog["packages"].items():
         group = "Included with integration" if key in late["catalog_matches"] else "Outside the trial"
         note = {
             "mifa":"Needs Industrial Foregoing, which targets an older native build.",
-            "compact_blocks":"[Optional stonecutter exchange](late-crafts.md) resolves 17 competing recipes.",
+            "compact_blocks":"[Outlands stonecutter exchanges](compression.md) resolve 17 competing recipes.",
             "vaststar":"[Optional Valor Core recipe](late-crafts.md) replaces nine missing Vast Adventures inputs.",
             "arsenal":"Gameplay requires Arsenal Core. No compatible core found.",
             "deepbore_quarry":"The newer all-in-one native package targets an older 26.3 build.",

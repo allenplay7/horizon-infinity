@@ -1,4 +1,4 @@
-"""Verify a stopped Outlands profile against the reviewed eight- or nine-ZIP setup, without network access."""
+"""Verify a stopped Outlands profile against the reviewed eight-, nine-, or ten-ZIP layouts, without network access."""
 import argparse
 import hashlib
 import json
@@ -13,6 +13,9 @@ COMPANION = "infinity_local_world_registrations"
 EXPEDITION = OPTIONS["EXPEDITION_ID"]
 EXPEDITION_FILE = OPTIONS["EXPEDITION_FILE"]
 SMALL_STRUCTURES = "supplement-small-structures.zip"
+COMPACT = "compact_blocks"
+COMPACT_FILE = "compact_blocks-0.1.0.hmod"
+COMPRESSION_FILE = "zzz_infinity_compression.zip"
 EXTRAS_RECEIPT = ".infinity-client-extras.json"
 
 
@@ -70,6 +73,28 @@ def world_pins():
     wanted = read("tests/structures.json")["outlands"]["world_zips"]
     wanted["infinity_features.zip"] = read("tests/outlands-review.json")["retest"]["feature_zip_sha256"]
     return wanted
+
+
+def add_compression_pins(pins, archives, world):
+    catalog = read("database/content-catalog.json")["packages"]
+    lock = read("pack/compression.json")
+    overlay = lock["overlay"]
+
+    def input_pin(pin):
+        return {"file": pin["url"].rsplit("/", 1)[-1], "version": pin["version"], "sha256": pin["sha256"]}
+
+    compact = input_pin(catalog[COMPACT])
+    vast = input_pin(catalog["vastcompressed"])
+    if (lock["inputs"] != {COMPACT: compact, "vastcompressed": vast}
+            or compact["file"] != COMPACT_FILE or overlay["file"] != COMPRESSION_FILE
+            or not re.fullmatch(r"[a-f0-9]{64}", overlay["sha256"])):
+        return ["Compression inputs or overlay differ from the reviewed Outlands layout"]
+    archives[COMPACT_FILE] = compact["sha256"]
+    world[overlay["file"]] = overlay["sha256"]
+    if "vastcompressed" not in pins or input_pin(pins["vastcompressed"]) != vast:
+        return ["Compression requires the reviewed VastCompressed pin"]
+    return []
+
 
 
 def tracked_extras(profile, server, pins):
@@ -156,7 +181,19 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
     if require_defaults or small_structures or has_small_structures(profile, server, world):
         pin = read("pack/supplements.json")["packs"]["small-structures"]
         wanted[SMALL_STRUCTURES] = pin["sha256"]
-    errors = audit_files(packs, wanted, ".zip")
+    mods = profile / "horizon-mods"
+    lines = (profile / "horizon-mods.txt").read_text(encoding="utf-8-sig").splitlines()
+    enabled = set(pins) | {COMPANION}
+    compression_flags = [line.strip() for line in lines
+                         if line.partition(":")[0].strip() == f"mod.{COMPACT}"]
+    compression_paths = (packs / COMPRESSION_FILE, mods / COMPACT_FILE)
+    errors = []
+    if require_defaults or compression_flags or any(p.exists() or p.is_symlink() for p in compression_paths):
+        enabled.add(COMPACT)
+        errors.extend(add_compression_pins(pins, archives, wanted))
+        if len(compression_flags) > 1:
+            errors.append(f"Expected exactly one enabled compression setting {COMPACT}")
+    errors.extend(audit_files(packs, wanted, ".zip"))
     if require_defaults and not server:
         for name in sorted(extras_pins.keys() - extras.keys()):
             errors.append(f"Missing default client extra {name}")
@@ -168,9 +205,6 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
     else:
         # Do not parse unverified packs to reconstruct the companion.
         archives[companion] = None
-    mods = profile / "horizon-mods"
-    lines = (profile / "horizon-mods.txt").read_text(encoding="utf-8-sig").splitlines()
-    enabled = set(pins) | {COMPANION}
     expedition_path = mods / EXPEDITION_FILE
     expedition_flag = any(line.partition(":")[0].strip() == f"mod.{EXPEDITION}" for line in lines)
     if require_defaults or expedition_path.exists() or expedition_path.is_symlink() or expedition_flag:
@@ -221,8 +255,8 @@ def main():
     parser.add_argument("--server", action="store_true")
     parser.add_argument("--world", default="InfinityOutlandsPlus")
     parser.add_argument("--native-jei", action="store_true", help="Expect the reversible native viewer layout")
-    parser.add_argument("--small-structures", action="store_true", help="Require the complete nine-ZIP layout")
-    parser.add_argument("--defaults", action="store_true", help="Require nine world ZIPs, base Expedition, and all three extras on clients")
+    parser.add_argument("--small-structures", action="store_true", help="Require Small Structures in the world ZIPs")
+    parser.add_argument("--defaults", action="store_true", help="Require ten world ZIPs, base Expedition, Compact Blocks and all three extras on clients")
     parser.add_argument("--hud", action="store_true",
                         help="Compare client HUD choices with fresh defaults, including intentional customizations")
     logs = parser.add_mutually_exclusive_group()
@@ -232,7 +266,7 @@ def main():
     try:
         errors = check(args.profile, args.server, args.world, args.native_jei, args.small_structures,
                        require_defaults=args.defaults, hud=args.hud)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(2, str(exc) + "\n")
     if errors:
         parser.exit(1, "\n".join(errors) + "\n")
@@ -240,10 +274,14 @@ def main():
         print("Client HUD matches fresh defaults.")
     if args.native_jei:
         print("Stock viewer parked. Use outlands-viewer.py --check for the native build receipt.")
-    zip_count = 9 if has_small_structures(args.profile, args.server, args.world) else 8
+    packs = (args.profile if args.server else args.profile / "saves") / args.world / "datapacks"
+    has_compression = (packs / COMPRESSION_FILE).is_file()
+    zip_count = 8 + int(has_small_structures(args.profile, args.server, args.world)) + int(has_compression)
     print(f"{len(expected(args.server)) - int(args.native_jei)} registry packages, companion, enabled settings and {zip_count} world ZIPs match.")
     if (args.profile / "horizon-mods" / EXPEDITION_FILE).is_file():
         print("Base Infinity Expedition matches.")
+    if has_compression:
+        print("Compact Blocks and its compression recipes match.")
     extras = tracked_extras(args.profile, args.server, read("pack/client-extras.json")["packages"])
     if extras:
         print(f"{len(extras)} tracked client extras match.")

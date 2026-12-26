@@ -2,11 +2,11 @@
 
 [Install Outlands](setup.md) · [Per-mod results](outlands-checks.md) · [Known issues](limitations.md)
 
-The stock recipe list can disappear when Horizon stops a slow WASM hook. Try restarting the game. The built-in recipe book stays available. If the problem returns, you can use the native Workshop viewer in the same eight- or nine-ZIP Outlands profile.
+The stock recipe list can disappear when Horizon stops a slow WASM hook. Try restarting the game. The built-in recipe book stays available. If the problem returns, you can use the native Workshop viewer in the same Outlands profile.
 
 ## Fresh install
 
-For a new solo instance, use this in place of the usual Outlands install command. It includes the same nine world ZIPs and three client extras. You can still skip Small Structures or the extras. For a local server use the paired switch below.
+For a new solo instance, use this in place of the usual Outlands install command. It includes the same ten world ZIPs and three client extras. You can still skip Compact Blocks, Small Structures or the extras. For a local server use the paired switch below.
 
 **Only run this if you trust the [pinned native source](../pack/foundry-jei.json).** It runs with your Windows account permissions. The launcher remembers trust. Prepare the [native build tools](combined.md) first.
 
@@ -19,7 +19,7 @@ Start **InfinityOutlandsPlus**. If the build fails and the installer confirms re
 
 ## Switch on Windows
 
-**Stop the game and any local server first.** Use the current [main installer](setup.md) and keep the original instance and world. Back up any save you care about. This switch expects a verified eight- or nine-ZIP installation on nightly `0342a42`. Run from the repository folder.
+**Stop the game and any local server first.** Use the current [main installer](setup.md) and keep the original instance and world. Back up any save you care about. This switch expects a verified eight-, nine- or ten-ZIP installation on nightly `0342a42`. Match the client and server options for Compact Blocks, Expedition and Small Structures. Run from the repository folder.
 
 **Native code runs with your Windows account permissions.** The launcher remembers trust. Review the [pinned source](../pack/foundry-jei.json) and use this option only if you trust that code and have the [native build tools](combined.md). Switching back leaves launcher trust and the build cache in place.
 

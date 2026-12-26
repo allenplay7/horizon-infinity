@@ -34,6 +34,7 @@ def add_options(parser, *, client):
     parser.add_argument("--atm-structures", type=Path, metavar="HELLISHTRIALS_JAR",
                         help="Use the pinned local Nether Trials JAR in place of its download")
     toggle(parser, "small-structures", "Small Structures on both client and host")
+    toggle(parser, "compression", "Compact Blocks and its Outlands world datapack")
     if client:
         toggle(parser, "client-extras", "FPS Overlay, Particle Rain and Smooth Swapping on the client")
 
@@ -51,7 +52,7 @@ def resolve(parser, args):
     if args.bare and args.atm_structures:
         parser.error("--bare cannot be combined with --atm-structures")
     full = full_outlands(args)
-    for name in ("small_structures", "client_extras"):
+    for name in ("small_structures", "compression", "client_extras"):
         if hasattr(args, name):
             choice = getattr(args, name)
             if choice is not None and not full:

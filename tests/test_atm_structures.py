@@ -127,6 +127,7 @@ class ATMStructureTests(unittest.TestCase):
             ("no-small", ("--no-small-structures",), False, True),
             ("manual-no-small", ("--atm-structures", "user.jar", "--no-small-structures"), False, True),
             ("positive-small", ("--small-structures",), True, True),
+            ("no-compression", ("--no-compression",), True, True),
         )
         for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
             for mode, switches, small, extras in scenarios:
@@ -147,7 +148,7 @@ class ATMStructureTests(unittest.TestCase):
 
     def test_optional_flags_require_full_outlands_and_extras_are_client_only(self):
         for module in (CLIENT, SERVER):
-            options = ["--small-structures", "--no-small-structures"]
+            options = ["--small-structures", "--no-small-structures", "--compression", "--no-compression"]
             if module is CLIENT:
                 options.extend(("--client-extras", "--no-client-extras"))
             for mode in ((), ("--expanded",), ("--frontier",), ("--outlands", "--bare"),
@@ -155,6 +156,7 @@ class ATMStructureTests(unittest.TestCase):
                 with self.subTest(module=module["__file__"], mode=mode):
                     args = module["parse_args"](["destination", *mode])
                     self.assertFalse(args.small_structures)
+                    self.assertFalse(args.compression)
                     if module is CLIENT:
                         self.assertFalse(args.client_extras)
                     for flag in options:
@@ -171,6 +173,7 @@ class ATMStructureTests(unittest.TestCase):
         cli = Mock()
         modules = {
             "outlands-world.py": {"preflight": world},
+            "outlands-compression.py": {"preflight": Mock()},
             "stage-client-extras.py": {"read_lock": lambda: pins, "verify_additions": verify},
         }
         with patch.dict(CLIENT["install"].__globals__, {
@@ -190,6 +193,7 @@ class ATMStructureTests(unittest.TestCase):
         worker = Mock()
         modules = {
             "outlands-world.py": {"preflight": worker},
+            "outlands-compression.py": {"preflight": Mock()},
             "stage-client-extras.py": {"read_lock": Mock(return_value={}), "verify_additions": Mock()},
         }
         with patch.dict(CLIENT["install"].__globals__, {
@@ -199,6 +203,27 @@ class ATMStructureTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Instance already exists"):
                 CLIENT["install"](CLIENT["parse_args"](["launcher", "--outlands"]))
         cli.assert_called_once_with("launcher", "list")
+
+    def test_bad_compression_pin_stops_before_launcher_and_server_creation(self):
+        for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
+            with self.subTest(entry=entry), tempfile.TemporaryDirectory() as temporary:
+                destination = Path(temporary) / "never-created"
+                worker = Mock(side_effect=ValueError("compression pin mismatch"))
+                cli = Mock()
+                workers = {
+                    "outlands-world.py": {"preflight": Mock()},
+                    "outlands-compression.py": {"preflight": worker},
+                }
+                loader = Mock(side_effect=lambda path: workers[Path(path).name])
+                with patch.dict(module[entry].__globals__, {
+                    "runpy": SimpleNamespace(run_path=loader), "instance_cli": cli,
+                }):
+                    args = module["parse_args"]([str(destination), "--outlands", "--no-small-structures"])
+                    with self.assertRaisesRegex(ValueError, "compression pin mismatch"):
+                        module[entry](args)
+                worker.assert_called_once()
+                cli.assert_not_called()
+                self.assertFalse(destination.exists())
 
     def check_forwarding(self, root, module, entry, switches, small_structures, client_extras):
         cache = root / "cache"
@@ -228,10 +253,18 @@ class ATMStructureTests(unittest.TestCase):
         extras_pins = {"fps_overlay": {}, "smooth_swapping": {}, "particlerain": {}}
         extras_verify = Mock()
         extras_stage = Mock(return_value=list(extras_pins))
+        compression_payload = object()
+        compression_preflight = Mock(return_value=compression_payload)
+        compression_stage = Mock()
+        ordering = Mock()
+        ordering.attach_mock(prepare, "prepare_world")
+        ordering.attach_mock(compression_preflight, "preflight_compression")
+        ordering.attach_mock(compression_stage, "stage_compression")
         workers = {
             "stage-client-extras.py": {"read_lock": lambda: extras_pins, "verify_additions": extras_verify,
                                        "stage": extras_stage},
             "outlands-world.py": {"preflight": verify, "prepare": prepare},
+            "outlands-compression.py": {"preflight": compression_preflight, "stage": compression_stage},
             "build-pack.py": {"read": records.__getitem__, "digest": digest},
             "build-frontier.py": {"build": build},
             "generate-configs.py": {name: Mock() for name in ("apply", "seed_outlands", "seed_expansion")},
@@ -246,6 +279,15 @@ class ATMStructureTests(unittest.TestCase):
             globals_patch.update(root=root, instance_cli=cli)
         with patch.dict(module[entry].__globals__, globals_patch), patch.dict("os.environ", env):
             module[entry](module["parse_args"](command))
+        if full and not bare and "--no-compression" not in switches:
+            compression_preflight.assert_called_once_with(cache)
+            lane = {"server": True} if module is SERVER else {}
+            compression_stage.assert_called_once_with(output, compression_payload, **lane)
+            self.assertEqual([call[0] for call in ordering.mock_calls],
+                             ["preflight_compression", "prepare_world", "stage_compression"])
+        else:
+            compression_preflight.assert_not_called()
+            compression_stage.assert_not_called()
         expedition = output / "horizon-mods/infinity_expedition-0.1.0.hmod"
         flags = (output / "horizon-mods.txt").read_text(encoding="utf-8").splitlines()
         if full and not bare:

@@ -1,0 +1,151 @@
+{
+  "horizon": "0342a42",
+  "minecraft": "26.4.1",
+  "platform": "Windows",
+  "sourceInstaller": {
+    "client": 68,
+    "server": 53,
+    "worldZips": 10,
+    "allArchiveAndZipHashesMatchedLiveProfiles": true,
+    "clientLauncherSelection": "simulated"
+  },
+  "pins": {
+    "compact_blocks": {
+      "file": "compact_blocks-0.1.0.hmod",
+      "version": "0.1.0",
+      "sha256": "5e0920e6858c772d0102a39fb7cb4ea011051966dc16d524eb686b66b08e0531"
+    },
+    "vastcompressed": {
+      "file": "vastcompressed-0.1.1.hmod",
+      "version": "0.1.1",
+      "sha256": "827bacfddf297e32480eb5fce18904dc1724b4470debf5f667f0b6ad67c15cdf"
+    }
+  },
+  "overlay": {
+    "sha256": "a81ff84630802175364b9d7b6249aa03c8e9ba9a06f7400853728fda021ec0a3",
+    "file": "zzz_infinity_compression.zip"
+  },
+  "guest": {
+    "mode": "Survival with supplied inputs",
+    "path": [
+      "craft nine previous-tier blocks",
+      "stonecut VastCompressed to Compact Blocks",
+      "stonecut back",
+      "unpack"
+    ],
+    "tierOrder": [
+      1,
+      2,
+      3
+    ],
+    "recoveredPerTier": {
+      "andesite": [
+        9,
+        9,
+        9
+      ],
+      "basalt": [
+        9,
+        9,
+        9
+      ],
+      "blackstone": [
+        9,
+        9,
+        9
+      ],
+      "calcite": [
+        9,
+        9,
+        9
+      ],
+      "cobbled_deepslate": [
+        9,
+        9,
+        9
+      ],
+      "cobblestone": [
+        9,
+        9,
+        9
+      ],
+      "diorite": [
+        9,
+        9,
+        9
+      ],
+      "dirt": [
+        9,
+        9,
+        9
+      ],
+      "end_stone": [
+        9,
+        9,
+        9
+      ],
+      "granite": [
+        9,
+        9,
+        9
+      ],
+      "gravel": [
+        9,
+        9,
+        9
+      ],
+      "netherrack": [
+        9,
+        9,
+        9
+      ],
+      "red_sand": [
+        9,
+        9,
+        9
+      ],
+      "sand": [
+        9,
+        9,
+        9
+      ],
+      "soul_sand": [
+        9,
+        9,
+        9
+      ],
+      "stone": [
+        9,
+        9,
+        9
+      ],
+      "tuff": [
+        9,
+        9,
+        9
+      ]
+    },
+    "chestRestart": {
+      "item": "compact_blocks:double_compact_tuff",
+      "saved": 9,
+      "reopened": 9,
+      "afterWithdrawal": 0,
+      "firstTier": 81,
+      "plainTuff": 729,
+      "stacks": 12
+    }
+  },
+  "solo": {
+    "gravel": 81,
+    "vastTier1": 9,
+    "compactTier1": 9,
+    "compactTier2": 1,
+    "reopenedTier2": 1,
+    "recoveredGravel": [
+      64,
+      17
+    ],
+    "expeditionMilestones": 13,
+    "expeditionXP": 196
+  }
+}

@@ -79,7 +79,7 @@ Nullscape changes the End. Three Stardust packs share a map icon metadata file, 
 
 | Project | Version | Game | Notes |
 | --- | --- | --- | --- |
-| [Compact Blocks](https://github.com/horizon-rust/horizon-mods/blob/main/mods/compact_blocks.toml) | 0.1.0 | 26.3 | [Optional stonecutter exchange](late-crafts.md) resolves 17 competing recipes. |
+| [Compact Blocks](https://github.com/horizon-rust/horizon-mods/blob/main/mods/compact_blocks.toml) | 0.1.0 | 26.3 | [Outlands stonecutter exchanges](compression.md) resolve 17 competing recipes. |
 | [Regions Unexplored](https://github.com/horizon-rust/horizon-mods/blob/main/mods/regions_unexplored.toml) | 0.5.12 | 26.3 | Use the desert overlay below. The port lacks natural biome placement. |
 | [Vast Star](https://github.com/horizon-rust/horizon-mods/blob/main/mods/vaststar.toml) | 0.1.1 | 26.3 | [Optional Valor Core recipe](late-crafts.md) replaces nine missing Vast Adventures inputs. |
 

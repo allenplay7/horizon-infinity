@@ -118,7 +118,7 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 
 ## Default world packs
 
-The current installer adds nine world ZIPs and a registration companion to a fresh Outlands world by default. The original 62-package base smoke run had no optional ZIPs. The first five observations and the overlay check come from the six-ZIP solo trial. The ship and Nether Trials checks also ran in solo and with one loopback guest in the eight-ZIP setup. [Six-ZIP run](../tests/windows-outlands.json) · [Eight-ZIP hashes and results](../tests/structures.json#L185)
+The current installer adds ten world ZIPs and a registration companion to a fresh Outlands world by default. The original 62-package base smoke run had no optional ZIPs. The first five observations and the overlay check come from the six-ZIP solo trial. The ship and Nether Trials checks also ran in solo and with one loopback guest in the eight-ZIP setup. [Six-ZIP run](../tests/windows-outlands.json) · [Eight-ZIP hashes and results](../tests/structures.json#L185)
 
 | ZIP or companion | Recorded result | Still open |
 | --- | --- | --- |
@@ -131,4 +131,5 @@ The current installer adds nine world ZIPs and a registration companion to a fre
 | Illager Warship | Ship chest, barrel and 16 nearby pillagers observed in solo and with a guest. | Survival boarding and combat balance. |
 | Nether Trials | Spawner and both vault variants observed in solo and with a guest. Both key types appeared in solo loot-table probes. | Survival keys and spawner lifecycle in Outlands. |
 | Small Structures | Guests saw an unlit snow campfire and a [lit meadow campfire](images/outlands-camp.png) with the full nine ZIPs. Both [hot camps](outlands-hud.md#hot-camp) had lit fires and chest loot tables. | Other variants. |
-| Local registration companion | Included on both sides in eight- and nine-ZIP runs and installer output. | Coverage beyond the observed structures and biomes. |
+| [Compact Blocks exchanges](compression.md) | One ZIP on both sides with 102 stonecutter choices. | Workshop uses a separate combined ZIP. |
+| Local registration companion | Included on both sides in the eight-, nine- and ten-ZIP runs. | Coverage beyond the observed structures and biomes. |

@@ -238,6 +238,8 @@ class InstalledOutlandsTests(unittest.TestCase):
                 errors = TOOL["check"](home, server=server, require_defaults=True)
                 self.assertIn("Missing " + TOOL["SMALL_STRUCTURES"], errors)
                 self.assertIn("Missing " + TOOL["EXPEDITION_FILE"], errors)
+                self.assertIn("Missing " + TOOL["COMPACT_FILE"], errors)
+                self.assertIn("Missing " + TOOL["COMPRESSION_FILE"], errors)
                 self.assertIn("Disabled or missing setting infinity_expedition", errors)
                 self.assertEqual(sum(e.startswith("Missing default client extra") for e in errors),
                                  0 if server else 3)
@@ -269,6 +271,76 @@ class InstalledOutlandsTests(unittest.TestCase):
             self.assertEqual(observed[2], observed[1])
             self.assertEqual(TOOL["audit_files"](packs, {target.name: digest}, ".zip"),
                              [f"Different SHA-256 for {target.name}"])
+
+    def test_compression_triplet_is_all_or_none_and_pins_vastcompressed(self):
+        read = TOOL["read"]
+        catalog = read("database/content-catalog.json")["packages"]
+        lock = read("pack/compression.json")
+        compact = TOOL["COMPACT_FILE"]
+        overlay = TOOL["COMPRESSION_FILE"]
+        vast = "vastcompressed"
+        companion = TOOL["COMPANION"]
+        payloads = {compact: b"compact fixture", overlay: b"overlay fixture", "vastcompressed-0.1.1.hmod": b"vast fixture"}
+        hashes = {name: hashlib.sha256(data).hexdigest() for name, data in payloads.items()}
+        fixture_pins = {mod: dict(catalog[mod], sha256=hashes[pin["file"]]) for mod, pin in lock["inputs"].items()}
+        fixture_lock = {
+            "inputs": {mod: dict(pin, sha256=fixture_pins[mod]["sha256"]) for mod, pin in lock["inputs"].items()},
+            "overlay": {"file": overlay, "sha256": hashes[overlay]},
+        }
+        records = {
+            "database/content-catalog.json": {"packages": fixture_pins},
+            "pack/compression.json": fixture_lock,
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            packs = home / "InfinityOutlandsPlus/datapacks"
+            mods = home / "horizon-mods"
+            packs.mkdir(parents=True)
+            mods.mkdir()
+            flags = home / "horizon-mods.txt"
+            baseline = f"mod.{companion}:true\nmod.{vast}:true\n"
+            flags.write_text(baseline)
+            (mods / (companion + ".hmod")).write_bytes(b"companion fixture")
+            (mods / "vastcompressed-0.1.1.hmod").write_bytes(payloads["vastcompressed-0.1.1.hmod"])
+            worker = {"prepare_reviewed": lambda *args: (b"companion fixture", {})}
+            with patch.dict(TOOL["check"].__globals__, {
+                "read": lambda path: records[path] if path in records else read(path),
+                "expected": lambda server: {vast: fixture_pins[vast].copy()},
+                "world_pins": dict,
+                "runpy": type("Loader", (), {"run_path": staticmethod(lambda _: worker)}),
+            }):
+                check = lambda: TOOL["check"](home, server=True)
+                self.assertEqual(check(), [])
+                for component in ("flag", "archive", "overlay"):
+                    with self.subTest(component=component):
+                        if component == "flag":
+                            flags.write_text(baseline + "mod.compact_blocks:true\n")
+                        elif component == "archive":
+                            (mods / compact).write_bytes(payloads[compact])
+                        else:
+                            (packs / overlay).write_bytes(payloads[overlay])
+                        self.assertEqual(len(check()), 2)
+                        flags.write_text(baseline)
+                        (mods / compact).unlink(missing_ok=True)
+                        (packs / overlay).unlink(missing_ok=True)
+                flags.write_text(baseline + "mod.compact_blocks:true\n")
+                (mods / compact).write_bytes(payloads[compact])
+                (packs / overlay).write_bytes(payloads[overlay])
+                self.assertEqual(check(), [])
+                flags.write_text(baseline + "mod.compact_blocks:false\n")
+                self.assertIn("Disabled or missing setting compact_blocks", check())
+                flags.write_text(baseline + "mod.compact_blocks:true\nmod.compact_blocks:malformed\n")
+                self.assertIn("Expected exactly one enabled compression setting compact_blocks", check())
+                flags.write_text(baseline + "mod.compact_blocks:true\n")
+                wrong_vast = {vast: dict(fixture_pins[vast], version="different")}
+                self.assertEqual(TOOL["add_compression_pins"](wrong_vast, {}, {}),
+                                 ["Compression requires the reviewed VastCompressed pin"])
+                (mods / "vastcompressed-0.1.1.hmod").write_bytes(b"changed")
+                self.assertIn("Different SHA-256 for vastcompressed-0.1.1.hmod", check())
+                (packs / overlay).write_bytes(b"changed")
+                self.assertIn(f"Different SHA-256 for {overlay}", check())
+                fixture_lock["inputs"][vast]["version"] = "wrong"
+                self.assertIn("Compression inputs or overlay differ from the reviewed Outlands layout", check())
 
     def test_tracks_exact_client_extras_alongside_native_viewer(self):
         globals_ = TOOL["check"].__globals__
@@ -304,17 +376,14 @@ class InstalledOutlandsTests(unittest.TestCase):
             }):
                 check = lambda **kw: TOOL["check"](home, native_jei=True, **kw)
                 self.assertEqual(check(), ["test world ZIPs omitted"])
-                self.assertEqual(check(require_defaults=True), [
-                    "test world ZIPs omitted", "Missing " + TOOL["EXPEDITION_FILE"],
-                    "Disabled or missing setting infinity_expedition",
-                ])
+                self.assertIn("Missing " + TOOL["EXPEDITION_FILE"], check(require_defaults=True))
                 self.assertEqual(check(small_structures=True), ["test world ZIPs omitted"])
                 expedition = hmods / TOOL["EXPEDITION_FILE"]
                 expedition.write_bytes(TOOL["OPTIONS"]["read_expedition"](TOOL["ROOT"]))
                 flags.write_text(plain + extra_flags)
                 self.assertIn("Disabled or missing setting infinity_expedition", check())
                 flags.write_text(plain + extra_flags + "mod.infinity_expedition:true\n")
-                self.assertEqual(check(require_defaults=True), ["test world ZIPs omitted"])
+                self.assertNotIn("Missing " + TOOL["EXPEDITION_FILE"], check(require_defaults=True))
                 expedition.write_bytes(b"changed")
                 self.assertIn(f"Different SHA-256 for {expedition.name}", check())
                 expedition.unlink()

@@ -1,0 +1,37 @@
+# Block compression in Outlands
+
+[Fresh install](setup.md) · [Mod list](ports/included.md) · [Workshop recipes](late-crafts.md)
+
+**Start in InfinityOutlandsPlus.** The ten-ZIP setup includes Compact Blocks and its matching stonecutter recipes. Worlds created separately through the menu lack the recipe fixes. Keep existing saves on their original package list.
+
+## How to compress blocks
+
+1. Put nine identical blocks in a crafting table. The result is one VastCompressed block.
+2. To change its appearance, put it in a stonecutter and select Compact Blocks. You get one block of the same tier. You can switch back at any time.
+3. Craft nine blocks of the same family and tier together to go up one tier. To unpack, put one compressed block in the crafting grid by itself.
+
+The stonecutter exchanges work across the first three tiers. Each holds 9, 81 or 729 ordinary blocks respectively. The crafting grid keeps one choice for the initial recipe so the two mods do not compete for the same ingredients.
+
+| Group | Materials |
+| --- | --- |
+| Stone and rock | Andesite, basalt, blackstone, calcite, cobbled deepslate, cobblestone, diorite, end stone, granite, netherrack, stone and tuff |
+| Soil and sand | Dirt, gravel, red sand, sand and soul sand |
+
+![A stonecutter exchanging third-tier compressed tuff with the stock recipe list open](images/outlands-compression.png)
+
+## Setup options
+
+Add `--no-compression` to both the [client and server commands](setup.md) to skip Compact Blocks and its recipe ZIP. VastCompressed stays available. Use the same choice for all players. The [Workshop edition](late-crafts.md) uses a different ZIP that also has a late-game recipe. Do not mix the two ZIPs.
+
+## What passed
+
+We used Windows, Minecraft 26.4.1 and Horizon Nightly `0342a42`. Compact Blocks 0.1.0 targets 26.3. We verified this combination on 26.4.1. The Survival guest used the stock viewer. The tests supplied the inputs.
+
+- **All 51 pairs** passed. For each material and tier the guest compressed nine blocks of the previous tier, exchanged the result in both directions, then unpacked it. The client and server both reported the expected items and quantities.
+- **Server restart.** Nine second-tier Compact tuff blocks stayed in a chest. Withdrawing them emptied the chest. They unpacked into 81 first-tier blocks and then 729 ordinary tuff across 12 inventory slots.
+- **Solo reopen.** We compressed 81 gravel into nine blocks, converted them in a stonecutter and crafted one second-tier Compact block. After reopening, it unpacked into stacks of 64 and 17 gravel. All 13 Expedition goals completed for 196 XP in this world.
+- **Installer.** The client and server installer output matched the tested archive hashes for all 68 client files, 53 server files and ten world ZIPs. The check simulated launcher selection. The original registry-only download stays unchanged.
+
+Run `python tools/outlands-compression.py` from the project folder to check the pinned recipes on both sides. It reuses the local archive cache and downloads missing inputs. This check covers recipe definitions. It does not launch the game.
+
+[Gameplay record](../tests/outlands-compression.json) · [Reviewed versions and hashes](../pack/compression.json) · [Recipe generator](../integrations/recipes/compact.py)

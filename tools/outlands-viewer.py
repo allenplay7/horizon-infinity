@@ -1,4 +1,4 @@
-"""Switch a stopped eight- or nine-ZIP Outlands installation between its two tested recipe viewers."""
+"""Switch a stopped Outlands installation between its two tested recipe viewers."""
 
 import argparse
 from contextlib import ExitStack, contextmanager
@@ -68,9 +68,13 @@ def validate(homes, native):
         errors = CHECK["check"](home, server=index == 1, native_jei=native)
         if errors:
             raise ValueError(f"{home}: " + ", ".join(errors))
-        layouts.add(CHECK["has_small_structures"](home, index == 1, "InfinityOutlandsPlus"))
+        layouts.add((
+            CHECK["has_small_structures"](home, index == 1, "InfinityOutlandsPlus"),
+            (home / "horizon-mods" / CHECK["COMPACT_FILE"]).is_file(),
+            (home / "horizon-mods" / CHECK["EXPEDITION_FILE"]).is_file(),
+        ))
     if len(layouts) != 1:
-        raise ValueError("Client and server must use the same world packs")
+        raise ValueError("Client and server must use the same world packs and shared add-ons")
 
 
 def change(launcher, versions, ident, server, target, trust=False):

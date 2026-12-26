@@ -14,7 +14,7 @@ Outlands keeps the 43 Frontier packages and adds 19 more. Use a new world with M
 
 Paired doors are off by default. An operator can use `/doubledoors on` in player chat to enable them for a world. The [Workshop group](combined.md#workshop-with-outlands) verified both settings.
 
-The [pins](../pack/outlands.json) cover 11 data archives and eight WASM mods. No native compilation is required. The pack includes 34 of the 41 data-only projects that passed the catalog’s first checks. The other seven have specific tradeoffs.
+The [pins](../pack/outlands.json) cover 11 data archives and eight WASM mods. No native compilation is required. The original registry edition includes 34 of the 41 data-only projects that passed the catalog’s first checks. The other seven have specific tradeoffs.
 
 - Crate Delight, End’s Delight, Nether’s Delight and Ocean’s Delight rely on food companions for complete recipes. Trinket Lantern needs its equipment dependencies. Use the [combined trial](combined.md) for those integrations.
 - Better End Island’s data did not produce a verified replacement on this build. Nether Star Recipe provides a route around the Wither fight, so it stays in the optional group.
@@ -23,7 +23,7 @@ The [pins](../pack/outlands.json) cover 11 data archives and eight WASM mods. No
 
 Open **Advancements** and select **Infinity Expedition**. Keep a crafting table, a stone pickaxe and a torch together in your inventory for **Camp kit** and five XP. The [quest log](quests.html) covers the wider project. Full Outlands includes the 13 base goals. Workshop adds its own goals for machinery and personal loot.
 
-The source installer puts the same content-only Expedition archive on the client and server. With the registration companion, that makes 67 client archives and 52 server archives. The original registry download, bare setup and six-ZIP setup omit Expedition.
+The source installer puts the same content-only Expedition archive on the client and server. With the registration companion, that makes 68 client archives and 53 server archives including [Compact Blocks](compression.md). The original registry download, bare setup and six-ZIP setup omit Expedition.
 
 **Tested in solo and on a dedicated server.** All 13 goals awarded 196 XP in total using supplied items. Progress and XP persisted after reopening the solo world and restarting the server. Removing and replacing a torch after the restart left the reward unchanged. The stock recipe list appeared in the reopened solo world. These checks cover rewards and saving. Obtaining every ingredient in Survival is a separate test.
 
@@ -39,11 +39,11 @@ The dedicated test used 50 server packages and one guest over loopback. The serv
 
 ## Recipe viewer
 
-If the item list is missing, close the game and reopen it. The stock JEI viewer can stop while decoding recipes at startup, including on a second launch. The same 100 ms timeout occurred with and without the three client extras. Changing the maximum list size did not prevent it. The built-in recipe book remains available. The [optional native viewer](outlands-viewer.md) works in the same eight- or nine-ZIP profile and passed solo and local multiplayer crafting tests. It requires explicit native trust. Keep only one viewer active. [Fresh install options](outlands-viewer.md#fresh-install) and [reopen test](outlands-smoke.md).
+If the item list is missing, close the game and reopen it. The stock JEI viewer can stop while decoding recipes at startup, including on a second launch. The same 100 ms timeout occurred with and without the three client extras. Changing the maximum list size did not prevent it. The built-in recipe book remains available. The [optional native viewer](outlands-viewer.md) works in the same Outlands profile and passed solo and local multiplayer crafting tests. It requires explicit native trust. Keep only one viewer active. [Fresh install options](outlands-viewer.md#fresh-install) and [reopen test](outlands-smoke.md).
 
 ## What changed in the main install
 
-The source installer now prepares nine ZIPs for solo play and hosting. Clients also get [three extras](client-extras.md). [Two-player results](outlands-multiplayer.md) cover storage, claims, combat and short performance samples. Its compatibility ZIP also corrects one Infinity Nexus Miner recipe. The original checks for `ae2` but the installed mod ID is `ae2_horizon`. The fix changes just that check, preserving the original items, energy and Fortune rules. [Recipe audit and retest](outlands-checks.md#dedicated-server-review)
+The source installer now prepares ten ZIPs for solo play and hosting. Clients also get [three extras](client-extras.md). [Two-player results](outlands-multiplayer.md) cover storage, claims, combat and short performance samples. Its compatibility ZIP also corrects one Infinity Nexus Miner recipe. The original checks for `ae2` but the installed mod ID is `ae2_horizon`. The fix changes just that check, preserving the original items, energy and Fortune rules. [Recipe audit and retest](outlands-checks.md#dedicated-server-review)
 
 Fresh client profiles put the minimap at bottom right and FPS at bottom left. The compass and totem counter share the left edge above the compact inventory. Equipment numbers show remaining uses. [New layout and controls](outlands-hud.md) · [Settings](../configs/outlands-hud.json)
 
@@ -59,13 +59,13 @@ python tools/check-atm-defaults.py PATH_TO_SERVER --server
 python tools/check-session.py PATH_TO_PROFILE/logs/latest.log --kind trap --kind mod-load
 ```
 
-If you installed the native viewer, add `--native-jei` to both `check-outlands.py` commands for profiles using it. Add `--hud` to the client check to flag differences from the [fresh layout](outlands-hud.md). The first two checks require nine ZIPs on both sides and all three extras on clients. If `logs/latest.log` exists, the checker also reports stopped mods, load failures and errors from that session. Add `--last-session` to require a nonempty log or `--files-only` for an installation check before playing. A clean log cannot confirm every feature worked. Omit `--defaults` to check an older profile without Expedition, an eight-ZIP setup or a custom selection of client extras. They read package hashes, enable flags and the world folder without changing anything. The last command checks a log separately. Remove both `--kind` filters to review other warnings. A nonzero exit flags findings or a file the checker could not read. [Known issues](limitations.md)
+If you installed the native viewer, add `--native-jei` to both `check-outlands.py` commands for profiles using it. Add `--hud` to the client check to flag differences from the [fresh layout](outlands-hud.md). The first two checks require ten ZIPs on both sides and all three extras on clients. If `logs/latest.log` exists, the checker also reports stopped mods, load failures and errors from that session. Add `--last-session` to require a nonempty log or `--files-only` for an installation check before playing. A clean log cannot confirm every feature worked. Omit `--defaults` to check older profiles, custom client extras or setups without compression or Small Structures. They read package hashes, enable flags and the world folder without changing anything. The last command checks a log separately. Remove both `--kind` filters to review other warnings. A nonzero exit flags findings or a file the checker could not read. [Known issues](limitations.md)
 
 ## Local ATM10 structures
 
 [Current installer instructions](setup.md#add-the-two-atm10-structures) · [Test record](../tests/structures.json) · [Screenshots](structures.md)
 
-The regular Horizon engine ran Illager Warship and Nether Trials on Windows with the 62 client packages, 50 server packages, one registration companion on each side and eight matching world ZIPs. Use `--no-small-structures` on both sides and `--no-client-extras` on the client to reproduce this earlier layout. The original Experimental 4 release archive predates it. Both installer commands produced the same eight ZIP hashes as the runtime tests. The isolated launcher shared all 62 registry archives through hard links and restored its previous selection.
+The regular Horizon engine ran Illager Warship and Nether Trials on Windows with the 62 client packages, 50 server packages, one registration companion on each side and eight matching world ZIPs. Use `--no-small-structures --no-compression` on both sides and `--no-client-extras` on the client for those eight ZIPs. The current installer also includes Expedition. The original Experimental 4 release archive predates it. Both installer commands produced the same eight ZIP hashes as the runtime tests. The isolated launcher shared all 62 registry archives through hard links and restored its previous selection.
 
 On seed `4242`, solo play and a guest on the dedicated server confirmed a ship with 16 nearby pillagers, a chest and a barrel. In the Nether, both saw a spawner and two vault variants. Both key types dropped in solo loot-table probes. The tests used commands. The [larger Workshop test](nether-trials.md) also checked key use and the spawner lifecycle.
 

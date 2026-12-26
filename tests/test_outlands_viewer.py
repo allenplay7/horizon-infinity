@@ -125,6 +125,22 @@ class ViewerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "same world packs"):
                 VIEW["validate"]([self.client, self.server], False)
 
+    def test_mismatched_shared_addons_block_viewer_change(self):
+        with patch.dict(SCOPE["FILES"], {"check": lambda *_: None}), patch.dict(
+            SCOPE["CHECK"], {"check": lambda *a, **kw: [], "has_small_structures": lambda *a: True}
+        ):
+            for key in ("COMPACT_FILE", "EXPEDITION_FILE"):
+                filename = SCOPE["CHECK"][key]
+                for home in (self.client, self.server):
+                    target = home / "horizon-mods" / filename
+                    target.parent.mkdir(exist_ok=True)
+                    target.touch()
+                    if home == self.client:
+                        with self.assertRaisesRegex(ValueError, "shared add-ons"):
+                            VIEW["validate"]([self.client, self.server], False)
+                    else:
+                        VIEW["validate"]([self.client, self.server], False)
+
     def test_pinned_native_source_when_cached(self):
         cache = ROOT / ".cache"
         if not (cache / VIEW["PIN"]["file"]).is_file():

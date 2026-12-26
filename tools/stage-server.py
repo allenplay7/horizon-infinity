@@ -38,6 +38,10 @@ def stage(args):
             cache, jar=args.atm_structures, include_structures=not args.world_packs or args.atm_structures is not None,
             **({"small_structures": True} if args.small_structures else {}),
         )
+    compression = None
+    if args.compression:
+        compression = runpy.run_path(str(TOOLS / "outlands-compression.py"))
+        compression_payload = compression["preflight"](cache)
     base = runpy.run_path(str(TOOLS / "build-pack.py"))
     frontier = args.frontier or args.outlands
     expanded = args.expanded or frontier
@@ -93,7 +97,9 @@ def stage(args):
         if args.small_structures:
             world_options["small_structures"] = True
         world_worker["prepare"](out, cache, server=True, **world_options)
-    print(len(enabled), "server packages staged")
+    if compression is not None:
+        compression["stage"](out, compression_payload, server=True)
+    print(len(list(mods.glob("*.hmod"))), "server archives staged")
     if world_worker is not None:
         print("Before first startup set the server world name to InfinityOutlandsPlus.")
 
