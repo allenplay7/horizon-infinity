@@ -37,7 +37,9 @@ for r in rows:
         tag='strong' if i in pins else 'span'
         page+=f'<{tag}>{e(i)} · {e(v["version"])}</{tag}><small>{e(v["game"])} / {e((v["api"] or "")[:16])}</small>'
         if i in native:
-            page+=f'<small><a href="{e(native[i]["release"])}">Native test - {e(native[i]["version"])}</a></small>'
+            url=native[i]["release"]
+            if "/allenplay7/mekanism-horizon/" in url:url="https://github.com/allenplay7/horizon-infinity/blob/main/docs/native-setup.md"
+            page+=f'<small><a href="{e(url)}">Native test - {e(native[i]["version"])}</a></small>'
     page+='</td></tr>'
 page+="""</tbody></table></div><script>
 const q=document.querySelector('#q'),s=document.querySelector('#s');

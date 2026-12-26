@@ -22,15 +22,6 @@
     "status": "Missing"
   },
   {
-    "java": [],
-    "name": "Additional Enchanted Miner",
-    "note": "",
-    "ports": [],
-    "projectID": 282837,
-    "slug": "additional-enchanted-miner",
-    "status": "Missing"
-  },
-  {
     "java": [
       "advancedperipherals"
     ],
@@ -151,17 +142,6 @@
   },
   {
     "java": [
-      "allthecompressed"
-    ],
-    "name": "AllTheCompressed",
-    "note": "",
-    "ports": [],
-    "projectID": 514045,
-    "slug": "allthecompressed",
-    "status": "Missing"
-  },
-  {
-    "java": [
       "alltheleaks"
     ],
     "name": "AllTheLeaks (Memory Leak Fix)",
@@ -180,17 +160,6 @@
     "ports": [],
     "projectID": 364466,
     "slug": "allthemodium",
-    "status": "Missing"
-  },
-  {
-    "java": [
-      "almostunified"
-    ],
-    "name": "Almost Unified",
-    "note": "",
-    "ports": [],
-    "projectID": 633823,
-    "slug": "almostunified",
     "status": "Missing"
   },
   {
@@ -421,15 +390,6 @@
     "status": "Missing"
   },
   {
-    "java": [],
-    "name": "ATO - All the Ores",
-    "note": "",
-    "ports": [],
-    "projectID": 405593,
-    "slug": "ato",
-    "status": "Missing"
-  },
-  {
     "java": [
       "attributefix"
     ],
@@ -603,15 +563,6 @@
   },
   {
     "java": [],
-    "name": "Building Gadgets",
-    "note": "",
-    "ports": [],
-    "projectID": 298187,
-    "slug": "building-gadgets",
-    "status": "Missing"
-  },
-  {
-    "java": [],
     "name": "Byzantine Styles Pack for Minecolonies",
     "note": "",
     "ports": [],
@@ -749,17 +700,6 @@
   },
   {
     "java": [
-      "colorfulhearts"
-    ],
-    "name": "Colorful Hearts",
-    "note": "",
-    "ports": [],
-    "projectID": 854213,
-    "slug": "colorful-hearts",
-    "status": "Missing"
-  },
-  {
-    "java": [
       "colorwheel"
     ],
     "name": "Colorwheel",
@@ -866,17 +806,6 @@
   },
   {
     "java": [
-      "tombstone"
-    ],
-    "name": "Corail Tombstone",
-    "note": "",
-    "ports": [],
-    "projectID": 243707,
-    "slug": "corail-tombstone",
-    "status": "Missing"
-  },
-  {
-    "java": [
       "corgilib"
     ],
     "name": "CorgiLib",
@@ -893,17 +822,6 @@
     "ports": [],
     "projectID": 237307,
     "slug": "cosmetic-armor-reworked",
-    "status": "Missing"
-  },
-  {
-    "java": [
-      "crafting_on_a_stick"
-    ],
-    "name": "Crafting on a stick",
-    "note": "",
-    "ports": [],
-    "projectID": 577850,
-    "slug": "crafting-on-a-stick",
     "status": "Missing"
   },
   {
@@ -959,15 +877,6 @@
     "ports": [],
     "projectID": 1216624,
     "slug": "create-dragons-plus",
-    "status": "Missing"
-  },
-  {
-    "java": [],
-    "name": "Create: Hypertubes",
-    "note": "",
-    "ports": [],
-    "projectID": 1281336,
-    "slug": "hypertubes",
     "status": "Missing"
   },
   {
@@ -1154,15 +1063,6 @@
     "status": "Missing"
   },
   {
-    "java": [],
-    "name": "Ender Storage 1.8.+",
-    "note": "",
-    "ports": [],
-    "projectID": 245174,
-    "slug": "ender-storage-1-8",
-    "status": "Missing"
-  },
-  {
     "java": [
       "enderdrives"
     ],
@@ -1264,17 +1164,6 @@
     "ports": [],
     "projectID": 1156551,
     "slug": "experiencelib",
-    "status": "Missing"
-  },
-  {
-    "java": [
-      "explorerscompass"
-    ],
-    "name": "Explorer's Compass",
-    "note": "",
-    "ports": [],
-    "projectID": 491794,
-    "slug": "explorers-compass",
     "status": "Missing"
   },
   {
@@ -1882,17 +1771,6 @@
   },
   {
     "java": [
-      "justzoom"
-    ],
-    "name": "Just Zoom",
-    "note": "",
-    "ports": [],
-    "projectID": 561885,
-    "slug": "just-zoom",
-    "status": "Missing"
-  },
-  {
-    "java": [
       "konkrete"
     ],
     "name": "Konkrete",
@@ -2201,15 +2079,6 @@
     "status": "Missing"
   },
   {
-    "java": [],
-    "name": "MNS - Moog's Nether Structures",
-    "note": "",
-    "ports": [],
-    "projectID": 967466,
-    "slug": "mns-moogs-nether-structures",
-    "status": "Missing"
-  },
-  {
     "java": [
       "mob_grinding_utils"
     ],
@@ -2331,15 +2200,6 @@
     "status": "Missing"
   },
   {
-    "java": [],
-    "name": "MSS - Moog's Soaring Structures",
-    "note": "",
-    "ports": [],
-    "projectID": 1040210,
-    "slug": "mss-moogs-soaring-structures",
-    "status": "Missing"
-  },
-  {
     "java": [
       "multipiston"
     ],
@@ -2359,17 +2219,6 @@
     "ports": [],
     "projectID": 280441,
     "slug": "mystical-customization",
-    "status": "Missing"
-  },
-  {
-    "java": [
-      "naturescompass"
-    ],
-    "name": "Nature's Compass",
-    "note": "",
-    "ports": [],
-    "projectID": 252848,
-    "slug": "natures-compass",
     "status": "Missing"
   },
   {
@@ -2522,15 +2371,6 @@
     "ports": [],
     "projectID": 354339,
     "slug": "open-loader",
-    "status": "Missing"
-  },
-  {
-    "java": [],
-    "name": "OpenBlocks Elevator",
-    "note": "",
-    "ports": [],
-    "projectID": 250832,
-    "slug": "openblocks-elevator",
     "status": "Missing"
   },
   {
@@ -2996,17 +2836,6 @@
   },
   {
     "java": [
-      "simplemagnets"
-    ],
-    "name": "Simple Magnets",
-    "note": "",
-    "ports": [],
-    "projectID": 394140,
-    "slug": "simple-magnets",
-    "status": "Missing"
-  },
-  {
-    "java": [
       "simple_weather"
     ],
     "name": "Simple Weather",
@@ -3040,17 +2869,6 @@
   },
   {
     "java": [
-      "sophisticatedbackpacks"
-    ],
-    "name": "Sophisticated Backpacks",
-    "note": "",
-    "ports": [],
-    "projectID": 422301,
-    "slug": "sophisticated-backpacks",
-    "status": "Missing"
-  },
-  {
-    "java": [
       "sophisticatedbackpackscreateintegration"
     ],
     "name": "Sophisticated Backpacks Create Integration",
@@ -3058,17 +2876,6 @@
     "ports": [],
     "projectID": 1238567,
     "slug": "sophisticated-backpacks-create-integration",
-    "status": "Missing"
-  },
-  {
-    "java": [
-      "sophisticatedstorage"
-    ],
-    "name": "Sophisticated Storage",
-    "note": "",
-    "ports": [],
-    "projectID": 619320,
-    "slug": "sophisticated-storage",
     "status": "Missing"
   },
   {
@@ -3307,17 +3114,6 @@
     "ports": [],
     "projectID": 394535,
     "slug": "trash-cans",
-    "status": "Missing"
-  },
-  {
-    "java": [
-      "trashslot"
-    ],
-    "name": "TrashSlot",
-    "note": "",
-    "ports": [],
-    "projectID": 235577,
-    "slug": "trashslot",
     "status": "Missing"
   },
   {

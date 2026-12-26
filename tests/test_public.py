@@ -16,6 +16,15 @@ class Publication(unittest.TestCase):
         pages='\n'.join((root/f'docs/ports/{name}.md').read_text('utf8') for name in ['available','missing'])
         for f in load('database/atm10-original.json')['files']:
             self.assertEqual(pages.count('<'+f['url']+'>'),1,f['slug'])
+    def test_storage_evidence(self):
+        result=load('tests/storage.json')
+        self.assertEqual(result['beforeRestart'],result['afterReconnect'])
+        self.assertIn('2L',result['afterReconnect'][0])
+        self.assertIn('minecraft:iron_ingot',result['destination'])
+        self.assertIn('count: 2',result['destination'])
+        self.assertNotIn('minecraft:iron_ingot',result['drive'])
+        self.assertIn('infinity_core:infinity_core',result['inventory'])
+        self.assertIn('infinity_expedition_core:infinity_core',result['questCriteria'])
     def test_evidence(self):
         report=load('tests/native-network.json')
         pins=load('pack/native.lock.json')

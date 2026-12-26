@@ -50,11 +50,13 @@
   {
     "java": [],
     "name": "Additional Enchanted Miner",
-    "note": "",
-    "ports": [],
+    "note": "QuarryPlus is the upstream name. The registered port targets Horizon 26.3 and covers part of the mining-machine suite.",
+    "ports": [
+      "quarryplus"
+    ],
     "projectID": 282837,
     "slug": "additional-enchanted-miner",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -206,11 +208,13 @@
       "allthecompressed"
     ],
     "name": "AllTheCompressed",
-    "note": "",
-    "ports": [],
+    "note": "Vast Compressed offers reversible block compression with its own block list, item IDs and recipes.",
+    "ports": [
+      "vastcompressed"
+    ],
     "projectID": 514045,
     "slug": "allthecompressed",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -239,11 +243,13 @@
       "almostunified"
     ],
     "name": "Almost Unified",
-    "note": "",
-    "ports": [],
+    "note": "Vast Unify supplies specific recipe and tag overrides for Vast Ores and selected mods. General recipe unification still needs a port.",
+    "ports": [
+      "vastunify"
+    ],
     "projectID": 633823,
     "slug": "almostunified",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -323,7 +329,7 @@
       "ae2"
     ],
     "name": "Applied Energistics 2",
-    "note": "Controller and drive powered after dedicated restart with 1k cell. Console fixtures. Crafting and automation pending.",
+    "note": "AE2 Horizon. A powered network imported two Foundry ingots, retained both through restart and exported both into a barrel. Autocrafting pending.",
     "ports": [
       "ae2_horizon"
     ],
@@ -552,11 +558,13 @@
   {
     "java": [],
     "name": "ATO - All the Ores",
-    "note": "",
-    "ports": [],
+    "note": "Vast Ores supplies shared ores and components with its own generation rules, item IDs and material list.",
+    "ports": [
+      "vastores"
+    ],
     "projectID": 405593,
     "slug": "ato",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -811,11 +819,13 @@
   {
     "java": [],
     "name": "Building Gadgets",
-    "note": "",
-    "ports": [],
+    "note": "The port follows Building Gadgets 2. Its planning and preview work, while block placement remains held on the released pin.",
+    "ports": [
+      "buildinggadgets2"
+    ],
     "projectID": 298187,
     "slug": "building-gadgets",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [],
@@ -1024,11 +1034,13 @@
       "colorfulhearts"
     ],
     "name": "Colorful Hearts",
-    "note": "",
-    "ports": [],
+    "note": "Colored Bars represents extra hearts by recoloring one row and also modifies the armor HUD.",
+    "ports": [
+      "colored_bars"
+    ],
     "projectID": 854213,
     "slug": "colorful-hearts",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -1193,11 +1205,13 @@
       "tombstone"
     ],
     "name": "Corail Tombstone",
-    "note": "",
-    "ports": [],
+    "note": "Universal Graves covers grave-based item recovery. Corail's other survival, progression and magic features are outside this scope.",
+    "ports": [
+      "universalgraves"
+    ],
     "projectID": 243707,
     "slug": "corail-tombstone",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -1224,11 +1238,13 @@
       "crafting_on_a_stick"
     ],
     "name": "Crafting on a stick",
-    "note": "",
-    "ports": [],
+    "note": "Portable Crafting opens a 3×3 crafting grid via an item. Other portable station types and Curios keybind integration are outside this scope.",
+    "ports": [
+      "portable_crafting"
+    ],
     "projectID": 577850,
     "slug": "crafting-on-a-stick",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -1270,8 +1286,9 @@
       "create"
     ],
     "name": "Create",
-    "note": "",
+    "note": "Create Reborn reimplements part of Create's kinetic machinery under its own namespace. It is tracked alongside the existing Create candidate.",
     "ports": [
+      "create_reborn",
       "create_rs"
     ],
     "projectID": 328085,
@@ -1353,11 +1370,13 @@
   {
     "java": [],
     "name": "Create: Hypertubes",
-    "note": "",
-    "ports": [],
+    "note": "The port credits Rok's Create: Hypertubes upstream. Version 0.2.20 adds powered acceleration using Horizon's kinetic network.",
+    "ports": [
+      "create_hypertube"
+    ],
     "projectID": 1281336,
     "slug": "hypertubes",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -1649,11 +1668,13 @@
   {
     "java": [],
     "name": "Ender Storage 1.8.+",
-    "note": "",
-    "ports": [],
+    "note": "The port explicitly follows ChickenBones' EnderStorage. Version 0.2.26 includes grid recoloring and still lists dye-pad, cauldron and pouch drag gaps.",
+    "ports": [
+      "enderstorage"
+    ],
     "projectID": 245174,
     "slug": "ender-storage-1-8",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -1790,11 +1811,13 @@
       "explorerscompass"
     ],
     "name": "Explorer's Compass",
-    "note": "",
-    "ports": [],
+    "note": "Papillon Compass searches the current dimension for a selected structure through a different item and UI.",
+    "ports": [
+      "papillon_compass"
+    ],
     "projectID": 491794,
     "slug": "explorers-compass",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -2171,9 +2194,10 @@
       "ftbultimine"
     ],
     "name": "FTB Ultimine (NeoForge)",
-    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "note": "Horizon Ultimine is an independent FTB Ultimine-inspired mining tool with six documented mining modes.",
     "ports": [
       "gearbox_veinminer",
+      "horizon_ultimine",
       "veinsweep"
     ],
     "projectID": 386134,
@@ -2812,14 +2836,14 @@
       "jei"
     ],
     "name": "Just Enough Items (JEI)",
-    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "note": "JEI Horizon. Searched and opened recipes for the Silver Furnace, Enrichment Chamber, ME Controller and Infinity Core. Transfer pending.",
     "ports": [
       "jei_horizon",
       "jei_hzn"
     ],
     "projectID": 238222,
     "slug": "jei",
-    "status": "Experimental"
+    "status": "Partial"
   },
   {
     "java": [
@@ -2837,11 +2861,13 @@
       "justzoom"
     ],
     "name": "Just Zoom",
-    "note": "",
-    "ports": [],
+    "note": "The Horizon port of Zoomify covers adjustable scroll zoom, a core use of Just Zoom. Spyglass behavior and other options differ.",
+    "ports": [
+      "zoomify_port"
+    ],
     "projectID": 561885,
     "slug": "just-zoom",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -3412,11 +3438,13 @@
   {
     "java": [],
     "name": "MNS - Moog's Nether Structures",
-    "note": "",
-    "ports": [],
+    "note": "The port carries Moog's Nether Structures worldgen under its original acronym. Some Java library processors lack equivalents.",
+    "ports": [
+      "mns"
+    ],
     "projectID": 967466,
     "slug": "mns-moogs-nether-structures",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -3660,11 +3688,13 @@
   {
     "java": [],
     "name": "MSS - Moog's Soaring Structures",
-    "note": "",
-    "ports": [],
+    "note": "The port carries Moog's Soaring Structures worldgen under its original acronym. Its arena family has a documented assembly gap.",
+    "ports": [
+      "mss"
+    ],
     "projectID": 1040210,
     "slug": "mss-moogs-soaring-structures",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -3745,11 +3775,13 @@
       "naturescompass"
     ],
     "name": "Nature's Compass",
-    "note": "",
-    "ports": [],
+    "note": "Papillon Compass searches the current dimension for a selected biome through a different item and UI.",
+    "ports": [
+      "papillon_compass"
+    ],
     "projectID": 252848,
     "slug": "natures-compass",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -3944,11 +3976,13 @@
   {
     "java": [],
     "name": "OpenBlocks Elevator",
-    "note": "",
-    "ports": [],
+    "note": "The port follows VsnGamer's ElevatorMod. Version 0.2.19 includes options widgets for the colored elevators. The port uses Horizon-specific teleport handling.",
+    "ports": [
+      "elevatorid"
+    ],
     "projectID": 250832,
     "slug": "openblocks-elevator",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -4050,9 +4084,10 @@
       "pipez"
     ],
     "name": "Pipez",
-    "note": "Candidate or functional alternative. Requires feature comparison.",
+    "note": "Classic Pipes offers item and fluid routing through PlutoLib. Pipez energy and other routing features are outside this match.",
     "ports": [
-      "infinity_nexus_cables"
+      "infinity_nexus_cables",
+      "pipes"
     ],
     "projectID": 443900,
     "slug": "pipez",
@@ -4743,11 +4778,13 @@
       "simplemagnets"
     ],
     "name": "Simple Magnets",
-    "note": "",
-    "ports": [],
+    "note": "Inventory Magnet pulls nearby drops while held. Simple Magnets' filter and coil controls are outside this match.",
+    "ports": [
+      "magnet_inventory"
+    ],
     "projectID": 394140,
     "slug": "simple-magnets",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -4824,11 +4861,13 @@
       "sophisticatedbackpacks"
     ],
     "name": "Sophisticated Backpacks",
-    "note": "",
-    "ports": [],
+    "note": "The combined archive explicitly ports Sophisticated Backpacks, Storage and Core together. Add-on compatibility is outside the match.",
+    "ports": [
+      "sophisticatedcore"
+    ],
     "projectID": 422301,
     "slug": "sophisticated-backpacks",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -4859,11 +4898,13 @@
       "sophisticatedstorage"
     ],
     "name": "Sophisticated Storage",
-    "note": "",
-    "ports": [],
+    "note": "The combined archive explicitly ports Sophisticated Storage, Backpacks and Core together. Several upgrades and controller behaviors remain incomplete.",
+    "ports": [
+      "sophisticatedcore"
+    ],
     "projectID": 619320,
     "slug": "sophisticated-storage",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -5301,11 +5342,13 @@
       "trashslot"
     ],
     "name": "TrashSlot",
-    "note": "",
-    "ports": [],
+    "note": "Inventory Trash adds a persistent one-stack trash slot with recovery before it is overwritten. Its controls and screen integration differ.",
+    "ports": [
+      "inventory_trash"
+    ],
     "projectID": 235577,
     "slug": "trashslot",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [

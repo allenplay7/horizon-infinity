@@ -12,7 +12,7 @@ Run `python tools/stage-server.py NEW_DIRECTORY` to check and stage the seven sh
 
 ## Optional Infinity Core
 
-The separate [content mod](../mods/infinity-core) adds the Resonance Relay and Infinity Core. Use a new test profile with the exact preview mods. Put the .hmod in horizon-mods and enable infinity_core on both sides. Removing it from a world that uses its items is unsafe. It is a prototype outside the registry. Horizon loaded the two items and recipes in a disposable client world. End-to-end crafting remains unverified.
+The separate [content mod](../mods/infinity-core) adds the Resonance Relay and Infinity Core. Use a new test profile with the exact preview mods. Put the .hmod in horizon-mods and enable infinity_core on both sides. Removing it from a world that uses its items is unsafe. It is a prototype outside the registry. Horizon loaded the two items and recipes in a disposable client world. Both recipes passed a [crafting and restart test](results.md) with supplied ingredients.
 
 ## Rebuild and check
 

@@ -23,7 +23,7 @@
     "ports": [
       "ae2_horizon"
     ],
-    "note": "Controller and drive powered after dedicated restart with 1k cell. Console fixtures. Crafting and automation pending.",
+    "note": "AE2 Horizon. A powered network imported two Foundry ingots, retained both through restart and exported both into a barrel. Autocrafting pending.",
     "status": "Partial",
     "tested": "ae2_horizon",
     "tested_sha256": "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952"
@@ -33,7 +33,10 @@
       "jei_horizon",
       "jei_hzn"
     ],
-    "note": "Candidate or functional alternative. Requires feature comparison."
+    "note": "JEI Horizon. Searched and opened recipes for the Silver Furnace, Enrichment Chamber, ME Controller and Infinity Core. Transfer pending.",
+    "status": "Partial",
+    "tested": "jei_horizon",
+    "tested_sha256": "588612bdddc31559874a7185d1e8307321382437adbe104dd18fa4c557dd306b"
   },
   "jade": {
     "ports": [

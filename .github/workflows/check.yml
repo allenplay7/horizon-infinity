@@ -39,6 +39,7 @@ jobs:
             dist
             docs
             database
+            README.md
   refresh:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     needs: verify
@@ -57,5 +58,6 @@ jobs:
           title: Refresh ATM10 inventory and review available port releases
           body: "Inspect database/watch.json and the compatibility diff. Existing pins were rebuilt. Candidate versions need isolated runtime tests."
           add-paths: |
+            README.md
             database
             docs

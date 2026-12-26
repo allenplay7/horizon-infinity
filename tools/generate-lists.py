@@ -24,6 +24,8 @@ ALTERNATIVES = {
     "waystones": {"wayfarer_stones", "wayfarer_stones_native"},
 }
 
+for slug, details in json.loads((ROOT/'configs/additional-matches.json').read_bytes()).items():
+    ALTERNATIVES.setdefault(slug,set()).update(details.get('alternatives',[]))
 FIXED_CATEGORIES = {
     "Partial": "partial",
     "Missing": "missing",
@@ -79,6 +81,9 @@ def candidate_link(mod_id, registry, base, native, *, alternative=False):
     if "release" not in version and asset.netloc == "github.com" and "/releases/download/" in asset.path:
         project, asset_path = asset.path.split("/releases/download/", 1)
         release = f"https://github.com{project}/releases/tag/{asset_path.split('/')[0]}"
+    if mod_id == "mekanism" and "/allenplay7/mekanism-horizon/" in release:
+        release="../native-setup.md"
+        annotations.append("restricted archive")
     name = f"{mod_id} {version['version']}"
     return f"{link(name, release)} ({', '.join(annotations)})"
 
@@ -226,6 +231,17 @@ def main():
     rendered, counts = make_lists(groups, original, registry, base, native)
     if not options.check:
         DESTINATION.mkdir(parents=True, exist_ok=True)
+    readme = ROOT / 'README.md'
+    known = counts['partial'] + counts['candidate'] + counts['alternative']
+    summary = (f"The [ATM10 {original['version']} inventory](docs/ports/available.md) covers {len(compatibility)} projects. "
+               f"We found {known} possible matches. Of the remaining entries, {counts['missing']} lack a match, "
+               f"{counts['withdrawn']} were withdrawn and {counts['unnecessary']} are Java-specific.")
+    current=readme.read_text('utf8')
+    revised,n=re.subn(r'^The \[ATM10 .*? inventory\].*$',lambda _:summary,current,flags=re.M)
+    if n!=1:raise ValueError('README inventory summary not found')
+    if revised!=current:
+        if options.check:args.exit(1,'Inventory summary is stale. Run python tools/generate-lists.py')
+        readme.write_text(revised,encoding='utf8',newline='\n')
     for filename, body in rendered.items():
         path = DESTINATION / filename
         content = body.encode()

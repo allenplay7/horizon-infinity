@@ -1,0 +1,32 @@
+{
+  "build": "0342a42",
+  "scope": "Two Windows clients with server console fixtures. Powered drive, real buses, AE2 1k cell and Foundry input seeded with raw iron and coal.",
+  "beforeRestart": [
+    "39, 68, 7 has the following block data: {a: [L; 2L], k: [\"minecraft:iron_ingot|0|0|\"]}",
+    "The Import Bus moved the entire Foundry batch into the powered ME cell."
+  ],
+  "afterReconnect": [
+    "39, 68, 7 has the following block data: {a: [L; 2L], k: [\"minecraft:iron_ingot|0|0|\"]}",
+    "The Import Bus moved the entire Foundry batch into the powered ME cell."
+  ],
+  "export": "The Export Bus delivered exactly two iron ingots to the output barrel. The ME cell is empty.",
+  "destination": "42, 68, 7 has the following block data: {components: {}, x: 42, y: 68, Items: [{count: 2, Slot: 0b, id: \"minecraft:iron_ingot\"}], z: 7, id: \"minecraft:barrel\"}",
+  "drive": "39, 68, 7 has the following block data: {x: 39, y: 68, Items: [{count: 1, Slot: 0b, id: \"ae2:item_storage_cell_1k\"}], z: 7, id: \"ae2:drive\"}",
+  "crafting": "TestTwo used the crafting table with supplied inputs. Two Resonance Relays were crafted separately. Both went into the final Core recipe.",
+  "inventory": "TestTwo has the following entity data: [{count: 1, Slot: 7b, id: \"infinity_core:infinity_core\"}, {count: 1, Slot: 8b, id: \"ironfurnaces:silver_furnace\"}]",
+  "xp": "TestTwo has the following entity data: 122",
+  "questCriteria": [
+    "infinity_expedition:dark_archive",
+    "infinity_expedition:engineering_stock",
+    "infinity_expedition:root",
+    "infinity_expedition_core:infinity_core",
+    "infinity_expedition_core:resonance_relay",
+    "infinity_expedition_frontier:foundry_upgrade"
+  ],
+  "jeiSearches": [
+    "Silver Furnace",
+    "Enrichment Chamber",
+    "ME Controller",
+    "Infinity Core"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "additional-enchanted-miner": {
+    "ports": ["quarryplus"],
+    "note": "QuarryPlus is the upstream name. The registered port targets Horizon 26.3 and covers part of the mining-machine suite."
+  },
+  "allthecompressed": {
+    "ports": ["vastcompressed"],
+    "alternatives": ["vastcompressed"],
+    "note": "Vast Compressed offers reversible block compression with its own block list, item IDs and recipes."
+  },
+  "almostunified": {
+    "ports": ["vastunify"],
+    "alternatives": ["vastunify"],
+    "note": "Vast Unify supplies specific recipe and tag overrides for Vast Ores and selected mods. General recipe unification still needs a port."
+  },
+  "ato": {
+    "ports": ["vastores"],
+    "alternatives": ["vastores"],
+    "note": "Vast Ores supplies shared ores and components with its own generation rules, item IDs and material list."
+  },
+  "building-gadgets": {
+    "ports": ["buildinggadgets2"],
+    "note": "The port follows Building Gadgets 2. Its planning and preview work, while block placement remains held on the released pin."
+  },
+  "colorful-hearts": {
+    "ports": ["colored_bars"],
+    "alternatives": ["colored_bars"],
+    "note": "Colored Bars represents extra hearts by recoloring one row and also modifies the armor HUD."
+  },
+  "corail-tombstone": {
+    "ports": ["universalgraves"],
+    "alternatives": ["universalgraves"],
+    "note": "Universal Graves covers grave-based item recovery. Corail's other survival, progression and magic features are outside this scope."
+  },
+  "crafting-on-a-stick": {
+    "ports": ["portable_crafting"],
+    "alternatives": ["portable_crafting"],
+    "note": "Portable Crafting opens a 3×3 crafting grid via an item. Other portable station types and Curios keybind integration are outside this scope."
+  },
+  "create": {
+    "ports": ["create_reborn"],
+    "alternatives": ["create_reborn"],
+    "note": "Create Reborn reimplements part of Create's kinetic machinery under its own namespace. It is tracked alongside the existing Create candidate."
+  },
+  "ender-storage-1-8": {
+    "ports": ["enderstorage"],
+    "note": "The port explicitly follows ChickenBones' EnderStorage. Version 0.2.26 includes grid recoloring and still lists dye-pad, cauldron and pouch drag gaps."
+  },
+  "explorers-compass": {
+    "ports": ["papillon_compass"],
+    "alternatives": ["papillon_compass"],
+    "note": "Papillon Compass searches the current dimension for a selected structure through a different item and UI."
+  },
+  "ftb-ultimine-forge": {
+    "ports": ["horizon_ultimine"],
+    "alternatives": ["horizon_ultimine"],
+    "note": "Horizon Ultimine is an independent FTB Ultimine-inspired mining tool with six documented mining modes."
+  },
+  "hypertubes": {
+    "ports": ["create_hypertube"],
+    "note": "The port credits Rok's Create: Hypertubes upstream. Version 0.2.20 adds powered acceleration using Horizon's kinetic network."
+  },
+  "just-zoom": {
+    "ports": ["zoomify_port"],
+    "alternatives": ["zoomify_port"],
+    "note": "The Horizon port of Zoomify covers adjustable scroll zoom, a core use of Just Zoom. Spyglass behavior and other options differ."
+  },
+  "mns-moogs-nether-structures": {
+    "ports": ["mns"],
+    "note": "The port carries Moog's Nether Structures worldgen under its original acronym. Some Java library processors lack equivalents."
+  },
+  "mss-moogs-soaring-structures": {
+    "ports": ["mss"],
+    "note": "The port carries Moog's Soaring Structures worldgen under its original acronym. Its arena family has a documented assembly gap."
+  },
+  "natures-compass": {
+    "ports": ["papillon_compass"],
+    "alternatives": ["papillon_compass"],
+    "note": "Papillon Compass searches the current dimension for a selected biome through a different item and UI."
+  },
+  "openblocks-elevator": {
+    "ports": ["elevatorid"],
+    "note": "The port follows VsnGamer's ElevatorMod. Version 0.2.19 includes options widgets for the colored elevators. The port uses Horizon-specific teleport handling."
+  },
+  "pipez": {
+    "ports": ["pipes"],
+    "alternatives": ["pipes"],
+    "note": "Classic Pipes offers item and fluid routing through PlutoLib. Pipez energy and other routing features are outside this match."
+  },
+  "simple-magnets": {
+    "ports": ["magnet_inventory"],
+    "alternatives": ["magnet_inventory"],
+    "note": "Inventory Magnet pulls nearby drops while held. Simple Magnets' filter and coil controls are outside this match."
+  },
+  "sophisticated-backpacks": {
+    "ports": ["sophisticatedcore"],
+    "note": "The combined archive explicitly ports Sophisticated Backpacks, Storage and Core together. Add-on compatibility is outside the match."
+  },
+  "sophisticated-storage": {
+    "ports": ["sophisticatedcore"],
+    "note": "The combined archive explicitly ports Sophisticated Storage, Backpacks and Core together. Several upgrades and controller behaviors remain incomplete."
+  },
+  "trashslot": {
+    "ports": ["inventory_trash"],
+    "alternatives": ["inventory_trash"],
+    "note": "Inventory Trash adds a persistent one-stack trash slot with recovery before it is overwritten. Its controls and screen integration differ."
+  }
+}

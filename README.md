@@ -8,11 +8,11 @@ A community technology modpack for Horizon, inspired by All the Mods 10. Build a
 
 The public preview includes **15 mods** for Horizon 26.4.1, nightly `0342a42`. Start a new world. Two local clients have rejoined a dedicated server with an ME drive, storage cell and player inventory intact. Keep existing worlds backed up.
 
-Foundry, Mekanism and Lootr are in a separate test build. We tested [two-player loot, fuel-powered processing and automatic smelting](docs/results.md) on the same nightly. The public download stays on the tested registry versions.
+The **[native test profile](docs/native-setup.md)** needs a separately supplied Mekanism archive. It adds Foundry, Mekanism, Lootr and six original add-ons. We tested [two-player loot, powered processing and automatic ME storage](docs/results.md) on the same nightly. The public download stays on the tested registry versions.
 
 ## Find a mod
 
-The [ATM10 8.8 inventory](docs/ports/available.md) covers 498 projects. We found 164 possible matches. Of the remaining entries, 328 lack a match, three were withdrawn and three are Java-specific.
+The [ATM10 8.8 inventory](docs/ports/available.md) covers 498 projects. We found 184 possible matches. Of the remaining entries, 308 lack a match, 3 were withdrawn and 3 are Java-specific.
 
 | Guide | What you’ll find |
 | --- | --- |
@@ -25,6 +25,6 @@ The [ATM10 8.8 inventory](docs/ports/available.md) covers 498 projects. We found
 
 We choose ports by gameplay coverage, compatibility, maintenance and licensing, regardless of author. A registry listing alone does not prove a port works.
 
-[Server setup and development](docs/setup.md) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/allenplay7/horizon-infinity/issues)
+[Match review](docs/match-review.md) · [Server setup and development](docs/setup.md) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/allenplay7/horizon-infinity/issues)
 
 Independent project. All the Mods, Horizon and Minecraft belong to their respective owners.

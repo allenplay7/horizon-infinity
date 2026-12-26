@@ -49,6 +49,10 @@ for p in index['projects']:
     if versions:ports[p['id']]={k:p.get(k) for k in ('kind','source','license','name')}|dict(versions=versions)
 save('horizon-ports',ports)
 rules=json.loads((root/'configs/mapping.json').read_bytes())
+for slug,extra in json.loads((root/'configs/additional-matches.json').read_bytes()).items():
+    prior=rules.setdefault(slug,{})
+    prior['ports']=sorted(set(prior.get('ports',[]))|set(extra['ports']))
+    if 'tested' not in prior:prior['note']=extra['note']
 def keys(s):
     return {norm(s),norm(re.split(r'[\[(]',s)[0])}-{''}
 lookup={}

@@ -1,11 +1,11 @@
 # Mods with Horizon ports or candidates
 
-**164 of 498 ATM10 projects** have a known port, a registry candidate or a functional alternative.
+**184 of 498 ATM10 projects** have a known port, a registry candidate or a functional alternative.
 Inventory from the [ATM10 8.8 manifest](<https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859>). See [mods to port](missing.md) for the remaining projects.
 
-- **4 partially tested**. Evidence covers the scenarios listed below.
-- **155 candidate matches**. These need gameplay tests.
-- **5 alternative-only matches**. These projects still lack a tracked direct port.
+- **5 partially tested**. Evidence covers the scenarios listed below.
+- **163 candidate matches**. These need gameplay tests.
+- **16 alternative-only matches**. These projects still lack a tracked direct port.
 
 Candidate links show a version and its declared game target. Base pins are in the experimental profile. Native previews require the separate opt-in profile and a matching Horizon build. Other listings are unverified in this pack.
 
@@ -13,19 +13,31 @@ Candidate links show a version and its declared game target. Base pins are in th
 
 | ATM10 project | Horizon candidates | Evidence |
 | --- | --- | --- |
-| [Applied Energistics 2](<https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2>) | [ae2\_horizon 0.8.7-preview.12.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/ae2_horizon-0.8.7-preview.12.1>) (26.4.1, base pin) | Controller and drive powered after dedicated restart with 1k cell. Console fixtures. Crafting and automation pending. |
+| [Applied Energistics 2](<https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2>) | [ae2\_horizon 0.8.7-preview.12.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/ae2_horizon-0.8.7-preview.12.1>) (26.4.1, base pin) | AE2 Horizon. A powered network imported two Foundry ingots, retained both through restart and exported both into a barrel. Autocrafting pending. |
 | [Iron Furnaces](<https://www.curseforge.com/minecraft/mc-mods/iron-furnaces>) | [ironfurnaces\_foundry 0.3.5-dev.17](<https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17>) (26.4.1, native preview)<br>[ironfurnaces 0.2.30](<https://github.com/horizon-rust/horizon-mods/releases/tag/ironfurnaces-0.2.30>) (26.3) | Foundry native preview. Automatic input, copper smelting, output and silver furnace crafting passed. |
+| [Just Enough Items (JEI)](<https://www.curseforge.com/minecraft/mc-mods/jei>) | [jei\_horizon 0.5.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/jei_horizon-0.5.0>) (26.4.1, base pin)<br>[jei\_hzn 0.10.12](<https://github.com/horizon-rust/horizon-mods/releases/tag/jei_hzn-0.10.12>) (26.3) | JEI Horizon. Searched and opened recipes for the Silver Furnace, Enrichment Chamber, ME Controller and Infinity Core. Transfer pending. |
 | [Lootr (Forge & NeoForge)](<https://www.curseforge.com/minecraft/mc-mods/lootr>) | [lootr 0.4.7+hz.0342a42](<https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.7%2Bhz.0342a42>) (26.4.1, native preview) | Native preview. Independent player inventories and two saved claims after restart. Nine upstream advancements failed. |
-| [Mekanism](<https://www.curseforge.com/minecraft/mc-mods/mekanism>) | [mekanism 0.4.0+hz.0342a42](<https://github.com/allenplay7/mekanism-horizon/releases/tag/v0.4.0%2Bhz.0342a42>) (26.4.1, native preview)<br>[mekanism\_horizon 0.6.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mekanism_horizon-0.6.0>) (26.4.1) | Native preview. Heat generation, enrichment, cable power, smelting and five natural ore types passed with the materials add-on. |
+| [Mekanism](<https://www.curseforge.com/minecraft/mc-mods/mekanism>) | [mekanism 0.4.0+hz.0342a42](<../native-setup.md>) (26.4.1, native preview, restricted archive)<br>[mekanism\_horizon 0.6.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mekanism_horizon-0.6.0>) (26.4.1) | Native preview. Heat generation, enrichment, cable power, smelting and five natural ore types passed with the materials add-on. |
 
 ## Functional alternatives only
 
 | ATM10 project | Horizon candidates |
 | --- | --- |
+| [AllTheCompressed](<https://www.curseforge.com/minecraft/mc-mods/allthecompressed>) | [vastcompressed 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/vastcompressed-0.1.1>) (26.3, alternative) |
+| [Almost Unified](<https://www.curseforge.com/minecraft/mc-mods/almostunified>) | [vastunify 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/vastunify-0.1.0>) (26.3, alternative) |
+| [ATO - All the Ores](<https://www.curseforge.com/minecraft/mc-mods/ato>) | [vastores 0.4.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/vastores-0.4.1>) (26.3, alternative) |
+| [Colorful Hearts](<https://www.curseforge.com/minecraft/mc-mods/colorful-hearts>) | [colored\_bars 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/colored_bars-0.1.0>) (26.3, alternative) |
+| [Corail Tombstone](<https://www.curseforge.com/minecraft/mc-mods/corail-tombstone>) | [universalgraves 0.4.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/universalgraves-0.4.4>) (26.4.1, alternative) |
+| [Crafting on a stick](<https://www.curseforge.com/minecraft/mc-mods/crafting-on-a-stick>) | [portable\_crafting 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/portable_crafting-0.1.0>) (26.3, alternative) |
+| [Explorer's Compass](<https://www.curseforge.com/minecraft/mc-mods/explorers-compass>) | [papillon\_compass 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_compass-1.0.0>) (26.4.1, alternative) |
 | [FTB Chunks (NeoForge)](<https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge>) | [chunkmap 0.3.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/chunkmap-0.3.0>) (26.4.1, base pin, alternative) |
-| [FTB Ultimine (NeoForge)](<https://www.curseforge.com/minecraft/mc-mods/ftb-ultimine-forge>) | [gearbox\_veinminer 0.1.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/gearbox_veinminer-0.1.3>) (26.4.1, base pin, alternative)<br>[veinsweep 0.6.8](<https://github.com/horizon-rust/horizon-mods/releases/tag/veinsweep-0.6.8>) (26.3, alternative) |
+| [FTB Ultimine (NeoForge)](<https://www.curseforge.com/minecraft/mc-mods/ftb-ultimine-forge>) | [gearbox\_veinminer 0.1.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/gearbox_veinminer-0.1.3>) (26.4.1, base pin, alternative)<br>[horizon\_ultimine 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/horizon_ultimine-1.0.0>) (26.3, alternative)<br>[veinsweep 0.6.8](<https://github.com/horizon-rust/horizon-mods/releases/tag/veinsweep-0.6.8>) (26.3, alternative) |
 | [JourneyMap](<https://www.curseforge.com/minecraft/mc-mods/journeymap>) | [chunkmap 0.3.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/chunkmap-0.3.0>) (26.4.1, base pin, alternative)<br>[world\_map\_waypoints 0.2.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/world_map_waypoints-0.2.1>) (26.3, alternative) |
-| [Pipez](<https://www.curseforge.com/minecraft/mc-mods/pipez>) | [infinity\_nexus\_cables 1.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_cables-1.0.1>) (26.4.1, alternative) |
+| [Just Zoom](<https://www.curseforge.com/minecraft/mc-mods/just-zoom>) | [zoomify\_port 2.17.2-horizon.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/zoomify_port-2.17.2-horizon.2>) (26.4.1, alternative) |
+| [Nature's Compass](<https://www.curseforge.com/minecraft/mc-mods/natures-compass>) | [papillon\_compass 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_compass-1.0.0>) (26.4.1, alternative) |
+| [Pipez](<https://www.curseforge.com/minecraft/mc-mods/pipez>) | [infinity\_nexus\_cables 1.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_cables-1.0.1>) (26.4.1, alternative)<br>[pipes 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/pipes-1.0.0>) (26.3, alternative) |
+| [Simple Magnets](<https://www.curseforge.com/minecraft/mc-mods/simple-magnets>) | [magnet\_inventory 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/magnet_inventory-0.1.0>) (26.3, alternative) |
+| [TrashSlot](<https://www.curseforge.com/minecraft/mc-mods/trashslot>) | [inventory\_trash 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/inventory_trash-0.1.0>) (26.3, alternative) |
 | [Waystones](<https://www.curseforge.com/minecraft/mc-mods/waystones>) | [wayfarer\_stones 0.6.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/wayfarer_stones-0.6.1>) (26.3, alternative)<br>[wayfarer\_stones\_native 0.8.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/wayfarer_stones_native-0.8.1>) (26.3, alternative) |
 
 ## Other registry candidates
@@ -38,6 +50,7 @@ Candidate links show a version and its declared game target. Base pins are in th
 | --- | --- |
 | [Accelerated Decay](<https://www.curseforge.com/minecraft/mc-mods/accelerated-decay>) | [accelerateddecay 0.2.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/accelerateddecay-0.2.5>) (26.4.1) |
 | [Actually Additions](<https://www.curseforge.com/minecraft/mc-mods/actually-additions>) | [actuallyadditions 0.2.73](<https://github.com/horizon-rust/horizon-mods/releases/tag/actuallyadditions-0.2.73>) (26.3) |
+| [Additional Enchanted Miner](<https://www.curseforge.com/minecraft/mc-mods/additional-enchanted-miner>) | [quarryplus 0.2.41](<https://github.com/horizon-rust/horizon-mods/releases/tag/quarryplus-0.2.41>) (26.3) |
 | [Additional Lights](<https://www.curseforge.com/minecraft/mc-mods/additional-lights>) | [additional\_lights 3.1.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/additional_lights-3.1.5>) (26.3) |
 | [All The Arcanist Gear](<https://www.curseforge.com/minecraft/mc-mods/all-the-arcanist-gear>) | [allthearcanistgear 0.1.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/allthearcanistgear-0.1.5>) (26.4.1) |
 | [Apothic Enchanting](<https://www.curseforge.com/minecraft/mc-mods/apothic-enchanting>) | [apothic\_enchanting 0.1.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/apothic_enchanting-0.1.2>) (26.4.1) |
@@ -55,6 +68,7 @@ Candidate links show a version and its declared game target. Base pins are in th
 | [Bibliocraft Legacy](<https://www.curseforge.com/minecraft/mc-mods/bibliocraft-legacy>) | [bibliocraft 0.2.28](<https://github.com/horizon-rust/horizon-mods/releases/tag/bibliocraft-0.2.28>) (26.4.1) |
 | [Botany Pots](<https://www.curseforge.com/minecraft/mc-mods/botany-pots>) | [botanypots 0.2.43](<https://github.com/horizon-rust/horizon-mods/releases/tag/botanypots-0.2.43>) (26.4.1) |
 | [Bridging Mod](<https://www.curseforge.com/minecraft/mc-mods/bridging-mod>) | [bridgingmod 0.2.9](<https://github.com/horizon-rust/horizon-mods/releases/tag/bridgingmod-0.2.9>) (26.4.1) |
+| [Building Gadgets](<https://www.curseforge.com/minecraft/mc-mods/building-gadgets>) | [buildinggadgets2 0.2.29](<https://github.com/horizon-rust/horizon-mods/releases/tag/buildinggadgets2-0.2.29>) (26.4.1) |
 
 ### C
 
@@ -70,10 +84,11 @@ Candidate links show a version and its declared game target. Base pins are in th
 | [Construction Sticks](<https://www.curseforge.com/minecraft/mc-mods/construction-sticks>) | [constructionstick 0.2.34](<https://github.com/horizon-rust/horizon-mods/releases/tag/constructionstick-0.2.34>) (26.4.1) |
 | [Controlling](<https://www.curseforge.com/minecraft/mc-mods/controlling>) | [controlling 26.3.4-h1](<https://github.com/horizon-rust/horizon-mods/releases/tag/controlling-26.3.4-h1>) (26.4.1) |
 | [Crash Utilities](<https://www.curseforge.com/minecraft/mc-mods/crash-utilities>) | [crashutilities 0.2.15](<https://github.com/horizon-rust/horizon-mods/releases/tag/crashutilities-0.2.15>) (26.4.1) |
-| [Create](<https://www.curseforge.com/minecraft/mc-mods/create>) | [create\_rs 0.1.10](<https://github.com/horizon-rust/horizon-mods/releases/tag/create_rs-0.1.10>) (26.4.1) |
+| [Create](<https://www.curseforge.com/minecraft/mc-mods/create>) | [create\_reborn 0.1.42](<https://github.com/horizon-rust/horizon-mods/releases/tag/create_reborn-0.1.42>) (26.4.1, alternative)<br>[create\_rs 0.1.10](<https://github.com/horizon-rust/horizon-mods/releases/tag/create_rs-0.1.10>) (26.4.1) |
 | [Create Crafts & Additions](<https://www.curseforge.com/minecraft/mc-mods/createaddition>) | [createaddition 0.2.20](<https://github.com/horizon-rust/horizon-mods/releases/tag/createaddition-0.2.20>) (26.4.1) |
 | [Create: Bells & Whistles](<https://www.curseforge.com/minecraft/mc-mods/bellsandwhistles>) | [bellsandwhistles 0.3.15](<https://github.com/horizon-rust/horizon-mods/releases/tag/bellsandwhistles-0.3.15>) (26.3) |
 | [Create: Enchantment Industry](<https://www.curseforge.com/minecraft/mc-mods/create-enchantment-industry>) | [createenchantmentindustry 0.1.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/createenchantmentindustry-0.1.4>) (26.3) |
+| [Create: Hypertubes](<https://www.curseforge.com/minecraft/mc-mods/hypertubes>) | [create\_hypertube 0.2.20](<https://github.com/horizon-rust/horizon-mods/releases/tag/create_hypertube-0.2.20>) (26.4.1) |
 | [Crystalix](<https://www.curseforge.com/minecraft/mc-mods/crystalix>) | [crystalix 0.2.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/crystalix-0.2.3>) (26.3) |
 
 ### D
@@ -92,6 +107,7 @@ Candidate links show a version and its declared game target. Base pins are in th
 | --- | --- |
 | [Enchantment Descriptions](<https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions>) | [ench\_desc 1.0.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/ench_desc-1.0.5>) (26.4.1, base pin) |
 | [Ender IO](<https://www.curseforge.com/minecraft/mc-mods/ender-io>) | [enderio 0.2.42](<https://github.com/horizon-rust/horizon-mods/releases/tag/enderio-0.2.42>) (26.4.1) |
+| [Ender Storage 1.8.+](<https://www.curseforge.com/minecraft/mc-mods/ender-storage-1-8>) | [enderstorage 0.2.26](<https://github.com/horizon-rust/horizon-mods/releases/tag/enderstorage-0.2.26>) (26.4.1) |
 | [Eternal Starlight](<https://www.curseforge.com/minecraft/mc-mods/eternal-starlight>) | [eternal\_starlight 0.2.27](<https://github.com/horizon-rust/horizon-mods/releases/tag/eternal_starlight-0.2.27>) (26.3) |
 | [EvilCraft](<https://www.curseforge.com/minecraft/mc-mods/evilcraft>) | [evilcraft 0.2.34](<https://github.com/horizon-rust/horizon-mods/releases/tag/evilcraft-0.2.34>) (26.3) |
 | [Extended Industrialization](<https://www.curseforge.com/minecraft/mc-mods/extended-industrialization>) | [extended\_industrialization 0.1.63](<https://github.com/horizon-rust/horizon-mods/releases/tag/extended_industrialization-0.1.63>) (26.4.1) |
@@ -146,7 +162,6 @@ Candidate links show a version and its declared game target. Base pins are in th
 | --- | --- |
 | [Jade 🔍](<https://www.curseforge.com/minecraft/mc-mods/jade>) | [gearbox\_waila 0.1.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/gearbox_waila-0.1.2>) (26.4.1, base pin, alternative)<br>[jade\_horizon 0.1.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/jade_horizon-0.1.4>) (26.3)<br>[jade\_port 26.3.5-h2](<https://github.com/horizon-rust/horizon-mods/releases/tag/jade_port-26.3.5-h2>) (26.4.1) |
 | [Just Dire Things](<https://www.curseforge.com/minecraft/mc-mods/just-dire-things>) | [justdirethings 0.2.27](<https://github.com/horizon-rust/horizon-mods/releases/tag/justdirethings-0.2.27>) (26.3) |
-| [Just Enough Items (JEI)](<https://www.curseforge.com/minecraft/mc-mods/jei>) | [jei\_horizon 0.5.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/jei_horizon-0.5.0>) (26.4.1, base pin)<br>[jei\_hzn 0.10.12](<https://github.com/horizon-rust/horizon-mods/releases/tag/jei_hzn-0.10.12>) (26.3) |
 
 ### K
 
@@ -179,6 +194,7 @@ Candidate links show a version and its declared game target. Base pins are in th
 | [MES - Moog's End Structures](<https://www.curseforge.com/minecraft/mc-mods/moogs-end-structures>) | [mes 0.1.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/mes-0.1.4>) (26.3) |
 | [MineColonies](<https://www.curseforge.com/minecraft/mc-mods/minecolonies>) | [minecolonies 0.2.33](<https://github.com/horizon-rust/horizon-mods/releases/tag/minecolonies-0.2.33>) (26.4.1) |
 | [Mining Gadgets](<https://www.curseforge.com/minecraft/mc-mods/mining-gadgets>) | [mininggadgets 0.2.25](<https://github.com/horizon-rust/horizon-mods/releases/tag/mininggadgets-0.2.25>) (26.4.1) |
+| [MNS - Moog's Nether Structures](<https://www.curseforge.com/minecraft/mc-mods/mns-moogs-nether-structures>) | [mns 0.1.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/mns-0.1.5>) (26.3) |
 | [Mo' Structures (NeoForge/Fabric)](<https://www.curseforge.com/minecraft/mc-mods/mo-structures>) | [mostructures 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/mostructures-0.1.1>) (26.3) |
 | [Modern Dynamics](<https://www.curseforge.com/minecraft/mc-mods/modern-dynamics>) | [moderndynamics 0.2.24](<https://github.com/horizon-rust/horizon-mods/releases/tag/moderndynamics-0.2.24>) (26.4.1) |
 | [Modern Industrialization](<https://www.curseforge.com/minecraft/mc-mods/modern-industrialization>) | [modern\_industrialization 0.2.62](<https://github.com/horizon-rust/horizon-mods/releases/tag/modern_industrialization-0.2.62>) (26.3) |
@@ -188,6 +204,7 @@ Candidate links show a version and its declared game target. Base pins are in th
 | [More Overlays Updated](<https://www.curseforge.com/minecraft/mc-mods/more-overlays-updated>) | [moreoverlays 0.1.29](<https://github.com/horizon-rust/horizon-mods/releases/tag/moreoverlays-0.1.29>) (26.4.1) |
 | [More Red](<https://www.curseforge.com/minecraft/mc-mods/more-red>) | [morered 0.2.15](<https://github.com/horizon-rust/horizon-mods/releases/tag/morered-0.2.15>) (26.4.1) |
 | [Mouse Tweaks](<https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks>) | [mouse\_tweaks 2.31.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/mouse_tweaks-2.31.1>) (26.3)<br>[mousewheelie 0.5.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mousewheelie-0.5.0>) (26.4.1, alternative) |
+| [MSS - Moog's Soaring Structures](<https://www.curseforge.com/minecraft/mc-mods/mss-moogs-soaring-structures>) | [mss 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mss-0.1.0>) (26.3) |
 | [MVS - Moog's Voyager Structures](<https://www.curseforge.com/minecraft/mc-mods/moogs-voyager-structures>) | [mvs 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mvs-0.1.0>) (26.3) |
 | [Mystical Agradditions](<https://www.curseforge.com/minecraft/mc-mods/mystical-agradditions>) | [mysticalagradditions 0.2.13](<https://github.com/horizon-rust/horizon-mods/releases/tag/mysticalagradditions-0.2.13>) (26.3) |
 | [Mystical Agriculture](<https://www.curseforge.com/minecraft/mc-mods/mystical-agriculture>) | [mysticalagriculture 0.2.46](<https://github.com/horizon-rust/horizon-mods/releases/tag/mysticalagriculture-0.2.46>) (26.4.1) |
@@ -204,6 +221,7 @@ Candidate links show a version and its declared game target. Base pins are in th
 | ATM10 project | Horizon candidates |
 | --- | --- |
 | [Occultism](<https://www.curseforge.com/minecraft/mc-mods/occultism>) | [occultism 0.2.28](<https://github.com/horizon-rust/horizon-mods/releases/tag/occultism-0.2.28>) (26.3)<br>[occultism\_horizon 0.12.2-alpha.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/occultism_horizon-0.12.2-alpha.1>) (26.3) |
+| [OpenBlocks Elevator](<https://www.curseforge.com/minecraft/mc-mods/openblocks-elevator>) | [elevatorid 0.2.19](<https://github.com/horizon-rust/horizon-mods/releases/tag/elevatorid-0.2.19>) (26.4.1) |
 | [Oritech](<https://www.curseforge.com/minecraft/mc-mods/oritech>) | [oritech 0.2.67](<https://github.com/horizon-rust/horizon-mods/releases/tag/oritech-0.2.67>) (26.4.1) |
 | [Overloaded Armor Bar](<https://www.curseforge.com/minecraft/mc-mods/overloaded-armor-bar>) | [overloadedarmorbar 0.1.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/overloadedarmorbar-0.1.4>) (26.4.1) |
 
@@ -245,7 +263,9 @@ Candidate links show a version and its declared game target. Base pins are in th
 | [Simple Backups](<https://www.curseforge.com/minecraft/mc-mods/simple-backups>) | [simplebackups 0.2.13](<https://github.com/horizon-rust/horizon-mods/releases/tag/simplebackups-0.2.13>) (26.3) |
 | [Simply Light](<https://www.curseforge.com/minecraft/mc-mods/simply-light>) | [simplylight 0.2.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/simplylight-0.2.3>) (26.3) |
 | [Smithing Template Viewer for JEI/EMI](<https://www.curseforge.com/minecraft/mc-mods/smithing-template-viewer>) | [smithingtemplateviewer 0.1.8](<https://github.com/horizon-rust/horizon-mods/releases/tag/smithingtemplateviewer-0.1.8>) (26.3) |
+| [Sophisticated Backpacks](<https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks>) | [sophisticatedcore 0.5.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/sophisticatedcore-0.5.2>) (26.4.1) |
 | [Sophisticated Core](<https://www.curseforge.com/minecraft/mc-mods/sophisticated-core>) | [sophisticatedcore 0.5.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/sophisticatedcore-0.5.2>) (26.4.1) |
+| [Sophisticated Storage](<https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage>) | [sophisticatedcore 0.5.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/sophisticatedcore-0.5.2>) (26.4.1) |
 | [Spice of Life: Carrot Edition](<https://www.curseforge.com/minecraft/mc-mods/spice-of-life-carrot-edition>) | [solcarrot 0.2.9](<https://github.com/horizon-rust/horizon-mods/releases/tag/solcarrot-0.2.9>) (26.3) |
 | [Step Crafter](<https://www.curseforge.com/minecraft/mc-mods/step-crafter>) | [stepcrafter 0.2.12](<https://github.com/horizon-rust/horizon-mods/releases/tag/stepcrafter-0.2.12>) (26.3) |
 | [Storage Delight (Forge & Neoforge)](<https://www.curseforge.com/minecraft/mc-mods/storage-delight-forge>) | [storagedelight 0.2.7](<https://github.com/horizon-rust/horizon-mods/releases/tag/storagedelight-0.2.7>) (26.4.1) |
