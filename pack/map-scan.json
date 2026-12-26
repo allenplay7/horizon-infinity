@@ -1,0 +1,22 @@
+{
+  "id": "chunkmap",
+  "version": "0.3.0+infinity.1",
+  "file": "chunkmap-0.3.0+infinity.1.hmod",
+  "sha256": "dfa30720d13057c91ac2e0b08a4e8af8094ae987107ec6995a5fc6e7c8837c68",
+  "size": 4446582,
+  "source": {
+    "version": "0.3.0",
+    "file": "chunkmap-0.3.0.hmod",
+    "sha256": "6742347f25ee2a6e34dfbfc1f8c9b1054f675a56ebc1a969ffad61fd52f4b4f0"
+  },
+  "sdk": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "delta_sha256": "29858321c91ac1b0cb2cef52dfcd451f3b73f3c643cdf91079e2ce01820719d7",
+  "client_sha256": "d27801c47902d5a9c4f5062e19c7c3e7b958931599f77a8a35a4b64fbd4336b8",
+  "uses_sha256": "bfdfdcbc4233598ba30ccdf84e2d032b4378a42e133e1edeaa80fd3ded75a7cc",
+  "wasm_sha512": "bc7326f195fa89b7d557ee759f00f05965705c34aca12888214e0cd011cb828741ee79c46d466d3dc9526f797da0f77e5362a15c85df1d87379dcdc4c18aacfd",
+  "game": "26.4.1",
+  "side": "both",
+  "kind": "wasm",
+  "api": "0.2"
+}

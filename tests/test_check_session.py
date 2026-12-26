@@ -23,6 +23,18 @@ class CheckSessionTest(unittest.TestCase):
             capture_output=True, text=True, check=False,
         )
 
+    def test_incomplete_map_data_stays_visible(self):
+        log = self.root / "map.log"
+        for message in ("folder scan incomplete: 1 pages skipped",
+                        "incomplete folder scan after retries: NotOwned",
+                        "2 map regions could not be saved"):
+            log.write_text("wasm mod libchunkmap.so: chunkmap: " + message, encoding="utf8")
+            result = self.run_tool(log, "--kind", "error")
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("chunkmap-incomplete", result.stdout)
+        log.write_text("chunkmap: folder scan ready: 218 entries, 116 pages, longest 2 ms, 0 loose files left")
+        self.assertEqual(self.run_tool(log).returncode, 0)
+
     def test_chunkmap_timeout_and_disconnect_remain_failures(self):
         log = self.root / "map.log"
         log.write_text(TRAP.replace("jei_horizon", "chunkmap") +

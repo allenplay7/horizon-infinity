@@ -132,6 +132,7 @@ class ATMStructureTests(unittest.TestCase):
             ("stock-jei", ("--stock-jei",), True, True),
             ("stock-storage", ("--stock-storage",), True, True),
             ("both-stock", ("--stock-jei", "--stock-storage"), True, True),
+            ("stock-map", ("--stock-map",), True, True),
             ("no-expedition", ("--no-expedition",), True, True),
         )
         for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
@@ -154,7 +155,7 @@ class ATMStructureTests(unittest.TestCase):
     def test_optional_flags_require_full_outlands_and_extras_are_client_only(self):
         for module in (CLIENT, SERVER):
             options = ["--small-structures", "--no-small-structures", "--compression", "--no-compression",
-                       "--stock-jei", "--stock-storage", "--no-expedition"]
+                       "--stock-jei", "--stock-storage", "--stock-map", "--no-expedition"]
             if module is CLIENT:
                 options.extend(("--client-extras", "--no-client-extras"))
             for mode in ((), ("--expanded",), ("--frontier",), ("--outlands", "--bare"),
@@ -254,9 +255,15 @@ class ATMStructureTests(unittest.TestCase):
         powered.write_bytes(b"patched storage fixture")
         storage_id = "refined_storage_horizon"
         pins[storage_id] = {"sha256": digest(storage.read_bytes()), "url": f"https://example.org/{storage.name}"}
+        stock_map = cache / "chunkmap-0.3.0.hmod"
+        stock_map.write_bytes(b"stock map fixture")
+        patched_map = cache / "chunkmap-0.3.0+infinity.1.hmod"
+        patched_map.write_bytes(b"patched map fixture")
+        pins["chunkmap"] = {"sha256": digest(stock_map.read_bytes()), "url": f"https://example.org/{stock_map.name}"}
         viewer_verify = Mock(return_value=(paged, digest(paged.read_bytes())))
         storage_verify = Mock(return_value=(powered, digest(powered.read_bytes())), side_effect=storage_error)
-        verifiers = {"jei-batches.py": viewer_verify, "miner-power.py": storage_verify}
+        map_verify = Mock(return_value=(patched_map, digest(patched_map.read_bytes())))
+        verifiers = {"jei-batches.py": viewer_verify, "miner-power.py": storage_verify, "map-scan.py": map_verify}
         patch_loader = Mock(side_effect=lambda path: {"verify": verifiers[Path(path).name]})
         output = root / "instance"
         dist = root / "dist"
@@ -331,6 +338,7 @@ class ATMStructureTests(unittest.TestCase):
         for opt_out, key, script, verifier, original, patched in (
             ("--stock-jei", "jei_horizon", "jei-batches.py", viewer_verify, archive, paged),
             ("--stock-storage", storage_id, "miner-power.py", storage_verify, storage, powered),
+            ("--stock-map", "chunkmap", "map-scan.py", map_verify, stock_map, patched_map),
         ):
             if full and not bare and opt_out not in switches:
                 verifier.assert_called_once_with(cache, pins[key])

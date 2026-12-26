@@ -28,6 +28,13 @@ One server logged a WAILA callback failure with `Missing("host")` between two gu
 
 **A precaution we tested** was to press **K** to hide the panel, wait one second and then leave. After a server restart, both guests could see 11 emeralds in the same chest. When one guest left this way and the host changed the count to 23, the remaining guest saw 23. The clients and server logged no traps on that retest. This one run cannot establish that the toggle prevents every fault.
 
+<details>
+<summary>What the server log and Horizon API tell us</summary>
+
+On Horizon `0342a42`, the first guest disconnected, the server logged a failed `gearbox_waila:request` with `Missing("host")`, then the second guest left. The [payload handler](https://github.com/horizon-rust/horizon/blob/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/crates/horizon-client/src/game/modding/payload_transport.rs#L392-L399) can report a disconnected host if the connection closes. The [WASM bridge](https://github.com/horizon-rust/horizon/blob/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/crates/horizon-mod-api-gen/src/wire/host.rs#L143-L161) can turn an unavailable host into a missing-host error. This makes an in-flight request a possible explanation. The log alone cannot prove the cause or identify the sender.
+
+</details>
+
 ## Earlier nine-ZIP tests
 
 Two non-operator guests joined the same disposable Windows server over loopback. This run used Minecraft 26.4.1, Horizon `0342a42`, all nine world ZIPs, the local registration companion and all three client extras. Both guests and the server used the [native JEI option](outlands-viewer.md). The [current installer](outlands.md#recipe-viewer) includes a fix for the registry viewer. The tests used commands and supplied items.

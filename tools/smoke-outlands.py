@@ -188,6 +188,52 @@ def check_crafting(log):
     return last
 
 
+MAP_SCAN = re.compile(r"chunkmap: folder scan ready: (\d+) entries, (\d+) pages, "
+                      r"longest (\d+) ms, (\d+) loose files left$")
+MAP_SAVE = re.compile(r"chunkmap: saved \d+ map regions on leaving in \d+ ms "
+                      r"\((\d+) left in the journal\)$")
+MAP_ISSUE = re.compile(r"chunkmap: (?:folder scan incomplete:|incomplete folder scan after retries:|"
+                       r"\d+ map regions could not be saved\b)")
+
+
+def check_map_scan(log):
+    """Require the latest map load to finish scanning and leave an empty journal."""
+    scan = journal_left = None
+    loaded = folder_seen = False
+    failed_lines = []
+    with log.open(encoding="utf-8-sig", errors="replace") as stream:
+        for number, line in enumerate(stream, 1):
+            if "chunkmap: map data folder " in line:
+                loaded = folder_seen = True
+                scan = journal_left = None
+            elif "chunkmap: map client joined" in line and not folder_seen:
+                # Older log formats and truncated excerpts may only have the server join.
+                loaded = True
+                scan = journal_left = None
+            if MAP_ISSUE.search(line):
+                failed_lines.append(number)
+            if not loaded:
+                continue
+            ready = MAP_SCAN.search(line.rstrip())
+            if ready:
+                scan = dict(zip(("entries", "pages", "peak_ms", "loose_files"), map(int, ready.groups())))
+            saved = MAP_SAVE.search(line.rstrip())
+            if saved:
+                journal_left = int(saved[1])
+                loaded = folder_seen = False
+    failures = []
+    if not scan or not scan["pages"]:
+        failures.append("Chunk Map did not report a complete folder scan for the last map load")
+    if journal_left is None:
+        failures.append("Chunk Map did not report a save on leaving the last map load")
+    elif journal_left:
+        failures.append(f"Chunk Map reported {journal_left} region(s) left in the journal on leaving")
+    if failed_lines:
+        lines = ", ".join(map(str, failed_lines[:8]))
+        failures.append(f"Chunk Map reported an incomplete scan or save at line(s) {lines}")
+    return scan, journal_left, failures
+
+
 def run_stage(game, resources, home, output, stage, classifier, expected):
     report = home / f"{stage}.json"
     log = output / f"{stage}.log"
@@ -212,6 +258,7 @@ def run_stage(game, resources, home, output, stage, classifier, expected):
         metrics = None
         failures.append(str(exc))
     counts, joined, log_failures, notices = audit_log(log, classifier["classify"], classifier["PREFIX"], expected)
+    map_scan, map_journal_left, map_failures = check_map_scan(log)
     crafting = None
     if expected == WASM_COUNT:
         crafting = check_crafting(log)
@@ -220,8 +267,9 @@ def run_stage(game, resources, home, output, stage, classifier, expected):
     saved = level_saved(home / "saves" / WORLD / "level.dat")
     if not saved:
         failures.append("No valid saved level.dat")
-    return {"stage": stage, "crafting": crafting, "wasm_counts": counts, "map_joined": joined, "saved": saved,
-            "notices": notices, "report": metrics, "failures": failures + log_failures}
+    return {"stage": stage, "crafting": crafting, "wasm_counts": counts, "map_joined": joined,
+            "map_scan": map_scan, "map_journal_left": map_journal_left, "saved": saved,
+            "notices": notices, "report": metrics, "failures": failures + log_failures + map_failures}
 
 
 def smoke(game, output, work_dir=None, *, native_tag=None, trust=False):

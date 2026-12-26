@@ -53,6 +53,7 @@ def stage_patches(args, cache, pins):
     for stock, key, script in (
         (args.stock_jei, "jei_horizon", "jei-batches.py"),
         (args.stock_storage, "refined_storage_horizon", "miner-power.py"),
+        (args.stock_map, "chunkmap", "map-scan.py"),
     ):
         if not stock:
             worker = runpy.run_path(str(Path(__file__).with_name(script)))
@@ -74,6 +75,8 @@ def add_options(parser, *, client):
                         help="Use registry JEI instead of the full Outlands recipe batching fix")
     parser.add_argument("--stock-storage", action="store_true",
                         help="Use registry Refined Storage instead of the full Outlands Miner energy integration")
+    parser.add_argument("--stock-map", action="store_true",
+                        help="Use registry Chunk Map instead of the full Outlands scan fix")
     world = parser.add_mutually_exclusive_group()
     world.add_argument("--bare", action="store_true", help="Install Outlands without world packs")
     world.add_argument("--world-packs", action="store_true", help="Install six ZIPs without ATM structures")
@@ -99,7 +102,7 @@ def resolve(parser, args):
     if args.bare and args.atm_structures:
         parser.error("--bare cannot be combined with --atm-structures")
     full = full_outlands(args)
-    for flag in ("stock_jei", "stock_storage"):
+    for flag in ("stock_jei", "stock_storage", "stock_map"):
         if getattr(args, flag) and not full:
             parser.error(f"--{flag.replace('_', '-')} requires the full --outlands setup")
     for name in ("small_structures", "compression", "expedition", "client_extras"):

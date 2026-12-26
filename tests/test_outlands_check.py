@@ -13,6 +13,40 @@ TOOL = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/check-out
 
 
 class InstalledOutlandsTests(unittest.TestCase):
+    def setUp(self):
+        original = TOOL["expected"]()["chunkmap"]
+        self.stock_map = {"file": original["url"].rsplit("/", 1)[-1],
+                          "version": original["version"], "sha256": hashlib.sha256(b"stock fixture").hexdigest()}
+        self.patched_map = {"id": "chunkmap", "source": self.stock_map,
+                            "file": "chunkmap-0.3.0+infinity.1.hmod", "version": "0.3.0+infinity.1",
+                            "sha256": hashlib.sha256(b"scan fixture").hexdigest()}
+
+    def test_chunk_map_selects_exact_scan_build_for_strict_profiles(self):
+        stock = dict(self.stock_map, url=f'https://example.org/{self.stock_map["file"]}')
+        pins = {"chunkmap": stock}
+        with tempfile.TemporaryDirectory() as temp, patch.dict(TOOL["map_pins"].__globals__, {
+            "read": lambda _: self.patched_map,
+        }):
+            mods = Path(temp)
+            stock_file = mods / stock["file"]
+            scan_file = mods / self.patched_map["file"]
+
+            def errors(strict):
+                _, active = TOOL["map_pins"](mods, pins, strict)
+                return TOOL["audit_files"](mods, {active["file"]: active["sha256"]}, ".hmod")
+
+            stock_file.write_bytes(b"stock fixture")
+            self.assertEqual(errors(False), [])
+            self.assertIn(f"Missing {scan_file.name}", errors(True))
+            scan_file.write_bytes(b"scan fixture")
+            with self.assertRaisesRegex(ValueError, "Two Chunk Map archives"):
+                errors(False)
+            stock_file.unlink()
+            for strict in (True, False):
+                self.assertEqual(errors(strict), [])
+            scan_file.write_bytes(b"tampered fixture")
+            self.assertEqual(errors(False), [f"Different SHA-256 for {scan_file.name}"])
+
     def test_latest_session_finds_stopped_mod_even_if_files_match(self):
         with tempfile.TemporaryDirectory() as tmp:
             profile = Path(tmp)
@@ -302,7 +336,12 @@ class InstalledOutlandsTests(unittest.TestCase):
                 selection()
 
     def test_default_check_catches_silently_missing_supplements(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        original = TOOL["expected"]()["chunkmap"]
+        patched = dict(self.patched_map, source=dict(self.stock_map, sha256=original["sha256"]))
+        read = TOOL["read"]
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(TOOL["map_pins"].__globals__, {
+            "read": lambda name: patched if name == "pack/map-scan.json" else read(name),
+        }):
             home = Path(tmp)
             (home / "horizon-mods.txt").write_text("")
             for server in (False, True):
@@ -314,6 +353,7 @@ class InstalledOutlandsTests(unittest.TestCase):
                 self.assertIn("Missing " + TOOL["EXPEDITION_FILE"], errors)
                 self.assertIn("Missing " + TOOL["COMPACT_FILE"], errors)
                 self.assertIn("Missing " + TOOL["COMPRESSION_FILE"], errors)
+                self.assertIn(f"Missing {patched['file']}", errors)
                 self.assertIn("Disabled or missing setting infinity_expedition", errors)
                 self.assertEqual(sum(e.startswith("Missing default client extra") for e in errors),
                                  0 if server else 3)

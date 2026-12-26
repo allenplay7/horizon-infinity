@@ -2,3 +2,5 @@
 *.hpack binary
 *.hmod binary
 *.delta binary
+# Retain the upstream license exactly as packaged in the pinned mod.
+integrations/map/LICENSE -text whitespace=-blank-at-eof

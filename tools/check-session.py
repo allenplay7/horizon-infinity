@@ -55,6 +55,10 @@ KNOWN = {
         r"\s*(silentgems:(?:overworld|the_nether|the_end)/[a-z_]+_ore): unknown feature reference \1$",
         "data", "Check the configured-feature overlay. These ores cannot generate.",
     ),
+    "chunkmap-incomplete": (
+        r"(?:wasm mod libchunkmap\.so: )?chunkmap: (?:folder scan incomplete:|incomplete folder scan after retries:|[0-9]+ map regions could not be saved)",
+        "error", "Map files could not be fully scanned or saved. Keep the original files and check docs/map-recovery.md.",
+    ),
     "chunkmap-epoch-budget": (
         r"wasm mod libchunkmap\.so stopped its group: .*epoch deadline:",
         "trap", "If reopening a mapped world failed, stop the client and see docs/map-recovery.md.",

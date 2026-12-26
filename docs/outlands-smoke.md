@@ -2,13 +2,19 @@
 
 [Install](setup.md) · [Choose a viewer](outlands-viewer.md) · [Per-mod gameplay checks](outlands-checks.md) · [Results](../tests/jei-batches.json)
 
-## Full installer with Infinity Core
+## Full installer with paged map loading
+
+**All four Windows launches passed.** The default and native viewers each opened a new world and reopened it with 117 chunks. The reopened maps scanned six pages, with a longest page of 2 ms on the default run and 1 ms on the native run. Both reopens logged a late leave notification after the map saved with zero regions pending. The default viewer loaded all 5,588 recipes in 23 batches each time.
+
+Fresh and reopened worlds now need a completed [Chunk Map scan](map-recovery.md#folder-scan-results) and a final save with zero regions pending. The check records entries, page count and the longest page. Missing results, unresolved scan errors and unsaved regions fail the run. [Current test record](../tests/map-scan.json)
+
+## Earlier Infinity Core installer
 
 **Default viewer** passed first launch and reopen with all 5,588 recipes, including the [Relay and Core](outlands-core.md). Both runs loaded 31 WASM modules and 117 chunks, joined Chunk Map and saved. Decoding took 26 and 25 batches respectively, with a longest batch of 4 ms. The reopen logged a dropped leave message after the map finished saving.
 
 **Optional native viewer** also passed both launches with 30 WASM modules. Both loaded 117 chunks and saved the map. The reopen had the same late leave message. This test does not count recipes in the native viewer.
 
-[Current measurements](../tests/outlands-core.json) include two guests sharing a powered Grid on the matching server. Both loaded all recipes on both joins. The [server exit fault](outlands-multiplayer.md#block-details-after-a-disconnect) and [separate map timeout](map-recovery.md#if-there-are-zero-pending-segments) still need attention on this Horizon build.
+[Earlier measurements](../tests/outlands-core.json) include two guests sharing a powered Grid on the matching server. Both loaded all recipes on both joins. The [server exit fault](outlands-multiplayer.md#block-details-after-a-disconnect) and [separate map timeout](map-recovery.md#if-there-are-zero-pending-segments) still need attention on this Horizon build.
 
 ## Ten ZIPs before the Core update
 

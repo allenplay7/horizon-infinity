@@ -10,6 +10,10 @@ from unittest.mock import Mock, patch
 
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 TOOL = runpy.run_path(str(TOOLS / "smoke-outlands.py"))
+MAP_JOIN = b"wasm mod libchunkmap.so: chunkmap: map client joined (fixture)\n"
+MAP_LOAD = b"wasm mod libchunkmap.so: chunkmap: map data folder worlds/sp_fixture\n"
+MAP_READY = b"chunkmap: folder scan ready: 71 entries, 21 pages, longest 3 ms, 2 loose files left\n"
+MAP_SAVE = b"chunkmap: saved 4 map regions on leaving in 68 ms (0 left in the journal)\n"
 
 
 class OutlandsSmokeTests(unittest.TestCase):
@@ -66,10 +70,8 @@ class OutlandsSmokeTests(unittest.TestCase):
             "chunks": 81, "meshed_sections": 1730, "frames": 1800, "generated": 81,
             "elapsed_seconds": 3.5, "error": None, "private_field": "not exported",
         }), encoding="utf-8")
-        stdout.write(self.logs or (
-            b"Horizon: wasm mods loaded (31): modules\n"
-            b"wasm mod libchunkmap.so: chunkmap: map client joined (fixture)\n"
-        ))
+        stdout.write(self.logs or (b"Horizon: wasm mods loaded (31): modules\n"
+                                  + MAP_LOAD + MAP_JOIN + MAP_READY + MAP_SAVE))
         stdout.write(self.ready)
         if self.trap and stage == "fresh.json":
             stdout.write(b"wasm mod libjei_horizon.so stopped its group: Hook, epoch deadline: budget\n")
@@ -86,7 +88,10 @@ class OutlandsSmokeTests(unittest.TestCase):
         report = (self.output / "results.json").read_text(encoding="utf-8")
         self.assertNotIn("private_field", report)
         self.assertNotIn(str(self.root), report)
-        self.assertTrue(all(run["saved"] for run in json.loads(report)["runs"]))
+        for run in json.loads(report)["runs"]:
+            self.assertTrue(run["saved"])
+            self.assertEqual(run["map_scan"], {"entries": 71, "pages": 21, "peak_ms": 3, "loose_files": 2})
+            self.assertEqual(run["map_journal_left"], 0)
 
     def test_unfinished_reload_after_success_fails(self):
         self.ready += b"JEI crafting read: 5588 recipes, 8694504 bytes, host 55 ms, snapshot 3 ms\n"
@@ -114,7 +119,46 @@ class OutlandsSmokeTests(unittest.TestCase):
         self.assertEqual(TOOL["smoke"](self.game, self.output, self.root), 1)
         first, second = json.loads((self.output / "results.json").read_bytes())["runs"]
         self.assertEqual(first["failures"], second["failures"])
-        self.assertEqual(len(first["failures"]), 3)
+        self.assertEqual(len(first["failures"]), 5)
+
+    def test_last_map_load_must_complete_and_save_on_leaving(self):
+        start = b"Horizon: wasm mods loaded (31)\n" + MAP_LOAD + MAP_JOIN
+        cases = (
+            ("missing-scan", MAP_LOAD + MAP_JOIN + MAP_SAVE, "complete folder scan", None, 0),
+            ("missing-save", MAP_LOAD + MAP_JOIN + MAP_READY, "save on leaving", 21, None),
+            ("pending-save", MAP_LOAD + MAP_JOIN + MAP_READY + MAP_SAVE.replace(b"(0 ", b"(3 "),
+             "3 region(s) left in the journal", 21, 3),
+        )
+        for name, ending, message, pages, left in cases:
+            with self.subTest(name=name):
+                self.logs = start + MAP_READY + MAP_SAVE + ending
+                output = self.root / name
+                self.assertEqual(TOOL["smoke"](self.game, output, self.root), 1)
+                for row in json.loads((output / "results.json").read_bytes())["runs"]:
+                    self.assertEqual(row["map_journal_left"], left)
+                    self.assertEqual(row["map_scan"] and row["map_scan"]["pages"], pages)
+                    self.assertTrue(any(message in failure for failure in row["failures"]))
+
+    def test_terminal_map_scan_or_save_warnings_fail_even_after_clean_counters(self):
+        log = self.root / "scan.log"
+        for warning in (
+            b"chunkmap: folder scan incomplete: 1 pages skipped\n",
+            b'chunkmap: incomplete folder scan after retries: Other("fixture")\n',
+            b"chunkmap: 1 map regions could not be saved\n",
+        ):
+            with self.subTest(warning=warning):
+                log.write_bytes(MAP_LOAD + MAP_JOIN + warning + MAP_READY + MAP_SAVE)
+                scan, left, failures = TOOL["check_map_scan"](log)
+                self.assertEqual(scan["pages"], 21)
+                self.assertEqual(left, 0)
+                self.assertEqual(failures, ["Chunk Map reported an incomplete scan or save at line(s) 3"])
+
+    def test_historical_audit_does_not_require_scan_telemetry(self):
+        log = self.root / "historical.log"
+        log.write_bytes(b"Horizon: wasm mods loaded (31)\n" + MAP_LOAD + MAP_JOIN + MAP_SAVE)
+        classifier = runpy.run_path(str(TOOLS / "check-session.py"))
+        self.assertEqual(TOOL["audit_log"](log, classifier["classify"], classifier["PREFIX"], 31),
+                         ([31], True, [], {}))
 
     def test_native_checks_receipt_and_uses_base_resources(self):
         self.ready = b""
@@ -123,8 +167,7 @@ class OutlandsSmokeTests(unittest.TestCase):
         (self.launch / "horizon-client.exe").touch()
         worker = {"verify": Mock(return_value=self.launch)}
         self.install.side_effect = lambda home, viewer, native: home.mkdir()
-        self.logs = (b"Horizon: wasm mods loaded (30): modules\n"
-                     b"wasm mod libchunkmap.so: chunkmap: map client joined (fixture)\n")
+        self.logs = b"Horizon: wasm mods loaded (30): modules\n" + MAP_LOAD + MAP_JOIN + MAP_READY + MAP_SAVE
         original = TOOL["smoke"].__globals__["runpy"].run_path
         loader = lambda p: worker if Path(p).name == "outlands-viewer.py" else original(p)
         with patch.object(TOOL["smoke"].__globals__["runpy"], "run_path", loader):
@@ -156,12 +199,11 @@ class OutlandsSmokeTests(unittest.TestCase):
             self.assertIn("line(s) 4", row["failures"][0])
 
     def test_dropped_leave_is_only_a_notice_after_clean_map_shutdown(self):
-        start = b"Horizon: wasm mods loaded (31)\nchunkmap: map client joined (fixture)\n"
+        start = b"Horizon: wasm mods loaded (31)\n" + MAP_LOAD + MAP_JOIN + MAP_READY
         leave = b"Horizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it\n"
-        saved = b"chunkmap: saved 4 map regions on leaving in 68 ms (0 left in the journal)\n"
         self.logs = start + leave
         self.assertEqual(TOOL["smoke"](self.game, self.output, self.root), 1)
-        self.logs = start + saved + leave
+        self.logs = start + MAP_SAVE + leave
         done = self.root / "shutdown"
         self.assertEqual(TOOL["smoke"](self.game, done, self.root), 0)
         for row in json.loads((done / "results.json").read_bytes())["runs"]:

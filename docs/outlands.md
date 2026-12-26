@@ -47,7 +47,7 @@ Fresh full installs apply a [WASM recipe viewer fix](outlands-smoke.md) to both 
 
 ## What changed in the main install
 
-The source installer prepares ten ZIPs for solo play and hosting. Clients also get [three extras](client-extras.md). [Two-player results](outlands-multiplayer.md) cover storage, claims, combat and short performance samples. The compatibility ZIP corrects the Certus Quartz recipe's mod check from `ae2` to `ae2_horizon` and fixes 501 self-drop tables. The matched Infinity Nexus packages fix machine inventory handling and check the whole frame before assembly. [Recipe audit and retest](outlands-checks.md#dedicated-server-review) · [Moving machines and upgrading a Miner](outlands-drops.md)
+The [map scan](map-recovery.md#folder-scan-results) lists up to 16 saved map entries per tick. The source installer prepares ten ZIPs for solo play and hosting. Clients also get [three extras](client-extras.md). [Two-player results](outlands-multiplayer.md) cover storage, claims, combat and short performance samples. The compatibility ZIP corrects the Certus Quartz recipe's mod check from `ae2` to `ae2_horizon` and fixes 501 self-drop tables. The matched Infinity Nexus packages fix machine inventory handling and check the whole frame before assembly. [Recipe audit and retest](outlands-checks.md#dedicated-server-review) · [Moving machines and upgrading a Miner](outlands-drops.md)
 
 Fresh client profiles put the minimap at bottom right and FPS at bottom left. The compass and totem counter share the left edge above the compact inventory. Equipment numbers show remaining uses. [New layout and controls](outlands-hud.md) · [Settings](../configs/outlands-hud.json)
 
