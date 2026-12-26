@@ -14,7 +14,8 @@ python integrations/recipes/compact.py .\trial
 python integrations/recipes/compact.py .\trial --apply
 ```
 
-3. Use the updated guest and server together. Keep both mods and `zzz_infinity_endgame.zip` enabled for this save.
+3. Optional for fresh worlds only. [Apply the ten ATM10 ore bands](../integrations/materials/README.md#atm10-ore-settings) to both sides. The tool also updates the Capstone dependency required by Valor Core.
+4. Use the updated guest and server together. Keep both mods and `zzz_infinity_endgame.zip` enabled for this save.
 
 **Start a fresh world.** An earlier trial save refused to open after Vast Star was removed. The script uses hard links and requires the cache and trial directories on the same drive.
 

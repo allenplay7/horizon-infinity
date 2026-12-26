@@ -31,7 +31,7 @@ Use the first command for Outlands and the second for Workshop with Outlands. Th
 | --- | --- |
 | Powah | The starter furnator generates 80 FE/t and transfers up to 240 FE/t in ATM. Horizon compiles 20 FE/t and 80 FE/t for those limits. The 20,000 FE buffer, 1,000,000 FE starter cell, 1,000 FE/t cell limit and 500 FE/t cable limit match. |
 | Refined Storage | The ATM controller buffer is 50,000 FE. Horizon compiles 32,000 FE. The ATM disk and grid power draws are recorded without a verified Horizon setting for those fields. |
-| Mekanism ore placement | The [ATM ore option](../integrations/materials/README.md#atm10-ore-settings) uses ten placement bands from ATM10 8.8. The locked Materials build keeps its original five. The port lacks a matching salt ore block. |
+| Mekanism ore placement | The [ATM ore option](../integrations/materials/README.md#atm10-ore-settings) uses ten placement bands from ATM10 8.8. The locked Materials build keeps its original five. The [675-chunk comparison](../tests/workshop-ore-survey.json) covers the larger trial with both recipes available. The port lacks a matching salt ore block. |
 | Iron Furnaces | The sampled furnace storage tiers, speeds and generation values match. The port emits a recipe XP-cap field that this native pin does not read. |
 | Extreme Reactors and Integrated Dynamics | ATM exposes reactor production multipliers and wider network tuning. The pinned Horizon packages have no verified setting for those fields. The sampled Fluidizer draw of 25 and Integrated Dynamics battery capacity of 1,000,000 match. |
 | Mystical Agriculture | The ATM crop and ore settings are recorded. The Harvest pin has fixed behavior and no registered config hook for them. |

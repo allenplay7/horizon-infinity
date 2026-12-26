@@ -28,7 +28,16 @@ The separate [Occultism Dust Smelting add-on](occultism-dust-smelting/README.md)
 
 ## ATM10 ore settings
 
-For a fresh experimental world, build the alternative Materials package with the same 18 inputs as the original. Use Python 3.11 or newer.
+**For Workshop with Outlands**, run the following after [adding the late recipes](../../docs/late-crafts.md) and before the first world start. Use the same trial root for both commands. The first command checks both sides without changing them.
+
+```powershell
+python tools/align-ores.py .\trial
+python tools/align-ores.py .\trial --apply
+```
+
+The tool installs the ATM10 Materials variant and updates the Workshop Capstone dependency together. It keeps the original Capstone recipe. Replacing Materials alone prevents Capstone from loading, which breaks the Valor Core recipe and stops the server. Keep these packages paired for the life of the save. There is no need to recompile the native client.
+
+**For the earlier 18-input profile only**, build the alternative Materials package with the same inputs as the original. Use Python 3.11 or newer.
 
 ```sh
 python integrations/materials/build-materials.py native-artifacts wasm-artifacts --atm-ores
@@ -38,7 +47,21 @@ Use only one Materials archive per profile. In a stopped disposable profile, mov
 
 The [8.8 settings snapshot](../../database/atm-settings.json) supplies ten bands for five ores. These use the original vein sizes, height anchors, distribution shapes, plateaus and air discard probabilities. The per-chunk attempts sum to 8 for fluorite, 8 for lead, 79 for osmium, 26 for tin and 11 for uranium. Upper osmium alone makes 65 attempts. Many can fall in empty space. Actual yields depend on the terrain and generator. Salt remains unavailable.
 
-### Terrain check
+### Full Workshop trial
+
+The [matched survey](../../tests/workshop-ore-survey.json) compared 675 Overworld chunk positions on seed `4242` with the [13 world ZIPs](../../docs/structures.md). Both runs used the same engine, mods and world packs apart from the paired Materials and Capstone change.
+
+| Ore | Original stone / deepslate | ATM10 bands stone / deepslate |
+| --- | --- | --- |
+| Fluorite | 137 / 341 | 296 / 654 |
+| Lead | 96 / 364 | 526 / 642 |
+| Osmium | 333 / 442 | 636 / 621 |
+| Tin | 370 / 211 | 661 / 541 |
+| Uranium | 0 / 270 | 22 / 661 |
+
+Each number counts chunks whose saved string palettes mention the ore. A chunk may appear in both columns. This check measures presence. Total block counts and Java yield parity remain unverified. To compare two stopped worlds at matching coordinates, run `python integrations/materials/survey.py NEW_REGION_DIR --baseline OLD_REGION_DIR` with each world's Overworld region directory.
+
+### Earlier terrain check
 
 On Nightly `0342a42`, a fresh disposable dedicated world with the 25-project native build and the alternative archive loaded successfully. The [survey of 144 saved chunks](../../tests/atm-ore-survey.json) found both stone and deepslate entries for all five ores. The survey counts chunks containing each name in string palettes. It skips compound palettes and does not measure block counts or establish equal yields. This new world had no repair ZIPs, so the six Powah loot errors returned alongside the known Lootr, sprite and VastStar errors. The original Harvest world retained its fixes.
 

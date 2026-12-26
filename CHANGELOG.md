@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Apply ATM10 ore settings](integrations/materials/README.md#atm10-ore-settings) before starting Workshop. A paired dependency fix keeps the Frontier Beacon Core and Valor Core available.
+
 - [Outlands installers](docs/setup.md#add-the-two-atm10-structures) can now add Illager Warship and Nether Trials locally with a single option. Solo and a dedicated guest saw both structures without a native build.
 
 - [Two local ATM10 conversions and optional camps](docs/structures.md) ran alongside the ten Workshop world packs. The guest rejoined in the Nether after a server restart.

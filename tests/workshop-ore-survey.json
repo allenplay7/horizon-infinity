@@ -1,0 +1,85 @@
+{
+  "comparison": "Shared Overworld chunk coordinates only. Counts reflect recorded palette names.",
+  "baseline": {
+    "saved_chunks": 675,
+    "chunks_with_name": {
+      "mekanism:deepslate_fluorite_ore": 341,
+      "mekanism:deepslate_lead_ore": 364,
+      "mekanism:deepslate_osmium_ore": 442,
+      "mekanism:deepslate_tin_ore": 211,
+      "mekanism:deepslate_uranium_ore": 270,
+      "mekanism:fluorite_ore": 137,
+      "mekanism:lead_ore": 96,
+      "mekanism:osmium_ore": 333,
+      "mekanism:tin_ore": 370
+    }
+  },
+  "candidate": {
+    "saved_chunks": 675,
+    "chunks_with_name": {
+      "mekanism:deepslate_fluorite_ore": 653,
+      "mekanism:deepslate_lead_ore": 642,
+      "mekanism:deepslate_osmium_ore": 621,
+      "mekanism:deepslate_tin_ore": 541,
+      "mekanism:deepslate_uranium_ore": 661,
+      "mekanism:fluorite_ore": 296,
+      "mekanism:lead_ore": 526,
+      "mekanism:osmium_ore": 636,
+      "mekanism:tin_ore": 661,
+      "mekanism:uranium_ore": 22
+    }
+  },
+  "seed": 4242,
+  "platform": "Windows dedicated server and loopback guest",
+  "game": "26.4.1",
+  "horizon": "0342a42",
+  "packages": {
+    "guest": 115,
+    "server": 104
+  },
+  "world_zip_hashes": "structures.json#world_zips",
+  "overworld_forceload_rectangles": [
+    [
+      -80,
+      -80,
+      95,
+      95
+    ],
+    [
+      -720,
+      -660,
+      -560,
+      -500
+    ],
+    [
+      -544,
+      464,
+      -384,
+      624
+    ]
+  ],
+  "materials_sha256": "86395e56e55c9f9295daf2c1aff39af7723bb394333487bad6885e5671cef0bf",
+  "capstone_sha256": "8b077c5d6e2c7246feebbf6ac1750d096963795fd93233894578d6f49e176be9",
+  "changes": "Ten ATM10 8.8 ore bands and the Capstone dependency pin. No new native build.",
+  "first_attempt": "Original Capstone refused the alternate Materials version. The missing Frontier Beacon Core prevented Valor Core recipe loading.",
+  "paired_result": {
+    "recipes_granted": [
+      "infinity_workshop_capstone:frontier_beacon_core",
+      "vaststar:valor_core"
+    ],
+    "guest_received": "infinity_workshop_capstone:frontier_beacon_core",
+    "guest_find_block_radius": 62,
+    "stone_ore_records": {
+      "fluorite": 186,
+      "lead": 904,
+      "osmium": 1849,
+      "tin": 4407,
+      "uranium": 7
+    }
+  },
+  "limitations": [
+    "Inline zlib chunks with string palettes only",
+    "The two commands unlocked recipes. This run did not craft their outputs.",
+    "No Java yield or block count comparison"
+  ]
+}

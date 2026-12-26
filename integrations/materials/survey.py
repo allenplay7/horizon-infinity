@@ -29,10 +29,13 @@ def names(raw):
     return found
 
 
-def survey(region):
-    counts = Counter()
-    chunks = 0
+def by_chunk(region):
+    chunks = {}
     for path in sorted(region.glob("r.*.*.mca")):
+        match = re.fullmatch(r"r\.(-?\d+)\.(-?\d+)\.mca", path.name)
+        if not match:
+            raise ValueError("invalid region filename")
+        rx, rz = map(int, match.groups())
         with path.open("rb") as file:
             table = file.read(4096)
             if len(table) != 4096:
@@ -49,14 +52,39 @@ def survey(region):
                 raw = decoder.decompress(file.read(length - 1), 32 * 1024 * 1024)
                 if not decoder.eof:
                     raise ValueError("oversized or incomplete chunk")
-                counts.update(names(raw))
-                chunks += 1
+                slot = index // 4
+                key = (rx * 32 + slot % 32, rz * 32 + slot // 32)
+                if key in chunks:
+                    raise ValueError("duplicate chunk coordinates")
+                chunks[key] = names(raw)
     if not chunks:
         raise ValueError("no saved regions")
-    return {"saved_chunks": chunks, "chunks_with_name": dict(sorted(counts.items()))}
+    return chunks
+
+
+def summarize(chunks, positions):
+    counts = Counter(name for point in positions for name in chunks[point])
+    return {"saved_chunks": len(positions), "chunks_with_name": dict(sorted(counts.items()))}
+
+
+def survey(region, baseline=None):
+    current = by_chunk(region)
+    if baseline is None:
+        return summarize(current, current.keys())
+    original = by_chunk(baseline)
+    common = current.keys() & original.keys()
+    if not common:
+        raise ValueError("no matching chunk positions")
+    return {
+        "comparison": "Shared Overworld chunk coordinates only. Counts reflect recorded palette names.",
+        "baseline": summarize(original, common),
+        "candidate": summarize(current, common),
+    }
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("region", type=Path)
-    print(json.dumps(survey(parser.parse_args().region), indent=2))
+    parser.add_argument("--baseline", type=Path, help="compare the same chunk positions in another region directory")
+    args = parser.parse_args()
+    print(json.dumps(survey(args.region, args.baseline), indent=2))
