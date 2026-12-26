@@ -64,6 +64,9 @@ for r in rows:
     matches.update(set(rule.get('ports',[]))&ports.keys())
     blocked=[r['id'] for r in index['revoked'] if not r.get('sha256') and norm(r['id']) in names|set(map(norm,java))]
     if blocked and not matches:rule=dict(status='Incompatible',note='Withdrawn from Horizon registry: '+', '.join(blocked))
+    if rule.get('status')=='Partial':
+        pins=json.loads((root/'pack/pack.lock.json').read_bytes())
+        if not any(i in pins and pins[i] in ports[i]['versions'] for i in matches):rule={}
     out.append(dict(projectID=r['projectID'],name=r['name'],slug=r['slug'],java=java,ports=sorted(matches),
         status=rule.get('status','Experimental' if matches else 'Missing'),note=rule.get('note','')))
 save('compatibility',out)

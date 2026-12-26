@@ -56,6 +56,8 @@ def resolve(mods):
         for key,sha in m.get('wasm',{}).get('linked',{}).items():
             check(mods[key]['wasm']['sha512']==sha,i+' linked against different '+key)
         for key in m.get('conflicts',{}):check(key not in mods,i+' conflicts with '+key)
+    from graphlib import TopologicalSorter
+    list(TopologicalSorter({i:set(m.get('dependencies',{}))&mods.keys() for i,m in mods.items()}).static_order())
     for group in [['ironfurnaces','ironfurnaces_foundry'],['mekanism','mekanism_horizon'],['jei_hzn','jei_horizon']]:
         check(len(set(group)&mods.keys())<2,'duplicate implementations '+str(group))
 def build():
@@ -88,7 +90,9 @@ def build():
     dist.mkdir(exist_ok=True)
     out=dist/'horizon-infinity-0.1.0-experimental.1.hpack'
     with zipfile.ZipFile(out,'w') as z:
-        z.writestr(zipfile.ZipInfo('horizon-modpack.toml'),manifest)
+        info=zipfile.ZipInfo('horizon-modpack.toml')
+        info.create_system=0
+        z.writestr(info,manifest)
     with zipfile.ZipFile(out) as z:
         check(z.testzip()==None and len(tomllib.loads(z.read('horizon-modpack.toml').decode())['mods'])==len(pins),'invalid archive')
     (dist/(out.name+'.sha256')).write_text(digest(out.read_bytes())+'  '+out.name+'\n')

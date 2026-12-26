@@ -1,0 +1,19 @@
+# Release gates
+
+| Channel | Requirement |
+| --- | --- |
+| Experimental | Exact registry pins, static checks and disposable profile evidence. |
+| Beta | Reproduce installation on a second machine, complete a command-free progression run, validate recipe discovery, automated transfers and migration. |
+| Stable | Verify long sessions, performance, saves, world generation and multiplayer across supported platforms. Resolve all critical issues. |
+
+## Foundation blockers
+
+- Foundry 0.3.4 and Lootr 0.4.7 target 26.3 and separate builds. Choose a single Iron Furnaces provider. Never combine the two ID sets.
+- Mekanism Horizon 0.6.0 targets 4d72ee1. Validate a matching native runtime and addon pair before promotion.
+- Infinity Nexus Cables 1.0.1 duplicates fluid and gas crafting inputs at tiers 2–4. Require unique gas inputs and rerun the scanner before admission.
+- Verify AE2 storage and automation from survival resources. Confirm energy transfer to miners. Check JEI visibility and recipe transfer. Exercise upgrades only on copies.
+- Review withdrawn projects separately and respect upstream distribution decisions.
+
+## Later milestones
+
+0.2–0.4 cover storage, resource generation, tags and recipe balancing. Test for duplication loops before allowing conversions. 0.5–0.8 cover in-game quests and rewards, agriculture, magic, exploration, chemical and nuclear systems, mass production and an original endgame. 0.9–1.0 require parity audits, save migration, benchmarks and a sustained multiplayer run. Mod counts depend on compatible reviewed ports.

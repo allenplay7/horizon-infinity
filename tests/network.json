@@ -1,0 +1,29 @@
+{
+  "build": "0342a42",
+  "pack": "c7ab9e474f2fcec92ff17d132bdaa0d556bb0917fc32e9c690e9596df29d89e1",
+  "setup": "Console fixtures on a loopback dedicated server. Both clients reconnected after restart.",
+  "players": "There are 2 of a max of 20 players online: TestOne, TestTwo",
+  "controller": {
+    "block": "ae2:controller",
+    "loaded": true,
+    "pos": [
+      4,
+      66,
+      1
+    ],
+    "state": "ae2:controller[state=online,type=block]"
+  },
+  "drive": {
+    "block": "ae2:drive",
+    "loaded": true,
+    "pos": [
+      4,
+      67,
+      1
+    ],
+    "state": "ae2:drive[facing=north,powered=true,spin=0,update=false]"
+  },
+  "cell": "4, 67, 1 has the following block data: {x: 4, y: 67, Items: [{count: 1, Slot: 0b, id: \"ae2:item_storage_cell_1k\"}], z: 1, id: \"ae2:drive\"}",
+  "chest": "7, 63, 1 has the following block data: {components: {}, x: 7, y: 63, Items: [{count: 2, Slot: 0b, id: \"minecraft:iron_ingot\"}], z: 1, id: \"minecraft:chest\"}",
+  "inventory": "TestOne has the following entity data: [{count: 1, Slot: 0b, id: \"infinity_nexus_core:advanced_component\"}, {count: 1, Slot: 1b, id: \"infinity_nexus_core:advanced_component\"}, {count: 1, Slot: 2b, id: \"infinity_nexus_core:advanced_component\"}]"
+}

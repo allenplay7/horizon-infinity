@@ -1,0 +1,19 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Infinity · Expedition log</title>
+<style>body{max-width:740px;background:#101720;color:#e2ebf7;margin:auto;padding:5vw;font:17px/1.6 system-ui}a,small,output{color:#88e4d3}h1{font-size:42px;margin-bottom:0}label{display:block;background:#1b2839;padding:18px;margin:10px auto;border-radius:12px}input{accent-color:#68d5ba;margin-right:12px}label:has(:checked){opacity:.58}progress{width:100%;accent-color:#68d5ba}p{color:#aabed3}summary{cursor:pointer}</style>
+<a href="./">← Compatibility</a><h1>Expedition log</h1><p>Use one checklist per browser. Check a milestone when you complete it in survival. Progress stays in this browser. The log grants no in-game items.</p><output></output><progress max=7></progress>
+<main></main><details><summary>Optional Infinity Core challenge</summary><p>Install the separate prototype in a fresh world. Craft two Resonance Relays. Each needs two copper ingots, two redstone dust and one advanced component. Reserve four echo shards, two engineering processors and one nether star for the final craft.</p><pre>Shard   Processor   Shard
+Relay   Star        Relay
+Shard   Processor   Shard</pre></details>
+<script>
+const goals=[
+['First shelter','Build a lit shelter, make a bed and mark home on the map.'],
+['A measured cut','Mine an iron vein and leave a support pillar. Smelt enough iron for a hopper.'],
+['A steady supply','Feed a furnace from a hopper and collect its output in a chest. Run a stack through it unattended.'],
+['Quartz survey','Locate certus quartz. Use the recipe viewer to trace a path to a processor.'],
+['First signal','Power a small ME network and retrieve a stored item through a terminal.'],
+['Routing test','Connect an import bus to the furnace output. Confirm that its inventory empties and the terminal count rises.'],
+['Shift change','Record your counts. Save and reload, then repeat the test with a second player.']];
+const key='infinity-expedition-1',main=document.querySelector('main');
+let done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+function update(){const n=done.filter(Boolean).length;document.querySelector('progress').value=n;document.querySelector('output').textContent=n+' / 7 completed · '+(n===7?'Network steward':n>=3?'Workshop keeper':'Surveyor');try{localStorage.setItem(key,JSON.stringify(done))}catch{}}
+goals.forEach(([title,text],i)=>{const l=document.createElement('label');l.innerHTML='<input type=checkbox><b>'+title+'</b><br>'+text;l.firstChild.checked=!!done[i];l.firstChild.onchange=e=>{done[i]=e.target.checked;update()};main.append(l)});update()</script></html>

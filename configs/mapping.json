@@ -17,7 +17,8 @@
     "ports": [
       "ae2_horizon"
     ],
-    "note": "Candidate or functional alternative. Requires feature comparison."
+    "note": "Controller and drive powered after dedicated restart with 1k cell. Console fixtures. Crafting and automation pending.",
+    "status": "Partial"
   },
   "jei": {
     "ports": [

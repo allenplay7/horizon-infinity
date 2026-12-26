@@ -11,6 +11,15 @@ class Safety(unittest.TestCase):
     def test_dependencies(self):
         for bad in [{},{'lib':{'version':'2.0.0'}}]:
             with self.assertRaises(ValueError):resolve({'x':{'dependencies':{'lib':'^1'}},**bad})
+    def test_cycle(self):
+        with self.assertRaises(ValueError):resolve({i:{'version':'1.0.1','dependencies':{j:'^1'}} for i,j in [('a','b'),('b','a')]})
+    def test_network_evidence(self):
+        record=read('tests/network.json')
+        self.assertEqual(record['pack'],hashlib.sha256(next((root/'dist').glob('*.hpack')).read_bytes()).hexdigest())
+        self.assertIn('state=online',record['controller']['state'])
+        self.assertIn('powered=true',record['drive']['state'])
+        self.assertIn('ae2:item_storage_cell_1k',record['cell'])
+        self.assertIn('minecraft:iron_ingot',record['chest'])
     def test_link(self):
         with self.assertRaises(ValueError):resolve({'x':{'wasm':{'linked':{'lib':'bad'}}},'lib':{'wasm':{'sha512':'good'}}})
     def test_identity(self):

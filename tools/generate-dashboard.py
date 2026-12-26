@@ -17,14 +17,14 @@ page="""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport con
 *{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:5vw 4vw;color:#e4eaf5;background:#101720;font:16px/1.55 system-ui}header,section,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;color:#78e6cf;font:bold 12px monospace;letter-spacing:2px}h1{font-size:clamp(36px,6vw,70px);letter-spacing:-.05em;line-height:1;margin:44px 0 14px}a{color:#8adaca}p,small{color:#adc0d4}section{margin:32px 0}article{flex:1;min-width:144px;background:#1a2635;padding:16px;border-radius:10px}b{font-size:29px;display:block}small{display:block}nav{margin:32px 0 16px}input,select{background:#172432;color:white;border:1px solid #486075;border-radius:6px;padding:13px;font:inherit}input{flex:1;min-width:150px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:14px 8px;text-align:left;border-bottom:1px solid #2b3b4f;vertical-align:top}th{color:#95b1ca}td:first-child{width:36%}em{font-style:normal;color:#ffd078}strong{color:#71e1b2}div{overflow:auto}summary{cursor:pointer}li{padding:5px}
 </style><header>INFINITY / FIELD GUIDE <a href="https://github.com/allenplay7/horizon-infinity">GITHUB ↗</a></header>
 <h1>Horizon Infinity</h1>"""
-page+=f'<p>Unofficial · <a href="{e(original["source"])}">ATM10 {e(original["version"])}</a> · {total} projects · {len(ports)} registry mods · 26.4.1</p><section>'
+page+=f'<p><a href="quests.html">Expedition log</a> · Unofficial · <a href="{e(original["source"])}">ATM10 {e(original["version"])}</a> · {total} projects · {len(ports)} registry mods · 26.4.1</p><section>'
 for title,n in metrics.items():page+=f'<article><small>{title}</small><b>{n}</b>{100*n/total:.1f}%</article>'
 page+='</section><strong>0.1.0 experimental · 15 mods</strong><p>'
 page+=('Windows smoke tests passed 2/2 (100%). New survival world and restart.' if tested else 'Windows retest pending.')
-page+=' Gameplay compatibility rate is unmeasured. A candidate may cover only part of a Java mod. Highlighted ports are bundled.</p>'
+page+=' Full gameplay compatibility is unmeasured. A candidate may cover only part of a Java mod. Highlighted ports are bundled.</p>'
 page+='<details><summary>Pack contents and release blockers</summary><ul>'
 for i,v in pins.items():page+=f'<li>{e(ports[i]["name"])} · {e(v["version"])} · {e(read("database/dependencies.json")[i]["side"])}</li>'
-page+='</ul>Cables failed three crafting checks. Native technology ports need build alignment. Dedicated multiplayer and automation remain unverified.</details><nav><input id=q placeholder="Find a mod or port" aria-label="Find a mod or port"><select id=s aria-label="Filter"><option value="">All statuses</option><option>Included</option>'
+page+='</ul>Cables failed three crafting checks. Native technology ports need build alignment. Two local clients rejoined a Windows dedicated server. AE2 power and hopper smelting passed with console fixtures. Survival automation remains open.</details><nav><input id=q placeholder="Find a mod or port" aria-label="Find a mod or port"><select id=s aria-label="Filter"><option value="">All statuses</option><option>Included</option>'
 for status in sorted({r['status'] for r in rows}):page+='<option>'+e(status)+'</option>'
 page+=f'</select><span id=count>{total} results</span></nav><div><table><thead><tr><th>Original project</th><th>Assessment</th><th>Horizon candidates</th></tr></thead><tbody>'
 urls={r['projectID']:r['url'] for r in original['files']}
@@ -44,3 +44,4 @@ document.querySelector('#count').textContent=n+' results'}q.oninput=s.onchange=f
 </script></html>"""
 (root/'docs/index.html').write_text(page,'utf8')
 print(metrics)
+

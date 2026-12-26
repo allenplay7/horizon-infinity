@@ -25,6 +25,8 @@ gh=get('https://api.github.com/search/repositories?q=horizon+mod+minecraft+langu
 gl=get('https://gitlab.com/api/v4/projects?search=horizon&topic=minecraft&simple=true&per_page=100')
 watch['github']=[x['html_url'] for x in gh['items']] if 'items' in gh else gh
 watch['gitlab']=[x['web_url'] for x in gl] if isinstance(gl,list) else gl
+for host in ['github','gitlab']:
+    if isinstance(watch[host],list):watch[host].sort()
 watch['updates']={i:ports[i]['versions'][0] for i,v in pins.items() if i in ports and v!=ports[i]['versions'][0]}
 (base/'database/watch.json').write_text(json.dumps(watch,indent=2,sort_keys=True)+'\n')
 print('Hosting checks:',len(watch['releases']),'sources,',len(watch['updates']),'pin changes available')

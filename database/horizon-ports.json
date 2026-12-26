@@ -807,6 +807,15 @@
       {
         "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "f29ecd61ca2d0eb6a1959d1095aba3d0ce8fd111f07a136c160b18b9455fc9cf",
+        "size": 45506,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/apothic_enchanting-0.1.2/apothic_enchanting.hmod",
+        "version": "0.1.2"
+      },
+      {
+        "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
         "published": "2026-12-25",
         "sha256": "d84c9af740553b97e5d26d2ac2edfbffb2438b9837dbe08e5ef4004481ae987b",
         "size": 41570,
