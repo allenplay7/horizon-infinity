@@ -17,6 +17,8 @@ GITLAB_SEARCH = "https://gitlab.com/api/v4/projects?search=horizon&topic=minecra
 LOCKS = (
     ("registry", "pack.lock.json", None),
     ("expanded", "expansion.lock.json", "mods"),
+    ("frontier", "frontier.json", "packages"),
+    ("harvest", "harvest.json", "packages"),
     ("field", "field-trial.json", None),
     ("native", "native.lock.json", None),
     ("next-trials", "next-trials.json", "candidates"),

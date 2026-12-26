@@ -1,6 +1,6 @@
 # Next gameplay trials
 
-[Check 13 more native ports against the SDK](fit-candidates.md) · [See current multiplayer results](trial-results.md)
+[Harvest trial](harvest.md) · [Check 13 more native ports against the SDK](fit-candidates.md) · [See current multiplayer results](trial-results.md)
 
 The [trial list](../pack/next-trials.json) records eight packages reviewed for Horizon `0342a42`, Minecraft 26.4.1 and Mod API 0.2. Papillon Compass has moved into [Experimental 2](expansion.md). The seven others ran together in a [two-player native trial](trial-results.md). Their archives were checked against release or registry metadata.
 

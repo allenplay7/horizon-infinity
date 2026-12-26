@@ -1,0 +1,199 @@
+"""Build the registry-only Horizon Infinity Frontier experimental pack."""
+
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import runpy
+import subprocess
+import tempfile
+import tomllib
+from zipfile import ZipFile, ZipInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = runpy.run_path(str(ROOT / "tools/build-pack.py"))
+EXPAND = runpy.run_path(str(ROOT / "tools/expand.py"))
+GAME = "26.4.1"
+BUILD = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+VERSION = "0.1.0-experimental.3"
+ADDITIONS = {"additional_lights", "betterfortresses", "cratedelight", "mostructures", "right_click_crops"}
+REPLACEMENT = "papillon_combat"
+PREVIOUS_GAMES = {"26.3", "26.4"}
+REGISTRY_FIELDS = ("api", "game", "sha256", "size", "url", "version")
+
+
+def check_registry(mod_id, pin, project):
+    if pin["api"] != "0.2" or pin["game"] not in PREVIOUS_GAMES | {GAME}:
+        raise ValueError(f"{mod_id} has an unsupported game or mod API")
+    if project["kind"] != "mod" or not any(
+        not candidate.get("revoked")
+        and all(pin[field] == candidate.get(field) for field in REGISTRY_FIELDS)
+        for candidate in project["versions"]
+    ):
+        raise ValueError(f"{mod_id} does not match a reviewed registry release")
+
+
+def load_sdk(cache, filename, pin):
+    path = cache / f"sdk-{BUILD}-{filename}"
+
+    def valid(data):
+        return len(data) == pin["size"] and BASE["digest"](data) == pin["sha256"]
+
+    if path.is_file() and not path.is_symlink():
+        body = path.read_bytes()
+        if valid(body):
+            return json.loads(body)
+    url = f"https://github.com/horizon-rust/horizon/releases/download/sdk-{BUILD}/{filename}"
+    with tempfile.TemporaryDirectory(dir=cache) as directory:
+        download = Path(directory) / filename
+        subprocess.run([
+            "curl", "-fsSL", "--proto", "=https", "--proto-redir", "=https",
+            "--max-filesize", str(pin["size"]), url, "-o", str(download)
+        ], check=True)
+        body = download.read_bytes()
+        if not valid(body):
+            raise ValueError(f"Target SDK {filename} checksum or size differs")
+        download.replace(path)
+    return json.loads(body)
+
+
+def surface_hashes(value):
+    if isinstance(value, list):
+        for member in value:
+            yield from surface_hashes(member)
+    if isinstance(value, dict):
+        if "id" in value and "hash" in value:
+            yield value["id"], value["hash"]
+        for member in value.values():
+            yield from surface_hashes(member)
+
+
+def check_sdk(mod_id, uses, source_sdk, compatible_sdks, target_hashes):
+    if source_sdk not in compatible_sdks or uses.get("made_for") != source_sdk:
+        raise ValueError(f"{mod_id} is not pinned to a compatible SDK")
+    entries = uses.get("entries")
+    if uses.get("schema") != 1 or not isinstance(entries, list) or not entries:
+        raise ValueError(f"{mod_id} lacks current SDK usage metadata")
+    for entry in entries:
+        if target_hashes.get(entry["id"]) != entry["hash"]:
+            raise ValueError(f'{mod_id} changed SDK surface entry {entry["id"]}')
+
+
+def check_archive(mod_id, pin, path):
+    if path.stat().st_size != pin["size"]:
+        raise ValueError(f"{mod_id} archive size differs")
+    with ZipFile(path) as archive:
+        manifest = tomllib.loads(archive.read("horizon-mod.toml").decode())
+        wasm = manifest.get("wasm")
+        reviewed = {
+            "side": manifest.get("side"),
+            "kind": "wasm" if wasm is not None else "data",
+            "wasm_sha512": (wasm or {}).get("sha512"),
+        } | pin
+    if pin["game"] != GAME and manifest.get("internals"):
+        raise ValueError(f"{mod_id} relies on game internals from {pin['game']}")
+    if reviewed["kind"] == "wasm" and pin["game"] != GAME and "sdk" not in pin:
+        raise ValueError(f"{mod_id} is missing a reviewed cross-game WASM SDK pin")
+    return EXPAND["inspect"](path, mod_id, reviewed)
+
+
+def render_manifest(pins):
+    header = (ROOT / "pack/horizon-modpack.toml").read_text("utf8").split("[[mods]]", 1)[0]
+    header = (
+        header.replace("horizon_infinity_experimental", "horizon_infinity_frontier")
+        .replace("Infinity | Experimental", "Infinity | Frontier")
+        .replace("0.1.0-experimental.1", VERSION)
+    ).rstrip() + "\n"
+    manifest = header + "".join(
+        f'\n[[mods]]\nid = "{key}"\nversion = "{pin["version"]}"\nsha256 = "{pin["sha256"]}"\n'
+        for key, pin in sorted(pins.items())
+    )
+    fields = tomllib.loads(manifest)
+    if (fields["id"], fields["version"], fields["game"]) != (
+        "horizon_infinity_frontier", VERSION, GAME
+    ) or fields["mods"] != [
+        {"id": key, "version": pin["version"], "sha256": pin["sha256"]}
+        for key, pin in sorted(pins.items())
+    ]:
+        raise ValueError("Frontier manifest differs from reviewed pins")
+    return manifest.encode()
+
+
+def build(output=None, cache=None):
+    read = BASE["read"]
+    cache = cache or Path(os.getenv("INFINITY_CACHE", ROOT / ".cache"))
+    output = output or ROOT / f"dist/horizon-infinity-{VERSION}.hpack"
+    frontier = read("pack/frontier.json")
+    original = read("pack/pack.lock.json")
+    expansion = read("pack/expansion.lock.json")["mods"]
+    registry = read("database/horizon-ports.json")
+    incoming = frontier["packages"]
+    baseline = original | expansion
+    if (
+        frontier["game"] != GAME or frontier["horizon"] != BUILD
+        or set(original) & set(expansion) or len(baseline) != 20
+        or set(incoming) != ADDITIONS | {REPLACEMENT}
+        or set(incoming) & set(baseline) != {REPLACEMENT}
+    ):
+        raise ValueError("Frontier must upgrade exactly one E2 pin and add five")
+    pins = baseline | incoming
+    for mod_id, pin in pins.items():
+        check_registry(mod_id, pin, registry[mod_id])
+        if "file" in pin and pin["file"] != EXPAND["download_name"](pin["url"]):
+            raise ValueError(f"{mod_id} archive filename differs")
+
+    def inspect(item):
+        mod_id, pin = item
+        return check_archive(mod_id, pin, BASE["registry_file"](mod_id, pin, cache))
+
+    with ThreadPoolExecutor(3) as pool:
+        packages = list(pool.map(inspect, pins.items()))
+    calls = load_sdk(cache, "calls.json", frontier["sdk_files"]["calls.json"])
+    surface = load_sdk(cache, "surface.json", frontier["sdk_files"]["surface.json"])
+    target_hashes = dict(surface_hashes(surface))
+    compatible_sdks = {BUILD}
+    if calls["loads"]["unused_calls"]:
+        compatible_sdks.update(calls["loads"]["sdks"])
+    for package in packages:
+        source_sdk = pins[package.id].get("sdk")
+        if source_sdk:
+            if pins[package.id].get("wasm_denied_imports_unused") and not calls["loads"]["unused_calls"]:
+                raise ValueError(f"{package.id} requires the target SDK to ignore unused host calls")
+            with ZipFile(package.path) as archive:
+                uses = json.loads(archive.read("uses.json"))
+            check_sdk(package.id, uses, source_sdk, compatible_sdks, target_hashes)
+
+    def verify(packages_for_side):
+        BASE["resolve"]({package.id: package.manifest for package in packages_for_side})
+        existing = [package for package in packages_for_side if package.id not in incoming]
+        changed = [package for package in packages_for_side if package.id in incoming]
+        return EXPAND["verify_side"](existing, changed)
+
+    overlaps = verify(packages)
+    sides = {
+        side: [p for p in packages if p.manifest["side"] in {side, "both"}]
+        for side in ("client", "server")
+    }
+    for side_packages in sides.values():
+        verify(side_packages)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as directory:
+        temporary = Path(directory) / output.name
+        with ZipFile(temporary, "w") as archive:
+            entry = ZipInfo("horizon-modpack.toml")
+            entry.create_system = 0
+            archive.writestr(entry, render_manifest(pins))
+        digest = BASE["digest"](temporary.read_bytes())
+        checksum = temporary.with_suffix(".hpack.sha256")
+        checksum.write_bytes(f"{digest}  {output.name}\n".encode())
+        temporary.replace(output)
+        checksum.replace(output.with_suffix(".hpack.sha256"))
+    for path, owners in sorted(overlaps.items()):
+        print(f"Additive tag overlap {path} ({', '.join(owners)})")
+    print(f"{output.name}  {digest}")
+    print(f"{len(pins)} registry pins, {len(sides['client'])} client, {len(sides['server'])} server")
+    return pins
+
+
+if __name__ == "__main__":
+    build()

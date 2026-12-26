@@ -1,0 +1,11 @@
+id = "infinity_occultism_dusts"
+name = "Horizon Infinity Occultism Dust Smelting"
+version = "0.1.0"
+description = "Furnace recipes for Occultism's copper, gold and iron dust."
+authors = ["Horizon Infinity contributors"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[dependencies]
+occultism_horizon = "=0.14.0-alpha.1"

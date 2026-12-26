@@ -24,6 +24,8 @@ These are initial balance settings. Attempts are placement starts, not guarantee
 
 The package uses forms accepted by the pinned worldgen decoder. Archive and profile checks are automated. In a [dedicated test](../../tests/native-network.json), a player crafted silver and used the tag to craft a Foundry silver furnace. A separate 48-block survey found all five ore types in fresh terrain. The miner still needs an extraction test. Inputs were supplied through the console.
 
+The separate [Occultism Dust Smelting add-on](occultism-dust-smelting/README.md) supplies three furnace recipes for the optional Occultism trial. It has its own package ID and dependency.
+
 ## Rebuild
 
 Run from the project root with Python 3.11 or later, passing the directories containing the exact 18 artifacts from both lockfiles.

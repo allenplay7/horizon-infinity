@@ -1,0 +1,10 @@
+id = "infinity_power"
+name = "Infinity Power"
+version = "0.1.0"
+api = "0.2"
+authors = ["allenplay7"]
+side = "both"
+capabilities = ["registries"]
+
+[dependencies]
+powah = "=0.2.78"

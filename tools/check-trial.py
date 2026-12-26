@@ -11,7 +11,12 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def source_hash(root):
+def source_hash(root, pin=None):
+    if pin and "source_sha256" in pin:
+        table = root / "uses.json"
+        actual = hashlib.sha256(table.read_bytes()).hexdigest() if table.is_file() else None
+        if actual != pin.get("uses_sha256"):
+            raise ValueError(f"Changed SDK usage report for {root.name}")
     if root.name == "occultism_horizon" and hashlib.sha256(
             (root / "uses.json").read_bytes()).hexdigest() != "b30b101547ac9668283e045055ef3c29c4beb67ddfcb159588c323651fc2ea78":
         raise ValueError("Changed Occultism internals report")
@@ -21,13 +26,15 @@ def source_hash(root):
             raise ValueError(f"Unexpected redirect {path.name}")
         # The launcher omits the root internals report from its compilation digest.
         # Check the report separately against the reviewed Occultism input.
-        if root.name == "occultism_horizon" and path == root / "uses.json":
+        if path == root / "uses.json":
             continue
         if path.is_file():
             data = path.read_bytes()
             digest.update(path.relative_to(root).as_posix().encode())
             digest.update(len(data).to_bytes(8, "little"))
             digest.update(data)
+    if pin and "source_sha256" in pin and digest.hexdigest() != pin["source_sha256"]:
+        raise ValueError(f"Changed source for {root.name}")
     return digest.hexdigest()
 
 
@@ -58,11 +65,15 @@ if __name__ == "__main__":
     parser.add_argument("sources", type=Path)
     parser.add_argument("client", type=Path)
     parser.add_argument("--server", type=Path)
+    parser.add_argument("--harvest", action="store_true")
     args = parser.parse_args()
     trial = read(ROOT / "pack/next-trials.json")
     pins = read(ROOT / "pack/native.lock.json")
     pins.update({k: v for k, v in trial["candidates"].items() if v["kind"] == "native"})
-    expected = {k: (p["version"], source_hash(args.sources / k)) for k, p in pins.items()}
+    if args.harvest:
+        harvest = read(ROOT / "pack/harvest.json")
+        pins.update({k: v for k, v in harvest["packages"].items() if v["kind"] == "native"})
+    expected = {k: (p["version"], source_hash(args.sources / k, p)) for k, p in pins.items()}
     verify(args.client, "client", trial["target"], expected)
     if args.server:
         verify(args.server, "server", trial["target"], expected)

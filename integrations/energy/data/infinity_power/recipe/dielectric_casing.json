@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["CHC", "VIV", "CHC"],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "H": "powah:dielectric_rod_horizontal",
+    "V": "powah:dielectric_rod",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {"id": "powah:dielectric_casing", "count": 1}
+}

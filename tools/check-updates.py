@@ -85,7 +85,8 @@ def evaluate(ports, registry, trial):
 if __name__ == "__main__":
     public = load("pack/pack.lock.json") | load("pack/expansion.lock.json")["mods"]
     optional = (load("pack/next-trials.json")["candidates"] | load("pack/native.lock.json")
-                | load("pack/field-trial.json"))
+                | load("pack/field-trial.json") | load("pack/harvest.json")["packages"]
+                | load("pack/frontier.json")["packages"])
     report = evaluate(load("database/horizon-ports.json"), public, optional)
     (ROOT / "database/candidates.json").write_text(json.dumps(report, indent=2, sort_keys=True)+"\n", "utf8")
     print(len(report), "registry differences inspected")

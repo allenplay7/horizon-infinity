@@ -1,0 +1,485 @@
+{
+  "experimental_only": true,
+  "packages": {
+    "bigreactors": {
+      "api": "0.2",
+      "cargo_license": "MIT",
+      "dependencies": {},
+      "file": "bigreactors.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "30fd9d67669f82834bde84677ad8b91c501cd971665b92aa1dc49ad02af125e5",
+      "side": "both",
+      "size": 416285,
+      "source": "https://github.com/AdLf0208/extreme_reactors",
+      "source_sha256": "5160269d98bd4f1f7ba63ad8aaeb0ffe8dcf1f6cc88d28860f459363e61732bf",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/bigreactors-0.2.38/bigreactors.hmod",
+      "uses_sha256": "16ee6a2200e39e4c60625d1fb630a8bc7ae629190fe4ef3f5584e6c056f5479c",
+      "version": "0.2.38"
+    },
+    "craftingpad": {
+      "api": "0.2",
+      "cargo_license": null,
+      "dependencies": {},
+      "file": "craftingpad.hmod",
+      "fit": "exact-pin",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "sha256": "17e058690546514d8ce2e8ed504f9d67caf436391b7150ccc0f218e690ce3fd5",
+      "side": "both",
+      "size": 7869,
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/craftingpad",
+      "source_sha256": "12fbdbe280ba3f11ce5c3e848ed7662f5984ea05b7a1619381bb843af3da2fc5",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/craftingpad-0.4.1/craftingpad.hmod",
+      "version": "0.4.1"
+    },
+    "dimstorage": {
+      "api": "0.2",
+      "cargo_license": "AGPL-3.0-only",
+      "dependencies": {},
+      "file": "dimstorage.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "AGPL-3.0-only",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "4404a3f27003be94972f63d5e1f734c75404e5d6bb74ea66e2563c7b0bb2ef74",
+      "side": "both",
+      "size": 161931,
+      "source": "https://github.com/AdLf0208/dimstorage",
+      "source_sha256": "ac32d617c56a7155ea32e68d44bdbe7f226f3f63638931109776fbfb991951c0",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/dimstorage-0.2.37/dimstorage.hmod",
+      "uses_sha256": "4748d76befcd19b974518cc8328750b2a3dffb4e9a2fdc7508e197733affd32b",
+      "version": "0.2.37"
+    },
+    "enderstorage": {
+      "api": "0.2",
+      "cargo_license": "MIT",
+      "dependencies": {},
+      "file": "enderstorage.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "e49b36ca5728fd5da047ef7747ec97c12d76d0c86f6382c1d6b6c4f4aedfa193",
+      "side": "both",
+      "size": 98606,
+      "source": "https://github.com/AdLf0208/ender_storage_1_8",
+      "source_sha256": "8827fb8240055f292e007b01e01712840b6fcfbd591f76071d95ac9d2723e43b",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/enderstorage-0.2.26/enderstorage.hmod",
+      "uses_sha256": "f56738ab5bbcc0d5fa61fab7beb747eeb478e7778099592bab8fb81676b6f112",
+      "version": "0.2.26"
+    },
+    "ends_delight": {
+      "api": "0.2",
+      "cargo_license": null,
+      "dependencies": {
+        "farmersdelight": {
+          "reason": "End's Delight's End Stove, feasts, foods, recipes and loot run on Farmer's Delight.",
+          "version": "^0.5"
+        }
+      },
+      "file": "ends_delight.hmod",
+      "fit": "not-native",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "content",
+      "license": "MIT",
+      "manifest_license": "MIT",
+      "notices": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "sha256": "04cc4b6ef7b6a86da5508c9b80d0be0bec5e4ee4b7641ed4f801ef0d7e20daf8",
+      "side": "both",
+      "size": 208644,
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/ends_delight",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/ends_delight-2.5-horizon.5/ends_delight.hmod",
+      "version": "2.5-horizon.5"
+    },
+    "expandeddelight": {
+      "api": "0.2",
+      "cargo_license": null,
+      "dependencies": {
+        "farmersdelight": {
+          "reason": "Expanded Delight's cooking, cutting and juicing recipes run on Farmer's Delight.",
+          "version": "^0.5"
+        }
+      },
+      "file": "expandeddelight.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-CC0",
+        "NOTICE"
+      ],
+      "sha256": "c7fe4236ddcc56790b3674f0fb86c4df793389e17a9deebc01b1fdd6ca0b34a3",
+      "side": "both",
+      "size": 193119,
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/expandeddelight",
+      "source_sha256": "3e4a0e1dbddb7f633044450676bee088a379cef216aae48f4ed507439f288b17",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/expandeddelight-0.6.2/expandeddelight.hmod",
+      "uses_sha256": "b2a7348b3b96f8bd4d11f180239f41c4570d5b93754e127198b903c62ff8ff40",
+      "version": "0.6.2"
+    },
+    "farmersdelight": {
+      "api": "0.2",
+      "cargo_license": null,
+      "dependencies": {},
+      "file": "farmersdelight.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "sha256": "27d9a267efa44b9d8126bba89efcf259d22f9ffcd6f997148f911cc2bde7d35f",
+      "side": "both",
+      "size": 2587852,
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/farmersdelight",
+      "source_sha256": "d77e857dcded11bad4011517bbd47113e5ec67c154bbfd110bd0a047d0a9b686",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/farmersdelight-0.5.6/farmersdelight.hmod",
+      "uses_sha256": "116c1e67cdcd1b72b75c59a4d6be942d1bb35ac009a9ad2c6754c345191fea3d",
+      "version": "0.5.6"
+    },
+    "functionalstorage": {
+      "api": "0.2",
+      "cargo_license": "MIT",
+      "dependencies": {},
+      "file": "functionalstorage.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "31fe92912c099771f7d90d2b30aabef728a89edacfb0a690b715e3493c91c7db",
+      "side": "both",
+      "size": 359493,
+      "source": "https://github.com/AdLf0208/functional_storage",
+      "source_sha256": "9237ca51eed8a4ebf9e845021ae04bf9cebd68a1cf2a3e64511a29e358e2f4b5",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/functionalstorage-0.2.31/functionalstorage.hmod",
+      "uses_sha256": "f42ed425aaf5078c22121bf5f7059dbab2b9fbed4ce4a58365967d80828ab7a1",
+      "version": "0.2.31"
+    },
+    "integrateddynamics": {
+      "api": "0.2",
+      "cargo_license": "MIT",
+      "dependencies": {},
+      "file": "integrateddynamics.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "864a92ffe91052560edfa88779febc0975861522f6067a3d1d259d9de8d3f956",
+      "side": "both",
+      "size": 281238,
+      "source": "https://github.com/AdLf0208/integrated_dynamics",
+      "source_sha256": "ff2ebe6c7df8498797c1e4fdd5a9a6d16bbeaead6ba004189b0db79a7a3beb94",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/integrateddynamics-0.2.49/integrateddynamics.hmod",
+      "uses_sha256": "15b6b389aa3a365f8b9664284eac3329b454489b9b3a0dabd11bfc06624536ab",
+      "version": "0.2.49"
+    },
+    "mysticalagriculture": {
+      "api": "0.2",
+      "cargo_license": "MIT",
+      "dependencies": {},
+      "file": "mysticalagriculture.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "1f40873250311f26531556a3b9d53331c1e00bd3dc871219e8128dbf15f6d328",
+      "side": "both",
+      "size": 368752,
+      "source": "https://github.com/AdLf0208/mystical_agriculture",
+      "source_sha256": "34725b86d9f720b10c25201de42d334fb94fade169b811a3dc361284b76fb320",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mysticalagriculture-0.2.46/mysticalagriculture.hmod",
+      "uses_sha256": "b5afe0d67a952c8a32f66672cb15779853c5bea1ca4732287c3531934d0b1747",
+      "version": "0.2.46"
+    },
+    "nethersdelight": {
+      "api": "0.2",
+      "cargo_license": null,
+      "dependencies": {
+        "farmersdelight": {
+          "reason": "Nether's Delight's stove, furnaces, feast, plants, recipes and loot run on Farmer's Delight.",
+          "version": "^0.5"
+        }
+      },
+      "file": "nethersdelight.hmod",
+      "fit": "not-native",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "content",
+      "license": "LGPL-2.1-only",
+      "manifest_license": "LGPL-2.1-only",
+      "notices": [
+        "LICENSE",
+        "LICENSE-FORGE",
+        "NOTICE"
+      ],
+      "sha256": "48c5e628046e2e7cd805c4697bd581e42f1b440a4dd32211dbd950e6143491cc",
+      "side": "both",
+      "size": 220066,
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/nethersdelight",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/nethersdelight-4.1.1-horizon.5/nethersdelight.hmod",
+      "version": "4.1.1-horizon.5"
+    },
+    "oceansdelight": {
+      "api": "0.2",
+      "cargo_license": null,
+      "dependencies": {
+        "farmersdelight": {
+          "reason": "Ocean's Delight's recipes, feast and loot run on Farmer's Delight.",
+          "version": "^0.5"
+        }
+      },
+      "file": "oceansdelight.hmod",
+      "fit": "not-native",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "content",
+      "license": "MIT",
+      "manifest_license": "MIT",
+      "notices": [
+        "LICENSE",
+        "LICENSE-CC0",
+        "NOTICE"
+      ],
+      "sha256": "e4f612894742bb3a501400360d0575b32dd3419d3fe0129b169cfb372f48f4e7",
+      "side": "both",
+      "size": 76540,
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/oceansdelight",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/oceansdelight-1.0.2-horizon.4/oceansdelight.hmod",
+      "version": "1.0.2-horizon.4"
+    },
+    "powah": {
+      "api": "0.2",
+      "cargo_license": "LGPL-3.0-only",
+      "dependencies": {},
+      "file": "powah.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "LGPL-3.0-only",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "9ef58f9f38b27c3cfcdd762659a700747e87c49cfbf19b5438a87726b69ab4a0",
+      "side": "both",
+      "size": 922273,
+      "source": "https://github.com/AdLf0208/powah_rearchitected",
+      "source_sha256": "329b16d2e44e7da1f3afce941cecd6abda091d9b3320fcf7e5eb02843f2b781a",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/powah-0.2.78/powah.hmod",
+      "uses_sha256": "cd35af416c051c4ade5e6700899525559b625bbda07e2644b18bdcabadb0fd39",
+      "version": "0.2.78"
+    },
+    "radiantgear": {
+      "api": "0.2",
+      "cargo_license": null,
+      "dependencies": {
+        "trinkets": {
+          "reason": "The glowing items are worn in Trinkets' slots: this mod reads the slots trinkets keeps (its trinkets:worn player attachment).",
+          "version": "^0.4"
+        }
+      },
+      "file": "radiantgear.hmod",
+      "fit": "exact-pin",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "LGPL-3.0-or-later",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "COPYING",
+        "COPYING.LESSER",
+        "LICENSE",
+        "NOTICE"
+      ],
+      "sha256": "4aa230f548d0db0acb09903096327fe5808f9582af0f346dc353c154ac44683a",
+      "side": "both",
+      "size": 23416,
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/radiantgear",
+      "source_sha256": "d6707f727033287a2b0c4638435807b997655791e1c4b6d822c9494182d62081",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/radiantgear-0.4.2/radiantgear.hmod",
+      "version": "0.4.2"
+    },
+    "storagedelight": {
+      "api": "0.2",
+      "cargo_license": "MIT",
+      "dependencies": {},
+      "file": "storagedelight.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "78d97eb4fc5cc91c9cad4d8a219481801d6f339e3ce526a61c29a743a662f5a8",
+      "side": "both",
+      "size": 899493,
+      "source": "https://github.com/AdLf0208/storage_delight",
+      "source_sha256": "6829847e111312ac63988a1b8acfd5f38d18158b9dc5c9a2dab84fe79ce7a7f4",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/storagedelight-0.2.7/storagedelight.hmod",
+      "uses_sha256": "ec99ca7c51e2000234eec821e6712d834a68bd40e6b6429b6772eb6145baf206",
+      "version": "0.2.7"
+    },
+    "xnet": {
+      "api": "0.2",
+      "cargo_license": "MIT",
+      "dependencies": {},
+      "file": "xnet.hmod",
+      "fit": "surface-match",
+      "game": "26.4.1",
+      "incompatible": {},
+      "kind": "native",
+      "license": "MIT",
+      "manifest_license": null,
+      "native": {
+        "game": "26.4.1",
+        "made_for": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+        "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+      },
+      "notices": [
+        "LICENSE",
+        "LICENSE-NOTICE.md"
+      ],
+      "sha256": "76fb62c73d3dbf469097fe50e8fc0f3eb3e4f59b9fd240f95456523143de93ee",
+      "side": "both",
+      "size": 222155,
+      "source": "https://github.com/AdLf0208/xnet",
+      "source_sha256": "a0e536f6ac32164275f08f029b8cbdf1dd477088b41d1e7e3c2dace9a41e268e",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/xnet-0.2.51/xnet.hmod",
+      "uses_sha256": "c08853aa671667979669504bf5e4a6e316dadacb10ca0d805e68dafd8b8fdc3b",
+      "version": "0.2.51"
+    }
+  },
+  "registry_commit": "c2c4ea5b6296a2014bf7b9417cb08d3fb9012c62",
+  "schema": 1,
+  "target": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+    "mixins": "4b21053b491513f3991272cca1898e39889de06c",
+    "surface": "6c7d10915db25493c8e57cc45df70d8e"
+  }
+}

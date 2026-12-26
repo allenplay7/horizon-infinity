@@ -1,0 +1,107 @@
+{
+  "game": "26.4.1",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "packages": {
+    "additional_lights": {
+      "api": "0.2",
+      "file": "additional_lights.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "sha256": "8183fb780b7f2ce953fcdd653eb254e2410b35af2d04272441a0afd871f27df4",
+      "side": "both",
+      "size": 266039,
+      "source": "https://github.com/AdLf0208/additional_lights",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/additional_lights-3.1.5/additional_lights.hmod",
+      "version": "3.1.5"
+    },
+    "betterfortresses": {
+      "api": "0.2",
+      "file": "betterfortresses.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "LGPL-3.0-only",
+      "sha256": "3c10a6d2063f91ef210902e86ea910d27a8fb5780d707044dfb2e16f41c1daee",
+      "side": "both",
+      "size": 422875,
+      "source": "https://github.com/AdLf0208/yungs_better_nether_fortresses",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betterfortresses-0.2.4/betterfortresses.hmod",
+      "version": "0.2.4"
+    },
+    "cratedelight": {
+      "api": "0.2",
+      "file": "cratedelight.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "MIT",
+      "sha256": "1c4089becedfde7fc6bd3123c1f00deef25c622f87c3ce5e90c5638c502f9160",
+      "side": "both",
+      "size": 194013,
+      "source": "https://github.com/lavoide/horizon-ports/tree/main/cratedelight",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/cratedelight-26.7.1-horizon.3/cratedelight.hmod",
+      "version": "26.7.1-horizon.3"
+    },
+    "mostructures": {
+      "api": "0.2",
+      "file": "mostructures.hmod",
+      "game": "26.3",
+      "kind": "data",
+      "license": "LGPL-3.0-only",
+      "sha256": "dfb5e10ae2d7e54a149e733f2c285b5514d0a2689f5e9a31679f032971a12e1a",
+      "side": "both",
+      "size": 744083,
+      "source": "https://github.com/AdLf0208/mostructures",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mostructures-0.1.1/mostructures.hmod",
+      "version": "0.1.1",
+      "wasm_sha512": null
+    },
+    "papillon_combat": {
+      "api": "0.2",
+      "file": "papillon_combat-1.1.0.hmod",
+      "game": "26.4.1",
+      "kind": "wasm",
+      "license": "MIT",
+      "sdk": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+      "sha256": "2c70afe7ffbf71e9b2c79a86a04cc667d68af717f4f24d44a656d04740f49239",
+      "side": "both",
+      "size": 4212972,
+      "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_combat",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_combat-1.1.0/papillon_combat-1.1.0.hmod",
+      "version": "1.1.0",
+      "wasm_sha512": "d31a814c2f935d349137ef6a990fc5d0ad7e89f615a23c0184129c8a12883b1d3cd1d176697318101cdb0f4ca8a9895863b6b22c07ce6bae1e4dcbfdfbc88bf0"
+    },
+    "right_click_crops": {
+      "api": "0.2",
+      "file": "right_click_crops-2.0.1.hmod",
+      "game": "26.3",
+      "kind": "wasm",
+      "license": "MIT",
+      "sdk": "f00125f61f794aaa3d4e950d301f353b35b6ee3d",
+      "sha256": "e6b741f6d45f0d498eaf8fddbef5a517955befbedacca0093a4a5b3e64d8b1a1",
+      "side": "both",
+      "size": 2989232,
+      "source": "https://github.com/AyanoKaito/horizon-right-click-crops",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/right_click_crops-2.0.1/right_click_crops-2.0.1.hmod",
+      "version": "2.0.1",
+      "wasm_denied_imports_unused": [
+        "ClientHost::clipboard_text",
+        "ClientHost::set_clipboard_text"
+      ],
+      "wasm_sha512": "726398d696b4b7ae849fa1d6a77a6066151075e89c1843e2985f0a94b3f40717d2454468444e7fa1b5420f930992487fee8323a5ae653fe8869c7cb866a1f5b1"
+    }
+  },
+  "registry_review": {
+    "generated": "2026-12-26T12:03:41Z",
+    "url": "https://horizon-rust.github.io/horizon-mods/index.json"
+  },
+  "sdk_files": {
+    "calls.json": {
+      "sha256": "8a46237886b9dad87798a1a0b40ad204d2384d01d1956107299e77072757c330",
+      "size": 1238377
+    },
+    "surface.json": {
+      "sha256": "04d4a61635e125057c8e72dbb7e7350ebc5f20b800c850f7f9fd1597a5e0460f",
+      "size": 9823878
+    }
+  }
+}
