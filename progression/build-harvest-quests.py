@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 import re
 import runpy
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+import tempfile
+from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 
 HERE = Path(__file__).resolve().parent
@@ -79,14 +80,18 @@ def build(output):
         for path, content in sorted(entries.items()):
             entry = ZipInfo(path)
             entry.create_system = 0
-            archive.writestr(entry, content, compress_type=ZIP_DEFLATED)
+            archive.writestr(entry, content, compress_type=ZIP_STORED)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=HERE / "build" / FILENAME)
     args = parser.parse_args()
-    build(args.output)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=args.output.parent) as tmp:
+        pending = Path(tmp) / FILENAME
+        build(pending)
+        pending.replace(args.output)
     print(args.output)
 
 

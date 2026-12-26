@@ -1,0 +1,644 @@
+{
+  "after_restart": {
+    "invalid_ingredients": 0,
+    "lost": [],
+    "players": 2,
+    "quest_milestones": 6,
+    "retained_iron_ingots": 3,
+    "startup_errors": {
+      "lootr": 9,
+      "skipped_atlas": 6
+    },
+    "summary": {
+      "located": 17,
+      "manual_gameplay_check": 10,
+      "objective_observed": 2,
+      "registered": 52
+    },
+    "terminal_output": "42",
+    "wasm_traps": 0
+  },
+  "command_checks": {
+    "dimstorage_list": 10,
+    "dimtablet_list": 10,
+    "gateways_list": [
+      "emerald_grove",
+      "basic/blaze",
+      "basic/slime",
+      "basic/enderman",
+      "overworldian_nights",
+      "hellish_fortress"
+    ],
+    "mininggadgets_energy": {
+      "after_isolated_stone_fe": 400,
+      "before_isolated_stone_fe": 600,
+      "block_became_air": true,
+      "final_cobblestone": 3,
+      "initial_fe": 1000,
+      "test_operator_grant_revoked": true
+    },
+    "mininggadgets_info": "queried in the guest, not through execute as"
+  },
+  "libraries": 35,
+  "native_projects": 33,
+  "profiles": {
+    "client": {
+      "additional_lights": {
+        "sha256": "8183fb780b7f2ce953fcdd653eb254e2410b35af2d04272441a0afd871f27df4",
+        "version": "3.1.5"
+      },
+      "ae2_horizon": {
+        "sha256": "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952",
+        "version": "0.8.7-preview.12.1"
+      },
+      "appleskin_plus": {
+        "sha256": "cd1d5bc41d320e9494b0274a0fdfdf5e24d76985eafa7d42527ebabc08d1ba67",
+        "version": "2.0.1"
+      },
+      "betterdeserttemples": {
+        "sha256": "07e446f04d91c6ceb83a5cd55ad7f09995993587a9e8f52905aa10df64d60d48",
+        "version": "0.2.4"
+      },
+      "betterendisland": {
+        "sha256": "331373a2b0517c0b78c47f7cfe7cd5093f63db2c5ed1aa778428fe54ab38a054",
+        "version": "0.2.2"
+      },
+      "betterfortresses": {
+        "sha256": "3c10a6d2063f91ef210902e86ea910d27a8fb5780d707044dfb2e16f41c1daee",
+        "version": "0.2.4"
+      },
+      "betterjungletemples": {
+        "sha256": "74394afa0ebd90f1b24d017ec427dfd744fc8c23da83b33ea3f5c283e9729615",
+        "version": "0.2.0"
+      },
+      "betteroceanmonuments": {
+        "sha256": "a7849af79156e592f9bdd76e3249e0f9863ec110fa86081cefe82852ed968940",
+        "version": "0.2.2"
+      },
+      "betterpingdisplay": {
+        "sha256": "b3a0ee52c8eb5c8139517462a60416716757aedd0b7215fb7664dac7ff179d00",
+        "version": "1.0.2"
+      },
+      "betterstrongholds": {
+        "sha256": "4de527d4dfa7a8f4adc6d5c6389b05c3825d3a25fc3af8ae2adc53e7a4880ffb",
+        "version": "0.2.6"
+      },
+      "betterwitchhuts": {
+        "sha256": "a3e8391ddc8ccc87a122256e0b10e86751e396dca8829783a16858bc9fda9a87",
+        "version": "0.2.0"
+      },
+      "boatiview": {
+        "sha256": "47c455d7c603f4fb7d2caede82e34dbe63ee2499f7f1eff52286cb41c0ecbb8b",
+        "version": "1.0.3"
+      },
+      "chunkmap": {
+        "sha256": "6742347f25ee2a6e34dfbfc1f8c9b1054f675a56ebc1a969ffad61fd52f4b4f0",
+        "version": "0.3.0"
+      },
+      "cratedelight": {
+        "sha256": "1c4089becedfde7fc6bd3123c1f00deef25c622f87c3ce5e90c5638c502f9160",
+        "version": "26.7.1-horizon.3"
+      },
+      "crystalix": {
+        "sha256": "eb3435a34db26bb7c9d11423c7c304df9194003379720abf639e708df939bdec",
+        "version": "0.2.3"
+      },
+      "day_counter": {
+        "sha256": "fd07ec5e5e316756e95600523f3ad5d664e5fabcf1c1b42c6fc3b3af3835f5f5",
+        "version": "1.0.0"
+      },
+      "ench_desc": {
+        "sha256": "8d294d8e1c406b671f70a00ca69f44357fa4b93eb1a95180e3befc077f08dc05",
+        "version": "1.0.5"
+      },
+      "ends_delight": {
+        "sha256": "04cc4b6ef7b6a86da5508c9b80d0be0bec5e4ee4b7641ed4f801ef0d7e20daf8",
+        "version": "2.5-horizon.5"
+      },
+      "factory_blocks": {
+        "sha256": "520ad2ca64d2d4a0711a56f538074be64ab9a19337dae018bfee625e8672e43b",
+        "version": "1.4.2"
+      },
+      "flesh_to_leather": {
+        "sha256": "2caac39306a051b53ae489137fa2a3a204fc8f156860fcbc4568275392a7e5c6",
+        "version": "1.0.0"
+      },
+      "gearbox_veinminer": {
+        "sha256": "6619fa7613007da607122558f39213d3beafcf6e03a75167bbdbb5bba925c132",
+        "version": "0.1.3"
+      },
+      "gearbox_waila": {
+        "sha256": "ad998b0afea03431dbd790be7f36f410114f1e8811b587e3cd27ab7afc790c17",
+        "version": "0.1.2"
+      },
+      "infinity_core": {
+        "sha256": "4d649eba99eb5d3a62c9f5ebcb9844892bacd41552a5eaacc47f67a7fdb4105d",
+        "version": "0.1.0"
+      },
+      "infinity_expedition": {
+        "sha256": "00697f6bada3bd4e5893d43c210e5ccddb362a462fd69c1ff1b1ef6495fd9b8e",
+        "version": "0.1.0"
+      },
+      "infinity_expedition_core": {
+        "sha256": "19a15a6eca24a907a096ed1f019ffc6bc938bba08c2f22112874a9936f7e8482",
+        "version": "0.1.0"
+      },
+      "infinity_expedition_frontier": {
+        "sha256": "9d31fa11eee9d5c4e143c57893807f21c81fe8b808254f63512cc9f181f53e4f",
+        "version": "0.1.0"
+      },
+      "infinity_expedition_harvest": {
+        "sha256": "e717cd78c2a6f42e6930bf9f1f7b9a89bded2cc8ac14fc459ccaf4027ec2be1f",
+        "version": "0.1.0"
+      },
+      "infinity_expedition_mechanical": {
+        "sha256": "2733ca14c2c7ee0ee20cba43ea6dc5c0d13a8fec1fdb68919f7e929f49c33982",
+        "version": "0.1.0"
+      },
+      "infinity_local_world_registrations": {
+        "sha256": "01b69041de38eb2f3b61a6f68f9dfbcb5f6379aef4468425ba7a9a62d714c0aa",
+        "version": "0.1.0"
+      },
+      "infinity_materials": {
+        "sha256": "09778ebd17180093ac9eee547c96d1b84f71c7698b5898a7638454e22a274e63",
+        "version": "0.1.0"
+      },
+      "infinity_nexus_core": {
+        "sha256": "2f775284a3f2f28e41c67b5f29972a7813386c29b02d724d2b549f93cbd464ce",
+        "version": "1.0.1"
+      },
+      "infinity_nexus_miner": {
+        "sha256": "59d334a91c88655aedc973a0ba64e68c81529b0e491d291437107435593feac4",
+        "version": "1.0.2"
+      },
+      "infinity_occultism_dusts": {
+        "sha256": "ade583fd6d509b1a173fe8d36571e61e321dcd1879a0c6931fd805442f24500e",
+        "version": "0.1.0"
+      },
+      "infinity_power": {
+        "sha256": "75e94ae9d1f2f598750bbe988bca6b2d4a1bba996233f33ae158a6189769886f",
+        "version": "0.1.0"
+      },
+      "infinity_workshop": {
+        "sha256": "d1b0b1c72453eb474284368335dde572a45e4710097eab6abbf2b52c5e70e37e",
+        "version": "0.1.0"
+      },
+      "inventory_hud_next": {
+        "sha256": "95298252aa63fb76dbae4b7b31e692d2bb1533125756651eaab399468d5a52a2",
+        "version": "1.0.0"
+      },
+      "karak_house": {
+        "sha256": "ea0db324ecfab441994811829cd3cd544b522576438a2f597a9f956b71f57b64",
+        "version": "0.2.0"
+      },
+      "kotost_gems": {
+        "sha256": "e3aad2eebf6d82ffdd367e28db1f76f56d3c5339bf019175a12893d1fd11412c",
+        "version": "0.2.0"
+      },
+      "kotost_mage_items": {
+        "sha256": "30ac207a97283ec84af6cc49dc4e5494c183aad2e568e1568560a535e8f121ce",
+        "version": "0.6.2"
+      },
+      "mcwdoors": {
+        "sha256": "c700189996a89e80e350c0c143fa808e8b63fc6f4fa6da5828c7e493e3222142",
+        "version": "0.1.0"
+      },
+      "mcwfences": {
+        "sha256": "2613024a492f3a566eedd94c5218876271ded4506871e97a5f4474cf7932ee4b",
+        "version": "1.0.1"
+      },
+      "mcwpaths": {
+        "sha256": "9f4800ee7ed2be45446afc477fcb83b6d8f250b991897d502314e1ed465eefa0",
+        "version": "0.1.0"
+      },
+      "mcwtrpdoors": {
+        "sha256": "c75926e47c2649be36cc86880ac3e09a40035b5134ae96dfb4403be3c2d95905",
+        "version": "1.1.5"
+      },
+      "mostructures": {
+        "sha256": "dfb5e10ae2d7e54a149e733f2c285b5514d0a2689f5e9a31679f032971a12e1a",
+        "version": "0.1.1"
+      },
+      "mvs": {
+        "sha256": "19b54b1fecade3ff2894eb598d63629fb6f9aaaad8422eeaee8dd95401592ac2",
+        "version": "0.1.0"
+      },
+      "nethersdelight": {
+        "sha256": "48c5e628046e2e7cd805c4697bd581e42f1b440a4dd32211dbd950e6143491cc",
+        "version": "4.1.1-horizon.5"
+      },
+      "netherstarrecipe": {
+        "sha256": "8ce5770dc39156b64f872938e810e6cc037b8d711a82374eaf4e228adda9b266",
+        "version": "1.0.0"
+      },
+      "oceansdelight": {
+        "sha256": "e4f612894742bb3a501400360d0575b32dd3419d3fe0129b169cfb372f48f4e7",
+        "version": "1.0.2-horizon.4"
+      },
+      "papillon_combat": {
+        "sha256": "582fdfe4b73ea61a50c2bedcecfc2af96b0ae8e81d9fa9e8790d043f69d96f69",
+        "version": "1.0.0"
+      },
+      "papillon_compass": {
+        "sha256": "3ee53bcd73ee318f55e8d0db6fc9a1a3143923752db096d4252442d04bf59530",
+        "version": "1.0.0"
+      },
+      "refined_storage_horizon": {
+        "sha256": "c9c813cb985800a0c646ff717458e7e3066d55a867ef338c2f1e26bc862edfcd",
+        "version": "2.1.9"
+      },
+      "regions_unexplored": {
+        "sha256": "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e",
+        "version": "0.5.12"
+      },
+      "repurposed_structures": {
+        "sha256": "3b3819935dbcc8e66c290b725deda7b0db0ff48d633905b6c79a8d80739c9a1b",
+        "version": "0.1.11"
+      },
+      "right_click_crops": {
+        "sha256": "e6b741f6d45f0d498eaf8fddbef5a517955befbedacca0093a4a5b3e64d8b1a1",
+        "version": "2.0.1"
+      },
+      "salvage": {
+        "sha256": "6aa95ed89c3e23f20c47a87543eafa123b96bc3e1c3f231e6fc72359c26726f6",
+        "version": "1.2.0"
+      },
+      "shulkerboxtooltip_hzn": {
+        "sha256": "380bf7ebcfbc21f890716529484c20a47a0717d640927d888dfe8a592a04a9dc",
+        "version": "1.0.3"
+      },
+      "silentgems": {
+        "sha256": "cd47ec932c984e81ce5b9450a65eeec8ac3b3c48206cc468a63d9979eee0343b",
+        "version": "5.2.0"
+      },
+      "silk_spawners": {
+        "sha256": "8e5299ed7459298290303d44cb5f45407f21c0e7fd995a8980457468c55b6f82",
+        "version": "1.3.0"
+      },
+      "simplylight": {
+        "sha256": "c86a2de6af650d1a1cabf17ace2e27bc697247938717561067b8e1bef4de43a2",
+        "version": "0.2.3"
+      },
+      "snaplook": {
+        "sha256": "5b73a2f92247fb190b7df1894bf4a80b732a032c3ee0409fa80ffbc511cab387",
+        "version": "0.1.1"
+      },
+      "totemcounter": {
+        "sha256": "81740634ec66e5a4973ada307d573ad3bd4abd22e2cc20841b93451a5f3258a2",
+        "version": "1.1.8"
+      },
+      "trinketlantern": {
+        "sha256": "70300534395e401c231135e5cb52defed042ae619cb7cf3586d5b257b4528390",
+        "version": "1.0.1-horizon.3"
+      },
+      "underground_villages": {
+        "sha256": "08bbde0c234fb0ef84ba192cb82b56823fedceac7dedb704747e725e57a323ec",
+        "version": "0.1.2"
+      },
+      "useful_armory": {
+        "sha256": "5013bd4fd853d30506a39686c51d163f32e047eca375079e177ac2a988b50218",
+        "version": "0.1.6"
+      },
+      "vastcompressed": {
+        "sha256": "827bacfddf297e32480eb5fce18904dc1724b4470debf5f667f0b6ad67c15cdf",
+        "version": "0.1.1"
+      },
+      "vastdepths": {
+        "sha256": "295bdcfe744f61acbabcdae483f4faa9dab7115b3f8f19f04bba00f740ce0d02",
+        "version": "0.4.2"
+      },
+      "vastores": {
+        "sha256": "d50a6839ce8f52d0961ba5887431e194a6f7e9756c7958562e2e6d615af36af4",
+        "version": "0.4.1"
+      },
+      "vastunify": {
+        "sha256": "ddd150ec10aacc2b07fc2230056f187999cccf30dcdd746accaf018afce6c411",
+        "version": "0.1.0"
+      },
+      "villages": {
+        "sha256": "d433de8fbaf3d197788efef2f893dc4401215ba2b199c021b368a7b7a26e548c",
+        "version": "1.0.0"
+      },
+      "wildruins": {
+        "sha256": "e74940b104599fba2ed0d97df365fb372dcfbd19b987c19b051e51620b8435ae",
+        "version": "1.0.0"
+      },
+      "xtonesreworked": {
+        "sha256": "5952a00793cfc9b1eb999569a3e69be7a5a1cd4e1fb6e4453e3c06ed1198ea00",
+        "version": "1.1.1-1.21.1"
+      }
+    },
+    "server": {
+      "additional_lights": {
+        "sha256": "8183fb780b7f2ce953fcdd653eb254e2410b35af2d04272441a0afd871f27df4",
+        "version": "3.1.5"
+      },
+      "ae2_horizon": {
+        "sha256": "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952",
+        "version": "0.8.7-preview.12.1"
+      },
+      "autopickup": {
+        "sha256": "05df5ef81c3aff19d1bd02b67e24c666417906d922cf041edd501c3be963f872",
+        "version": "1.4.21"
+      },
+      "betterdeserttemples": {
+        "sha256": "07e446f04d91c6ceb83a5cd55ad7f09995993587a9e8f52905aa10df64d60d48",
+        "version": "0.2.4"
+      },
+      "betterendisland": {
+        "sha256": "331373a2b0517c0b78c47f7cfe7cd5093f63db2c5ed1aa778428fe54ab38a054",
+        "version": "0.2.2"
+      },
+      "betterfortresses": {
+        "sha256": "3c10a6d2063f91ef210902e86ea910d27a8fb5780d707044dfb2e16f41c1daee",
+        "version": "0.2.4"
+      },
+      "betterjungletemples": {
+        "sha256": "74394afa0ebd90f1b24d017ec427dfd744fc8c23da83b33ea3f5c283e9729615",
+        "version": "0.2.0"
+      },
+      "betteroceanmonuments": {
+        "sha256": "a7849af79156e592f9bdd76e3249e0f9863ec110fa86081cefe82852ed968940",
+        "version": "0.2.2"
+      },
+      "betterstrongholds": {
+        "sha256": "4de527d4dfa7a8f4adc6d5c6389b05c3825d3a25fc3af8ae2adc53e7a4880ffb",
+        "version": "0.2.6"
+      },
+      "betterwitchhuts": {
+        "sha256": "a3e8391ddc8ccc87a122256e0b10e86751e396dca8829783a16858bc9fda9a87",
+        "version": "0.2.0"
+      },
+      "chunkmap": {
+        "sha256": "6742347f25ee2a6e34dfbfc1f8c9b1054f675a56ebc1a969ffad61fd52f4b4f0",
+        "version": "0.3.0"
+      },
+      "cratedelight": {
+        "sha256": "1c4089becedfde7fc6bd3123c1f00deef25c622f87c3ce5e90c5638c502f9160",
+        "version": "26.7.1-horizon.3"
+      },
+      "crystalix": {
+        "sha256": "eb3435a34db26bb7c9d11423c7c304df9194003379720abf639e708df939bdec",
+        "version": "0.2.3"
+      },
+      "day_counter": {
+        "sha256": "fd07ec5e5e316756e95600523f3ad5d664e5fabcf1c1b42c6fc3b3af3835f5f5",
+        "version": "1.0.0"
+      },
+      "ends_delight": {
+        "sha256": "04cc4b6ef7b6a86da5508c9b80d0be0bec5e4ee4b7641ed4f801ef0d7e20daf8",
+        "version": "2.5-horizon.5"
+      },
+      "factory_blocks": {
+        "sha256": "520ad2ca64d2d4a0711a56f538074be64ab9a19337dae018bfee625e8672e43b",
+        "version": "1.4.2"
+      },
+      "flesh_to_leather": {
+        "sha256": "2caac39306a051b53ae489137fa2a3a204fc8f156860fcbc4568275392a7e5c6",
+        "version": "1.0.0"
+      },
+      "gearbox_veinminer": {
+        "sha256": "6619fa7613007da607122558f39213d3beafcf6e03a75167bbdbb5bba925c132",
+        "version": "0.1.3"
+      },
+      "gearbox_waila": {
+        "sha256": "ad998b0afea03431dbd790be7f36f410114f1e8811b587e3cd27ab7afc790c17",
+        "version": "0.1.2"
+      },
+      "infinity_core": {
+        "sha256": "4d649eba99eb5d3a62c9f5ebcb9844892bacd41552a5eaacc47f67a7fdb4105d",
+        "version": "0.1.0"
+      },
+      "infinity_expedition": {
+        "sha256": "00697f6bada3bd4e5893d43c210e5ccddb362a462fd69c1ff1b1ef6495fd9b8e",
+        "version": "0.1.0"
+      },
+      "infinity_expedition_core": {
+        "sha256": "19a15a6eca24a907a096ed1f019ffc6bc938bba08c2f22112874a9936f7e8482",
+        "version": "0.1.0"
+      },
+      "infinity_expedition_frontier": {
+        "sha256": "9d31fa11eee9d5c4e143c57893807f21c81fe8b808254f63512cc9f181f53e4f",
+        "version": "0.1.0"
+      },
+      "infinity_expedition_harvest": {
+        "sha256": "e717cd78c2a6f42e6930bf9f1f7b9a89bded2cc8ac14fc459ccaf4027ec2be1f",
+        "version": "0.1.0"
+      },
+      "infinity_expedition_mechanical": {
+        "sha256": "2733ca14c2c7ee0ee20cba43ea6dc5c0d13a8fec1fdb68919f7e929f49c33982",
+        "version": "0.1.0"
+      },
+      "infinity_local_world_registrations": {
+        "sha256": "01b69041de38eb2f3b61a6f68f9dfbcb5f6379aef4468425ba7a9a62d714c0aa",
+        "version": "0.1.0"
+      },
+      "infinity_materials": {
+        "sha256": "09778ebd17180093ac9eee547c96d1b84f71c7698b5898a7638454e22a274e63",
+        "version": "0.1.0"
+      },
+      "infinity_nexus_core": {
+        "sha256": "2f775284a3f2f28e41c67b5f29972a7813386c29b02d724d2b549f93cbd464ce",
+        "version": "1.0.1"
+      },
+      "infinity_nexus_miner": {
+        "sha256": "59d334a91c88655aedc973a0ba64e68c81529b0e491d291437107435593feac4",
+        "version": "1.0.2"
+      },
+      "infinity_occultism_dusts": {
+        "sha256": "ade583fd6d509b1a173fe8d36571e61e321dcd1879a0c6931fd805442f24500e",
+        "version": "0.1.0"
+      },
+      "infinity_power": {
+        "sha256": "75e94ae9d1f2f598750bbe988bca6b2d4a1bba996233f33ae158a6189769886f",
+        "version": "0.1.0"
+      },
+      "infinity_workshop": {
+        "sha256": "d1b0b1c72453eb474284368335dde572a45e4710097eab6abbf2b52c5e70e37e",
+        "version": "0.1.0"
+      },
+      "karak_house": {
+        "sha256": "ea0db324ecfab441994811829cd3cd544b522576438a2f597a9f956b71f57b64",
+        "version": "0.2.0"
+      },
+      "kotost_gems": {
+        "sha256": "e3aad2eebf6d82ffdd367e28db1f76f56d3c5339bf019175a12893d1fd11412c",
+        "version": "0.2.0"
+      },
+      "kotost_mage_items": {
+        "sha256": "30ac207a97283ec84af6cc49dc4e5494c183aad2e568e1568560a535e8f121ce",
+        "version": "0.6.2"
+      },
+      "mcwdoors": {
+        "sha256": "c700189996a89e80e350c0c143fa808e8b63fc6f4fa6da5828c7e493e3222142",
+        "version": "0.1.0"
+      },
+      "mcwfences": {
+        "sha256": "2613024a492f3a566eedd94c5218876271ded4506871e97a5f4474cf7932ee4b",
+        "version": "1.0.1"
+      },
+      "mcwpaths": {
+        "sha256": "9f4800ee7ed2be45446afc477fcb83b6d8f250b991897d502314e1ed465eefa0",
+        "version": "0.1.0"
+      },
+      "mcwtrpdoors": {
+        "sha256": "c75926e47c2649be36cc86880ac3e09a40035b5134ae96dfb4403be3c2d95905",
+        "version": "1.1.5"
+      },
+      "mostructures": {
+        "sha256": "dfb5e10ae2d7e54a149e733f2c285b5514d0a2689f5e9a31679f032971a12e1a",
+        "version": "0.1.1"
+      },
+      "mvs": {
+        "sha256": "19b54b1fecade3ff2894eb598d63629fb6f9aaaad8422eeaee8dd95401592ac2",
+        "version": "0.1.0"
+      },
+      "nethersdelight": {
+        "sha256": "48c5e628046e2e7cd805c4697bd581e42f1b440a4dd32211dbd950e6143491cc",
+        "version": "4.1.1-horizon.5"
+      },
+      "netherstarrecipe": {
+        "sha256": "8ce5770dc39156b64f872938e810e6cc037b8d711a82374eaf4e228adda9b266",
+        "version": "1.0.0"
+      },
+      "oceansdelight": {
+        "sha256": "e4f612894742bb3a501400360d0575b32dd3419d3fe0129b169cfb372f48f4e7",
+        "version": "1.0.2-horizon.4"
+      },
+      "papillon_combat": {
+        "sha256": "582fdfe4b73ea61a50c2bedcecfc2af96b0ae8e81d9fa9e8790d043f69d96f69",
+        "version": "1.0.0"
+      },
+      "papillon_compass": {
+        "sha256": "3ee53bcd73ee318f55e8d0db6fc9a1a3143923752db096d4252442d04bf59530",
+        "version": "1.0.0"
+      },
+      "refined_storage_horizon": {
+        "sha256": "c9c813cb985800a0c646ff717458e7e3066d55a867ef338c2f1e26bc862edfcd",
+        "version": "2.1.9"
+      },
+      "regions_unexplored": {
+        "sha256": "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e",
+        "version": "0.5.12"
+      },
+      "repurposed_structures": {
+        "sha256": "3b3819935dbcc8e66c290b725deda7b0db0ff48d633905b6c79a8d80739c9a1b",
+        "version": "0.1.11"
+      },
+      "right_click_crops": {
+        "sha256": "e6b741f6d45f0d498eaf8fddbef5a517955befbedacca0093a4a5b3e64d8b1a1",
+        "version": "2.0.1"
+      },
+      "salvage": {
+        "sha256": "6aa95ed89c3e23f20c47a87543eafa123b96bc3e1c3f231e6fc72359c26726f6",
+        "version": "1.2.0"
+      },
+      "silentgems": {
+        "sha256": "cd47ec932c984e81ce5b9450a65eeec8ac3b3c48206cc468a63d9979eee0343b",
+        "version": "5.2.0"
+      },
+      "silk_spawners": {
+        "sha256": "8e5299ed7459298290303d44cb5f45407f21c0e7fd995a8980457468c55b6f82",
+        "version": "1.3.0"
+      },
+      "simplylight": {
+        "sha256": "c86a2de6af650d1a1cabf17ace2e27bc697247938717561067b8e1bef4de43a2",
+        "version": "0.2.3"
+      },
+      "trinketlantern": {
+        "sha256": "70300534395e401c231135e5cb52defed042ae619cb7cf3586d5b257b4528390",
+        "version": "1.0.1-horizon.3"
+      },
+      "underground_villages": {
+        "sha256": "08bbde0c234fb0ef84ba192cb82b56823fedceac7dedb704747e725e57a323ec",
+        "version": "0.1.2"
+      },
+      "useful_armory": {
+        "sha256": "5013bd4fd853d30506a39686c51d163f32e047eca375079e177ac2a988b50218",
+        "version": "0.1.6"
+      },
+      "vastcompressed": {
+        "sha256": "827bacfddf297e32480eb5fce18904dc1724b4470debf5f667f0b6ad67c15cdf",
+        "version": "0.1.1"
+      },
+      "vastdepths": {
+        "sha256": "295bdcfe744f61acbabcdae483f4faa9dab7115b3f8f19f04bba00f740ce0d02",
+        "version": "0.4.2"
+      },
+      "vastores": {
+        "sha256": "d50a6839ce8f52d0961ba5887431e194a6f7e9756c7958562e2e6d615af36af4",
+        "version": "0.4.1"
+      },
+      "vastunify": {
+        "sha256": "ddd150ec10aacc2b07fc2230056f187999cccf30dcdd746accaf018afce6c411",
+        "version": "0.1.0"
+      },
+      "villages": {
+        "sha256": "d433de8fbaf3d197788efef2f893dc4401215ba2b199c021b368a7b7a26e548c",
+        "version": "1.0.0"
+      },
+      "wildruins": {
+        "sha256": "e74940b104599fba2ed0d97df365fb372dcfbd19b987c19b051e51620b8435ae",
+        "version": "1.0.0"
+      },
+      "xtonesreworked": {
+        "sha256": "5952a00793cfc9b1eb999569a3e69be7a5a1cd4e1fb6e4453e3c06ed1198ea00",
+        "version": "1.1.1-1.21.1"
+      }
+    }
+  },
+  "quest_archive_repacked_without_compression_after_run": true,
+  "quest_live_sha256": "a6b549c88b944c5037b9dbb691cdada332618505fb9522bac067cc9a7329ea91",
+  "source_hashes": {
+    "bigreactors": "5160269d98bd4f1f7ba63ad8aaeb0ffe8dcf1f6cc88d28860f459363e61732bf",
+    "carryon": "134b75be97744794ca11001eac685b349f8b2b88c112fb4ecaacb9c5e6c03c9a",
+    "computercraft": "b6dd795feb63dbc6865bff9a79076de09d87bb5a671ffbfb087519b3ae603c4e",
+    "craftingpad": "12fbdbe280ba3f11ce5c3e848ed7662f5984ea05b7a1619381bb843af3da2fc5",
+    "dimstorage": "a26085f7df6e41e273b4fe72c87441279863c980ce0b5c28fd1392e11797c24b",
+    "easymagic": "8c084eac7950f9c0b5425f90aac4d879cf022d936c039eb2bc2e9fd84b865384",
+    "elevatorid": "40ec30233aeb168c89fd3992421af1f591ca2e3de07ee21aee29514efee99ec4",
+    "enderstorage": "8827fb8240055f292e007b01e01712840b6fcfbd591f76071d95ac9d2723e43b",
+    "expandeddelight": "3e4a0e1dbddb7f633044450676bee088a379cef216aae48f4ed507439f288b17",
+    "farmersdelight": "d77e857dcded11bad4011517bbd47113e5ec67c154bbfd110bd0a047d0a9b686",
+    "functionalstorage": "9237ca51eed8a4ebf9e845021ae04bf9cebd68a1cf2a3e64511a29e358e2f4b5",
+    "gateways": "bc889647e180c767b9abea0006651c8c8dfa784f47f977339f9bb258193a3fb9",
+    "grindenchantments": "c59330d7b8d8db1812b2fdadf6e5e2d41063d269626be613121e3f7d9103230b",
+    "integrateddynamics": "ff2ebe6c7df8498797c1e4fdd5a9a6d16bbeaead6ba004189b0db79a7a3beb94",
+    "ironfurnaces_foundry": "0ed2d92bb040613f0f44fed2f0034003313f4adaf0bb87e29f4e39f9a8370779",
+    "jei_hzn": "853a78f6a0a40592b14289f747305db5d6b3645aa844adee18d2daa473e537a7",
+    "lootr": "6485a5bec36c077e0c08cbe118526eaecc5216a30ad297f850cafa96ec27f69f",
+    "mekanism": "144752ff30927278067a8a568f687ff81acd017d5a54156a7c91456e5355ed9a",
+    "mekanismtools": "25072bce001022c53bf3edde8205ce7b00694b6bb57b6d3f81c69eac159d3107",
+    "mininggadgets": "49c09ca612ac161cbf8e359b198819750bc0b8bef6f1ab628400c29bcead8d21",
+    "mysticalagriculture": "34725b86d9f720b10c25201de42d334fb94fade169b811a3dc361284b76fb320",
+    "occultism_horizon": "41387ff99c75cf46f34df30c0c3bf3a84443a3ed6e6c14c4c24226acca01e790",
+    "powah": "329b16d2e44e7da1f3afce941cecd6abda091d9b3320fcf7e5eb02843f2b781a",
+    "radiantgear": "d6707f727033287a2b0c4638435807b997655791e1c4b6d822c9494182d62081",
+    "rftoolsbase": "479b6d11c645c7228f646cccd146457ba95778746b381dcca1127e93a6cd2689",
+    "rftoolsbuilder": "f5002343e19811591f147f9322249936bc1f5405eb8d9975caee377949d4f830",
+    "storagedelight": "6829847e111312ac63988a1b8acfd5f38d18158b9dc5c9a2dab84fe79ce7a7f4",
+    "things": "4331f91e9fed3f47195f5c11f8e3387ea14020911eb07598d957b87014dc3a5e",
+    "toms_storage": "212d3c5058c07c660920c2c16a6f34b4eec466375bf11b9c41dca79c2a101ff4",
+    "trinkets": "6e9998d34a13344222525f216ef8d4d6c8b638432423793cf705cdf72cbc1c3f",
+    "universalbonemeal": "ade0adbeb211c5ff9d808a4a8041f2487f8abb0d8bba4a82d2d71c47f3a9b0d4",
+    "xnet": "a0e536f6ac32164275f08f029b8cbdf1dd477088b41d1e7e3c2dace9a41e268e",
+    "yungsbridges": "109350747d150c79ab3eeba3e9dd8eb3f889dcd9b8c45243b5f7e27cdea1803c"
+  },
+  "target": {
+    "api": "0.2",
+    "game": "26.4.1",
+    "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+    "mixins": "4b21053b491513f3991272cca1898e39889de06c"
+  },
+  "world": {
+    "explorify.zip": "cb0843ae978063a7778fd4e1c2df34979e651c950ef81c1a239aa51f387c8bde",
+    "infinity_powah_loot-0.1.0.zip": "dec37605ec6eb8df6c626b7f7e48ccabbea8c20583f23ee2862e4cc985055084",
+    "nullscape.zip": "2b47a5abc5d662ca18129ff257dc8f7fa9bbd765af825925064d304bda185b0f",
+    "structory-towers.zip": "685e8a570b25ffefb57bb7a8878349a6651aa7dd8714d70054b045a671ddba93",
+    "structory.zip": "7a1b135c9a35a64fd42f1669b260adc63dd45a2f1dc6fda5d05cd3dede1e36a8",
+    "towns-and-towers.zip": "84d50197a60bd3c286eba7f15c753d85a3fea57794a4b7eb4005578092079088",
+    "zz_infinity_deserts.zip": "ba48df6246254dc0f8398508da58ac9cbfec7cc9d876f2cfcd9d5651e7707bab",
+    "zz_infinity_regions_recipes.zip": "4bcd854d1dede98af6751e66d1ee3d1881d8175c737f1416a097eee35f951c31",
+    "zzz_infinity_features.zip": "c73329070156077c5f155cfa59db8317cd659567a2948f5dc769eb2683ae1709"
+  }
+}

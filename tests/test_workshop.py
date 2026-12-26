@@ -83,6 +83,28 @@ class WorkshopTests(unittest.TestCase):
         self.assertEqual(viewer["after_restart"]["lost"], [])
         self.assertEqual(viewer["gameplay"]["toms_storage"]["left_in_barrel"], 0)
 
+    def test_final_receipt_matches_current_locks(self):
+        report = STAGE["read"]("tests/workshop-routing.json")
+        _, pins = STAGE["tool"]("check-trial")["native_pins"](foundry_jei=True)
+        self.assertEqual(set(report["source_hashes"]), set(pins))
+        for key, pin in pins.items():
+            if "source_sha256" in pin:
+                self.assertEqual(report["source_hashes"][key], pin["source_sha256"])
+        self.assertEqual(len(report["profiles"]["client"]) + len(pins), 104)
+        self.assertEqual(len(report["profiles"]["server"]) + len(pins), 97)
+        for rows in report["profiles"].values():
+            self.assertNotIn("jei_horizon", rows)
+            self.assertNotIn("vaststar", rows)
+            self.assertEqual(rows[STAGE["MATERIAL"]]["sha256"], STAGE["MATERIAL_HASH"])
+            self.assertEqual(rows[STAGE["QUEST"]]["sha256"], STAGE["QUEST_HASH"])
+        self.assertEqual(report["world"], STAGE["read"]("tests/combined-trial.json")["world"])
+        self.assertEqual(report["after_restart"]["lost"], [])
+        checks = report["command_checks"]
+        self.assertEqual(len(checks["gateways_list"]), 6)
+        self.assertEqual(checks["dimstorage_list"], checks["dimtablet_list"])
+        energy = checks["mininggadgets_energy"]
+        self.assertEqual(energy["before_isolated_stone_fe"] - energy["after_isolated_stone_fe"], 200)
+
     def test_report_tracks_the_seven_port_versions(self):
         pins = STAGE["read"]("pack/workshop.json")["packages"]
         self.assertEqual({key: pin["version"] for key, pin in pins.items()},

@@ -7,3 +7,7 @@ The [native viewer setup](../../docs/combined.md) now checks the original [DimSt
 The original release archive and its license notices stay intact. The [integration lock](../../pack/foundry-jei.json) records the original and resulting source hashes. A different source, missing anchor or mismatched build stops verification. The original DimStorage project is AGPL-3.0-only. Keep the local source and notices with the test build and review the license before offering it to others.
 
 The standard registry release and earlier native comparisons do not include this change.
+
+## Live checks
+
+The [post-fix trial](../../tests/workshop-routing.json) verified that the server answered `gateways list` with six entries. Both `dimstorage list` and `dimtablet list` returned their original ten-item list. Run `/mininggadgets info` directly from the player holding the gadget. A console command using `execute as` still reported that no gadget was held. The guest command returned the charge. The mining check used a test operator to supply 1,000 FE, removed the role before mining, then checked the stone block and the charge on the server.

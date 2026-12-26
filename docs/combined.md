@@ -39,6 +39,8 @@ In the native trial, a guest searched for refined glowstone, opened the pickaxe 
 
 The [native viewer trial](../tests/native-viewer.json) found a separate command conflict. DimStorage 0.2.37 answered commands owned by other mods. The [local integration](../integrations/automation/README.md) restricts its handler to its own commands. This changes the locally compiled source digest. Only the native JEI option includes the change.
 
+After the fix, [two guests rejoined](../tests/workshop-routing.json). The Gateways command listed six entries. DimStorage and DimTablet each listed ten items. A player used an operator-supplied charge to mine stone with a Mining Gadget. The isolated stone test consumed 200 FE. ComputerCraft still showed `42` and all six quest milestones remained complete. Full gateway battles, normal charging and automated machine transfers need separate tests.
+
 ## Prepare the files
 
 Use Python 3.11 or later and curl. Open PowerShell in the current main branch’s source folder. Set `$sdk` to the directory containing `sdk.json` and `surface.json` for the pinned Nightly. Keep your destination, repository and download cache on one drive that supports hard links.

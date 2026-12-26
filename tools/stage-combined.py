@@ -17,7 +17,7 @@ WORLD = "InfinityHarvest"
 QUEST = "infinity_expedition_harvest"
 MATERIAL = "infinity_workshop"
 MATERIAL_HASH = "d1b0b1c72453eb474284368335dde572a45e4710097eab6abbf2b52c5e70e37e"
-QUEST_HASH = "a6b549c88b944c5037b9dbb691cdada332618505fb9522bac067cc9a7329ea91"
+QUEST_HASH = "e717cd78c2a6f42e6930bf9f1f7b9a89bded2cc8ac14fc459ccaf4027ec2be1f"
 
 
 def tool(name):
