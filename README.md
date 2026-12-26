@@ -4,7 +4,7 @@ An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage 
 
 **[Download Outlands](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip)** · [Install on Windows](docs/setup.md) · [Browse the mod list](https://allenplay7.github.io/horizon-infinity/)
 
-Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Launch the prepared **InfinityOutlandsPlus** world. Keep existing saves on their original setup. [Missing recipe viewer?](docs/outlands.md#recipe-viewer) · [Map disconnect on reopen?](docs/map-recovery.md)
+Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Launch the prepared **InfinityOutlandsPlus** world. Keep existing saves on their original setup. [Stock recipe list can disappear on reopen](docs/outlands-smoke.md) · [Map disconnect on reopen?](docs/map-recovery.md)
 
 ## Choose a setup
 

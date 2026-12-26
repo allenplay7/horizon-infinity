@@ -23,6 +23,10 @@ The stonecutter exchanges work across the first three tiers. Each holds 9, 81 or
 
 Add `--no-compression` to both the [client and server commands](setup.md) to skip Compact Blocks and its recipe ZIP. VastCompressed stays available. Use the same choice for all players. The [Workshop edition](late-crafts.md) uses a different ZIP that also has a late-game recipe. Do not mix the two ZIPs.
 
+## Recipe viewer
+
+In a separate [fresh install test](outlands-smoke.md), stock JEI stopped on reopen after exceeding its 100 ms limit. The same issue occurred before compression was included. The native viewer passed both launches and requires explicit trust.
+
 ## What passed
 
 We used Windows, Minecraft 26.4.1 and Horizon Nightly `0342a42`. Compact Blocks 0.1.0 targets 26.3. We verified this combination on 26.4.1. The Survival guest used the stock viewer. The tests supplied the inputs.

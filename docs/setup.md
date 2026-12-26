@@ -72,7 +72,7 @@ After entering the world, close the game and run `python tools/check-outlands.py
 
 The .hpack contains registry pins only. Use the source installer to apply pack settings. Both installers reuse verified downloads in the checkout’s `.cache`. Set `INFINITY_CACHE` if you want several checkouts to share a cache. The client installer uses hard links where supported. Replace archives as whole files when upgrading. Editing linked files in place changes every linked copy.
 
-The installer seeds missing config files. The pack caps vein mining at **64 blocks** and sets the client map size to **80 pixels**. AutoPickup defaults to block drops and block XP on the dedicated server or integrated host. Right-Click Crops uses the active host’s Horizon mod settings for its plant-family toggles. A remote guest’s value applies to their local game. [Settings reference](settings.md)
+The installer seeds missing config files. The pack caps vein mining at **64 blocks** and sets the [Outlands minimap](outlands-hud.md) to **64 pixels** at the bottom right. AutoPickup defaults to block drops and block XP on the dedicated server or integrated host. Right-Click Crops uses the active host’s Horizon mod settings for its plant-family toggles. A remote guest’s value applies to their local game. [Settings reference](settings.md)
 
 To seed missing config files in an existing Experimental 4 profile, use the config generator’s `--outlands` flag.
 

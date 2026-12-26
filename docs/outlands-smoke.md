@@ -2,7 +2,18 @@
 
 [Install](setup.md) · [Choose a viewer](outlands-viewer.md) · [Per-mod gameplay checks](outlands-checks.md) · [Results](../tests/outlands-viewer-smoke.json)
 
-The viewer comparison below predates the default quest add-on. [Expedition results](outlands.md#expedition-quests) cover the updated stock setup.
+## Current ten-ZIP installer
+
+We repeated both tests with [Compact Blocks](compression.md), [Expedition](outlands.md#expedition-quests) and the three client extras. Both setups passed the archive, HUD, map join and save checks. **Stock JEI stopped when the world reopened.** The game still loaded. Native JEI passed both launches. [Current test record](../tests/outlands-compression.json)
+
+| Recipe viewer | First launch | Reopen |
+| --- | --- | --- |
+| Stock JEI | Passed | Failed the 100 ms hook limit |
+| Native JEI | Passed | Passed |
+
+The same failure occurred in the earlier setup below. These runs do not establish how often it happens. [Switch viewer or recover](outlands-viewer.md)
+
+## Earlier nine-ZIP installer
 
 **Stock JEI can disappear on reopen.** The native viewer passed this comparison. It requires a trusted Windows build. For stock users, try restarting the game or using the built-in recipe book.
 
