@@ -10,7 +10,7 @@ Experimental 2 includes **20 registry mods** for Horizon 26.4.1, nightly `0342a4
 
 The fresh and reopened solo world each loaded **81 chunks**. Two clients also rejoined the expanded **[native test profile](docs/native-setup.md)** after a dedicated-server restart. That profile adds Foundry, Mekanism, Lootr and six original add-ons. [Expansion results](docs/expansion.md#what-we-tested) · [Native machine and loot tests](docs/results.md)
 
-**[Ten more mods in multiplayer](docs/trial-results.md)** — see the optional tests for Occultism, enchanting, equipment, farming and bridges. The [field trial](docs/trial-results.md#field-trial) adds wearable lanterns, crop harvesting and structures. [Build the trial](docs/trial-build.md) or [see what comes next](docs/next-trials.md).
+**[Ten more mods in multiplayer](docs/trial-results.md)** — see the optional tests for Occultism, enchanting, equipment, farming and bridges. The [field trial](docs/trial-results.md#field-trial) adds wearable lanterns, crop harvesting and structures. [Stage the 38-mod guest and 31-mod server](docs/trial-build.md) or [see what comes next](docs/next-trials.md).
 
 ## Find a mod
 

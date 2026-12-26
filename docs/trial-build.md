@@ -2,7 +2,20 @@
 
 Use Horizon Nightly `nightly-2026-12-25-0342a42`, Minecraft 26.4.1 and one isolated Windows launcher installation. Prepare that Nightly once with your own Minecraft installation. Reuse its game files, toolchain, downloads and a disposable trial instance. The **10 native projects** are Foundry, Lootr and Mekanism from the native preview, plus seven candidates from the trial lock. [Windows setup](setup.md) · [Native preview setup](native-setup.md) · [Trial candidates and checks](next-trials.md)
 
-## Stage and review
+## Stage the full trial once
+
+Use Python 3.11 or later and curl from the project root. This command downloads and checks the pinned packages without compiling or launching native code. Use a local drive that supports hard links. The ten native projects share one source directory. The profiles share 20 identical archives. Leave those files intact and keep saves and settings separate.
+
+```powershell
+python tools/stage-trial.py .\trial
+$source = Resolve-Path .\trial\native-source
+```
+
+The `trial/client` folder is a multiplayer guest with 28 runtime packages. The `trial/server` folder has 21. Both need the ten native projects built below. Use the staged folders as disposable game directories or move their settings and packages into empty test profiles on the same volume. Never overwrite an existing world. The hosted checks stage the files only.
+
+This setup includes [three field experiments](trial-results.md#field-trial), two published for 26.3. Read the limitations before testing. To omit those three, use the manual setup below instead.
+
+## Manual setup without field experiments
 
 From the pack root, set `$trialStage` to your existing native client stage. If you need one, create it once. The optional archive arguments reuse downloads that you already have.
 
