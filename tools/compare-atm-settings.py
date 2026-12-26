@@ -46,6 +46,10 @@ FILES = {
     "refined_storage_horizon": ("refinedstorage-common.toml",),
 }
 NOTES = {
+    "compact_blocks": "Workshop uses a world data pack to replace 17 competing grids with stonecutter conversions. No equivalent Java config import.",
+    "vaststar": "The optional pack recipe replaces nine unavailable inputs to Valor Core. This is original progression.",
+    "regions_unexplored": "Optional Workshop data overlays address placement definitions and crafting conflicts. Natural biome parity remains unverified.",
+    "infinity_local_world_registrations": "Generated locally from the five exact world ZIPs. Keep them enabled together.",
     "carryon": "No corresponding ATM project or config override was identified. This native pin registers no config hook.",
     "computercraft": "ATM supplies client and server settings. The Horizon pin registers no config hook. Its visible and stored computer terminal is 16 by 10 compared with ATM's 51 by 19.",
     "elevatorid": "The Workshop pin registers elevatorid-server.toml and exposes switches through its operator GUI. No corresponding ATM override was found. The Horizon default enforces matching colors.",
@@ -155,6 +159,14 @@ def locked_packages():
         lock = local_json(f"pack/{filename}")
         for mod, record in (lock[container] if container else lock).items():
             packages[mod][label] = record["version"]
+    catalog = local_json("database/content-catalog.json")["packages"]
+    trial = local_json("tests/late-crafts.json")
+    for key in trial["catalog_matches"]:
+        if key in trial["pins"] and catalog[key]["sha256"] != trial["pins"][key]:
+            raise ValueError(f"Unreviewed late-game data pin for {key}")
+        packages[key]["late-crafts"] = catalog[key]["version"]
+    registration = local_json("pack/world-registrations.json")
+    packages[registration["mod_id"]]["local-companion"] = "0.1.0"
     for layer, addon in (
         ("capstone", "progression/endgame/build/infinity_workshop_capstone-0.1.0.hmod"),
         ("combined", "progression/build/infinity_expedition_harvest-0.1.0.hmod"),

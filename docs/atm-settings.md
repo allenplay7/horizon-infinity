@@ -11,7 +11,18 @@ Horizon Infinity uses four supported ATM10 settings across its different profile
 | Mekanism | Lava, Nether and fluid heat settings | 30, 100, 10 | Match the pinned port defaults. |
 | Applied Energistics 2 | Channels | `DEFAULT` | Matches the pinned port default. |
 
-The ATM10 8.8 client distribution for Java 1.21.1 and NeoForge 21.1.268 lists 498 projects. The comparison inventories 110 Horizon package IDs, including all seven Workshop ports, the native viewer option and the optional Workshop capstone. The E4 profile supplies 62 of those packages. Each record identifies the pinned layer, observed override status and available Horizon settings documentation. [ATM10 distribution](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859) · [Comparison database](../database/atm-settings.json)
+The ATM10 8.8 client distribution for Java 1.21.1 and NeoForge 21.1.268 lists 498 projects. The comparison inventories 117 Horizon package IDs, including all seven Workshop ports, the native viewer option and the optional Workshop capstone. The E4 profile supplies 62 of those packages. Each record identifies the pinned layer, observed override status and available Horizon settings documentation. [ATM10 distribution](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859) · [Comparison database](../database/atm-settings.json)
+
+## Check your profile
+
+Run from the source folder and replace `PATH_TO_PROFILE` with the guest game folder that contains `config`. The checker reads files without changing them.
+
+```powershell
+python tools/check-atm-defaults.py PATH_TO_PROFILE
+python tools/check-atm-defaults.py PATH_TO_PROFILE --workshop
+```
+
+Use the first command for Outlands and the second for Workshop with Outlands. The Windows test profiles matched **3 of 3** and **8 of 8** verified fields respectively. These totals cover only the known direct mappings in the table. Other settings and Java scripts need separate evaluation.
 
 ## Differences you may notice
 
@@ -41,7 +52,7 @@ Workshop needs no new config seed. Elevator retains its native defaults, and the
 
 ## Optional data packs and desert pyramids
 
-The comparison also lists 41 feasible registry data packages, including 27 already in the package inventory, and five separately pinned world data packs. Those five are Explorify, Nullscape, Structory, Structory Towers, and Towns and Towers. They use data definitions in Horizon. The comparison does not identify Java settings to import for these entries. Explorify and Towns and Towers are format matches rather than exact target-version declarations in the lockfile. [Registry data catalog](../database/content-catalog.json) · [World pack lockfile](../pack/world-packs.json)
+The inventory includes the 41 data-only projects that passed initial checks, plus Regions Unexplored, Compact Blocks and Vast Star with their optional integrations. Five separately pinned world data packs are also listed. Those five are Explorify, Nullscape, Structory, Structory Towers, and Towns and Towers. They use data definitions in Horizon. The comparison does not identify Java settings to import for these entries. Explorify and Towns and Towers are format matches rather than exact target-version declarations in the lockfile. [Registry data catalog](../database/content-catalog.json) · [World pack lockfile](../pack/world-packs.json)
 
 ATM10 8.8 ships YUNG's Better Desert Temples 4.1.5 with Java mixins that disable vanilla pyramids by default and handle vanilla pyramid locate commands. Its Java archive has no vanilla pyramid biome-tag replacement. Towns and Towers 1.13.11 replaces that tag with a list that includes the vanilla desert, as does the pinned Horizon data pack. The Horizon Better Desert Temples port uses an empty replacement of the same tag to suppress vanilla pyramids. With both Horizon packs loaded, their order determines which replacement takes effect. [ATM YUNG's file](https://www.curseforge.com/minecraft/mc-mods/yungs-better-desert-temples-neoforge/files/6276955) · [ATM Towns and Towers file](https://www.curseforge.com/minecraft/mc-mods/towns-and-towers/files/8657120)
 
