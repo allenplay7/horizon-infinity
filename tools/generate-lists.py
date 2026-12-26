@@ -224,6 +224,15 @@ def pack_contents(registry, release, native):
         name = registry[key]["name"]
         side = {"both":"Shared", "client":"Client", "server":"Server"}[sides[key]["side"]]
         lines.append(f"| {link(name, 'https://github.com/horizon-rust/horizon-mods/blob/main/mods/'+key+'.toml')} | {pin['version']} | {side} |")
+    if "Outlands" in release["name"]:
+        lines.extend(["", "## Included by the Outlands installer", "",
+                      "The [default setup](../setup.md) adds [nine world ZIPs and a local registration companion](../outlands-checks.md#default-world-packs) on both sides. "
+                      "It also installs these three [client extras](../client-extras.md). The original registry-only `.hpack` omits these additions.", "",
+                      "| Client extra | Version |", "| --- | --- |"])
+        extras = json.loads((ROOT / "pack/client-extras.json").read_bytes())["packages"]
+        for key, pin in extras.items():
+            title = {"fps_overlay": "FPS Overlay", "particlerain": "Particle Rain", "smooth_swapping": "Smooth Swapping"}[key]
+            lines.append(f"| {link(title, 'https://github.com/horizon-rust/horizon-mods/blob/main/mods/'+key+'.toml')} | {pin['version']} |")
     for trial, title in [(False,"Native preview"), (True,"Additional native trials")]:
         lines.extend(["",f"## {title}", ""])
         lines.append("[Build and test these seven together](../trial-build.md) · [Multiplayer results](../trial-results.md)"

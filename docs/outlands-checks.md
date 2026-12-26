@@ -6,6 +6,8 @@ Base Outlands ran on Windows with Minecraft 26.4.1 and Horizon nightly `0342a42`
 
 **Earlier trial** and **Workshop** observations apply to those separate profiles. They supplement the base smoke check. Command lookups and recipe unlocks verify that the specific IDs resolve. They leave natural acquisition, crafting, progression and larger multiplayer sessions open. [Registry fixture](../tests/network.json), [AE2 storage](../tests/storage.json), [Expansion multiplayer](../tests/expanded-network.json), [Field trial](trial-results.md#field-trial), [Frontier record](../tests/windows-frontier.json), [Workshop Outlands](../tests/workshop-outlands.json)
 
+The [fresh installer](setup.md) also includes [FPS Overlay, Particle Rain and Smooth Swapping](client-extras.md). See the [two-player results](outlands-multiplayer.md) for storage, claim access, combat and performance.
+
 ## World generation
 
 [Visits, loot, inhabitants and End portals](world-checks.md) cover the nine-ZIP setup. [Map recovery](map-recovery.md) covers an observed failure when reopening a heavily explored world.
@@ -43,7 +45,7 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Better Ping Display | Latency text appeared in the player list. The original label overlapped the guest name. The shorter label still sits close to the name and bars. | Ping display in multiplayer. |
 | Block Meter | M opened Chunk Map with the original controls. After moving Block Meter to J, a temporary Y binding for measurement produced an outline. Mouse 4 remains the default measurement key. | Measure a block span and change mode. |
 | Boat Item View | A held diamond pickaxe remained visible while rowing an oak boat. | Held-item rendering while boating. |
-| Chunk Map | Workshop texture trial: 60 map colours loaded after a local ElevatorID texture fix, with zero missing colours reported on reopen. The [multiplayer map](images/outlands-camp.png) showed the snow and meadow biomes after changing dimensions. A waypoint survived a restart after [offline recovery](map-recovery.md). | Test other map sizes and multiplayer recovery. |
+| Chunk Map | Workshop texture trial: 60 map colours loaded after a local ElevatorID texture fix, with zero missing colours reported on reopen. The [multiplayer map](images/outlands-camp.png) showed the snow and meadow biomes after changing dimensions. A waypoint survived a restart after [offline recovery](map-recovery.md). Claims survived a restart and [blocked a guest from unclaiming](images/outlands-claim.png). Chests and blocks remained accessible. | Test other map sizes and multiplayer recovery. |
 | ClickThrough | A normal click on a wall sign opened the chest behind it. | Interact through the intended blocks. |
 | Clumps | Two overlapping XP orbs valued 2 and 3 became one orb valued 5 with count 1. | Orb merging and XP conservation. |
 | Crystalix | Server recognized all 4 recipe IDs. Crafted four bordered glass blocks using ordinary glass and iron. Placed a block beside an Xtones tile. | Transparency settings and other variants. |
@@ -52,10 +54,10 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Enchantment Descriptions | A Sharpness II book showed the damage explanation beneath its enchantment. | Tooltip text on enchanted books. |
 | Factory Blocks | Server recognized the single recipe ID. Four iron ingots and four stone produced 32 Factory blocks. Placed one by the trapdoor. | Other finishes. |
 | Flesh to Leather | Server recognized the single recipe ID. Outlands dedicated: zombie-flesh recipe unlocked by command. The furnace consumed one rotten flesh and returned one leather. | Automated feeding and XP. |
-| GearBox WAILA | Identified snow with a shovel icon. The new position clears the single guest row. | Block and entity tooltips. |
+| GearBox WAILA | Identified snow with a shovel icon. The tooltip cleared [two guest rows](images/outlands-pair-hud.png) and displayed zombie health. | Longer player lists. |
 | Infinity Nexus Core | Server recognized all 16 recipe IDs. Earlier trial: three advanced components appeared in player inventory in a server fixture. | Survival crafting and component use. |
 | Infinity Nexus Miner | 66 of 123 recipe IDs resolved after fixing the Certus condition. The remaining 57 depend on absent integrations. Frontier logged four duplicate runtime sprites and skipped their registrations. | [Production and extraction passed](#miner-production-and-extraction). Check Fortune and higher tiers. |
-| Inventory HUD Next | Moving four bread from the hotbar displayed four bread on the repositioned panel. | HUD updates and visibility controls. |
+| Inventory HUD Next | Moving four bread from the hotbar displayed four bread on the repositioned panel. Two vanilla effect icons remained visible with the extra potion panel disabled. | Other screen sizes. |
 | Item Scroller | With shortcuts enabled, scrolling moved one stone from a chest and transferred one emerald in each direction. Shortcuts start off. | Inventory transfers and edge cases. |
 | Jei | After restart, the guest searched for Certus and saw 18 columns at GUI scale 1. Startup timeouts remain intermittent. Outlands: first fresh run hit the 100 ms limit. Reopen had no timeout. A second fresh run and a guest searched for Useful Armory and opened the Aquite axe recipe. | [Native transfer passed](outlands-viewer.md). Test stock transfer and recipe coverage. |
 | Karak Tea | Drinking the tea consumed it and started the regeneration timer at 5,991 ticks when sampled. | Find the house and verify obtaining and drinking tea. |
@@ -70,9 +72,9 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | MoStructures | Server located `mostructures:air_balloon` at X 1440, Z 464. Earlier field trial: located air balloon in new terrain and confirmed matching block counts in two surveys. Visited the [lime and pink balloon](images/outlands-balloon.png). | Other variants. |
 | MVS - Moog's Voyager Structures | Server located `mvs:acacia_tree` at X 1472, Z -864. Opened mushroom pond loot and a sealed rare barrel at separate sites. | Access and balance in Survival. |
 | Nismo's Better Double Doors | Workshop with Outlands: one oak door opened by default, non-operator rejected, and both doors opened after the operator enabled pairing. | Other door pairs and behavior in base Outlands. |
-| Papillon Combat Animations | Earlier trial used 1.0.0: one charged swing damaged two mobs. Vanilla sweeping could explain the result. | Combos and animations on the shipped 1.1.0. |
+| Papillon Combat Animations | On 1.1.0 a charged axe aimed at a zombie [hit a nearby guest twice in two open tests](outlands-multiplayer.md). A wall blocked the side hit. | Combo timing and a comparison without the mod. |
 | Papillon Compass | Server recognized the single recipe ID. Earlier trial: compass menu opened. | Targeting and persistence. |
-| Refined Storage Horizon | Server recognized all 443 recipe IDs. Earlier trial: controller reopened after server restart. [Stored and withdrew](images/outlands-storage.png) three diamonds and two Certus crystals after a server restart. | Test a normally powered network and larger disks. |
+| Refined Storage Horizon | Server recognized all 443 recipe IDs. Earlier trial: controller reopened after server restart. [Stored and withdrew](images/outlands-storage.png) three diamonds and two Certus crystals after a server restart. [24 simultaneous withdrawal attempts](outlands-multiplayer.md) each left one shell across both guests and the disk. | Test a normally powered network and larger disks. |
 | Repurposed Structures | Server located `repurposed_structures:igloo_stone` at X -1632, Z -2032. Base Outlands: ten mineshaft start pools skipped due to oversized weights. Optional overlay removed those warnings in the solo run. Found the [stone igloo](images/outlands-igloo.png) with gray glass and a blast furnace. | Other variants and loot. |
 | Right-Click Crops | Earlier field trial: empty-hand click harvested one wheat and replanted at age zero. Both persisted. | Other supported plants and tools. |
 | Salvage | Server recognized all 29 recipe IDs. Outlands dedicated: bow-to-string recipe unlocked by command. Smelting a stone axe recovered two cobblestone. | Other tools and damaged items. |
@@ -81,7 +83,7 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Silk touch spawners | A full zombie spawner with weighted spawn data retained its mob after Silk Touch mining and normal placement. Sparse test data failed. Test unusual spawners before moving them. | Harvest, place and reactivate a spawner. |
 | Simply Light | Server recognized all 234 recipe IDs. Crafted eight bulbs using glowstone and stone. The placed bulb measured block light 14. | Powered variants. |
 | SnapLook | Holding V switched the camera to rear view. Releasing restored first person. | Activate and restore camera view. |
-| Totem Counter | Two separate totems appeared as a count of two. | Count items and check counter after use. |
+| Totem Counter | A lethal hit consumed one of two totems. The counter [showed one after reconnect](images/outlands-pair-hud.png). | Other HUD sizes. |
 | Underground Villages Mod | Server located `underground_villages:underground_village` at X 384, Z 304. 22 nearby villagers, an iron golem and a house chest containing 11 stacks. | Trades and player access. |
 | useful armory | Server recognized all 124 recipe IDs. Outlands: Aquite axe recipe unlocked by command and opened in JEI on solo retry and guest. A guest [crafted the axe](outlands-viewer.md) using the native viewer. | Check tool behavior. |
 | Vast Compressed | Server recognized all 1656 recipe IDs. Nine dirt made one compressed dirt block. Reversing the recipe returned nine dirt. | Higher compression levels. |
@@ -107,7 +109,7 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 
 ## Default world packs
 
-The current installer adds eight world ZIPs and a registration companion to a fresh Outlands world by default. The original 62-package base smoke run had no optional ZIPs. The first five observations and the overlay check come from the six-ZIP solo trial. The ship and Nether Trials checks also ran in solo and with one loopback guest in the eight-ZIP setup. [Six-ZIP run](../tests/windows-outlands.json) · [Eight-ZIP hashes and results](../tests/structures.json#L185)
+The current installer adds nine world ZIPs and a registration companion to a fresh Outlands world by default. The original 62-package base smoke run had no optional ZIPs. The first five observations and the overlay check come from the six-ZIP solo trial. The ship and Nether Trials checks also ran in solo and with one loopback guest in the eight-ZIP setup. [Six-ZIP run](../tests/windows-outlands.json) · [Eight-ZIP hashes and results](../tests/structures.json#L185)
 
 | ZIP or companion | Recorded result | Still open |
 | --- | --- | --- |
@@ -119,4 +121,5 @@ The current installer adds eight world ZIPs and a registration companion to a fr
 | Infinity feature overlay | Ten mineshaft pool warnings and eleven placed-feature reference warnings cleared in the six-ZIP run. | Survey generated ores and corrected mineshafts. |
 | Illager Warship | Ship chest, barrel and 16 nearby pillagers observed in solo and with a guest. | Survival boarding and combat balance. |
 | Nether Trials | Spawner and both vault variants observed in solo and with a guest. Both key types appeared in solo loot-table probes. | Survival keys and spawner lifecycle in Outlands. |
-| Local registration companion | Included on both sides in the eight-ZIP runtime test and installer output. | Coverage beyond the observed structures and biomes. |
+| Small Structures | Guests saw an unlit snow campfire and a [lit meadow campfire](images/outlands-camp.png) with the full nine ZIPs. | Other variants. |
+| Local registration companion | Included on both sides in eight- and nine-ZIP runs and installer output. | Coverage beyond the observed structures and biomes. |

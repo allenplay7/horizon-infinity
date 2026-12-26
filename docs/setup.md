@@ -13,31 +13,28 @@ python tools/install.py --outlands
 
 **Use InfinityOutlandsPlus.** Creating a different world through the menu skips the prepared world ZIPs. Keep the registration companion and ZIPs enabled for the life of this save. Removing Nullscape can prevent it from opening.
 
-The installer checks 62 registry packages and the world downloads. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
+The installer checks 62 registry packages, three client extras and nine world ZIPs. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
 
-## Add the tested extras
+<a id="add-the-tested-extras"></a>
 
-Choose this command **instead of the install command in step 3** for a fresh profile with all nine world ZIPs and all three client extras. Launch the same InfinityOutlandsPlus world.
+## Customize a fresh install
 
-```powershell
-python tools/install.py --outlands --small-structures --client-extras
-```
+**All tested extras are included by default.** Small Structures adds camps and ruins beyond the ATM10 list. FPS Overlay, Particle Rain and Smooth Swapping run on clients only. These three packages target 26.3 and passed [combined checks](client-extras.md) on our 26.4.1 build.
 
-Use either option separately if you prefer. `--small-structures` adds camps and ruins beyond the ATM10 list. It must match on the host and guests. `--client-extras` adds FPS Overlay, Particle Rain and Smooth Swapping on the client only. [Test results and removal](client-extras.md)
+Use these switches on the original install command. You can combine the first two. Match the world selection on the server and every client.
 
-For the matching dedicated server use `python tools/stage-server.py NEW_DIRECTORY --outlands --small-structures --share` and follow the [hosting steps](#host-a-server). The share flag reuses cached archives through hard links on the same drive. Treat them as read-only.
+| Switch after `--outlands` | What changes |
+| --- | --- |
+| `--no-small-structures` | Keep the previous eight world ZIPs. |
+| `--no-client-extras` | Skip all three client extras. Use this switch only on clients. |
+| `--world-packs` | Use the earlier six ZIPs without the two ATM10 structures, Small Structures or the three client extras. |
+| `--bare` | Install the original 62 registry packages. Create a new world in the launcher. |
 
-To check this setup use `python tools/check-outlands.py PATH_TO_PROFILE --small-structures`. Add `--server` when checking the host. The checker recognizes tracked client extras automatically.
+Existing saves keep their original world packs. To change only the extras on a stopped client, use the [reversible client installer](client-extras.md#change-only-the-client-extras).
 
 ## Add world packs
 
-The default now includes Explorify, Nullscape, Structory, Structory Towers, Towns and Towers, a compatibility fix, Illager Warship and Nether Trials. The installer builds one local registration companion alongside those eight ZIPs. [World test results](outlands.md#local-atm10-structures)
-
-| Install option | Prepared world |
-| --- | --- |
-| `--outlands` | Eight ZIPs in InfinityOutlandsPlus |
-| `--outlands --world-packs` | Earlier six-ZIP version without the two ATM10 structures |
-| `--outlands --bare` | Original 62 registry packages only. Create a new world in the launcher. |
+A fresh default world includes Explorify, Nullscape, Structory, Structory Towers, Towns and Towers, a compatibility fix, Illager Warship, Nether Trials and Small Structures. The installer builds one local registration companion. [Verify your installation](outlands.md#verify-your-installation)
 
 ## Add the two ATM10 structures
 
@@ -49,13 +46,15 @@ python tools/install.py --outlands --atm-structures "C:\Downloads\HellishTrials-
 
 ## Host a server
 
-Run this from the same checkout with a new directory.
+**Use a trusted group.** Chunk Map claims leave containers and blocks accessible to other players. An axe swing can hit a teammate beside your target. [Two-player results](outlands-multiplayer.md)
+
+Run this from the same checkout with a new directory on the cache drive. The `--share` flag reuses read-only archives through hard links. Omit it for a different drive.
 
 ```powershell
-python tools/stage-server.py NEW_DIRECTORY --outlands
+python tools/stage-server.py NEW_DIRECTORY --outlands --share
 ```
 
-This stages 50 server packages, the local registration companion and the same eight ZIPs. Initialize the server with the pinned nightly, review the EULA and set the world name to **InfinityOutlandsPlus** before first start. Use the same install options on both sides. For `--bare`, choose your own new world. [Multiplayer results](outlands.md#local-atm10-structures)
+This stages 50 server packages, the local registration companion and the same nine ZIPs. Initialize the server with the pinned nightly, review the EULA and set the world name to **InfinityOutlandsPlus** before first start. Match world options on both sides. The three client extras stay off the server. For `--bare`, choose your own new world. [Multiplayer results](outlands.md#local-atm10-structures)
 
 Use `--frontier` for Experimental 3 with 35 server packages, `--expanded` for the 12-package Experimental 2 server, or omit the flag for the seven-package Experimental 1 server. [Optional native preview setup](native-setup.md) · [Optional Harvest trial](harvest-results.md)
 

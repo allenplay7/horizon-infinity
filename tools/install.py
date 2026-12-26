@@ -6,6 +6,9 @@ root=Path(__file__).resolve().parents[1]
 tools=root/'tools'
 
 
+OPTIONS = runpy.run_path(str(Path(__file__).with_name("outlands-options.py")))
+
+
 def parse_args(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('launcher',nargs='?')
@@ -13,23 +16,8 @@ def parse_args(argv=None):
     edition.add_argument('--outlands',action='store_true',help='Install Experimental 4 with the reviewed defaults')
     edition.add_argument('--frontier',action='store_true',help='Install the 43-mod Experimental 3 profile')
     edition.add_argument('--expanded',action='store_true',help='Install the 20-mod Experimental 2 profile')
-    world = parser.add_mutually_exclusive_group()
-    world.add_argument("--bare", action="store_true", help="Install Outlands without world packs")
-    world.add_argument("--world-packs", action="store_true", help="Install six world ZIPs without ATM structures")
-    parser.add_argument("--atm-structures", type=Path, metavar="HELLISHTRIALS_JAR",
-                        help="Use the exact local Nether Trials JAR for the eight-ZIP Outlands world")
-    parser.add_argument("--small-structures", action="store_true", help="Add Small Structures to a fresh eight-ZIP Outlands world")
-    parser.add_argument("--client-extras", action="store_true", help="Install the three optional Outlands client extras")
-    args = parser.parse_args(argv)
-    if (args.bare or args.world_packs or args.atm_structures or args.small_structures) and not args.outlands:
-        parser.error("--bare, --world-packs, --atm-structures and --small-structures require --outlands")
-    if args.bare and args.atm_structures:
-        parser.error("--bare cannot be combined with --atm-structures")
-    if args.small_structures and (args.bare or (args.world_packs and args.atm_structures is None)):
-        parser.error("--small-structures requires the full eight-ZIP Outlands setup")
-    if args.client_extras and (not args.outlands or args.bare or (args.world_packs and args.atm_structures is None)):
-        parser.error("--client-extras requires the full eight- or nine-ZIP Outlands setup")
-    return args
+    OPTIONS["add_options"](parser, client=True)
+    return OPTIONS["resolve"](parser, parser.parse_args(argv))
 
 
 def instance_cli(launcher,*args):
@@ -103,7 +91,7 @@ def install(args):
             world_worker["prepare"](home, cache, **world_options)
         if extras is not None:
             installed = extras["stage"](home, cache=cache)
-            print(f"Installed optional client extras: {', '.join(installed)}")
+            print(f"Installed client extras: {', '.join(installed)}")
         print(name,'installed:',len(pins),'checked files')
         if world_worker is not None:
             print('Start the prepared world with this PowerShell command')

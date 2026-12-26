@@ -10,27 +10,18 @@ from zipfile import BadZipFile
 TOOLS = Path(__file__).resolve().parent
 
 
+OPTIONS = runpy.run_path(str(Path(__file__).with_name("outlands-options.py")))
+
+
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--outlands", action="store_true")
     parser.add_argument("--frontier", action="store_true")
     parser.add_argument("--expanded", action="store_true")
-    world = parser.add_mutually_exclusive_group()
-    world.add_argument("--bare", action="store_true", help="Install Outlands without world packs")
-    world.add_argument("--world-packs", action="store_true", help="Install six world ZIPs without ATM structures")
     parser.add_argument("--share", action="store_true")
-    parser.add_argument("--atm-structures", type=Path, metavar="HELLISHTRIALS_JAR",
-                        help="Use the exact local Nether Trials JAR for the eight-ZIP Outlands world")
-    parser.add_argument("--small-structures", action="store_true", help="Add Small Structures to a fresh eight-ZIP Outlands world")
-    args = parser.parse_args(argv)
-    if (args.bare or args.world_packs or args.atm_structures or args.small_structures) and not args.outlands:
-        parser.error("--bare, --world-packs, --atm-structures and --small-structures require --outlands")
-    if args.bare and args.atm_structures:
-        parser.error("--bare cannot be combined with --atm-structures")
-    if args.small_structures and (args.bare or (args.world_packs and args.atm_structures is None)):
-        parser.error("--small-structures requires the full eight-ZIP Outlands setup")
-    return args
+    OPTIONS["add_options"](parser, client=False)
+    return OPTIONS["resolve"](parser, parser.parse_args(argv))
 
 
 def stage(args):

@@ -16,12 +16,15 @@ The index covers **131 package IDs** and **133 locked version rows** from the st
 | `chunkmap` | outlands | `minimap_position` | `"top_left"` |
 | `ench_desc` | outlands | `only_on_books` | `true` |
 | `gearbox_veinminer` | base | `max_blocks` | `64` |
-| `gearbox_waila` | outlands | `offset_y` | `23` |
+| `gearbox_waila` | outlands | `offset_y` | `36` |
 | `inventory_hud_next` | outlands | `inv_offset_y` | `-76` |
+| `inventory_hud_next` | outlands | `potions_enabled` | `false` |
 | `ironfurnaces_foundry` | native | `misc.lightupdates` | `true` |
 | `jei_horizon` | stock-client | `max_rows` | `99` |
 | `jei_horizon` | stock-client | `max_columns` | `18` |
 | `mekanism` | native | `heatGeneration` | `800` |
+| `totemcounter` | outlands | `x` | `99` |
+| `totemcounter` | outlands | `y` | `6` |
 
 These are first-run seeds. Existing profiles keep their files. The Gearbox max-blocks seed already equals the declared port default. Other files can be seeded using their catalog defaults.
 

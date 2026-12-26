@@ -1,5 +1,6 @@
 import hashlib
 import json
+import statistics
 import tomllib
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -32,6 +33,35 @@ class InstalledOutlandsTests(unittest.TestCase):
         self.assertEqual(data["server_packages"], len(TOOL["expected"](True)))
         viewer = TOOL["read"]("pack/foundry-jei.json")["packages"]["jei_hzn"]
         self.assertEqual(data["native_viewer_eight_zips"]["version"], viewer["version"])
+
+    def test_pair_record_agrees_with_tested_setup_and_samples(self):
+        data = TOOL["read"]("tests/outlands-pair.json")
+        setup = TOOL["read"]("tests/outlands-extras.json")
+        self.assertEqual(data["client_extras"], setup["client_extras"])
+        self.assertEqual(data["world_zips"], len(setup["world_zips"]))
+        self.assertEqual(data["horizon"][:7], setup["horizon"])
+        server = data["server"]
+        rows = server["samples"]
+        self.assertEqual(server["players"], 2)
+        self.assertEqual([round(row["second"]) for row in rows], list(range(0, 301, 5)))
+        self.assertEqual(server["median_tps"], statistics.median(r["tps"] for r in rows))
+        self.assertEqual(server["max_reported_p95_ms"], max(r["p95_ms"] for r in rows))
+        self.assertEqual(server["peak_sampled_rss_mib"], max(r["rss_mib"] for r in rows))
+        for mode in ("stationary", "travel"):
+            clients = data["windows"][mode]
+            self.assertEqual(len(clients), 2)
+            for row in clients:
+                self.assertAlmostEqual(row["frames"] / data["window_seconds"], row["avg_fps"], delta=0.1)
+        batches = data["grid"]["batches"]
+        self.assertEqual(sum(map(len, batches.values())), 24)
+        for batch in batches.values():
+            for i, row in enumerate(batch, 1):
+                self.assertEqual(row["trial"], i)
+                self.assertTrue(row["verified"])
+                self.assertIn(row["received"], (0, 1))
+                self.assertEqual(row["disk_after"], 0)
+        restart = data["grid"]["restart"]
+        self.assertEqual(sum(restart["after"].values()), restart["stored_before_withdrawal"])
 
     def test_exploration_record_matches_baseline_and_loot(self):
         visit = TOOL["read"]("tests/outlands-visits.json")
@@ -75,7 +105,7 @@ class InstalledOutlandsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             profile = Path(temp)
             (profile / "horizon-mods.txt").write_text(
-                "mod.betterpingdisplay:true\nmod.chunkmap:true\nmod.inventory_hud_next:true\nmod.gearbox_waila:true\n")
+                "mod.betterpingdisplay:true\nmod.chunkmap:true\nmod.inventory_hud_next:true\nmod.gearbox_waila:true\nmod.totemcounter:true\n")
             seed(profile)
             config = profile / "config/chunkmap-common.toml"
             data = profile / "horizon-mods/.horizon-mod-data"
@@ -85,11 +115,21 @@ class InstalledOutlandsTests(unittest.TestCase):
             self.assertEqual(tomllib.loads(config.read_text())["minimap_position"], "top_left")
             self.assertEqual(tomllib.loads(config.read_text())["minimap_size"], 80)
             self.assertEqual(panel.read_text(), "-76")
-            self.assertEqual((data / "gearbox_waila/offset_y").read_text(), "23")
+            self.assertEqual((data / "gearbox_waila/offset_y").read_text(), "36")
+            potions = data / "inventory_hud_next/potions_enabled"
+            self.assertEqual(potions.read_text(), "false")
+            potions.write_text("true")
+            self.assertEqual((data / "totemcounter/x").read_text(), "99")
+            self.assertEqual((data / "totemcounter/y").read_text(), "6")
+            (data / "totemcounter/y").unlink()
+            (data / "totemcounter/x").write_text("12")
             panel.write_text("12")
             config.write_text("minimap = false")
             seed(profile)
             self.assertEqual(panel.read_text(), "12")
+            self.assertEqual(potions.read_text(), "true")
+            self.assertEqual((data / "totemcounter/x").read_text(), "12")
+            self.assertFalse((data / "totemcounter/y").exists())
             self.assertEqual(config.read_text(), "minimap = false")
 
     def test_block_meter_conflict(self):
@@ -128,6 +168,18 @@ class InstalledOutlandsTests(unittest.TestCase):
                     worker["patch_certus"](entries, folder)
             source["neoforge:conditions"][0]["modid"] = "ae2_horizon"
             self.assertEqual(entries, {key: source})
+
+    def test_default_check_catches_silently_missing_supplements(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            (home / "horizon-mods.txt").write_text("")
+            for server in (False, True):
+                packs = (home if server else home / "saves") / "InfinityOutlandsPlus/datapacks"
+                packs.mkdir(parents=True)
+                errors = TOOL["check"](home, server=server, require_defaults=True)
+                self.assertIn("Missing " + TOOL["SMALL_STRUCTURES"], errors)
+                self.assertEqual(sum(e.startswith("Missing default client extra") for e in errors),
+                                 0 if server else 3)
 
     def test_small_structures_auto_detection_and_explicit_requirement(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -191,6 +243,7 @@ class InstalledOutlandsTests(unittest.TestCase):
             }):
                 check = lambda **kw: TOOL["check"](home, native_jei=True, **kw)
                 self.assertEqual(check(), ["test world ZIPs omitted"])
+                self.assertEqual(check(require_defaults=True), ["test world ZIPs omitted"])
                 self.assertEqual(check(small_structures=True), ["test world ZIPs omitted"])
                 flags.write_text(plain + extra_flags + "mod.fps_overlay:false\n")
                 self.assertIn("Expected exactly one enabled client extra setting fps_overlay", check())

@@ -2,7 +2,7 @@
 
 [Install Outlands](setup.md) · [Per-mod results](outlands-checks.md) · [Known issues](limitations.md)
 
-The stock recipe list can disappear when Horizon stops a slow WASM hook. Try restarting the game. The built-in recipe book stays available. If the problem returns, you can use the native Workshop viewer in the same eight-ZIP Outlands profile.
+The stock recipe list can disappear when Horizon stops a slow WASM hook. Try restarting the game. The built-in recipe book stays available. If the problem returns, you can use the native Workshop viewer in the same eight- or nine-ZIP Outlands profile.
 
 ## Switch on Windows
 

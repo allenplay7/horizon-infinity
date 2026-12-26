@@ -82,6 +82,23 @@ def seed_outlands_hud(profile):
             if type(value) is not int or not low <= value <= high:
                 raise ValueError("Invalid offset for " + mod)
             seed_missing(profile / "horizon-mods" / ".horizon-mod-data" / mod / key, str(value))
+    data = profile / "horizon-mods" / ".horizon-mod-data"
+    if "mod.inventory_hud_next:true" in enabled and "mod.chunkmap:true" in enabled:
+        potions = hud["inventory_hud_next"]["potions_enabled"]
+        if type(potions) is not bool:
+            raise ValueError("Invalid potion panel toggle")
+        seed_missing(data / "inventory_hud_next/potions_enabled", json.dumps(potions))
+    if "mod.totemcounter:true" in enabled:
+        # With either coordinate absent the mod uses its own centered position.
+        # Leave a player's partial configuration as-is.
+        folder = data / "totemcounter"
+        if not any((folder / k).exists() for k in ("x", "y")):
+            coords = hud["totemcounter"]
+            for key, limit in (("x", 4096), ("y", 2160)):
+                if type(coords[key]) is not int or not 0 <= coords[key] <= limit:
+                    raise ValueError("Invalid TotemCounter coordinate")
+            for key in ("x", "y"):
+                seed_missing(folder / key, str(coords[key]))
 
 
 def seed_outlands(profile):

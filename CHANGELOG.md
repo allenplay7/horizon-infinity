@@ -1,5 +1,8 @@
 # Unreleased
 
+- Fresh Outlands installs now include nine world ZIPs and three client extras. [Choose a lighter setup](docs/setup.md#add-the-tested-extras) or check the full install with `--defaults`. Existing worlds stay on their original selection.
+- [Two-player tests](docs/outlands-multiplayer.md) covered shared storage, combat and claim ownership. Adjusted fresh HUD settings to keep the totem count, active effects and tooltip clear of other controls.
+
 - [Checked 13 locations, twelve loot containers and two working End portals](docs/world-checks.md). Added [Chunk Map recovery](docs/map-recovery.md) for a disconnect after extensive exploration.
 
 - [Install all nine Outlands world ZIPs and three client extras together](docs/setup.md#add-the-tested-extras). Verified both camps, the Warship and Nether Trials on a local server.

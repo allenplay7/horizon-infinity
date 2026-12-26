@@ -71,6 +71,16 @@ The public download pins 62 registry packages for Minecraft 26.4.1. A dedicated 
 | [YUNG's Better Witch Huts](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterwitchhuts.toml>) | 0.2.0 | Shared |
 | [Zoom](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/zoom.toml>) | 3.0.5 | Client |
 
+## Included by the Outlands installer
+
+The [default setup](../setup.md) adds [nine world ZIPs and a local registration companion](../outlands-checks.md#default-world-packs) on both sides. It also installs these three [client extras](../client-extras.md). The original registry-only `.hpack` omits these additions.
+
+| Client extra | Version |
+| --- | --- |
+| [FPS Overlay](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/fps_overlay.toml>) | 3.0.4 |
+| [Particle Rain](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/particlerain.toml>) | 0.1.0 |
+| [Smooth Swapping](<https://github.com/horizon-rust/horizon-mods/blob/main/mods/smooth_swapping.toml>) | 1.0.0 |
+
 ## Native preview
 
 [Optional Windows setup](../native-setup.md) · [Machine and loot tests](../results.md)

@@ -117,23 +117,90 @@ class ATMStructureTests(unittest.TestCase):
                     cli.assert_not_called()
                     self.assertFalse(destination.exists())
 
-    def test_client_and_server_forward_all_four_world_choices(self):
+    def test_full_outlands_defaults_and_opt_outs_reach_both_installers(self):
+        scenarios = (
+            ("default", (), True, True),
+            ("bare", ("--bare",), False, False),
+            ("six", ("--world-packs",), False, False),
+            ("manual", ("--atm-structures", "user.jar"), True, True),
+            ("manual-legacy", ("--world-packs", "--atm-structures", "user.jar"), True, True),
+            ("no-small", ("--no-small-structures",), False, True),
+            ("manual-no-small", ("--atm-structures", "user.jar", "--no-small-structures"), False, True),
+            ("positive-small", ("--small-structures",), True, True),
+        )
         for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
-            for mode in ("default", "bare", "six", "manual", "manual-legacy", "nine"):
+            for mode, switches, small, extras in scenarios:
                 with self.subTest(entry=entry, mode=mode), tempfile.TemporaryDirectory() as temporary:
-                    self.check_forwarding(Path(temporary), module, entry, mode)
+                    self.check_forwarding(Path(temporary), module, entry, switches, small, extras and module is CLIENT)
 
-    def test_extras_require_full_client_outlands(self):
-        for switches in ([], ["--outlands", "--bare"], ["--outlands", "--world-packs"]):
-            with self.subTest(switches=switches), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
-                CLIENT["parse_args"](["launcher", *switches, "--client-extras"])
-        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
-            SERVER["parse_args"](["server", "--outlands", "--client-extras"])
-        for mode in ("default", "nine", "manual-legacy"):
-            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temporary:
-                self.check_forwarding(Path(temporary), CLIENT, "install", mode, client_extras=True)
+    def test_client_extras_opt_out_is_independent(self):
+        scenarios = (
+            (("--no-client-extras",), True, False),
+            (("--no-small-structures", "--no-client-extras"), False, False),
+            (("--small-structures", "--client-extras"), True, True),
+            (("--no-small-structures", "--client-extras"), False, True),
+            (("--world-packs", "--atm-structures", "user.jar", "--no-client-extras"), True, False),
+        )
+        for switches, small, extras in scenarios:
+            with self.subTest(switches=switches), tempfile.TemporaryDirectory() as temporary:
+                self.check_forwarding(Path(temporary), CLIENT, "install", switches, small, extras)
 
-    def check_forwarding(self, root, module, entry, mode, client_extras=False):
+    def test_optional_flags_require_full_outlands_and_extras_are_client_only(self):
+        for module in (CLIENT, SERVER):
+            options = ["--small-structures", "--no-small-structures"]
+            if module is CLIENT:
+                options.extend(("--client-extras", "--no-client-extras"))
+            for mode in ((), ("--expanded",), ("--frontier",), ("--outlands", "--bare"),
+                         ("--outlands", "--world-packs")):
+                with self.subTest(module=module["__file__"], mode=mode):
+                    args = module["parse_args"](["destination", *mode])
+                    self.assertFalse(args.small_structures)
+                    if module is CLIENT:
+                        self.assertFalse(args.client_extras)
+                    for flag in options:
+                        with self.subTest(flag=flag), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                            module["parse_args"](["destination", *mode, flag])
+        for option in ("--client-extras", "--no-client-extras"):
+            with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                SERVER["parse_args"](["destination", "--outlands", option])
+
+    def test_extras_pin_failure_prevents_launcher_access(self):
+        world = Mock(return_value=(b"warship", b"nether"))
+        pins = {"fps_overlay": {}}
+        verify = Mock(side_effect=ValueError("client extra pin mismatch"))
+        cli = Mock()
+        modules = {
+            "outlands-world.py": {"preflight": world},
+            "stage-client-extras.py": {"read_lock": lambda: pins, "verify_additions": verify},
+        }
+        with patch.dict(CLIENT["install"].__globals__, {
+            "runpy": SimpleNamespace(run_path=lambda path: modules[Path(path).name]),
+            "instance_cli": cli,
+        }):
+            with self.assertRaisesRegex(ValueError, "client extra pin mismatch"):
+                CLIENT["install"](CLIENT["parse_args"](["launcher", "--outlands"]))
+        cli.assert_not_called()
+
+    def test_existing_outlands_instance_keeps_same_name_and_never_creates(self):
+        instance = {
+            "name": "Horizon Infinity Experimental 4", "selected": True,
+            "id": "old", "home": "existing-profile",
+        }
+        cli = Mock(return_value=[instance])
+        worker = Mock()
+        modules = {
+            "outlands-world.py": {"preflight": worker},
+            "stage-client-extras.py": {"read_lock": Mock(return_value={}), "verify_additions": Mock()},
+        }
+        with patch.dict(CLIENT["install"].__globals__, {
+            "runpy": SimpleNamespace(run_path=lambda path: modules[Path(path).name]),
+            "instance_cli": cli,
+        }):
+            with self.assertRaisesRegex(ValueError, "Instance already exists"):
+                CLIENT["install"](CLIENT["parse_args"](["launcher", "--outlands"]))
+        cli.assert_called_once_with("launcher", "list")
+
+    def check_forwarding(self, root, module, entry, switches, small_structures, client_extras):
         cache = root / "cache"
         cache.mkdir()
         archive = cache / "example.hmod"
@@ -154,7 +221,10 @@ class ATMStructureTests(unittest.TestCase):
         build = Mock(return_value=pins)
         prepare = Mock()
         payloads = (b"warship", b"nether")
-        verify = Mock(return_value=None if mode == "six" else payloads)
+        bare = "--bare" in switches
+        jar = Path("user.jar") if "--atm-structures" in switches else None
+        full = "--world-packs" not in switches or jar is not None
+        verify = Mock(return_value=payloads if full else None)
         extras_pins = {"fps_overlay": {}, "smooth_swapping": {}, "particlerain": {}}
         extras_verify = Mock()
         extras_stage = Mock(return_value=list(extras_pins))
@@ -171,35 +241,21 @@ class ATMStructureTests(unittest.TestCase):
         cli = Mock(side_effect=[[old], None, [old, new], None, [old, new]])
         env = {"INFINITY_CACHE": str(cache)}
         globals_patch = {"runpy": SimpleNamespace(run_path=lambda path: workers[Path(path).name])}
-        command = ["launcher" if module is CLIENT else str(output), "--outlands"]
-        jar = root / "user.jar" if mode.startswith("manual") else None
-        if mode == "bare":
-            command.append("--bare")
-        if mode == "nine":
-            command.append("--small-structures")
-        if mode in ("six", "manual-legacy"):
-            command.append("--world-packs")
-        if client_extras:
-            command.append("--client-extras")
-        if jar is not None:
-            command.extend(["--atm-structures", str(jar)])
+        command = ["launcher" if module is CLIENT else str(output), "--outlands", *switches]
         if module is CLIENT:
             globals_patch.update(root=root, instance_cli=cli)
         with patch.dict(module[entry].__globals__, globals_patch), patch.dict("os.environ", env):
             module[entry](module["parse_args"](command))
         options = {"server": True} if module is SERVER else {}
-        if mode == "bare":
+        if bare:
             verify.assert_not_called()
             prepare.assert_not_called()
         else:
-            if mode == "nine":
-                options["small_structures"] = True
-            verify.assert_called_once_with(cache, jar=jar, include_structures=mode != "six", **{
-                "small_structures": True
-            } if mode == "nine" else {})
-            if mode != "six":
+            small = {"small_structures": True} if small_structures else {}
+            verify.assert_called_once_with(cache, jar=jar, include_structures=full, **small)
+            if full:
                 options["atm_structures"] = payloads
-            prepare.assert_called_once_with(output, cache, **options)
+            prepare.assert_called_once_with(output, cache, **options, **small)
         if client_extras:
             extras_verify.assert_called_once_with(cache, extras_pins)
             extras_stage.assert_called_once_with(output, cache=cache)

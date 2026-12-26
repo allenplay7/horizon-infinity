@@ -95,7 +95,7 @@ def tracked_extras(profile, server, pins):
     return {key: pins[key] for key in receipt["mods"]}
 
 
-def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False, small_structures=False):
+def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False, small_structures=False, *, require_defaults=False):
     if not world or world in (".", "..") or any(c in world for c in "/\\:"):
         raise ValueError("Supply a world folder name only")
     pins = expected(server)
@@ -109,10 +109,13 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
     archives.update({pin["file"]: pin["sha256"] for pin in extras.values()})
     packs = (profile if server else profile / "saves") / world / "datapacks"
     wanted = world_pins()
-    if small_structures or has_small_structures(profile, server, world):
+    if require_defaults or small_structures or has_small_structures(profile, server, world):
         pin = read("pack/supplements.json")["packs"]["small-structures"]
         wanted[SMALL_STRUCTURES] = pin["sha256"]
     errors = audit_files(packs, wanted, ".zip")
+    if require_defaults and not server:
+        for name in sorted(extras_pins.keys() - extras.keys()):
+            errors.append(f"Missing default client extra {name}")
     companion = COMPANION + ".hmod"
     if not errors:
         worker = runpy.run_path(str(ROOT / "tools/world-registrations.py"))
@@ -146,9 +149,11 @@ def main():
     parser.add_argument("--world", default="InfinityOutlandsPlus")
     parser.add_argument("--native-jei", action="store_true", help="Expect the reversible native viewer layout")
     parser.add_argument("--small-structures", action="store_true", help="Require the complete nine-ZIP layout")
+    parser.add_argument("--defaults", action="store_true", help="Require nine world ZIPs and all three extras on clients")
     args = parser.parse_args()
     try:
-        errors = check(args.profile, args.server, args.world, args.native_jei, args.small_structures)
+        errors = check(args.profile, args.server, args.world, args.native_jei, args.small_structures,
+                       require_defaults=args.defaults)
     except (OSError, ValueError) as exc:
         parser.exit(2, str(exc) + "\n")
     if errors:

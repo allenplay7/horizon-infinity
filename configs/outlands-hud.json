@@ -3,15 +3,20 @@
     "minimap_position": "top_left"
   },
   "inventory_hud_next": {
-    "inv_offset_y": -76
+    "inv_offset_y": -76,
+    "potions_enabled": false
   },
   "gearbox_waila": {
-    "offset_y": 23
+    "offset_y": 36
   },
   "betterpingdisplay": {
     "textFormatString": "%d"
   },
   "blockmeter": {
     "toggle": "key.keyboard.j"
+  },
+  "totemcounter": {
+    "x": 99,
+    "y": 6
   }
 }

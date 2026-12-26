@@ -1153,7 +1153,7 @@
           {
             "directory": "horizon-mods/.horizon-mod-data/gearbox_waila",
             "overrides": {
-              "offset_y": 23
+              "offset_y": 36
             },
             "policy": "seed-if-missing",
             "profile": "outlands",
@@ -1464,7 +1464,8 @@
           {
             "directory": "horizon-mods/.horizon-mod-data/inventory_hud_next",
             "overrides": {
-              "inv_offset_y": -76
+              "inv_offset_y": -76,
+              "potions_enabled": false
             },
             "policy": "seed-if-missing",
             "profile": "outlands",
@@ -2849,7 +2850,18 @@
             "scope": "client"
           }
         ],
-        "seeds": [],
+        "seeds": [
+          {
+            "directory": "horizon-mods/.horizon-mod-data/totemcounter",
+            "overrides": {
+              "x": 99,
+              "y": 6
+            },
+            "policy": "seed-if-missing",
+            "profile": "outlands",
+            "source": "configs/outlands-hud.json"
+          }
+        ],
         "status": "reader-recorded"
       }
     },
