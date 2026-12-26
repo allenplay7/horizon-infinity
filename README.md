@@ -18,6 +18,7 @@ The [ATM10 8.8 inventory](docs/ports/available.md) covers 498 projects. We found
 
 | Guide | What you’ll find |
 | --- | --- |
+| [What’s installed](docs/ports/included.md) | All 20 public mods, server requirements and optional additions |
 | [Available ports and alternatives](docs/ports/available.md) | Candidate downloads, versions and gameplay evidence |
 | [Mods still to port](docs/ports/missing.md) | Unmatched ATM10 projects, withdrawals and Java-only dependencies |
 | [How we choose ports](docs/port-choices.md) | Competing implementations and build requirements |

@@ -202,6 +202,32 @@ def make_lists(groups, original, registry, base, native):
     return {"available.md": "\n".join(available), "missing.md": "\n".join(missing)}, counts
 
 
+def pack_contents(registry, base, native):
+    sides = load("database/dependencies.json") | load("pack/expansion.lock.json")["mods"]
+    lines = ["# What’s installed", "",
+             "[Install on Windows](../setup.md) · [All ATM10 matches](available.md) · [Missing ports](missing.md)", "",
+             "## Experimental 2", "",
+             f"The public download pins {len(base)} registry packages. Single-player uses all of them. "
+             "A dedicated server uses the shared and server rows. AutoPickup is optional for guests.", "",
+             "| Package | Version | Where it runs |", "| --- | --- | --- |"]
+    for key, pin in sorted(base.items(), key=lambda pair: registry[pair[0]]["name"].lower()):
+        name = registry[key]["name"]
+        side = {"both":"Shared", "client":"Client", "server":"Server"}[sides[key]["side"]]
+        lines.append(f"| {link(name, 'https://github.com/horizon-rust/horizon-mods/blob/main/mods/'+key+'.toml')} | {pin['version']} | {side} |")
+    for trial, title in [(False,"Native preview"), (True,"Additional native trials")]:
+        lines.extend(["",f"## {title}", ""])
+        lines.append("[Build and test these seven together](../trial-build.md) · [Multiplayer results](../trial-results.md)"
+                     if trial else "[Optional Windows setup](../native-setup.md) · [Machine and loot tests](../results.md)")
+        lines.extend(["", "| Port | Version |", "| --- | --- |"])
+        for key,pin in sorted(native.items()):
+            if (pin.get("kind")=="native") == trial:
+                lines.append(f"| {link(key, pin['release'])} | {pin['version']} |")
+    lines.extend(["","## Original content", "",
+                  "The optional native preview also loads six data packages. [Quest guide](../../progression/README.md) · [Exact hashes](../../pack/content.lock.json)", ""])
+    lines.extend(f"- {pin['file']}" for pin in load("pack/content.lock.json").values())
+    return chr(10).join(lines) + chr(10)
+
+
 def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("--check", action="store_true", help="Fail if either checked-in list is stale")
@@ -227,6 +253,7 @@ def main():
         groups[categorized(row)].append({**row, "url": original_projects[row["projectID"]]["url"]})
 
     rendered, counts = make_lists(groups, original, registry, base, native)
+    rendered["included.md"] = pack_contents(registry, base, native)
     if not options.check:
         DESTINATION.mkdir(parents=True, exist_ok=True)
     readme = ROOT / 'README.md'
