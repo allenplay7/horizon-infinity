@@ -28074,6 +28074,15 @@
         "api": "native-1/4d72ee15124290ff73153c4e6ae696e730b69484/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-26",
+        "sha256": "3b49f4f3b14f93ab6c139bc1fae2460bb5990caf26a32642c7164cf317b321c1",
+        "size": 37538,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/seedheart-0.1.3/seedheart-0.1.3.hmod",
+        "version": "0.1.3"
+      },
+      {
+        "api": "native-1/4d72ee15124290ff73153c4e6ae696e730b69484/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
         "sha256": "eb1b6f53b1d6a55ad960553f97bc93412c4c3cb1599c6c901e17b103385c9744",
         "size": 36893,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/seedheart-0.1.2/seedheart-0.1.2.hmod",

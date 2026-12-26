@@ -106,6 +106,405 @@
     "https://gitlab.com/distant-horizons-team/distant-horizons-server-plugin",
     "https://gitlab.com/feryaq/horizon-config-library"
   ],
+  "pins": {
+    "ae2_horizon": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952",
+        "source": "https://github.com/gtlux34/ae2-horizon/tree/37933a7d145de5d464c0a3faa3133ac8376ce2eb",
+        "source_status": "checked",
+        "version": "0.8.7-preview.12.1"
+      }
+    ],
+    "appleskin_plus": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "cd1d5bc41d320e9494b0274a0fdfdf5e24d76985eafa7d42527ebabc08d1ba67",
+        "source": "https://github.com/Xileon-exe/appleskin_horizon",
+        "source_status": "checked",
+        "version": "2.0.1"
+      }
+    ],
+    "autopickup": [
+      {
+        "profiles": [
+          "expanded"
+        ],
+        "registry_status": "current",
+        "sha256": "05df5ef81c3aff19d1bd02b67e24c666417906d922cf041edd501c3be963f872",
+        "source": "https://github.com/Lukarbonite/AutoPickup/tree/multi-version/horizon",
+        "source_status": "checked",
+        "version": "1.4.21"
+      }
+    ],
+    "betterpingdisplay": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "b3a0ee52c8eb5c8139517462a60416716757aedd0b7215fb7664dac7ff179d00",
+        "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon",
+        "source_status": "checked",
+        "version": "1.0.2"
+      }
+    ],
+    "betterstrongholds": [
+      {
+        "profiles": [
+          "expanded"
+        ],
+        "registry_status": "current",
+        "sha256": "4de527d4dfa7a8f4adc6d5c6389b05c3825d3a25fc3af8ae2adc53e7a4880ffb",
+        "source": "https://github.com/AdLf0208/betterstrongholds",
+        "source_status": "checked",
+        "version": "0.2.6"
+      }
+    ],
+    "boatiview": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "47c455d7c603f4fb7d2caede82e34dbe63ee2499f7f1eff52286cb41c0ecbb8b",
+        "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon",
+        "source_status": "checked",
+        "version": "1.0.3"
+      }
+    ],
+    "chunkmap": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "6742347f25ee2a6e34dfbfc1f8c9b1054f675a56ebc1a969ffad61fd52f4b4f0",
+        "source": "https://github.com/GearBox-MC/chunkmap",
+        "source_status": "checked",
+        "version": "0.3.0"
+      }
+    ],
+    "easymagic": [
+      {
+        "profiles": [
+          "next-trials"
+        ],
+        "registry_status": "current",
+        "sha256": "34c164fde6abfc593ea03f97cf4ee340e80473c3b17ac83459e140298402be28",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/easymagic",
+        "source_status": "checked",
+        "version": "0.4.3"
+      }
+    ],
+    "ench_desc": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "8d294d8e1c406b671f70a00ca69f44357fa4b93eb1a95180e3befc077f08dc05",
+        "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon",
+        "source_status": "checked",
+        "version": "1.0.5"
+      }
+    ],
+    "gearbox_veinminer": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "6619fa7613007da607122558f39213d3beafcf6e03a75167bbdbb5bba925c132",
+        "source": "https://github.com/GearBox-MC/veinminer",
+        "source_status": "checked",
+        "version": "0.1.3"
+      }
+    ],
+    "gearbox_waila": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "ad998b0afea03431dbd790be7f36f410114f1e8811b587e3cd27ab7afc790c17",
+        "source": "https://github.com/GearBox-MC/waila",
+        "source_status": "checked",
+        "version": "0.1.2"
+      }
+    ],
+    "grindenchantments": [
+      {
+        "profiles": [
+          "next-trials"
+        ],
+        "registry_status": "current",
+        "sha256": "19f0c069883c8aa5c5f1c063e99a8d80f0d47e571fc095f3f3733f3cc3119fd5",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/grindenchantments",
+        "source_status": "checked",
+        "version": "0.4.2"
+      }
+    ],
+    "infinity_nexus_core": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "2f775284a3f2f28e41c67b5f29972a7813386c29b02d724d2b549f93cbd464ce",
+        "source": "https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_core",
+        "source_status": "checked",
+        "version": "1.0.1"
+      }
+    ],
+    "infinity_nexus_miner": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "59d334a91c88655aedc973a0ba64e68c81529b0e491d291437107435593feac4",
+        "source": "https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_miner",
+        "source_status": "checked",
+        "version": "1.0.2"
+      }
+    ],
+    "inventory_hud_next": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "95298252aa63fb76dbae4b7b31e692d2bb1533125756651eaab399468d5a52a2",
+        "source": "https://github.com/Reizyk/inventory-hud-next",
+        "source_status": "checked",
+        "version": "1.0.0"
+      }
+    ],
+    "ironfurnaces_foundry": [
+      {
+        "profiles": [
+          "native"
+        ],
+        "registry_status": "upstream_native",
+        "sha256": "a8d485fece603b6dd84ad7178635334fc93a521b1b4dd1b55ac002f2ff57ba62",
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17",
+        "source_status": "checked",
+        "version": "0.3.5-dev.17"
+      }
+    ],
+    "jei_horizon": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "588612bdddc31559874a7185d1e8307321382437adbe104dd18fa4c557dd306b",
+        "source": "https://github.com/redere1234/jei-horizon",
+        "source_status": "checked",
+        "version": "0.5.0"
+      }
+    ],
+    "lootr": [
+      {
+        "profiles": [
+          "native"
+        ],
+        "registry_status": "upstream_native",
+        "sha256": "24b4569b21e3e5311b7054c696fec01d8d601fd6e69f7d1b08f58e38b43a8136",
+        "source": "https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.7%2Bhz.0342a42",
+        "source_status": "checked",
+        "version": "0.4.7+hz.0342a42"
+      }
+    ],
+    "mekanism": [
+      {
+        "profiles": [
+          "native"
+        ],
+        "registry_status": "upstream_native",
+        "sha256": "61b14432d0fd1404c7e06e6d58e7b75afcac0605a7940b128a493bc596109385",
+        "source": "https://github.com/allenplay7/horizon-infinity/releases/tag/native-input-0342a42",
+        "source_status": "checked",
+        "version": "0.4.0+hz.0342a42"
+      }
+    ],
+    "mostructures": [
+      {
+        "profiles": [
+          "field"
+        ],
+        "registry_status": "current",
+        "sha256": "dfb5e10ae2d7e54a149e733f2c285b5514d0a2689f5e9a31679f032971a12e1a",
+        "source": "https://github.com/AdLf0208/mostructures",
+        "source_status": "checked",
+        "version": "0.1.1"
+      }
+    ],
+    "occultism_horizon": [
+      {
+        "profiles": [
+          "next-trials"
+        ],
+        "registry_status": "upstream_native",
+        "sha256": "9580efd43fee20be96be400ad2077acc6c00819d6e43015bbcad0c57a0ff1029",
+        "source": "https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.14.0-alpha.1",
+        "source_status": "checked",
+        "version": "0.14.0-alpha.1"
+      }
+    ],
+    "papillon_combat": [
+      {
+        "profiles": [
+          "expanded"
+        ],
+        "registry_status": "registry_drift",
+        "sha256": "582fdfe4b73ea61a50c2bedcecfc2af96b0ae8e81d9fa9e8790d043f69d96f69",
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_combat",
+        "source_status": "checked",
+        "version": "1.0.0"
+      }
+    ],
+    "papillon_compass": [
+      {
+        "profiles": [
+          "expanded",
+          "next-trials"
+        ],
+        "registry_status": "current",
+        "sha256": "3ee53bcd73ee318f55e8d0db6fc9a1a3143923752db096d4252442d04bf59530",
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_compass",
+        "source_status": "checked",
+        "version": "1.0.0"
+      }
+    ],
+    "refined_storage_horizon": [
+      {
+        "profiles": [
+          "expanded"
+        ],
+        "registry_status": "current",
+        "sha256": "c9c813cb985800a0c646ff717458e7e3066d55a867ef338c2f1e26bc862edfcd",
+        "source": "https://github.com/redere1234/refined-storage-horizon",
+        "source_status": "checked",
+        "version": "2.1.9"
+      }
+    ],
+    "right_click_crops": [
+      {
+        "profiles": [
+          "field"
+        ],
+        "registry_status": "current",
+        "sha256": "e6b741f6d45f0d498eaf8fddbef5a517955befbedacca0093a4a5b3e64d8b1a1",
+        "source": "https://github.com/AyanoKaito/horizon-right-click-crops",
+        "source_status": "checked",
+        "version": "2.0.1"
+      }
+    ],
+    "shulkerboxtooltip_hzn": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "380bf7ebcfbc21f890716529484c20a47a0717d640927d888dfe8a592a04a9dc",
+        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon",
+        "source_status": "checked",
+        "version": "1.0.3"
+      }
+    ],
+    "snaplook": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "5b73a2f92247fb190b7df1894bf4a80b732a032c3ee0409fa80ffbc511cab387",
+        "source": "https://github.com/Kartvya69/SnapLook/tree/v0.1.1",
+        "source_status": "checked",
+        "version": "0.1.1"
+      }
+    ],
+    "things": [
+      {
+        "profiles": [
+          "next-trials"
+        ],
+        "registry_status": "current",
+        "sha256": "ddb6bcb4fc93b23b328d68b8ad9448e752d67786bf75b3d2a480c80312701f8a",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/things",
+        "source_status": "checked",
+        "version": "0.4.3"
+      }
+    ],
+    "totemcounter": [
+      {
+        "profiles": [
+          "registry"
+        ],
+        "registry_status": "current",
+        "sha256": "81740634ec66e5a4973ada307d573ad3bd4abd22e2cc20841b93451a5f3258a2",
+        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon",
+        "source_status": "checked",
+        "version": "1.1.8"
+      }
+    ],
+    "trinketlantern": [
+      {
+        "profiles": [
+          "field"
+        ],
+        "registry_status": "current",
+        "sha256": "70300534395e401c231135e5cb52defed042ae619cb7cf3586d5b257b4528390",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/trinketlantern",
+        "source_status": "checked",
+        "version": "1.0.1-horizon.3"
+      }
+    ],
+    "trinkets": [
+      {
+        "profiles": [
+          "next-trials"
+        ],
+        "registry_status": "current",
+        "sha256": "4370de9b00d277011568a7e4fc1a28fee40a286a83655f2af0bc0dd4c9fcc0b2",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/trinkets",
+        "source_status": "checked",
+        "version": "0.4.4"
+      }
+    ],
+    "universalbonemeal": [
+      {
+        "profiles": [
+          "next-trials"
+        ],
+        "registry_status": "current",
+        "sha256": "8c7ec23745e56fad4256ed57ac641da12c4038a02da02e37ba334d86003dd41b",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/universalbonemeal",
+        "source_status": "checked",
+        "version": "0.4.2"
+      }
+    ],
+    "yungsbridges": [
+      {
+        "profiles": [
+          "next-trials"
+        ],
+        "registry_status": "current",
+        "sha256": "afd0948c51c5afeda7c4cfb061a1fa912df5b9e2fdd72c96fc8661ca3e1ae4f2",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/yungsbridges",
+        "source_status": "checked",
+        "version": "0.4.2"
+      }
+    ]
+  },
   "releases": {
     "ae2_horizon": [
       {
@@ -161,6 +560,33 @@
         "tag": "v1.1.1"
       }
     ],
+    "autopickup": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Lukarbonite/AutoPickup/releases/tag/1.4.21",
+        "tag": "1.4.21"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Lukarbonite/AutoPickup/releases/tag/1.4.20",
+        "tag": "1.4.20"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Lukarbonite/AutoPickup/releases/tag/1.4.19",
+        "tag": "1.4.19"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Lukarbonite/AutoPickup/releases/tag/1.4.18",
+        "tag": "1.4.18"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Lukarbonite/AutoPickup/releases/tag/1.4.17",
+        "tag": "1.4.17"
+      }
+    ],
     "betterpingdisplay": [
       {
         "prerelease": false,
@@ -181,6 +607,33 @@
         "prerelease": false,
         "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon/releases/tag/v0.1.3",
         "tag": "v0.1.3"
+      }
+    ],
+    "betterstrongholds": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/betterstrongholds/releases/tag/betterstrongholds-0.2.6",
+        "tag": "betterstrongholds-0.2.6"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/betterstrongholds/releases/tag/betterstrongholds-0.2.5",
+        "tag": "betterstrongholds-0.2.5"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/betterstrongholds/releases/tag/betterstrongholds-0.2.4",
+        "tag": "betterstrongholds-0.2.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/betterstrongholds/releases/tag/betterstrongholds-0.2.3",
+        "tag": "betterstrongholds-0.2.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/betterstrongholds/releases/tag/betterstrongholds-0.2.0",
+        "tag": "betterstrongholds-0.2.0"
       }
     ],
     "boatiview": [
@@ -230,6 +683,33 @@
         "prerelease": false,
         "source": "https://github.com/GearBox-MC/chunkmap/releases/tag/v0.1.0",
         "tag": "v0.1.0"
+      }
+    ],
+    "easymagic": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
       }
     ],
     "ench_desc": [
@@ -296,6 +776,33 @@
         "prerelease": false,
         "source": "https://github.com/GearBox-MC/waila/releases/tag/v0.1.0",
         "tag": "v0.1.0"
+      }
+    ],
+    "grindenchantments": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
       }
     ],
     "infinity_nexus_core": [
@@ -440,31 +947,158 @@
         "tag": "v0.4.4"
       }
     ],
-    "mekanism_horizon": [
+    "mekanism": [
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.2",
+        "tag": "v0.1.0-experimental.2"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.1",
+        "tag": "v0.1.0-experimental.1"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/horizon-infinity/releases/tag/native-input-0342a42",
+        "tag": "native-input-0342a42"
+      }
+    ],
+    "mostructures": [
       {
         "prerelease": false,
-        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/build-20261226-dde7d74",
-        "tag": "build-20261226-dde7d74"
+        "source": "https://github.com/AdLf0208/mostructures/releases/tag/mostructures-0.1.1",
+        "tag": "mostructures-0.1.1"
+      }
+    ],
+    "occultism_horizon": [
+      {
+        "prerelease": true,
+        "source": "https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.14.0-alpha.1",
+        "tag": "v0.14.0-alpha.1"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.13.1-alpha.1",
+        "tag": "v0.13.1-alpha.1"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.13.0-alpha.1",
+        "tag": "v0.13.0-alpha.1"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.12.2-alpha.1",
+        "tag": "v0.12.2-alpha.1"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.12.1-alpha.1",
+        "tag": "v0.12.1-alpha.1"
+      }
+    ],
+    "papillon_combat": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_kill-1.1.0",
+        "tag": "papillon_kill-1.1.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/build-20261226-938903e",
-        "tag": "build-20261226-938903e"
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_combat-1.1.0",
+        "tag": "papillon_combat-1.1.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/v0.6.0",
-        "tag": "v0.6.0"
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/1.0.7",
+        "tag": "1.0.7"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/showcase-world-v3",
-        "tag": "showcase-world-v3"
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_kill-1.0.0",
+        "tag": "papillon_kill-1.0.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/thomasxd24/horizon-mekanism/releases/tag/build-20261225-f405920",
-        "tag": "build-20261225-f405920"
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_compass-1.0.0",
+        "tag": "papillon_compass-1.0.0"
+      }
+    ],
+    "papillon_compass": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_kill-1.1.0",
+        "tag": "papillon_kill-1.1.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_combat-1.1.0",
+        "tag": "papillon_combat-1.1.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/1.0.7",
+        "tag": "1.0.7"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_kill-1.0.0",
+        "tag": "papillon_kill-1.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_compass-1.0.0",
+        "tag": "papillon_compass-1.0.0"
+      }
+    ],
+    "refined_storage_horizon": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.3.1",
+        "tag": "v2.3.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.3.0",
+        "tag": "v2.3.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.1.9",
+        "tag": "v2.1.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.1.8",
+        "tag": "v2.1.8"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.1.7",
+        "tag": "v2.1.7"
+      }
+    ],
+    "right_click_crops": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AyanoKaito/horizon-right-click-crops/releases/tag/v2.0.1",
+        "tag": "v2.0.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AyanoKaito/horizon-right-click-crops/releases/tag/v2.0.0",
+        "tag": "v2.0.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AyanoKaito/horizon-right-click-crops/releases/tag/v1.0.1",
+        "tag": "v1.0.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AyanoKaito/horizon-right-click-crops/releases/tag/v1.0.0",
+        "tag": "v1.0.0"
       }
     ],
     "shulkerboxtooltip_hzn": [
@@ -506,6 +1140,33 @@
         "tag": "v0.1.0"
       }
     ],
+    "things": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
     "totemcounter": [
       {
         "prerelease": false,
@@ -532,7 +1193,163 @@
         "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.4",
         "tag": "v1.1.4"
       }
+    ],
+    "trinketlantern": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
+    "trinkets": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
+    "universalbonemeal": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
+    "yungsbridges": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
     ]
   },
-  "updates": {}
+  "updates": {
+    "papillon_combat": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-26",
+      "sha256": "2c70afe7ffbf71e9b2c79a86a04cc667d68af717f4f24d44a656d04740f49239",
+      "size": 4212972,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_combat-1.1.0/papillon_combat-1.1.0.hmod",
+      "version": "1.1.0"
+    }
+  },
+  "upstream_native": {
+    "ironfurnaces_foundry": [
+      {
+        "newer_releases": [],
+        "pinned_digest_verified": true,
+        "pinned_tag": "foundry-v0.3.5-dev.17",
+        "status": "no_newer_release_seen",
+        "version": "0.3.5-dev.17"
+      }
+    ],
+    "lootr": [
+      {
+        "newer_releases": [],
+        "pinned_digest_verified": true,
+        "pinned_tag": "v0.4.7+hz.0342a42",
+        "status": "no_newer_release_seen",
+        "version": "0.4.7+hz.0342a42"
+      }
+    ],
+    "mekanism": [
+      {
+        "newer_releases": [],
+        "pinned_digest_verified": true,
+        "pinned_tag": "native-input-0342a42",
+        "status": "no_newer_release_seen",
+        "version": "0.4.0+hz.0342a42"
+      }
+    ],
+    "occultism_horizon": [
+      {
+        "newer_releases": [],
+        "pinned_digest_verified": true,
+        "pinned_tag": "v0.14.0-alpha.1",
+        "status": "no_newer_release_seen",
+        "version": "0.14.0-alpha.1"
+      }
+    ]
+  }
 }
