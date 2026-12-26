@@ -1,5 +1,7 @@
 # Unreleased
 
+- Verified [two ways to prevent friendly axe damage](docs/outlands-multiplayer.md#protect-teammates) and checked the settings after restarting the server.
+
 - Added [native JEI as a fresh install option](docs/outlands-viewer.md#fresh-install) and a [Windows check](docs/outlands-smoke.md) for startup and reopening with either viewer.
 
 - [Tested mining across all three dimensions](docs/outlands-mining.md), the three Vast Depths pickaxe recipes and a mixed ruby conversion. Added an offline Outlands ore survey.

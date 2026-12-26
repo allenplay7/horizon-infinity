@@ -6,7 +6,7 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 ## Outlands
 
-- [Two-player checks](outlands-multiplayer.md) confirmed that visitors could open chests and change blocks in a claimed chunk. A charged iron axe also hit a nearby guest for nine health points when aimed at a zombie. Play with a trusted group.
+- [Two-player checks](outlands-multiplayer.md) confirmed that visitors could open chests and change blocks in a claimed chunk. A charged iron axe also hit a nearby guest for nine health points when aimed at a zombie. Play with a trusted group. [Turning off PvP or team friendly fire](outlands-multiplayer.md#protect-teammates) prevented the axe damage.
 
 - Chunk Map covers the Papillon Compass distance label. Press **Ctrl+M** and close the map with **Esc** to see it. Repeat to restore the minimap.
 - [Chunk Map recovery](map-recovery.md) helped after extensive exploration caused a disconnect on reopen. A large pending map journal can coincide with a 100 ms timeout.

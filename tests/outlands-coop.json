@@ -1,0 +1,88 @@
+{
+  "setup": "Outlands with nine world ZIPs, three client extras, native JEI, Papillon Combat Animations 1.1.0, two non-operator loopback clients on 0342a42",
+  "method": "New iron axe, 2.5 s wait, one left click, 1.5 s before server health and item checks. Natural health regeneration disabled. Client crosshair identifies the target, health comes from the server.",
+  "positions_relative_to_attacker": {
+    "target": [
+      0,
+      0,
+      2.1
+    ],
+    "adjacent_guest": [
+      1.3,
+      0,
+      1.8
+    ]
+  },
+  "cases": [
+    {
+      "target": "zombie",
+      "pvp": true,
+      "same_team_friendly_fire_disabled": false,
+      "guest_before": 20.0,
+      "guest_after": 11.0,
+      "zombie_after": 11.144,
+      "durability_used": 4
+    },
+    {
+      "target": "zombie",
+      "pvp": true,
+      "same_team_friendly_fire_disabled": true,
+      "guest_before": 20.0,
+      "guest_after": 20.0,
+      "zombie_after": 11.144,
+      "durability_used": 2
+    },
+    {
+      "target": "zombie",
+      "pvp": false,
+      "same_team_friendly_fire_disabled": false,
+      "guest_before": 20.0,
+      "guest_after": 20.0,
+      "zombie_after": 11.144,
+      "durability_used": 2
+    },
+    {
+      "target": "zombie",
+      "pvp": true,
+      "same_team_friendly_fire_disabled": false,
+      "guest_before": 20.0,
+      "guest_after": 11.0,
+      "zombie_after": 11.144,
+      "durability_used": 4
+    },
+    {
+      "target": "guest",
+      "pvp": true,
+      "same_team_friendly_fire_disabled": true,
+      "guest_before": 20.0,
+      "guest_after": 20.0,
+      "zombie_after": null,
+      "durability_used": 0
+    },
+    {
+      "target": "guest",
+      "pvp": false,
+      "same_team_friendly_fire_disabled": false,
+      "guest_before": 20.0,
+      "guest_after": 20.0,
+      "zombie_after": null,
+      "durability_used": 0
+    },
+    {
+      "target": "guest",
+      "pvp": true,
+      "same_team_friendly_fire_disabled": false,
+      "guest_before": 20.0,
+      "guest_after": 11.0,
+      "zombie_after": null,
+      "durability_used": 2
+    }
+  ],
+  "after_server_restart": {
+    "pvp": false,
+    "team_size": 2,
+    "friendly_fire": false,
+    "method": "Read PvP and team membership. Reapplying friendlyFire false reported it was already disabled."
+  },
+  "cleanup": "Restored original PvP and regeneration rules and whitelist. Removed test team and platform. Stopped both clients and the server. Verified original server and client files."
+}

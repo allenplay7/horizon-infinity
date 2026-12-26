@@ -2,9 +2,43 @@
 
 [Install or host](setup.md) · [Per-mod results](outlands-checks.md) · [Raw measurements](../tests/outlands-pair.json)
 
-**Play with people you trust.** A map claim did not stop a visitor from taking items or changing blocks. An axe aimed at a zombie also hit a nearby player. Leave room around teammates in combat.
+**Play with people you trust.** A map claim did not stop a visitor from taking items or changing blocks. An axe aimed at a zombie also hit a nearby player. For co-op play, [disable player damage](#protect-teammates) or leave room around nearby players.
 
 Two non-operator guests joined the same disposable Windows server over loopback. This run used Minecraft 26.4.1, Horizon `0342a42`, all nine world ZIPs, the local registration companion and all three client extras. Both guests and the server used the [native JEI option](outlands-viewer.md). The [stock viewer](outlands.md#recipe-viewer) has a separate startup issue. The tests used commands and supplied items.
+
+## Protect teammates
+
+For a co-op world, run this as an operator in game. Omit the leading slash in the server console. Check the original value first. The second command disables PvP for everyone in this world.
+
+```text
+/gamerule minecraft:pvp
+/gamerule minecraft:pvp false
+```
+
+If the original value was true, restore it with `/gamerule minecraft:pvp true`. This leaves chest and building permissions unchanged.
+
+**For a single team** keep PvP on and disable friendly fire for that team. Here is an example for a fresh team on a private server where everyone online should join. Check `/team list` before using it. Joining a new team replaces a player's previous membership. Use a player's name in place of `@a` to add just that player. New arrivals need to join too.
+
+```text
+/team add Friends
+/team modify Friends friendlyFire false
+/team join Friends @a
+/team list Friends
+```
+
+Use `/team remove Friends` to remove the example team. Restore any previous memberships separately.
+
+### Seven axe swings
+
+On two non-operator guests, we tested a new iron axe for each swing. We reset both players to 20 health, disabled natural regeneration and checked health on the server. The crosshair pointed at a stationary zombie 2.1 blocks ahead. The other guest stood 1.3 blocks to the side and 1.8 blocks ahead. For direct hits, the guest took the zombie's place.
+
+| Rules | Guest after hitting the zombie | Zombie health | Axe wear | Guest after a direct hit |
+| --- | ---: | ---: | ---: | ---: |
+| PvP on, separate players | 11 | 11.144 | 4 | 11 |
+| PvP on, shared team with friendly fire off | 20 | 11.144 | 2 | 20 |
+| PvP off, no team | 20 | 11.144 | 2 | 20 |
+
+The unprotected side hit repeated after both protected cases. Protected direct hits used zero durability. The server remembered PvP off, both team members and friendly fire off after a restart. We then restored the original test settings. These checks cover iron axe attacks in this setup. Other weapons, projectiles, explosions and environmental damage need separate tests. [Seven server measurements](../tests/outlands-coop.json)
 
 ## What persisted
 

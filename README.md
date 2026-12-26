@@ -17,7 +17,7 @@ Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Launch the prepared 
 
 [Outlands mining guide](docs/outlands-mining.md) · [Start Mekanism in Survival](docs/survival-tech.md#workshop-survival) · [Quest log](https://allenplay7.github.io/horizon-infinity/quests.html) · [Host a server](docs/setup.md#host-a-server)
 
-**Hosting with friends?** [Two-player tests](docs/outlands-multiplayer.md) found that map claims leave chests and blocks accessible. Axe swings can hit nearby teammates.
+**Hosting with friends?** [Two-player tests](docs/outlands-multiplayer.md) found that map claims leave chests and blocks accessible. [Prevent friendly axe hits](docs/outlands-multiplayer.md#protect-teammates) with a world or team setting.
 
 ## Compatibility
 

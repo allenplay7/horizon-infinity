@@ -47,7 +47,7 @@ python tools/install.py --outlands --atm-structures "C:\Downloads\HellishTrials-
 
 ## Host a server
 
-**Use a trusted group.** Chunk Map claims leave containers and blocks accessible to other players. An axe swing can hit a teammate beside your target. [Two-player results](outlands-multiplayer.md)
+**Use a trusted group.** Chunk Map claims leave containers and blocks accessible to other players. An axe swing can hit someone beside your target. For co-op, [disable PvP or turn off friendly fire for a team](outlands-multiplayer.md#protect-teammates).
 
 Run this from the same checkout with a new directory on the cache drive. The `--share` flag reuses read-only archives through hard links. Omit it for a different drive.
 
