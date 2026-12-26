@@ -32,6 +32,7 @@ MODS = {
 }
 ROOT_ADVANCEMENT = MODS["base"][0] + ":root"
 VERSION = "0.1.0"
+BROWSER_ONLY_PROFILES = {"occultism"}
 
 
 def goals(chapters):
@@ -51,10 +52,13 @@ def load_catalog():
         if identifier in ids or not re.fullmatch(r"[a-z0-9_]+", identifier):
             raise ValueError(f"Invalid or duplicate quest ID {identifier}")
         ids.add(identifier)
-        if goal.get("pack", "base") not in MODS:
+        profile = goal.get("pack", "base")
+        if profile not in MODS and profile not in BROWSER_ONLY_PROFILES:
             raise ValueError(f"Unknown profile on {identifier}")
         items = goal.get("items", [])
         if items:
+            if profile in BROWSER_ONLY_PROFILES:
+                raise ValueError(f"Browser-only profile cannot award an advancement on {identifier}")
             if goal.get("gate") or not 1 <= goal.get("xp", 0) <= 50:
                 raise ValueError(f"Invalid reward or gate on {identifier}")
             if len(items) != len(set(items)) or not all(

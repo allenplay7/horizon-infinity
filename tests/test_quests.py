@@ -93,6 +93,17 @@ class QuestTests(unittest.TestCase):
         self.assertNotIn("items", frontier["shared_survey"])
         self.assertNotIn("xp", frontier["shared_survey"])
 
+    def test_occultism_is_opt_in_and_browser_only(self):
+        milestones = list(quests.goals(self.chapters))
+        magic = next(goal for goal in milestones if goal["id"] == "arcane_network")
+        self.assertEqual(len(milestones), 34)
+        self.assertEqual(magic["pack"], "occultism")
+        self.assertNotIn("occultism", quests.MODS)
+        self.assertNotIn("xp", magic)
+        self.assertNotIn("items", magic)
+        self.assertNotIn("gate", magic)
+        self.assertFalse(any(key.endswith(":arcane_network") for key in quests.build_advancements(self.chapters)))
+
     def test_addons_are_reproducible(self):
         with tempfile.TemporaryDirectory() as temp:
             first = quests.build_addons(self.chapters, Path(temp) / "first")

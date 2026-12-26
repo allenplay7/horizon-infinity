@@ -41,6 +41,7 @@ section h2{font-size:1.25rem;margin:0 .1rem}
 <legend>Optional installed content</legend>
 <label><input type="checkbox" data-pack="mechanical"> Mekanism preview</label>
 <label><input type="checkbox" data-pack="frontier"> Foundry and Lootr previews</label>
+<label><input type="checkbox" data-pack="occultism"> Occultism native trial</label>
 <label><input type="checkbox" data-pack="core"> Infinity Core prototype</label>
 </fieldset>
 <fieldset>
@@ -87,6 +88,7 @@ const packOptions = [...document.querySelectorAll("[data-pack]")];
 const packNames = {
   mechanical: "Mekanism preview",
   frontier: "Foundry and Lootr previews",
+  occultism: "Occultism native trial",
   core: "Infinity Core prototype",
 };
 const packs = new Set(storedList(previous.packs, new Set(Object.keys(packNames))));
@@ -134,6 +136,13 @@ function render() {
       const row = node("div", "", "goal");
       const heading = node("h3", goal.title);
       row.append(heading, node("p", goal.text));
+      if (isActive(goal) && goal.steps) {
+        const steps = node("ol");
+        steps.append(...goal.steps.map(step => node("li", step)));
+        const guide = node("details");
+        guide.append(node("summary", "Ritual steps"), steps);
+        row.append(guide);
+      }
       if (!isActive(goal)) {
         row.append(node("p", goal.gate || "Requires " + packNames[goal.pack] + ". Enable it above when installed.", "locked"));
       } else if (imported.has(goal.id)) {

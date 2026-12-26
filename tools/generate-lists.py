@@ -69,7 +69,7 @@ def candidate_link(mod_id, registry, base, native, *, alternative=False):
         annotations.append("base pin")
     elif mod_id in native:
         version = native[mod_id]
-        annotations.append("native preview")
+        annotations.append("native trial" if version.get("kind")=="native" else "native preview")
     else:
         versions = registry[mod_id]["versions"]
         version = next((item for item in versions if item.get("game") == GAME), versions[0])
@@ -211,6 +211,7 @@ def main():
     registry = load("database/horizon-ports.json")
     base = load("pack/pack.lock.json") | load("pack/expansion.lock.json")["mods"]
     native = load("pack/native.lock.json")
+    native.update({k:v for k,v in load("pack/next-trials.json")["candidates"].items() if v["kind"]=="native"})
 
     original_projects = {file["projectID"]: file for file in original["files"]}
     mapped_projects = {row["projectID"] for row in compatibility}

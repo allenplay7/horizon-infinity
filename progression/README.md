@@ -13,7 +13,9 @@ Use a Horizon 26.4.1 Infinity profile and a disposable world while testing the p
 | `infinity_expedition_frontier-0.1.0.hmod` | Base expedition with Iron Furnaces Foundry `0.3.5-dev.17` and Lootr `0.4.7+hz.0342a42` |
 | `infinity_expedition_core-0.1.0.hmod` | Base expedition and the separate Infinity Core prototype `0.1.0` |
 
-Open the Infinity Expedition tab in Horizon's Advancements screen. Aim for Camp Kit first by putting a crafting table, a stone pickaxe and a torch in your inventory. Enable Foundry and Lootr in the browser log to follow the furnace upgrade and log a two-player personal-loot trial. The dedicated magic and fission objectives show their missing dependencies in the log. Vanilla enchanting remains available through Enchanter's Bench.
+Open the Infinity Expedition tab in Horizon's Advancements screen. Aim for Camp Kit first by putting a crafting table, a stone pickaxe and a torch in your inventory. Enable Foundry and Lootr in the browser log to follow the furnace upgrade and log a two-player personal-loot trial. Vanilla enchanting remains available through Enchanter's Bench. The fission objective shows its missing dependencies in the log.
+
+For the **Occultism native trial**, enable Occultism in the browser log and expand the Arcane Network ritual steps under Magic. Craft the ritual kit, summon a Foliot Janitor and confirm it deposits an item. This milestone is checked manually in the browser. The steps follow the recipes and Book of Calling controls in the [Occultism 0.14.0-alpha.1 trial package](https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.14.0-alpha.1).
 
 ## Import a saved expedition
 

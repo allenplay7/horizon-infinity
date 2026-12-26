@@ -73,7 +73,8 @@ for r in rows:
         native=json.loads((root/'pack/native.lock.json').read_bytes())
         i=rule['tested']
         extra=json.loads((root/'pack/expansion.lock.json').read_bytes())['mods']
-        current=(pins|native|extra).get(i,{})
+        trials=json.loads((root/'pack/next-trials.json').read_bytes())['candidates']
+        current=(trials|pins|native|extra).get(i,{})
         if (i not in matches or current.get('sha256')!=rule['tested_sha256']
                 or (i in pins or i in extra) and not any(v['sha256']==current['sha256'] for v in ports[i]['versions'])):rule={}
     out.append(dict(projectID=r['projectID'],name=r['name'],slug=r['slug'],java=java,ports=sorted(matches),

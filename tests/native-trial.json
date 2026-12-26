@@ -1,0 +1,106 @@
+{
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "mixins": "4b21053b491513f3991272cca1898e39889de06c",
+  "platform": "x86_64-pc-windows-gnu",
+  "environment": "Windows, disposable loopback world, two local clients, console-assisted, verified rejoin after shutdown of all three processes",
+  "native": {
+    "easymagic": {
+      "version": "0.4.3",
+      "source_hash": "8c084eac7950f9c0b5425f90aac4d879cf022d936c039eb2bc2e9fd84b865384"
+    },
+    "grindenchantments": {
+      "version": "0.4.2",
+      "source_hash": "c59330d7b8d8db1812b2fdadf6e5e2d41063d269626be613121e3f7d9103230b"
+    },
+    "ironfurnaces_foundry": {
+      "version": "0.3.5-dev.17",
+      "source_hash": "0ed2d92bb040613f0f44fed2f0034003313f4adaf0bb87e29f4e39f9a8370779"
+    },
+    "lootr": {
+      "version": "0.4.7+hz.0342a42",
+      "source_hash": "6485a5bec36c077e0c08cbe118526eaecc5216a30ad297f850cafa96ec27f69f"
+    },
+    "mekanism": {
+      "version": "0.4.0+hz.0342a42",
+      "source_hash": "144752ff30927278067a8a568f687ff81acd017d5a54156a7c91456e5355ed9a"
+    },
+    "occultism_horizon": {
+      "version": "0.14.0-alpha.1",
+      "source_hash": "41387ff99c75cf46f34df30c0c3bf3a84443a3ed6e6c14c4c24226acca01e790"
+    },
+    "things": {
+      "version": "0.4.3",
+      "source_hash": "4331f91e9fed3f47195f5c11f8e3387ea14020911eb07598d957b87014dc3a5e"
+    },
+    "trinkets": {
+      "version": "0.4.4",
+      "source_hash": "6e9998d34a13344222525f216ef8d4d6c8b638432423793cf705cdf72cbc1c3f"
+    },
+    "universalbonemeal": {
+      "version": "0.4.2",
+      "source_hash": "ade0adbeb211c5ff9d808a4a8041f2487f8abb0d8bba4a82d2d71c47f3a9b0d4"
+    },
+    "yungsbridges": {
+      "version": "0.4.2",
+      "source_hash": "109350747d150c79ab3eeba3e9dd8eb3f889dcd9b8c45243b5f7e27cdea1803c"
+    }
+  },
+  "builds": {
+    "client": {
+      "libraries_checked": 12,
+      "left_out": [],
+      "runtime_packages": 25
+    },
+    "server": {
+      "libraries_checked": 12,
+      "left_out": [],
+      "runtime_packages": 18
+    }
+  },
+  "after_restart": {
+    "players_online": 2,
+    "spirit_fire": "occultism:spirit_attuned_gem",
+    "trinket_slot_306": "things:mining_gloves",
+    "survival_effect": {
+      "id": "haste",
+      "amplifier": 1
+    },
+    "cactus_at_51_106_40": true,
+    "remaining_bone_meal": 3,
+    "enchanting_table": [
+      "iron sword",
+      "6 lapis"
+    ],
+    "grindstone": [
+      "iron sword without enchantment",
+      "book with Sharpness I"
+    ],
+    "bridge": {
+      "template": "yungsbridges:bridge/wood/27_0",
+      "survey": [
+        249,
+        63,
+        129,
+        254,
+        70,
+        155
+      ],
+      "before_equals_after": true,
+      "counts": {
+        "cobblestone_slab": 36,
+        "cobblestone_stairs": 18,
+        "cobblestone_wall": 12,
+        "oak_fence": 36,
+        "oak_leaves": 5,
+        "oak_log": 53,
+        "oak_slab": 127,
+        "oak_stairs": 26
+      }
+    }
+  },
+  "limitations": [
+    "things:layers atlas skipped",
+    "9 Lootr advancement files rejected",
+    "No command-free survival or long-run measurement"
+  ]
+}

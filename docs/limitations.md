@@ -15,6 +15,7 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 | Missing transport recipes | Infinity Nexus Cables uses identical ingredients for gas and fluid cables at tiers 2 to 4. The pack excludes it. [Collision report](../database/rejected-cables.json) |
 | Miner interface | Four runtime sprites already existed at load. Verify the two miner menus before relying on them. |
 | Multiplayer scope | We tested local Windows clients over loopback. A public server, Linux gameplay, long sessions and lag under load remain unverified. |
+| Optional native trial | Horizon skipped the Things texture atlas source `things:layers`. The glove equipped and granted Haste II. Other visuals and equipment effects remain unverified. [Trial results](trial-results.md) |
 | Quest coverage | The in-game rewards are optional add-ons. Some tasks need manual checks, and later chapters depend on additional ports. [Quest guide](../progression/README.md) |
 
 ## Horizon and launcher

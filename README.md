@@ -10,6 +10,8 @@ Experimental 2 includes **20 registry mods** for Horizon 26.4.1, nightly `0342a4
 
 The fresh and reopened solo world each loaded **81 chunks**. Two clients also rejoined the expanded **[native test profile](docs/native-setup.md)** after a dedicated-server restart. That profile adds Foundry, Mekanism, Lootr and six original add-ons. [Expansion results](docs/expansion.md#what-we-tested) · [Native machine and loot tests](docs/results.md)
 
+**[Seven more mods in multiplayer](docs/trial-results.md)** — see the optional tests for Occultism, enchanting, equipment, farming and bridges. [Build the trial](docs/trial-build.md) or [see what comes next](docs/next-trials.md).
+
 ## Find a mod
 
 The [ATM10 8.8 inventory](docs/ports/available.md) covers 498 projects. We found 184 possible matches. Of the remaining entries, 308 lack a match, 3 were withdrawn and 3 are Java-specific.

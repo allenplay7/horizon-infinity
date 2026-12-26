@@ -1,0 +1,68 @@
+"""Check native client and server build receipts against one reviewed source tree."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def source_hash(root):
+    if root.name == "occultism_horizon" and hashlib.sha256(
+            (root / "uses.json").read_bytes()).hexdigest() != "b30b101547ac9668283e045055ef3c29c4beb67ddfcb159588c323651fc2ea78":
+        raise ValueError("Changed Occultism internals report")
+    digest = hashlib.sha256()
+    for path in sorted(root.rglob("*"), key=lambda p: p.relative_to(root).as_posix()):
+        if path.is_symlink() or getattr(path, "is_junction", lambda: False)():
+            raise ValueError(f"Unexpected redirect {path.name}")
+        # The launcher omits the root internals report from its compilation digest.
+        # Check the report separately against the reviewed Occultism input.
+        if root.name == "occultism_horizon" and path == root / "uses.json":
+            continue
+        if path.is_file():
+            data = path.read_bytes()
+            digest.update(path.relative_to(root).as_posix().encode())
+            digest.update(len(data).to_bytes(8, "little"))
+            digest.update(data)
+    return digest.hexdigest()
+
+
+def verify(folder, side, target, expected):
+    receipt = read(folder / "native-mods.json")
+    if (receipt["target"], receipt["horizon"], receipt["horizon_mixins"]) != (
+            side, target["horizon"], target["mixins"]) or receipt["left_out"]:
+        raise ValueError(f"Unexpected SDK, target or excluded mods in {side}")
+    mods = {m["id"]: (m["version"], m["sha256"]) for m in receipt["mods"]}
+    if mods != expected or len(receipt["mods"]) != len(expected):
+        raise ValueError(f"Unexpected versions or source hashes in {side}")
+    built = set()
+    for library in receipt["libraries"]:
+        name = library["file"]
+        if Path(name).name != name or not name.endswith(".dll"):
+            raise ValueError("Unexpected library name")
+        if hashlib.sha256((folder / name).read_bytes()).hexdigest() != library["sha256"]:
+            raise ValueError(f"Bad library hash in {side} for {name}")
+        if library["kind"] == "mod":
+            built.add(library["mod"])
+    if built != set(expected):
+        raise ValueError(f"Incomplete {side} libraries")
+    print(f"{side}: {len(built)} mods, {len(receipt['libraries'])} verified libraries")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("sources", type=Path)
+    parser.add_argument("client", type=Path)
+    parser.add_argument("--server", type=Path)
+    args = parser.parse_args()
+    trial = read(ROOT / "pack/next-trials.json")
+    pins = read(ROOT / "pack/native.lock.json")
+    pins.update({k: v for k, v in trial["candidates"].items() if v["kind"] == "native"})
+    expected = {k: (p["version"], source_hash(args.sources / k)) for k, p in pins.items()}
+    verify(args.client, "client", trial["target"], expected)
+    if args.server:
+        verify(args.server, "server", trial["target"], expected)

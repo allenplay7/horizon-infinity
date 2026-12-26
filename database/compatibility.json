@@ -3909,14 +3909,14 @@
       "occultism"
     ],
     "name": "Occultism",
-    "note": "",
+    "note": "Optional ten-mod native trial. Spirit Fire converted a diamond into a Spirit Attuned Gem and the Dictionary opened. Ritual progression untested.",
     "ports": [
       "occultism",
       "occultism_horizon"
     ],
     "projectID": 361026,
     "slug": "occultism",
-    "status": "Experimental"
+    "status": "Partial"
   },
   {
     "java": [

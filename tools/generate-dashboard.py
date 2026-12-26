@@ -9,6 +9,7 @@ extra=read('pack/expansion.lock.json')['mods']
 pins=read('pack/pack.lock.json') | extra
 sides=read('database/dependencies.json') | extra
 native=read('pack/native.lock.json')
+native.update({k:v for k,v in read('pack/next-trials.json')['candidates'].items() if v['kind']=='native'})
 evidence=read('tests/windows-expanded.json') if (root/'tests/windows-expanded.json').exists() else {}
 tested=evidence.get('sha256')==hashlib.sha256((root/'dist/horizon-infinity-0.1.0-experimental.2.hpack').read_bytes()).hexdigest()
 total=len(rows)

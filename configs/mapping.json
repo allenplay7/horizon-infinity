@@ -129,5 +129,11 @@
     "tested": "betterstrongholds",
     "tested_sha256": "4de527d4dfa7a8f4adc6d5c6389b05c3825d3a25fc3af8ae2adc53e7a4880ffb",
     "note": "Fresh server located a custom stronghold. Interior and loot untested."
+  },
+  "occultism": {
+    "status": "Partial",
+    "tested": "occultism_horizon",
+    "tested_sha256": "9580efd43fee20be96be400ad2077acc6c00819d6e43015bbcad0c57a0ff1029",
+    "note": "Optional ten-mod native trial. Spirit Fire converted a diamond into a Spirit Attuned Gem and the Dictionary opened. Ritual progression untested."
   }
 }

@@ -3,8 +3,8 @@
 **184 of 498 ATM10 projects** have a known port, a registry candidate or a functional alternative.
 Inventory from the [ATM10 8.8 manifest](<https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859>). See [mods to port](missing.md) for the remaining projects.
 
-- **7 partially tested**. Evidence covers the scenarios listed below.
-- **161 candidate matches**. These need gameplay tests.
+- **8 partially tested**. Evidence covers the scenarios listed below.
+- **160 candidate matches**. These need gameplay tests.
 - **16 alternative-only matches**. These projects still lack a tracked direct port.
 
 Candidate links show a version and its declared game target. Base pins are in Experimental 2. Native previews require the separate opt-in profile and a matching Horizon build. Other listings are unverified in this pack.
@@ -18,6 +18,7 @@ Candidate links show a version and its declared game target. Base pins are in Ex
 | [Just Enough Items (JEI)](<https://www.curseforge.com/minecraft/mc-mods/jei>) | [jei\_horizon 0.5.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/jei_horizon-0.5.0>) (26.4.1, base pin)<br>[jei\_hzn 0.10.12](<https://github.com/horizon-rust/horizon-mods/releases/tag/jei_hzn-0.10.12>) (26.3) | JEI Horizon. Searched and opened recipes for the Silver Furnace, Enrichment Chamber, ME Controller and Infinity Core. Transfer pending. |
 | [Lootr (Forge & NeoForge)](<https://www.curseforge.com/minecraft/mc-mods/lootr>) | [lootr 0.4.7+hz.0342a42](<https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.7%2Bhz.0342a42>) (26.4.1, native preview) | Native preview. Independent player inventories and two saved claims after restart. Nine upstream advancements failed. |
 | [Mekanism](<https://www.curseforge.com/minecraft/mc-mods/mekanism>) | [mekanism 0.4.0+hz.0342a42](<https://github.com/allenplay7/horizon-infinity/releases/tag/native-input-0342a42>) (26.4.1, native preview)<br>[mekanism\_horizon 0.6.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mekanism_horizon-0.6.0>) (26.4.1) | Native preview. Heat generation, enrichment, cable power, smelting and five natural ore types passed with the materials add-on. |
+| [Occultism](<https://www.curseforge.com/minecraft/mc-mods/occultism>) | [occultism\_horizon 0.14.0-alpha.1](<https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.14.0-alpha.1>) (26.4.1, native trial)<br>[occultism 0.2.28](<https://github.com/horizon-rust/horizon-mods/releases/tag/occultism-0.2.28>) (26.3) | Optional ten-mod native trial. Spirit Fire converted a diamond into a Spirit Attuned Gem and the Dictionary opened. Ritual progression untested. |
 | [Refined Storage](<https://www.curseforge.com/minecraft/mc-mods/refined-storage>) | [refined\_storage\_horizon 2.1.9](<https://github.com/horizon-rust/horizon-mods/releases/tag/refined_storage_horizon-2.1.9>) (26.4.1, base pin)<br>[refinedstorage 0.2.50](<https://github.com/horizon-rust/horizon-mods/releases/tag/refinedstorage-0.2.50>) (26.3) | Creative Controller placed and reopened after dedicated restart. Disk storage and autocrafting untested. |
 | [YUNG's Better Strongholds (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-strongholds-neoforge>) | [betterstrongholds 0.2.6](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterstrongholds-0.2.6>) (26.4.1, base pin) | Fresh server located a custom stronghold. Interior and loot untested. |
 
@@ -222,7 +223,6 @@ Candidate links show a version and its declared game target. Base pins are in Ex
 
 | ATM10 project | Horizon candidates |
 | --- | --- |
-| [Occultism](<https://www.curseforge.com/minecraft/mc-mods/occultism>) | [occultism 0.2.28](<https://github.com/horizon-rust/horizon-mods/releases/tag/occultism-0.2.28>) (26.3)<br>[occultism\_horizon 0.12.2-alpha.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/occultism_horizon-0.12.2-alpha.1>) (26.3) |
 | [OpenBlocks Elevator](<https://www.curseforge.com/minecraft/mc-mods/openblocks-elevator>) | [elevatorid 0.2.19](<https://github.com/horizon-rust/horizon-mods/releases/tag/elevatorid-0.2.19>) (26.4.1) |
 | [Oritech](<https://www.curseforge.com/minecraft/mc-mods/oritech>) | [oritech 0.2.67](<https://github.com/horizon-rust/horizon-mods/releases/tag/oritech-0.2.67>) (26.4.1) |
 | [Overloaded Armor Bar](<https://www.curseforge.com/minecraft/mc-mods/overloaded-armor-bar>) | [overloadedarmorbar 0.1.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/overloadedarmorbar-0.1.4>) (26.4.1) |
@@ -322,17 +322,23 @@ Candidate links show a version and its declared game target. Base pins are in Ex
 | [YUNG's Better Witch Huts (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-witch-huts-neoforge>) | [betterwitchhuts 0.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterwitchhuts-0.2.0>) (26.3) |
 | [YUNG's Extras (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-extras-neoforge>) | [yungsextras 0.2.10](<https://github.com/horizon-rust/horizon-mods/releases/tag/yungsextras-0.2.10>) (26.3) |
 
-## Other packages in the Infinity profiles (10)
+## Other packages in the Infinity profiles (16)
 
 These package pins have no ATM10 project match in the current snapshot.
 
 - [autopickup 1.4.21](<https://github.com/horizon-rust/horizon-mods/releases/tag/autopickup-1.4.21>) (26.4.1, base pin)
 - [betterpingdisplay 1.0.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterpingdisplay-1.0.2>) (26.4.1, base pin)
 - [boatiview 1.0.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/boatiview-1.0.3>) (26.4.1, base pin)
+- [easymagic 0.4.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/easymagic-0.4.3>) (26.4.1, native trial)
+- [grindenchantments 0.4.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/grindenchantments-0.4.2>) (26.4.1, native trial)
 - [infinity\_nexus\_core 1.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_core-1.0.1>) (26.4.1, base pin)
 - [infinity\_nexus\_miner 1.0.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_miner-1.0.2>) (26.4.1, base pin)
 - [inventory\_hud\_next 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/inventory_hud_next-1.0.0>) (26.4.1, base pin)
 - [papillon\_combat 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_combat-1.0.0>) (26.4.1, base pin)
 - [shulkerboxtooltip\_hzn 1.0.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/shulkerboxtooltip_hzn-1.0.3>) (26.4.1, base pin)
 - [snaplook 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/snaplook-0.1.1>) (26.4.1, base pin)
+- [things 0.4.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/things-0.4.3>) (26.4.1, native trial)
 - [totemcounter 1.1.8](<https://github.com/horizon-rust/horizon-mods/releases/tag/totemcounter-1.1.8>) (26.4.1, base pin)
+- [trinkets 0.4.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/trinkets-0.4.4>) (26.4.1, native trial)
+- [universalbonemeal 0.4.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/universalbonemeal-0.4.2>) (26.4.1, native trial)
+- [yungsbridges 0.4.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/yungsbridges-0.4.2>) (26.4.1, native trial)
