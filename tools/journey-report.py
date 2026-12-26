@@ -91,6 +91,10 @@ def validate_action(args, response, line, screen):
                                   and not re.fullmatch(r"\d+(\.\d+)?", part)
                                   for part in operands[1:]):
             reject()
+    elif action == "mouse":
+        if (screen != "playing" or len(operands) != 2 or operands[0] != "right"
+                or operands[1] not in {"down", "up", "click"}):
+            reject()
     elif action == "open":
         if (len(operands) not in (1, 2) or not re.fullmatch(r"[A-Za-z0-9_ -]{1,80}", operands[0])
                 or (len(operands) == 2 and not re.fullmatch(r"-?\d{1,19}", operands[1]))):
@@ -157,12 +161,25 @@ def report(path):
     ended = None
     reopening = None
     screen_size = None
+    hopper_opening = False
     for line, payload in read_trace(path):
         if payload is None:
             partial = True
             break
         args, response = payload
-        action = validate_action(args, response, line, screen)
+        # A hopper interaction can report the old screen for one frame. Permit
+        # only the immediate quick transfer from one of its five container slots.
+        transfer = (hopper_opening and isinstance(args, list) and len(args) == 3
+                    and args[0] == "click-slot" and args[1] in ("300", "301", "302", "303", "304")
+                    and args[2] == "shift")
+        action = validate_action(args, response, line, "container" if transfer else screen)
+        block_info = response.get("block")
+        hopper_opening = (action == "interact" and response.get("ok") is True and succeeded(response)
+                          and response.get("screen") == "playing" and isinstance(block_info, dict)
+                          and block_info.get("block") == "minecraft:hopper"
+                          and block_info.get("loaded") is True and len(args) == 4
+                          and isinstance(block_info.get("pos"), list)
+                          and list(map(str, block_info["pos"])) == args[1:])
         operations[action] += 1
         if not succeeded(response):
             failed[action] += 1

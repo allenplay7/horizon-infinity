@@ -10,16 +10,26 @@ ROOT = Path(__file__).resolve().parents[1]
 def compare(profile, workshop=False):
     report = json.loads((ROOT / "database/atm-settings.json").read_bytes())
     native = json.loads((ROOT / "configs/atm10.json").read_bytes())["native"]
+    flags = profile / "horizon-mods.txt"
+    if flags.is_file():
+        enabled = {line.strip() for line in flags.read_text(encoding="utf-8-sig").splitlines()}
+    else:
+        enabled = None
     for entry in report["supported_mappings"]:
         if not workshop and entry["mod"] in native:
             continue
         relative = entry["horizon_file"]
-        path = profile / "config" / relative
+        mod_data = relative.startswith("horizon-mods/.horizon-mod-data/")
+        if mod_data and enabled is not None and f"mod.{entry['mod']}:true" not in enabled:
+            continue
+        path = profile / relative if mod_data else profile / "config" / relative
         key = entry["horizon_key"]
         wanted = entry["value"]
         try:
             raw = path.read_text("utf-8-sig")
-            if path.suffix == ".txt":
+            if mod_data:
+                current = int(raw.strip())
+            elif path.suffix == ".txt":
                 current = raw.strip()
             else:
                 current = json.loads(raw) if path.suffix == ".json" else tomllib.loads(raw)

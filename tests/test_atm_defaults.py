@@ -16,14 +16,14 @@ class AtmDefaults(unittest.TestCase):
             home = Path(folder)
             GENERATE["seed_outlands"](home)
             GENERATE["apply"](home, expanded=True)
-            self.assertEqual([row[-1] for row in COMPARE(home)], ["match"] * 4)
+            self.assertEqual([row[-1] for row in COMPARE(home)], ["match"] * 6)
             GENERATE["seed_native"](home)
-            self.assertEqual([row[-1] for row in COMPARE(home, True)], ["match"] * 9)
+            self.assertEqual([row[-1] for row in COMPARE(home, True)], ["match"] * 11)
 
     def test_reports_drift_without_rewriting(self):
         with tempfile.TemporaryDirectory() as folder:
             home = Path(folder)
-            self.assertEqual([row[-1] for row in COMPARE(home)], ["missing file"] * 4)
+            self.assertEqual([row[-1] for row in COMPARE(home)], ["missing file"] * 6)
             GENERATE["seed_outlands"](home)
             path = home / "config/ench_desc.json"
             for content, expected in (

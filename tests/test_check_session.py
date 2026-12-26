@@ -1,0 +1,85 @@
+import gzip
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+
+TOOL = Path(__file__).resolve().parents[1] / "tools" / "check-session.py"
+TRAP = "wasm mod libjei_horizon.so stopped its group: Hook, epoch deadline: budget"
+ATLAS = "a pack's atlas file skipped: sources[0]: unknown sprite source type things:layers"
+
+
+class CheckSessionTest(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+
+    def run_tool(self, *args):
+        return subprocess.run(
+            [sys.executable, "-B", str(TOOL), *map(str, args)],
+            capture_output=True, text=True, check=False,
+        )
+
+    def test_traps_count_once_and_require_acknowledgement(self):
+        log = self.root / "latest.log"
+        log.write_text(f"Startup\n{TRAP}\n    wasm trap: interrupt\n{TRAP}\n")
+        result = self.run_tool(log)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("latest.log:2", result.stdout)
+        self.assertIn("trap/jei-epoch-budget, 2 occurrence(s)", result.stdout)
+        self.assertNotIn("wasm trap: interrupt", result.stdout)
+        self.assertEqual(self.run_tool(log, "--allow", "jei-epoch-budget").returncode, 0)
+
+    def test_gzip_and_filters_do_not_hide_other_namespaces(self):
+        log = self.root / "session.log.gz"
+        with gzip.open(log, "wt", encoding="utf-8-sig") as output:
+            output.write(f"[12:00:00] [Server thread/ERROR]: {ATLAS}\n")
+            output.write(ATLAS.replace("things", "unexpected") + "\n")
+            output.write("content mod capstone requires materials =0.1.0\n")
+            output.write("[12:00:01] [Server thread/ERROR]: Database failure\n")
+        result = self.run_tool(log, "--kind", "data", "--allow", "layered-atlases")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("acknowledged data/layered-atlases", result.stdout)
+        self.assertIn("unexpected:layers", result.stdout)
+        self.assertNotIn("Database failure", result.stdout)
+        result = self.run_tool(log, "--kind", "mod-load", "--contains", "CAPSTONE")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("check mod-load", result.stdout)
+        self.assertNotIn("unexpected", result.stdout)
+        self.assertIn("[check error", self.run_tool(log, "--kind", "error").stdout)
+
+    def test_missing_or_invalid_input_is_an_error(self):
+        result = self.run_tool(self.root / "missing.log")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Could not read log", result.stderr)
+        log = self.root / "invalid.gz"
+        log.write_text("not gzip")
+        self.assertEqual(self.run_tool(log).returncode, 2)
+
+    def test_runtime_feature_warning_is_distinct_from_source_warning(self):
+        log = self.root / "world.log"
+        log.write_text(
+            "Horizon: mod silentgems: data/silentgems/worldgen/configured_feature/"
+            "overworld/ruby_ore.json: not read: the world generator does not read this file from mods\n"
+            "Horizon:   silentgems:overworld/ruby_ore: unknown feature reference silentgems:overworld/ruby_ore\n"
+        )
+        result = self.run_tool(log, "--allow", "silentgems-source")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("check data/silentgems-unresolved", result.stdout)
+
+    def test_intentional_replacement_stays_visible(self):
+        log = self.root / "world.log"
+        log.write_text(
+            "Horizon: mod betterdeserttemples replaces data/minecraft/tags/worldgen/biome/"
+            "has_structure/desert_pyramid.json: vanilla's entries are left out\n"
+        )
+        result = self.run_tool(log)
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("acknowledged data/intentional-biome-tags", result.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

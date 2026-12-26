@@ -1,0 +1,248 @@
+{
+  "game": "26.4.1",
+  "horizon": "0342a42",
+  "seed": 4242,
+  "platform": "Windows",
+  "client": 62,
+  "server": 50,
+  "local_companions_per_side": 1,
+  "world_zips": 8,
+  "mode": "One guest on an isolated loopback server",
+  "method": "One recipe give per distinct recipe JSON ID from the server archives. Known means no new recipes were learned. Gated means the server could not find that recipe ID. These commands do not test crafting or machine use.",
+  "baseline": {
+    "additional_lights": {
+      "unlocked": 51,
+      "known": 1,
+      "gated": 0
+    },
+    "ae2_horizon": {
+      "unlocked": 525,
+      "known": 1,
+      "gated": 0
+    },
+    "crystalix": {
+      "unlocked": 3,
+      "known": 1,
+      "gated": 0
+    },
+    "factory_blocks": {
+      "unlocked": 0,
+      "known": 1,
+      "gated": 0
+    },
+    "flesh_to_leather": {
+      "unlocked": 0,
+      "known": 1,
+      "gated": 0
+    },
+    "infinity_nexus_core": {
+      "unlocked": 15,
+      "known": 1,
+      "gated": 0
+    },
+    "infinity_nexus_miner": {
+      "unlocked": 64,
+      "known": 1,
+      "gated": 58
+    },
+    "kotost_mage_items": {
+      "unlocked": 2,
+      "known": 1,
+      "gated": 0
+    },
+    "mcwdoors": {
+      "unlocked": 250,
+      "known": 1,
+      "gated": 0
+    },
+    "mcwfences": {
+      "unlocked": 191,
+      "known": 1,
+      "gated": 0
+    },
+    "mcwpaths": {
+      "unlocked": 314,
+      "known": 1,
+      "gated": 0
+    },
+    "mcwtrpdoors": {
+      "unlocked": 190,
+      "known": 1,
+      "gated": 0
+    },
+    "papillon_compass": {
+      "unlocked": 0,
+      "known": 1,
+      "gated": 0
+    },
+    "refined_storage_horizon": {
+      "unlocked": 442,
+      "known": 1,
+      "gated": 0
+    },
+    "salvage": {
+      "unlocked": 28,
+      "known": 1,
+      "gated": 0
+    },
+    "silentgems": {
+      "unlocked": 41,
+      "known": 1,
+      "gated": 0
+    },
+    "simplylight": {
+      "unlocked": 233,
+      "known": 1,
+      "gated": 0
+    },
+    "useful_armory": {
+      "unlocked": 123,
+      "known": 1,
+      "gated": 0
+    },
+    "vastcompressed": {
+      "unlocked": 1655,
+      "known": 1,
+      "gated": 0
+    },
+    "vastdepths": {
+      "unlocked": 86,
+      "known": 1,
+      "gated": 0
+    },
+    "vastores": {
+      "unlocked": 309,
+      "known": 1,
+      "gated": 0
+    },
+    "xtonesreworked": {
+      "unlocked": 579,
+      "known": 1,
+      "gated": 0
+    }
+  },
+  "locations_xz": {
+    "betterjungletemples:jungle_temple": [
+      2000,
+      -1120
+    ],
+    "betterwitchhuts:witch_hut": [
+      3104,
+      1248
+    ],
+    "betterfortresses:fortress": [
+      -384,
+      -416
+    ],
+    "mvs:acacia_tree": [
+      1472,
+      -864
+    ],
+    "underground_villages:underground_village": [
+      384,
+      304
+    ],
+    "ae2:meteorite": [
+      112,
+      144
+    ],
+    "mostructures:air_balloon": [
+      1440,
+      464
+    ],
+    "repurposed_structures:igloo_stone": [
+      -1632,
+      -2032
+    ],
+    "betterstrongholds:stronghold": [
+      -864,
+      -1280
+    ],
+    "betteroceanmonuments:ocean_monument": [
+      1264,
+      864
+    ],
+    "betterdeserttemples:desert_temple": [
+      2992,
+      -400
+    ],
+    "villages:village_colombages": [
+      352,
+      288
+    ],
+    "wildruins:campsite": [
+      304,
+      -128
+    ]
+  },
+  "missing_before_fix": [
+    "infinity_nexus_miner:miner/actually/black_quartz",
+    "infinity_nexus_miner:miner/ae2/certus_crystal",
+    "infinity_nexus_miner:miner/bigreactors/anglesite_ore",
+    "infinity_nexus_miner:miner/bigreactors/benitoite_ore",
+    "infinity_nexus_miner:miner/bigreactors/yellorite_ore",
+    "infinity_nexus_miner:miner/blood_magic/demonite_ore",
+    "infinity_nexus_miner:miner/create/zinc_ore",
+    "infinity_nexus_miner:miner/draconic/draconium_ore",
+    "infinity_nexus_miner:miner/eidolon/lead_ore",
+    "infinity_nexus_miner:miner/eidolon/silver_ore",
+    "infinity_nexus_miner:miner/elecraft/inert_crystal_ore",
+    "infinity_nexus_miner:miner/evilcraft/dark_ore",
+    "infinity_nexus_miner:miner/forbidden/arcane_crystal_ore",
+    "infinity_nexus_miner:miner/forbidden/stella_arcanum_ore",
+    "infinity_nexus_miner:miner/gobber/end_gobber_ore",
+    "infinity_nexus_miner:miner/gobber/gobbler_gobber_ore",
+    "infinity_nexus_miner:miner/gobber/nether_gobber_ore",
+    "infinity_nexus_miner:miner/immersive/aluminum_ore",
+    "infinity_nexus_miner:miner/immersive/lead_ore",
+    "infinity_nexus_miner:miner/immersive/nickel_ore",
+    "infinity_nexus_miner:miner/immersive/silver_ore",
+    "infinity_nexus_miner:miner/immersive/uranium_ore",
+    "infinity_nexus_miner:miner/infinity/aluminum_ore",
+    "infinity_nexus_miner:miner/infinity/infinity_ore",
+    "infinity_nexus_miner:miner/infinity/lead_ore",
+    "infinity_nexus_miner:miner/infinity/nickel_ore",
+    "infinity_nexus_miner:miner/infinity/silver_ore",
+    "infinity_nexus_miner:miner/infinity/tin_ore",
+    "infinity_nexus_miner:miner/infinity/uranium_ore",
+    "infinity_nexus_miner:miner/infinity/zinc_ore",
+    "infinity_nexus_miner:miner/malum/blazing_quartz_ore",
+    "infinity_nexus_miner:miner/malum/brilhant_deepslate_ore",
+    "infinity_nexus_miner:miner/malum/brilhant_ore",
+    "infinity_nexus_miner:miner/malum/cthonic_gold_ore",
+    "infinity_nexus_miner:miner/malum/natural_quartz_deepslate_ore",
+    "infinity_nexus_miner:miner/malum/natural_quartz_ore",
+    "infinity_nexus_miner:miner/malum/soulstone_deepslate_ore",
+    "infinity_nexus_miner:miner/malum/soulstone_ore",
+    "infinity_nexus_miner:miner/mekanism/fluorite_ore",
+    "infinity_nexus_miner:miner/mekanism/lead_ore",
+    "infinity_nexus_miner:miner/mekanism/osmium_ore",
+    "infinity_nexus_miner:miner/mekanism/salt_ore",
+    "infinity_nexus_miner:miner/mekanism/sulfur_ore",
+    "infinity_nexus_miner:miner/mekanism/tin_ore",
+    "infinity_nexus_miner:miner/mekanism/uranium_ore",
+    "infinity_nexus_miner:miner/mystical/inferium_ore",
+    "infinity_nexus_miner:miner/mystical/prosperity_ore",
+    "infinity_nexus_miner:miner/mystical/soulium_ore",
+    "infinity_nexus_miner:miner/occultism/iesnium_ore",
+    "infinity_nexus_miner:miner/occultism/silver_ore",
+    "infinity_nexus_miner:miner/oritec/platinum",
+    "infinity_nexus_miner:miner/powah/uraninite_ore",
+    "infinity_nexus_miner:miner/replicator/replica",
+    "infinity_nexus_miner:miner/rftools/dimensional_ore",
+    "infinity_nexus_miner:miner/silent/azure_ore",
+    "infinity_nexus_miner:miner/silent/bort_ore",
+    "infinity_nexus_miner:miner/silent/crimson_ore",
+    "infinity_nexus_miner:miner/xycraft/xychorium_ore"
+  ],
+  "retest": {
+    "feature_zip_sha256": "49e3aacb1f3c97886756efba7b20e5cd0d0af1c56433db1131f956ee01de0faf",
+    "restored": "infinity_nexus_miner:miner/ae2/certus_crystal",
+    "before": "unknown recipe",
+    "after": "Unlocked 1 recipe(s)",
+    "miner_rechecked": 123,
+    "miner_known": 66,
+    "miner_gated": 57,
+    "viewer": "JEI stopped at 100 ms on the initial guest. After the server restart the guest rejoined, searched certus, and displayed 18 columns at GUI scale 1. The timeout is intermittent."
+  }
+}

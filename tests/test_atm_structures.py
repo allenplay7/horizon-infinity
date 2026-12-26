@@ -1,5 +1,5 @@
-"""Exercise opt-in ATM structure preflight and both fresh-profile entry points."""
-from contextlib import redirect_stderr
+"""Exercise Outlands world preflight and both fresh-profile entry points."""
+from contextlib import nullcontext, redirect_stderr
 import hashlib
 import io
 from pathlib import Path
@@ -17,13 +17,19 @@ WORLD = runpy.run_path(str(ROOT / "tools/outlands-world.py"))
 
 
 class ATMStructureTests(unittest.TestCase):
-    def test_flags_require_both_outlands_and_world_packs(self):
+    def test_world_flags_require_outlands_and_bare_conflicts(self):
+        bad_options = (
+            ("--bare",),
+            ("--world-packs",),
+            ("--atm-structures", "user.jar"),
+            ("--outlands", "--bare", "--world-packs"),
+            ("--outlands", "--bare", "--atm-structures", "user.jar"),
+        )
         for module in (CLIENT, SERVER):
-            for switches in ([], ["--outlands"], ["--world-packs"]):
+            for switches in bad_options:
                 with self.subTest(module=module["__file__"], switches=switches):
-                    with redirect_stderr(io.StringIO()) as error, self.assertRaises(SystemExit):
-                        module["parse_args"](["destination", *switches, "--atm-structures", "user.jar"])
-                    self.assertIn("requires --outlands --world-packs", error.getvalue())
+                    with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                        module["parse_args"](["destination", *switches])
 
     def test_bad_user_jar_stops_before_fetch_or_launcher_or_server_stage(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -41,7 +47,7 @@ class ATMStructureTests(unittest.TestCase):
                 destination = root / "never-created"
                 args = module["parse_args"]([str(destination), "--outlands", "--world-packs",
                                              "--atm-structures", str(wrong)])
-                loader = Mock(return_value={"preflight_structures": real_worker})
+                loader = Mock(return_value={"preflight": WORLD["preflight"]})
                 cli = Mock()
                 context = {"runpy": SimpleNamespace(run_path=loader)}
                 if module is CLIENT:
@@ -68,13 +74,53 @@ class ATMStructureTests(unittest.TestCase):
             self.assertEqual([(c[0], c[1]) for c in worker.mock_calls],
                              [("nether", (b"JAR",)), ("read", (None,)), ("warship", (b"warship jar",))])
 
-    def test_client_and_server_forward_preflight_only_when_selected(self):
-        for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
-            for enabled in (False, True):
-                with self.subTest(entry=entry, enabled=enabled), tempfile.TemporaryDirectory() as temporary:
-                    self.check_forwarding(Path(temporary), module, entry, enabled)
+    def test_publisher_download_checks_endpoint_and_bounds_read(self):
+        source = WORLD["read_nether_source"]
+        endpoint = Mock()
+        endpoint.geturl.return_value = "https://mediafilez.forgecdn.net/files/exact.jar"
+        endpoint.read.return_value = b"JAR"
+        download = Mock(return_value=nullcontext(endpoint))
+        with patch.dict(source.__globals__, {"urlopen": download}):
+            self.assertEqual(source(None, 3), b"JAR")
+            download.assert_called_once_with(WORLD["NETHER_TRIALS_URL"], timeout=30)
+            endpoint.read.assert_called_once_with(4)
+            endpoint.geturl.return_value = "https://untrusted.example/exact.jar"
+            with self.assertRaisesRegex(ValueError, "Unexpected Nether Trials download redirect"):
+                source(None, 3)
 
-    def check_forwarding(self, root, module, entry, enabled):
+    def test_default_failure_precedes_launcher_and_creation(self):
+        cases = (("fetch", OSError("offline")), ("world", ValueError("World pack hash mismatch")))
+        worker = WORLD["preflight"]
+        for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
+            for mode, failure in cases:
+                with self.subTest(entry=entry, mode=mode), tempfile.TemporaryDirectory() as temporary:
+                    destination = Path(temporary) / "never-created"
+                    args = module["parse_args"]([str(destination), "--outlands"])
+                    loader = Mock(return_value={"preflight": worker})
+                    cli = Mock()
+                    download = Mock(side_effect=failure) if mode == "fetch" else Mock(return_value=(b"warship", b"nether"))
+                    stage = Mock(side_effect=failure)
+                    context = {"runpy": SimpleNamespace(run_path=loader), "instance_cli": cli}
+                    with patch.dict(worker.__globals__, {"preflight_structures": download, "STAGE": {"stage": stage}}):
+                        with patch.dict(module[entry].__globals__, context):
+                            with self.assertRaisesRegex(ValueError, str(failure)):
+                                module[entry](args)
+                    download.assert_called_once_with(None)
+                    if mode == "fetch":
+                        stage.assert_not_called()
+                    else:
+                        self.assertEqual(stage.call_args.kwargs, {"apply": False, "verbose": False})
+                    self.assertEqual([Path(call.args[0]).name for call in loader.call_args_list], ["outlands-world.py"])
+                    cli.assert_not_called()
+                    self.assertFalse(destination.exists())
+
+    def test_client_and_server_forward_all_four_world_choices(self):
+        for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
+            for mode in ("default", "bare", "six", "manual", "manual-legacy"):
+                with self.subTest(entry=entry, mode=mode), tempfile.TemporaryDirectory() as temporary:
+                    self.check_forwarding(Path(temporary), module, entry, mode)
+
+    def check_forwarding(self, root, module, entry, mode):
         cache = root / "cache"
         cache.mkdir()
         archive = cache / "example.hmod"
@@ -95,9 +141,9 @@ class ATMStructureTests(unittest.TestCase):
         build = Mock(return_value=pins)
         prepare = Mock()
         payloads = (b"warship", b"nether")
-        verify = Mock(return_value=payloads)
+        verify = Mock(return_value=None if mode == "six" else payloads)
         workers = {
-            "outlands-world.py": {"preflight_structures": verify, "prepare": prepare},
+            "outlands-world.py": {"preflight": verify, "prepare": prepare},
             "build-pack.py": {"read": records.__getitem__, "digest": digest},
             "build-frontier.py": {"build": build},
             "generate-configs.py": {name: Mock() for name in ("apply", "seed_outlands", "seed_expansion")},
@@ -107,20 +153,27 @@ class ATMStructureTests(unittest.TestCase):
         cli = Mock(side_effect=[[old], None, [old, new], None, [old, new]])
         env = {"INFINITY_CACHE": str(cache)}
         globals_patch = {"runpy": SimpleNamespace(run_path=lambda path: workers[Path(path).name])}
-        command = ["launcher" if module is CLIENT else str(output), "--outlands", "--world-packs"]
-        if enabled:
-            command.extend(["--atm-structures", str(root / "user.jar")])
+        command = ["launcher" if module is CLIENT else str(output), "--outlands"]
+        jar = root / "user.jar" if mode.startswith("manual") else None
+        if mode == "bare":
+            command.append("--bare")
+        if mode in ("six", "manual-legacy"):
+            command.append("--world-packs")
+        if jar is not None:
+            command.extend(["--atm-structures", str(jar)])
         if module is CLIENT:
             globals_patch.update(root=root, instance_cli=cli)
         with patch.dict(module[entry].__globals__, globals_patch), patch.dict("os.environ", env):
             module[entry](module["parse_args"](command))
         options = {"server": True} if module is SERVER else {}
-        if enabled:
-            verify.assert_called_once_with(root / "user.jar")
-            options["atm_structures"] = payloads
-        else:
+        if mode == "bare":
             verify.assert_not_called()
-        prepare.assert_called_once_with(output, cache, **options)
+            prepare.assert_not_called()
+        else:
+            verify.assert_called_once_with(cache, jar=jar, include_structures=mode != "six")
+            if mode != "six":
+                options["atm_structures"] = payloads
+            prepare.assert_called_once_with(output, cache, **options)
         build.assert_called_once_with(outlands=True)
 
     def test_outlands_worker_adds_only_two_zips_to_six_pack_baseline(self):
@@ -152,6 +205,7 @@ class ATMStructureTests(unittest.TestCase):
                        "build-nether-trials-local.py": {"FILENAME": "nether-trials-local.zip", "write": write_nether}}
             with patch.dict(globals_, {
                 "STAGE": {"stage": base}, "REGISTRATIONS": reg, "FEATURES": features,
+                "patch_certus": Mock(),
                 "runpy": SimpleNamespace(run_path=lambda path: modules[Path(path).name]),
             }):
                 WORLD["prepare"](profile, profile, server=True, atm_structures=(b"warship", b"nether"))

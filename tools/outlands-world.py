@@ -3,22 +3,55 @@ import json
 from pathlib import Path
 import runpy
 import tempfile
+from urllib.parse import urlparse
+from urllib.request import urlopen
+from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGE = runpy.run_path(str(ROOT / "tools/stage-world-packs.py"))
 REGISTRATIONS = runpy.run_path(str(ROOT / "tools/world-registrations.py"))
 FEATURES = runpy.run_path(str(ROOT / "integrations/features/build-feature-overlay.py"))
 WORLD = "InfinityOutlandsPlus"
+NETHER_TRIALS_URL = "https://edge.forgecdn.net/files/7445/277/HellishTrials-neoforge-1.0.5.jar"
+CURSEFORGE_CDN = {"edge.forgecdn.net", "mediafilez.forgecdn.net"}
 
 
-def preflight_structures(jar):
-    """Verify and convert the user's exact JAR before requesting the other source."""
+def read_nether_source(jar, size):
+    if jar is not None:
+        with jar.open("rb") as stream:
+            return stream.read(size + 1)
+    with urlopen(NETHER_TRIALS_URL, timeout=30) as stream:
+        endpoint = urlparse(stream.geturl())
+        if endpoint.scheme != "https" or endpoint.hostname not in CURSEFORGE_CDN:
+            raise ValueError("Unexpected Nether Trials download redirect")
+        return stream.read(size + 1)
+
+
+def preflight_structures(jar=None):
+    """Verify and convert Nether Trials before requesting the Warship source."""
     nether = runpy.run_path(str(ROOT / "tools/build-nether-trials-local.py"))
-    with jar.open("rb") as stream:
-        nether_payload = nether["convert"](stream.read(nether["SOURCE"]["size"] + 1))
+    try:
+        source = read_nether_source(jar, nether["SOURCE"]["size"])
+        nether_payload = nether["convert"](source)
+    except (OSError, ValueError, BadZipFile) as error:
+        raise ValueError(
+            f"Nether Trials could not be prepared: {error}. "
+            "Retry or supply the exact file with --atm-structures PATH."
+        ) from error
     warship = runpy.run_path(str(ROOT / "tools/stage-warship.py"))
     warship_payload = warship["convert"](warship["read_source"](None))
     return warship_payload, nether_payload
+
+
+def preflight(cache, *, jar=None, include_structures=True):
+    """Verify every world download before the installer creates a profile."""
+    try:
+        structures = preflight_structures(jar) if include_structures else None
+        with tempfile.TemporaryDirectory() as temporary:
+            STAGE["stage"](Path(temporary) / WORLD, cache, apply=False, verbose=False)
+    except (OSError, ValueError, BadZipFile) as error:
+        raise ValueError(f"Outlands world preparation failed: {error}") from error
+    return structures
 
 
 def stage_structures(world, payloads):
@@ -27,6 +60,30 @@ def stage_structures(world, payloads):
     nether = runpy.run_path(str(ROOT / "tools/build-nether-trials-local.py"))
     warship["stage"](world, warship_payload, apply=True)
     nether["write"](world / "datapacks" / nether["FILENAME"], nether_payload)
+
+
+CERTUS = "data/infinity_nexus_miner/recipe/miner/ae2/certus_crystal.json"
+
+
+def patch_certus(entries, mods):
+    """Use the installed mod ID for the condition while retaining AE2 resource IDs."""
+    pins = json.loads((ROOT / "pack/pack.lock.json").read_bytes())
+    paths = {}
+    for name in ("ae2_horizon", "infinity_nexus_miner"):
+        pin = pins[name]
+        path = mods / pin["url"].split("/")[-1]
+        FEATURES["HELPER_CHECK"](path, name, pin)
+        paths[name] = path
+    with ZipFile(paths["infinity_nexus_miner"]) as miner:
+        recipe = json.loads(miner.read(CERTUS))
+    expected = [{"type": "neoforge:mod_loaded", "modid": "ae2"}]
+    if (CERTUS in entries or recipe.get("neoforge:conditions") != expected
+            or recipe.get("ingredient") != "ae2:quartz_cluster"
+            or recipe.get("output") != {"id": "ae2:certus_quartz_crystal"}
+            or recipe.get("type") != "infinity_nexus_miner:mining"):
+        raise ValueError("Review the Certus mining integration before updating")
+    recipe["neoforge:conditions"][0]["modid"] = "ae2_horizon"
+    entries[CERTUS] = recipe
 
 
 def prepare(profile, cache, *, server=False, atm_structures=None):
@@ -41,6 +98,8 @@ def prepare(profile, cache, *, server=False, atm_structures=None):
         raise ValueError("Companion already configured")
     lock = json.loads((ROOT / "pack/world-packs.json").read_bytes())
     entries = FEATURES["prepare"](mods / "silentgems.hmod", mods / "repurposed_structures.hmod")
+    if atm_structures is not None:
+        patch_certus(entries, mods)
     with tempfile.TemporaryDirectory(dir=profile) as scratch:
         staged = Path(scratch) / WORLD
         STAGE["stage"](staged, cache, apply=True, verbose=False)
@@ -62,6 +121,6 @@ def prepare(profile, cache, *, server=False, atm_structures=None):
             if original and not original.endswith(b"\n"):
                 stream.write(b"\n")
             stream.write(("mod." + review["mod_id"] + ":true\n").encode())
-    print(f'{WORLD}: {world_pack_count} world ZIPs, {len(entries)-1} feature fixes, '
+    print(f'{WORLD}: {world_pack_count} world ZIPs, {len(entries)-1} compatibility fixes, '
           f'{len(review["definitions"])} local registrations')
     return review

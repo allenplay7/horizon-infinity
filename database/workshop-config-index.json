@@ -1,0 +1,3147 @@
+{
+  "packages": {
+    "additional_lights": {
+      "3.1.5": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "ae2_horizon": {
+      "0.8.7-preview.12.1": {
+        "atm_comparison": {
+          "note": "Channel mode matches. The sampled power, tick rate and growth settings have no verified Horizon config fields.",
+          "status": "selected-values-compared"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "Seed absent files only. Keep existing preferences.",
+        "readers": [
+          {
+            "catalog_defaults": {
+              "channels": "DEFAULT"
+            },
+            "evidence": "configs/settings.json",
+            "file": "ae2_horizon/channels.txt",
+            "kind": "TXT file",
+            "scope": "common"
+          }
+        ],
+        "seeds": [
+          {
+            "file": "ae2_horizon/channels.txt",
+            "overrides": {},
+            "policy": "seed-if-missing",
+            "profile": "base",
+            "source": "configs/settings.json"
+          }
+        ],
+        "status": "reader-recorded"
+      }
+    },
+    "appleskin_plus": {
+      "2.0.1": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "Food tooltip and HUD controls.",
+        "readers": [
+          {
+            "evidence": "src/lib.rs",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "migration": "Food tooltip and HUD controls.",
+            "reader_defaults": {},
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "autopickup": {
+      "1.4.21": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "expanded"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [
+          {
+            "catalog_defaults": {
+              "allowBlockXp": true,
+              "allowBlocks": true,
+              "allowMaster": true,
+              "allowMobLoot": true,
+              "allowMobXp": true,
+              "allowSplitMobLoot": true,
+              "allowSplitMobXp": true,
+              "autoPickup": true,
+              "autoPickupBlockXp": true,
+              "autoPickupBlocks": true,
+              "autoPickupMobLoot": false,
+              "autoPickupMobXp": false,
+              "autoPickupSplitMobLoot": false,
+              "autoPickupSplitMobXp": false
+            },
+            "evidence": "The bundled Rust schema and the fresh dedicated-server config agree. Per-player preferences and operator overrides are managed by AutoPickup.",
+            "file": "autopickup/global_config.json",
+            "kind": "JSON file",
+            "scope": "server or integrated host"
+          }
+        ],
+        "seeds": [
+          {
+            "file": "autopickup/global_config.json",
+            "overrides": {},
+            "policy": "seed-if-missing",
+            "profile": "expanded",
+            "source": "configs/expansion.json"
+          }
+        ],
+        "status": "reader-recorded"
+      }
+    },
+    "betterdeserttemples": {
+      "0.2.4": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "betterendisland": {
+      "0.2.2": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "betterfortresses": {
+      "0.2.4": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "betterjungletemples": {
+      "0.2.0": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "betteroceanmonuments": {
+      "0.2.2": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "betterpingdisplay": {
+      "1.0.2": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "Seed absent files only. Keep existing preferences.",
+        "readers": [
+          {
+            "catalog_defaults": {
+              "autoColorText": true,
+              "renderPingBars": false,
+              "textColor": "#A0A0A0",
+              "textFormatString": "%dms"
+            },
+            "evidence": "configs/settings.json",
+            "file": "betterpingdisplay-client.toml",
+            "kind": "TOML file",
+            "scope": "client"
+          }
+        ],
+        "seeds": [
+          {
+            "file": "betterpingdisplay-client.toml",
+            "overrides": {},
+            "policy": "seed-if-missing",
+            "profile": "base",
+            "source": "configs/settings.json"
+          },
+          {
+            "file": "betterpingdisplay-client.toml",
+            "overrides": {
+              "textFormatString": "%d"
+            },
+            "policy": "seed-if-missing",
+            "profile": "outlands",
+            "source": "configs/outlands-hud.json"
+          }
+        ],
+        "status": "reader-recorded"
+      }
+    },
+    "betterstrongholds": {
+      "0.2.6": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "expanded",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "betterwitchhuts": {
+      "0.2.0": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "bigreactors": {
+      "0.2.38": {
+        "atm_comparison": {
+          "horizon_compiled_sample": {
+            "fluidizer_energy_per_recipe_tick": 25
+          },
+          "note": "The port has no registered config hook in this pin. Reactor and turbine controls are upstream configuration only. The port's compiled Fluidizer draw matches 25 per recipe tick.",
+          "status": "selected-values-compared"
+        },
+        "layers": [
+          "harvest"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "status": "fixed-reviewed"
+      }
+    },
+    "blockmeter": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "outlands"
+        ],
+        "migration": "Measurement visibility and reach controls.",
+        "readers": [
+          {
+            "evidence": "src/lib.rs",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "migration": "Measurement visibility and reach controls.",
+            "reader_defaults": {
+              "delete_on_disable": true,
+              "reach": 50.0,
+              "show_when_disabled": false
+            },
+            "scope": "client"
+          }
+        ],
+        "seeds": [
+          {
+            "file": "horizon-mods.txt",
+            "overrides": {
+              "toggle": "key.keyboard.j"
+            },
+            "policy": "seed-if-missing",
+            "profile": "outlands",
+            "source": "configs/outlands-hud.json"
+          }
+        ],
+        "status": "reader-recorded"
+      }
+    },
+    "boatiview": {
+      "1.0.3": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "Seed absent files only. Keep existing preferences.",
+        "readers": [
+          {
+            "catalog_defaults": {
+              "show_hands": true,
+              "whitelist_only": false,
+              "whitelisted_items": [
+                "minecraft:filled_map"
+              ]
+            },
+            "evidence": "configs/settings.json",
+            "file": "boatiview/client.toml",
+            "kind": "TOML file",
+            "scope": "client"
+          }
+        ],
+        "seeds": [
+          {
+            "file": "boatiview/client.toml",
+            "overrides": {},
+            "policy": "seed-if-missing",
+            "profile": "base",
+            "source": "configs/settings.json"
+          }
+        ],
+        "status": "reader-recorded"
+      }
+    },
+    "carryon": {
+      "0.3.2": {
+        "atm_comparison": {
+          "note": "No corresponding ATM project or config override was identified. This native pin registers no config hook.",
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "workshop"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "status": "fixed-reviewed"
+      }
+    },
+    "chunkmap": {
+      "0.3.0": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "Seed absent files only. Keep existing preferences.",
+        "readers": [
+          {
+            "catalog_defaults": {
+              "cave_depth": 32,
+              "cave_mode": "auto",
+              "cave_offset": 3,
+              "death_waypoint": true,
+              "explore_cooldown_seconds": 30,
+              "explore_max_radius": 16,
+              "explore_structures": "#minecraft:village, minecraft:pillager_outpost, minecraft:desert_pyramid, minecraft:jungle_pyramid, minecraft:swamp_hut, minecraft:igloo, minecraft:woodland_mansion, minecraft:monument, minecraft:ancient_city, minecraft:trial_chambers, minecraft:trail_ruins, minecraft:fortress, minecraft:bastion_remnant, minecraft:end_city",
+              "max_claimed_chunks": 500,
+              "max_force_loaded_chunks": 25,
+              "minimap": true,
+              "minimap_compass": true,
+              "minimap_position": "top_right",
+              "minimap_rotate": false,
+              "minimap_shape": "square",
+              "minimap_show_biome": true,
+              "minimap_show_claims": true,
+              "minimap_show_coords": true,
+              "minimap_show_hostile": true,
+              "minimap_show_passive": true,
+              "minimap_show_players": true,
+              "minimap_size": 90,
+              "minimap_zoom": 2,
+              "scan_radius": 0,
+              "show_structures": true,
+              "waypoint_beams": true,
+              "waypoint_labels": true,
+              "waypoint_max_distance": 5000
+            },
+            "evidence": "configs/settings.json",
+            "file": "chunkmap-common.toml",
+            "kind": "TOML file",
+            "scope": "common"
+          }
+        ],
+        "seeds": [
+          {
+            "file": "chunkmap-common.toml",
+            "overrides": {
+              "minimap_size": 80
+            },
+            "policy": "seed-if-missing",
+            "profile": "base",
+            "source": "configs/settings.json"
+          },
+          {
+            "file": "chunkmap-common.toml",
+            "overrides": {
+              "minimap_position": "top_left"
+            },
+            "policy": "seed-if-missing",
+            "profile": "outlands",
+            "source": "configs/outlands-hud.json"
+          }
+        ],
+        "status": "reader-recorded"
+      }
+    },
+    "clickthrough": {
+      "0.3.1": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "outlands"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "source_review": {
+          "evidence": "src/lib.rs",
+          "observation": "Click-through behavior has no package settings reader."
+        },
+        "status": "fixed-reviewed"
+      }
+    },
+    "clumps": {
+      "26.3.2": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "outlands"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "source_review": {
+          "evidence": "src/lib.rs",
+          "observation": "Orb behavior is fixed in this port."
+        },
+        "status": "fixed-reviewed"
+      }
+    },
+    "compact_blocks": {
+      "0.1.0": {
+        "atm_comparison": {
+          "note": "Workshop uses a world data pack to replace 17 competing grids with stonecutter conversions. No equivalent Java config import.",
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "computercraft": {
+      "0.2.88": {
+        "atm_comparison": {
+          "horizon_compiled_sample": {
+            "terminal_height": 10,
+            "terminal_width": 16
+          },
+          "note": "ATM supplies client and server settings. The Horizon pin registers no config hook. Its visible and stored computer terminal is 16 by 10 compared with ATM's 51 by 19.",
+          "status": "selected-values-compared"
+        },
+        "layers": [
+          "workshop"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "status": "fixed-reviewed"
+      }
+    },
+    "craftingpad": {
+      "0.4.1": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "harvest"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "source_review": {
+          "evidence": "src/lib.rs",
+          "observation": "The carried crafting menu is an in-game interaction."
+        },
+        "status": "fixed-reviewed"
+      }
+    },
+    "cratedelight": {
+      "26.7.1-horizon.3": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "crystalix": {
+      "0.2.3": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "datapack:amplified-nether": {
+      "1.3.1+26.4": {
+        "layers": [
+          "supplement:excluded"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "datapack:better-bites": {
+      "1.1.1": {
+        "layers": [
+          "supplement:excluded"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "datapack:explorify": {
+      "v1.6.6": {
+        "layers": [
+          "world"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "datapack:hellish-trials": {
+      "1.0.5": {
+        "layers": [
+          "local-atm-adapter"
+        ],
+        "local_generation": {
+          "file": "nether-trials-local.zip",
+          "file_id": 7445277,
+          "game": "26.4.1",
+          "generator": "tools/build-nether-trials-local.py",
+          "guide": "docs/nether-trials.md",
+          "name": "Nether Trials local data adapter",
+          "payload": "converted structure templates and world data",
+          "project_id": 1414295,
+          "scope": "disposable world; output remains local",
+          "version": "1.0.5"
+        },
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "datapack:illager-warship": {
+      "1.0.1": {
+        "layers": [
+          "local-atm-adapter"
+        ],
+        "local_generation": {
+          "file": "illager-warship-local.zip",
+          "file_id": 6561660,
+          "game": "26.4.1",
+          "generator": "tools/stage-warship.py",
+          "guide": "docs/warship.md",
+          "name": "Illager Warship local data adapter",
+          "payload": "converted structure templates and world data",
+          "project_id": 1091632,
+          "scope": "disposable world; output remains local",
+          "version": "1.0.1"
+        },
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "datapack:nullscape": {
+      "2.0.1+26.4": {
+        "layers": [
+          "world"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "datapack:silly-eatables": {
+      "v5.1.0": {
+        "layers": [
+          "supplement:excluded"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "datapack:small-structures": {
+      "0.8+1.21.9-26.4.1": {
+        "layers": [
+          "supplement:fresh-world-trial"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "datapack:structory": {
+      "1.3.18+26.4": {
+        "layers": [
+          "world"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "datapack:structory-towers": {
+      "1.0.20+26.4": {
+        "layers": [
+          "world"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "datapack:towns-and-towers": {
+      "26.3-datapack": {
+        "layers": [
+          "world"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "day_counter": {
+      "1.0.0": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts",
+          "outlands"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "dimstorage": {
+      "0.2.37": {
+        "atm_comparison": {
+          "note": "The Harvest native registers dimstorage-server.toml. No corresponding override was found in the ATM distribution.",
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "harvest"
+        ],
+        "migration": "The tablet collection allow list is read from the registered TOML.",
+        "readers": [
+          {
+            "evidence": "src/support.rs and src/runtime.rs",
+            "file": "dimstorage-server.toml",
+            "kind": "TOML file",
+            "migration": "The tablet collection allow list is read from the registered TOML.",
+            "reader_defaults": {
+              "DimTablet.allow_list": [
+                "minecraft:dirt",
+                "minecraft:gravel",
+                "minecraft:cobblestone",
+                "minecraft:granite",
+                "minecraft:diorite",
+                "minecraft:andesite",
+                "minecraft:sand",
+                "minecraft:sandstone",
+                "minecraft:netherrack",
+                "minecraft:end_stone"
+              ]
+            },
+            "scope": "server registration"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "durabilityviewer": {
+      "1.13.1": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "outlands"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "source_review": {
+          "evidence": "src/lib.rs",
+          "observation": "The HUD port does not register a profile configuration reader."
+        },
+        "status": "fixed-reviewed"
+      }
+    },
+    "easymagic": {
+      "0.4.3": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "next"
+        ],
+        "migration": "Keep table inventories with the save and use the pinned port on both sides. Start a fresh trial or work from a world copy before switching implementations.",
+        "readers": [],
+        "seeds": [],
+        "status": "fixed-reviewed"
+      }
+    },
+    "elevatorid": {
+      "0.2.19": {
+        "atm_comparison": {
+          "horizon_compiled_sample": {
+            "activation": 6,
+            "config_file": "elevatorid-server.toml",
+            "precision": true,
+            "range": 384,
+            "reset_pitch_directional": true,
+            "reset_pitch_normal": false,
+            "same_color": true,
+            "use_xp": false,
+            "xp_amount": 1
+          },
+          "note": "The Workshop pin registers elevatorid-server.toml and exposes switches through its operator GUI. No corresponding ATM override was found. The Horizon default enforces matching colors.",
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "workshop"
+        ],
+        "migration": "Keep the saved ride settings. The operator GUI offers a subset of ranges.",
+        "readers": [
+          {
+            "evidence": "src/arrival.rs and src/support.rs",
+            "file": "elevatorid-server.toml",
+            "kind": "TOML file and operator GUI",
+            "migration": "Keep the saved ride settings. The operator GUI offers a subset of ranges.",
+            "reader_defaults": {
+              "activation": 6,
+              "precision": true,
+              "range": 384,
+              "reset_pitch_directional": true,
+              "reset_pitch_normal": false,
+              "same_color": true,
+              "use_xp": false,
+              "xp_amount": 1
+            },
+            "scope": "server registration"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "ench_desc": {
+      "1.0.5": {
+        "atm_comparison": {
+          "note": "The pinned port reads only_on_books with the same enchanted-book filter as ATM. The Outlands client seed applies true to missing files. Java keybind controls are absent, and the enchanting-table tooltip hook is unavailable.",
+          "status": "selected-values-compared"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "Seed absent files only. Keep existing preferences.",
+        "readers": [
+          {
+            "catalog_defaults": {
+              "enabled": true,
+              "only_in_enchanting_table": false,
+              "only_on_books": false,
+              "prefix": "",
+              "style": {
+                "color": "dark_gray"
+              },
+              "suffix": ""
+            },
+            "evidence": "configs/settings.json",
+            "file": "ench_desc.json",
+            "kind": "JSON file",
+            "scope": "client"
+          }
+        ],
+        "seeds": [
+          {
+            "file": "ench_desc.json",
+            "overrides": {},
+            "policy": "seed-if-missing",
+            "profile": "base",
+            "source": "configs/settings.json"
+          },
+          {
+            "file": "ench_desc.json",
+            "overrides": {
+              "only_on_books": true
+            },
+            "policy": "seed-if-missing",
+            "profile": "outlands",
+            "source": "configs/atm10.json"
+          }
+        ],
+        "status": "reader-recorded"
+      }
+    },
+    "enderstorage": {
+      "0.2.26": {
+        "atm_comparison": {
+          "note": "The Harvest native registers enderstorage.cfg. No corresponding override was found in the ATM distribution.",
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "harvest"
+        ],
+        "migration": "Capacity is read at startup. Keep world storage before changing capacity.",
+        "readers": [
+          {
+            "evidence": "src/support.rs",
+            "file": "enderstorage.cfg",
+            "kind": "key/value text",
+            "migration": "Capacity is read at startup. Keep world storage before changing capacity.",
+            "reader_defaults": {
+              "anarchyMode": false,
+              "item_storage_size": 1,
+              "personalItem": "minecraft:diamond"
+            },
+            "scope": "common registration"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "ends_delight": {
+      "2.5-horizon.5": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "harvest",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "expandeddelight": {
+      "0.6.2": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "harvest"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "source_review": {
+          "evidence": "src/lib.rs and src/layers.rs",
+          "observation": "Content and compatibility data define behavior."
+        },
+        "status": "fixed-reviewed"
+      }
+    },
+    "factory_blocks": {
+      "1.4.2": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "farmersdelight": {
+      "0.5.6": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "harvest"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "source_review": {
+          "evidence": "src/lib.rs and src/layers.rs",
+          "observation": "Cooking and other controls are in-world menus."
+        },
+        "status": "fixed-reviewed"
+      }
+    },
+    "flesh_to_leather": {
+      "1.0.0": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts",
+          "outlands"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "fps_overlay": {
+      "3.0.4": {
+        "layers": [
+          "optional-client-extra"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [
+          {
+            "available": {
+              "corner": [
+                "top_left",
+                "top_right",
+                "bottom_left",
+                "bottom_right"
+              ],
+              "lows": [
+                false,
+                true
+              ]
+            },
+            "config_files": [],
+            "defaults_are_sample": false,
+            "evidence": "src/lib.rs",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "menus": "Options > Mods",
+            "migration": "Existing official-extra preferences may override the port defaults.",
+            "reader_defaults": {
+              "corner": "top_left",
+              "lows": false
+            },
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "functionalstorage": {
+      "0.2.31": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "harvest"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [
+          {
+            "evidence": "src/support.rs",
+            "file": null,
+            "kind": "in-world controls",
+            "migration": "Drawer linking, locks and upgrades are stored per block.",
+            "scope": "saved world"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "gateways": {
+      "0.2.37": {
+        "atm_comparison": {
+          "note": "No corresponding ATM config override was found. The Workshop pin registers no config hook. The available gateway definitions and waves are packaged content.",
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "workshop"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "status": "fixed-reviewed"
+      }
+    },
+    "gearbox_veinminer": {
+      "0.1.3": {
+        "atm_comparison": {
+          "note": "Independent alternative to FTB Ultimine. Block count has equivalent meaning. Exhaustion constants use different operations, so the ATM number cannot be copied.",
+          "status": "selected-values-compared"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "Seed absent files only. Keep existing preferences.",
+        "readers": [
+          {
+            "catalog_defaults": {
+              "debug": false,
+              "exhaustion_per_block": 0.1,
+              "group_tags": [
+                "minecraft:coal_ores",
+                "minecraft:iron_ores",
+                "minecraft:copper_ores",
+                "minecraft:gold_ores",
+                "minecraft:redstone_ores",
+                "minecraft:lapis_ores",
+                "minecraft:diamond_ores",
+                "minecraft:emerald_ores",
+                "c:ores/coal",
+                "c:ores/iron",
+                "c:ores/copper",
+                "c:ores/gold",
+                "c:ores/redstone",
+                "c:ores/lapis",
+                "c:ores/diamond",
+                "c:ores/emerald",
+                "c:ores/quartz",
+                "c:ores/netherite_scrap",
+                "c:ores/tin",
+                "c:ores/silver",
+                "c:ores/lead",
+                "c:ores/zinc",
+                "c:ores/nickel",
+                "c:ores/uranium",
+                "c:ores/osmium",
+                "c:ores/aluminum"
+              ],
+              "include_leaves": false,
+              "max_blocks": 64,
+              "min_food_level": 0,
+              "shape_any_block": false
+            },
+            "evidence": "configs/settings.json",
+            "file": "gearbox_veinminer-common.toml",
+            "kind": "TOML file",
+            "scope": "common"
+          }
+        ],
+        "seeds": [
+          {
+            "file": "gearbox_veinminer-common.toml",
+            "overrides": {
+              "max_blocks": 64
+            },
+            "policy": "seed-if-missing",
+            "profile": "base",
+            "source": "configs/settings.json"
+          }
+        ],
+        "status": "reader-recorded"
+      }
+    },
+    "gearbox_waila": {
+      "0.1.2": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "Overlay toggles and ranges.",
+        "readers": [
+          {
+            "evidence": "src/config.rs",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "migration": "Overlay toggles and ranges.",
+            "reader_defaults": {},
+            "scope": "client"
+          }
+        ],
+        "seeds": [
+          {
+            "directory": "horizon-mods/.horizon-mod-data/gearbox_waila",
+            "overrides": {
+              "offset_y": 23
+            },
+            "policy": "seed-if-missing",
+            "profile": "outlands",
+            "source": "configs/outlands-hud.json"
+          }
+        ],
+        "status": "reader-recorded"
+      }
+    },
+    "grindenchantments": {
+      "0.4.2": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "next"
+        ],
+        "migration": "Preserve inventories with the world and keep matching client/server versions. There is no package settings file to move.",
+        "readers": [],
+        "seeds": [],
+        "status": "fixed-reviewed"
+      }
+    },
+    "infinity_core": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "original-pack-content"
+        },
+        "layers": [
+          "content"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "infinity_expedition": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "original-pack-content"
+        },
+        "layers": [
+          "content"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "infinity_expedition_core": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "original-pack-content"
+        },
+        "layers": [
+          "content"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "infinity_expedition_frontier": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "original-pack-content"
+        },
+        "layers": [
+          "content"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "infinity_expedition_harvest": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "original-pack-content"
+        },
+        "layers": [
+          "combined-addon"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "infinity_expedition_mechanical": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "original-pack-content"
+        },
+        "layers": [
+          "content"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "infinity_local_world_registrations": {
+      "0.1.0": {
+        "atm_comparison": {
+          "note": "Generated locally from the five exact world ZIPs. Keep them enabled together.",
+          "status": "original-pack-content"
+        },
+        "layers": [
+          "local-companion"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "infinity_materials": {
+      "0.1.0": {
+        "atm_comparison": {
+          "note": "Original pack ore placements use one compiled data feature per material with fixed distributions. See Mekanism for the Java ore groups. These affect newly generated chunks.",
+          "status": "original-pack-content"
+        },
+        "layers": [
+          "content"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      },
+      "0.1.1-atm8.8": {
+        "layers": [
+          "optional-atm-ore-variant"
+        ],
+        "local_generation": {
+          "generator": "tools/align-ores.py",
+          "payload": "generated ore placement data",
+          "replaces_version": "0.1.0",
+          "scope": "optional fresh-world ore trial",
+          "sha256": "86395e56e55c9f9295daf2c1aff39af7723bb394333487bad6885e5671cef0bf"
+        },
+        "migration": "Pair this Materials variant with its Capstone dependency variant before first world start.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "infinity_nexus_core": {
+      "1.0.1": {
+        "atm_comparison": {
+          "status": "original-pack-content"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "Seed absent files only. Keep existing preferences.",
+        "readers": [],
+        "seeds": [],
+        "source_review": {
+          "evidence": "src/lib.rs, src/energy.rs and src/handler.rs",
+          "observation": "Library helpers accept parameters from their callers."
+        },
+        "status": "fixed-reviewed"
+      }
+    },
+    "infinity_nexus_miner": {
+      "1.0.2": {
+        "atm_comparison": {
+          "status": "original-pack-content"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "Seed absent files only. Keep existing preferences.",
+        "readers": [
+          {
+            "catalog_defaults": {
+              "miner_can_be_use_silk_touch": false
+            },
+            "evidence": "configs/settings.json",
+            "file": "infinity_nexus_miner-common.toml",
+            "kind": "TOML file",
+            "scope": "common"
+          }
+        ],
+        "seeds": [
+          {
+            "file": "infinity_nexus_miner-common.toml",
+            "overrides": {},
+            "policy": "seed-if-missing",
+            "profile": "base",
+            "source": "configs/settings.json"
+          }
+        ],
+        "status": "reader-recorded"
+      }
+    },
+    "infinity_occultism_dusts": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "original-pack-content"
+        },
+        "layers": [
+          "integration"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "infinity_power": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "original-pack-content"
+        },
+        "layers": [
+          "integration"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "infinity_workshop": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "original-pack-content"
+        },
+        "layers": [
+          "workshop-addon"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "infinity_workshop_capstone": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "original-pack-content"
+        },
+        "layers": [
+          "capstone-addon"
+        ],
+        "local_variant": {
+          "change": "Manifest dependency only. The Capstone item, recipe and advancements are identical.",
+          "changed_manifest_dependency": {
+            "infinity_materials": "=0.1.1-atm8.8"
+          },
+          "generator": "tools/align-ores.py",
+          "scope": "optional fresh-world ore trial",
+          "sha256": "8b077c5d6e2c7246feebbf6ac1750d096963795fd93233894578d6f49e176be9"
+        },
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "integrateddynamics": {
+      "0.2.49": {
+        "atm_comparison": {
+          "horizon_compiled_sample": {
+            "battery_capacity": 1000000,
+            "battery_rate_per_tick": 2000
+          },
+          "note": "Battery capacity matches the compiled port. ATM includes configurable network and machine controls with no verified native config equivalent.",
+          "status": "selected-values-compared"
+        },
+        "layers": [
+          "harvest"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "status": "fixed-reviewed"
+      }
+    },
+    "inventory_hud_next": {
+      "1.0.0": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "HUD layer toggles, positions and formats.",
+        "readers": [
+          {
+            "evidence": "src/lib.rs",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "migration": "HUD layer toggles, positions and formats.",
+            "reader_defaults": {},
+            "scope": "client"
+          }
+        ],
+        "seeds": [
+          {
+            "directory": "horizon-mods/.horizon-mod-data/inventory_hud_next",
+            "overrides": {
+              "inv_offset_y": -76
+            },
+            "policy": "seed-if-missing",
+            "profile": "outlands",
+            "source": "configs/outlands-hud.json"
+          }
+        ],
+        "status": "reader-recorded"
+      }
+    },
+    "ironfurnaces_foundry": {
+      "0.3.5-dev.17": {
+        "atm_comparison": {
+          "note": "Speed and energy fields are readable in the port. The same true lightupdates value suppresses active light on both implementations. Horizon emits an XP-cap option but the pinned source does not read it.",
+          "status": "selected-values-compared"
+        },
+        "emitted_without_verified_reader": [
+          "furnaces.recipeMaxXPLevel",
+          "general.show_errors"
+        ],
+        "layers": [
+          "native"
+        ],
+        "migration": "Keep the active JSON and any world serverconfig override. This port borrows the Fabric layout but does not read every Fabric key. Compare supported values against the generated defaults before applying them to a backed-up trial world.",
+        "readers": [
+          {
+            "defaults": {
+              "furnaces": {
+                "copper_furnace": {
+                  "generation": 40,
+                  "speed": 180,
+                  "tier": 0
+                },
+                "crystal_furnace": {
+                  "generation": 360,
+                  "speed": 40,
+                  "tier": 2
+                },
+                "diamond_furnace": {
+                  "generation": 240,
+                  "speed": 80,
+                  "tier": 2
+                },
+                "emerald_furnace": {
+                  "generation": 320,
+                  "speed": 40,
+                  "tier": 2
+                },
+                "energy": {
+                  "tier_0": 80000,
+                  "tier_1": 200000,
+                  "tier_2": 1000000
+                },
+                "gold_furnace": {
+                  "generation": 160,
+                  "speed": 120,
+                  "tier": 1
+                },
+                "iron_furnace": {
+                  "generation": 40,
+                  "speed": 160,
+                  "tier": 0
+                },
+                "million_furnace": {
+                  "tier": 2
+                },
+                "netherite_furnace": {
+                  "generation": 1000,
+                  "speed": 5,
+                  "tier": 2
+                },
+                "obsidian_furnace": {
+                  "generation": 500,
+                  "speed": 20,
+                  "tier": 2
+                },
+                "rainbow_furnace": {
+                  "generation": 2000,
+                  "rainbow_generation": 50000,
+                  "speed": 20
+                },
+                "recipeMaxXPLevel": 100,
+                "silver_furnace": {
+                  "generation": 100,
+                  "speed": 140,
+                  "tier": 1
+                }
+              },
+              "general": {
+                "show_errors": true
+              },
+              "misc": {
+                "lightupdates": false
+              },
+              "modded_furnaces": {
+                "allthemodium_furnace": {
+                  "generation": 2000,
+                  "mult": 16,
+                  "speed": 5,
+                  "tier": 2
+                },
+                "unobtainium_furnace": {
+                  "generation": 5000,
+                  "mult": 64,
+                  "speed": 1,
+                  "tier": 2
+                },
+                "vibranium_furnace": {
+                  "generation": 3000,
+                  "mult": 32,
+                  "speed": 3,
+                  "tier": 2
+                }
+              }
+            },
+            "evidence": [
+              "Packaged src/lib.rs, src/config.rs, src/rules.rs and src/energy_rules.rs. Fresh dedicated configuration matched the generated shape."
+            ],
+            "file": "ironfurnaces_foundry.json",
+            "kind": "config file",
+            "scope": "server"
+          }
+        ],
+        "seeds": [
+          {
+            "file": "ironfurnaces_foundry.json",
+            "overrides": {
+              "misc.lightupdates": true
+            },
+            "policy": "seed-if-missing",
+            "profile": "native",
+            "source": "configs/atm10.json"
+          }
+        ],
+        "status": "reader-recorded"
+      }
+    },
+    "item_scroller": {
+      "0.5.1": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "outlands"
+        ],
+        "migration": "Preserve existing user sorting and refill rules.",
+        "readers": [
+          {
+            "evidence": "src/rules.rs",
+            "file": "item_scroller/rules.txt",
+            "kind": "text rules",
+            "migration": "Preserve existing user sorting and refill rules.",
+            "reader_defaults": {},
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "jei_horizon": {
+      "0.5.0": {
+        "atm_comparison": {
+          "note": "ATM supplies client settings and an item blacklist. Porting a blacklist needs recipe-viewer support and Horizon item IDs for the entries. No such mapping was verified.",
+          "status": "selected-values-compared"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "WASM viewer settings. Keep bookmarks and hidden-item data.",
+        "readers": [
+          {
+            "evidence": "src/config.rs",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "migration": "WASM viewer settings. Keep bookmarks and hidden-item data.",
+            "reader_defaults": {
+              "max_columns": 9,
+              "max_rows": 16
+            },
+            "scope": "client"
+          }
+        ],
+        "seeds": [
+          {
+            "directory": "horizon-mods/.horizon-mod-data/jei_horizon",
+            "overrides": {
+              "max_columns": 18,
+              "max_rows": 99
+            },
+            "policy": "seed-each-key-if-missing",
+            "profile": "stock-client",
+            "source": "configs/atm10.json"
+          }
+        ],
+        "status": "reader-recorded"
+      }
+    },
+    "jei_hzn": {
+      "0.10.12+foundry.17": {
+        "atm_comparison": {
+          "note": "The native Foundry companion uses its own search and overlay settings. ATM item blacklist translation is unverified.",
+          "status": "selected-values-compared",
+          "verified_source_defaults": [
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "appearance.centerSearch",
+              "atm_value": false,
+              "comparable_atm_value": false,
+              "horizon_default": false,
+              "horizon_key": "center_search",
+              "matches": true,
+              "source": "jei_hzn/src/model.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "bookmarks.addBookmarksToFrontEnabled",
+              "atm_value": false,
+              "comparable_atm_value": false,
+              "horizon_default": false,
+              "horizon_key": "bookmarks_front",
+              "matches": true,
+              "source": "jei_hzn/src/model.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "search.modNameSearchMode",
+              "atm_value": "REQUIRE_PREFIX",
+              "comparable_atm_value": "REQUIRE_PREFIX",
+              "horizon_default": "REQUIRE_PREFIX",
+              "horizon_key": "search_mod_name",
+              "matches": true,
+              "source": "jei_hzn/src/model.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "search.tagSearchMode",
+              "atm_value": "REQUIRE_PREFIX",
+              "comparable_atm_value": "REQUIRE_PREFIX",
+              "horizon_default": "REQUIRE_PREFIX",
+              "horizon_key": "search_tag",
+              "matches": true,
+              "source": "jei_hzn/src/model.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "search.tooltipSearchMode",
+              "atm_value": "ENABLED",
+              "comparable_atm_value": "ENABLED",
+              "horizon_default": "ENABLED",
+              "horizon_key": "search_tooltip",
+              "matches": true,
+              "source": "jei_hzn/src/model.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "search.resourceLocationSearchMode",
+              "atm_value": "DISABLED",
+              "comparable_atm_value": "DISABLED",
+              "horizon_default": "DISABLED",
+              "horizon_key": "search_identifier",
+              "matches": true,
+              "source": "jei_hzn/src/model.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "search.creativeTabSearchMode",
+              "atm_value": "DISABLED",
+              "comparable_atm_value": "DISABLED",
+              "horizon_default": "DISABLED",
+              "horizon_key": "search_creative_tab",
+              "matches": true,
+              "source": "jei_hzn/src/model.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "ingredientList.drawBackground",
+              "atm_value": false,
+              "comparable_atm_value": false,
+              "horizon_default": false,
+              "horizon_key": "draw_list_background",
+              "matches": true,
+              "source": "jei_hzn/src/ui.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "bookmarkList.drawBackground",
+              "atm_value": false,
+              "comparable_atm_value": false,
+              "horizon_default": false,
+              "horizon_key": "draw_list_background",
+              "matches": true,
+              "source": "jei_hzn/src/ui.rs"
+            }
+          ]
+        },
+        "layers": [
+          "foundry-jei"
+        ],
+        "migration": "The client uses per-mod data file settings.txt. Keep settings and bookmarks.",
+        "readers": [
+          {
+            "evidence": "src/ui.rs and src/model.rs",
+            "file": null,
+            "kind": "client mod-data and in-game options",
+            "migration": "The client uses per-mod data file settings.txt. Keep settings and bookmarks.",
+            "mod_data_file": "settings.txt",
+            "reader_defaults": {},
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "karak_house": {
+      "0.2.0": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts",
+          "outlands"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "kotost_gems": {
+      "0.2.0": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts",
+          "outlands"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "kotost_mage_items": {
+      "0.6.2": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts",
+          "outlands"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "librarian_filter": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "outlands"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [
+          {
+            "evidence": "src/lib.rs and src/commands.rs",
+            "file": null,
+            "kind": "in-world controls",
+            "migration": "Signs and commands select a villager trade.",
+            "scope": "saved world"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "lootr": {
+      "0.4.7+hz.0342a42": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "native"
+        ],
+        "migration": "Retain server and client files in their respective profiles and preserve world serverconfig overrides. Copy saved claims only with the world. Automatic conversion of Java config files was not verified.",
+        "readers": [
+          {
+            "defaults": {
+              "allow_claim_views": false,
+              "ambient_timer_particles": false,
+              "ambient_unopened_particles": false,
+              "convert_on_chunk_load": true,
+              "decay_all": true,
+              "decay_dimensions": "",
+              "decay_loot_tables": "",
+              "decay_modids": "",
+              "decay_ticks": 0,
+              "dimension_blacklist": "",
+              "dimension_whitelist": "",
+              "disable_conversion": false,
+              "loot_modid_blacklist": "",
+              "loot_table_blacklist": "",
+              "loot_table_forced_whitelist": "",
+              "modid_dimension_blacklist": "",
+              "modid_dimension_whitelist": "",
+              "power_comparators": true,
+              "refresh_all": true,
+              "refresh_dimensions": "",
+              "refresh_loot_tables": "",
+              "refresh_modids": "",
+              "refresh_ticks": 0
+            },
+            "evidence": [
+              "Packaged src/lib.rs, src/lifecycle.rs and src/claim_feedback.rs. Compared generated server and guest files with the packaged defaults."
+            ],
+            "file": "lootr-server.conf",
+            "kind": "config file",
+            "scope": "server"
+          },
+          {
+            "defaults": {
+              "decay_particles": true,
+              "refresh_particles": true,
+              "unopened_particles": true
+            },
+            "evidence": [
+              "Packaged src/lib.rs, src/lifecycle.rs and src/claim_feedback.rs. Compared generated server and guest files with the packaged defaults."
+            ],
+            "file": "lootr-client.conf",
+            "kind": "config file",
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "mcwdoors": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "mcwfences": {
+      "1.0.1": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "mcwpaths": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "mcwtrpdoors": {
+      "1.1.5": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "mekanism": {
+      "0.4.0+hz.0342a42": {
+        "atm_comparison": {
+          "horizon_compiled_sample": {
+            "tank_capacity_mb": 24000
+          },
+          "note": "The heat-generator fields are exposed by the native settings reader. Broader machine, tier and ore tuning has no verified config surface. Horizon ore placement is provided by Infinity Materials.",
+          "status": "selected-values-compared",
+          "verified_source_defaults": [
+            {
+              "atm_file": "overrides/config/Mekanism/general.toml",
+              "atm_key": "energy_conversion.feConversionRate",
+              "atm_value": 2.5,
+              "comparable_atm_value": 2.5,
+              "horizon_default": 2.5,
+              "horizon_key": "joules_per_fe",
+              "matches": true,
+              "source": "mekanism/src/mekanism-core/src/heat_generator.rs"
+            },
+            {
+              "atm_file": "overrides/config/Mekanism/generator-storage.toml",
+              "atm_key": "heatGenerator",
+              "atm_value": 160000,
+              "comparable_atm_value": 64000.0,
+              "horizon_default": 64000,
+              "horizon_key": "heat_generator_capacity_fe",
+              "matches": true,
+              "source": "mekanism/src/mekanism-core/src/heat_generator.rs"
+            },
+            {
+              "atm_file": "overrides/config/Mekanism/generators.toml",
+              "atm_key": "heat_generator.tankCapacity",
+              "atm_value": 24000,
+              "comparable_atm_value": 24000,
+              "horizon_default": 24000,
+              "horizon_key": "lava_capacity_mb",
+              "matches": true,
+              "source": "mekanism/src/mekanism-core/src/heat_generator.rs"
+            },
+            {
+              "atm_file": "overrides/config/Mekanism/tiers.toml",
+              "atm_key": "fluid_tanks.basicCapacity",
+              "atm_value": 32000,
+              "comparable_atm_value": 32000,
+              "horizon_default": 32000,
+              "horizon_key": "basic_fluid_tank_capacity_mb",
+              "matches": true,
+              "source": "mekanism/src/fluid_tank.rs"
+            },
+            {
+              "atm_file": "overrides/config/Mekanism/tiers.toml",
+              "atm_key": "fluid_tanks.basicOutput",
+              "atm_value": 1000,
+              "comparable_atm_value": 1000,
+              "horizon_default": 1000,
+              "horizon_key": "basic_fluid_tank_output_mb_per_tick",
+              "matches": true,
+              "source": "mekanism/src/fluid_tank.rs"
+            },
+            {
+              "atm_file": "overrides/config/Mekanism/tiers.toml",
+              "atm_key": "energy_cubes.basicCapacity",
+              "atm_value": 4000000,
+              "comparable_atm_value": 1600000.0,
+              "horizon_default": 1600000,
+              "horizon_key": "basic_energy_cube_capacity_fe",
+              "matches": true,
+              "source": "mekanism/src/cube/mod.rs"
+            },
+            {
+              "atm_file": "overrides/config/Mekanism/tiers.toml",
+              "atm_key": "energy_cubes.basicOutput",
+              "atm_value": 4000,
+              "comparable_atm_value": 1600.0,
+              "horizon_default": 1600,
+              "horizon_key": "basic_energy_cube_output_fe_per_tick",
+              "matches": true,
+              "source": "mekanism/src/cube/mod.rs"
+            },
+            {
+              "atm_file": "overrides/config/Mekanism/tiers.toml",
+              "atm_key": "energy_cubes.advancedCapacity",
+              "atm_value": 16000000,
+              "comparable_atm_value": 6400000.0,
+              "horizon_default": 6400000,
+              "horizon_key": "advanced_energy_cube_capacity_fe",
+              "matches": true,
+              "source": "mekanism/src/cube/mod.rs"
+            },
+            {
+              "atm_file": "overrides/config/Mekanism/tiers.toml",
+              "atm_key": "energy_cubes.advancedOutput",
+              "atm_value": 16000,
+              "comparable_atm_value": 6400.0,
+              "horizon_default": 6400,
+              "horizon_key": "advanced_energy_cube_output_fe_per_tick",
+              "matches": true,
+              "source": "mekanism/src/cube/mod.rs"
+            },
+            {
+              "atm_file": "overrides/config/Mekanism/tiers.toml",
+              "atm_key": "energy_cubes.eliteCapacity",
+              "atm_value": 64000000,
+              "comparable_atm_value": 25600000.0,
+              "horizon_default": 25600000,
+              "horizon_key": "elite_energy_cube_capacity_fe",
+              "matches": true,
+              "source": "mekanism/src/cube/mod.rs"
+            },
+            {
+              "atm_file": "overrides/config/Mekanism/tiers.toml",
+              "atm_key": "energy_cubes.eliteOutput",
+              "atm_value": 64000,
+              "comparable_atm_value": 25600.0,
+              "horizon_default": 25600,
+              "horizon_key": "elite_energy_cube_output_fe_per_tick",
+              "matches": true,
+              "source": "mekanism/src/cube/mod.rs"
+            },
+            {
+              "atm_file": "overrides/config/Mekanism/tiers.toml",
+              "atm_key": "energy_cubes.ultimateCapacity",
+              "atm_value": 256000000,
+              "comparable_atm_value": 102400000.0,
+              "horizon_default": 102400000,
+              "horizon_key": "ultimate_energy_cube_capacity_fe",
+              "matches": true,
+              "source": "mekanism/src/cube/mod.rs"
+            },
+            {
+              "atm_file": "overrides/config/Mekanism/tiers.toml",
+              "atm_key": "energy_cubes.ultimateOutput",
+              "atm_value": 256000,
+              "comparable_atm_value": 102400.0,
+              "horizon_default": 102400,
+              "horizon_key": "ultimate_energy_cube_output_fe_per_tick",
+              "matches": true,
+              "source": "mekanism/src/cube/mod.rs"
+            }
+          ]
+        },
+        "layers": [
+          "native"
+        ],
+        "migration": "Retain the existing heat-generator.json and any world override. Translate supported heat keys individually and keep machine side configurations with the world. This pin does not import a Java Mekanism config.",
+        "readers": [
+          {
+            "defaults": {
+              "heatGeneration": 200,
+              "heatGenerationFluidRate": 10,
+              "heatGenerationLava": 30,
+              "heatGenerationNether": 100
+            },
+            "evidence": [
+              "Packaged src/heat_generator.rs and src/mekanism-core/src/heat_generator.rs. Fresh dedicated defaults match the schema."
+            ],
+            "file": "mekanism/heat-generator.json",
+            "kind": "config file",
+            "scope": "server"
+          }
+        ],
+        "seeds": [
+          {
+            "file": "mekanism/heat-generator.json",
+            "overrides": {
+              "heatGeneration": 800
+            },
+            "policy": "seed-if-missing",
+            "profile": "native",
+            "source": "configs/atm10.json"
+          }
+        ],
+        "status": "reader-recorded"
+      }
+    },
+    "mekanismtools": {
+      "0.2.9": {
+        "atm_comparison": {
+          "horizon_compiled_sample": {
+            "iron_paxel_max_damage": 500,
+            "osmium_paxel_max_damage": 2048
+          },
+          "note": "The sampled iron and osmium paxel maximum durability values match the packaged recipe components. The Workshop pin registers no config hook for material values, gear spawn chances, or durability tooltips.",
+          "status": "selected-values-compared"
+        },
+        "layers": [
+          "workshop"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "status": "fixed-reviewed"
+      }
+    },
+    "mininggadgets": {
+      "0.2.25": {
+        "atm_comparison": {
+          "note": "ATM replaces the empty upgrade recipe via KubeJS and adds an Allthemodium nugget requirement. The Workshop recipe lacks that requirement. The port registers no config hook for this recipe.",
+          "status": "scripted-recipe-override-observed"
+        },
+        "layers": [
+          "workshop"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "status": "fixed-reviewed"
+      }
+    },
+    "mostructures": {
+      "0.1.1": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "field",
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "mvs": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "mysticalagriculture": {
+      "0.2.46": {
+        "atm_comparison": {
+          "note": "Packaged source does not register a config hook. ATM crop and worldgen flags are recorded as comparison evidence.",
+          "status": "selected-values-compared"
+        },
+        "layers": [
+          "harvest"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "status": "fixed-reviewed"
+      }
+    },
+    "nethersdelight": {
+      "4.1.1-horizon.5": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "harvest",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "netherstarrecipe": {
+      "1.0.0": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "nismos_better_double_doors": {
+      "1.0.1": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "outlands"
+        ],
+        "migration": "The port uses pairing.txt in its own data directory. Keep player state.",
+        "readers": [
+          {
+            "evidence": "src/lib.rs",
+            "file": null,
+            "kind": "per-mod data and command",
+            "migration": "The port uses pairing.txt in its own data directory. Keep player state.",
+            "mod_data_file": "pairing.txt",
+            "reader_defaults": {},
+            "scope": "host"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "occultism_horizon": {
+      "0.14.0-alpha.1": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "next"
+        ],
+        "migration": "Keep item components, spirit links, and the world’s storage data together. Use the same package in a copied world to test an upgrade. Do not seed Java Occultism configs into the profile.",
+        "readers": [
+          {
+            "defaults": {
+              "assigned_spirit": null,
+              "deposit": null,
+              "extract": null,
+              "mode_index": 0,
+              "work_area": "small",
+              "work_area_half_width": 16
+            },
+            "evidence": [
+              "Packaged src/workers.rs (Calling and AREA_SIZES), src/storage.rs, src/mineshaft.rs, src/logic.rs and src/vault.rs."
+            ],
+            "file": null,
+            "kind": "item controls",
+            "scope": "server"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "oceansdelight": {
+      "1.0.2-horizon.4": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "harvest",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "papillon_combat": {
+      "1.0.0": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "expanded"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [
+          {
+            "catalog_defaults": {
+              "body": true,
+              "hand": true
+            },
+            "evidence": "The package registers animation toggles through Horizon's settings API. Neither runtime profile exposed a standalone config file.",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "scope": "Horizon mod settings"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      },
+      "1.1.0": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "frontier"
+        ],
+        "migration": "Two verified animation defaults.",
+        "readers": [
+          {
+            "evidence": "src/lib.rs",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "migration": "Two verified animation defaults.",
+            "reader_defaults": {
+              "body": true,
+              "hand": true
+            },
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "papillon_compass": {
+      "1.0.0": {
+        "atm_comparison": {
+          "note": "Independent alternative to two ATM compasses. The Java controls use different traversal algorithms and units. No portable search extent has been established.",
+          "status": "selected-values-compared"
+        },
+        "layers": [
+          "expanded",
+          "next"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [
+          {
+            "catalog_defaults": {
+              "hud": true
+            },
+            "evidence": "The package registers the HUD toggle through Horizon's settings API. Neither runtime profile exposed a standalone config file.",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "scope": "Horizon mod settings"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "particlerain": {
+      "0.1.0": {
+        "layers": [
+          "optional-client-extra"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [
+          {
+            "available": [
+              "particle density, distance and weather rules",
+              "wind and volume",
+              "vanilla weather rendering",
+              "per-effect editor"
+            ],
+            "config_files": [
+              "particlerain-options.json",
+              "particlerain-particles.json"
+            ],
+            "defaults_are_sample": true,
+            "evidence": "src/config.rs",
+            "file": null,
+            "kind": "JSON files and client options",
+            "menus": "Options > Mods > Particle Rain > Editor",
+            "migration": "Keep the client preferences when updating the optional extra.",
+            "reader_defaults": {
+              "particleAmount": 1500,
+              "particleDistance": 16.0,
+              "rainVolume": 0.2,
+              "renderDefaultRain": false,
+              "renderDefaultSnow": false,
+              "snowVolume": 0.1,
+              "stormDensity": 1.5,
+              "windVolume": 0.1
+            },
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "powah": {
+      "0.2.78": {
+        "atm_comparison": {
+          "horizon_compiled_sample": {
+            "starter_cable_transfer_per_tick": 500,
+            "starter_cell_capacity": 1000000,
+            "starter_cell_transfer_per_tick": 1000,
+            "starter_furnator_capacity": 20000,
+            "starter_furnator_generation_per_tick": 20,
+            "starter_furnator_transfer_per_tick": 80
+          },
+          "note": "No registered config hook in this pin. Starter furnator generation and transfer differ. Its capacity and the sampled starter cell and cable values match compiled Horizon.",
+          "status": "selected-values-compared"
+        },
+        "layers": [
+          "harvest"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "status": "fixed-reviewed"
+      }
+    },
+    "radiantgear": {
+      "0.4.2": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "harvest"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "source_review": {
+          "evidence": "src/lib.rs",
+          "observation": "Lighting uses Horizon Extras and the Trinkets attachment."
+        },
+        "status": "fixed-reviewed"
+      }
+    },
+    "refined_storage_horizon": {
+      "2.1.9": {
+        "atm_comparison": {
+          "horizon_compiled_sample": {
+            "controller_capacity_fe": 32000
+          },
+          "note": "Horizon usar_energia is enabled by default. The pinned controller has a compiled 32000 FE capacity. No Horizon config fields were verified for ATM's capacity or per-device draws.",
+          "status": "selected-values-compared"
+        },
+        "layers": [
+          "expanded"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [
+          {
+            "catalog_defaults": {
+              "usar_energia": true
+            },
+            "evidence": "The package registers its energy toggle through Horizon's settings API. Neither runtime profile exposed a standalone config file.",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "scope": "Horizon mod settings"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "regions_unexplored": {
+      "0.5.12": {
+        "atm_comparison": {
+          "note": "Optional Workshop data overlays address placement definitions and crafting conflicts. Natural biome parity remains unverified.",
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "repurposed_structures": {
+      "0.1.11": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "rftoolsbase": {
+      "0.2.34": {
+        "atm_comparison": {
+          "note": "The port registers rftoolsbase-server.toml. The ATM client distribution has no matching RFTools config file, so keep the port default.",
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "automation"
+        ],
+        "migration": "The native config-loading reader uses the four Infuser fields.",
+        "readers": [
+          {
+            "evidence": "src/lib.rs and src/runtime.rs",
+            "file": "rftoolsbase-server.toml",
+            "kind": "TOML file",
+            "migration": "The native config-loading reader uses the four Infuser fields.",
+            "reader_defaults": {
+              "infuser.infuserMaxRF": 60000,
+              "infuser.infuserRFPerTick": 600,
+              "infuser.maxInfuse": 256,
+              "infuser.usePerTick": 600
+            },
+            "scope": "server registration"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "rftoolsbuilder": {
+      "0.2.39": {
+        "atm_comparison": {
+          "note": "No corresponding ATM override or registered configuration hook was found.",
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "automation"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "status": "fixed-reviewed"
+      }
+    },
+    "right_click_crops": {
+      "2.0.1": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "field",
+          "frontier"
+        ],
+        "migration": "Preserve the Horizon-owned settings for this mod ID with the host profile and verify the intended family toggles after moving it. No standalone config is declared by this package.",
+        "readers": [
+          {
+            "defaults": {
+              "bamboo": true,
+              "beetroot": true,
+              "cactus": true,
+              "carrots": true,
+              "cocoa": true,
+              "kelp": true,
+              "melon": true,
+              "nether_wart": true,
+              "pitcher_crop": true,
+              "potatoes": true,
+              "pumpkin": true,
+              "sugar_cane": true,
+              "torchflower": true,
+              "twisting_vines": true,
+              "weeping_vines": true,
+              "wheat": true
+            },
+            "evidence": [
+              "Verified field archive src/lib.rs, src/core.rs and src/harvest.rs. Horizon’s Host::setting implementation reads the executing game’s mod storage."
+            ],
+            "file": null,
+            "kind": "Horizon mod settings",
+            "scope": "host profile"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "salvage": {
+      "1.2.0": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts",
+          "outlands"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "shulkerboxtooltip_hzn": {
+      "1.0.3": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "Tooltip toggles, ranges and colors.",
+        "readers": [
+          {
+            "evidence": "src/glue.rs",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "migration": "Tooltip toggles, ranges and colors.",
+            "reader_defaults": {},
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "silentgems": {
+      "5.2.0": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "silk_spawners": {
+      "1.3.0": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts",
+          "outlands"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "simplylight": {
+      "0.2.3": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "smooth_swapping": {
+      "1.0.0": {
+        "layers": [
+          "optional-client-extra"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [
+          {
+            "available": {
+              "animation_speed": {
+                "maximum": 500,
+                "minimum": 10,
+                "step": 10
+              },
+              "curve": [
+                "original",
+                "linear",
+                "fast_start",
+                "overshoot"
+              ]
+            },
+            "config_files": [],
+            "defaults_are_sample": false,
+            "evidence": "src/lib.rs, src/curve.rs",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "menus": "Options > Mods",
+            "migration": "Keep the client preferences when updating the optional extra.",
+            "reader_defaults": {
+              "animation_speed": 100,
+              "curve": "original",
+              "enabled": true
+            },
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "snaplook": {
+      "0.1.1": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "Camera controls through Horizon settings.",
+        "readers": [
+          {
+            "evidence": "src/lib.rs",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "migration": "Camera controls through Horizon settings.",
+            "reader_defaults": {},
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "storagedelight": {
+      "0.2.7": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "harvest"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "source_review": {
+          "evidence": "src/lib.rs",
+          "observation": "Contents live in ordinary in-world containers."
+        },
+        "status": "fixed-reviewed"
+      }
+    },
+    "things": {
+      "0.4.3": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "next"
+        ],
+        "migration": "Preserve the client controls and saved items. Keep matching Things and Trinkets packages for worn effects. Test inventory and visuals after changing either version.",
+        "readers": [
+          {
+            "defaults": {
+              "toggle_socks_jump_boost": "key.keyboard.caps.lock"
+            },
+            "evidence": [
+              "Packaged src/lib.rs registers the socks key and references the Trinkets attachment. The dedicated trial recorded Mining Glove behavior and the atlas warning."
+            ],
+            "file": null,
+            "kind": "keybinding",
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "toms_storage": {
+      "0.4.1": {
+        "atm_comparison": {
+          "note": "No corresponding ATM project or config override was identified. The Workshop pin registers no config hook.",
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "workshop"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [],
+        "seeds": [],
+        "status": "fixed-reviewed"
+      }
+    },
+    "totemcounter": {
+      "1.1.8": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "base"
+        ],
+        "migration": "Display and counter controls.",
+        "readers": [
+          {
+            "evidence": "src/lib.rs",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "migration": "Display and counter controls.",
+            "reader_defaults": {
+              "counter_enabled": true,
+              "separator": true
+            },
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "trinketlantern": {
+      "1.0.1-horizon.3": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "field",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "trinkets": {
+      "0.4.4": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "next"
+        ],
+        "migration": "Preserve client controls, player data and the same equipment-slot providers. Check that existing worn items remain accessible before replacing the port or removing an item provider.",
+        "readers": [
+          {
+            "defaults": {
+              "open": "key.keyboard.g"
+            },
+            "evidence": [
+              "Packaged src/lib.rs registers the key and documents trinkets:worn. The shipped src/data.rs gives the slot table."
+            ],
+            "file": null,
+            "kind": "keybinding",
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "underground_villages": {
+      "0.1.2": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "universalbonemeal": {
+      "0.4.2": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "next"
+        ],
+        "migration": "No package config file to migrate. Preserve the world and test other plant families in a copy before relying on changed behavior.",
+        "readers": [],
+        "seeds": [],
+        "status": "fixed-reviewed"
+      }
+    },
+    "useful_armory": {
+      "0.1.6": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts",
+          "outlands"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "vastcompressed": {
+      "0.1.1": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "vastdepths": {
+      "0.4.2": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts",
+          "outlands"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "vastores": {
+      "0.4.1": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "vaststar": {
+      "0.1.1": {
+        "atm_comparison": {
+          "note": "The optional pack recipe replaces nine unavailable inputs to Valor Core. This is original progression.",
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "vastunify": {
+      "0.1.0": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "villages": {
+      "1.0.0": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts",
+          "outlands"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "wildruins": {
+      "1.0.0": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "late-crafts",
+          "outlands"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "xnet": {
+      "0.2.51": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "harvest"
+        ],
+        "migration": "Keep existing settings, per-player preferences and save data. Validate changes on a copy.",
+        "readers": [
+          {
+            "evidence": "src/lib.rs and src/network.rs",
+            "file": null,
+            "kind": "in-world controls",
+            "migration": "Controller menus edit the network state, not profile settings.",
+            "scope": "saved world"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "xtonesreworked": {
+      "1.1.1-1.21.1": {
+        "atm_comparison": {
+          "status": "no-pack-override-observed"
+        },
+        "layers": [
+          "frontier",
+          "late-crafts"
+        ],
+        "migration": "Keep the same enabled packs and load order. Test worldgen changes in new chunks.",
+        "readers": [],
+        "seeds": [],
+        "status": "data-defined"
+      }
+    },
+    "yungsbridges": {
+      "0.4.2": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "next"
+        ],
+        "migration": "Keep both variables unset on ordinary profiles. Existing terrain persists in the world and is not regenerated by copying a profile config. Use fresh river chunks for the diagnostic trial.",
+        "readers": [
+          {
+            "defaults": {
+              "YUNGSBRIDGES_FORCE": null,
+              "YUNGSBRIDGES_LOG": null
+            },
+            "evidence": [
+              "Packaged src/runtime.rs defines the environment switches, fresh-chunk checks and placement pipeline."
+            ],
+            "file": null,
+            "kind": "environment",
+            "scope": "server process"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    },
+    "zoom": {
+      "3.0.5": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "outlands"
+        ],
+        "migration": "Zoom behavior controls.",
+        "readers": [
+          {
+            "evidence": "src/lib.rs",
+            "file": null,
+            "kind": "Horizon mod settings",
+            "migration": "Zoom behavior controls.",
+            "reader_defaults": {
+              "sensitivity": true,
+              "smooth": true
+            },
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
+      }
+    }
+  },
+  "schema": 1,
+  "summary": {
+    "package_ids": 131,
+    "statuses": {
+      "data-defined": 68,
+      "fixed-reviewed": 23,
+      "reader-recorded": 42
+    },
+    "version_rows": 133
+  }
+}

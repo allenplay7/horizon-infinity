@@ -5,6 +5,7 @@ from pathlib import Path
 import runpy
 import shutil
 import tempfile
+from zipfile import BadZipFile
 
 TOOLS = Path(__file__).resolve().parent
 
@@ -15,15 +16,17 @@ def parse_args(argv=None):
     parser.add_argument("--outlands", action="store_true")
     parser.add_argument("--frontier", action="store_true")
     parser.add_argument("--expanded", action="store_true")
-    parser.add_argument("--world-packs", action="store_true")
+    world = parser.add_mutually_exclusive_group()
+    world.add_argument("--bare", action="store_true", help="Install Outlands without world packs")
+    world.add_argument("--world-packs", action="store_true", help="Install six world ZIPs without ATM structures")
     parser.add_argument("--share", action="store_true")
     parser.add_argument("--atm-structures", type=Path, metavar="HELLISHTRIALS_JAR",
-                        help="Also stage local Nether Trials and Illager Warship")
+                        help="Use the exact local Nether Trials JAR for the eight-ZIP Outlands world")
     args = parser.parse_args(argv)
-    if args.atm_structures and not (args.outlands and args.world_packs):
-        parser.error("--atm-structures requires --outlands --world-packs")
-    if args.world_packs and not args.outlands:
-        parser.error("--world-packs requires --outlands")
+    if (args.bare or args.world_packs or args.atm_structures) and not args.outlands:
+        parser.error("--bare, --world-packs and --atm-structures require --outlands")
+    if args.bare and args.atm_structures:
+        parser.error("--bare cannot be combined with --atm-structures")
     return args
 
 
@@ -31,8 +34,14 @@ def stage(args):
     out = args.destination
     if out.exists() or out.is_symlink():
         raise FileExistsError(out)
-    world_worker = runpy.run_path(str(TOOLS / "outlands-world.py")) if args.world_packs else None
-    structures = world_worker["preflight_structures"](args.atm_structures) if args.atm_structures else None
+    cache = Path(os.getenv("INFINITY_CACHE", TOOLS.parent / ".cache"))
+    world_worker = None
+    structures = None
+    if args.outlands and not args.bare:
+        world_worker = runpy.run_path(str(TOOLS / "outlands-world.py"))
+        structures = world_worker["preflight"](
+            cache, jar=args.atm_structures, include_structures=not args.world_packs or args.atm_structures is not None
+        )
     base = runpy.run_path(str(TOOLS / "build-pack.py"))
     frontier = args.frontier or args.outlands
     expanded = args.expanded or frontier
@@ -59,7 +68,6 @@ def stage(args):
             sides.update(read("pack/outlands.json")["packages"])
         server = {i: p for i, p in all_pins.items() if sides[i]["side"] != "client"}
 
-    cache = Path(os.getenv("INFINITY_CACHE", TOOLS.parent / ".cache"))
     for i, pin in server.items():
         archive = cache / pin["url"].split("/")[-1]
         if base["digest"](archive.read_bytes()) != pin["sha256"]:
@@ -87,7 +95,12 @@ def stage(args):
         else:
             world_worker["prepare"](out, cache, server=True, atm_structures=structures)
     print(len(server), "server packages staged")
+    if world_worker is not None:
+        print("Before first startup set the server world name to InfinityOutlandsPlus.")
 
 
 if __name__ == "__main__":
-    stage(parse_args())
+    try:
+        stage(parse_args())
+    except (ValueError, OSError, BadZipFile) as error:
+        raise SystemExit(str(error)) from None

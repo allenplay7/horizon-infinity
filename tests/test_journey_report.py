@@ -16,6 +16,31 @@ class JourneyReportTests(unittest.TestCase):
             path.write_bytes(b"".join((json.dumps(row) + "\n").encode() for row in rows) + trailing)
             return TOOL["report"](path)
 
+    def test_right_mouse_use_in_world(self):
+        for event in ("down", "up", "click"):
+            args = ["mouse", "right", event]
+            self.assertEqual(TOOL["validate_action"](args, {}, 1, "playing"), "mouse")
+            for screen in (None, "inventory", "station", "paused", "container"):
+                with self.assertRaises(TOOL["TraceError"]):
+                    TOOL["validate_action"](args, {}, 1, screen)
+        for extra in ([], ["middle", "click"], ["left", "down"], ["right", "drag"],
+                      ["right", "up", "extra"]):
+            with self.assertRaises(TOOL["TraceError"]):
+                TOOL["validate_action"](["mouse", *extra], {}, 1, "playing")
+
+    def test_delayed_hopper_screen(self):
+        use = [["interact", "2", "8", "-1"],
+               {"ok": True, "screen": "playing",
+                "block": {"block": "minecraft:hopper", "loaded": True, "pos": [2, 8, -1]}}]
+        take = [["click-slot", "300", "shift"], {"ok": True}]
+        self.summarize([use, take])
+        for rows in ([use, take, take], [use, [["wait", "4"], {"ok": True}], take],
+                     [use, [["click-slot", "305", "shift"], {"ok": True}]],
+                     [use, [["click-slot", "300"], {"ok": True}]],
+                     [[["interact", "2", "9", "-1"], use[1]], take]):
+            with self.assertRaises(TOOL["TraceError"]):
+                self.summarize(rows)
+
     def test_recorded_workshop_survival(self):
         trace = Path(__file__).with_name("workshop-survival.jsonl.gz")
         result = TOOL["report"](trace)

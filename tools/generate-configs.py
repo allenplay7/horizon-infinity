@@ -36,7 +36,56 @@ def seed_native(profile):
         seed_missing(profile / "config" / relative, json.dumps(defaults, indent=2) + "\n")
 
 
+def seed_outlands_hud(profile):
+    flags = profile / "horizon-mods.txt"
+    if not flags.is_file():
+        return
+    enabled = {line.strip() for line in flags.read_text(encoding="utf-8-sig").splitlines()}
+    hud = json.loads((root / "outlands-hud.json").read_bytes())
+    if "mod.blockmeter:true" in enabled and "mod.chunkmap:true" in enabled:
+        binding = hud["blockmeter"]["toggle"]
+        if binding != "key.keyboard.j":
+            raise ValueError("Review Block Meter key")
+        options = profile / "options.txt"
+        vanilla = options.read_text(encoding="utf-8-sig").splitlines() if options.is_file() else []
+        if not any(line.startswith("key.blockmeter.toggle:") or
+                   (line.startswith("key") and binding in line) for line in [*enabled, *vanilla]):
+            with flags.open("ab") as stream:
+                if not flags.read_bytes().endswith(b"\n"):
+                    stream.write(b"\n")
+                stream.write(f"key.blockmeter.toggle:{binding}\n".encode())
+    if "mod.betterpingdisplay:true" in enabled:
+        filename = "betterpingdisplay-client.toml"
+        defaults = (root / "defaults" / filename).read_text(encoding="utf8")
+        fmt = hud["betterpingdisplay"]["textFormatString"]
+        defaults = defaults.replace('textFormatString = "%dms"', 'textFormatString = ' + json.dumps(fmt))
+        if fmt != "%d" or tomllib.loads(defaults)["textFormatString"] != fmt:
+            raise ValueError("Review ping label format")
+        seed_missing(profile / "config" / filename, defaults)
+    if "mod.chunkmap:true" in enabled:
+        filename = "chunkmap-common.toml"
+        defaults = (root / "defaults" / filename).read_text(encoding="utf8")
+        size = json.loads((root / "settings.json").read_bytes())["chunkmap"]["recommended"]["minimap_size"]
+        position = hud["chunkmap"]["minimap_position"]
+        if position != "top_left" or not 40 <= size <= 200:
+            raise ValueError("Review minimap layout")
+        values = {"minimap_position": position, "minimap_size": size}
+        for key, value in values.items():
+            defaults = re.sub("^" + key + " = .*$", key + " = " + json.dumps(value), defaults, flags=re.M)
+            if tomllib.loads(defaults)[key] != value:
+                raise ValueError("Missing minimap field " + key)
+        seed_missing(profile / "config" / filename, defaults)
+    for mod, key, low, high in (("inventory_hud_next", "inv_offset_y", -200, 200),
+                                 ("gearbox_waila", "offset_y", 0, 400)):
+        if f"mod.{mod}:true" in enabled:
+            value = hud[mod][key]
+            if type(value) is not int or not low <= value <= high:
+                raise ValueError("Invalid offset for " + mod)
+            seed_missing(profile / "horizon-mods" / ".horizon-mod-data" / mod / key, str(value))
+
+
 def seed_outlands(profile):
+    seed_outlands_hud(profile)
     settings = json.loads((root / "settings.json").read_bytes())
     overrides = json.loads((root / "atm10.json").read_bytes())["outlands"]
     for mod, values in overrides.items():
@@ -53,6 +102,23 @@ def seed_outlands(profile):
         seed_missing(destination, json.dumps(document, indent=2) + "\n")
 
 
+def seed_stock_client_mod_data(profile):
+    """Seed only the verified WASM JEI setting keys."""
+    mod_id = "jei_horizon"
+    flags = profile / "horizon-mods.txt"
+    if flags.is_file() and f"mod.{mod_id}:true" not in {
+        line.strip() for line in flags.read_text(encoding="utf-8-sig").splitlines()
+    }:
+        return
+    values = json.loads((root / "atm10.json").read_bytes())["stock_client_mod_data"][mod_id]
+    limits = {"max_rows": (1, 100), "max_columns": (2, 100)}
+    for key, value in values.items():
+        minimum, maximum = limits[key]
+        if type(value) is not int or not minimum <= value <= maximum:
+            raise ValueError(f"Invalid {mod_id}.{key}")
+        seed_missing(profile / "horizon-mods" / ".horizon-mod-data" / mod_id / key, str(value))
+
+
 def apply(profile, expanded=False):
     for i,r in json.loads((root/'settings.json').read_bytes()).items():
         if not r['file']:continue
@@ -66,6 +132,7 @@ def apply(profile, expanded=False):
             assert tomllib.loads(text)[k]==n
         seed_missing(dest, text)
 
+    seed_stock_client_mod_data(profile)
     if expanded:
         seed_expansion(profile)
 

@@ -1,5 +1,11 @@
 # Unreleased
 
+- [Checked all 62 Outlands packages](docs/outlands-checks.md) and restored the Certus Quartz recipe for Infinity Nexus Miner in the default world. Adjusted the minimap, inventory panel, block tooltip and ping label. Block Meter now defaults to J to leave M for Chunk Map.
+
+- [Outlands](docs/setup.md) now prepares the tested eight-ZIP world on both client and server by default. Use `--bare` for the original registry edition. The existing release files are unchanged.
+- [Check the installed files and session log](docs/outlands.md#verify-your-installation) for missing packages, duplicates and startup failures.
+- [Settings by mod](docs/workshop-config-index.md) covers all reviewed profiles. Stock JEI gets the ATM10 ingredient list size limits.
+
 - [Apply ATM10 ore settings](integrations/materials/README.md#atm10-ore-settings) before starting Workshop. A paired dependency fix keeps the Frontier Beacon Core and Valor Core available.
 
 - [Outlands installers](docs/setup.md#add-the-two-atm10-structures) can now add Illager Warship and Nether Trials locally with a single option. Solo and a dedicated guest saw both structures without a native build.

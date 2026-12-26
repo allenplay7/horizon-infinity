@@ -4,6 +4,13 @@
 
 These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with one mod or build may have a different outcome on another version.
 
+## Outlands
+
+- [Review all 62 packages](outlands-checks.md). The 100 ms JEI timeout can occur in solo or multiplayer. [Check a session log](outlands.md#verify-your-installation) even when the launcher reports success.
+- The Miner recipe fix restores Certus Quartz. Another 57 optional integrations remain unavailable. Kotost Gems registers items without a crafting route. A spawner with incomplete data lost its mob type after placement in a test world. A zombie spawner with a populated spawn list preserved its mob.
+- With Librarian Filter, include a level on the sign, such as `mending 1`. A bare name can fail. The HUD layout was tested at 960 by 600. Ping values can crowd long player names and the block tooltip can overlap larger player lists.
+- The three [optional client extras](client-extras.md) stayed outside the default setup. The Workshop native group still requires its own build and testing.
+
 ## Combined multiplayer trial
 
 [Workshop setup and results](combined.md) cover a separate Windows native build. The WASM viewer times out on this group. The native viewer passed recipe search and crafting transfer after an initial delay. An [optional local fix](../integrations/textures/README.md) converts seven ElevatorID textures for ChunkMap. The 113-package guest reported zero missing map colours after restart. Six dedicated atlas errors and nine Lootr advancement errors remain. Lootr’s custom triggers are unavailable. The ComputerCraft port has no full ROM. The seven additional Workshop ports need more survival and long-session testing.

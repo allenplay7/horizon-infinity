@@ -13,14 +13,16 @@ def parse_args(argv=None):
     edition.add_argument('--outlands',action='store_true',help='Install Experimental 4 with the reviewed defaults')
     edition.add_argument('--frontier',action='store_true',help='Install the 43-mod Experimental 3 profile')
     edition.add_argument('--expanded',action='store_true',help='Install the 20-mod Experimental 2 profile')
-    parser.add_argument('--world-packs', action='store_true', help='Add five reviewed world packs to a new Outlands profile')
-    parser.add_argument('--atm-structures', type=Path, metavar='HELLISHTRIALS_JAR',
-                        help='Also stage local Nether Trials and Illager Warship')
-    args=parser.parse_args(argv)
-    if args.atm_structures and not (args.outlands and args.world_packs):
-        parser.error('--atm-structures requires --outlands --world-packs')
-    if args.world_packs and not args.outlands:
-        parser.error('--world-packs requires --outlands')
+    world = parser.add_mutually_exclusive_group()
+    world.add_argument("--bare", action="store_true", help="Install Outlands without world packs")
+    world.add_argument("--world-packs", action="store_true", help="Install six world ZIPs without ATM structures")
+    parser.add_argument("--atm-structures", type=Path, metavar="HELLISHTRIALS_JAR",
+                        help="Use the exact local Nether Trials JAR for the eight-ZIP Outlands world")
+    args = parser.parse_args(argv)
+    if (args.bare or args.world_packs or args.atm_structures) and not args.outlands:
+        parser.error("--bare, --world-packs and --atm-structures require --outlands")
+    if args.bare and args.atm_structures:
+        parser.error("--bare cannot be combined with --atm-structures")
     return args
 
 
@@ -29,8 +31,14 @@ def instance_cli(launcher,*args):
 
 
 def install(args):
-    world_worker = runpy.run_path(str(tools/'outlands-world.py')) if args.world_packs else None
-    structures = world_worker['preflight_structures'](args.atm_structures) if args.atm_structures else None
+    cache = Path(os.getenv("INFINITY_CACHE", root / ".cache"))
+    world_worker = None
+    structures = None
+    if args.outlands and not args.bare:
+        world_worker = runpy.run_path(str(tools / "outlands-world.py"))
+        structures = world_worker["preflight"](
+            cache, jar=args.atm_structures, include_structures=not args.world_packs or args.atm_structures is not None
+        )
     launcher=args.launcher or str(Path(os.environ['LOCALAPPDATA'])/'Programs/Horizon Launcher/horizon-launcher.exe')
 
     def cli(*command):
@@ -56,7 +64,6 @@ def install(args):
         archive=root/'dist/horizon-infinity-0.1.0-experimental.1.hpack'
     with zipfile.ZipFile(archive) as z:m=tomllib.loads(z.read('horizon-modpack.toml').decode())
     if {i['id']:i['sha256'] for i in m['mods']}!={k:v['sha256'] for k,v in pins.items()}:raise ValueError('Lock mismatch')
-    cache=Path(os.getenv('INFINITY_CACHE',root/'.cache'))
     try:
         cli('create',name)
         instance=next(i for i in cli('list') if i['name']==name)
@@ -84,6 +91,16 @@ def install(args):
             else:
                 world_worker['prepare'](home,cache,atm_structures=structures)
         print(name,'installed:',len(pins),'checked files')
+        if world_worker is not None:
+            print('Start the prepared world with this PowerShell command')
+            print(f'& "{launcher}" play --instance "{name}" --world InfinityOutlandsPlus')
+        if args.outlands:
+            print("If JEI disappears, check the latest session after entering a world")
+            print(f'python tools/check-session.py "{home / "logs" / "latest.log"}" --kind trap --kind mod-load')
     finally:
         if not any(i['id']==previous and i['selected'] for i in cli('list')):cli('select',previous)
-if __name__=='__main__':install(parse_args())
+if __name__ == "__main__":
+    try:
+        install(parse_args())
+    except (ValueError, OSError, zipfile.BadZipFile) as error:
+        raise SystemExit(str(error)) from None

@@ -1,0 +1,17 @@
+{
+  "chunkmap": {
+    "minimap_position": "top_left"
+  },
+  "inventory_hud_next": {
+    "inv_offset_y": -76
+  },
+  "gearbox_waila": {
+    "offset_y": 23
+  },
+  "betterpingdisplay": {
+    "textFormatString": "%d"
+  },
+  "blockmeter": {
+    "toggle": "key.keyboard.j"
+  }
+}

@@ -1221,6 +1221,8 @@
           "bookmarkList.drawBackground": false,
           "bookmarks.addBookmarksToFrontEnabled": false,
           "ingredientList.drawBackground": false,
+          "ingredientList.maxColumns": 18,
+          "ingredientList.maxRows": 99,
           "search.creativeTabSearchMode": "DISABLED",
           "search.modNameSearchMode": "REQUIRE_PREFIX",
           "search.resourceLocationSearchMode": "DISABLED",
@@ -1229,7 +1231,8 @@
         }
       },
       "horizon_config_catalogs": [
-        "configs/settings.json"
+        "configs/settings.json",
+        "configs/atm10.json"
       ],
       "note": "ATM supplies client settings and an item blacklist. Porting a blacklist needs recipe-viewer support and Horizon item IDs for the entries. No such mapping was verified.",
       "status": "selected-values-compared",
@@ -1248,6 +1251,8 @@
           "bookmarkList.drawBackground": false,
           "bookmarks.addBookmarksToFrontEnabled": false,
           "ingredientList.drawBackground": false,
+          "ingredientList.maxColumns": 18,
+          "ingredientList.maxRows": 99,
           "search.creativeTabSearchMode": "DISABLED",
           "search.modNameSearchMode": "REQUIRE_PREFIX",
           "search.resourceLocationSearchMode": "DISABLED",
@@ -2426,6 +2431,24 @@
     "sha256": "3127cb3e9341358438dd8702f3a5487fe99a4194789484d3a43c35949e8483e9"
   },
   "supported_mappings": [
+    {
+      "atm_file": "overrides/config/jei/jei-client.ini",
+      "atm_key": "ingredientList.maxRows",
+      "classification": "adopt-for-new-stock-client",
+      "horizon_file": "horizon-mods/.horizon-mod-data/jei_horizon/max_rows",
+      "horizon_key": "max_rows",
+      "mod": "jei_horizon",
+      "value": 99
+    },
+    {
+      "atm_file": "overrides/config/jei/jei-client.ini",
+      "atm_key": "ingredientList.maxColumns",
+      "classification": "adopt-for-new-stock-client",
+      "horizon_file": "horizon-mods/.horizon-mod-data/jei_horizon/max_columns",
+      "horizon_key": "max_columns",
+      "mod": "jei_horizon",
+      "value": 18
+    },
     {
       "atm_file": "overrides/config/enchdesc.json",
       "atm_key": "only_on_books.value",

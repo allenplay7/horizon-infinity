@@ -1,11 +1,14 @@
 # ATM10 8.8 settings comparison
 
-Horizon Infinity uses four ATM10 settings when seeding new profiles. Five other fields checked from profile files already match the port defaults.
+[Browse all configurations by package](workshop-config-index.md) · [Apply settings](settings.md)
+
+Horizon Infinity uses six ATM10 settings when seeding new profiles. Five other fields checked from profile files already match the port defaults.
 
 | Horizon package | Setting | ATM10 8.8 value | Result |
 | --- | --- | --- | --- |
 | Enchantment Descriptions | `only_on_books.value` | `true` | New Outlands profiles show descriptions on enchanted books only. Existing files keep their values. |
 | Enchantment Descriptions | `enabled.value` | `true` | Matches the pinned file default. The in-game display toggle can also disable descriptions. |
+| JEI (Outlands WASM) | Ingredient list maximum rows and columns | 99 and 18 | Seed missing keys individually. Screen size limits the visible list. [Startup issue](outlands.md#recipe-viewer) |
 | Gearbox Veinminer | Maximum blocks per activation | 64 | Set the new-profile limit to 64. |
 | Iron Furnaces Foundry | `misc.lightupdates` | `true` | Set for new profiles. This value suppresses furnace light emission while lit. |
 | Mekanism | `heatGeneration` | 800 J input | Set for new profiles. This is the generator's base heat input. |
@@ -23,7 +26,7 @@ python tools/check-atm-defaults.py PATH_TO_PROFILE
 python tools/check-atm-defaults.py PATH_TO_PROFILE --workshop
 ```
 
-Use the first command for Outlands and the second for Workshop with Outlands. The generated Outlands config fixture matched **4 of 4** fields. The installed Windows Workshop profile matched **9 of 9** fields in a read-only check. The command checks files, while the source comparisons below document port defaults that require no seeding.
+Use the first command for Outlands and the second for Workshop with Outlands. The Windows Outlands profile matched **6 of 6** fields, including both JEI files. The check verifies stored values even if the viewer has stopped. The installed Windows Workshop profile matched **9 of 9** fields in a read-only check. The command checks files, while the source comparisons below document port defaults that require no seeding.
 
 ## Differences you may notice
 
@@ -37,7 +40,7 @@ Use the first command for Outlands and the second for Workshop with Outlands. Th
 | Mystical Agriculture | The ATM crop and ore settings are recorded. The Harvest pin has fixed behavior and no registered config hook for them. |
 | Explorer and Nature compasses | Papillon Compass is an alternative. Search-radius and sampling settings use different algorithms, and a matching cap was not established. |
 | FTB Ultimine | The 64-block limit carries over. The implementations apply exhaustion differently, so the two numbers use different scales. |
-| JEI, Lootr, EnderStorage and DimStorage | JEI's ATM client files were found and require a separate item and behavior compatibility review. The pinned DimStorage and EnderStorage archives register their own config files. No corresponding ATM override was observed for either package or for Lootr. |
+| JEI, Lootr, EnderStorage and DimStorage | JEI row and column limits have a stock mapping. The item blacklist still needs a separate review. The pinned DimStorage and EnderStorage archives register their own config files. No corresponding ATM override was observed for either package or for Lootr. |
 
 ## Additional verified defaults
 

@@ -69,6 +69,7 @@ NOTES = {
     "infinity_materials": "Original pack ore placements use one compiled data feature per material with fixed distributions. See Mekanism for the Java ore groups. These affect newly generated chunks.",
     "integrateddynamics": "Battery capacity matches the compiled port. ATM includes configurable network and machine controls with no verified native config equivalent.",
     "ironfurnaces_foundry": "Speed and energy fields are readable in the port. The same true lightupdates value suppresses active light on both implementations. Horizon emits an XP-cap option but the pinned source does not read it.",
+    "jei_horizon": "The pinned WASM viewer reads the ingredient-list row and column limits as registered numeric settings. Stock clients seed missing keys. Geometry still constrains the visible grid.",
     "jei_hzn": "The native Foundry companion uses its own search and overlay settings. ATM item blacklist translation is unverified.",
     "jei_horizon": "ATM supplies client settings and an item blacklist. Porting a blacklist needs recipe-viewer support and Horizon item IDs for the entries. No such mapping was verified.",
     "mekanism": "The heat-generator fields are exposed by the native settings reader. Broader machine, tier and ore tuning has no verified config surface. Horizon ore placement is provided by Infinity Materials.",
@@ -105,6 +106,7 @@ SELECTED = {
     "jei/jei-client.ini": (
         "appearance.centerSearch", "bookmarks.addBookmarksToFrontEnabled",
         "ingredientList.drawBackground", "bookmarkList.drawBackground",
+        "ingredientList.maxRows", "ingredientList.maxColumns",
         "search.modNameSearchMode", "search.tagSearchMode", "search.tooltipSearchMode",
         "search.resourceLocationSearchMode", "search.creativeTabSearchMode",
     ),
@@ -219,6 +221,8 @@ def extract(archive, relative):
         ini.read_string(raw)
         document = {section: {key: {"true": True, "false": False}.get(value, value)
                               for key, value in ini[section].items()} for section in ini.sections()}
+        for key in ("maxRows", "maxColumns"):
+            document["ingredientList"][key] = ini.getint("ingredientList", key)
     elif relative.endswith(".json5"):
         # This release's hash-pinned Powah file uses JSON plus comments and trailing commas.
         without_comments = re.sub(r"/\*[\s\S]*?\*/|//[^\n]*", "", raw)
@@ -397,7 +401,7 @@ def compare(archive):
         for mod in index:
             settings_index[mod].append(f"configs/{filename}")
     atm_seed = local_json("configs/atm10.json")
-    for mod in atm_seed["native"].keys() | atm_seed["outlands"].keys():
+    for mod in atm_seed["native"].keys() | atm_seed["outlands"].keys() | atm_seed["stock_client_mod_data"].keys():
         settings_index[mod].append("configs/atm10.json")
     packages = locked_packages()
     rows = {}
@@ -433,6 +437,8 @@ def compare(archive):
     def value(mod, source_file, field):
         return rows[mod]["atm_values"][f"overrides/config/{source_file}"][field]
     settings = [
+        ("jei_horizon", "jei/jei-client.ini", "ingredientList.maxRows", "horizon-mods/.horizon-mod-data/jei_horizon/max_rows", "max_rows", "adopt-for-new-stock-client"),
+        ("jei_horizon", "jei/jei-client.ini", "ingredientList.maxColumns", "horizon-mods/.horizon-mod-data/jei_horizon/max_columns", "max_columns", "adopt-for-new-stock-client"),
         ("ench_desc", "enchdesc.json", "only_on_books.value", "ench_desc.json", "only_on_books.value", "adopt-for-new-outlands-profiles"),
         ("ench_desc", "enchdesc.json", "enabled.value", "ench_desc.json", "enabled.value", "matches-port-default"),
         ("ae2_horizon", "ae2-common.toml", "general.channels", "ae2_horizon/channels.txt", "channels", "matches-port-default"),

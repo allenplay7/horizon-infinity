@@ -1,0 +1,125 @@
+{
+  "game": "26.4.1",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "packages": {
+    "fps_overlay": {
+      "api": "0.2",
+      "file": "fps_overlay-3.0.4.hmod",
+      "game": "26.3",
+      "kind": "wasm",
+      "license": "MIT",
+      "published": "2026-12-21",
+      "sdk": "c666da0ce8ba97d5542e9d321d40f9df10455e29",
+      "settings": {
+        "available": {
+          "corner": [
+            "top_left",
+            "top_right",
+            "bottom_left",
+            "bottom_right"
+          ],
+          "lows": [
+            false,
+            true
+          ]
+        },
+        "defaults": {
+          "corner": "top_left",
+          "lows": false
+        },
+        "menu": "Options > Mods",
+        "note": "Existing official-extra preferences may override the port defaults.",
+        "source": "src/lib.rs"
+      },
+      "sha256": "bfce69c2df68d8db6f650169a9e3ccddd3750f53da4665be37ba7dc1461548da",
+      "side": "client",
+      "size": 3814000,
+      "source": "https://github.com/horizon-rust/horizon-mods/tree/main/native/fps-overlay",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/fps_overlay-3.0.4/fps_overlay-3.0.4.hmod",
+      "uses_sha256": "dfb759d5c2140d6adc8d3df1229290b9bd56a4719f16831ad42b9c201abe3414",
+      "version": "3.0.4",
+      "wasm_sha512": "ab3896290c480ea265ba2cd08f714f9504f9260806dfba3f61e20d925d16702a7c1169cfcf8c5dcc44e7164fea762b79125c66550f3453086471094ad67dceb0"
+    },
+    "particlerain": {
+      "api": "0.2",
+      "file": "particlerain.hmod",
+      "game": "26.3",
+      "kind": "wasm",
+      "license": "MIT",
+      "published": "2026-12-22",
+      "sdk": "c666da0ce8ba97d5542e9d321d40f9df10455e29",
+      "settings": {
+        "available": [
+          "particle density, distance and weather rules",
+          "wind and volume",
+          "vanilla weather rendering",
+          "per-effect editor"
+        ],
+        "files": [
+          "particlerain-options.json",
+          "particlerain-particles.json"
+        ],
+        "menu": "Options > Mods > Particle Rain > Editor",
+        "sample_defaults": {
+          "particleAmount": 1500,
+          "particleDistance": 16.0,
+          "rainVolume": 0.2,
+          "renderDefaultRain": false,
+          "renderDefaultSnow": false,
+          "snowVolume": 0.1,
+          "stormDensity": 1.5,
+          "windVolume": 0.1
+        },
+        "source": "src/config.rs"
+      },
+      "sha256": "0945b7fe2052524356a34a4599bdbaa696d0958c9c241802a6d1398678708a9c",
+      "side": "client",
+      "size": 4501784,
+      "source": "https://github.com/sivorytks/particle-rain-horizon",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/particlerain-0.1.0/particlerain.hmod",
+      "uses_sha256": "44f26d316caa7f4000f79c76a39ea118218f833e7605a66e49ad15e6acf9fd97",
+      "version": "0.1.0",
+      "wasm_sha512": "b0eccc5ab39eb39f85a349e7312658e593b11029e6795d4b7a1e7c2ea0344351411b47c68a7d01f67c6d43de6a92c50b74b58a62b95cb7fc1eb6b3f83ad72eb2"
+    },
+    "smooth_swapping": {
+      "api": "0.2",
+      "file": "smooth_swapping-1.0.0.hmod",
+      "game": "26.3",
+      "kind": "wasm",
+      "license": "LGPL-3.0-or-later",
+      "published": "2026-12-23",
+      "sdk": "c666da0ce8ba97d5542e9d321d40f9df10455e29",
+      "settings": {
+        "available": {
+          "animation_speed": {
+            "maximum": 500,
+            "minimum": 10,
+            "step": 10
+          },
+          "curve": [
+            "original",
+            "linear",
+            "fast_start",
+            "overshoot"
+          ]
+        },
+        "defaults": {
+          "animation_speed": 100,
+          "curve": "original",
+          "enabled": true
+        },
+        "menu": "Options > Mods",
+        "source": "src/lib.rs, src/curve.rs"
+      },
+      "sha256": "d8ca245a9d4eacd41bd8fd8a359dcd6c4304e33ac94ca7fb8c0e4fd8563cc503",
+      "side": "client",
+      "size": 3838334,
+      "source": "https://github.com/Mafinovich/smooth-swapping-horizon",
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/smooth_swapping-1.0.0/smooth_swapping-1.0.0.hmod",
+      "uses_sha256": "6777995ba0ccd5a908f65a8d61d8078a1d89540f5481bb6e0e63a4f4d7e9eda7",
+      "version": "1.0.0",
+      "wasm_sha512": "3548de9376fa648d9e80e8f25eee89b1a9ee8ee339599d1b44134cd4e38118b5055f2b3ab8857d7ecd5c11208ea90e15c8d15137bb2c2bb045deca48b73181ac"
+    }
+  },
+  "schema": 1
+}

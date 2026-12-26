@@ -27,11 +27,34 @@ The dedicated test used 50 server packages and one guest over loopback. The serv
 
 [View the Aquite axe recipe on the connected guest](images/outlands-aquite-axe.png)
 
+## Recipe viewer
+
+If the item list is missing, close the game and reopen it. The stock JEI viewer can stop while decoding recipes at startup, including on a second launch. The same 100 ms timeout occurred with and without the optional client extras. Changing the maximum list size did not prevent it. The built-in recipe book remains available. The separate [Workshop profile](combined.md) uses native JEI. Keep only one viewer active.
+
+## What changed in the main install
+
+The latest source installer prepares the eight-ZIP world for solo play and hosting. Its compatibility ZIP also corrects one Infinity Nexus Miner recipe. The original checks for `ae2` but the installed mod ID is `ae2_horizon`. The fix changes just that check, preserving the original items, energy and Fortune rules. [Recipe audit and retest](outlands-checks.md#dedicated-server-review)
+
+Fresh client profiles place the minimap at the upper left, raise the inventory panel and move the block tooltip below the first player row. The ping label shows milliseconds as a number. [Guest screenshot](images/outlands-hud.png) · [Settings](../configs/outlands-hud.json)
+
+## Verify your installation
+
+[Checks by mod](outlands-checks.md) cover the evidence for each package. Run these commands from the extracted repository, substituting the actual profile and log paths.
+
+```powershell
+python tools/check-outlands.py PATH_TO_PROFILE
+python tools/check-outlands.py PATH_TO_SERVER --server
+python tools/check-atm-defaults.py PATH_TO_PROFILE
+python tools/check-session.py PATH_TO_PROFILE/logs/latest.log --kind trap --kind mod-load
+```
+
+The first two checks are for the default eight-ZIP install. They read package hashes, enable flags and the world folder without changing anything. A correct file set can still fail at runtime. Run the last command after entering the world. Remove both `--kind` filters to review other warnings. A nonzero exit flags findings or a file the checker could not read. [Known issues](limitations.md)
+
 ## Local ATM10 structures
 
 [Current installer instructions](setup.md#add-the-two-atm10-structures) · [Test record](../tests/structures.json) · [Screenshots](structures.md)
 
-The regular Horizon engine ran Illager Warship and Nether Trials on Windows with the 62 client packages, 50 server packages, one registration companion on each side and eight matching world ZIPs. This option uses the installer in the current source tree. The original Experimental 4 release archive predates it. Both installer commands produced the same eight ZIP hashes as the runtime tests. The isolated launcher shared all 62 registry archives through hard links and restored its previous selection.
+The regular Horizon engine ran Illager Warship and Nether Trials on Windows with the 62 client packages, 50 server packages, one registration companion on each side and eight matching world ZIPs. The current source installer prepares this world by default. The original Experimental 4 release archive predates it. Both installer commands produced the same eight ZIP hashes as the runtime tests. The isolated launcher shared all 62 registry archives through hard links and restored its previous selection.
 
 On seed `4242`, solo play and a guest on the dedicated server confirmed a ship with 16 nearby pillagers, a chest and a barrel. In the Nether, both saw a spawner and two vault variants. Both key types dropped in solo loot-table probes. The tests used commands. The [larger Workshop test](nether-trials.md) also checked key use and the spawner lifecycle.
 
