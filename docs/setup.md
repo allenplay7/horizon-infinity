@@ -41,3 +41,9 @@ python -m unittest discover -s tests -v
 Use `python tools/smoke.py PATH_TO_NIGHTLY_DIRECTORY --expanded` on Windows to generate and reopen a disposable solo world. [Solo test record](../tests/windows-expanded.json) · [Known limitations](limitations.md)
 
 The compatibility lists use the ATM10 8.8 manifest, Horizon's historical mod-ID CSV and published registry metadata. The scheduled workflow searches for updates and opens review proposals. Gameplay promotion requires a separate test. [Match review](match-review.md)
+
+## Reviewing updates
+
+The [candidate report](../database/candidates.json) compares all external pins with the registry, including the optional trials. A registry difference can be an older build. Each changed public package is evaluated in a temporary candidate manifest. Unchanged packages reuse the verified cache. Temporary candidate files are discarded and the current locks stay intact.
+
+Trial candidates get an archive, target and dependency check. They still need a native build when applicable and gameplay checks before promotion. If a download reuses an existing filename, the cache verifies its replacement first, preserving the previous bytes for linked stages.

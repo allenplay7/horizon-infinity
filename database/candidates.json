@@ -1,6 +1,45 @@
 {
+  "ironfurnaces_foundry": {
+    "note": "Independent upstream pin. Registry differences can be older builds.",
+    "pinned": "0.3.5-dev.17",
+    "profile": "trial",
+    "result": "native-sdk-mismatch, different-game-target",
+    "sha256": "93f2a1abbf2695c84f9ddd043efd0ba15fd0bb7967b7398112502c8895d4a85c",
+    "status": "Static checks failed",
+    "version": "0.3.4"
+  },
+  "lootr": {
+    "note": "Independent upstream pin. Registry differences can be older builds.",
+    "pinned": "0.4.7+hz.0342a42",
+    "profile": "trial",
+    "result": "native-sdk-mismatch, different-game-target",
+    "sha256": "107da4bf62e3be1c2e5c7a66324addb76fd94a1507919dea4af86e92d689e04d",
+    "status": "Static checks failed",
+    "version": "0.4.7"
+  },
+  "mekanism": {
+    "note": "Independent upstream pin. Registry differences can be older builds.",
+    "pinned": "0.4.0+hz.0342a42",
+    "profile": "trial",
+    "result": "native-sdk-mismatch, different-game-target",
+    "sha256": "f2c89ab9dc92b4a68a49d734cbc68e4ccadc6e74f70c41cdeb2ae7e2cb33be86",
+    "status": "Static checks failed",
+    "version": "0.2.69"
+  },
+  "occultism_horizon": {
+    "note": "Independent upstream pin. Registry differences can be older builds.",
+    "pinned": "0.14.0-alpha.1",
+    "profile": "trial",
+    "result": "native-sdk-mismatch, different-game-target",
+    "sha256": "83089f9281a9997c2ee331b9e983e77e097bec597cee591059ff89f2eca1530d",
+    "status": "Static checks failed",
+    "version": "0.12.2-alpha.1"
+  },
   "papillon_combat": {
+    "pinned": "1.0.0",
+    "profile": "registry",
     "result": "20 verified packages, 2566 resource IDs, 914 recipe signatures 5c73cae8d30888e7858f27f5ebf1fd80170cb2467911e914893a24ead5460bed",
+    "sha256": "2c70afe7ffbf71e9b2c79a86a04cc667d68af717f4f24d44a656d04740f49239",
     "status": "Requires gameplay review",
     "version": "1.1.0"
   }

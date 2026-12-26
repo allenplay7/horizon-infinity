@@ -45,3 +45,9 @@ Three more packages joined the same test world, bringing the totals to **31 on t
 | [Wearable Lanterns 1.0.1-horizon.3](https://github.com/lavoide/horizon-ports/tree/main/trinketlantern) | The lantern equipped in Trinkets slot 310 and stayed there. Emitted light requires Radiant Gear, which was absent. |
 
 Use `python tools/field-trial.py NEW_OVERLAY` to stage the [three pinned packages](../pack/field-trial.json) once. Only use this overlay on the ten-native-project trial with Trinkets installed. Add the three files to each trial profile’s `horizon-mods` and enable their IDs. The overlay is outside the public download.
+
+## Adding mods to an existing world
+
+The same disposable dedicated world ran with 21, then 28, then 31 packages on Horizon `0342a42`. Both players joined on all eight recorded boots. After adding the last three packages, we reopened the original Refined Storage Creative Controller. The enchanting table still held the sword and six lapis, both trinket slots were filled, and Sharpness I remained on the book. The cactus remained two blocks tall. [Upgrade evidence](../tests/additive-upgrade.json)
+
+The [upgrade check](../tools/check-upgrade.py) reads the earlier server logs and revisits those specific blocks and menus. It requires the marked loopback fixture and both players in their test positions. This covers one sequence of additions. It does not establish that removing a mod, upgrading an engine or changing an existing block ID is safe.

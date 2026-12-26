@@ -1,0 +1,76 @@
+{
+  "scope": "One additive local trial on 0342a42, no removals or game version changes",
+  "boots_with_two_players": [
+    {
+      "packages": 21,
+      "controller_read": true,
+      "gem_read": false,
+      "balloon_located": false
+    },
+    {
+      "packages": 21,
+      "controller_read": true,
+      "gem_read": false,
+      "balloon_located": false
+    },
+    {
+      "packages": 28,
+      "controller_read": false,
+      "gem_read": true,
+      "balloon_located": false
+    },
+    {
+      "packages": 28,
+      "controller_read": false,
+      "gem_read": true,
+      "balloon_located": false
+    },
+    {
+      "packages": 28,
+      "controller_read": false,
+      "gem_read": false,
+      "balloon_located": false
+    },
+    {
+      "packages": 31,
+      "controller_read": false,
+      "gem_read": false,
+      "balloon_located": true
+    },
+    {
+      "packages": 31,
+      "controller_read": false,
+      "gem_read": false,
+      "balloon_located": false
+    },
+    {
+      "packages": 31,
+      "controller_read": true,
+      "gem_read": false,
+      "balloon_located": false
+    }
+  ],
+  "cactus": true,
+  "sharpness": true,
+  "creative_controller_opened": true,
+  "enchanting_table": {
+    "600": {
+      "id": "minecraft:iron_sword",
+      "count": 1
+    },
+    "601": {
+      "id": "minecraft:lapis_lazuli",
+      "count": 6
+    }
+  },
+  "equipment": {
+    "306": {
+      "id": "things:mining_gloves",
+      "count": 1
+    },
+    "310": {
+      "id": "trinketlantern:carry_lantern",
+      "count": 1
+    }
+  }
+}

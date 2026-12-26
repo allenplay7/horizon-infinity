@@ -1,5 +1,5 @@
 """Build an experimental profile from reviewed registry pins. No floating upgrades."""
-import hashlib,json,os,re,zipfile,tomllib,subprocess
+import hashlib,json,os,re,zipfile,tomllib,subprocess,tempfile
 from pathlib import Path
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -10,16 +10,27 @@ def save(name,data):
 def check(ok,message):
     if not ok:raise ValueError(message)
 def digest(b):return hashlib.sha256(b).hexdigest()
-def inspect(item):
-    i,v=item
-    cache=Path(os.getenv('INFINITY_CACHE',ROOT/'.cache'))
-    cache.mkdir(exist_ok=True)
+def registry_file(i,v,cache):
+    # Replacing the directory entry keeps existing hard-linked stages intact.
     url=v['url']
-    check(url.startswith('https://github.com/horizon-rust/horizon-mods/releases/download/'),'untrusted URL')
-    f=cache/url.split('/')[-1]
-    if not f.exists() or digest(f.read_bytes())!=v['sha256']:
-        subprocess.run(['curl','-fsSL','--retry','3',url,'-o',str(f)],check=True)
-    check(digest(f.read_bytes())==v['sha256'],i+' hash')
+    check(re.fullmatch(r'https://github[.]com/horizon-rust/horizon-mods/releases/download/[A-Za-z0-9_+%.-]+/[A-Za-z0-9_+%.-]+[.]hmod',url),'untrusted URL')
+    name=url.rsplit('/',1)[-1]
+    cache.mkdir(exist_ok=True,parents=True)
+    f=cache/name
+    if f.is_file() and not f.is_symlink() and digest(f.read_bytes())==v['sha256']:
+        return f
+    with tempfile.TemporaryDirectory(dir=cache) as directory:
+        download=Path(directory)/name
+        subprocess.run(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','3',
+                        '--max-filesize',str(min(int(v['size']),512*1024**2)),url,'-o',str(download)],check=True)
+        check(download.stat().st_size==v['size'] and digest(download.read_bytes())==v['sha256'],i+' hash or size')
+        download.replace(f)
+    return f
+
+def inspect(item,cache=None):
+    i,v=item
+    cache=cache or Path(os.getenv('INFINITY_CACHE',ROOT/'.cache'))
+    f=registry_file(i,v,cache)
     with zipfile.ZipFile(f) as z:
         m=tomllib.loads(z.read('horizon-mod.toml').decode())
         check((m['id'],m['version'],m['api'])==(i,v['version'],'0.2'),i+' metadata')
@@ -60,12 +71,16 @@ def resolve(mods):
     list(TopologicalSorter({i:set(m.get('dependencies',{}))&mods.keys() for i,m in mods.items()}).static_order())
     for group in [['ironfurnaces','ironfurnaces_foundry'],['mekanism','mekanism_horizon'],['jei_hzn','jei_horizon']]:
         check(len(set(group)&mods.keys())<2,'duplicate implementations '+str(group))
-def build():
-    pins=read('pack/pack.lock.json')
+def build(pins=None, *, candidate=None):
+    if pins is None:pins=read('pack/pack.lock.json')
     registry=read('database/horizon-ports.json')
     for i,v in pins.items():
         check(v in registry[i]['versions'] and registry[i]['kind']=='mod',i+' unavailable')
-    with ThreadPoolExecutor(4) as pool:results=list(pool.map(inspect,pins.items()))
+    names=[v['url'].split('/')[-1].casefold() for v in pins.values()]
+    check(len(names)==len(set(names)), 'duplicate archive filename')
+    def inspect_pin(item):
+        return inspect(item, candidate[1] if candidate and item[0]==candidate[0] else None)
+    with ThreadPoolExecutor(4) as pool:results=list(pool.map(inspect_pin,pins.items()))
     mods={i:m for i,m,_,_ in results}
     resolve(mods)
     ids=defaultdict(list)
@@ -75,18 +90,18 @@ def build():
         for key,(args,result) in recipes.items():inputs[args][key]=result
     conflicts={k:v for k,v in ids.items() if len(set(v))>1}
     recipes=[v for v in inputs.values() if len(set(v.values()))>1]
-    save('database/conflicts.json',dict(duplicates=conflicts,recipe_review=recipes,scanned=len(ids),quarantine={
+    if not candidate:save('database/conflicts.json',dict(duplicates=conflicts,recipe_review=recipes,scanned=len(ids),quarantine={
         'ironfurnaces_foundry':'26.3. Retains ironfurnaces IDs.',
         'lootr':'26.3 native build 11cd443',
         'mekanism_horizon':'Requires a separate native build test on 4d72ee1'}))
     check(not conflicts and not recipes,'review conflicts before packaging')
-    save('database/dependencies.json',{i:{k:m.get(k,{}) for k in ['version','side','dependencies','namespaces','conflicts']} for i,m in mods.items()})
+    if not candidate:save('database/dependencies.json',{i:{k:m.get(k,{}) for k in ['version','side','dependencies','namespaces','conflicts']} for i,m in mods.items()})
     lines=['format = 1','id = "horizon_infinity_experimental"','name = "Horizon Infinity | Experimental"','version = "0.1.0-experimental.1"','game = "26.4.1"','authors = ["allenplay7"]','description = "Unofficial technology preview. Start a new world."']
     for i,v in sorted(pins.items()):
         lines.extend(['','[[mods]]',f'id = "{i}"',f'version = "{v["version"]}"',f'sha256 = "{v["sha256"]}"'])
     manifest=('\n'.join(lines)+'\n').encode()
-    (ROOT/'pack/horizon-modpack.toml').write_bytes(manifest)
-    dist=ROOT/'dist'
+    if not candidate:(ROOT/'pack/horizon-modpack.toml').write_bytes(manifest)
+    dist=candidate[1] if candidate else ROOT/'dist'
     dist.mkdir(exist_ok=True)
     out=dist/'horizon-infinity-0.1.0-experimental.1.hpack'
     with zipfile.ZipFile(out,'w') as z:

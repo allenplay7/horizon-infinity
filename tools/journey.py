@@ -89,4 +89,3 @@ if __name__ == "__main__":
     for command in sys.argv[2:]:
         parts = command.split()
         print(json.dumps(journey.call(*parts), separators=(",",":"))[:800])
-
