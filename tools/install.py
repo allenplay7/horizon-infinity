@@ -17,11 +17,48 @@ def parse_args(argv=None):
     edition.add_argument('--frontier',action='store_true',help='Install the 43-mod Experimental 3 profile')
     edition.add_argument('--expanded',action='store_true',help='Install the 20-mod Experimental 2 profile')
     OPTIONS["add_options"](parser, client=True)
-    return OPTIONS["resolve"](parser, parser.parse_args(argv))
+    parser.add_argument("--native-jei", action="store_true", help="Build the reviewed native JEI in this new Outlands instance")
+    parser.add_argument("--trust-native-code", action="store_true",
+                        help="Acknowledge that native JEI runs with your account permissions. The launcher remembers trust.")
+    args = OPTIONS["resolve"](parser, parser.parse_args(argv))
+    if args.native_jei != args.trust_native_code:
+        parser.error("--native-jei and --trust-native-code must be used together")
+    if args.native_jei and (not args.outlands or args.bare or (args.world_packs and args.atm_structures is None)):
+        parser.error("--native-jei requires the full --outlands setup")
+    return args
 
 
 def instance_cli(launcher,*args):
     return json.loads(subprocess.check_output([launcher,'instance',*args,'--json']))
+
+
+NATIVE_ERRORS = (OSError, ValueError, KeyError, StopIteration, zipfile.BadZipFile, subprocess.CalledProcessError)
+
+
+def install_native_viewer(launcher, ident):
+    viewer = runpy.run_path(str(tools / "outlands-viewer.py"))
+    worker = viewer["INSTALL"]
+    adapter = worker["Launcher"](Path(launcher))
+    versions = worker["launcher_data_folder"]() / "versions"
+    try:
+        build = viewer["change"](adapter, versions, ident, None, True, True)
+        if build is None:
+            raise ValueError("The native viewer returned no verified build")
+        return build
+    except NATIVE_ERRORS as error:
+        try:
+            row = viewer["instance"](adapter, ident)
+            if row["version"] != viewer["STOCK"]:
+                raise ValueError("Instance is not on the pinned stock nightly")
+            viewer["validate"]([Path(row["home"])], False)
+        except NATIVE_ERRORS as rollback_error:
+            raise ValueError(
+                f"Native JEI installation failed ({error}). Could not verify stock recovery "
+                f"for the new instance ({rollback_error}). Check it before playing."
+            ) from error
+        raise ValueError(
+            f"Native JEI installation failed ({error}). The new Outlands instance remains on verified stock JEI."
+        ) from error
 
 
 def install(args):
@@ -92,11 +129,14 @@ def install(args):
         if extras is not None:
             installed = extras["stage"](home, cache=cache)
             print(f"Installed client extras: {', '.join(installed)}")
+        if args.native_jei:
+            build = install_native_viewer(launcher, instance["id"])
+            print(f"Verified native JEI for the new Outlands instance at {build}.")
         print(name,'installed:',len(pins),'checked files')
         if world_worker is not None:
             print('Start the prepared world with this PowerShell command')
             print(f'& "{launcher}" play --instance "{name}" --world InfinityOutlandsPlus')
-        if args.outlands:
+        if args.outlands and not args.native_jei:
             print("If JEI disappears, check the latest session after entering a world")
             print(f'python tools/check-session.py "{home / "logs" / "latest.log"}" --kind trap --kind mod-load')
     finally:
@@ -104,5 +144,5 @@ def install(args):
 if __name__ == "__main__":
     try:
         install(parse_args())
-    except (ValueError, OSError, zipfile.BadZipFile) as error:
+    except NATIVE_ERRORS as error:
         raise SystemExit(str(error)) from None

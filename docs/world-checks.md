@@ -29,6 +29,19 @@ Both of these routes opened a full nine-block portal and landed the player at `1
 | Illager Warship, Nether Trials and Small Structures | [Chest, barrels, trial spawner, vaults and campfires](client-extras.md) persisted or were observed in the multiplayer test. |
 | Compatibility ZIP | [Certus Quartz production](outlands-checks.md#miner-production-and-extraction) worked in solo play and on a dedicated server. |
 
+## Files Horizon skips
+
+The generator reports both folder totals and individual subfolders, sometimes more than once per load. The original nine ZIPs stay intact.
+
+| Pack | Unread by the world generator |
+| --- | --- |
+| Nullscape | Two surface builders, `coral.json` and `blackstone.json`. Check the terrain before relying on either effect. |
+| Structory | The `all_structory_structures` tag and the archived file `old_manor.json_old`. The latter has a backup extension. |
+| Structory Towers | The `any_tower` structure tag. |
+| Towns and Towers | The `dolphin_located`, `pillager_outpost`, `village` and `town` structure tags. |
+
+Seeing buildings in the world confirms placement at those sites. It leaves lookups by the skipped tags unverified. The [Windows startup test](outlands-smoke.md) reports these counts and flags new unread paths or changed counts.
+
 ## Loot and inhabitants
 
 All **12 sampled containers** produced items. We opened them in Creative mode. The sealed MVS rare barrel required moving one tuff block, which we restored. The sample covers one seed and leaves loot balance and repeat access open.

@@ -29,7 +29,7 @@ The dedicated test used 50 server packages and one guest over loopback. The serv
 
 ## Recipe viewer
 
-If the item list is missing, close the game and reopen it. The stock JEI viewer can stop while decoding recipes at startup, including on a second launch. The same 100 ms timeout occurred with and without the three client extras. Changing the maximum list size did not prevent it. The built-in recipe book remains available. The [optional native viewer](outlands-viewer.md) works in the same eight- or nine-ZIP profile and passed solo and local multiplayer crafting tests. It requires explicit native trust. Keep only one viewer active.
+If the item list is missing, close the game and reopen it. The stock JEI viewer can stop while decoding recipes at startup, including on a second launch. The same 100 ms timeout occurred with and without the three client extras. Changing the maximum list size did not prevent it. The built-in recipe book remains available. The [optional native viewer](outlands-viewer.md) works in the same eight- or nine-ZIP profile and passed solo and local multiplayer crafting tests. It requires explicit native trust. Keep only one viewer active. [Fresh install options](outlands-viewer.md#fresh-install) and [reopen test](outlands-smoke.md).
 
 ## What changed in the main install
 
@@ -48,7 +48,7 @@ python tools/check-atm-defaults.py PATH_TO_PROFILE
 python tools/check-session.py PATH_TO_PROFILE/logs/latest.log --kind trap --kind mod-load
 ```
 
-The first two checks require nine ZIPs on both sides and all three extras on clients. If `logs/latest.log` exists, the checker also reports stopped mods, load failures and errors from that session. Add `--last-session` to require a nonempty log or `--files-only` for an installation check before playing. A clean log cannot confirm every feature worked. Omit `--defaults` to check an older eight-ZIP profile or a custom selection of client extras. They read package hashes, enable flags and the world folder without changing anything. The last command checks a log separately. Remove both `--kind` filters to review other warnings. A nonzero exit flags findings or a file the checker could not read. [Known issues](limitations.md)
+If you installed the native viewer, add `--native-jei` to both `check-outlands.py` commands for profiles using it. The first two checks require nine ZIPs on both sides and all three extras on clients. If `logs/latest.log` exists, the checker also reports stopped mods, load failures and errors from that session. Add `--last-session` to require a nonempty log or `--files-only` for an installation check before playing. A clean log cannot confirm every feature worked. Omit `--defaults` to check an older eight-ZIP profile or a custom selection of client extras. They read package hashes, enable flags and the world folder without changing anything. The last command checks a log separately. Remove both `--kind` filters to review other warnings. A nonzero exit flags findings or a file the checker could not read. [Known issues](limitations.md)
 
 ## Local ATM10 structures
 
@@ -74,4 +74,4 @@ In the optional solo world, all six ZIPs stayed enabled after reopening. The tab
 | Structory Towers | Farmer outpost | −1184, 768 |
 | Towns and Towers | Sunflower plains village | 6944, −1488 |
 
-The local overlay removed ten invalid mineshaft pool warnings and the eleven unavailable placed-feature references. Horizon still reports 28 unread Silent’s Gems inputs and unsupported world pack files. Direct feature commands for ruby and garnet failed to resolve. Natural ore placement, individual loot tables and optional multiplayer remain unverified.
+The local overlay removed ten invalid mineshaft pool warnings and the eleven unavailable placed-feature references. Horizon still reports 28 unread Silent’s Gems inputs and unsupported world pack files. Direct feature commands for ruby and garnet failed to resolve. Later checks found [natural ores in three dimensions](outlands-mining.md), [structure loot](world-checks.md) and [two guests playing together](outlands-multiplayer.md).

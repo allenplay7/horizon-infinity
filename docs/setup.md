@@ -19,7 +19,7 @@ The installer checks 62 registry packages, three client extras and nine world ZI
 
 ## Customize a fresh install
 
-**All tested extras are included by default.** Small Structures adds camps and ruins beyond the ATM10 list. FPS Overlay, Particle Rain and Smooth Swapping run on clients only. These three packages target 26.3 and passed [combined checks](client-extras.md) on our 26.4.1 build.
+**The nine world ZIPs and three client extras are included by default.** Small Structures adds camps and ruins beyond the ATM10 list. FPS Overlay, Particle Rain and Smooth Swapping run on clients only. These three packages target 26.3 and passed [combined checks](client-extras.md) on our 26.4.1 build.
 
 Use these switches on the original install command. You can combine the first two. Match the world selection on the server and every client.
 
@@ -27,6 +27,7 @@ Use these switches on the original install command. You can combine the first tw
 | --- | --- |
 | `--no-small-structures` | Keep the previous eight world ZIPs. |
 | `--no-client-extras` | Skip all three client extras. Use this switch only on clients. |
+| `--native-jei --trust-native-code` | Choose the [native recipe viewer](outlands-viewer.md#fresh-install) on the full solo setup. Native code runs with your account permissions. |
 | `--world-packs` | Use the earlier six ZIPs without the two ATM10 structures, Small Structures or the three client extras. |
 | `--bare` | Install the original 62 registry packages. Create a new world in the launcher. |
 

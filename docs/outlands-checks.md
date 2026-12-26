@@ -6,6 +6,8 @@ Base Outlands ran on Windows with Minecraft 26.4.1 and Horizon nightly `0342a42`
 
 **Earlier trial** and **Workshop** observations apply to those separate profiles. They supplement the base smoke check. Command lookups and recipe unlocks verify that the specific IDs resolve. They leave natural acquisition, crafting, progression and larger multiplayer sessions open. [Registry fixture](../tests/network.json), [AE2 storage](../tests/storage.json), [Expansion multiplayer](../tests/expanded-network.json), [Field trial](trial-results.md#field-trial), [Frontier record](../tests/windows-frontier.json), [Workshop Outlands](../tests/workshop-outlands.json)
 
+The [fresh install and reopen check](outlands-smoke.md) catches stopped mods even when the client exits normally.
+
 The [fresh installer](setup.md) also includes [FPS Overlay, Particle Rain and Smooth Swapping](client-extras.md). See the [two-player results](outlands-multiplayer.md) for storage, claim access, combat and performance.
 
 ## World generation
@@ -116,11 +118,11 @@ The current installer adds nine world ZIPs and a registration companion to a fre
 
 | ZIP or companion | Recorded result | Still open |
 | --- | --- | --- |
-| Explorify | Campsite command lookup. | Visit, loot and other variants. |
-| Nullscape | Crystal Peaks biome command lookup. | End traversal and more seeds. |
-| Structory | Abandoned chapel command lookup. | Visit and loot. |
-| Structory Towers | Farmer outpost command lookup. | Visit and loot. |
-| Towns and Towers | Located and visited the sunflower plains village after reopening. | Inhabitants, trades and other variants. |
+| Explorify | [Campsite](world-checks.md) with campfire, workbench and hay. | Loot and other variants. |
+| Nullscape | Located Crystal Peaks. Visited a [ship, skeleton and rift](world-checks.md). | More seeds and surface details. |
+| Structory | Visited the [chapel area](world-checks.md) and found library and graveyard loot tables. | Loot rolls and other layouts. |
+| Structory Towers | Located a farmer outpost. The [engineer tower area](world-checks.md) had wiring and workshop loot tables. | Farmer outpost loot. |
+| Towns and Towers | Revisited the sunflower plains village. Two [forest sites](world-checks.md) returned zero and 17 nearby villagers. | Trades and other variants. |
 | Infinity feature overlay | Ten mineshaft pool warnings and eleven placed-feature reference warnings cleared in the six-ZIP run. | Survey generated ores and corrected mineshafts. |
 | Illager Warship | Ship chest, barrel and 16 nearby pillagers observed in solo and with a guest. | Survival boarding and combat balance. |
 | Nether Trials | Spawner and both vault variants observed in solo and with a guest. Both key types appeared in solo loot-table probes. | Survival keys and spawner lifecycle in Outlands. |

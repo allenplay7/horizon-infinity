@@ -1,5 +1,7 @@
 # Unreleased
 
+- Added [native JEI as a fresh install option](docs/outlands-viewer.md#fresh-install) and a [Windows check](docs/outlands-smoke.md) for startup and reopening with either viewer.
+
 - [Tested mining across all three dimensions](docs/outlands-mining.md), the three Vast Depths pickaxe recipes and a mixed ruby conversion. Added an offline Outlands ore survey.
 
 - The [installed profile checker](docs/outlands.md#verify-your-installation) also checks the last log for stopped mods and errors. Verified [compass targeting, crop harvesting and pickup with a full inventory](docs/outlands-checks.md), plus [rain, snow and inventory animation](docs/client-extras.md).
