@@ -1,5 +1,8 @@
 # Unreleased
 
+- New Workshop with Outlands profiles [group Menril logs and wood](docs/atm-settings.md#mine-mixed-menril-logs) like ATM10. Custom settings are preserved.
+- [Workshop multiplayer checks](docs/workshop-play.md#two-player-checks) cover seven axe swings and four simultaneous harvests. Vein Miner also removes young Inferium plants.
+
 - [Gather food for a longer trip](docs/outlands.md#what-worked-in-survival). The Survival player harvested 21 mature crops, made nine bread and cooked seven portions with five planks. The field and supplies survived a restart before the butcher visit.
 - [Check global PvP in a stopped world](docs/outlands-multiplayer.md#check-the-saved-pvp-rule). The read-only check recognized both settings on a dedicated Outlands server.
 

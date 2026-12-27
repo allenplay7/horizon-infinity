@@ -2,7 +2,10 @@
 
 import gzip
 from io import StringIO
+import json
+import os
 from pathlib import Path
+import re
 import runpy
 import struct
 import tempfile
@@ -14,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 TOOL = runpy.run_path(str(ROOT / "tools/check-pvp.py"))
 NBT = runpy.run_path(str(ROOT / "integrations/materials/test_horizon_chunks.py"))
 compound, text = NBT["compound"], NBT["text"]
+COOP = json.loads((ROOT / "tests/outlands-coop.json").read_bytes())
+QA = os.getenv("INFINITY_OUTLANDS_CPU_DIR")
 
 
 class PvpTests(unittest.TestCase):
@@ -63,6 +68,80 @@ class PvpTests(unittest.TestCase):
         for contents in (b"bad gzip", gzip.compress(b"bad NBT")):
             self.path.write_bytes(contents)
             self.run_check(2, "game_rules.dat is unreadable or invalid.")
+
+
+@unittest.skipUnless(QA, "requires the private Workshop PvP captures")
+class WorkshopPvpTests(unittest.TestCase):
+    def console_health(self, response):
+        _, separator, value = response.rpartition(" has the following entity data: ")
+        self.assertTrue(separator and re.fullmatch(r"\d+(?:\.\d+)?f", value), "Expected server health as an NBT float")
+        return float(value[:-1])
+
+    def compare_offset(self, position, origin, expected):
+        for coordinate, start, offset in zip(position, origin, expected, strict=True):
+            self.assertAlmostEqual(coordinate - start, offset, places=3)
+
+    def test_seven_iron_axe_cases_match_the_outlands_receipt(self):
+        captures = sorted((Path(QA) / "workshop-core-pair").glob("coop-*.json"))
+        expected = [
+            {key: value for key, value in row.items() if key != "same_team_friendly_fire_disabled"}
+            | {"test_team_members": 2 if row["same_team_friendly_fire_disabled"] else 0}
+            for row in COOP["cases"]
+        ]
+        self.assertEqual(len(captures), len(expected))
+        positions = COOP["positions_relative_to_attacker"]
+        observed = []
+        for path in captures:
+            with self.subTest(case=path.stem.removeprefix("coop-")):
+                case = json.loads(path.read_bytes())
+                pvp = re.fullmatch(r"Game rule (?:minecraft:)?pvp is currently set to (true|false)", case["rule"])
+                self.assertIsNotNone(pvp, "Expected the server's PvP query reply")
+                self.assertEqual(case["regen"], "Game rule natural_health_regeneration is currently set to false")
+
+                # The team list shows membership. The flag itself is not in these captures.
+                membership = case["members"]
+                team_members = 0
+                if not membership.startswith("Unknown team "):
+                    members = re.fullmatch(r"Team \[.+\] has (\d+) member\(s\): (.+)", membership)
+                    self.assertIsNotNone(members, "Expected a team membership reply")
+                    team_members = int(members[1])
+                    self.assertEqual(len(set(members[2].split(", "))), team_members)
+
+                self.assertEqual(case["target"]["kind"], "entity")
+                target, attack = case["target"]["entity"], case["attack"]
+                self.assertTrue(attack["ok"] and attack["hit"] and attack["alive"])
+                self.assertEqual(attack["target"], target["id"])
+                kind = {"minecraft:zombie": "zombie", "minecraft:player": "guest"}.get(target["type"])
+                self.assertIsNotNone(kind, "Expected a zombie or guest as the chosen target")
+                attacker, guest = case["positions"]
+                self.compare_offset(target["pos"], attacker, positions["target"])
+                self.compare_offset(guest, attacker, positions["adjacent_guest" if kind == "zombie" else "target"])
+
+                enemy_health = None
+                if kind == "zombie":
+                    enemy_health = self.console_health(case["enemy"])
+                    self.assertEqual(target["health"], 20.0)
+                    self.assertEqual(attack["health_before"], target["health"])
+                    self.assertAlmostEqual(attack["health"], enemy_health, places=5)
+                else:
+                    self.assertIsNone(case["enemy"])
+                # The controller's player health can lag the server between teleport and attack.
+                before = self.console_health(case["before"])
+                after = self.console_health(case["other"])
+
+                axe, held = case["axe"], case["held"]
+                self.assertEqual((axe["item"], axe["count"], axe["max_damage"]), ("minecraft:iron_axe", 1, 250))
+                self.assertEqual((axe.get("damage", 0), axe["durability_left"]), (0, axe["max_damage"]))
+                self.assertEqual((held["item"], held["count"], held["max_damage"]),
+                                 (axe["item"], axe["count"], axe["max_damage"]))
+                wear = axe["durability_left"] - held["durability_left"]
+                self.assertEqual(held.get("damage", 0), wear)
+                observed.append({
+                    "target": kind, "pvp": pvp[1] == "true", "test_team_members": team_members,
+                    "guest_before": before, "guest_after": after, "zombie_after": enemy_health,
+                    "durability_used": wear,
+                })
+        self.assertCountEqual(observed, expected)
 
 
 if __name__ == "__main__":

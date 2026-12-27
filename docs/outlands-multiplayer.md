@@ -199,6 +199,8 @@ On two non-operator guests, we tested a new iron axe for each swing. We reset bo
 
 The unprotected side hit repeated after both protected cases. Protected direct hits used zero durability. The server remembered PvP off, both team members and friendly fire off after a restart. We then restored the original test settings. These checks cover iron axe attacks in this setup. Other weapons, projectiles, explosions and environmental damage need separate tests. [Seven server measurements](../tests/outlands-coop.json)
 
+**Workshop with Outlands.** Two Survival guests repeated the seven swings using Papillon Combat 1.0.0 on the repaired Core server. Server health and axe wear matched every entry above, including the repeat after re-enabling PvP. The client sometimes showed the guest's previous health after healing, so use the server's health reading when testing. We removed the test team and restored PvP, regeneration and the original difficulty.
+
 ## What persisted
 
 | Check | Result |

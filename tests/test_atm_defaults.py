@@ -1,11 +1,15 @@
 """Guard generated defaults against drift from the pinned ATM10 overrides."""
+from collections import Counter
 from contextlib import redirect_stdout
 import io
 import json
+import os
 from pathlib import Path
 import runpy
 import tempfile
+import tomllib
 import unittest
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 GENERATE = runpy.run_path(str(ROOT / "tools/generate-configs.py"))
@@ -14,6 +18,84 @@ COMPARE = CHECK["compare"]
 
 
 class AtmDefaults(unittest.TestCase):
+    def test_fresh_workshop_stage_seeds_menril_on_both_roles_only(self):
+        prepare = runpy.run_path(str(ROOT / "tools/stage-trial.py"))["prepare"]
+        scope = prepare.__globals__
+        filename = "gearbox_veinminer-common.toml"
+        base = tomllib.loads((ROOT / "configs/defaults" / filename).read_text(encoding="utf-8"))
+        records = {"pack/native.lock.json": {}, "pack/next-trials.json": {"candidates": {}},
+                   "pack/pack.lock.json": {}}
+        installer = {**scope["installer"], "configuration": lambda home, *_: GENERATE["apply"](home)}
+        with tempfile.TemporaryDirectory() as temp, patch.dict(scope, {
+            "installer": installer, "read": records.__getitem__, "expand": {"verify_side": Mock()},
+        }), redirect_stdout(io.StringIO()):
+            for workshop in (False, True):
+                stage = Path(temp) / str(workshop)
+                prepare(stage, stage / "native-source", [], outlands=workshop)
+                for side in ("client", "server"):
+                    text = (stage / side / "config" / filename).read_text(encoding="utf-8")
+                    tags = base["group_tags"] + (["integrateddynamics:menril_logs"] if workshop else [])
+                    self.assertEqual(tomllib.loads(text), {**base, "group_tags": tags})
+                    line, = [line for line in text.splitlines() if line.startswith("group_tags = ")]
+                    self.assertEqual(tomllib.loads(line)["group_tags"], tags)
+
+    def test_workshop_menril_seeding_preserves_existing_profile_and_world_configs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            filename = "gearbox_veinminer-common.toml"
+            profile = home / "config" / filename
+            world = home / "InfinityHarvest/serverconfig" / filename
+            for config, cap in ((profile, 32), (world, 8)):
+                config.parent.mkdir(parents=True)
+                config.write_bytes(f'# custom\r\nmax_blocks = {cap}\r\ngroup_tags = ["minecraft:logs"]\r\n'.encode())
+            before = {config: config.read_bytes() for config in (profile, world)}
+            GENERATE["seed_workshop_menril"](home)
+            self.assertEqual({config: config.read_bytes() for config in before}, before)
+
+    def test_workshop_menril_guest_and_host_captures(self):
+        fixture = os.getenv("INFINITY_OUTLANDS_CPU_DIR")
+        if not fixture:
+            self.skipTest("Set INFINITY_OUTLANDS_CPU_DIR to check the private Menril captures")
+        folder = Path(fixture) / "workshop-core-pair"
+        variants = ("menril_log", "menril_log_filled", "menril_log_stripped", "menril_wood", "menril_wood_stripped")
+        ids = [f"integrateddynamics:{block}" for block in variants]
+        states = [f"{block}[axis=y]" for block in ids]
+        states[1] = f"{ids[1]}[axis=y,facing=north]"
+        row = states + ["minecraft:oak_log[axis=y]"]
+        expected = {
+            "base": (1, {ids[0]: 1}),
+            # The stacked log is above the captured row. Its second drop and wear show it broke.
+            "twin": (1, {ids[0]: 2}),
+            "group": (5, dict.fromkeys(ids, 1)),
+        }
+        if not any((folder / f"menril-{name}.json").is_file() for name in expected):
+            self.skipTest("No Menril captures in the private Workshop fixture")
+        for name, (row_broken, drops) in expected.items():
+            with self.subTest(trial=name):
+                sample = json.loads((folder / f"menril-{name}.json").read_bytes())
+                self.assertEqual(sample["views"], [row, row])
+                end_row = ["minecraft:air"] * row_broken + row[row_broken:]
+                self.assertEqual(sample["final"], [end_row, end_row])
+                reply = sample["reply"]
+                self.assertIs(reply["ok"], True)
+                self.assertEqual((reply["block_before"], reply["block"]), (row[0], "minecraft:air"))
+                self.assertEqual(reply["picked_up"], drops)
+                self.assertEqual((reply["drops"], reply["on_ground"], reply["items_left_on_ground"]), ({}, [], 0))
+                self.assertEqual(sample["ground"]["entities"], [])
+                self.assertEqual(sample["after"]["counts"], Counter(sample["before"]["counts"]) + Counter(drops))
+
+                first, last = sample["before"]["held"], sample["after"]["held"]
+                self.assertEqual(sample["start"]["held"], first)
+                self.assertEqual(reply["held"], last)
+                self.assertEqual(sample["end"]["held"], last)
+                wear = sum(drops.values())
+                for held in (first, last):
+                    self.assertEqual((held["item"], held["count"], held["max_damage"]),
+                                     ("minecraft:iron_axe", 1, 250))
+                    self.assertEqual(held["durability_left"], 250 - held.get("damage", 0))
+                self.assertEqual(last["damage"] - first.get("damage", 0), wear)
+                self.assertEqual((sample["start"]["gamemode"], sample["end"]["gamemode"]), ("survival", "survival"))
+
     def test_public_and_workshop_defaults(self):
         with tempfile.TemporaryDirectory() as folder:
             home = Path(folder)

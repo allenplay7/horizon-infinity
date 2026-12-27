@@ -4,6 +4,12 @@
 
 These 16 packages ran together on the Windows Workshop + Outlands build with the [revised Lootr source](../pack/workshop-lootr.json). One non-operator Survival guest joined a loopback dedicated server. An operator supplied materials, placed test blocks and moved the guest between stations. No command awarded quests.
 
+## Two-player checks
+
+- [Mine mixed Menril logs](atm-settings.md#mine-mixed-menril-logs) with one activation. The same group also includes wood used in builds.
+- [Harvest a whole plot](workshop-field.md#harvest-a-whole-plot) and compare seed returns on two soils.
+- [Protect teammates](outlands-multiplayer.md#seven-axe-swings) from direct and nearby axe hits.
+
 ## Wearable lighting
 
 Turn on **Dynamic lights** in **Video Settings → Quality**. Press **G** to open Trinkets, then click the Wearable Lantern in your inventory. Look for it in the leg slot. Both hands were empty during the comparison.

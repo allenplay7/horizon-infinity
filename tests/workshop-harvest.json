@@ -1,0 +1,21 @@
+{
+  "profile": "Workshop with Outlands and the repaired Core. Horizon 0342a42, Windows, two non-operator Survival guests on loopback. Menril grouping enabled for the host after the control.",
+  "mods": {"gearbox_veinminer": "0.1.3", "mysticalagriculture": "0.2.46"},
+  "setup": "Commands prepared the platform, lighting, water, plots, plants and player positions. Both clients sampled all 25 plants. Vein Miner harvested at 20 ticks per second and random tick speed 3.",
+  "growth": {
+    "dry": {"random_tick_speed": 400, "sprint_ticks": [300], "standing_before_sprint": 17, "standing_after_sprint": 0, "seeds_recovered": 25},
+    "inferium": {"random_tick_speed": 500, "sprint_ticks": [500, 500], "ripe": [20, 25]},
+    "ordinary": {"random_tick_speed": 500, "sprint_ticks": [1050], "ripe": [25]}
+  },
+  "harvest": {
+    "inferium": {"ripe": 25, "young": 0, "essence": 25, "seeds": 31},
+    "ordinary": {"ripe": 25, "young": 0, "essence": 25, "seeds": 25},
+    "mixed": {"ripe": 10, "young": 15, "essence": 10, "seeds": 25}
+  },
+  "simultaneous": {
+    "method": "Both players held the Vein Miner key and broke opposite ends of the same ripe ordinary plot. Four repetitions, then the second player alone. The host placed ripe plants for these checks.",
+    "attempts": 4, "essence_per_attempt": 25, "seeds_per_attempt": 25, "loose_items": 0,
+    "result": "One guest got every drop each time. The other guest harvested all 25 successfully when alone."
+  },
+  "caveat": "ATM10 8.8 disables secondary seed drops. The pinned native port enables a bonus roll on essence farmland. The 31 seeds are one observation, not an expected or guaranteed yield."
+}

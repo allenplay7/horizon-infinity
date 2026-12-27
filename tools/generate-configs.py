@@ -36,6 +36,21 @@ def seed_native(profile):
         seed_missing(profile / "config" / relative, json.dumps(defaults, indent=2) + "\n")
 
 
+def seed_workshop_menril(profile):
+    """Group Menril logs in new Workshop with Outlands profiles."""
+    rule = json.loads((root / "settings.json").read_bytes())["gearbox_veinminer"]
+    template = default_text(rule)
+    tags = tomllib.loads(template)["group_tags"]
+    menril = "integrateddynamics:menril_logs"
+    if menril not in tags:
+        tags.append(menril)
+    # The pinned reader parses a single line of quoted tag IDs.
+    text, count = re.subn(r"^group_tags = .*$", f"group_tags = {json.dumps(tags)}", template, flags=re.M)
+    if count != 1:
+        raise ValueError("Expected one Vein Miner group_tags line")
+    seed_missing(profile / "config" / rule["file"], text)
+
+
 def seed_outlands_hud(profile):
     flags = profile / "horizon-mods.txt"
     if not flags.is_file():
@@ -142,18 +157,23 @@ def seed_stock_client_mod_data(profile):
         seed_missing(profile / "horizon-mods" / ".horizon-mod-data" / mod_id / key, str(value))
 
 
+def default_text(rule):
+    text = (root / "defaults" / rule["file"]).read_text("utf8")
+    for key, value in rule["recommended"].items():
+        minimum, maximum = rule["valid"][key]
+        if type(value) is not int or not minimum <= value <= maximum:
+            raise ValueError(key)
+        text = re.sub("^" + re.escape(key) + r" = .*$", f"{key} = {value}", text, flags=re.M)
+        assert tomllib.loads(text)[key] == value
+    return text
+
+
 def apply(profile, expanded=False):
     for i,r in json.loads((root/'settings.json').read_bytes()).items():
         if not r['file']:continue
         dest=profile/'config'/r['file']
         if dest.exists():continue
-        text=(root/'defaults'/r['file']).read_text('utf8')
-        for k,n in r['recommended'].items():
-            lo,hi=r['valid'][k]
-            if type(n)!=int or not lo<=n<=hi:raise ValueError(k)
-            text=re.sub('^'+re.escape(k)+r' = .*$',f'{k} = {n}',text,flags=re.M)
-            assert tomllib.loads(text)[k]==n
-        seed_missing(dest, text)
+        seed_missing(dest, default_text(r))
 
     seed_stock_client_mod_data(profile)
     if expanded:

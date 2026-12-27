@@ -51,8 +51,10 @@ def prepare(root, sources, runtime, *, share=False, outlands=False):
                     shutil.copyfile(package.path, target)
         ids = {p.id for p in selected}
         (home / "horizon-mods.txt").write_text(installer["flags"](ids), "utf8")
-        if outlands and side == "client":
-            installer["CONFIG"]["seed_outlands"](home)
+        if outlands:
+            installer["CONFIG"]["seed_workshop_menril"](home)
+            if side == "client":
+                installer["CONFIG"]["seed_outlands"](home)
         installer["configuration"](home, ids, side)
         if "autopickup" in ids:
             installer["CONFIG"]["seed_expansion"](home)

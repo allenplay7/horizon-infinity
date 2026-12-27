@@ -2,7 +2,7 @@
 
 [Browse all configurations by package](workshop-config-index.md) · [Apply settings](settings.md)
 
-Horizon Infinity uses six ATM10 settings when seeding new profiles. Five other fields checked from profile files already match the port defaults.
+The profile checker covers six settings used to seed new profiles. Workshop also seeds a [Menril group](#mine-mixed-menril-logs) outside this field count. Five other fields checked from profile files already match the port defaults.
 
 | Horizon package | Setting | ATM10 8.8 value | Result |
 | --- | --- | --- | --- |
@@ -16,6 +16,14 @@ Horizon Infinity uses six ATM10 settings when seeding new profiles. Five other f
 | Applied Energistics 2 | Channels | `DEFAULT` | Matches the pinned port default. |
 
 The ATM10 8.8 client distribution for Java 1.21.1 and NeoForge 21.1.268 lists 498 projects. The comparison inventories 117 Horizon package IDs, including all seven Workshop ports. The full Workshop installer includes the native viewer and capstone. Regular Outlands uses the WASM viewer by default and offers a native viewer option. The original Outlands registry release supplies 62 of the inventoried packages. Each record identifies the pinned layer, observed override status and available Horizon settings documentation. [ATM10 distribution](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859) · [Comparison database](../database/atm-settings.json)
+
+## Mine mixed Menril logs
+
+Fresh **Workshop with Outlands** stages add `integrateddynamics:menril_logs` to Vein Miner on both the solo profile and the dedicated host. This matches the group in ATM10 8.8's `ftbultimine-server.snbt`. Standard Outlands keeps its own settings.
+
+On an existing Workshop profile, stop the game or server and back up `config/gearbox_veinminer-common.toml`. To opt in, append `, "integrateddynamics:menril_logs"` before the closing bracket of `group_tags` if the list already contains other tags. Keep the array on **one line** and keep the other tags. For an empty list, use `group_tags = ["integrateddynamics:menril_logs"]`. Restart the host. The installer preserves existing files.
+
+**Watch nearby builds.** The group includes regular, filled and stripped logs as well as Menril wood and stripped wood. Release the grave accent key when removing a single block. On a private server with two Survival guests we placed those five variants in a row next to oak. The original settings removed just the first log. Two identical logs came down together in a separate check. With only the host setting changed, both guests saw all five Menril blocks disappear together. The guest recovered one of each type for five points of iron axe wear. The oak stayed in place.
 
 ## Check your profile
 

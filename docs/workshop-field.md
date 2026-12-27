@@ -17,6 +17,24 @@
 
 ![Eight Inferium Essence surrounding wheat seeds produce a new Inferium seed](images/inferium-seeds.png)
 
+## Harvest a whole plot
+
+**Wait for every plant to ripen before using Vein Miner.** Holding the grave accent key while breaking one ripe plant cleared our entire 5 by 5 plot, including the young plants. On ordinary farmland we recovered all 25 seeds, but only the ten ripe plants gave essence. For a staggered harvest, release the key and break ripe plants one at a time.
+
+Keep water near Inferium farmland too. On a dry plot, eight of 25 plants disappeared before the speed test. The remaining 17 came up during a 300-tick sprint with random tick speed 400. We recovered 25 seeds. The soil underneath had turned to dirt.
+
+| Soil and crop stages | Essence collected | Seeds collected |
+| --- | ---: | ---: |
+| Irrigated ordinary farmland, 25 ripe | 25 | 25 |
+| Irrigated ordinary farmland, 10 ripe and 15 young | 10 | 25 |
+| Irrigated Inferium farmland, 25 ripe | 25 | 31 |
+
+**ATM10 difference.** ATM10 8.8 sets `secondarySeedDrops` to `false` in `mysticalagriculture-common.toml`. Workshop's Mystical Agriculture 0.2.46 enables the extra seed roll in native code. Six extra seeds were one observed result. Use ordinary farmland to avoid this bonus.
+
+**Two players.** In four attempts, both guests tried to break opposite ends of the same ripe plot at once. The same guest collected all 25 seeds and 25 essence every time. Nothing was left on the ground. The other guest then harvested a fresh plot alone and got the full yield. Agree on how to split the harvest first.
+
+[Measurements](../tests/workshop-harvest.json) came from the dedicated Workshop server with the Core repair. The host placed the crops and supplied light, water and positions. We used random tick speed 500 and two 500-tick sprints for the watered Inferium soil, then one 1,050-tick sprint for ordinary soil. Both guests saw the same growth stages. We restored random tick speed 3 and normal 20-tick play before breaking plants. These accelerated trials measure drops separately from the growth times below.
+
 ## How long did it take?
 
 | Observation | Inferium | Wheat |
