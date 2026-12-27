@@ -12,6 +12,22 @@ Sharing an ME cell? [Two guests crafted from the same stock](workshop-terminal.m
 
 For XNet transfers between the Overworld and Nether, [check the DimStorage repair](workshop-dimensional.md) first.
 
+## Full inventories and lost connections
+
+**Clear the crafting grid and put away the cursor stack before leaving.** One free slot can save one of two different stacks on a normal close. It did not protect either stack when the client process ended. A hopper or another player can take the items before you return.
+
+We tested two Survival guests on a local Windows Workshop server with AE2 +infinity.4. The guest held 64 cobblestone on the cursor and 64 sandstone in the personal crafting grid. All other occupied inventory slots contained full stacks of granite. The observer stayed outside pickup range. [Test record](../tests/workshop-overflow.json)
+
+| Action | Free slots | Returned to player | Seen on the floor |
+| --- | --- | --- | --- |
+| Close the inventory | 1 | 64 cobblestone | 64 sandstone |
+| End the client process | 1 | None | Both stacks |
+| End the client process | 0 | None | Both stacks |
+
+We supplied the blocks and used a glass enclosure over four locked hoppers. The host removed the disconnected player while the observer stayed online. With no free slots, we unlocked the hoppers briefly, locked them again and stopped the server. One hopper held 61 cobblestone and all 64 sandstone. Its barrel held three cobblestone. The same counts appeared in the stopped world and after restart. The returning guest had all 36 granite stacks, an empty cursor and an empty grid.
+
+We ran the drains at up to 60 ticks per second and restored 20 afterward. Each disconnect trial finished with 64 of each item in its own barrel. That verifies the counts inside the enclosure. Dropped items in an ordinary world remain exposed. The restarted server logged one 47-tick delay as the first guest joined. A client started before the server was ready needed a second connection attempt.
+
 ## Shared EnderStorage
 
 The players opened two different chests on the same public **cyan / purple / orange** frequency. A deposit through either chest appeared in the other open menu. Both players then tried to take the same stack of 37 amethyst shards.

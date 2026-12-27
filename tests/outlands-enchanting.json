@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-28",
+  "timezone": "Australia/Brisbane",
+  "pack": "Full Outlands on Windows",
+  "source": "2e62ef9",
+  "minecraft": "26.4.1",
+  "nightly": "0342a42",
+  "seed": 1,
+  "client_archives": 70,
+  "world_zips": 10,
+  "ae2": "0.8.7-preview.12.1",
+  "jei": "0.5.0+infinity.3",
+  "method": "Continued the original solo Survival route using coordinates and ordinary movement, crafting, enchanting, inventory and respawn controls. No operator commands, supplies, teleports or save rewinds.",
+  "milestone": {
+    "id": "infinity_expedition:enchanting_basics",
+    "criterion": "collected_kit",
+    "complete": [5, 6],
+    "total": 15,
+    "starting_xp": 157,
+    "craft_xp": [160, 172],
+    "reward_xp": 12,
+    "required_items": ["minecraft:enchanting_table", "minecraft:lapis_lazuli", "minecraft:book"]
+  },
+  "craft": {
+    "crafting_table": [165, 28, 172],
+    "book_supply": 3,
+    "materials_used": {"minecraft:book": 1, "minecraft:diamond": 2, "minecraft:obsidian": 4}
+  },
+  "enchant": {
+    "table": [163, 28, 171],
+    "bookshelves": 0,
+    "displayed_levels": [2, 0, 4],
+    "selected_offer": 3,
+    "levels": [10, 7],
+    "lapis": [5, 2],
+    "books": [2, 1],
+    "enchantment": "minecraft:sharpness",
+    "rank": 1
+  },
+  "anvil": {
+    "block": "minecraft:chipped_anvil",
+    "position": [222, 64, 156],
+    "input": "minecraft:stone_sword",
+    "levels": [7, 6],
+    "level_cost": 1,
+    "sword_repair_cost": 1,
+    "output_damage": 0
+  },
+  "recovery": {
+    "observed_cause": "Baby zombie",
+    "death_position": [216, 63, 161],
+    "recovery_position": [214, 63, 157],
+    "recovered_stacks": 8,
+    "recovered_items": 47,
+    "total_xp_after_pickup": 42,
+    "level_after_pickup": 4,
+    "sword_damage_after_pickup": 1,
+    "bread_spent_before_save": 1
+  },
+  "restarts": [
+    {"after": "Enchanter's bench completed", "block_position": [164, 28, 171], "total_xp": 172, "level": 10},
+    {"after": "All eight stacks recovered", "block_position": [214, 63, 157], "total_xp": 42, "level": 4}
+  ]
+}

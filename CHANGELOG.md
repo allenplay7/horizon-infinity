@@ -1,6 +1,9 @@
 # Unreleased
 
-- The [update checker](docs/setup.md#daily-update-checks) now checks dependencies separately for clients and servers in full Outlands, RC2 and Workshop. It also checks whether installed add-ons require the old version. Offline checks can reuse local archives.
+- [Workshop disconnect tests](docs/workshop-pair.md#full-inventories-and-lost-connections) showed that one spare slot only helped on normal close. After an abrupt exit the hopper catch recovered both stacks, including 125 items still in transit at restart.
+- The [Survival route](docs/outlands.md#survival-route-to-the-infinity-core) reached six Expedition goals without item grants or teleports. A village anvil applied Sharpness I to a stone sword. The sword kept its enchantment after death, recovery and restart.
+
+- The [update checker](docs/setup.md#daily-update-checks) now checks dependencies separately for clients and servers in full Outlands, RC2 and Workshop. It also checks whether installed add-ons require the old version. Compiled Workshop projects must stay native. Offline checks also compare exact cached archives with their original source trees.
 - [Cancelled items in a paused CPU](docs/workshop-terminal.md#when-cancelled-items-stay-in-the-cpu) can be recovered manually on Workshop. The optional [full Outlands controls](docs/outlands-terminal.md#try-job-specific-controls) address the old paused return state in `+infinity.7`.
 
 - The [Expedition log](docs/quests.html) shows how to collect dragon's breath and [crawl through an End gateway](docs/outlands-multiplayer.md#using-an-end-gateway). In paired tests a pearl could teleport its owner long after the throw.

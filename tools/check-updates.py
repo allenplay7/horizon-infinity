@@ -73,7 +73,7 @@ def role_pins(pins):
             for role in ("client", "server")}
 
 
-def staged_profiles(root=ROOT):
+def staged_profiles(root=ROOT, *, native_caches=()):
     def read(path):
         return json.loads((root / path).read_bytes())
 
@@ -108,15 +108,15 @@ def staged_profiles(root=ROOT):
     helper = runpy.run_path(str(root / "tools/workshop-update-lock.py"))
     artifacts = helper["runtime"]()
     workshop = helper["verify"](read("pack/workshop-update-roles.json"), artifacts)
-    _, native = helper["tool"]("check-trial")["native_pins"](foundry_jei=True)
-    if native.keys() != artifacts["native"].keys():
-        raise ValueError("Incomplete Workshop native source pins")
+    native, verified_native = helper["native_inputs"](artifacts, native_caches)
     for key, runtime in workshop.items():
         # Native build receipts hash source trees. Match the registry archive
         # using its own identity, never the compiled project's source digest.
         if key in native:
             upstream = native[key]
             runtime["source_pin"] = upstream["version"], upstream["sha256"]
+            runtime["kind"] = "native"
+            runtime["archive_source_verified"] = key in verified_native
         elif key == "ae2_horizon":
             stock = outlands[key]
             runtime["source_pin"] = stock["version"], stock["sha256"]
@@ -252,6 +252,8 @@ def check_roles(package, key, contexts, candidates, sources=None):
         side = staged[key]["side"]
         if package["side"] != side:
             issues.append(f"side changes from {side} to {package['side']}")
+        if staged[key].get("kind") == "native" and package.get("kind") != "native":
+            issues.append("candidate must supply a native source project")
         if issues:
             failures.append(f"{role}: {', '.join(issues)}")
         checked.append(role)
@@ -263,11 +265,18 @@ def check_roles(package, key, contexts, candidates, sources=None):
 def review(key, release, registry, contexts, scratch):
     pins = registry | {key: release} if key in registry else None
     package = check_manifest(key, release, pins, scratch)
+    contexts = list(contexts)
     checked = check_roles(package, key, contexts, {key: release})
     if checked:
         scope = "Candidate dependencies and conflicts checked for " + ", ".join(checked) + "."
     else:
         scope = "Archive manifest checked. No exact staged role was identified for dependency review."
+    native = [staged[key] for _, staged in contexts if staged[key].get("kind") == "native"]
+    if native:
+        if all(pin["archive_source_verified"] for pin in native):
+            scope += " The cached Workshop input matches the reviewed original source tree."
+        else:
+            scope += " Workshop source identity was checked against the lock metadata."
     if key in ("compact_blocks", "vastcompressed"):
         check_compression(key, release, scratch)
         if key not in registry:
@@ -526,8 +535,9 @@ def main(argv=None):
         parser.error("--archive-cache requires --offline")
     cache = Path(os.getenv("INFINITY_CACHE", ROOT / ".cache"))
     source = offline_archives([cache, *args.archive_cache]) if args.offline else contextlib.nullcontext()
+    profiles = staged_profiles(native_caches=[cache, *args.archive_cache] if args.offline else ())
     with source:
-        report = evaluate(load("database/horizon-ports.json"), *tracked_pins())
+        report = evaluate(load("database/horizon-ports.json"), *tracked_pins(), profiles=profiles)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf8", newline="\n")
     print(len(report), "registry differences inspected")
 

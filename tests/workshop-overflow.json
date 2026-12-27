@@ -1,0 +1,76 @@
+{
+  "game": "26.4.1",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "ae2": "0.8.7-preview.12.1+infinity.4",
+  "setup": {
+    "guests": 2,
+    "gamemode": "survival",
+    "inventory_slots": 36,
+    "craft_grid_size": 2,
+    "catch_lanes": 4,
+    "stack_size": 64,
+    "filler": "granite",
+    "cursor_item": "cobblestone",
+    "grid_item": "sandstone",
+    "grid_slot": 100
+  },
+  "normal_close": {
+    "free_slots": 1,
+    "cursor_from_slot": 34,
+    "grid_from_slot": 35,
+    "returned_to_slot": 35,
+    "operator_filled_slots": [34]
+  },
+  "abrupt_disconnect": {
+    "free_slots": 0,
+    "cursor_from_slot": 35,
+    "grid_from_slot": 0,
+    "operator_filled_slots": [0, 35],
+    "client_process_stopped": true,
+    "host_kept_running": true
+  },
+  "checkpoints": {
+    "one-spill": {"elapsed_ticks": 0, "guests": 2, "ground": {"sandstone": 64}, "containers": "empty"},
+    "locked": {"elapsed_ticks": 261, "guests": 2, "ground": {}, "containers": "empty"},
+    "abrupt": {"elapsed_ticks": 486, "guests": 1, "ground": {"cobblestone": 64, "sandstone": 64}, "containers": "empty"},
+    "partial": {"elapsed_ticks": 593, "guests": 1, "ground": {}, "containers": "held"},
+    "held": {"elapsed_ticks": 690, "guests": 1, "ground": {}, "containers": "held"},
+    "reopened": {"elapsed_ticks": 1250, "guests": 1, "ground": {}, "containers": "held"},
+    "draining": {"elapsed_ticks": 2194, "guests": 2, "ground": {}, "containers": "draining"},
+    "complete": {"elapsed_ticks": 2530, "guests": 2, "ground": {}, "containers": "complete"}
+  },
+  "containers": {
+    "empty": {"hoppers": [{}, {}, {}, {}], "barrels": [{}, {}, {}, {}]},
+    "held": {"hoppers": [{}, {}, {}, {"cobblestone": 61, "sandstone": 64}], "barrels": [{}, {}, {}, {"cobblestone": 3}]},
+    "draining": {"hoppers": [{}, {}, {}, {"sandstone": 28}], "barrels": [{}, {}, {}, {"cobblestone": 64, "sandstone": 36}]},
+    "complete": {"hoppers": [{}, {}, {}, {}], "barrels": [{}, {}, {}, {"cobblestone": 64, "sandstone": 64}]}
+  },
+  "rejoined": {
+    "inventory": {"granite": 2304},
+    "cursor_empty": true,
+    "grid_empty": true,
+    "xp": 0
+  },
+  "one_spare_disconnect": {
+    "free_slots": 1,
+    "cursor_from_slot": 0,
+    "grid_from_slot": 1,
+    "operator_filled_slots": [0],
+    "client_process_stopped": true,
+    "host_restarted": false,
+    "rejoined_inventory": {"granite": 2240},
+    "checkpoints": {
+      "start": {"elapsed_ticks": 0, "guests": 2, "ground": {}, "containers": "empty"},
+      "locked": {"elapsed_ticks": 118, "guests": 2, "ground": {}, "containers": "empty"},
+      "abrupt": {"elapsed_ticks": 214, "guests": 1, "ground": {"cobblestone": 64, "sandstone": 64}, "containers": "empty"},
+      "draining": {"elapsed_ticks": 386, "guests": 1, "ground": {}, "containers": "spare-draining"},
+      "complete": {"elapsed_ticks": 1428, "guests": 1, "ground": {}, "containers": "complete"}
+    },
+    "draining": {"hoppers": [{}, {}, {}, {"cobblestone": 53, "sandstone": 64}], "barrels": [{}, {}, {}, {"cobblestone": 11}]}
+  },
+  "cleanup": {
+    "slots_checked_per_guest": 41,
+    "target_ticks_per_second_restored": 20,
+    "forced_chunks": 0
+  }
+}

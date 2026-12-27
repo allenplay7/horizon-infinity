@@ -3,6 +3,7 @@ from hashlib import sha256
 import os
 from pathlib import Path
 import runpy
+import tempfile
 import tomllib
 import unittest
 from zipfile import ZipFile
@@ -48,6 +49,51 @@ class WorkshopUpdateTests(unittest.TestCase):
                     self.assertEqual(pins[key]["sha256"], installed[key]["sha256"])
                     self.assertEqual(pins[key]["version"], installed[key]["version"])
                     self.assertNotEqual(pins[key]["sha256"], upstream["sha256"])
+
+    def test_same_version_and_side_cannot_replace_a_compiled_project_with_wasm_or_data(self):
+        key = "carryon"
+        installed = self.roles["client"][key]
+        version, digest = installed["source_pin"]
+        contexts = list(updates["staged_contexts"](self.editions, key, {"version": version, "sha256": digest}))
+        releases = {key: {"version": version}}
+        manifest = {"side": "both", "dependencies": {}, "incompatible": {}}
+        for kind in ("wasm", "content"):
+            with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, "must supply a native source project"):
+                updates["check_roles"](manifest | {"kind": kind}, key, contexts, releases)
+        self.assertEqual(updates["check_roles"](manifest | {"kind": "native"}, key, contexts, releases),
+                         ["Workshop client", "Workshop server"])
+
+    def test_native_archive_must_match_the_pre_patch_source_and_archive_digests(self):
+        key = "test_mod"
+        project = {"horizon-mod.toml": b'id = "test_mod"\nversion = "1.0.0"\napi = "0.2"\nside = "both"\n[native]\n',
+                   "src/lib.rs": b"pub fn initial() {}", "uses.json": b"different from tree metadata"}
+        check_paths = lock["tool"]("trial-sources")["check_paths"]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for name, data in project.items():
+                path = root / name
+                path.parent.mkdir(exist_ok=True, parents=True)
+                path.write_bytes(data)
+            digest = lock["tool"]("check-trial")["source_hash"](root)
+            archive = root / "test_mod.hmod"
+
+            def write(entries):
+                with ZipFile(archive, "w") as package:
+                    for name, data in entries.items():
+                        package.writestr(name, data)
+                return {"version": "1.0.0", "sha256": sha256(archive.read_bytes()).hexdigest()}
+
+            pin = write(project)
+            verify = lock["verify_native_archive"]
+            target = {"api": "0.2"}
+            self.assertTrue(verify(archive, key, pin, digest, target, check_paths))
+            self.assertFalse(verify(archive, key, pin | {"sha256": "0" * 64}, digest, target, check_paths))
+            changed = write(project | {"src/lib.rs": b"pub fn unrelated() {}"})
+            with self.assertRaisesRegex(ValueError, "differs from its original source tree"):
+                verify(archive, key, changed, digest, target, check_paths)
+            changed = write(project | {"horizon-mod.toml": project["horizon-mod.toml"].replace(b"[native]", b"[wasm]")})
+            with self.assertRaisesRegex(ValueError, "Unexpected Workshop native archive manifest"):
+                verify(archive, key, changed, digest, target, check_paths)
 
     def test_an_update_cannot_break_an_existing_quest_dependency(self):
         for key, consumer in (("ae2_horizon", "infinity_expedition"), ("lootr", "infinity_expedition_frontier"),

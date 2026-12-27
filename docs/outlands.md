@@ -78,7 +78,7 @@ We used coordinates, teleports, protective effects, Strength, a Looting III swor
 
 ### What worked in Survival
 
-A [fresh Windows playthrough on seed 1](../tests/outlands-survival.json) reached **5 of 15 goals** from an empty inventory. Horizon’s control tool handled movement, nearby block searches and normal Survival actions. The test used no operator commands, spawned items or teleports.
+A [fresh Windows playthrough on seed 1](../tests/outlands-survival.json) reached five goals from an empty inventory. A [copy of that save](../tests/outlands-enchanting.json) reached **6 of 15** on the original JEI .3 and stock AE2. Horizon’s control tool handled movement, nearby block searches and normal Survival actions. The test used no operator commands, spawned items or teleports.
 
 | Goal | Last step | Total XP before → after |
 | --- | --- | --- |
@@ -86,6 +86,10 @@ A [fresh Windows playthrough on seed 1](../tests/outlands-survival.json) reached
 | Workshop fittings | Keep a spare furnace and craft two chests. Use one chest and five iron ingots for a hopper. | 12 → 20 |
 | Conductors | Retrieve the copper from a chest after collecting redstone and smelting iron. | 42 → 50 |
 | Field trial | Keep wheat from a hay bale and a harvested carrot, then collect a potato. Replanting and harvesting it again gave no extra XP. | 56 → 64 |
+
+**Enchanter’s bench.** Keep a spare book when crafting the table. On seed 1, lapis ore at (162, 27, 175) dropped five lapis and a village bookshelf at (159, 72, 134) dropped three books. One book, four obsidian and two diamonds made the table. Holding it with the remaining books and lapis earned 12 XP (160 → 172). All slots matched on reopening.
+
+The table at (163, 28, 171) worked without bookshelves. The third offer cost three lapis and three levels for Sharpness I. The anvil at (222, 64, 156) applied it to a stone sword for one level. Offers vary. The reward only requires the items, so check it before spending the lapis. Visit in daylight. A baby zombie killed the player outside the smithy. All eight stacks were recovered on foot, with the sword still enchanted. The player recovered 42 XP. The inventory and XP matched after another restart.
 
 **Make a Meteorite Compass.** Save nine iron ingots, three copper ingots, four sticks and one redstone dust for the Charger, Crank and regular compass. Place the Crank on top of the Charger. Use the compass on the Charger, then turn the Crank with an empty hand. Wait for each turn to finish. Rapid clicks can leave the compass uncharged. Use the Charger with an empty hand to retrieve the result. If it still gives a regular compass, put it back and keep turning. The Meteorite Compass survived a restart.
 

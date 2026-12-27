@@ -1,6 +1,6 @@
 """Read Workshop manifest metadata from the exact reviewed installation, offline."""
 import argparse
-from hashlib import sha256
+from hashlib import file_digest, sha256
 import json
 from pathlib import Path
 import runpy
@@ -37,6 +37,61 @@ def runtime():
 
 def fingerprint(artifacts):
     return sha256(json.dumps(artifacts, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def native_inputs(artifacts, caches=()):
+    """Bind release inputs to the reviewed sources before local Workshop patches."""
+    target, pins = tool("check-trial")["native_pins"](foundry_jei=True)
+    original = read("workshop-outlands")["native"]
+    if original.keys() != pins.keys() or pins.keys() != artifacts["native"].keys():
+        raise ValueError("Incomplete Workshop native source pins")
+    route = read("foundry-jei")["local_integrations"]["dimstorage"]
+    if route["source_sha256"] != original["dimstorage"]:
+        raise ValueError("Workshop DimStorage routing source differs from the reviewed baseline")
+    for key, pin in pins.items():
+        if pin.get("source_sha256", original[key]) != original[key]:
+            raise ValueError(f"Workshop native source pin differs from its baseline: {key}")
+    original["dimstorage"] = route["original_source_sha256"]
+
+    verified = set()
+    if caches:
+        archive_tools = tool("trial-sources")
+        for key, pin in pins.items():
+            name = archive_tools["released_filename"](pin["url"])
+            for folder in caches:
+                path = folder / name
+                if (not path.is_symlink() and path.is_file()
+                        and verify_native_archive(path, key, pin, original[key], target, archive_tools["check_paths"])):
+                    verified.add(key)
+                    break
+    return pins, verified
+
+
+def verify_native_archive(path, key, pin, source_sha256, target, check_paths):
+    """Verify the archive digest, native manifest and unmodified compilation tree."""
+    with path.open("rb") as stream:
+        if file_digest(stream, "sha256").hexdigest() != pin["sha256"]:
+            return False
+        with ZipFile(stream) as archive:
+            check_paths(archive)
+            manifest = tomllib.loads(archive.read("horizon-mod.toml").decode("utf8"))
+            identity = {"id": key, "version": pin["version"], "api": target["api"],
+                        "side": pin.get("side", "both")}
+            if (any(manifest.get(field) != value for field, value in identity.items())
+                    or "native" not in manifest or "wasm" in manifest):
+                raise ValueError(f"Unexpected Workshop native archive manifest: {key}")
+            digest = sha256()
+            members = sorted(item.filename for item in archive.infolist()
+                             if not item.is_dir() and item.filename != "uses.json")
+            for filename in members:
+                digest.update(filename.encode())
+                digest.update(archive.getinfo(filename).file_size.to_bytes(8, "little"))
+                with archive.open(filename) as member:
+                    for block in iter(lambda: member.read(128 * 1024), b""):
+                        digest.update(block)
+            if digest.hexdigest() != source_sha256:
+                raise ValueError(f"Workshop native archive differs from its original source tree: {key}")
+    return True
 
 
 def rule_fields(manifest):
