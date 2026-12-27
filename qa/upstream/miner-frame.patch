@@ -82,7 +82,7 @@
  }
  
  /// Posicoes da estrutura (sem repeticao, na ordem de geracao).
-@@ -210,18 +238,13 @@
+@@ -210,25 +238,22 @@
  
      let mut missing: Vec<[i32; 3]> = Vec::new();
      for &p in &positions {
@@ -108,7 +108,17 @@
          }
      }
  
-@@ -243,37 +266,138 @@
+     if missing.is_empty() {
+         if actualize {
+             apply_structure_metadata(host, level, pos, radius, &positions, &required_id);
+-        }
++            return frame_is_complete(&*host, level, &positions, &required_id);
++        }
++        // A leitura inicial ja verificou toda a estrutura, sem escritas.
+         return true;
+     }
+     if !actualize {
+@@ -243,37 +268,148 @@
      let Some(required_item) = host.block_item(required_key) else {
          return false;
      };
@@ -205,12 +215,22 @@
 -}
 +    // Uma primeira pilha de uma estrutura grande nao significa que a maquina
 +    // esteja pronta. Tambem confirma que nenhuma atualizacao invalidou o lote.
++    frame_is_complete(&*host, level, &positions, &required_id)
++}
++
++/// As escritas de metadados podem acionar atualizacoes de vizinhos.
++fn frame_is_complete(
++    host: &dyn Host,
++    level: LevelRef,
++    positions: &[[i32; 3]],
++    required_id: &str,
++) -> bool {
 +    positions.iter().all(|&p| {
 +        level
-+            .block_state(&*host, p)
-+            .and_then(|state| state_block_id(&*host, state))
++            .block_state(host, p)
++            .and_then(|state| state_block_id(host, state))
 +            .as_deref()
-+            == Some(required_id.as_str())
++            == Some(required_id)
 +    })
 +}
 +
