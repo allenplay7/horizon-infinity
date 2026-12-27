@@ -192,6 +192,47 @@ class ExpeditionSaveTests(unittest.TestCase):
         self.assertFalse(end["chamber_active"])
         self.assertEqual((end["coal_in_slot"], end["remaining_fuel_milli_ae"]), (0, 0))
 
+    def test_inscriber_keeps_output_and_reusable_presses(self):
+        ae2 = json.loads(Path(__file__).with_name("outlands-survival.json").read_bytes())["ae2"]
+        bench = ae2["inscriber"]
+        presses = {"ae2:engineering_processor_press": 1, "ae2:silicon_press": 1}
+        self.assertEqual(bench["inputs"], presses | {
+            "minecraft:diamond": 2, "ae2:certus_quartz_dust": 2, "minecraft:redstone": 2})
+        self.assertEqual(bench["printed"], presses | {
+            "ae2:printed_engineering_processor": 2, "ae2:printed_silicon": 2, "minecraft:redstone": 2})
+        self.assertEqual(bench["assembly"], {
+            "0": ["ae2:printed_engineering_processor", 1],
+            "1": ["ae2:printed_silicon", 1],
+            "2": ["minecraft:redstone", 1],
+        })
+        product = "ae2:engineering_processor"
+        self.assertEqual(bench["before_reopen"], presses | {product: 1})
+        self.assertEqual(bench["first_save"]["slots"], {"3": [product, 1]})
+        self.assertEqual(bench["reopened_output"], bench["first_save"]["slots"])
+        self.assertEqual(bench["collected"], presses | {product: 2})
+
+    def test_inscriber_batch_resumes_without_recharging_spent_ticks(self):
+        ae2 = json.loads(Path(__file__).with_name("outlands-survival.json").read_bytes())["ae2"]
+        bench = ae2["inscriber"]
+        partial = bench["batch_save"]
+        for slots, printed in ((bench["batch_loaded"], 0), (partial["slots"], 1),
+                               (bench["first_observation"], 2), (bench["finished"], 4)):
+            expected = {"0": ["ae2:logic_processor_press", 1]}
+            if printed < 4:
+                expected["2"] = ["minecraft:gold_ingot", 4 - printed]
+            if printed:
+                expected["3"] = ["ae2:printed_logic_processor", printed]
+            self.assertEqual(slots, expected)
+        self.assertEqual(bench["last_save"]["slots"], {})
+        self.assertTrue(0 < partial["ticks"] < 100)
+        start = ae2["workshop_power"]["after_burn"]["cell_milli_ae"] + bench["initial_chamber"]
+        for name, operations in (("first_save", 6), ("batch_save", 7), ("last_save", 10)):
+            snap = bench[name]
+            if name != "batch_save":
+                self.assertEqual(snap["ticks"], 0)
+            self.assertEqual(start - snap["cell"] - snap["chamber"],
+                             (100 * operations + snap["ticks"]) * 20_000)
+
     def test_cell_check_reports_missing_or_corrupt_region_without_player_names(self):
         self.write(self.advancements, self.saved)
         args = ("--energy-cell", "163", "29", "173")
