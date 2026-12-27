@@ -29,7 +29,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Functional Storage <br>`functionalstorage` | 0.2.31 | Recovered seven flint after restart | [Workshop with fix](workshop-play.md) |
 | Gateways to Eternity <br>`gateways` | 0.2.37 | Command listed six entries | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | grindenchantments <br>`grindenchantments` | 0.4.2 | Sharpness transferred to a book | [Field trial](trial-results.md) |
-| Hippeds JEI + Foundry Item Guide <br>`jei_hzn` | 0.10.12+foundry.17.1 | [Recipe lookup](combined.md#native-recipe-viewer) and transfer to Foundry and both wired ME terminals | [Workshop solo](workshop-terminal.md) |
+| Hippeds JEI + Foundry Item Guide <br>`jei_hzn` | 0.10.12+foundry.17.1 | [Recipe lookup](combined.md#native-recipe-viewer) and transfer to Foundry and both wired ME terminals | [Solo](workshop-terminal.md) · [Two guests](workshop-terminal.md#two-players-sharing-one-cell) |
 | Integrated Dynamics <br>`integrateddynamics` | 0.2.49 | Coal generated energy | [Workshop with fix](workshop-play.md) |
 | Iron Furnaces: Foundry Edition <br>`ironfurnaces_foundry` | 0.3.5-dev.17 | Resumed mid-batch with XNet and held eight ingots while storage was full | [Workshop solo](workshop-smelter.md#try-it) |
 | Lootr for Horizon <br>`lootr` | 0.4.7+hz.0342a42 | 104 claims survived restart. [Two simultaneous players kept separate loot](workshop-pair.md#personal-lootr-chest) | [Workshop with fix](workshop-full.md#personal-loot) |
@@ -55,7 +55,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Package | Version | What was checked | Test setup |
 | --- | --- | --- | --- |
 | Additional Lights <br>`additional_lights` | 3.1.5 | See individual result and limitations | [Outlands](outlands-checks.md) |
-| Applied Energistics 2 (Horizon preview) <br>`ae2_horizon` | 0.8.7-preview.12.1+infinity.1 | [11 crystals recovered](workshop-full.md#what-passed) in the earlier trial. [A two-pattern job finished across restart](workshop-terminal.md#restart-check) | [Workshop solo](workshop-terminal.md) |
+| Applied Energistics 2 (Horizon preview) <br>`ae2_horizon` | 0.8.7-preview.12.1+infinity.1 | [11 crystals recovered](workshop-full.md#what-passed) in the earlier trial. [A two-pattern job finished across restart](workshop-terminal.md#restart-check) | [Solo](workshop-terminal.md) · [Two guests](workshop-terminal.md#two-players-sharing-one-cell) |
 | AutoPickup <br>`autopickup` | 1.4.21 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Chunk Map <br>`chunkmap` | 0.3.0+infinity.1 | 60 colours present on rejoin | [Workshop trial](combined.md#workshop-with-outlands) |
 | ClickThrough <br>`clickthrough` | 0.3.1 | See individual result and limitations | [Outlands](outlands-checks.md) |

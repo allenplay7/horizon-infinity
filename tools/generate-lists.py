@@ -226,8 +226,8 @@ def pack_contents(registry, release, native):
         lines.append(f"| {link(name, 'https://github.com/horizon-rust/horizon-mods/blob/main/mods/'+key+'.toml')} | {pin['version']} | {side} |")
     if "Outlands" in release["name"]:
         lines.extend(["", "## Included by the Outlands installer", "",
-                      "The [default setup](../setup.md) adds [ten world ZIPs and a local registration companion](../outlands-checks.md#default-world-packs), [Compact Blocks](../compression.md) and [13 Expedition quests](../outlands.md#expedition-quests) on both sides. "
-                      "It patches two registry packages on both sides for [JEI recipe loading](../outlands-viewer.md) and [Miner power for Refined Storage](../outlands-power.md). Clients also get three [extras](../client-extras.md). The original registry-only `.hpack` omits these additions.", "",
+                      "The default installer sets up ten world ZIPs, a local registration companion, Compact Blocks and 15 Infinity Expedition goals on both sides. Clients also get three extras. [Default setup](../setup.md) · [World packs](../outlands-checks.md#default-world-packs) · [Compact Blocks](../compression.md) · [Expedition goals](../outlands.md#expedition-quests) · [Client extras](../client-extras.md)", "",
+                      "It also applies fixes for JEI recipe loading, Refined Storage and Miner power, WAILA multiplayer replies, Chunk Map loading, and Miner inventories. [JEI](../outlands-viewer.md) · [Refined Storage](../outlands-power.md) · [WAILA](../outlands-multiplayer.md#block-details-after-a-disconnect) · [Chunk Map](../map-recovery.md) · [Miner inventories](../outlands-drops.md)", "",
                       "| Client extra | Version |", "| --- | --- |"])
         extras = json.loads((ROOT / "pack/client-extras.json").read_bytes())["packages"]
         for key, pin in extras.items():
@@ -270,7 +270,7 @@ def pack_contents(registry, release, native):
     lines.extend(["", "The combined trial includes Harvest Quartermaster. Workshop also adds Infinity Workshop "
                   "for refined glowstone crafting. [Workshop with Outlands](../combined.md#workshop-with-outlands) "
                   "includes eight more WASM packages and the [Frontier Beacon Core](../../progression/endgame/README.md). "
-                  "The tested guest has 113 packages and the server has 102. [Compact Blocks and Vast Star](../late-crafts.md) raise those counts to 115 and 104, with ten world ZIPs.", "", "## Original content", "",
+                  "The full Workshop installer includes Compact Blocks, Vast Star, the ATM10 ore bands and 13 world ZIPs. It stages 119 client and 104 server packages. [Full Workshop setup](../workshop-full.md) · [Late-game recipes](../late-crafts.md)", "", "## Original content", "",
                   "The optional native preview also loads six data packages. [Quest guide](../../progression/README.md) · [Exact hashes](../../pack/content.lock.json)", ""])
     lines.extend(f"- {pin['file']}" for pin in load("pack/content.lock.json").values())
     return chr(10).join(lines) + chr(10)

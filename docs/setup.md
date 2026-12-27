@@ -63,7 +63,11 @@ Existing saves keep their original world packs. To change only the extras on a s
 
 | Option | Why it stays separate |
 | --- | --- |
-| [Other terrain and food packs](structures.md) | Amplified Nether changes terrain. Better Bites and Silly Eatables change food or crafting progression. Better Bites also needs client assets. The [compatibility review](../pack/supplements.json) excludes all three from the main pack. |
+| Amplified Nether | Replaces Nether terrain settings, sets the noise height to 256 and adds more gold, quartz and ancient debris. Existing worlds could have abrupt terrain changes. |
+| Better Bites | Replaces stew recipes and cake loot, gives early access to Strength and Resistance, and needs additional client assets. |
+| Silly Eatables | Adds inexpensive cobwebs and repeatable high-tier food effects that change Workshop progression. |
+
+[Review the three exclusions](../pack/supplements.json) · [See the structures included by default](structures.md)
 
 <a id="add-world-packs"></a>
 

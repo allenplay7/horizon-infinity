@@ -2,7 +2,7 @@
 
 [Setup](setup.md) · [Checks by mod](outlands-checks.md) · [Map recovery](map-recovery.md)
 
-The nine-ZIP install generated all 13 locations from the earlier eight-ZIP check at the same X and Z coordinates on seed `4242`. We visited them in a disposable solo world using spectator travel and commands. Each count describes the area searched. Nearby structures can overlap.
+An earlier nine-ZIP install generated all 13 locations from the eight-ZIP check at the same X and Z coordinates on seed `4242`. The current default Outlands install includes a tenth ZIP for Compact Blocks exchanges. We visited the sites in the nine-ZIP solo world using spectator travel and commands. Each count describes the area searched. Nearby structures can overlap.
 
 ## Reaching the End
 
@@ -17,7 +17,7 @@ Both of these routes opened a full nine-block portal and landed the player at `1
 
 ![Second Better Strongholds portal after activation](images/outlands-gate.png)
 
-## Optional and default world packs
+## World packs included by default
 
 | Pack | Observed on this seed |
 | --- | --- |

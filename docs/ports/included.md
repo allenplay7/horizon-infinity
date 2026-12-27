@@ -73,7 +73,9 @@ The public download pins 62 registry packages for Minecraft 26.4.1. A dedicated 
 
 ## Included by the Outlands installer
 
-The [default setup](../setup.md) adds [ten world ZIPs and a local registration companion](../outlands-checks.md#default-world-packs), [Compact Blocks](../compression.md) and [13 Expedition quests](../outlands.md#expedition-quests) on both sides. It patches two registry packages on both sides for [JEI recipe loading](../outlands-viewer.md) and [Miner power for Refined Storage](../outlands-power.md). Clients also get three [extras](../client-extras.md). The original registry-only `.hpack` omits these additions.
+The default installer sets up ten world ZIPs, a local registration companion, Compact Blocks and 15 Infinity Expedition goals on both sides. Clients also get three extras. [Default setup](../setup.md) · [World packs](../outlands-checks.md#default-world-packs) · [Compact Blocks](../compression.md) · [Expedition goals](../outlands.md#expedition-quests) · [Client extras](../client-extras.md)
+
+It also applies fixes for JEI recipe loading, Refined Storage and Miner power, WAILA multiplayer replies, Chunk Map loading, and Miner inventories. [JEI](../outlands-viewer.md) · [Refined Storage](../outlands-power.md) · [WAILA](../outlands-multiplayer.md#block-details-after-a-disconnect) · [Chunk Map](../map-recovery.md) · [Miner inventories](../outlands-drops.md)
 
 | Client extra | Version |
 | --- | --- |
@@ -157,7 +159,7 @@ Automation extends Harvest. Workshop adds seven more native ports. Choose only o
 | Workshop | [Tom's Simple Storage](<https://github.com/lavoide/horizon-ports/tree/main/toms_storage>) | 0.4.1 |
 | Native viewer | [Hippeds JEI with Foundry Item Guide](<https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17>) | 0.10.12+foundry.17 |
 
-The combined trial includes Harvest Quartermaster. Workshop also adds Infinity Workshop for refined glowstone crafting. [Workshop with Outlands](../combined.md#workshop-with-outlands) includes eight more WASM packages and the [Frontier Beacon Core](../../progression/endgame/README.md). The tested guest has 113 packages and the server has 102. [Compact Blocks and Vast Star](../late-crafts.md) raise those counts to 115 and 104, with ten world ZIPs.
+The combined trial includes Harvest Quartermaster. Workshop also adds Infinity Workshop for refined glowstone crafting. [Workshop with Outlands](../combined.md#workshop-with-outlands) includes eight more WASM packages and the [Frontier Beacon Core](../../progression/endgame/README.md). The full Workshop installer includes Compact Blocks, Vast Star, the ATM10 ore bands and 13 world ZIPs. It stages 119 client and 104 server packages. [Full Workshop setup](../workshop-full.md) · [Late-game recipes](../late-crafts.md)
 
 ## Original content
 

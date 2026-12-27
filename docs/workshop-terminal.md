@@ -40,6 +40,25 @@ Use one powered ME network. The tested line ran from a Creative Energy Cell thro
 
 We saved and closed the game during that order. The CPU held eight logs and 16 planks. The cell was empty. On reopening, the same order resumed, the assembler finished and the cell held **exactly six chests**. Both patterns remained in the provider. The four manually crafted planks stayed in the player's inventory.
 
-The Windows solo test used a Survival character with supplied items, equipment and power. We clicked the actual menus on the wired, standard-size terminals. The tests cover one CPU and one assembler. Wireless terminals, other terminal sizes, multiple simultaneous orders, multiplayer transfer and a full Survival build still need testing.
+## Two players sharing one cell
+
+**Check the grid before assuming items are missing.** After a craft the terminal can pull spare materials from the cell, even if there are too few to make another item. Click the small up arrow beside the grid to return them. Both players should then see the items in storage.
+
+We attached two standard ME Crafting Terminals to one powered Drive on a Windows dedicated server. Two local Survival guests clicked the same JEI transfer button from separate clients at nearly the same time.
+
+| In the shared cell | What happened |
+| --- | --- |
+| One oak log | Only one grid received the log. The two guests made four planks in total. |
+| Two more oak logs | Each grid received one log. The guests made eight more planks and deposited all 12. |
+| 12 planks | One grid received eight planks for a chest. The other stayed empty. Taking the chest refilled four slots in the successful grid. |
+| Four planks returned using the arrow | One guest took the planks while the other deposited the chest. Both disconnected and rejoined. They saw one shared chest, four planks in one inventory and two empty grids. |
+
+The stopped server save also held one chest in the cell. The guests used local test identities on a loopback server. This checks shared crafting and reconnects. Internet play and account authentication remain untested.
+
+[Two-player counts](../tests/workshop-terminal-pair.json) · [Two-player checks](../tests/test_workshop_terminal_pair.py)
+
+## Scope
+
+The Windows solo test used a Survival character with supplied items, equipment and power. We clicked the actual menus on the wired, standard-size terminals. The tests cover one CPU and one assembler. Wireless terminals, other terminal sizes, multiple simultaneous CPU orders and a full Survival build still need testing.
 
 [Recorded inventories](../tests/workshop-terminal.json) · [Save checks](../tests/test_workshop_terminal_save.py) · [Source and build details](../integrations/terminal/README.md)

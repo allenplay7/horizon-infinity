@@ -1,0 +1,19 @@
+{
+  "engine": "native-0342a42-ce38971a6cdb",
+  "players": ["west", "east"],
+  "snapshots": {
+    "before": {"cell": [], "grids": [{}, {}], "players": [{"0": ["oak_log", 1]}, {}], "menus": [{"0": ["oak_log", 1]}, {}]},
+    "deposit": {"cell": ["oak_log", 1], "grids": [{}, {}], "players": [{}, {}], "menus": [{"300": ["oak_log", 1]}, {"300": ["oak_log", 1]}]},
+    "request": {"cell": [], "grids": [{}, {"0": ["oak_log", 1]}], "players": [{}, {}], "menus": [{}, {"336": ["oak_log", 1], "345": ["oak_planks", 4]}]},
+    "crafted": {"cell": [], "grids": [{}, {}], "players": [{}, {"0": ["oak_planks", 4]}], "menus": [{}, {"0": ["oak_planks", 4]}]},
+    "deposit-two": {"cell": ["oak_log", 2], "grids": [{}, {}], "players": [{}, {"0": ["oak_planks", 4]}], "menus": [{"300": ["oak_log", 1]}, {"0": ["oak_planks", 4], "300": ["oak_log", 1]}]},
+    "request-two": {"cell": [], "grids": [{"0": ["oak_log", 1]}, {"0": ["oak_log", 1]}], "players": [{}, {"0": ["oak_planks", 4]}], "menus": [{"336": ["oak_log", 1], "345": ["oak_planks", 4]}, {"0": ["oak_planks", 4], "336": ["oak_log", 1], "345": ["oak_planks", 4]}]},
+    "crafted-two": {"cell": [], "grids": [{}, {}], "players": [{"0": ["oak_planks", 4]}, {"0": ["oak_planks", 8]}], "menus": [{"0": ["oak_planks", 4]}, {"0": ["oak_planks", 8]}]},
+    "planks": {"cell": ["oak_planks", 12], "grids": [{}, {}], "players": [{}, {}], "menus": [{"300": ["oak_planks", 1]}, {"300": ["oak_planks", 1]}]},
+    "chest-request": {"cell": ["oak_planks", 4], "grids": [{}, {"0": ["oak_planks", 1], "1": ["oak_planks", 1], "2": ["oak_planks", 1], "3": ["oak_planks", 1], "5": ["oak_planks", 1], "6": ["oak_planks", 1], "7": ["oak_planks", 1], "8": ["oak_planks", 1]}], "players": [{}, {}], "menus": [{"300": ["oak_planks", 1]}, {"300": ["oak_planks", 1], "336": ["oak_planks", 1], "337": ["oak_planks", 1], "338": ["oak_planks", 1], "339": ["oak_planks", 1], "341": ["oak_planks", 1], "342": ["oak_planks", 1], "343": ["oak_planks", 1], "344": ["oak_planks", 1], "345": ["chest", 1]}]},
+    "chest": {"cell": [], "grids": [{}, {"0": ["oak_planks", 1], "1": ["oak_planks", 1], "2": ["oak_planks", 1], "3": ["oak_planks", 1]}], "players": [{}, {"0": ["chest", 1]}], "menus": [{}, {"0": ["chest", 1], "336": ["oak_planks", 1], "337": ["oak_planks", 1], "338": ["oak_planks", 1], "339": ["oak_planks", 1]}]},
+    "return": {"cell": ["oak_planks", 4], "grids": [{}, {}], "players": [{}, {"0": ["chest", 1]}], "menus": [{"300": ["oak_planks", 1]}, {"0": ["chest", 1], "300": ["oak_planks", 1]}]},
+    "exchange": {"cell": ["chest", 1], "grids": [{}, {}], "players": [{"0": ["oak_planks", 4]}, {}], "menus": [{"0": ["oak_planks", 4], "300": ["chest", 1]}, {"300": ["chest", 1]}]},
+    "rejoin": {"cell": ["chest", 1], "grids": [{}, {}], "players": [{"0": ["oak_planks", 4]}, {}], "menus": [{"0": ["oak_planks", 4], "300": ["chest", 1]}, {"300": ["chest", 1]}]}
+  }
+}

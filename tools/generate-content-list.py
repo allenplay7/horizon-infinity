@@ -18,13 +18,13 @@ for key, row in catalog["packages"].items():
         note = {
             "mifa":"Needs Industrial Foregoing, which targets an older native build.",
             "compact_blocks":"[Outlands stonecutter exchanges](compression.md) resolve 17 competing recipes.",
-            "vaststar":"[Optional Valor Core recipe](late-crafts.md) replaces nine missing Vast Adventures inputs.",
+            "vaststar":"Full Workshop includes a Valor Core recipe that replaces nine missing Vast Adventures inputs. [Late-game recipes](late-crafts.md#vast-star)",
             "arsenal":"Gameplay requires Arsenal Core. No compatible core found.",
             "deepbore_quarry":"The newer all-in-one native package targets an older 26.3 build.",
             "wayfarer_stones":"The combined native release targets 26.3 and older mixins.",
             "vastpacks":"The Vast Backpacks successor targets an older SDK.",
             "voltz":"Voltz Core was found only in the archived Native V1 format.",
-            "regions_unexplored":"Use the desert overlay below. The port lacks natural biome placement.",
+            "regions_unexplored":"Full Workshop includes the desert overlay below. The port lacks natural biome placement.",
             "towns_and_towers_horizon":"The wrapper needs a Java archive. Use the standalone world pack instead."
         }.get(key, row["blockers"][0].replace("|", "/"))
     if key in public and public[key]["sha256"] == row["sha256"]:
@@ -37,10 +37,10 @@ lines = [
     "**Experimental group test.** [Public download contents](ports/included.md) · [Settings compared to ATM10](atm-settings.md) · [Test instructions](#test-together)", "",
     "The scan found 51 data-only projects across 217 checked releases. The tables show the first compatibility check. Actual placement, recipes and progression need testing in the game. An older game label means the publisher did not target this exact version.", "",
     "Rows marked **Included** match the public registry edition by hash. [Outlands results and exclusions](outlands.md) · [See the included world packs](setup.md#add-world-packs)", "",
-    "The [largest combined trial](late-crafts.md) loaded **44 of 51** data-only projects. The seven excluded entries are listed below. Towns and Towers runs through its original world ZIP.", "",
-    "[Extra structures for a fresh Workshop world](structures.md) \u00b7 [Illager Warship](warship.md) \u00b7 [Nether Trials](nether-trials.md)", "",
+    "An earlier Workshop trial loaded **44 of 51** data-only projects. The seven excluded entries are listed below. Towns and Towers uses its original world ZIP. [Trial details](late-crafts.md)", "",
+    "Full Outlands and full Workshop include Illager Warship, Nether Trials and Small Structures. [Included structures](structures.md) \u00b7 [Illager Warship](warship.md) \u00b7 [Nether Trials](nether-trials.md)", "",
     "## World packs", "",
-    "These five ATM10 projects publish ordinary Minecraft data packs. They belong in a new world’s datapacks folder. The files stay with their publishers. The installer verifies both SHA-256 and SHA-512.", "",
+    "The full Outlands and Workshop installers put these five ATM10 data packs in each new world’s datapacks folder. The files stay with their publishers. The installer verifies both SHA-256 and SHA-512.", "",
     "| Pack | Version | Check against 26.4.1 |", "| --- | --- | --- |"
 ]
 for pin in worlds.values():

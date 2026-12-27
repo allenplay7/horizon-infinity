@@ -6,6 +6,8 @@
 
 Two non-operator Survival guests joined the same Windows loopback server with [Outlands and Workshop](workshop-full.md). We used 119 client packages, 104 server packages, 13 world ZIPs and the revised Lootr build. An operator supplied the test area, chests and materials. The guests used separate clients, control sockets and map data.
 
+Sharing an ME cell? [Two guests crafted from the same stock](workshop-terminal.md#two-players-sharing-one-cell). Use the up arrow to return spare ingredients after a craft.
+
 For XNet transfers between the Overworld and Nether, [check the DimStorage repair](workshop-dimensional.md) first.
 
 ## Shared EnderStorage

@@ -15,7 +15,7 @@ Horizon Infinity uses six ATM10 settings when seeding new profiles. Five other f
 | Mekanism | Lava, Nether and fluid heat settings | 30, 100, 10 | Match the pinned port defaults. |
 | Applied Energistics 2 | Channels | `DEFAULT` | Matches the pinned port default. |
 
-The ATM10 8.8 client distribution for Java 1.21.1 and NeoForge 21.1.268 lists 498 projects. The comparison inventories 117 Horizon package IDs, including all seven Workshop ports, the native viewer option and the optional Workshop capstone. The E4 profile supplies 62 of those packages. Each record identifies the pinned layer, observed override status and available Horizon settings documentation. [ATM10 distribution](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859) · [Comparison database](../database/atm-settings.json)
+The ATM10 8.8 client distribution for Java 1.21.1 and NeoForge 21.1.268 lists 498 projects. The comparison inventories 117 Horizon package IDs, including all seven Workshop ports. The full Workshop installer includes the native viewer and capstone. Regular Outlands uses the WASM viewer by default and offers a native viewer option. The original Outlands registry release supplies 62 of the inventoried packages. Each record identifies the pinned layer, observed override status and available Horizon settings documentation. [ATM10 distribution](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859) · [Comparison database](../database/atm-settings.json)
 
 ## Check your profile
 
@@ -40,7 +40,7 @@ The dedicated Outlands host matched **2 of 2** fields, AE2 channels and the Vein
 | --- | --- |
 | Powah | The starter furnator generates 80 FE/t and transfers up to 240 FE/t in ATM. Horizon compiles 20 FE/t and 80 FE/t for those limits. The 20,000 FE buffer, 1,000,000 FE starter cell, 1,000 FE/t cell limit and 500 FE/t cable limit match. |
 | Refined Storage | The ATM controller buffer is 50,000 FE. Horizon compiles 32,000 FE. Full Outlands keeps energy enabled and adds a [local Miner connection](outlands-power.md). The ATM disk and grid power draws are recorded without a verified Horizon setting for those fields. |
-| Mekanism ore placement | The [ATM ore option](../integrations/materials/README.md#atm10-ore-settings) uses ten placement bands from ATM10 8.8. The locked Materials build keeps its original five. The [675-chunk comparison](../tests/workshop-ore-survey.json) covers the larger trial with both recipes available. The port lacks a matching salt ore block. |
+| Mekanism ore placement | The full Workshop installer uses ten placement bands from ATM10 8.8. The original Materials build used five. The port lacks a matching salt ore block. [Workshop ore settings](../integrations/materials/README.md#atm10-ore-settings) · [675-chunk comparison](../tests/workshop-ore-survey.json) |
 | Iron Furnaces | The sampled furnace storage tiers, speeds and generation values match. The port emits a recipe XP-cap field that this native pin does not read. |
 | Extreme Reactors and Integrated Dynamics | ATM exposes reactor production multipliers and wider network tuning. The pinned Horizon packages have no verified setting for those fields. The sampled Fluidizer draw of 25 and Integrated Dynamics battery capacity of 1,000,000 match. |
 | Mystical Agriculture | The ATM crop and ore settings are recorded. The Harvest pin has fixed behavior and no registered config hook for them. |
@@ -65,9 +65,9 @@ The dedicated Outlands host matched **2 of 2** fields, AE2 channels and the Vein
 
 Workshop needs no new config seed. Elevator retains its native defaults, and the sampled differences in ComputerCraft and Mining Gadgets concern compiled behavior or recipes.
 
-## Optional data packs and desert pyramids
+## Data packs and desert pyramids
 
-The inventory includes the 41 data-only projects that passed initial checks, plus Regions Unexplored, Compact Blocks and Vast Star with their optional integrations. Five separately pinned world data packs are also listed. Those five are Explorify, Nullscape, Structory, Structory Towers, and Towns and Towers. They use data definitions in Horizon. The comparison does not identify Java settings to import for these entries. Explorify and Towns and Towers are format matches rather than exact target-version declarations in the lockfile. [Registry data catalog](../database/content-catalog.json) · [World pack lockfile](../pack/world-packs.json)
+The inventory includes the 41 data-only projects that passed initial checks, plus Regions Unexplored, Compact Blocks and Vast Star. Compact Blocks ships in both default profiles. Full Workshop also includes the Regions Unexplored and Vast Star integrations. Both default profiles include the five pinned world packs Explorify, Nullscape, Structory, Structory Towers, and Towns and Towers. These use data definitions in Horizon. The comparison found no Java settings to import for these entries. Explorify and Towns and Towers are pinned by pack format compatibility. [Registry data catalog](../database/content-catalog.json) · [World pack lockfile](../pack/world-packs.json)
 
 ATM10 8.8 ships YUNG's Better Desert Temples 4.1.5 with Java mixins that disable vanilla pyramids by default and handle vanilla pyramid locate commands. Its Java archive has no vanilla pyramid biome-tag replacement. Towns and Towers 1.13.11 replaces that tag with a list that includes the vanilla desert, as does the pinned Horizon data pack. The Horizon Better Desert Temples port uses an empty replacement of the same tag to suppress vanilla pyramids. With both Horizon packs loaded, their order determines which replacement takes effect. [ATM YUNG's file](https://www.curseforge.com/minecraft/mc-mods/yungs-better-desert-temples-neoforge/files/6276955) · [ATM Towns and Towers file](https://www.curseforge.com/minecraft/mc-mods/towns-and-towers/files/8657120)
 
