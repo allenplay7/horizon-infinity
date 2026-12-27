@@ -71,10 +71,12 @@ class SimulatedLauncher:
         self.rows[1]["version"] = self.native_tag
 
 
-def install_profile(home, viewer=None, native=None):
+def install_profile(home, viewer=None, native=None, *, ae2_terminal=False):
     installer = runpy.run_path(str(TOOLS / "install.py"))
     install = installer["install"]
     args = ["unused-launcher", "--outlands"]
+    if ae2_terminal:
+        args.append("--ae2-terminal")
     adapter = SimulatedLauncher(home, native.name if native else None)
     install.__globals__["instance_cli"] = adapter
     if native:
@@ -283,7 +285,7 @@ def run_stage(game, resources, home, output, stage, classifier, expected):
             "notices": notices, "report": metrics, "failures": failures + log_failures + map_failures}
 
 
-def smoke(game, output, work_dir=None, *, native_tag=None, trust=False):
+def smoke(game, output, work_dir=None, *, native_tag=None, trust=False, ae2_terminal=False):
     game = game.resolve()
     output = output.resolve()
     resources = game / ".local/horizon-client/26.4.1"
@@ -294,7 +296,8 @@ def smoke(game, output, work_dir=None, *, native_tag=None, trust=False):
     if bool(native_tag) != trust:
         raise ValueError("Use --native-jei BUILD_TAG and --trust-native-code together")
     viewer = native = None
-    options = {"require_defaults": True, "hud": True}
+    install_options = {"ae2_terminal": True} if ae2_terminal else {}
+    options = {"require_defaults": True, "hud": True, **install_options}
     if native_tag:
         viewer = runpy.run_path(str(TOOLS / "outlands-viewer.py"))
         native = viewer["verify"](game.parent, native_tag)
@@ -308,9 +311,9 @@ def smoke(game, output, work_dir=None, *, native_tag=None, trust=False):
     with tempfile.TemporaryDirectory(prefix="infinity-outlands-smoke-", dir=work_dir) as temporary:
         home = Path(temporary) / "profile"
         if native:
-            install_profile(home, viewer, native)
+            install_profile(home, viewer, native, **install_options)
         else:
-            install_profile(home)
+            install_profile(home, **install_options)
         problems = check(home, **options)
         if problems:
             raise ValueError("Installed defaults failed verification: " + "; ".join(problems))
@@ -321,6 +324,8 @@ def smoke(game, output, work_dir=None, *, native_tag=None, trust=False):
                                   WASM_COUNT - 1 if native else WASM_COUNT))
         problems = check(home, **options)
     result = {"build": native_tag or BUILD, "world": WORLD, "runs": runs, "file_errors": len(problems)}
+    if ae2_terminal:
+        result["ae2_terminal"] = True
     with (output / "results.json").open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=2)
         stream.write("\n")
@@ -339,12 +344,14 @@ def main():
                         help="Existing scratch directory for the disposable profile, preferably on the cache drive")
     parser.add_argument("--native-jei", metavar="BUILD_TAG",
                         help="Reuse the installed native JEI build beside the pinned nightly")
+    parser.add_argument("--ae2-terminal", action="store_true",
+                        help="Install and verify the optional Full Outlands AE2 terminal patch")
     parser.add_argument("--trust-native-code", action="store_true",
                         help="Run the specified installed build with your Windows account permissions")
     args = parser.parse_args()
     try:
         return smoke(args.version, args.results, args.work_dir, native_tag=args.native_jei,
-                     trust=args.trust_native_code)
+                     trust=args.trust_native_code, ae2_terminal=args.ae2_terminal)
     except (OSError, ValueError) as exc:
         parser.exit(2, str(exc) + "\n")
 

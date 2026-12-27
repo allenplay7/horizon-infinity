@@ -10,6 +10,26 @@ reply = r'waila: first reply for minecraft:chest: 1 stacks (Some("{\"id\":\"mine
 
 
 class ReconnectTests(unittest.TestCase):
+    def test_recipe_index_requires_a_single_complete_rejoin(self):
+        read = "JEI crafting read: 5588 recipes, 8695998 bytes, host 49 ms, snapshot 3 ms"
+        first = "JEI crafting host read starting"
+        last = "JEI crafting ready: 5588 recipes, 23 slices, longest 4 ms"
+        lines = "\n".join((first, read, reply, last))
+        check = tools["verify_round"]
+        self.assertTrue(check(reply, guest, False))
+        self.assertFalse(check(reply, guest, True))
+        self.assertFalse(check(lines.replace(reply, ""), guest, True))
+        self.assertFalse(check(lines.replace(last, ""), guest, True))
+        self.assertEqual(check(lines, guest, True), {
+            "recipes": 5588, "bytes": 8695998, "host_ms": 49, "snapshot_ms": 3, "slices": 23, "longest_ms": 4,
+        })
+        for data in (lines + first, lines + lines, lines.replace("23 slices", "21 slices"),
+                     lines.replace("5588", "5587", 1), lines.replace("host 49", "host XX"),
+                     lines.replace(first, ""), lines + "\nJEI crafting unavailable",
+                     lines + "\nwasm trap: interrupt"):
+            with self.subTest(data=data), self.assertRaises(ValueError):
+                check(data, guest, True)
+
     def test_published_build_matches_live_trial(self):
         root = Path(__file__).resolve().parents[1]
         record = json.loads((root / "tests/waila-replies.json").read_bytes())

@@ -1,3 +1,4 @@
+from collections import Counter
 import hashlib
 import tomllib
 from pathlib import Path
@@ -21,15 +22,40 @@ class IsolationTests(unittest.TestCase):
     def test_ae2_definitions_preserve_values_and_ignore_formatting(self):
         check = env["compare_ae2_progression"]
         paths = env["ae2_progression_paths"]()
-        self.assertEqual(len(paths), 26)
-        for suffix in ("recipe/network/blocks/energy_vibration_chamber", "recipe/network/blocks/storage_drive",
-                       "tags/item/all_certus_quartz", "loot_table/blocks/mysterious_cube"):
+        self.assertEqual(len(paths), 45)
+        self.assertEqual(Counter(path.split("/")[2] for path in paths),
+                         {"recipe": 33, "horizon": 7, "loot_table": 4, "tags": 1})
+        for suffix in (
+            "recipe/network/blocks/energy_vibration_chamber",
+            "recipe/network/blocks/storage_drive",
+            "tags/item/all_certus_quartz",
+            "loot_table/blocks/mysterious_cube",
+            "recipe/network/blocks/pattern_providers_interface",
+            "recipe/network/cells/item_storage_cell_4k",
+            "recipe/network/cells/item_storage_cell_16k",
+            "recipe/network/cells/item_storage_components_cell_4k_part",
+            "recipe/network/cells/item_storage_components_cell_16k_part",
+            "recipe/network/crafting/1k_cpu_crafting_storage",
+            "recipe/network/crafting/4k_cpu_crafting_storage",
+            "recipe/network/crafting/cpu_crafting_unit",
+            "recipe/network/crafting/molecular_assembler",
+            "recipe/network/crafting/patterns_blank",
+            "recipe/network/parts/terminals_crafting",
+            "recipe/network/parts/terminals_pattern_encoding",
+            "horizon/item/calculation_processor",
+            "horizon/item/calculation_processor_press",
+            "horizon/item/printed_calculation_processor",
+            "horizon/item/printed_silicon",
+            "horizon/item/silicon",
+            "horizon/item/silicon_press",
+            "horizon/item/crafting_pattern",
+        ):
             self.assertIn("data/ae2/" + suffix + ".json", paths)
 
-        def write(path, value):
+        def write(path, value, *, target=paths[0]):
             with ZipFile(path, "w") as archive:
                 for name in paths:
-                    if name != paths[0]:
+                    if name != target:
                         archive.writestr(name, "{}")
                     elif value is not None:
                         archive.writestr(name, value)
@@ -43,6 +69,16 @@ class IsolationTests(unittest.TestCase):
                 with self.subTest(value=value), self.assertRaisesRegex(ValueError, "AE2"):
                     write(candidate, value)
                     check(baseline, candidate)
+            recipe = "data/ae2/recipe/network/cells/item_storage_components_cell_16k_part.json"
+            original = ('{"type":"minecraft:crafting_shaped","pattern":["aba","cdc","aca"],'
+                        '"key":{"a":"minecraft:glowstone_dust","b":"ae2:calculation_processor",'
+                        '"c":"ae2:cell_component_4k","d":"ae2:quartz_glass"},'
+                        '"result":{"id":"ae2:cell_component_16k"}}')
+            write(baseline, original, target=recipe)
+            write(candidate, original.replace("ae2:calculation_processor", "ae2:logic_processor"), target=recipe)
+            with self.assertRaisesRegex(ValueError, "AE2 progression changed") as raised:
+                check(baseline, candidate)
+            self.assertIn(recipe, str(raised.exception))
 
     def test_ae2_candidate_must_pass_progression_check_before_build(self):
         review = env["review"]

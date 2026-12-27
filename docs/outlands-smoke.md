@@ -89,19 +89,29 @@ The comparison used real Windows clients with simulated launcher instance select
 
 ## Repeat on Windows
 
-From the repository root, replace the placeholders with your prepared version directory and a new results folder. Use the original nightly for the first argument in both commands. Run one at a time.
+From the repository root, use your prepared nightly directory as the first argument and a new results folder as the second. Run one command at a time.
 
 ```powershell
 python tools/smoke-outlands.py "PATH_TO_VERSIONS/nightly-2026-12-25-0342a42" default-results --work-dir .
 ```
 
-Only use this second command if you trust the installed native build. Native code runs with your account permissions. Replace `NATIVE_BUILD_TAG` with the folder name printed by the native installer, beginning with `native-0342a42-`. The test checks the build receipt and library hashes before launch.
+The [local AE2 run](../tests/outlands-ae2-smoke.json) loaded 31 WASM modules on each launch, indexed 5,588 recipes in 23 slices both times and saved with zero regions left in the map journal. The [shared CPU tests](outlands-terminal.md#shared-crafting-and-blocked-returns) used a separate dedicated server.
+
+Add `--ae2-terminal` to smoke-test the optional AE2 terminal patch. The file checks require that exact patch before the first launch and after the reopen. The test checks startup, the recipe index, Chunk Map and world saving. Busy crafting CPUs, Pause and Resume, and recipe transfer into an ME terminal require separate gameplay tests.
+
+```powershell
+python tools/smoke-outlands.py "PATH_TO_VERSIONS/nightly-2026-12-25-0342a42" ae2-terminal-results --work-dir . --ae2-terminal
+```
+
+Use the native-viewer command only if you trust the installed native build. Native code runs with your account permissions. Replace `NATIVE_BUILD_TAG` with the folder name printed by the native installer, beginning with `native-0342a42-`. The test checks the build receipt and library hashes before launch.
 
 ```powershell
 python tools/smoke-outlands.py "PATH_TO_VERSIONS/nightly-2026-12-25-0342a42" native-results --work-dir . --native-jei NATIVE_BUILD_TAG --trust-native-code
 ```
 
-The tool uses one temporary profile per command, shares cached packages where possible and removes the profile afterwards. It leaves `results.json`, `fresh.log` and, if the world saved, `reopen.log`. Review logs for personal information before sharing. The current test also compares the [fresh HUD defaults](outlands-hud.md) before launch and after both stages. The default test requires a complete 5,588-recipe list after the last reload on each launch. A hook trap fails the test even if the client exits normally. Known file notices are reported separately. The two results directories must be new.
+The tool uses one temporary profile per command, shares cached packages where possible and removes the profile afterwards. It leaves `results.json`, `fresh.log` and, if the world saved, `reopen.log`. Review logs for personal information before sharing. The current test also compares the [fresh HUD defaults](outlands-hud.md) before launch and after both stages. The WASM viewer test requires a complete 5,588-recipe list on each launch. A hook trap fails the test even if the client exits normally. Known file notices are reported separately.
+
+The manual **Flowberry disposable world** workflow offers `outlands` and `outlands-ae2-terminal` for these two WASM viewer smoke runs. Each uses a fresh results directory on the runner. The workflow also offers the separate `registry` and `experimental-2` tests. [Workflow](../.github/workflows/windows.yml)
 
 ## Earlier timing experiment
 

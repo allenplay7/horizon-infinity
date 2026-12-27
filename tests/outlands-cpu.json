@@ -1,6 +1,35 @@
 {
   "game": "26.4.1",
   "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "cancel_at_byte_limit": {
+    "requested_planks": 120,
+    "input_logs": 30,
+    "plan_bytes": 196,
+    "player_planks": 324,
+    "supplied_cobblestone": 4128,
+    "cell_bytes": 1024,
+    "bytes_per_type": 8,
+    "items_per_byte": 8,
+    "saves": [
+      {"types": 61, "items": 4287, "cpu_logs": 29, "cpu_planks": 4, "cell_logs": 0, "cell_planks": 0},
+      {"types": 62, "items": 4224, "cpu_logs": 29, "cpu_planks": 3, "cell_logs": 0, "cell_planks": 1},
+      {"types": 62, "items": 4163, "cpu_logs": 29, "cpu_planks": 0, "cell_logs": 0, "cell_planks": 4},
+      {"types": 63, "items": 4128, "cpu_logs": 0, "cpu_planks": 0, "cell_logs": 29, "cell_planks": 4}
+    ]
+  },
+  "cancel_at_type_limit": {
+    "input_logs": 31,
+    "requested_planks": 124,
+    "player_planks": 320,
+    "starting_types": 8,
+    "added_types": 55,
+    "limit": 63,
+    "saves": [
+      {"cpu_logs": 30, "cpu_planks": 4, "cell_logs": 0, "cell_planks": 0, "cell_types": 63, "cell_items": 161},
+      {"cpu_logs": 30, "cpu_planks": 0, "cell_logs": 0, "cell_planks": 4, "cell_types": 63, "cell_items": 164},
+      {"cpu_logs": 0, "cpu_planks": 0, "cell_logs": 30, "cell_planks": 4, "cell_types": 63, "cell_items": 193}
+    ]
+  },
   "cancel_without_cells": {
     "requested_planks": 128,
     "logs_supplied": 32,

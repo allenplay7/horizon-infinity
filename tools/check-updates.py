@@ -72,11 +72,33 @@ def ae2_progression_paths():
         "loot_table/blocks/damaged_budding_quartz",
         "loot_table/blocks/mysterious_cube",
     })
+    paths.update({
+        "recipe/network/blocks/pattern_providers_interface",
+        "recipe/network/cells/item_storage_cell_4k",
+        "recipe/network/cells/item_storage_cell_16k",
+        "recipe/network/cells/item_storage_components_cell_4k_part",
+        "recipe/network/cells/item_storage_components_cell_16k_part",
+        "recipe/network/crafting/1k_cpu_crafting_storage",
+        "recipe/network/crafting/4k_cpu_crafting_storage",
+        "recipe/network/crafting/cpu_crafting_unit",
+        "recipe/network/crafting/molecular_assembler",
+        "recipe/network/crafting/patterns_blank",
+        "recipe/network/parts/terminals_crafting",
+        "recipe/network/parts/terminals_pattern_encoding",
+        # Inscriber conversions are defined in mod code. Check their staged item definitions.
+        "horizon/item/calculation_processor",
+        "horizon/item/calculation_processor_press",
+        "horizon/item/printed_calculation_processor",
+        "horizon/item/printed_silicon",
+        "horizon/item/silicon",
+        "horizon/item/silicon_press",
+        "horizon/item/crafting_pattern",
+    })
     return sorted(f"data/ae2/{path}.json" for path in paths)
 
 
 def compare_ae2_progression(baseline, candidate):
-    """Compare only staged recipe, loot and tag inputs. No mod code is executed."""
+    """Compare staged recipe, loot, tag and item definitions without running mod code."""
     def unique(pairs):
         row = dict(pairs)
         if len(row) != len(pairs):
@@ -114,7 +136,7 @@ def review(key, release, registry, trial, scratch):
         return "Trial manifest and dependencies checked. Rebuild both sides before gameplay review."
     result = build_review(pins, {key}, scratch)
     if key == "ae2_horizon":
-        result += " AE2 Survival recipe, tag and drop definitions matched. Retest machine behavior."
+        result += " AE2 Survival recipe, tag, drop and item definitions matched. Retest inscribing and autocrafting."
     return result
 
 

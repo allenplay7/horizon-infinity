@@ -8,6 +8,18 @@
 
 [Two guests paused and resumed an AE2 order across restart](outlands-terminal.md#shared-crafting-and-blocked-returns). Use the same AE2 build on both clients and the host. If the CPU still shows items after cancellation, restore a writable cell and wait for the returns.
 
+## Check both guests in one run
+
+**[32 paired rounds](../tests/outlands-rejoins.json) passed on Windows loopback.** Both guests used full Outlands with the optional AE2 patch. Across 64 reconnects, the chest and barrel tooltips matched, each player kept their items and each JEI index contained 5,588 recipes. Host reads took 35–45 ms. The server logged one 42-tick delay before the first player joined. Both guests were stationary for this check. It does not measure remote latency or exploration performance.
+
+Use this only on a disposable loopback host with the two named guests and their private control sockets. Have the first guest look at a chest containing one stack of emeralds, the second at a barrel containing one stack of diamonds. Stay still, close all menus and clear both cursors. Give each player a different inventory. Use separate unrotated client logs containing the initial WAILA replies. Run the following from the repository with your own test paths.
+
+```powershell
+python tools/test-waila-reconnect.py $game $server --chest West $westSocket $westLog --barrel East $eastSocket $eastLog --rounds 20 --jei-report .\rejoins.json
+```
+
+Both clients stay open. Each round reconnects both guests and checks both tooltips and the two inventory counts independently. The optional report requires exactly one complete WASM JEI index per guest per round in full Outlands. It writes counts and timings to a new file. Omit `--jei-report` to run just the tooltip and inventory checks on other compatible setups. A simultaneous reload interrupts the measurement.
+
 ## Before disconnecting
 
 **Close the crafting screen and check that everything returned to your inventory.** Leave room for the ingredients and any stack on the cursor. Disconnecting with the menu open can drop items at your feet. Anyone nearby can pick them up. After a connection failure, have a teammate check the floor where you left.

@@ -1,0 +1,75 @@
+{
+  "game": "26.4.1",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "edition": "Full Outlands",
+  "archives": {
+    "client": 70,
+    "server": 55,
+    "world_zips": 10
+  },
+  "pins": {
+    "jei": {
+      "version": "0.5.0+infinity.5",
+      "sha256": "1182e43cb01f5b85d0589c141277bdaaa9542f3d310e737b8c6b8e41a12ca17b"
+    },
+    "ae2": {
+      "version": "0.8.7-preview.12.1+infinity.4",
+      "sha256": "9caea204352f4ae17a6251004f6a2f7d7490dc198c4949b59f15564652ec64c4"
+    },
+    "waila": {
+      "version": "0.1.2+infinity.1",
+      "sha256": "24c999bf13afd0d300a8085770c9540d869a2aabfe488ec0c7df9af519f0b284"
+    }
+  },
+  "environment": {
+    "platform": "Windows",
+    "server": "dedicated loopback",
+    "bind": "127.0.0.1",
+    "online_mode": false,
+    "allowlist_enabled": true,
+    "guests": 2
+  },
+  "method": "Each round disconnected both guests, checked that the server was empty, and rejoined both. Only new replies and one complete JEI index per rejoin counted. The tool compared each guest's inventory with its own baseline before leaving and after returning.",
+  "paired_rounds": [2, 30],
+  "waila_targets": {
+    "chest": "emerald",
+    "barrel": "diamond"
+  },
+  "counts": {
+    "initial_logins": 2,
+    "server_logins": 66,
+    "verified_rejoins": 64,
+    "correct_waila_replies": 64,
+    "completed_jei_indexes": 64,
+    "stopped_mod_groups": 0,
+    "wasm_traps": 0
+  },
+  "inventory": {
+    "oak_planks_by_guest_before": [316, 0],
+    "oak_planks_by_guest_after": [316, 0],
+    "second_guest_inventory_empty": true,
+    "per_guest_counts_unchanged": true
+  },
+  "startup": {
+    "ticks_behind": 42,
+    "warning_before_first_login": true
+  },
+  "jei_index": {
+    "recipes": 5588,
+    "bytes": 8695998
+  },
+  "timings_by_target": {
+    "chest": {
+      "host_ms": [36, 40, 37, 37, 40, 37, 41, 36, 41, 39, 36, 40, 37, 44, 37, 38, 39, 35, 37, 36, 37, 39, 38, 36, 35, 37, 37, 37, 42, 39, 42, 37],
+      "snapshot_ms": [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0],
+      "slices": [22, 23, 22, 22, 22, 23, 22, 23, 23, 22, 23, 22, 23, 22, 22, 22, 22, 22, 23, 22, 23, 23, 22, 22, 22, 23, 22, 23, 23, 22, 23, 23],
+      "longest_ms": [3, 4, 3, 3, 3, 4, 3, 4, 4, 3, 4, 3, 4, 3, 3, 3, 3, 3, 4, 3, 4, 4, 3, 4, 3, 4, 3, 4, 4, 4, 4, 4]
+    },
+    "barrel": {
+      "host_ms": [37, 39, 37, 40, 38, 36, 39, 35, 39, 35, 35, 43, 38, 45, 37, 39, 38, 38, 39, 38, 36, 36, 38, 39, 39, 37, 38, 40, 36, 37, 45, 36],
+      "snapshot_ms": [1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0],
+      "slices": [23, 23, 22, 22, 23, 22, 22, 22, 23, 23, 23, 22, 23, 22, 22, 22, 22, 22, 22, 22, 23, 22, 22, 22, 23, 22, 22, 23, 23, 22, 23, 22],
+      "longest_ms": [4, 4, 4, 3, 4, 3, 3, 3, 4, 4, 4, 3, 4, 3, 4, 4, 3, 3, 3, 3, 4, 3, 3, 3, 4, 3, 3, 4, 4, 3, 4, 3]
+    }
+  }
+}

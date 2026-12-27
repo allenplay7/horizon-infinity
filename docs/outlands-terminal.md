@@ -52,4 +52,31 @@ Two allowlisted Survival guests on one Windows machine shared a full Outlands se
 - One player requested 256 planks. The other paused at 24. Both saw 24 of 256 before and after a server restart. The first player resumed the job, then the server ran at 60 ticks per second until completion and returned to 20. Both terminals and the stopped save showed 256 planks. The original 60 planks stayed with the first player.
 - For a second order, one player paused at four of 128 planks. The other took both cells out of the drive. **Cancel left the CPU busy** with 31 logs and four planks. The stopped save showed zero remaining work. After restart, putting the 1k cell back released the CPU automatically. All 31 logs and four planks returned to storage. The player’s 316 earlier planks stayed separate.
 
-If a cancelled order still shows items in the CPU, keep the network powered and make sure a writable cell has room for every item type. Wait for the items to return before placing a new order. The [saved counts](../tests/outlands-cpu.json) cover a drive with no cells. A completely full cell and a filter rejecting just one item type need separate checks.
+If a cancelled order still shows items in the CPU, keep the network powered and make sure a writable cell has room for every item type. Wait for the items to return before placing a new order. The [saved counts](../tests/outlands-cpu.json) cover an empty drive and a cell at its item type limit. A separate test checked byte capacity below. Filtered cells still need testing.
+
+### When only one item type fits
+
+The two players took out the earlier four planks and requested 124 from the returned 31 logs. They paused after the first craft, removed the 16k cell and added 55 different items to the eight types left on the 1k cell. The 1k cell had free bytes but no room for new item types.
+
+| After cancelling | Still held in CPU | Returned to 1k cell | Cell total |
+| --- | --- | --- | --- |
+| All 63 types occupied | 30 logs and 4 planks | None | 161 |
+| Restart, remove the only black concrete | 30 logs | 4 planks | 164 |
+| Restart, remove the only black terracotta | Nothing | 30 logs and 4 planks | 193 |
+
+The CPU stayed busy until both types fit. The earlier 320 planks stayed in one guest’s inventory. The other guest kept the 16k cell and both withdrawn blocks. All other stored items matched across the three saves.
+
+### When the cell runs out of bytes
+
+The same server continued with one guest. A new 120-plank request consumed the 30 returned logs. After the first craft, the guest paused the CPU, deposited 4,128 supplied cobblestone, then cancelled. The only 1k cell had two free type slots, but all 1,024 bytes were allocated.
+
+A new type costs eight bytes in this cell. Each byte of item space holds eight items. The guest restarted the server before each withdrawal.
+
+| Cobblestone withdrawn in total | Planks returned | Logs returned | Still in the CPU |
+| --- | --- | --- | --- |
+| 0 | 0 | 0 | 4 planks and 29 logs |
+| 64 | 1 | 0 | 3 planks and 29 logs |
+| 128 | 4 | 0 | 29 logs |
+| 192 | 4 | 29 | Empty |
+
+All four stopped saves balanced. The guest kept the original 324 planks. The final cell held 4,128 items across 63 types and the job cleared. When making space, allow for each new type as well as the items themselves.

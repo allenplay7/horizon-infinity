@@ -9,6 +9,8 @@ on:
         options:
           - registry
           - experimental-2
+          - outlands
+          - outlands-ae2-terminal
 permissions:
   contents: read
 jobs:
@@ -36,3 +38,21 @@ jobs:
           python tools/build-expanded.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python tools/smoke.py "$env:APPDATA/horizon-launcher/versions/nightly-2026-12-25-0342a42" --expanded
+      - name: Start and reopen Full Outlands
+        if: inputs.edition == 'outlands' || inputs.edition == 'outlands-ae2-terminal'
+        shell: pwsh
+        env:
+          OUTLANDS_EDITION: ${{ inputs.edition }}
+        run: |
+          $game = "$env:APPDATA/horizon-launcher/versions/nightly-2026-12-25-0342a42"
+          $trial = Join-Path $env:RUNNER_TEMP "full-outlands-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $smokeArgs = @("tools/smoke-outlands.py", $game, $trial, "--work-dir", $env:RUNNER_TEMP)
+          if ($env:OUTLANDS_EDITION -eq 'outlands-ae2-terminal') {
+            $smokeArgs += '--ae2-terminal'
+          }
+          python @smokeArgs
+          $status = $LASTEXITCODE
+          if (Test-Path -LiteralPath "$trial/results.json") {
+            Get-Content -LiteralPath "$trial/results.json"
+          }
+          exit $status

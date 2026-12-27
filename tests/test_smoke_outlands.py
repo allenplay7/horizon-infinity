@@ -2,6 +2,7 @@ import gzip
 import json
 from pathlib import Path
 import runpy
+import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -17,6 +18,21 @@ MAP_SAVE = b"chunkmap: saved 4 map regions on leaving in 68 ms (0 left in the jo
 
 
 class OutlandsSmokeTests(unittest.TestCase):
+    def test_recorded_terminal_install_and_reopen(self):
+        report = json.loads((TOOLS.parent / "tests/outlands-ae2-smoke.json").read_bytes())
+        self.assertTrue(report["ae2_terminal"])
+        self.assertEqual(report["file_errors"], 0)
+        self.assertEqual(report["build"], TOOL["BUILD"])
+        self.assertEqual(report["world"], TOOL["WORLD"])
+        self.assertEqual([run["stage"] for run in report["runs"]], ["fresh", "reopen"])
+        for run in report["runs"]:
+            self.assertFalse(run["failures"])
+            self.assertTrue(run["saved"] and run["map_joined"])
+            self.assertEqual(run["map_journal_left"], 0)
+            self.assertEqual(run["wasm_counts"], [TOOL["WASM_COUNT"]])
+            self.assertEqual(run["crafting"]["recipes"], 5588)
+            self.assertEqual(run["crafting"]["slices"], 23)
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
@@ -90,10 +106,40 @@ class OutlandsSmokeTests(unittest.TestCase):
         report = (self.output / "results.json").read_text(encoding="utf-8")
         self.assertNotIn("private_field", report)
         self.assertNotIn(str(self.root), report)
+        self.assertNotIn("ae2_terminal", json.loads(report))
         for run in json.loads(report)["runs"]:
             self.assertTrue(run["saved"])
             self.assertEqual(run["map_scan"], {"entries": 71, "pages": 21, "peak_ms": 3, "loose_files": 2})
             self.assertEqual(run["map_journal_left"], 0)
+
+    def test_ae2_terminal_staging_checks_both_runs_and_records_the_variant(self):
+        self.install.side_effect = lambda home, *, ae2_terminal: home.mkdir()
+        self.assertEqual(TOOL["smoke"](self.game, self.output, self.root, ae2_terminal=True), 0)
+        home = self.install.call_args.args[0]
+        self.install.assert_called_once_with(home, ae2_terminal=True)
+        self.assertEqual(self.stage_names, ["fresh.json", "reopen.json"])
+        self.assertEqual([call.args for call in self.check.call_args_list], [(home,), (home,)])
+        self.assertTrue(all(call.kwargs == {"require_defaults": True, "hud": True, "ae2_terminal": True}
+                            for call in self.check.call_args_list))
+        report = json.loads((self.output / "results.json").read_bytes())
+        self.assertIs(report["ae2_terminal"], True)
+
+    def test_ae2_terminal_preflight_failure_prevents_launch(self):
+        self.install.side_effect = lambda home, *, ae2_terminal: home.mkdir()
+        self.check.side_effect = ValueError("Expected the AE2 terminal patch, found registry AE2")
+        with self.assertRaisesRegex(ValueError, "Expected the AE2 terminal patch"):
+            TOOL["smoke"](self.game, self.output, self.root, ae2_terminal=True)
+        self.client.assert_not_called()
+
+    def test_main_passes_optional_ae2_flag_to_smoke(self):
+        worker = Mock(return_value=0)
+        with patch.object(sys, "argv", ["smoke-outlands.py", str(self.game), str(self.output),
+                                       "--work-dir", str(self.root), "--ae2-terminal"]), patch.dict(
+            TOOL["main"].__globals__, smoke=worker,
+        ):
+            self.assertEqual(TOOL["main"](), 0)
+        worker.assert_called_once_with(self.game, self.output, self.root, native_tag=None, trust=False,
+                                       ae2_terminal=True)
 
     def test_solo_stage_detects_a_duplicate_read_even_when_the_index_finishes(self):
         self.ready = (b"JEI crafting host read starting\n"
@@ -274,9 +320,12 @@ class OutlandsSmokeTests(unittest.TestCase):
             "runpy": SimpleNamespace(run_path=lambda _: {**module, "install": install}),
         }):
             TOOL["install_profile"](home)
+            TOOL["install_profile"](home, ae2_terminal=True)
         args = calls[0]
         self.assertEqual(args.launcher, "unused-launcher")
         self.assertTrue(args.small_structures and args.client_extras and args.outlands)
+        self.assertFalse(args.ae2_terminal)
+        self.assertTrue(calls[1].ae2_terminal)
 
 
 if __name__ == "__main__":

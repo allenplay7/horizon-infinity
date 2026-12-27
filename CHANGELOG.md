@@ -1,10 +1,12 @@
 # Unreleased
 
+- [32 paired reconnects](docs/outlands-multiplayer.md#check-both-guests-in-one-run) checked JEI, block tooltips and inventories together. A [full 1k cell](docs/outlands-terminal.md#when-only-one-item-type-fits) accepted a cancelled order one item type at a time across two restarts. The manual Windows workflow now includes both full Outlands AE2 builds.
+
 - Full Outlands can use the [AE2 terminal patch](docs/outlands-terminal.md) with `--ae2-terminal`. Two copies recovered a 64-plank order after registry AE2 stopped. An [assisted solo run](docs/outlands.md#assisted-playthrough) reached all 15 milestones and kept the Infinity Core through a restart.
 
 - [Two Workshop guests cancelled the same AE2 job](docs/workshop-terminal.md#when-both-players-press-cancel) while paused and again during assembly. All materials were accounted for across restart and a new order.
 
-- Daily AE2 candidate checks compare 26 recipe, tag and loot files with the tested archive. The [Storage kit shopping list](docs/outlands.md#storage-kit-shopping-list) counts shared batches and leftovers. Check the staged recipes with `outlands-survival.py --storage-kit`.
+- Daily AE2 candidate checks compare 45 recipe, item, tag and loot files with the tested archive. The [Storage kit shopping list](docs/outlands.md#storage-kit-shopping-list) counts shared batches and leftovers. Check the staged recipes with `outlands-survival.py --storage-kit`.
 
 - [Two guests](docs/outlands-smoke.md#two-simultaneous-guests) loaded 25 recipe indexes. [Disconnecting with a crafting screen open](docs/outlands-multiplayer.md#before-disconnecting) exposed ingredients to other players. The reconnect test checks menus, cursors and each guest’s item counts.
 

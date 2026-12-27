@@ -61,6 +61,34 @@ def verify_reply(text, guest):
     return False
 
 
+def recipe_index(text):
+    """Require exactly one completed WASM JEI load since this guest reconnected."""
+    events = re.findall(r"JEI crafting (host read starting|read:|ready:|unavailable)", text)
+    expected = ["host read starting", "read:", "ready:"]
+    if events != expected[:len(events)]:
+        raise ValueError("Interrupted or repeated JEI index during reconnect")
+    if len(events) < len(expected):
+        return None
+    read = re.search(r"JEI crafting read: (\d+) recipes, (\d+) bytes, host (\d+) ms, snapshot (\d+) ms", text)
+    ready = re.search(r"JEI crafting ready: (\d+) recipes, (\d+) slices, longest (\d+) ms", text)
+    if not read or not ready:
+        raise ValueError("Incomplete JEI timing record")
+    total, size, host, snapshot = map(int, read.groups())
+    indexed, slices, longest = map(int, ready.groups())
+    if total != 5588 or indexed != total or size == 0 or not (total <= slices * 256 and slices <= total):
+        raise ValueError("Expected 5,588 indexed recipes in batches of at most 256")
+    return {"recipes": total, "bytes": size, "host_ms": host, "snapshot_ms": snapshot,
+            "slices": slices, "longest_ms": longest}
+
+
+def verify_round(text, guest, jei):
+    replied = verify_reply(text, guest)
+    if not jei:
+        return replied
+    metrics = recipe_index(text)
+    return metrics if replied else None
+
+
 def check_inventories(together, expected=None):
     """Refuse to drop grid or cursor items and compare each guest separately."""
     snapshots = together("inventory")
@@ -80,7 +108,7 @@ def check_inventories(together, expected=None):
     return counts
 
 
-def run(game, server, guests, rounds):
+def run(game, server, guests, rounds, *, jei=False):
     if len(guests) != 2 or not 1 <= rounds <= 100:
         raise ValueError("Supply two guests and 1 to 100 rounds")
     config = tomllib.loads((server / "server.toml").read_text("utf-8"))
@@ -120,6 +148,7 @@ def run(game, server, guests, rounds):
                      segment(server_log, server_offset)):
             raise ValueError("Server fault during reconnect test")
 
+    records = []
     baseline = check_inventories(together)
     for number in range(rounds):
         time.sleep((number % 6) * 0.043)
@@ -132,11 +161,19 @@ def run(game, server, guests, rounds):
         with ThreadPoolExecutor(2) as pool:
             list(pool.map(lambda g: control(ctl, g, "connect", address, g.name), guests))
         wait_for(lambda: screens("playing") and online() == names, "both guests to return")
-        for guest, offset in zip(guests, offsets):
-            wait_for(lambda: verify_reply(segment(guest.log, offset), guest), guest.block)
+        def results():
+            return [verify_round(segment(g.log, offset), g, jei) for g, offset in zip(guests, offsets)]
+
+        wait_for(lambda: all(results()), "both block replies and requested recipe indexes")
         check_server()
         check_inventories(together, baseline)
+        finished = results()
+        if not all(finished):
+            raise ValueError("A client lost its result before the round ended")
+        if jei:
+            records.append(dict(zip((g.block for g in guests), finished, strict=True)))
         print(f"Round {number + 1} passed for both guests", flush=True)
+    return records
 
 
 if __name__ == "__main__":
@@ -146,11 +183,20 @@ if __name__ == "__main__":
     parser.add_argument("--chest", nargs=3, metavar=("NAME", "SOCKET", "LOG"), required=True)
     parser.add_argument("--barrel", nargs=3, metavar=("NAME", "SOCKET", "LOG"), required=True)
     parser.add_argument("--rounds", type=int, default=20)
+    parser.add_argument("--jei-report", type=Path, metavar="NEW_JSON",
+                        help="Also verify full Outlands WASM JEI on each rejoin and record timings")
     args = parser.parse_args()
     guests = [Guest(name, Path(socket), Path(log), block, item)
               for (name, socket, log), block, item in [(args.chest, "chest", "emerald"),
                                                          (args.barrel, "barrel", "diamond")]]
     try:
-        run(args.game, args.server, guests, args.rounds)
+        if args.jei_report and (args.jei_report.exists() or args.jei_report.is_symlink()
+                                or not args.jei_report.parent.is_dir()):
+            raise ValueError("Use a new report path in an existing directory")
+        results = run(args.game, args.server, guests, args.rounds, jei=bool(args.jei_report))
+        if args.jei_report:
+            with args.jei_report.open("x", encoding="utf-8") as stream:
+                json.dump({"rounds": results}, stream, indent=2)
+                stream.write("\n")
     except (ValueError, OSError, KeyError, subprocess.TimeoutExpired) as error:
         raise SystemExit(str(error)) from None

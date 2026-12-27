@@ -56,6 +56,36 @@ class OutlandsCpuTests(unittest.TestCase):
         self.assertEqual(held, spec["stored_after_restart"])
         self.assertIsNone(spec["job_after_return"])
 
+    def test_type_limit_blocks_then_accepts_each_return_once(self):
+        case = REPORT["cancel_at_type_limit"]
+        original = REPORT["cancel_without_cells"]
+        self.assertEqual(case["input_logs"], original["stored_after_restart"][LOG])
+        self.assertEqual(case["player_planks"], original["player_planks"] + original["stored_after_restart"][PLANKS])
+        self.assertEqual(case["input_logs"] * 4, case["requested_planks"])
+        self.assertEqual(case["starting_types"] + case["added_types"], case["limit"])
+        self.assertEqual([step["cell_items"] for step in case["saves"]], [161, 164, 193])
+        for n, step in enumerate(case["saves"]):
+            self.assertEqual(step["cpu_logs"] + step["cell_logs"], 30)
+            self.assertEqual(step["cpu_planks"] + step["cell_planks"], 4)
+            self.assertEqual(step["cell_types"], case["limit"])
+            self.assertEqual(bool(step["cpu_logs"] or step["cpu_planks"]), n < 2)
+            self.assertEqual((step["cell_logs"], step["cell_planks"]), [(0, 0), (0, 4), (30, 4)][n])
+
+    def test_cancel_at_byte_limit_never_spends_the_same_space_twice(self):
+        case = REPORT["cancel_at_byte_limit"]
+        self.assertEqual(case["requested_planks"], case["input_logs"] * 4)
+        self.assertEqual(len(case["saves"]), 4)
+        for i, step in enumerate(case["saves"]):
+            held = step["cpu_logs"] + step["cpu_planks"]
+            self.assertEqual(step["cell_logs"] + step["cpu_logs"], case["input_logs"] - 1)
+            self.assertEqual(step["cell_planks"] + step["cpu_planks"], 4)
+            self.assertEqual(step["items"] + 64 * i + held, 4287 + 33)
+            room = (case["cell_bytes"] - case["bytes_per_type"] * step["types"]) * case["items_per_byte"]
+            self.assertGreaterEqual(room, step["items"])
+            self.assertEqual(room - step["items"], [1, 0, 61, 32][i])
+            self.assertEqual(step["cell_planks"], [0, 1, 4, 4][i])
+            self.assertEqual(step["cell_logs"], [0, 0, 0, 29][i])
+
     def test_reviewed_versions(self):
         outlands = json.loads((ROOT / "pack/outlands.json").read_bytes())
         stock = json.loads((ROOT / "pack/pack.lock.json").read_bytes())["ae2_horizon"]
@@ -188,6 +218,86 @@ class OutlandsCpuFixtureTests(unittest.TestCase):
             self.assertEqual(snapshot("W-" + label)["inventory"]["counts"], {PLANKS: spec["player_planks"]})
             self.assertEqual(snapshot("E-" + label)["inventory"]["counts"],
                              dict.fromkeys(spec["removed_cells"], 1) if label == "blocked" else {})
+
+    def test_partial_returns_preserve_every_existing_type_and_both_inventories(self):
+        case = REPORT["cancel_at_type_limit"]
+
+        def load(label):
+            return json.loads((self.fixture / f"paircpu-{label}.json").read_bytes())
+
+        sequence = None
+        stock = None
+        guest = {"ae2:item_storage_cell_16k": 1}
+        for label, step, removed in zip(("at-limit", "one-slot", "two-slots"), case["saves"],
+                                         (None, "minecraft:black_concrete", "minecraft:black_terracotta"),
+                                         strict=True):
+            snapshot = load(label)
+            cpu = snapshot["cpu"]
+            if sequence is None:
+                sequence = cpu[SEQUENCE]
+            self.assertEqual(cpu[SEQUENCE], sequence)
+            held = {LOG: step["cpu_logs"], PLANKS: step["cpu_planks"]}
+            if any(held.values()):
+                job = cpu[JOB]
+                self.assertEqual((job["remaining"], job["tasks"], job["work"]), (0, [], []))
+                self.assertEqual(job["sequence"], sequence)
+                self.assertCountEqual(job["inventory"], [
+                    {"key": key + "|0|0|", "count": amount} for key, amount in held.items() if amount
+                ])
+            else:
+                self.assertNotIn(JOB, cpu)
+            drive = snapshot["drive"]
+            self.assertEqual([cell["id"] for cell in drive["Items"]], ["ae2:item_storage_cell_1k"])
+            active = stored_items(drive)
+            self.assertEqual((len(active), active.total()), (step["cell_types"], step["cell_items"]))
+            self.assertEqual(active.pop(LOG + "|0|0|", 0), step["cell_logs"])
+            self.assertEqual(active.pop(PLANKS + "|0|0|", 0), step["cell_planks"])
+            if stock is None:
+                stock = active.copy()
+            if removed:
+                self.assertEqual(stock.pop(removed + "|0|0|"), 1)
+                guest[removed] = 1
+            self.assertEqual(active, stock)
+            self.assertEqual(load("W-" + label)["inventory"]["counts"], {PLANKS: case["player_planks"]})
+            self.assertEqual(load("E-" + label)["inventory"]["counts"], guest)
+
+    def test_partial_stack_returns_match_four_stopped_snapshots(self):
+        case = REPORT["cancel_at_byte_limit"]
+
+        def load(label):
+            return json.loads((self.fixture / f"paircpu-{label}.json").read_bytes())
+
+        stone = "minecraft:cobblestone"
+        before = stored_items(load("two-slots")["drive"])
+        self.assertEqual(before.pop(LOG + "|0|0|"), case["input_logs"])
+        self.assertEqual(before.pop(PLANKS + "|0|0|"), 4)
+        before[stone + "|0|0|"] += case["supplied_cobblestone"]
+        sequence = load("byte-zero")["cpu"][SEQUENCE]
+        for i, label in enumerate(("byte-zero", "byte-one", "byte-two", "byte-three")):
+            step = case["saves"][i]
+            data = load(label)
+            cpu = data["cpu"]
+            self.assertEqual(cpu[SEQUENCE], sequence)
+            if i < 3:
+                job = cpu[JOB]
+                self.assertEqual(job["sequence"], sequence)
+                self.assertEqual((job["remaining"], job["tasks"], job["work"]), (0, [], []))
+                self.assertCountEqual(job["inventory"], [
+                    {"key": key + "|0|0|", "count": step[field]}
+                    for key, field in ((LOG, "cpu_logs"), (PLANKS, "cpu_planks")) if step[field]
+                ])
+            else:
+                self.assertNotIn(JOB, cpu)
+            cell = stored_items(data["drive"])
+            self.assertEqual((len(cell), cell.total()), (step["types"], step["items"]))
+            expected = before.copy()
+            expected[stone + "|0|0|"] -= 64 * i
+            expected[LOG + "|0|0|"] = step["cell_logs"]
+            expected[PLANKS + "|0|0|"] = step["cell_planks"]
+            self.assertEqual(cell, +expected)
+            inventory = load("W-" + label)["inventory"]
+            self.assertIsNone(inventory["carried"])
+            self.assertEqual(inventory["counts"], {PLANKS: case["player_planks"]} | ({stone: 64 * i} if i else {}))
 
     def test_closed_saves_show_the_same_order_recover(self):
         stock_cpu = self.stock[CPU_POS]
