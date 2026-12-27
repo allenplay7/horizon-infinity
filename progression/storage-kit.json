@@ -1,0 +1,53 @@
+{
+  "carry_over": {
+    "ae2:quartz_glass": 3,
+    "ae2:fluix_crystal": 1
+  },
+  "materials": {
+    "ae2:certus_quartz_crystal": 21,
+    "minecraft:cobblestone": 8,
+    "minecraft:copper_ingot": 2,
+    "minecraft:diamond": 2,
+    "minecraft:glass": 10,
+    "minecraft:glowstone_dust": 2,
+    "minecraft:gold_ingot": 4,
+    "minecraft:iron_ingot": 14,
+    "minecraft:oak_planks": 6,
+    "minecraft:quartz": 3,
+    "minecraft:redstone": 18
+  },
+  "batches": {
+    "minecraft:piston": 2,
+    "ae2:inscriber": 1,
+    "ae2:certus_quartz_dust": 14,
+    "ae2:charged_certus_quartz_crystal": 2,
+    "ae2:fluix_crystal": 2,
+    "ae2:fluix_dust": 2,
+    "ae2:quartz_glass": 1,
+    "ae2:quartz_fiber": 1,
+    "ae2:fluix_glass_cable": 1,
+    "ae2:silicon": 6,
+    "ae2:printed_silicon": 6,
+    "ae2:printed_engineering_processor": 2,
+    "ae2:printed_logic_processor": 4,
+    "ae2:engineering_processor": 2,
+    "ae2:logic_processor": 4,
+    "ae2:cell_component_1k": 1,
+    "ae2:semi_dark_monitor": 1,
+    "ae2:annihilation_core": 1,
+    "ae2:formation_core": 1,
+    "ae2:terminal": 1,
+    "ae2:item_storage_cell_1k": 1,
+    "ae2:drive": 1
+  },
+  "spares": {
+    "ae2:formation_core": 1,
+    "ae2:annihilation_core": 1,
+    "ae2:semi_dark_monitor": 2,
+    "ae2:fluix_glass_cable": 2,
+    "ae2:quartz_fiber": 2,
+    "ae2:quartz_glass": 2,
+    "ae2:fluix_crystal": 1
+  },
+  "furnace_ticks": 1200
+}

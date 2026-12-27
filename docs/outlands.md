@@ -84,6 +84,29 @@ An **iron pickaxe** worked on Sky Stone and the cube. Without Silk Touch, one cu
 
 To see the next goals, close the world and run the [saved player check](../progression/README.md#check-a-saved-player) with `--checklist`.
 
+### Storage kit shopping list
+
+Keep **three Quartz Glass and one Fluix crystal** from Workshop power. The [calculated route](../progression/storage-kit.json) includes a new Inscriber, an ME Drive, a 1k Item Storage Cell and a Terminal. It assumes you have the Charger, a power source, a stonecutter, a crafting table, a furnace, and the Logic, Silicon and Engineering Presses. These quantities match the staged recipes. The Survival player still needs to build this kit.
+
+| Gather | Quantity |
+| --- | --- |
+| Certus Quartz Crystals | 21 |
+| Iron, gold and copper ingots | 14 iron, 4 gold, 2 copper |
+| Redstone, glowstone dust and diamonds | 18 redstone, 2 glowstone dust, 2 diamonds |
+| Nether quartz | 3, plus one to keep for Nether samples |
+| Glass, cobblestone and planks | 10 ordinary glass, 8 cobblestone, 6 planks |
+
+Allow fuel for smelting the glass and ingots, plus one coal for six silicon in a continuous furnace run. The list counts finished glass and ingots.
+
+1. Craft two pistons and the Inscriber. Place it against the charged Energy Cell. Keep the three presses nearby.
+2. Keep five Certus crystals whole. Charge two more and make two batches of Fluix in water. Stonecut the other 14 Certus into dust. Smelt six dust into silicon, use five in one Quartz Glass craft and three in one Quartz Fiber craft.
+3. Use one fiber and two Fluix for four glass cables. Stonecut two other Fluix for the Formation and Annihilation Cores.
+4. Print four Logic circuits from gold, two Engineering circuits from diamonds and six Printed Silicon from silicon. Use the matching press at the top and the raw material in the middle. Clear the output before changing products.
+5. For each processor put a printed circuit on top, redstone in the middle and Printed Silicon below. Use two Engineering Processors and two cables in the Drive. Use one Logic Processor for the 1k component, one for each core recipe and the last for the Terminal.
+6. Craft the 1k cell directly around the component. Make a batch of three Semi-Dark Monitors. Combine one monitor, one of each core and the remaining Logic Processor for the Terminal. Hold the finished Drive, cell and Terminal together for Storage kit.
+
+You should have two spare cables, two Quartz Fiber, two Quartz Glass, two monitors, one of each core and one Fluix crystal.
+
 ### Check the recipes offline
 
 An offline check of a fresh full Outlands server stage found ingredient routes for all 15 goals. It used the 55 pinned archives, ten world ZIPs and a local Minecraft 26.4.1 archive. It traces ordinary recipes, staged loot definitions and selected engine or AE2 operations. Natural structure generation, harvesting and drops, machine behavior, and a continuous command-free Survival playthrough remain to be checked in-game.
@@ -94,7 +117,9 @@ Repeat the offline check from the repository with a fresh, full Outlands stage f
 python progression/outlands-survival.py "PATH_TO_26.4.1.jar" "PATH_TO_STAGED_SERVER" --server
 ```
 
-The result lists every milestone and shows which ingredients and operations satisfy its route. Remove `--server` for a default local client profile. For the staged regression, set `OUTLANDS_SURVIVAL_MINECRAFT_JAR` and `OUTLANDS_SURVIVAL_SERVER` to the same paths and run `python -m unittest discover -s tests -p test_expedition_survival.py`.
+Add `--storage-kit` to show only the material totals, recipe batches, spare parts and silicon furnace time. A changed total or missing route fails the check.
+
+The full result lists every milestone and shows which ingredients and operations satisfy its route. Remove `--server` for a default local client profile. For the staged regression, set `OUTLANDS_SURVIVAL_MINECRAFT_JAR` and `OUTLANDS_SURVIVAL_SERVER` to the same paths and run `python -m unittest discover -s tests -p test_expedition_survival.py`.
 
 ## Earlier Windows results with registry JEI
 

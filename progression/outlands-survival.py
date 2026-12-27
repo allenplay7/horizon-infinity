@@ -180,6 +180,90 @@ def recipe_rule(key, row, mods):
     return ROUTES["normal_recipe"](key, row, mods)
 
 
+# Expand the chosen route from finished items to raw materials. Each dependency
+# comes after all its consumers so partial batches are shared across all three goals.
+KIT_STEPS = {
+    "ae2:drive": "ae2:network/blocks/storage_drive",
+    "ae2:item_storage_cell_1k": "ae2:network/cells/item_storage_cell_1k",
+    "ae2:terminal": "ae2:network/parts/terminals",
+    "ae2:formation_core": "ae2:materials/formationcore",
+    "ae2:annihilation_core": "ae2:materials/annihilationcore",
+    "ae2:semi_dark_monitor": "ae2:network/parts/panels_semi_dark_monitor",
+    "ae2:cell_component_1k": "ae2:network/cells/item_storage_components_cell_1k_part",
+    # None selects the machine operation in the pinned AE2 source.
+    "ae2:logic_processor": None,
+    "ae2:engineering_processor": None,
+    "ae2:printed_logic_processor": None,
+    "ae2:printed_engineering_processor": None,
+    "ae2:printed_silicon": None,
+    "ae2:silicon": "ae2:smelting/silicon_from_certus_quartz_dust",
+    "ae2:fluix_glass_cable": "ae2:network/cables/glass_fluix",
+    "ae2:quartz_fiber": "ae2:network/parts/quartz_fiber_part",
+    "ae2:quartz_glass": "ae2:decorative/quartz_glass",
+    "ae2:fluix_dust": "ae2:components/fluix_dust",
+    "ae2:fluix_crystal": "ae2:transform/fluix_crystals",
+    "ae2:charged_certus_quartz_crystal": None,
+    "ae2:certus_quartz_dust": "ae2:components/certus_quartz_dust",
+    "ae2:inscriber": "ae2:network/blocks/inscribers",
+    "minecraft:piston": "minecraft:piston",
+}
+KIT_REUSE = {"ae2:quartz_glass": 3, "ae2:fluix_crystal": 1}
+KIT_TAGS = {"#minecraft:planks": "minecraft:oak_planks", "#ae2:all_certus_quartz": "ae2:certus_quartz_crystal"}
+
+
+def storage_kit(recipes, tags, mods, goals):
+    """Cost one direct Storage kit after Workshop power, including a new Inscriber."""
+    machines = {rule.output: rule for rule in machine_rules(recipes, tags)}
+    resolve = ROUTES["tag_resolver"](tags["item"])
+    needed = Counter(goals)
+    needed["ae2:inscriber"] += 1
+    needed.subtract(KIT_REUSE)
+    batches, spare = {}, {}
+    reusable = {"minecraft:crafting_table", "minecraft:stonecutter", "minecraft:furnace",
+                "@world/water", "ae2:charger", "ae2:crank", "ae2:inscriber", *PRESS_ITEMS}
+    ticks = 0
+    for item, source in KIT_STEPS.items():
+        amount = needed.pop(item, 0)
+        if amount <= 0:
+            raise ValueError(f"Storage kit route no longer requires {item}")
+        row = {}
+        if source is None:
+            rule, count = machines[item], 1
+        else:
+            row = recipes[source]
+            rule = recipe_rule(source, row, mods)
+            count = row["result"].get("count", 1)
+            if not rule or rule.output != item or type(count) is not int or count < 1:
+                raise ValueError(f"Invalid Storage kit recipe or yield for {source}")
+        runs = (amount + count - 1) // count
+        batches[item] = runs
+        if runs * count > amount:
+            spare[item] = runs * count - amount
+        inputs = rule.inputs
+        if row.get("type") == "minecraft:smelting":
+            # The reachability model adds one furnace and a coal marker per recipe.
+            # Count work ticks instead, since a single coal can smelt eight silicon.
+            if inputs[-2:] != (("minecraft:furnace",), ("minecraft:coal",)):
+                raise ValueError("Unexpected furnace requirements")
+            duration = row.get("cookingtime", 200)
+            if type(duration) is not int or duration <= 0:
+                raise ValueError("Invalid Storage kit smelting time")
+            ticks += duration * runs
+            inputs = inputs[:-2]
+        for slot in inputs:
+            if len(slot) != 1:
+                raise ValueError(f"Review ingredient choices for {item}")
+            choice = KIT_TAGS.get(slot[0], slot[0])
+            if choice.startswith("#") or choice not in resolve(slot[0]):
+                raise ValueError(f"Review material tag {slot[0]} for {item}")
+            if choice not in reusable:
+                needed[choice] += runs
+    if needed.keys() & KIT_STEPS.keys():
+        raise ValueError("Storage kit dependency order changed")
+    return {"carry_over": KIT_REUSE, "materials": dict(sorted(needed.items())),
+            "batches": dict(reversed(batches.items())), "spares": spare, "furnace_ticks": ticks}
+
+
 def audit(recipes, tags, loot, worldgen, mods):
     rules = [recipe for key, row in recipes.items() if (recipe := recipe_rule(key, row, mods))]
     if "ae2_horizon" in mods:
@@ -196,7 +280,20 @@ def audit(recipes, tags, loot, worldgen, mods):
         "ae2:fluix_glass_cable", "ae2:blank_pattern", "ae2:pattern_encoding_terminal",
         "infinity_nexus_core:advanced_component",
     )
+    kit = None
+    kit_errors = []
+    try:
+        kit = storage_kit(recipes, tags, mods, goals["storage_kit"])
+    except (ValueError, KeyError, TypeError) as error:
+        kit_errors.append(f"Cannot cost the Storage kit: {error}")
+    else:
+        expected = json.loads((ROOT / "progression/storage-kit.json").read_bytes())
+        for key, value in kit.items():
+            if expected.get(key) != value:
+                kit_errors.append(f"Storage kit {key} changed. Review the crafting guide.")
     milestones = {goal: all(item in reachable for item in items) for goal, items in goals.items()}
+    if not milestones["storage_kit"]:
+        kit_errors.append("At least one Storage kit goal item is unreachable.")
     targets = dict.fromkeys(item for items in goals.values() for item in items) | dict.fromkeys(prerequisites)
     results = {target: ROUTES["describe"](target, reachable, candidates) for target in targets}
     witnesses = {}
@@ -222,6 +319,8 @@ def audit(recipes, tags, loot, worldgen, mods):
         "targets": results,
         "ingredient_witnesses": dict(sorted(witnesses.items())),
         "core_grid_errors": core_grid_errors(recipes),
+        "storage_kit": kit,
+        "storage_kit_errors": kit_errors,
         "final_crafts_ingredients": dict(sorted(needed.items())),
         "runtime_scope": (
             "Gathering enough resources, portal and structure generation, loot drops, crystal growth, "
@@ -236,6 +335,7 @@ def main():
     parser.add_argument("vanilla", type=Path, help="Local Minecraft 26.4.1 Java archive")
     parser.add_argument("profile", type=Path, help="Stopped or freshly staged full Outlands profile")
     parser.add_argument("--server", action="store_true", help="Use the dedicated server layout")
+    parser.add_argument("--storage-kit", action="store_true", help="Show just the Storage kit quantities and checks")
     options = parser.parse_args()
     try:
         issues = OUTLANDS["check"](options.profile, server=options.server, require_defaults=True)
@@ -247,8 +347,12 @@ def main():
                                      sorted(datapacks.glob("*.zip"))))
     except (OSError, ValueError, KeyError, TypeError, BadZipFile) as error:
         parser.exit(2, f"Could not audit Outlands recipe sources. {error}\n")
+    if options.storage_kit:
+        print(json.dumps({key: results[key] for key in ("storage_kit", "storage_kit_errors")}, indent=2))
+        return int(bool(results["storage_kit_errors"]))
     print(json.dumps(results, indent=2))
-    return int(bool(results["core_grid_errors"]) or not all(result["reachable"] for result in results["targets"].values()))
+    return int(bool(results["core_grid_errors"] or results["storage_kit_errors"])
+               or not all(result["reachable"] for result in results["targets"].values()))
 
 
 if __name__ == "__main__":

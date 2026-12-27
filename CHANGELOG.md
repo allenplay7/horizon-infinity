@@ -1,5 +1,7 @@
 # Unreleased
 
+- The [Storage kit shopping list](docs/outlands.md#storage-kit-shopping-list) counts shared batches and leftovers. Check the staged recipes with `outlands-survival.py --storage-kit`.
+
 - [Two guests](docs/outlands-smoke.md#two-simultaneous-guests) loaded 25 recipe indexes. [Disconnecting with a crafting screen open](docs/outlands-multiplayer.md#before-disconnecting) exposed ingredients to other players. The reconnect test checks menus, cursors and each guest’s item counts.
 
 - Fresh Workshop installs filter [five incompatible XNet blockstates](docs/workshop-checks.md#cinnamon-saplings-and-xnet-blocks). All five replacement models rendered without the original warnings. Existing Workshop receipts remain valid.

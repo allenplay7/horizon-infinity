@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import runpy
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,6 +79,32 @@ class ExpeditionSurvivalTests(unittest.TestCase):
         core_recipe["pattern"][0] = " BB"
         self.assertIn("grid", check(recipes)[0])
 
+    def test_storage_kit_shares_batches_and_excludes_reusable_equipment(self):
+        cost = SURVIVAL["storage_kit"]
+        steps = {"ae2:terminal": "test:terminal", "ae2:inscriber": "test:inscriber",
+                 "ae2:quartz_glass": "test:glass", "ae2:fluix_crystal": "test:fluix"}
+
+        def recipe(output, count, *inputs):
+            return {"type": "minecraft:crafting_shapeless", "ingredients": inputs,
+                    "result": {"id": "ae2:" + output, "count": count}}
+
+        recipes = {
+            "test:terminal": recipe("terminal", 1, "ae2:quartz_glass", "ae2:quartz_glass",
+                                    "ae2:fluix_crystal", "ae2:fluix_crystal", "ae2:fluix_crystal"),
+            "test:inscriber": recipe("inscriber", 1, "ae2:quartz_glass", "ae2:quartz_glass"),
+            "test:glass": recipe("quartz_glass", 4, "minecraft:glass", "minecraft:glass"),
+            "test:fluix": {"type": "ae2:transform", "ingredients": ["minecraft:quartz"],
+                           "result": {"id": "ae2:fluix_crystal", "count": 2}},
+        }
+        with patch.dict(cost.__globals__, KIT_STEPS=steps):
+            result = cost(recipes, {"block": {}, "item": {}}, {"ae2_horizon"}, ["ae2:terminal"])
+            self.assertEqual(result["materials"], {"minecraft:glass": 2, "minecraft:quartz": 1})
+            self.assertEqual(result["spares"], {"ae2:quartz_glass": 3})
+            for bad in (0, -1, True, 1.5):
+                recipes["test:glass"]["result"]["count"] = bad
+                with self.assertRaisesRegex(ValueError, "yield"):
+                    cost(recipes, {"block": {}, "item": {}}, {"ae2_horizon"}, ["ae2:terminal"])
+
     def test_audits_all_fifteen_against_a_verified_server_stage(self):
         jar = os.getenv("OUTLANDS_SURVIVAL_MINECRAFT_JAR")
         profile = os.getenv("OUTLANDS_SURVIVAL_SERVER")
@@ -103,7 +130,24 @@ class ExpeditionSurvivalTests(unittest.TestCase):
             "minecraft:redstone": 4,
         })
 
+        self.assertEqual(report["storage_kit_errors"], [])
+        plan = report["storage_kit"]
+        self.assertEqual(plan["materials"]["ae2:certus_quartz_crystal"], 21)
+        self.assertEqual(plan["materials"]["minecraft:redstone"], 18)
+        self.assertEqual(plan["batches"]["ae2:printed_silicon"], 6)
+        self.assertEqual(plan["spares"]["ae2:fluix_glass_cable"], 2)
+        self.assertEqual(plan["furnace_ticks"], 1200)
+
         recipes, tags, loot, worldgen, installed = sources
+        cable = SURVIVAL["KIT_STEPS"]["ae2:fluix_glass_cable"]
+        smaller = dict(recipes)
+        smaller[cable] = recipes[cable] | {"result": dict(recipes[cable]["result"], count=1)}
+        short = audit(smaller, tags, loot, worldgen, installed)
+        self.assertTrue(short["milestones"]["storage_kit"])
+        self.assertEqual(short["storage_kit"]["batches"]["ae2:fluix_glass_cable"], 2)
+        self.assertTrue(short["storage_kit_errors"])
+        missing = {name: row for name, row in recipes.items() if name != cable}
+        self.assertIsNone(audit(missing, tags, loot, worldgen, installed)["storage_kit"])
         no_calculation_press = dict(loot)
         cube = json.dumps(loot["ae2:blocks/mysterious_cube"])
         no_calculation_press["ae2:blocks/mysterious_cube"] = json.loads(
