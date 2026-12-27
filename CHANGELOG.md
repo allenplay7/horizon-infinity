@@ -1,5 +1,6 @@
 # Unreleased
 
+- [Compared Refined Storage 2.4.0 with the pack build](docs/outlands-power.md#why-full-outlands-keeps-its-patched-build). Keep the pack build for Miner power and automatic retries. The optional Importer test now checks drops when a full disk blocks the Miner.
 - [Three Expedition goals and a Meteorite Compass](docs/outlands.md#what-worked-in-survival) passed in full Outlands Survival from an empty inventory. `check-expedition.py --checklist` now shows saved progress and the item IDs for open goals.
 - [Trace the 15 Expedition milestones](docs/outlands.md#survival-route-to-the-infinity-core) through the staged full Outlands recipes, loot and AE2 operations. The save checker now verifies each completed milestone’s actual criterion.
 - Full Outlands checks with `--defaults` reject the [older Importer build](docs/outlands-power.md#importer-checks) that can lose items on a full disk.

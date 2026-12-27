@@ -72,7 +72,7 @@ class ImporterProbeTests(unittest.TestCase):
 
     def test_wrong_fixture_block_stops_before_any_tick_or_inventory_command(self):
         command = f'execute if block {PROBE["MINER"]} infinity_nexus_miner:miner'
-        for stage in ("start", "resume"):
+        for stage in ("start", "resume", "break-full"):
             with self.subTest(stage=stage), self.assertRaisesRegex(ValueError, "Expected infinity_nexus_miner:miner"):
                 PROBE["run"]({command: "Test failed"}.__getitem__, stage)
 
@@ -99,6 +99,41 @@ class ImporterProbeTests(unittest.TestCase):
         ):
             with self.subTest(observations=observations), self.assertRaises(ValueError):
                 PROBE["inventory"](observations.__getitem__)
+
+    def test_rejects_output_stranded_in_an_upgrade_slot(self):
+        for slot in (9, 10, 11, 12):
+            observations = {MINER: source(36).replace("Slot: 0b", f"Slot: {slot}b"), DRIVE: disk(988)}
+            with self.subTest(slot=slot), self.assertRaisesRegex(ValueError, "upgrade slot"):
+                PROBE["inventory"](observations.__getitem__)
+
+    def test_counts_split_drops_and_rejects_missing_duplicate_or_unexpected_items(self):
+        def stack(name, count):
+            return f'Item has the following entity data: {{count: {count}, id: "{name}"}}'
+
+        miner = stack("infinity_nexus_miner:miner", 1)
+        blocks = [stack("minecraft:cobblestone", n) for n in (20, 10, 7)]
+        check = PROBE["check_drops"]
+        check("\n".join([miner, *blocks]))
+        check("\n".join([stack("minecraft:cobblestone", 37), miner]))
+        for lines in ([], blocks, [miner, *blocks[:-1]], [miner, miner, *blocks],
+                      [miner, *blocks, blocks[0]], [miner, *blocks, stack("minecraft:dirt", 1)],
+                      [miner, *blocks, "No entity was found"]):
+            with self.subTest(lines=lines), self.assertRaises(ValueError):
+                check("\n".join(lines))
+
+    def test_break_requires_empty_output_full_disk_and_clear_area_before_writing(self):
+        area = f'execute positioned {PROBE["MINER"]} unless entity '
+        for items, space, loose, players in (
+            (source(1), 1024, True, True), (NO_ITEMS, 1023, True, True),
+            (NO_ITEMS, 1024, False, True), (NO_ITEMS, 1024, True, False),
+        ):
+            responses = {
+                MINER: items, DRIVE: disk(space),
+                area + "@e[type=minecraft:item,distance=..6]": "Test passed" if loose else "Test failed",
+                area + "@a[distance=..6]": "Test passed" if players else "Test failed",
+            }
+            with self.subTest(responses=responses), self.assertRaises(ValueError):
+                PROBE["break_full"](responses.__getitem__, "unexpected write")
 
     def test_check_rejects_loss_duplication_wrong_start_and_power_loss(self):
         for result, before, after, energy, message in (

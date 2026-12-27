@@ -55,4 +55,10 @@ python tools/probe-importer.py PATH_TO_SERVER_EXE PATH_TO_DISPOSABLE_SERVER star
 python tools/probe-importer.py PATH_TO_SERVER_EXE PATH_TO_DISPOSABLE_SERVER resume
 ```
 
-The first run leaves 15 cobblestone in the Miner and 1,024 on the disk. The second checks both values, frees exactly 15 spaces and verifies that the Miner empties and the disk fills again. Run `tick unfreeze` when finished.
+The first run leaves 15 cobblestone in the Miner and 1,024 on the disk. The second checks both values, frees exactly 15 spaces and verifies that the Miner empties and the disk fills again. Optionally run the following stage **before unfreezing**. It destroys the test Miner. Put a solid floor under the network, keep the chunk ticking and move guests and loose items more than six blocks away. Leave the empty Miner and full disk from `resume` in place.
+
+```powershell
+python tools/probe-importer.py PATH_TO_SERVER_EXE PATH_TO_DISPOSABLE_SERVER break-full
+```
+
+This loads 37 cobblestone in the output slot, checks the blocked queue after 40 ticks, breaks the Miner and counts the dropped stacks after eight ticks. It requires exactly one Miner, 37 cobblestone and an unchanged 1,024 on disk. Run `tick unfreeze` when finished. [Comparison with upstream 2.4.0](../../../docs/outlands-power.md#why-full-outlands-keeps-its-patched-build)

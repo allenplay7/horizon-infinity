@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-27",
+  "game": "26.4.1",
+  "horizon": "0342a42",
+  "method": "Two separate Windows loopback servers. Fresh seed 1 worlds, 55 archives, ten ZIPs, one forced chunk, no clients. Commands placed the network and controlled energy, cobblestone, disk contents and ticks. No excess voiding.",
+  "miner": "infinity_nexus_miner-1.0.2+infinity.1.hmod",
+  "miner_sha256": "315f0d235f0117fff991ee4ea9578a79f551032a81c1f7288a8c109692d2d406",
+  "candidate_url": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.4.0",
+  "columns": [
+    "miner_output_0",
+    "miner_upgrade_9",
+    "disk"
+  ],
+  "notes": [
+    "Power test starts with 8000 FE in the Miner and an empty Controller. Importer tests start with 4000 FE supplied directly to each Controller.",
+    "Without a disk both Miners started with 37 cobblestone in output slot 0. Switching from no disk to extract-only and then writable left upstream items in slot 9. Reseeding slot 0 verified ordinary insertion.",
+    "For partial capacity, seed 1023 on disk and 37 in output. Open 21 spaces, restart, then open 15 more spaces. Both inventories still total 1024 after these simulated withdrawals.",
+    "Change just the slot of the upstream remainder from 9 to 0 and step 20 ticks. Both fixtures now have empty Miners and full disks.",
+    "Load 37 more blocks with a full disk. After 40 ticks, break the Miner with setblock air destroy and inspect all dropped stacks after eight ticks. No guest pickup."
+  ],
+  "limits": "No client menus, occupied upgrade slots, migration between versions, external storage, other extractors or concurrent crafting in this comparison.",
+  "patched": {
+    "file": "refined_storage_horizon-2.1.9+infinity.3.hmod",
+    "sha256": "a336dd1c996234edd637e44138e43c1bbebcaaa4e91256a90061203b2c9e1f77",
+    "after_80_ticks": {
+      "miner_fe": 7755,
+      "controller_fe": 200,
+      "vis_estado": 1
+    },
+    "no_disk": [
+      37,
+      0,
+      null
+    ],
+    "extract_only": [
+      37,
+      0,
+      0
+    ],
+    "writable_after_60_ticks": [
+      0,
+      0,
+      37
+    ],
+    "writable_after_control_reset": [
+      0,
+      0,
+      37
+    ],
+    "one_space": [
+      36,
+      0,
+      1024
+    ],
+    "full_after_80_more_ticks": [
+      36,
+      0,
+      1024
+    ],
+    "opened_21": [
+      15,
+      0,
+      1024
+    ],
+    "after_restart": [
+      15,
+      0,
+      1024
+    ],
+    "opened_15_more": [
+      0,
+      0,
+      1024
+    ],
+    "after_slot_correction": [
+      0,
+      0,
+      1024
+    ],
+    "blocked_from_start": [
+      37,
+      0,
+      1024
+    ],
+    "after_break": {
+      "disk": 1024,
+      "miner_drops": [
+        1
+      ],
+      "cobblestone_drops": [
+        20,
+        10,
+        7
+      ]
+    }
+  },
+  "upstream": {
+    "file": "refined_storage_horizon-2.4.0.hmod",
+    "sha256": "061bde75365773053546eded3ecc01ddc4663eb15d57b1b0868f7fe7a39e15f7",
+    "after_80_ticks": {
+      "miner_fe": 8000,
+      "controller_fe": 0,
+      "vis_estado": 0
+    },
+    "no_disk": [
+      0,
+      37,
+      null
+    ],
+    "extract_only": [
+      0,
+      37,
+      0
+    ],
+    "writable_after_60_ticks": [
+      0,
+      37,
+      0
+    ],
+    "writable_after_control_reset": [
+      0,
+      0,
+      37
+    ],
+    "one_space": [
+      0,
+      36,
+      1024
+    ],
+    "full_after_80_more_ticks": [
+      0,
+      36,
+      1024
+    ],
+    "opened_21": [
+      0,
+      36,
+      1003
+    ],
+    "after_restart": [
+      0,
+      36,
+      1003
+    ],
+    "opened_15_more": [
+      0,
+      36,
+      988
+    ],
+    "after_slot_correction": [
+      0,
+      0,
+      1024
+    ],
+    "blocked_from_start": [
+      0,
+      37,
+      1024
+    ],
+    "after_break": {
+      "disk": 1024,
+      "miner_drops": [
+        1
+      ],
+      "cobblestone_drops": [
+        37
+      ]
+    }
+  }
+}

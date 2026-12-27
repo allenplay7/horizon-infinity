@@ -36,6 +36,20 @@ Use the same build on the host and every client. The full installer uses Refined
 
 The original `.hpack`, bare install and six-ZIP option use the original storage port. Earlier full installs may have the original or `2.1.9+infinity.2`. Only the current full build includes both the power connection and the Importer fix. Adding `--stock-storage` to both installation commands also selects the original. It can receive power from another source but cannot draw from the Miner by itself. Keep existing saves on their current setup.
 
+## Why full Outlands keeps its patched build
+
+Keep `2.1.9+infinity.3` on the server and every client. In two fresh, separate worlds, [upstream 2.4.0](https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.4.0) left the network unpowered and put rejected cobblestone in the Miner's first upgrade slot. Items in that slot stopped moving even after a restart.
+
+| Server test | Pack build | Upstream 2.4.0 |
+| --- | --- | --- |
+| 8,000 FE in the Miner, empty Controller, 80 ticks | 7,755 FE left in the Miner, Controller online at 200 FE | All 8,000 FE left in the Miner, Controller offline |
+| Insert 37 cobblestone with no disk, then attach a writable disk | All 37 transferred | All 37 stayed in upgrade slot 9 |
+| Insert 37 with one space free | One stored, 36 queued in output slot 0 | One stored, 36 in slot 9 |
+| Open 21 spaces, restart and open 15 more | All 36 transferred | All 36 stayed in slot 9 until the test moved them back to slot 0 |
+| Break the Miner with a full disk and another 37 blocked | One Miner and 37 blocks dropped | One Miner and 37 blocks dropped |
+
+The [two-server comparison](../tests/storage-comparison.json) used commands to supply power to both Controllers for the inventory tests, seed the inventories, advance ticks and count drops. Both builds preserved the tested item totals. The upstream issue was a stalled queue. No players joined these test servers and no world was migrated between versions.
+
 ## What passed
 
 A non-operator guest used Survival controls on a disposable Windows server with supplied blocks and materials. The ten-ZIP setup had 68 client archives and 53 server archives.
