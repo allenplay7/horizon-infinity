@@ -100,7 +100,7 @@ Run this from the same checkout with a new directory on the cache drive. The `--
 python tools/stage-server.py NEW_DIRECTORY --outlands --share
 ```
 
-This stages 50 base packages with the same gameplay fixes, the registration companion, Expedition, Infinity Core, the two Core goals, Compact Blocks and the same ten ZIPs. Initialize the server with the pinned nightly, review the EULA and set the world name to **InfinityOutlandsPlus** before first start. Match the world options, Chunk Map, JEI, Refined Storage and both Infinity Nexus packages on the client and server. The three client extras stay off the server. For `--bare`, choose your own new world. [Multiplayer results](outlands.md#local-atm10-structures)
+This stages 50 base packages with the same gameplay fixes, the registration companion, Expedition, Infinity Core, the two Core goals, Compact Blocks and the same ten ZIPs. Initialize the server with the pinned nightly, review the EULA and set the world name to **InfinityOutlandsPlus** before first start. Match the world options, Chunk Map, JEI, Refined Storage and both Infinity Nexus packages on the client and server. The three client extras stay off the server. [Compare the stopped host and clients](outlands-multiplayer.md#check-the-host-and-clients-before-joining) before joining. For `--bare`, choose your own new world. [Multiplayer results](outlands.md#local-atm10-structures)
 
 Use `--frontier` for Experimental 3 with 35 server packages, `--expanded` for the 12-package Experimental 2 server, or omit the flag for the seven-package Experimental 1 server. [Optional native preview setup](native-setup.md) · [Optional Harvest trial](harvest-results.md)
 

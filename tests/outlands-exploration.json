@@ -1,0 +1,253 @@
+{
+  "edition": "Full Outlands",
+  "minecraft": "26.4.1",
+  "horizon": "0342a42",
+  "method": "Compared generated Ancient City loot by slot, item type and count. Activated a naturally generated stronghold portal, then used assisted Survival in the End and Nether.",
+  "ancient_city": {
+    "chests_opened": 8,
+    "chests_with_echo_shards": 3,
+    "chests_reopened": 3,
+    "chests": [
+      {
+        "echo_shard_slots": [],
+        "player_echo_shards": [0, 0],
+        "occupied_slots_before": 1,
+        "occupied_slots_after": 1,
+        "remaining_item_count": 1,
+        "occupied_slots_matched_on_disk": 1,
+        "occupied_slots_matched_on_reopen": null
+      },
+      {
+        "echo_shard_slots": [],
+        "player_echo_shards": [0, 0],
+        "occupied_slots_before": 17,
+        "occupied_slots_after": 17,
+        "remaining_item_count": 42,
+        "occupied_slots_matched_on_disk": 17,
+        "occupied_slots_matched_on_reopen": null
+      },
+      {
+        "echo_shard_slots": [],
+        "player_echo_shards": [0, 0],
+        "occupied_slots_before": 6,
+        "occupied_slots_after": 6,
+        "remaining_item_count": 9,
+        "occupied_slots_matched_on_disk": 6,
+        "occupied_slots_matched_on_reopen": null
+      },
+      {
+        "echo_shard_slots": [
+          [12, 1]
+        ],
+        "player_echo_shards": [0, 1],
+        "occupied_slots_before": 19,
+        "occupied_slots_after": 18,
+        "remaining_item_count": 29,
+        "occupied_slots_matched_on_disk": 18,
+        "occupied_slots_matched_on_reopen": 18
+      },
+      {
+        "echo_shard_slots": [],
+        "player_echo_shards": [1, 1],
+        "occupied_slots_before": 11,
+        "occupied_slots_after": 11,
+        "remaining_item_count": 15,
+        "occupied_slots_matched_on_disk": 11,
+        "occupied_slots_matched_on_reopen": null
+      },
+      {
+        "echo_shard_slots": [],
+        "player_echo_shards": [1, 1],
+        "occupied_slots_before": 10,
+        "occupied_slots_after": 10,
+        "remaining_item_count": 22,
+        "occupied_slots_matched_on_disk": 10,
+        "occupied_slots_matched_on_reopen": null
+      },
+      {
+        "echo_shard_slots": [
+          [15, 1],
+          [22, 1]
+        ],
+        "player_echo_shards": [1, 3],
+        "occupied_slots_before": 11,
+        "occupied_slots_after": 9,
+        "remaining_item_count": 16,
+        "occupied_slots_matched_on_disk": 9,
+        "occupied_slots_matched_on_reopen": 9
+      },
+      {
+        "echo_shard_slots": [
+          [7, 1],
+          [19, 1]
+        ],
+        "player_echo_shards": [3, 5],
+        "occupied_slots_before": 19,
+        "occupied_slots_after": 17,
+        "remaining_item_count": 33,
+        "occupied_slots_matched_on_disk": 17,
+        "occupied_slots_matched_on_reopen": 17
+      }
+    ],
+    "after_restart": {
+      "echo_shards": 5,
+      "dimension": "minecraft:overworld",
+      "game_mode": "survival"
+    }
+  },
+  "stronghold": {
+    "portal_center": [-1115, 13, 912],
+    "frame_layout_relative_to_portal": [
+      [-2, -1, "east", false, true],
+      [-2, 0, "east", false, true],
+      [-2, 1, "east", false, true],
+      [-1, -2, "south", false, true],
+      [-1, 2, "north", false, true],
+      [0, -2, "south", false, true],
+      [0, 2, "north", false, true],
+      [1, -2, "south", false, true],
+      [1, 2, "north", false, true],
+      [2, -1, "west", false, true],
+      [2, 0, "west", false, true],
+      [2, 1, "west", false, true]
+    ],
+    "portal_blocks_relative_to_center": [
+      [-1, -1],
+      [-1, 0],
+      [-1, 1],
+      [0, -1],
+      [0, 0],
+      [0, 1],
+      [1, -1],
+      [1, 0],
+      [1, 1]
+    ],
+    "eyes_supplied": 12,
+    "eyes_left_after_filling": 0,
+    "arrival": {
+      "entry_method": "teleport_onto_activated_portal",
+      "dimension": "minecraft:the_end",
+      "game_mode": "survival"
+    }
+  },
+  "assisted_trip": {
+    "assistance": {
+      "teleports_and_other_commands": true,
+      "known_coordinates_used": true,
+      "supplied": [
+        "bottles",
+        "equipment",
+        "enchantments",
+        "effects"
+      ],
+      "tick_targets": {
+        "dragon_breath": [55, 20],
+        "blaze_spawner": [60, 20],
+        "skeleton_platform": [64, 20]
+      }
+    },
+    "older_items_in_vault": {
+      "carried_after_sorting": {
+        "infinity_core:infinity_core": 0,
+        "minecraft:blaze_rod": 0,
+        "minecraft:dragon_breath": 0,
+        "minecraft:shulker_shell": 0
+      },
+      "stored_after_final_reload": {
+        "infinity_core:infinity_core": 1,
+        "minecraft:blaze_rod": 1,
+        "minecraft:dragon_breath": 1,
+        "minecraft:shulker_shell": 1
+      }
+    },
+    "end_loot": {
+      "bottles": [6, 5],
+      "dragon_breath": [0, 1],
+      "shulker_shells": [0, 3],
+      "shell_drop_stacks": [1, 1, 1]
+    },
+    "nether_loot": {
+      "blaze_rods": [0, 3],
+      "summoned_batch_location": {
+        "dimension": "minecraft:the_nether",
+        "surface": "minecraft:obsidian"
+      },
+      "skeleton_kills_before_batch_without_skulls": {
+        "natural_fortress": 1,
+        "summoned": 1
+      },
+      "summoned_kills_in_logged_batch": 38,
+      "skulls_after_each_batch_kill": [0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3],
+      "skulls_carried_after_batch": 3
+    },
+    "wither": {
+      "soul_sand_before_mining_and_after": [0, 4],
+      "materials_before_summoning": {
+        "minecraft:soul_sand": 4,
+        "minecraft:wither_skeleton_skull": 3
+      },
+      "materials_after_reopening": {
+        "minecraft:soul_sand": 4,
+        "minecraft:wither_skeleton_skull": 3
+      },
+      "partial_t_before_final_head": [
+        [-1, 1, 0, "minecraft:soul_sand"],
+        [-1, 2, 0, "minecraft:wither_skeleton_skull"],
+        [0, 0, 0, "minecraft:soul_sand"],
+        [0, 1, 0, "minecraft:soul_sand"],
+        [1, 1, 0, "minecraft:soul_sand"],
+        [1, 2, 0, "minecraft:wither_skeleton_skull"]
+      ],
+      "materials_after_spawn": {
+        "minecraft:soul_sand": 0,
+        "minecraft:wither_skeleton_skull": 0
+      },
+      "final_head_control_reported_failure": true,
+      "boss_seen": true,
+      "health_before_after_each_attack": [
+        [270.0, 270.0],
+        [290.0, 290.0],
+        [300.0, 300.0],
+        [300.0, 262.25],
+        [263.25, 225.5],
+        [226.5, 188.74],
+        [189.74, 151.99],
+        [152.99, 115.24],
+        [116.24, 78.49],
+        [78.49, 41.74],
+        [41.74, 3.98],
+        [4.98, 0.0]
+      ],
+      "damaging_hits": 9,
+      "boss_alive_after_last_attack": false,
+      "nether_star_ground_stacks": [1],
+      "stars_carried": [0, 1],
+      "xp_before_after_fight": [731, 781]
+    },
+    "repeat_core": {
+      "checkpoint_order": [
+        "before_reload",
+        "after_reload",
+        "ingredients_ready",
+        "crafted",
+        "final_reload"
+      ],
+      "inventory_counts": {
+        "minecraft:echo_shard": [5, 5, 5, 1, 1],
+        "minecraft:nether_star": [1, 1, 1, 0, 0],
+        "infinity_core:relay": [0, 0, 2, 0, 0],
+        "ae2:engineering_processor": [0, 0, 2, 0, 0],
+        "infinity_core:infinity_core": [0, 0, 0, 1, 1],
+        "minecraft:blaze_rod": [3, 3, 3, 3, 3],
+        "minecraft:dragon_breath": [1, 1, 1, 1, 1],
+        "minecraft:shulker_shell": [3, 3, 3, 3, 3]
+      },
+      "supplied_ingredients": {
+        "infinity_core:relay": 2,
+        "ae2:engineering_processor": 2
+      },
+      "xp": [781, 781, 781, 781, 781],
+      "dimension": "minecraft:overworld"
+    }
+  }
+}

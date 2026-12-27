@@ -23,7 +23,7 @@ python tools/check-outlands.py "C:\Games\Outlands" --ae2-terminal --files-only
 python tools/check-outlands.py .\Server --server --ae2-terminal --files-only
 ```
 
-Both sides should report **AE2 +infinity.4 verified**. The repair keeps the verified original as `.infinity-ae2-stock.hmod` in each upgraded profile. Horizon may warn that the saved version changed. Check the list and choose **Back Up and Open** only if the changes are expected.
+Both sides should report **AE2 +infinity.4 verified**. [Compare all shared packages](outlands-multiplayer.md#check-the-host-and-clients-before-joining) to catch mismatched AE2 or JEI builds. The repair keeps the verified original as `.infinity-ae2-stock.hmod` in each upgraded profile. Horizon may warn that the saved version changed. Check the list and choose **Back Up and Open** only if the changes are expected.
 
 To undo an existing-profile upgrade, stop everyone again and repeat the repair command with `--restore` in place of `--apply`. Restore your pre-upgrade world backup separately. The tool restores AE2 only. Fresh installs made with the switch have no previous archive to restore.
 

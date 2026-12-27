@@ -49,7 +49,7 @@ Keep each milestone’s required items together until its advancement appears. S
 
 ### Assisted playthrough
 
-A copy of the five-goal Survival world reached **15 of 15 milestones**. The player returned from another Nether trip with three quartz before the copy was made. The test then used supplied materials, teleports, faster ticks and a cleared work area. It checks the crafting sequence and rewards. Gathering every ingredient, beating the bosses and exploring the End and Ancient City in this run remain untested.
+A copy of the five-goal Survival world reached **15 of 15 milestones**. The player returned from another Nether trip with three quartz before the copy was made. The test then used supplied materials, teleports, faster ticks and a cleared work area. It checks the crafting sequence and rewards. A [second trip](#finding-the-rare-ingredients) tested the rare drops used here.
 
 | Stage | What happened | XP from milestones |
 | --- | --- | --- |
@@ -59,6 +59,22 @@ A copy of the five-goal Survival world reached **15 of 15 milestones**. The play
 | [Engineering stock through the Core](../tests/outlands-finish.json) | Pressed two Engineering Processors, supplied the star, crafted both Nexus component chains, two Relays and one Core. Only the first Relay awarded XP. | 30 + 15 + 50 |
 
 The player finished with 379 total XP, including XP earned outside the quest line. All inventory slots matched after restart. Storing the Core in a chest and taking it back left XP at 379.
+
+### Finding the rare ingredients
+
+In a [separate Survival copy](../tests/outlands-exploration.json) we put the first Core and the previously supplied blaze rod, dragon’s breath and shulker shell in an Ender Chest. The following coordinates are for **seed 1**, full Outlands with AE2 +infinity.4 and JEI .5 on Horizon `0342a42`. Other worlds can differ.
+
+| Where | What worked |
+| --- | --- |
+| Ancient City near `-1840, -35, 1232` | Three of eight chests yielded **five echo shards**. We took only the shards. All remaining stacks matched the saved slots, and the three chests were unchanged when reopened. |
+| Stronghold at `-1115, 13, 912` | All 12 frames were empty. Filling them with supplied Eyes opened nine portal blocks. We teleported onto the portal and arrived on the End platform at `100, 49, 0`. |
+| End island and city near `-2016, 158, 1280` | Using a glass bottle in the dragon’s cloud yielded one dragon’s breath. Shulkers dropped three shells. We teleported to the city and left the dragon alive. |
+| Nether fortress near `-96, 61, 144` | A blaze dropped three rods. The spawner at `-98, 61, 183` reset its delay and a new blaze appeared. |
+| Wither on a test platform | A batch of 38 summoned Wither skeletons yielded three skulls. We mined four soul sand, built the Wither and collected one Nether Star after nine damaging sword hits. |
+
+**The second Core used the gathered star and four of the five shards.** We supplied two Engineering Processors and two Resonance Relays already tested in the first run. The inventory matched after reopening, including one shard and the new Core. XP stayed at 781 through the craft and reload. The original four items were still in the Ender Chest.
+
+We used coordinates, teleports, protective effects, Strength, a Looting III sword and supplied equipment. We raised the target to 55–64 ticks per second for the breath, spawner and skeleton tests, returning to 20 after each. This checks the sources and crafting recipe. It leaves travel, gearing, unassisted combat and multiplayer exploration open.
 
 ### What worked in Survival
 

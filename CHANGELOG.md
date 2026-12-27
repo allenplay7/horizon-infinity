@@ -1,5 +1,7 @@
 # Unreleased
 
+- The [Outlands multiplayer checker](docs/outlands-multiplayer.md#check-the-host-and-clients-before-joining) catches mismatched builds even when their filenames match. A [Survival test with commands](docs/outlands.md#finding-the-rare-ingredients) made a second Core from Ancient City shards and a Wither drop.
+
 - [32 paired reconnects](docs/outlands-multiplayer.md#check-both-guests-in-one-run) checked JEI, block tooltips and inventories together. A [full 1k cell](docs/outlands-terminal.md#when-only-one-item-type-fits) accepted a cancelled order one item type at a time across two restarts. The manual Windows workflow now includes both full Outlands AE2 builds.
 
 - Full Outlands can use the [AE2 terminal patch](docs/outlands-terminal.md) with `--ae2-terminal`. Two copies recovered a 64-plank order after registry AE2 stopped. An [assisted solo run](docs/outlands.md#assisted-playthrough) reached all 15 milestones and kept the Infinity Core through a restart.

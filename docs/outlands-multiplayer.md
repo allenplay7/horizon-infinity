@@ -4,6 +4,18 @@
 
 **Play with people you trust.** A map claim did not stop a visitor from taking items or changing blocks. An axe aimed at a zombie also hit a nearby player. For co-op play, [disable player damage](#protect-teammates) or leave room around nearby players.
 
+## Check the host and clients before joining
+
+Stop the host and clients. From the extracted source folder, give the checker the paths to their full Outlands profiles. Each folder should contain `horizon-mods`. Use one `--client` per guest.
+
+```powershell
+python tools/check-outlands-pair.py --server .\Server --client .\West --client .\East --defaults
+```
+
+The checker works offline and makes no changes. It checks each installation first, then compares shared mod IDs, versions and full file hashes plus the names and hashes of the world pack ZIPs. Client-only mods are excluded from the comparison. Matching filenames alone missed a real difference between registry AE2 and the terminal patch in our test. The check failed on that pair and passed after we applied the patch on both sides.
+
+The default world folder is `InfinityOutlandsPlus`. Set `--world` for a different name or `--client-world` for a different folder on the clients. If the clients use different names, repeat `--client-world` once per guest in the same order as `--client`. Omit `--defaults` for reviewed older setups. Use the [separate viewer check](outlands-viewer.md) for native JEI. A match does not verify settings, runtime behavior or network quality.
+
 ## Shared crafting
 
 [Two guests paused and resumed an AE2 order across restart](outlands-terminal.md#shared-crafting-and-blocked-returns). Use the same AE2 build on both clients and the host. If the CPU still shows items after cancellation, restore a writable cell and wait for the returns.
