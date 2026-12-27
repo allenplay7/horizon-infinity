@@ -43,7 +43,7 @@ Each objective stayed locked until its last item arrived. The saved file recorde
 
 | Package | Observation | Still open |
 | --- | --- | --- |
-| EnderStorage | Eleven emeralds deposited in one default-frequency chest appeared in a second. After restarting, the guest withdrew exactly 11 from the second chest and found the first empty. | Private frequencies and concurrent access |
+| EnderStorage | Eleven emeralds deposited in one default-frequency chest appeared in a second. After restarting, the guest withdrew exactly 11 from the second chest and found the first empty. | [Concurrent public access passed](workshop-pair.md). Check private frequencies. |
 | Functional Storage | An oak drawer retained seven flint through restart. A sneak-left-click returned all seven and left the drawer in place. | Network controllers and upgrades |
 | Integrated Dynamics | One coal powered a generator. It held 30,120 energy at the first check after restart and reached 32,000. | Energy transfer and automation |
 | RFTools Builder | The Builder accepted a Shape Card. It retained a 5×5×5 box after restart. | [Solo construction passed](workshop-reactor.md). Test a dedicated job. |

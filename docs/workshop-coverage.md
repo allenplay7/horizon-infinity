@@ -10,7 +10,7 @@ The last column links to the scope of each check. **Workshop with fix** covers t
 
 ## What still needs a playthrough
 
-A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in solo play. Priority checks include reactor waste output, normal Inferium growth time and the dragon fight. The latest multiplayer tests used one guest at a time.
+A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in solo play. Priority checks include reactor waste output, normal Inferium growth time and the dragon fight. [Two simultaneous guests](workshop-pair.md) tested shared storage, personal loot and reconnects.
 
 ## Native projects
 
@@ -22,17 +22,17 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | DimStorage <br>`dimstorage` | 0.2.37 | Commands routed to the right mod | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | easymagic <br>`easymagic` | 0.4.3 | Sword and lapis survived restart | [Field trial](trial-results.md) |
 | ElevatorMod <br>`elevatorid` | 0.2.19 | Two-way travel over seven blocks | [Native trial](combined.md#multiplayer-gameplay-checks) |
-| EnderStorage <br>`enderstorage` | 0.2.26 | Recovered 11 emeralds from a linked chest | [Workshop with fix](workshop-play.md) |
+| EnderStorage <br>`enderstorage` | 0.2.26 | Recovered 11 emeralds and [tested 16 contested withdrawals](workshop-pair.md) | [Workshop with fix](workshop-play.md) |
 | Expanded Delight <br>`expandeddelight` | 0.6.2 | Cinnamon textures sampled | [Texture check](workshop-checks.md) |
 | Extreme Reactors <br>`bigreactors` | 0.2.38 | [Basic reactor supplied two taps](workshop-reactor.md) and switched the power port both ways | [Workshop with fix](workshop-play.md) |
-| Farmer's Delight <br>`farmersdelight` | 0.5.6 | Stove and food textures sampled | [Texture check](workshop-checks.md) |
+| Farmer's Delight <br>`farmersdelight` | 0.5.6 | Stove and food textures sampled. [Both guests received tomato seeds](workshop-pair.md#personal-lootr-chest) | [Texture check](workshop-checks.md) |
 | Functional Storage <br>`functionalstorage` | 0.2.31 | Recovered seven flint after restart | [Workshop with fix](workshop-play.md) |
 | Gateways to Eternity <br>`gateways` | 0.2.37 | Command listed six entries | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | grindenchantments <br>`grindenchantments` | 0.4.2 | Sharpness transferred to a book | [Field trial](trial-results.md) |
 | Hippeds JEI + Foundry Item Guide <br>`jei_hzn` | 0.10.12+foundry.17 | Searched and followed ingredients | [Native trial](combined.md#native-recipe-viewer) |
 | Integrated Dynamics <br>`integrateddynamics` | 0.2.49 | Coal generated energy | [Workshop with fix](workshop-play.md) |
 | Iron Furnaces: Foundry Edition <br>`ironfurnaces_foundry` | 0.3.5-dev.17 | Smelted ingots survived restart | [Harvest trial](harvest-results.md) |
-| Lootr for Horizon <br>`lootr` | 0.4.7+hz.0342a42 | 104 private claims survived restart | [Workshop with fix](workshop-full.md#personal-loot) |
+| Lootr for Horizon <br>`lootr` | 0.4.7+hz.0342a42 | 104 claims survived restart. [Two simultaneous players kept separate loot](workshop-pair.md#personal-lootr-chest) | [Workshop with fix](workshop-full.md#personal-loot) |
 | Mekanism for Horizon <br>`mekanism` | 0.4.0+hz.0342a42 | Cable powered ore processing | [Native trial](results.md) |
 | Mekanism: Tools <br>`mekanismtools` | 0.2.9 | Gold repair tag resolved | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | Mining Gadgets <br>`mininggadgets` | 0.2.25 | Mining stone consumed 200 FE | [Native trial](combined.md#multiplayer-gameplay-checks) |

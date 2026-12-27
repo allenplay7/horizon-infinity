@@ -37,6 +37,8 @@ The installer checks the assembled files against a reviewed list before publishi
 
 ## What passed
 
+[Two simultaneous guests](workshop-pair.md) shared an EnderStorage stack through 16 contested withdrawals and a server restart. Their Lootr chest kept separate slots and claim counts. **Empty your cursor before leaving.** A held stack dropped on disconnect and the other guest could collect it.
+
 A [basic reactor](workshop-reactor.md) supplied an RFTools Builder with 1,500 FE for three placements. The job and a Powah cell holding 55,125 FE survived a full solo restart.
 
 In Windows tests, a solo player and one non-operator guest each mined an amethyst cluster from about four blocks away with an iron pickaxe. AutoPickup collected four shards. Each broke a loaded Compact Miner and got one machine and all 13 flint. We supplied the test equipment and blocks. The solo save reopened with those items, 12 emeralds in a chest and a powered Controller.
@@ -77,4 +79,4 @@ The installer also puts the [tested Valor Core recipe](late-crafts.md#vast-star)
 - Opening the first inventory after joining took about eight seconds in this test. On a 1152 × 720 window, **GUI Scale 2** separated the status icon from the minimap. Automatic scale put them against each other.
 - The two dedicated logs contained 55 and 53 warnings, including unsupported world-generation data and messages from the isolated offline test. The earlier client also warned about Storage Delight command registration.
 - Horizon compared 142 biome records at login. [Biome IDs and ore locations matched](workshop-terrain.md) across 147 pairs of chunks on one seed. Some vanilla blocks differed. Some [world data](limitations.md) is skipped. A late local leave notification appeared after the map finished saving. No WASM groups stopped during this trial.
-- The storage test used one local guest. It does not establish long-session performance, internet play or a complete Survival route through all of Workshop. The [two-guest results](outlands-multiplayer.md) cover regular Outlands.
+- The disk and Controller test used one local guest. The [two-guest Workshop checks](workshop-pair.md) cover linked chests and private loot. Long sessions, internet play and a complete Survival route remain unverified. [Regular Outlands multiplayer](outlands-multiplayer.md)
