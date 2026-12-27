@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Checked 11 kitchen recipes](docs/workshop-kitchen.md) across five food mods in the combined Workshop pack. Cooking resumed after a restart and unserved portions waited for bowls and bottles.
+
 - [Tested paired XNet lines across dimensions](docs/workshop-xnet.md). Four channels delivered 200 ingots through controllers and hoppers. In a separate full-barrel test all 94 waiting ingots arrived after we freed space. No new build is needed if you have the hopper repair.
 
 - [Fixed competing vanilla hoppers across dimensions](docs/workshop-dimensional.md#two-hoppers-on-the-same-channel). Run the Workshop repair again if you installed the earlier player-click fix. All 138 nuggets survived the four-channel test and server restart.

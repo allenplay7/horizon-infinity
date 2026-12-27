@@ -65,11 +65,15 @@ Existing saves keep their original world packs. To change only the extras on a s
 | --- | --- |
 | [Other terrain and food packs](structures.md) | Amplified Nether changes terrain. Better Bites and Silly Eatables change food or crafting progression. Better Bites also needs client assets. The [compatibility review](../pack/supplements.json) excludes all three from the main pack. |
 
-## Add world packs
+<a id="add-world-packs"></a>
+
+## World packs included by default
 
 A fresh default world includes Explorify, Nullscape, Structory, Structory Towers, Towns and Towers, Illager Warship, Nether Trials, Small Structures, and the Compact Blocks exchanges. The tenth ZIP is the compatibility pack, which includes the [block-drop corrections](outlands-drops.md). The installer also builds one local registration companion. [Verify your installation](outlands.md#verify-your-installation)
 
-## Add the two ATM10 structures
+<a id="add-the-two-atm10-structures"></a>
+
+## Included ATM10 structures and download help
 
 [Illager Warship](warship.md) and [Nether Trials & Chambers](nether-trials.md) are included by default. The installer verifies the original archives, extracts data locally and never runs Java. If the Nether Trials download fails, get [file 7445277](https://www.curseforge.com/minecraft/mc-mods/hellish-trials/files/7445277) and supply its path.
 

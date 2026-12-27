@@ -4,7 +4,7 @@
 
 The [full Windows setup](workshop-full.md#what-passed) has **119 client packages, 104 server packages and 13 world ZIPs**. Search this page by name or package ID.
 
-The last column links to the scope of each check. **Workshop with fix** covers the revised Lootr build. **Full Workshop** covers the earlier combined build. Other trials used different groups of mods. Each row covers only the named interaction. See the linked results for limitations and [the latest 16 checks](workshop-play.md) for supplied materials.
+The last column links to the scope of each check. **Workshop with fix** covers the revised Lootr build. **Full Workshop** covers the earlier combined build. Other trials used different groups of mods. Each row covers only the named interaction. The [16-package dedicated gameplay session](workshop-play.md) used supplied materials. See the linked results for the conditions and limits of each check.
 
 [Native projects](#native-projects) · [Shared archives](#shared-archives) · [Client only](#client-only) · [World packs](#world-packs)
 
@@ -23,9 +23,9 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | easymagic <br>`easymagic` | 0.4.3 | Sword and lapis survived restart | [Field trial](trial-results.md) |
 | ElevatorMod <br>`elevatorid` | 0.2.19 | Two-way travel over seven blocks | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | EnderStorage <br>`enderstorage` | 0.2.26 | Recovered 11 emeralds and [tested 16 contested withdrawals](workshop-pair.md) | [Workshop with fix](workshop-play.md) |
-| Expanded Delight <br>`expandeddelight` | 0.6.2 | Cinnamon textures sampled | [Texture check](workshop-checks.md) |
+| Expanded Delight <br>`expandeddelight` | 0.6.2 | [Cinnamon textures](workshop-checks.md), cinnamon rice and four juices | [Kitchen test](workshop-kitchen.md) |
 | Extreme Reactors <br>`bigreactors` | 0.2.38 | [Basic reactor supplied two taps](workshop-reactor.md) and switched the power port both ways | [Workshop with fix](workshop-play.md) |
-| Farmer's Delight <br>`farmersdelight` | 0.5.6 | Stove and food textures sampled. [Both guests received tomato seeds](workshop-pair.md#personal-lootr-chest) | [Texture check](workshop-checks.md) |
+| Farmer's Delight <br>`farmersdelight` | 0.5.6 | [Stove and food textures](workshop-checks.md), cooking and serving across restarts. [Both guests received tomato seeds](workshop-pair.md#personal-lootr-chest) | [Kitchen test](workshop-kitchen.md) |
 | Functional Storage <br>`functionalstorage` | 0.2.31 | Recovered seven flint after restart | [Workshop with fix](workshop-play.md) |
 | Gateways to Eternity <br>`gateways` | 0.2.37 | Command listed six entries | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | grindenchantments <br>`grindenchantments` | 0.4.2 | Sharpness transferred to a book | [Field trial](trial-results.md) |
@@ -39,7 +39,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Mystical Agriculture <br>`mysticalagriculture` | 0.2.46 | [Grew, harvested, crafted seeds and replanted Inferium](workshop-field.md) | [Workshop with fix](workshop-play.md) |
 | Occultism <br>`occultism_horizon` | 0.14.0-alpha.1 | Spirit Fire converted a diamond | [Field trial](trial-results.md) |
 | Powah <br>`powah` | 0.2.78 | Cell [received 48,000 FE through XNet](workshop-smelter.md#try-it) and [retained reactor energy](workshop-reactor.md) | [Harvest trial](harvest-results.md) |
-| radiantgear <br>`radiantgear` | 0.4.2 | Needs an equipped light source check | [Workshop with fix](workshop-play.md) |
+| Radiant Gear <br>`radiantgear` | 0.4.2 | A Wearable Lantern lit the room while equipped. Removing it restored darkness with both hands empty and Dynamic lights enabled. | [Workshop with fix](workshop-play.md) |
 | RFTools Builder <br>`rftoolsbuilder` | 0.2.39 | [Three placements at 500 FE each](workshop-reactor.md) and a 5×5×5 card check | [Workshop with fix](workshop-play.md) |
 | RFToolsBase <br>`rftoolsbase` | 0.2.34 | Frame resolved four XNet recipes | [Harvest trial](harvest-results.md) |
 | Storage Delight <br>`storagedelight` | 0.2.7 | Drawer contents survived six rejoins | [Full Workshop](workshop-full.md#what-passed) |
@@ -64,7 +64,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Crate Delight <br>`cratedelight` | 26.7.1-horizon.3 | Crafted an apple crate | [Workshop with fix](workshop-play.md) |
 | Crystalix <br>`crystalix` | 0.2.3 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Day Counter <br>`day_counter` | 1.0.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
-| End's Delight <br>`ends_delight` | 2.5-horizon.5 | Crafted a chorus fruit crate | [Workshop with fix](workshop-play.md) |
+| End's Delight <br>`ends_delight` | 2.5-horizon.5 | Crafted a chorus fruit crate and [made ender congee and chorus fruit wine](workshop-kitchen.md) | [Workshop with fix](workshop-play.md) |
 | Factory Blocks <br>`factory_blocks` | 1.4.2 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Flesh to Leather <br>`flesh_to_leather` | 1.0.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | GearBox WAILA <br>`gearbox_waila` | 0.1.2+infinity.1 | Drawer identified after rejoining | [Full Workshop](workshop-full.md#what-passed) |
@@ -75,7 +75,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Infinity Expedition · Core <br>`infinity_expedition_core` | 0.1.0 | Final quest and rewards | [Outlands](outlands-core.md) |
 | Infinity Expedition · Foundry and Lootr <br>`infinity_expedition_frontier` | 0.1.1 | Both guests kept their own milestones | [Workshop with fix](workshop-full.md#personal-loot) |
 | Infinity Expedition · Harvest Quartermaster <br>`infinity_expedition_harvest` | 0.1.0 | Six quest milestones saved | [Workshop trial](combined.md#earlier-workshop-results) |
-| Infinity Expedition · Mekanism <br>`infinity_expedition_mechanical` | 0.1.0 | Needs a separate Mekanism quest check | [Workshop with fix](workshop-play.md) |
+| Infinity Expedition · Mekanism <br>`infinity_expedition_mechanical` | 0.1.0 | All six item objectives awarded 99 XP total. Completions and XP survived a dedicated server restart. | [Workshop with fix](workshop-play.md) |
 | Infinity Local World Registrations <br>`infinity_local_world_registrations` | 0.1.0 | Local world data | [World checks](world-checks.md) |
 | Infinity Nexus Core <br>`infinity_nexus_core` | 1.0.1+infinity.1 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Infinity Nexus Miner <br>`infinity_nexus_miner` | 1.0.2+infinity.1 | Miner and contents recovered | [Full Workshop](workshop-full.md#what-passed) |
@@ -93,9 +93,9 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | MoogsVoyagerStructures <br>`mvs` | 0.1.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | More Villages <br>`villages` | 1.0.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Nether Star Crafting <br>`netherstarrecipe` | 1.0.0 | Crafted a Nether Star | [Workshop with fix](workshop-play.md) |
-| Nether's Delight <br>`nethersdelight` | 4.1.1-horizon.5 | Crafted a blackstone furnace | [Workshop with fix](workshop-play.md) |
+| Nether's Delight <br>`nethersdelight` | 4.1.1-horizon.5 | Crafted a blackstone furnace and [made strider moss stew and magma gelatin](workshop-kitchen.md) | [Workshop with fix](workshop-play.md) |
 | Nismo's Better Double Doors <br>`nismos_better_double_doors` | 1.0.1 | Both doors opened after enabling | [Workshop trial](combined.md#workshop-with-outlands) |
-| Ocean's Delight <br>`oceansdelight` | 1.0.2-horizon.4 | Crafted a Tentacle on a Stick | [Workshop with fix](workshop-play.md) |
+| Ocean's Delight <br>`oceansdelight` | 1.0.2-horizon.4 | Crafted a Tentacle on a Stick and [made guardian soup and braised sea pickle](workshop-kitchen.md) | [Workshop with fix](workshop-play.md) |
 | Papillon Combat Animations <br>`papillon_combat` | 1.0.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Papillon Compass <br>`papillon_compass` | 1.0.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Refined Storage Horizon <br>`refined_storage_horizon` | 2.1.9+infinity.3 | Disk retrieval after restart | [Full Workshop](workshop-full.md#what-passed) |
@@ -119,7 +119,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Workshop Capstone · Frontier Beacon Core <br>`infinity_workshop_capstone` | 0.1.0 | Beacon Core crafted and kept | [Workshop trial](combined.md#workshop-with-outlands) |
 | Xtones Reworked <br>`xtonesreworked` | 1.1.1-1.21.1 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | YUNG's Better Desert Temples <br>`betterdeserttemples` | 0.2.4 | See individual result and limitations | [Outlands](outlands-checks.md) |
-| YUNG's Better End Island <br>`betterendisland` | 0.2.2 | Manual platform only. [No central arena detected](workshop-play.md#end-island) | [Workshop with fix](workshop-play.md) |
+| YUNG's Better End Island <br>`betterendisland` | 0.2.2 | Manually placed platform persisted. [Two fresh worlds showed no automatic central arena replacement](workshop-play.md#end-island). A [later solo fight](workshop-end.md) used the original arena. | [Workshop with fix](workshop-play.md) |
 | YUNG's Better Jungle Temples <br>`betterjungletemples` | 0.2.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | YUNG's Better Nether Fortresses <br>`betterfortresses` | 0.2.4 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | YUNG's Better Ocean Monuments <br>`betteroceanmonuments` | 0.2.2 | See individual result and limitations | [Outlands](outlands-checks.md) |

@@ -284,7 +284,7 @@ def render_guide(index):
     lines = [
         "# Workshop configuration index", "",
         f"The index covers **{summary['package_ids']} package IDs** and **{summary['version_rows']} locked version rows** "
-        "from the staged registry and native layers, optional client extras, local add-ons and world data. "
+        "from the staged registry and native layers, client extras, local add-ons and world data. "
         "The index also includes reviewed supplement pins and generated variants. A row does not imply that every package loads together.", "",
         f"**{status.get('reader-recorded', 0)}** rows have a cataloged reader or settings interface, "
         f"**{status.get('data-defined', 0)}** are data-defined, **{status.get('fixed-reviewed', 0)}** have reviewed fixed behavior, "
@@ -311,13 +311,13 @@ def render_guide(index):
               "`enderstorage.cfg` includes a startup-only slot count. Keep both mods' save data with their settings.",
               "- Native JEI keeps `settings.txt` in its per-mod data; retain bookmarks there too. Item Scroller reads a "
               "client rules file, and Better Double Doors stores pairing in its mod data. Neither has an ATM setting to copy.", "",
-              "## Optional client extras and locally generated data", "",
+              "## Included client extras and locally generated data", "",
               "- FPS Overlay and Smooth Swapping expose their controls in Options > Mods. Particle Rain has an editor "
               "and two profile config JSON files. The index records the locked source defaults or explicitly labeled samples. "
               "FPS Overlay starts at bottom left with the Outlands bottom-right minimap. Existing choices take priority.", "",
-              "- The Illager Warship and Nether Trials adapters generate optional world ZIPs from pinned Java archives. "
+              "- The Illager Warship and Nether Trials adapters generate world ZIPs for both full installs from pinned Java archives. "
               "The structure templates and other world data are payload, with no profile config reader or public package.", "",
-              "- The optional ATM ore trial generates Materials `0.1.1-atm8.8`. Its matching Capstone keeps version "
+              "- The full Workshop install generates Materials `0.1.1-atm8.8`. Its matching Capstone keeps version "
               "`0.1.0` with a different archive hash. Only the Materials dependency changes in its manifest. "
               "Keep the original and trial versions separate.", "",
               "Compiled defaults and ATM comparisons are recorded separately from editable fields. An unknown row "

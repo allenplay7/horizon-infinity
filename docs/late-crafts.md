@@ -1,8 +1,8 @@
-# Optional late-game recipes
+# Late-game recipes included in Workshop
 
 [Workshop setup](combined.md) · [All data projects](content.md) · [Test results](../tests/late-crafts.json)
 
-This Windows trial adds Compact Blocks and Vast Star to Workshop with Outlands. The guest loads **115 packages** and the server loads **104**. The world uses ten ZIPs. The two original mod archives stay intact. A local world data pack supplies the recipe changes.
+An earlier Windows trial added Compact Blocks and Vast Star to Workshop with Outlands. That guest loaded **115 packages** and the server loaded **104** with ten world ZIPs. The two original mod archives stay intact. A local world data pack supplies the recipe changes.
 
 The [complete Workshop setup](workshop-full.md) includes these recipes. Use the individual commands below only for a smaller installation.
 

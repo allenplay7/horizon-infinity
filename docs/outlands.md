@@ -16,8 +16,8 @@ Paired doors are off by default. An operator can use `/doubledoors on` in player
 
 The [pins](../pack/outlands.json) cover 11 data archives and eight WASM mods. No native compilation is required. The original registry edition includes 34 of the 41 data-only projects that passed the catalog’s first checks. The other seven have specific tradeoffs.
 
-- Crate Delight, End’s Delight, Nether’s Delight and Ocean’s Delight rely on food companions for complete recipes. Trinket Lantern needs its equipment dependencies. Use the [combined trial](combined.md) for those integrations.
-- [Better End Island](workshop-play.md#end-island) supplies templates. Two Workshop worlds showed no automatic central arena replacement. Nether Star Recipe provides a route around the Wither fight, so it stays in the optional group.
+- Crate Delight, End’s Delight, Nether’s Delight and Ocean’s Delight rely on food companions for complete recipes. Trinket Lantern needs its equipment dependencies. The [full Workshop install](setup.md#install-workshop-with-outlands) includes these integrations.
+- [Better End Island](workshop-play.md#end-island) supplies templates. Two Workshop worlds showed no automatic central arena replacement. Nether Star Recipe provides a route around the Wither fight, so it ships only with Workshop. Both are included in the full Workshop install.
 
 ## Power a storage network
 
@@ -73,13 +73,15 @@ The regular Horizon engine ran Illager Warship and Nether Trials on Windows with
 
 On seed `4242`, solo play and a guest on the dedicated server confirmed a ship with 16 nearby pillagers, a chest and a barrel. In the Nether, both saw a spawner and two vault variants. Both key types dropped in solo loot-table probes. The tests used commands. The [larger Workshop test](nether-trials.md) also checked key use and the spawner lifecycle.
 
-## Optional world packs
+<a id="optional-world-packs"></a>
 
-Use [the world pack installer](setup.md#add-world-packs) before starting a world. This option adds five publisher downloads, a locally built registration companion and a generated compatibility ZIP. Keep them enabled for the life of the save. Removing Nullscape can break the world.
+## Earlier world pack test
+
+The [current installer](setup.md#add-world-packs) includes all six ZIPs from this test by default, along with four more. The original test used five publisher downloads, a locally built registration companion and a generated compatibility ZIP. Keep them enabled for the life of the save. Removing Nullscape can break the world.
 
 ![A windmill, farms and houses in the Towns and Towers village after reopening the test world](images/outlands-sunflower-village.png)
 
-In the optional solo world, all six ZIPs stayed enabled after reopening. The table records command lookups. Spectator visits confirmed buildings at the sunflower plains village and a tent at the Wild Ruins campsite.
+In the original solo test, all six ZIPs stayed enabled after reopening. The table records command lookups. Spectator visits confirmed buildings at the sunflower plains village and a tent at the Wild Ruins campsite.
 
 | Data pack | Located feature | X, Z |
 | --- | --- | --- |
