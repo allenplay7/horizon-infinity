@@ -10,6 +10,8 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 ## Outlands
 
+- [Full Outlands Survival](outlands.md#what-worked-in-survival) reached Camp kit, Workshop fittings and Conductors and produced a Meteorite Compass. The test used nearby block searches for ore. The other 12 goals still need a playthrough with gathered items. Solo shutdowns can log a dropped leave notification even when the player inventory reloads correctly.
+
 - **[Registry RC2](../registry/README.md#what-passed)** needs a prepared Horizon build. A launcher home with no installed engine refused ClickThrough. Two Survival shutdowns logged a dropped leave notification, though reopening preserved the inventory. The two-player restart and short performance sample used local guests. Authenticated joins over the internet remain unverified.
 
 - [Two-player checks](outlands-multiplayer.md) confirmed that visitors could open chests and change blocks in a claimed chunk. A charged iron axe also hit a nearby guest for nine health points when aimed at a zombie. Play with a trusted group. [Turning off PvP or team friendly fire](outlands-multiplayer.md#protect-teammates) prevented the axe damage.

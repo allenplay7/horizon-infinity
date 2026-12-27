@@ -47,6 +47,22 @@ Keep each milestone’s required items together until its advancement appears. S
 | End expedition, Dark archive | Use Eyes of Ender to reach the End. Bottle the dragon’s breath during the fight and visit an End city for a shulker shell. Loot Ancient City chests for at least four echo shards. |
 | Engineering stock, Resonance relay, The Infinity Core | Summon and defeat a Wither with four soul sand and three Wither skeleton skulls. Use the Engineering Press on diamonds and finish two processors in the Inscriber. Craft two Infinity Nexus Advanced Components for two Relays. Follow the [final crafting grids](outlands-core.md), using both Relays, both processors, four echo shards and the Nether Star. |
 
+### What worked in Survival
+
+A [fresh Windows playthrough on seed 1](../tests/outlands-survival.json) reached **3 of 15 goals** from an empty inventory. Horizon’s control tool handled movement, nearby ore searches and normal Survival actions. The test used no operator commands, spawned items or teleports.
+
+| Goal | Last step | Total XP before → after |
+| --- | --- | --- |
+| Camp kit | Pick up the table after crafting a stone pickaxe and torches. Placing and picking it up again after restart gave no extra reward. | 2 → 7 |
+| Workshop fittings | Keep a spare furnace and craft two chests. Use one chest and five iron ingots for a hopper. | 12 → 20 |
+| Conductors | Retrieve the copper from a chest after collecting redstone and smelting iron. | 42 → 50 |
+
+**Make a Meteorite Compass.** Save nine iron ingots, three copper ingots, four sticks and one redstone dust for the Charger, Crank and regular compass. Place the Crank on top of the Charger. Use the compass on the Charger, then turn the Crank with an empty hand. Wait for each turn to finish. Rapid clicks can leave the compass uncharged. Use the Charger with an empty hand to retrieve the result. If it still gives a regular compass, put it back and keep turning. The Meteorite Compass survived a restart. Finding a meteorite and recovering the presses remain open.
+
+To see the next goals, close the world and run the [saved player check](../progression/README.md#check-a-saved-player) with `--checklist`.
+
+### Check the recipes offline
+
 An offline check of a fresh full Outlands server stage found ingredient routes for all 15 goals. It used the 55 pinned archives, ten world ZIPs and a local Minecraft 26.4.1 archive. It traces ordinary recipes, staged loot definitions and selected engine or AE2 operations. Natural structure generation, harvesting and drops, machine behavior, and a continuous command-free Survival playthrough remain to be checked in-game.
 
 Repeat the offline check from the repository with a fresh, full Outlands stage from [the server setup](setup.md#host-a-server) and your local Minecraft 26.4.1 Java archive.

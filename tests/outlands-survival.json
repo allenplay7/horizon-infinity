@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-27",
+  "pack": "Fresh full Outlands on Windows",
+  "source": "b9f81ea98a84fc6a4f53d692c2addb05647595cb",
+  "minecraft": "26.4.1",
+  "nightly": "0342a42",
+  "client_archives": 70,
+  "world_zips": 10,
+  "seed": 1,
+  "method": "One new solo Survival world. Horizon control handled walking, looking up nearby blocks and ores, mining, collection, placement and inventory clicks. No operator commands, supplied items, save rewinds or teleports. Item lists here show selected counts only.",
+  "start": {
+    "xp": 0,
+    "items": {}
+  },
+  "rewards": {
+    "infinity_expedition:camp_kit": {
+      "before": {
+        "xp": 2,
+        "items": {
+          "minecraft:stone_pickaxe": 1,
+          "minecraft:torch": 4
+        }
+      },
+      "after": {
+        "xp": 7,
+        "items": {
+          "minecraft:crafting_table": 1,
+          "minecraft:stone_pickaxe": 1,
+          "minecraft:torch": 4
+        }
+      }
+    },
+    "infinity_expedition:workshop": {
+      "before": {
+        "xp": 12,
+        "items": {
+          "minecraft:chest": 2,
+          "minecraft:furnace": 1,
+          "minecraft:iron_ingot": 8
+        }
+      },
+      "after": {
+        "xp": 20,
+        "items": {
+          "minecraft:chest": 1,
+          "minecraft:furnace": 1,
+          "minecraft:hopper": 1,
+          "minecraft:iron_ingot": 3
+        }
+      }
+    },
+    "infinity_expedition:conductors": {
+      "before": {
+        "xp": 42,
+        "items": {
+          "minecraft:iron_ingot": 9,
+          "minecraft:redstone": 8
+        }
+      },
+      "after": {
+        "xp": 50,
+        "items": {
+          "minecraft:copper_ingot": 8,
+          "minecraft:iron_ingot": 9,
+          "minecraft:redstone": 8
+        }
+      }
+    }
+  },
+  "saved_criteria": {
+    "infinity_expedition:camp_kit": [
+      "collected_kit"
+    ],
+    "infinity_expedition:conductors": [
+      "collected_kit"
+    ],
+    "infinity_expedition:root": [
+      "joined"
+    ],
+    "infinity_expedition:workshop": [
+      "collected_kit"
+    ]
+  },
+  "restart_checks": [
+    {
+      "xp": 7,
+      "inventory_equal": true
+    },
+    {
+      "xp": 25,
+      "inventory_equal": true
+    },
+    {
+      "xp": 55,
+      "inventory_equal": true
+    }
+  ],
+  "conductors_repeat": {
+    "xp": 55,
+    "items": {
+      "minecraft:copper_ingot": 5,
+      "minecraft:iron_ingot": 7,
+      "minecraft:redstone": 7
+    }
+  },
+  "camp_repeat": {
+    "table_placed": {
+      "xp": 7,
+      "items": {
+        "minecraft:stone_pickaxe": 1,
+        "minecraft:torch": 4
+      }
+    },
+    "picked_up_again": {
+      "xp": 7,
+      "inventory_equal": true
+    }
+  },
+  "recovery": "Drowned mining copper. After respawn, returned on foot, collected dropped equipment and materials and took eight ingots from the iron furnace. Some walking actions timed out and needed shorter steps.",
+  "ore_samples": {
+    "xp": 36,
+    "items": {
+      "minecraft:redstone": 8,
+      "silentgems:topaz": 2,
+      "vastores:raw_tin": 1
+    }
+  },
+  "ae2": {
+    "version": "0.8.7-preview.12.1",
+    "crafted": {
+      "xp": 50,
+      "items": {
+        "ae2:charger": 1,
+        "ae2:crank": 1,
+        "minecraft:compass": 1,
+        "minecraft:copper_ingot": 5,
+        "minecraft:redstone": 7,
+        "minecraft:stick": 3
+      }
+    },
+    "first_attempt": "Ten rapid interactions with the Crank returned the original compass when the Charger was emptied. Some interactions did not start a turn.",
+    "retry": "Reinserted the compass and waited for each Crank turn to finish. Six further interactions on the same Charger produced one Meteorite Compass.",
+    "retrieved": {
+      "xp": 50,
+      "items": {
+        "ae2:meteorite_compass": 1
+      }
+    },
+    "after_restart": {
+      "xp": 55,
+      "items": {
+        "ae2:meteorite_compass": 1,
+        "minecraft:copper_ingot": 5,
+        "minecraft:iron_ingot": 7,
+        "minecraft:redstone": 7
+      }
+    }
+  },
+  "sessions": [
+    {
+      "chunks": 117,
+      "wasm": 31,
+      "jei_recipes": 5588,
+      "slices": 23,
+      "longest_ms": 4,
+      "dropped_leave": true
+    },
+    {
+      "chunks": 117,
+      "wasm": 31,
+      "jei_recipes": 5588,
+      "slices": 23,
+      "longest_ms": 4,
+      "dropped_leave": false
+    },
+    {
+      "chunks": 117,
+      "wasm": 31,
+      "jei_recipes": 5588,
+      "slices": 23,
+      "longest_ms": 4,
+      "dropped_leave": true
+    },
+    {
+      "chunks": 117,
+      "wasm": 31,
+      "jei_recipes": 5588,
+      "slices": 23,
+      "longest_ms": 4,
+      "dropped_leave": true
+    }
+  ],
+  "limits": "Three of fifteen milestones. No meteorite navigation, presses, complete AE2 network, dimension travel or endgame in this trial. Some sessions logged a dropped leave on shutdown. Survival replay with other players remains open."
+}

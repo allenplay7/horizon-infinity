@@ -65,6 +65,54 @@ class ExpeditionSaveTests(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn(base[0]["id"], output)
 
+    def test_outlands_survival_rewards_match_saved_criteria_and_catalog(self):
+        evidence = json.loads(Path(__file__).with_name("outlands-survival.json").read_bytes())
+        catalog = {
+            QUESTS["advancement_id"](goal): goal for goal in QUESTS["goals"](QUESTS["load_catalog"]())
+            if goal.get("pack", "base") in ("base", "core") and goal.get("items")
+        }
+        for key, criterion in evidence["saved_criteria"].items():
+            self.saved[key] = {"done": True, "criteria": {name: "saved" for name in criterion}}
+        self.write(self.advancements, self.saved)
+        status, output = self.cli("--checklist")
+        self.assertEqual(status, 0)
+        rewards = evidence["rewards"]
+        self.assertEqual(output.count("[Done]"), len(rewards))
+        for key, transition in rewards.items():
+            with self.subTest(key=key):
+                goal = catalog[key]
+                self.assertIn(f"[Done] {goal['title']} ({goal['xp']} XP)", output)
+                before, after = transition["before"], transition["after"]
+                self.assertFalse(all(before["items"].get(item, 0) > 0 for item in goal["items"]))
+                self.assertTrue(all(after["items"].get(item, 0) > 0 for item in goal["items"]))
+                self.assertEqual(after["xp"] - before["xp"], goal["xp"])
+
+    def test_checklist_shows_partial_progress_and_remaining_items(self):
+        for name in ("root", "camp_kit", "workshop"):
+            self.record("infinity_expedition:" + name)
+        self.record("infinity_expedition:conductors", done=False)
+        self.write(self.advancements, self.saved)
+        before = self.advancements.read_bytes()
+        status, output = self.cli("--checklist")
+        self.assertEqual(status, 0)
+        self.assertIn("Outlands milestones complete: 2/15.", output)
+        self.assertEqual(output.count("[Done]"), 2)
+        self.assertEqual(output.count("[Open]"), 13)
+        self.assertIn("[Done] Workshop fittings (8 XP)", output)
+        self.assertNotIn("minecraft:hopper", output)
+        self.assertIn("[Open] Conductors (8 XP) - minecraft:iron_ingot, minecraft:copper_ingot, minecraft:redstone", output)
+        self.assertIn("[Open] The Infinity Core (50 XP) - infinity_core:infinity_core", output)
+        self.assertEqual(self.advancements.read_bytes(), before)
+
+    def test_checklist_preserves_strict_completion_checks(self):
+        self.write(self.advancements, self.saved)
+        for flag in ("--base-complete", "--core-complete", "--outlands-complete"):
+            with self.subTest(flag=flag):
+                status, output = self.cli("--checklist", flag)
+                self.assertEqual(status, 1)
+                self.assertEqual(output.count("[Open]"), 15)
+                self.assertEqual(output.count("Outlands milestones complete:"), 1)
+
     def test_lootr_milestones_match_at_every_boundary(self):
         for claims in (0, 1, 9, 10, 24, 25, 49, 50, 99, 100, 101):
             with self.subTest(claims=claims):
