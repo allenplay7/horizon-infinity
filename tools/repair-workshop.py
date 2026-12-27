@@ -111,9 +111,14 @@ def repair(launcher, versions):
         WORKSHOP["check_home"](original, versions)
         verify_sources(root / "native-source", new)
         return original, False
+    revision = True
+    if "menus" in pin and combined == old_hashes | {"dimstorage": pin["menus"]}:
+        revision = "menus"
+        old = old | {"dimstorage": legacy_dimstorage | {"sha256": pin["menus"]}}
+        old_hashes = old_hashes | {"dimstorage": pin["menus"]}
     if combined != old_hashes:
         raise ValueError("Unrecognized Workshop source receipt")
-    WORKSHOP["check_home"](original, versions, legacy=True)
+    WORKSHOP["check_home"](original, versions, legacy=revision)
     verify_sources(root / "native-source", old)
     scratch.mkdir()
     keep_backups = False

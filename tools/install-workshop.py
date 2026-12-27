@@ -56,7 +56,9 @@ def projects(*, legacy=False):
     chest = PAIR["read"]("pack/workshop-dimstorage.json")
     if sources["dimstorage"] != chest["original"]:
         raise ValueError("Unexpected base DimStorage source")
-    if not legacy:
+    if legacy == "menus":
+        sources["dimstorage"] = chest["menus"]
+    elif not legacy:
         sources["dimstorage"] = chest["source"]
     _, pins = tool("check-trial")["native_pins"](foundry_jei=True)
     if len(sources) != 33 or sources.keys() != pins.keys():
@@ -120,9 +122,13 @@ def check_home(instance, versions, *, legacy=False):
     except ValueError as error:
         if legacy:
             raise
-        try:
-            verify_engine(versions, instance["version"], projects(legacy=True))
-        except ValueError:
+        for previous in (True, "menus"):
+            try:
+                verify_engine(versions, instance["version"], projects(legacy=previous))
+                break
+            except ValueError:
+                continue
+        else:
             raise error from None
         raise ValueError("This Workshop build can lose or duplicate DimStorage items across dimensions. "
                          "Stop both games and run python tools/repair-workshop.py --trust-native-code") from error

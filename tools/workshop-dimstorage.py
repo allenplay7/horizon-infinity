@@ -140,12 +140,82 @@ def hooks(text):
 """)
 
 
-def install(source, pin):
-    if SOURCE_HASH(source) != pin["original"]:
-        raise ValueError("Unexpected base DimStorage source")
-    path = source / "src/support.rs"
-    path.write_bytes(repair(path.read_text(encoding="utf8")).encode())
+def add_hopper_guard(source):
+    """Reject a transfer until the local chest agrees with the shared store."""
+    support = source / "src/support.rs"
+    code = support.read_text(encoding="utf8")
+    anchor = "    let Some(data) = entity.data(&*host) else {"
+    start = code.index(anchor, code.index("pub fn guard_chest("))
+    code = code[:start] + """\
+    check_slots(host, entity)
+}
+
+// Horizon Infinity, 2026-12-27. Check both ends before the hopper moves an item.
+// Ordinary containers need no shared-store read.
+pub fn guard_hopper(host: &dyn Host, event: &mod_api::InventoryMoveItemEvent<'_>) -> Flow {
+    let Some(level) = host.level(host.dimension()) else {
+        return Flow::Continue;
+    };
+    let Some(key) = host.block_key(BLOCK) else {
+        return Flow::Continue;
+    };
+    for pos in [event.source, event.destination] {
+        if level.block(host, pos) != Some(key) {
+            continue;
+        }
+        let Some(entity) = host.block_entity(level, pos) else {
+            return Flow::Cancel;
+        };
+        if matches!(check_slots(host, entity), Flow::Cancel) {
+            return Flow::Cancel;
+        }
+    }
+    Flow::Continue
+}
+
+fn check_slots(host: &dyn Host, entity: BlockEntityRef) -> Flow {
+""" + code[start:]
+    # A fresh empty chest must tick once before accepting a deposit.
+    start = code.index("    if core().as_ref().is_some_and(", code.index("fn check_slots("))
+    end = code.index("        Flow::Continue", start)
+    code = code[:start] + """\
+    let Some(Tag::Long(uid)) = data.get(&"uid".into()) else {
+        return Flow::Cancel;
+    };
+    if core().as_ref().is_some_and(|state| {
+        state.snapshots.get(&(*uid as u64)) == Some(&seen)
+            && state.store.slots(&frequency) == seen
+    }) {
+""" + code[end:]
+    support.write_bytes(code.encode())
     entry = source / "src/lib.rs"
-    entry.write_bytes(hooks(entry.read_text(encoding="utf8")).encode())
+    code = entry.read_text(encoding="utf8")
+    anchor = "impl Hooks for Mod {\n"
+    code = code.replace(anchor, anchor + """\
+    // Horizon Infinity, 2026-12-27. Hopper moves bypass the player click hook.
+    fn inventory_move_item(
+        &self,
+        host: &dyn mod_api::Host,
+        event: &mut mod_api::InventoryMoveItemEvent<'_>,
+    ) -> Flow {
+        support::guard_hopper(host, event)
+    }
+
+""")
+    entry.write_bytes(code.encode())
+
+
+def install(source, pin):
+    original = SOURCE_HASH(source)
+    if original == pin["original"]:
+        path = source / "src/support.rs"
+        path.write_bytes(repair(path.read_text(encoding="utf8")).encode())
+        entry = source / "src/lib.rs"
+        entry.write_bytes(hooks(entry.read_text(encoding="utf8")).encode())
+    elif original != pin["menus"]:
+        raise ValueError("Unexpected base DimStorage source")
+    if SOURCE_HASH(source) != pin["menus"]:
+        raise ValueError("Unexpected DimStorage menu revision")
+    add_hopper_guard(source)
     if SOURCE_HASH(source) != pin["source"]:
         raise ValueError("Unexpected repaired DimStorage source")

@@ -13,6 +13,8 @@ python tools/repair-workshop.py --trust-native-code
 python tools/install.py --check-workshop
 ```
 
+Run the repair again if you installed the earlier player-click fix. That version still allowed two hoppers in different dimensions to take the same last item.
+
 Use this for the **Horizon Infinity Workshop** profile created by the installer. The repair verifies your current build, reuses or compiles the revised engine, then updates the same launcher profile and its local server. Native code runs with your Windows account permissions. Keep the guest clients and server on the same build.
 
 New installs using `--workshop` include the change. Regular Outlands doesn't include DimStorage. The patch cannot recover items that went missing before repair. Check your last good backup if you already lost items.
@@ -29,7 +31,7 @@ A first test patch fixed single withdrawals but still let two players take the s
 
 ## Two players on the repaired build
 
-We ran the [repair tool](../tools/repair-workshop.py) on a stopped test installation. The launcher compiled the revised native projects and verified 35 libraries. A second run recognized the repaired profile. The dedicated server and both local clients used `native-0342a42-536d94e902f9`. Match the [source hash](../pack/workshop-dimstorage.json) when checking your build. The mod's version label still reads 0.2.37.
+We ran the [repair tool](../tools/repair-workshop.py) on a stopped test installation. The launcher compiled the revised native projects and verified 35 libraries. A second run recognized the repaired profile. This first multiplayer check used `native-0342a42-536d94e902f9`. That build still needs the hopper update below. Check the [current source hash](../pack/workshop-dimstorage.json) or run `--check-workshop` with the latest installer. The mod's version label still reads 0.2.37.
 
 Both Survival guests tried to shift-click a single stack of 12. We checked both menus, both server inventories and both chests after each attempt. The winner put the stack back before the next round.
 
@@ -53,13 +55,39 @@ XNet moved four batches of 12, 12, 24 and 16 lapis. The guests took the first tw
 | --- | --- |
 | [![Overworld chest showing 16 lapis](images/workshop-dimensional-overworld.png)](images/workshop-dimensional-overworld.png) | [![Nether chest showing the same 16 lapis](images/workshop-dimensional-nether.png)](images/workshop-dimensional-nether.png) |
 
+## Two hoppers on the same channel
+
+**Update even if you already installed the earlier player-click fix.** Two vanilla hoppers could take the same last item before the remote chest refreshed. A hopper now waits when either chest involved in its move has stale contents or has yet to finish its first tick. Both hoppers can draw from the shared channel. Their share of the output can be uneven.
+
+The in-place update to `native-0342a42-27f524e6034b` kept both guest saves. The dedicated server used a barrel above each input hopper. Each hopper fed a Dimensional Chest. A second hopper below that chest pointed east into an output barrel. Redstone locked the upper and lower hoppers separately.
+
+We loaded both ends of four channels and released both output hoppers on the same tick. The earlier build turned four single nuggets into five. On the revised build each pair collected exactly one. The check also passed on four newly placed pairs with different placement orders.
+
+Each channel then received seven nuggets from the opposite end, 13 from both ends together and another 11 with the outputs running. We locked the outputs before adding the last one to four nuggets per channel. The counts below survived a full server restart.
+
+| Public channel | Overworld barrel | Nether barrel | Still shared | Total |
+| --- | ---: | ---: | ---: | ---: |
+| 4280 | 18 | 14 | 1 | 33 |
+| 4281 | 17 | 15 | 2 | 34 |
+| 4282 | 18 | 14 | 3 | 35 |
+| 4283 | 17 | 15 | 4 | 36 |
+| **All four** | **70** | **58** | **10** | **138** |
+
+After restart both guests competed for the same 16 lapis in 24 more rounds. Each round produced exactly one winner. The Overworld guest won three and the Nether guest won 21. The two server logs had 58 and 62 warnings and zero errors.
+
+All 16 hoppers and eight input barrels were empty. The [saved-world check](../integrations/automation/check_hoppers.py) also compared the eight physical chests with the shared inventory file. [Recorded counts and guest checks](../tests/workshop-hoppers.json) include the placement test and the second round of competing player withdrawals.
+
+```powershell
+python integrations/automation/check_hoppers.py PATH_TO_TEST_WORLD
+```
+
 ## Limits and repeat checks
 
-This test used one public frequency, loaded chunks, a single XNet input and one hopper. Keep one automatic extractor per shared channel. Multiple extractors in different dimensions, drag operations, tablets, tanks, chunk unloading and internet latency remain unverified. The two server logs recorded 62 and 61 warnings, including skipped world generation data. Neither logged an error.
+These runs used loaded chunks on a local server. **Use one extractor for XNet or other modded pipes** until their simultaneous transfers have been tested. Those systems can bypass the vanilla hopper check. Drag operations, tablets, tanks, unloading during a move and internet latency remain unverified. The two original player test logs recorded 62 and 61 warnings, including skipped world generation data. Neither logged an error.
 
 [Recorded inputs, commands and saved slots](../tests/workshop-dimensional.json) · [Closed-save checker](../integrations/automation/check_dimensional.py)
 
-The checker is for the recorded test layout and guest names. It reads the Overworld and Nether chunks, the shared inventory file and both guest saves. Stop the server first. Run the following from the project directory with the path to the test world.
+The player checker is for the recorded lapis test layout and guest names. It reads the Overworld and Nether chunks, the shared inventory file and both guest saves. Stop the server first. Run the following from the project directory with the path to the test world.
 
 ```powershell
 python integrations/automation/check_dimensional.py PATH_TO_TEST_WORLD

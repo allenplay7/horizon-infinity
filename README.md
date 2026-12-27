@@ -6,7 +6,7 @@ An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage 
 
 Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Open **InfinityOutlandsPlus** for regular Outlands or **InfinityHarvest** for [Workshop](docs/setup.md#install-workshop-with-outlands). Keep existing saves on their original setup. [Recipe viewer fix and tests](docs/outlands-smoke.md) · [Map loading and recovery](docs/map-recovery.md)
 
-**Already using Workshop?** [Repair DimStorage](docs/workshop-dimensional.md) before linking chests across dimensions. Older builds can lose or duplicate items.
+**Already using Workshop?** [Repair DimStorage](docs/workshop-dimensional.md) before linking chests across dimensions. The latest update also fixes duplication when two hoppers take the last item together.
 
 **Moving machines?** [Check the drop and inventory fixes](docs/outlands-drops.md) before breaking equipment. Older [Importers](docs/outlands-power.md#send-mined-items-straight-to-the-disk) can lose items when storage fills up.
 

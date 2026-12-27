@@ -78,8 +78,9 @@ def client_layers(source, pins):
     chest = read(ROOT / "pack/workshop-dimstorage.json")
     if pins["dimstorage"]["source_sha256"] != chest["original"]:
         raise ValueError("Review the DimStorage mirror fix for this revision")
-    if source_hash(source / "dimstorage") == chest["source"]:
-        revised["dimstorage"] = pins["dimstorage"] | {"source_sha256": chest["source"]}
+    installed = source_hash(source / "dimstorage")
+    if installed in (chest["menus"], chest["source"]):
+        revised["dimstorage"] = pins["dimstorage"] | {"source_sha256": installed}
     return revised
 
 

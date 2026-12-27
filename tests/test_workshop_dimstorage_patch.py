@@ -17,6 +17,10 @@ class DimStorageBuild(unittest.TestCase):
     def test_engine_selection_only_changes_dimstorage(self):
         current = INSTALL["projects"]()
         previous = INSTALL["projects"](legacy=True)
+        menus = INSTALL["projects"](legacy="menus")
+        self.assertEqual(menus["dimstorage"]["sha256"], PIN["menus"])
+        self.assertEqual(menus | {"dimstorage": current["dimstorage"]}, current)
+        self.assertEqual(len({PIN["original"], PIN["menus"], PIN["source"]}), 3)
         self.assertEqual(len(current), 33)
         self.assertEqual(previous["dimstorage"]["sha256"], PIN["original"])
         self.assertEqual(current["dimstorage"]["sha256"], PIN["source"])
@@ -40,7 +44,15 @@ class DimStorageBuild(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             source = Path(tmp) / "dimstorage"
             shutil.copytree(os.environ["INFINITY_DIMSTORAGE_SOURCE"], source)
+            previous = Path(tmp) / "menus"
+            shutil.copytree(source, previous)
+            for path, step in [("src/support.rs", "repair"), ("src/lib.rs", "hooks")]:
+                file = previous / path
+                file.write_bytes(PATCH[step](file.read_text(encoding="utf8")).encode())
+            self.assertEqual(PATCH["SOURCE_HASH"](previous), PIN["menus"])
+            PATCH["install"](previous, PIN)
             PATCH["install"](source, PIN)
+            self.assertEqual(PATCH["SOURCE_HASH"](previous), PATCH["SOURCE_HASH"](source))
             self.assertEqual(PATCH["SOURCE_HASH"](source), PIN["source"])
             with self.assertRaisesRegex(ValueError, "base DimStorage"):
                 PATCH["install"](source, PIN)

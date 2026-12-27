@@ -307,7 +307,10 @@ def verify_lock(record):
         if (pins["native"]["dimstorage"] != chest["original"]
                 or "infinity-layers.zip" not in record["resources"]):
             raise ValueError("Unexpected DimStorage build combination")
-        pins["native"]["dimstorage"] = chest["source"]
+        if record["native"].get("dimstorage") == chest["menus"]:
+            pins["native"]["dimstorage"] = chest["menus"]
+        else:
+            pins["native"]["dimstorage"] = chest["source"]
     if "infinity-layers.zip" in record["resources"]:
         layer = read("pack/workshop-layers.json")
         pins["native"].update(layer["native"])

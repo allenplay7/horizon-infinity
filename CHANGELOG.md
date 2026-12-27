@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Fixed competing vanilla hoppers across dimensions](docs/workshop-dimensional.md#two-hoppers-on-the-same-channel). Run the Workshop repair again if you installed the earlier player-click fix. All 138 nuggets survived the four-channel test and server restart.
+
 - [Repair DimStorage in your existing Workshop profile](docs/workshop-dimensional.md). Older builds can lose deposits or repeat withdrawals across dimensions. New Workshop installations include the patch.
 
 - [Build an automatic iron smelter](docs/workshop-smelter.md) with a coordinate planner for XNet and DimStorage. Two batches produced 16 ingots across a full chest and restart. A separate channel transferred 48,000 FE.

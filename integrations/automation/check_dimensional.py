@@ -32,36 +32,43 @@ PLAYER_ITEMS = {
 }
 
 
-def parse_store(text):
+def read_stores(text, frequencies):
     lines = text.splitlines()
     if lines[:1] != ["# dimstorage 1"]:
         raise ValueError("Invalid DimStorage backing store header")
-    slots = None
-    in_fixture = False
+    store = {}
+    frequency = None
     for line in lines[1:]:
         if line.startswith("f "):
-            in_fixture = line == f"f {FREQUENCY}"
-            if in_fixture:
-                if slots is not None:
-                    raise ValueError(f"Duplicate frequency {FREQUENCY} in backing store")
-                slots = []
-        elif in_fixture:
-            match = re.fullmatch(r"i ([0-9]{1,2}) hex:([0-9a-fA-F]+)", line)
-            if match is None:
-                raise ValueError(f"Invalid backing store item for {FREQUENCY}")
-            slot, encoded = match.groups()
-            reader = _NBT(bytes.fromhex(encoded))
-            # The network NBT compound starts directly after the root tag ID.
-            if reader.number(">B") != 10:
-                raise ValueError("Expected a compound in the backing store")
-            item = reader.value(10)
-            if reader.at != len(reader.raw) or "Slot" in item:
-                raise ValueError("Invalid backing store item compound")
-            item.setdefault("count", 1)
-            slots.append({**item, "Slot": int(slot)})
-    if slots is None:
+            frequency = line[2:]
+            if frequency in frequencies:
+                if frequency in store:
+                    raise ValueError(f"Duplicate backing store frequency {frequency}")
+                store[frequency] = []
+            continue
+        if frequency not in frequencies:
+            continue
+        match = re.fullmatch(r"i ([0-9]{1,2}) hex:([0-9a-fA-F]+)", line)
+        if match is None:
+            raise ValueError(f"Invalid backing store item for {frequency}")
+        slot, encoded = match.groups()
+        reader = _NBT(bytes.fromhex(encoded))
+        # Network NBT uses a nameless root compound.
+        if reader.number(">B") != 10:
+            raise ValueError(f"Expected a backing store compound for {frequency}")
+        item = reader.value(10)
+        if reader.at != len(reader.raw) or "Slot" in item:
+            raise ValueError(f"Invalid backing store item for {frequency}")
+        item.setdefault("count", 1)
+        store[frequency].append({**item, "Slot": int(slot)})
+    return store
+
+
+def parse_store(text):
+    store = read_stores(text, (FREQUENCY,))
+    if FREQUENCY not in store:
         raise ValueError(f"Missing frequency {FREQUENCY} in backing store")
-    return slots
+    return store[FREQUENCY]
 
 
 def _parts(world, dimension):

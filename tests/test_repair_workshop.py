@@ -127,6 +127,20 @@ class TestWorkshopRepair(unittest.TestCase):
         self.assertFalse(REPAIR(self.launcher, self.versions)[1])
         self.assertEqual(self.launcher.builds, 1)
 
+    def test_repair_previous_click_fix(self):
+        self.support.write_bytes(b"menus")
+        for path, field in [(self.combined, "native_sources"), (self.receipt, "native")]:
+            receipt = json.loads(path.read_bytes())
+            receipt[field]["dimstorage"] = "menus"
+            path.write_text(json.dumps(receipt))
+        revisions = {"original": "old", "menus": "menus", "source": "new"}
+        with patch.dict(GLOBALS["PAIR"], read=lambda _: revisions):
+            self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.assertEqual(self.check.call_args_list[0].kwargs, {"legacy": "menus"})
+        self.assertEqual(self.support.read_bytes(), b"new")
+        self.assertEqual(self.launcher.builds, 1)
+        self.assertEqual(self.save.read_bytes(), b"existing world")
+
     def test_reuse_cached_engine(self):
         self.reuse.return_value = self.engine
         self.assertTrue(REPAIR(self.launcher, self.versions)[1])
