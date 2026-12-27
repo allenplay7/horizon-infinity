@@ -10,7 +10,7 @@ The last column links to the scope of each check. **Workshop with fix** covers t
 
 ## What still needs a playthrough
 
-A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in solo play. Priority checks include reactor waste output, normal Inferium growth time and finding the End arena naturally. The latest multiplayer tests used one guest at a time.
+A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in solo play. Priority checks include reactor waste output, normal Inferium growth time and the dragon fight. The latest multiplayer tests used one guest at a time.
 
 ## Native projects
 
@@ -119,7 +119,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Workshop Capstone · Frontier Beacon Core <br>`infinity_workshop_capstone` | 0.1.0 | Beacon Core crafted and kept | [Workshop trial](combined.md#workshop-with-outlands) |
 | Xtones Reworked <br>`xtonesreworked` | 1.1.1-1.21.1 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | YUNG's Better Desert Temples <br>`betterdeserttemples` | 0.2.4 | See individual result and limitations | [Outlands](outlands-checks.md) |
-| YUNG's Better End Island <br>`betterendisland` | 0.2.2 | Manually placed 166 platform blocks | [Workshop with fix](workshop-play.md) |
+| YUNG's Better End Island <br>`betterendisland` | 0.2.2 | Manual platform only. [No central arena detected](workshop-play.md#end-island) | [Workshop with fix](workshop-play.md) |
 | YUNG's Better Jungle Temples <br>`betterjungletemples` | 0.2.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | YUNG's Better Nether Fortresses <br>`betterfortresses` | 0.2.4 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | YUNG's Better Ocean Monuments <br>`betteroceanmonuments` | 0.2.2 | See individual result and limitations | [Outlands](outlands-checks.md) |

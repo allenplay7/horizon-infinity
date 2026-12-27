@@ -46,9 +46,23 @@ Each objective stayed locked until its last item arrived. The saved file recorde
 | EnderStorage | Eleven emeralds deposited in one default-frequency chest appeared in a second. After restarting, the guest withdrew exactly 11 from the second chest and found the first empty. | Private frequencies and concurrent access |
 | Functional Storage | An oak drawer retained seven flint through restart. A sneak-left-click returned all seven and left the drawer in place. | Network controllers and upgrades |
 | Integrated Dynamics | One coal powered a generator. It held 30,120 energy at the first check after restart and reached 32,000. | Energy transfer and automation |
-| RFTools Builder | The Builder accepted a Shape Card. It retained a 5×5×5 box after restart. | Powered construction and material handling |
-| Extreme Reactors | The energizer power port switched from state 1 to 0 and back to 1. State 1 persisted. | Assembling and operating a reactor |
+| RFTools Builder | The Builder accepted a Shape Card. It retained a 5×5×5 box after restart. | [Solo construction passed](workshop-reactor.md). Test a dedicated job. |
+| Extreme Reactors | The energizer power port switched from state 1 to 0 and back to 1. State 1 persisted. | [A basic solo reactor powered two machines](workshop-reactor.md). Test waste ejection. |
 | Mystical Agriculture | A planted Inferium seed survived restart. With accelerated random ticks it reached age 7. Breaking it returned one essence and one seed. The guest replanted the seed. | Normal growth time. Empty-hand right-click did not harvest this crop. |
-| YUNG's Better End Island | A manually placed spawn platform retained 77 obsidian, 61 End Stone Bricks, 20 walls and eight stairs. | Natural arena generation and the dragon fight |
+| YUNG's Better End Island | A manually placed spawn platform retained 77 obsidian, 61 End Stone Bricks, 20 walls and eight stairs. | [No complete arena found in the central sample](#end-island). The fight is untested. |
 
 The test world used random tick speeds of 200 and 360 during the crop check. We restored the original value of 3 before harvesting. The six quest completions and the guest's XP also survived the dedicated server restart. These tests do not establish simultaneous multiplayer behavior or an end-to-end Survival route.
+
+## End island
+
+**Expect the original End arena.** Better End Island 0.2.2 supplies structure templates. We could place its platform manually. We found no automatic placement hook in the staged data or native sources.
+
+In [two fresh Workshop worlds on seed 4242](workshop-terrain.md), we checked all 81 central End chunks per save, from chunk -4 through +4 on both axes. All 41 templates use End Stone Bricks, including 2,909 in the initial tower. The saved area contained **zero** End Stone Bricks in both worlds. This rules out an intact copy of those templates fully inside the sample. It does not test distant gateways, altered structures, other seeds or the dragon fight.
+
+[Template and world counts](../tests/workshop-end-island.json) · [Read-only checker](../integrations/materials/end_island.py)
+
+To repeat, supply the pinned mod archive and two closed saves with the central End chunks generated. A positive brick count alone cannot identify the structure that placed them.
+
+```text
+python integrations/materials/end_island.py betterendisland.hmod SOLO_WORLD SERVER_WORLD
+```

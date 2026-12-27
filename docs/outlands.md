@@ -17,7 +17,7 @@ Paired doors are off by default. An operator can use `/doubledoors on` in player
 The [pins](../pack/outlands.json) cover 11 data archives and eight WASM mods. No native compilation is required. The original registry edition includes 34 of the 41 data-only projects that passed the catalog’s first checks. The other seven have specific tradeoffs.
 
 - Crate Delight, End’s Delight, Nether’s Delight and Ocean’s Delight rely on food companions for complete recipes. Trinket Lantern needs its equipment dependencies. Use the [combined trial](combined.md) for those integrations.
-- Better End Island’s data did not produce a verified replacement on this build. Nether Star Recipe provides a route around the Wither fight, so it stays in the optional group.
+- [Better End Island](workshop-play.md#end-island) supplies templates. Two Workshop worlds showed no automatic central arena replacement. Nether Star Recipe provides a route around the Wither fight, so it stays in the optional group.
 
 ## Power a storage network
 
