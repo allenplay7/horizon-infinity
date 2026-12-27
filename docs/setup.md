@@ -137,7 +137,13 @@ python -m unittest discover -s tests -v
 
 The [release watcher](../tools/watch.py) reads the edition locks and the listed pack manifest. The [candidate checker](../tools/check-updates.py) compares each distinct pin with the latest active registry file and inspects changed archives in temporary storage. It skips blocked catalog entries unless another profile uses them.
 
-The original 20-package build gets a test rebuild for each change. When connected dependencies change together, the report keeps the single-package results and adds a `together` result for the group. For full Outlands and listed RC2, the checker matches each source pin to its edition. It checks the candidate's declared dependencies and conflicts against that edition's client and server roles separately. A client-only overlay cannot satisfy a required server dependency. Other profiles, including Workshop, get archive and manifest inspection where there is no exact role match.
+The original 20-package build gets a test rebuild for each change. When connected dependencies change together, the report keeps the single-package results and adds a `together` result for the group. For full Outlands, listed RC2 and Workshop, the checker matches each source pin to its edition. It checks the candidate's declared dependencies and conflicts against that edition's client and server roles separately. A client-only overlay cannot satisfy a required server dependency. The check also looks for installed mods that depend on the old version or declare a conflict with the proposed one. For example, a new AE2 build must still satisfy the Expedition and Core version requirements. Profiles without a matching role get archive and manifest inspection only.
+
+The [Workshop manifest list](../pack/workshop-update-roles.json) covers 86 archives and 33 compiled projects. Two server-only archives ship in the client installation for integrated play, so the separate roles have 117 and 104 active entries. Archive hashes and native source hashes are checked independently. To compare a stopped, fully repaired Workshop installation with the recorded metadata, run the following from the source checkout. The check reads the mod files without starting the game.
+
+```powershell
+python tools/workshop-update-lock.py "C:\Games\WorkshopProfile"
+```
 
 To repeat the check without downloading files, put the exact registry archives in a local folder alongside the usual cache and run this from the source checkout. Missing files appear as incomplete reviews. Use a separate output path to preserve the published report.
 

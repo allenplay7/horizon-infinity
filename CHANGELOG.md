@@ -1,6 +1,6 @@
 # Unreleased
 
-- The [update checker](docs/setup.md#daily-update-checks) now checks dependencies separately for clients and servers in full Outlands and listed RC2. Offline checks can reuse local archives.
+- The [update checker](docs/setup.md#daily-update-checks) now checks dependencies separately for clients and servers in full Outlands, RC2 and Workshop. It also checks whether installed add-ons require the old version. Offline checks can reuse local archives.
 - [Cancelled items in a paused CPU](docs/workshop-terminal.md#when-cancelled-items-stay-in-the-cpu) can be recovered manually on Workshop. The optional [full Outlands controls](docs/outlands-terminal.md#try-job-specific-controls) address the old paused return state in `+infinity.7`.
 
 - The [Expedition log](docs/quests.html) shows how to collect dragon's breath and [crawl through an End gateway](docs/outlands-multiplayer.md#using-an-end-gateway). In paired tests a pearl could teleport its owner long after the throw.

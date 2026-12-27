@@ -9,7 +9,7 @@
       "content",
       "workshop-outlands"
     ],
-    "result": "Candidate dependencies and conflicts checked for Full Outlands client, Full Outlands server. Both Outlands and Workshop compression ZIPs reproduced.",
+    "result": "Candidate dependencies and conflicts checked for Full Outlands client, Full Outlands server, Workshop client, Workshop server. Both Outlands and Workshop compression ZIPs reproduced.",
     "sha256": "bb83719b3042bf5857f1305584a86d9e85b3fb3fd7394df30dadd41946cd4382",
     "status": "Outlands server test passed. Outlands migration passed. Workshop recipe test passed",
     "version": "0.1.1",
@@ -124,7 +124,7 @@
       "expanded",
       "workshop-outlands"
     ],
-    "result": "20 verified packages, 2566 resource IDs, 914 recipe signatures 5c73cae8d30888e7858f27f5ebf1fd80170cb2467911e914893a24ead5460bed",
+    "result": "20 verified packages, 2566 resource IDs, 914 recipe signatures 5c73cae8d30888e7858f27f5ebf1fd80170cb2467911e914893a24ead5460bed Candidate dependencies and conflicts checked for Workshop client, Workshop server.",
     "sha256": "2c70afe7ffbf71e9b2c79a86a04cc667d68af717f4f24d44a656d04740f49239",
     "status": "Requires gameplay review",
     "version": "1.1.0"

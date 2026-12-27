@@ -1,0 +1,588 @@
+{
+  "runtime_sha256": "68c4d71bb3ace2f62e047cbca71a92f87eadbc4da7d0de0acaee0a72891434f5",
+  "packages": {
+    "additional_lights": {
+      "version": "3.1.5",
+      "side": "both"
+    },
+    "ae2_horizon": {
+      "version": "0.8.7-preview.12.1+infinity.4",
+      "side": "both"
+    },
+    "appleskin_plus": {
+      "version": "2.0.1",
+      "side": "client"
+    },
+    "autopickup": {
+      "version": "1.4.21",
+      "side": "server"
+    },
+    "betterdeserttemples": {
+      "version": "0.2.4",
+      "side": "both"
+    },
+    "betterendisland": {
+      "version": "0.2.2",
+      "side": "both"
+    },
+    "betterfortresses": {
+      "version": "0.2.4",
+      "side": "both"
+    },
+    "betterjungletemples": {
+      "version": "0.2.0",
+      "side": "both"
+    },
+    "betteroceanmonuments": {
+      "version": "0.2.2",
+      "side": "both"
+    },
+    "betterpingdisplay": {
+      "version": "1.0.2",
+      "side": "client"
+    },
+    "betterstrongholds": {
+      "version": "0.2.6",
+      "side": "both"
+    },
+    "betterwitchhuts": {
+      "version": "0.2.0",
+      "side": "both"
+    },
+    "bigreactors": {
+      "version": "0.2.38",
+      "side": "both"
+    },
+    "blockmeter": {
+      "version": "0.1.0",
+      "side": "client"
+    },
+    "boatiview": {
+      "version": "1.0.3",
+      "side": "client"
+    },
+    "carryon": {
+      "version": "0.3.2",
+      "side": "both"
+    },
+    "chunkmap": {
+      "version": "0.3.0+infinity.1",
+      "side": "both"
+    },
+    "clickthrough": {
+      "version": "0.3.1",
+      "side": "both"
+    },
+    "clumps": {
+      "version": "26.3.2",
+      "side": "both"
+    },
+    "compact_blocks": {
+      "version": "0.1.0",
+      "side": "both"
+    },
+    "computercraft": {
+      "version": "0.2.88",
+      "side": "both"
+    },
+    "craftingpad": {
+      "version": "0.4.1",
+      "side": "both"
+    },
+    "cratedelight": {
+      "version": "26.7.1-horizon.3",
+      "side": "both",
+      "dependencies": {
+        "expandeddelight": {
+          "version": "^0.6",
+          "optional": true
+        },
+        "farmersdelight": {
+          "version": "^0.5",
+          "optional": true
+        }
+      }
+    },
+    "crystalix": {
+      "version": "0.2.3",
+      "side": "both"
+    },
+    "day_counter": {
+      "version": "1.0.0",
+      "side": "both"
+    },
+    "dimstorage": {
+      "version": "0.2.37",
+      "side": "both"
+    },
+    "durabilityviewer": {
+      "version": "1.13.1+infinity.1",
+      "side": "client"
+    },
+    "easymagic": {
+      "version": "0.4.3",
+      "side": "both"
+    },
+    "elevatorid": {
+      "version": "0.2.19",
+      "side": "both"
+    },
+    "ench_desc": {
+      "version": "1.0.5",
+      "side": "client"
+    },
+    "enderstorage": {
+      "version": "0.2.26",
+      "side": "both"
+    },
+    "ends_delight": {
+      "version": "2.5-horizon.5",
+      "side": "both",
+      "dependencies": {
+        "farmersdelight": "^0.5"
+      }
+    },
+    "expandeddelight": {
+      "version": "0.6.2",
+      "side": "both",
+      "dependencies": {
+        "farmersdelight": "^0.5"
+      }
+    },
+    "factory_blocks": {
+      "version": "1.4.2",
+      "side": "both"
+    },
+    "farmersdelight": {
+      "version": "0.5.6",
+      "side": "both"
+    },
+    "flesh_to_leather": {
+      "version": "1.0.0",
+      "side": "both"
+    },
+    "fps_overlay": {
+      "version": "3.0.4",
+      "side": "client"
+    },
+    "functionalstorage": {
+      "version": "0.2.31",
+      "side": "both"
+    },
+    "gateways": {
+      "version": "0.2.37",
+      "side": "both"
+    },
+    "gearbox_veinminer": {
+      "version": "0.1.3",
+      "side": "both"
+    },
+    "gearbox_waila": {
+      "version": "0.1.2+infinity.1",
+      "side": "both"
+    },
+    "grindenchantments": {
+      "version": "0.4.2",
+      "side": "both"
+    },
+    "infinity_core": {
+      "version": "0.1.0",
+      "side": "both",
+      "dependencies": {
+        "ae2_horizon": "=0.8.7-preview.12.1",
+        "infinity_nexus_core": "^1"
+      }
+    },
+    "infinity_expedition": {
+      "version": "0.1.0",
+      "side": "both",
+      "dependencies": {
+        "ae2_horizon": "=0.8.7-preview.12.1"
+      }
+    },
+    "infinity_expedition_core": {
+      "version": "0.1.0",
+      "side": "both",
+      "dependencies": {
+        "infinity_core": "=0.1.0",
+        "infinity_expedition": "=0.1.0"
+      }
+    },
+    "infinity_expedition_frontier": {
+      "version": "0.1.1",
+      "side": "both",
+      "dependencies": {
+        "infinity_expedition": "=0.1.0",
+        "ironfurnaces_foundry": "=0.3.5-dev.17",
+        "lootr": "=0.4.7+hz.0342a42"
+      }
+    },
+    "infinity_expedition_harvest": {
+      "version": "0.1.0",
+      "side": "both",
+      "dependencies": {
+        "craftingpad": "=0.4.1",
+        "dimstorage": "=0.2.37",
+        "enderstorage": "=0.2.26",
+        "farmersdelight": "=0.5.6",
+        "functionalstorage": "=0.2.31",
+        "infinity_expedition": "=0.1.0",
+        "storagedelight": "=0.2.7"
+      }
+    },
+    "infinity_expedition_mechanical": {
+      "version": "0.1.0",
+      "side": "both",
+      "dependencies": {
+        "infinity_expedition": "=0.1.0",
+        "mekanism": "=0.4.0+hz.0342a42"
+      }
+    },
+    "infinity_local_world_registrations": {
+      "version": "0.1.0",
+      "side": "both"
+    },
+    "infinity_materials": {
+      "version": "0.1.1-atm8.8",
+      "side": "both",
+      "dependencies": {
+        "mekanism": "=0.4.0+hz.0342a42"
+      },
+      "incompatible": {
+        "mekanism_horizon": "*"
+      }
+    },
+    "infinity_nexus_core": {
+      "version": "1.0.1+infinity.1",
+      "side": "both"
+    },
+    "infinity_nexus_miner": {
+      "version": "1.0.2+infinity.1",
+      "side": "both",
+      "dependencies": {
+        "infinity_nexus_core": "^1"
+      }
+    },
+    "infinity_occultism_dusts": {
+      "version": "0.1.0",
+      "side": "both",
+      "dependencies": {
+        "occultism_horizon": "=0.14.0-alpha.1"
+      }
+    },
+    "infinity_power": {
+      "version": "0.1.0",
+      "side": "both",
+      "dependencies": {
+        "powah": "=0.2.78"
+      }
+    },
+    "infinity_workshop": {
+      "version": "0.1.0",
+      "side": "both",
+      "dependencies": {
+        "mekanism": "=0.4.0+hz.0342a42",
+        "mekanismtools": "=0.2.9"
+      }
+    },
+    "infinity_workshop_capstone": {
+      "version": "0.1.0",
+      "side": "both",
+      "dependencies": {
+        "computercraft": "=0.2.88",
+        "elevatorid": "=0.2.19",
+        "infinity_expedition": "=0.1.0",
+        "infinity_materials": "=0.1.1-atm8.8",
+        "infinity_workshop": "=0.1.0",
+        "mekanismtools": "=0.2.9",
+        "toms_storage": "=0.4.1"
+      }
+    },
+    "integrateddynamics": {
+      "version": "0.2.49",
+      "side": "both"
+    },
+    "inventory_hud_next": {
+      "version": "1.0.0",
+      "side": "client"
+    },
+    "ironfurnaces_foundry": {
+      "version": "0.3.5-dev.17",
+      "side": "both",
+      "dependencies": {
+        "jei_hzn": {
+          "version": ">=0.10.12, <0.11",
+          "optional": true
+        }
+      },
+      "incompatible": {
+        "ironfurnaces": "*"
+      }
+    },
+    "item_scroller": {
+      "version": "0.5.1",
+      "side": "client"
+    },
+    "jei_hzn": {
+      "version": "0.10.12+foundry.17.2",
+      "side": "both"
+    },
+    "karak_house": {
+      "version": "0.2.0",
+      "side": "both"
+    },
+    "kotost_gems": {
+      "version": "0.2.0",
+      "side": "both"
+    },
+    "kotost_mage_items": {
+      "version": "0.6.2",
+      "side": "both"
+    },
+    "librarian_filter": {
+      "version": "0.1.0",
+      "side": "server"
+    },
+    "lootr": {
+      "version": "0.4.7+hz.0342a42",
+      "side": "both"
+    },
+    "mcwdoors": {
+      "version": "0.1.0",
+      "side": "both"
+    },
+    "mcwfences": {
+      "version": "1.0.1",
+      "side": "both"
+    },
+    "mcwpaths": {
+      "version": "0.1.0",
+      "side": "both"
+    },
+    "mcwtrpdoors": {
+      "version": "1.1.5",
+      "side": "both"
+    },
+    "mekanism": {
+      "version": "0.4.0+hz.0342a42",
+      "side": "both"
+    },
+    "mekanismtools": {
+      "version": "0.2.9",
+      "side": "both"
+    },
+    "mininggadgets": {
+      "version": "0.2.25",
+      "side": "both"
+    },
+    "mostructures": {
+      "version": "0.1.1",
+      "side": "both"
+    },
+    "mvs": {
+      "version": "0.1.0",
+      "side": "both"
+    },
+    "mysticalagriculture": {
+      "version": "0.2.46",
+      "side": "both"
+    },
+    "nethersdelight": {
+      "version": "4.1.1-horizon.5",
+      "side": "both",
+      "dependencies": {
+        "farmersdelight": "^0.5"
+      }
+    },
+    "netherstarrecipe": {
+      "version": "1.0.0",
+      "side": "both"
+    },
+    "nismos_better_double_doors": {
+      "version": "1.0.1",
+      "side": "both"
+    },
+    "occultism_horizon": {
+      "version": "0.14.0-alpha.1",
+      "side": "both",
+      "incompatible": {
+        "occultism": "*"
+      }
+    },
+    "oceansdelight": {
+      "version": "1.0.2-horizon.4",
+      "side": "both",
+      "dependencies": {
+        "farmersdelight": "^0.5"
+      }
+    },
+    "papillon_combat": {
+      "version": "1.0.0",
+      "side": "both"
+    },
+    "papillon_compass": {
+      "version": "1.0.0",
+      "side": "both"
+    },
+    "particlerain": {
+      "version": "0.1.0",
+      "side": "client"
+    },
+    "powah": {
+      "version": "0.2.78",
+      "side": "both"
+    },
+    "radiantgear": {
+      "version": "0.4.2",
+      "side": "both",
+      "dependencies": {
+        "trinkets": "^0.4"
+      }
+    },
+    "refined_storage_horizon": {
+      "version": "2.1.9+infinity.3",
+      "side": "both"
+    },
+    "regions_unexplored": {
+      "version": "0.5.12",
+      "side": "both"
+    },
+    "repurposed_structures": {
+      "version": "0.1.11",
+      "side": "both"
+    },
+    "rftoolsbase": {
+      "version": "0.2.34",
+      "side": "both"
+    },
+    "rftoolsbuilder": {
+      "version": "0.2.39",
+      "side": "both"
+    },
+    "right_click_crops": {
+      "version": "2.0.1",
+      "side": "both"
+    },
+    "salvage": {
+      "version": "1.2.0",
+      "side": "both"
+    },
+    "shulkerboxtooltip_hzn": {
+      "version": "1.0.3",
+      "side": "client"
+    },
+    "silentgems": {
+      "version": "5.2.0",
+      "side": "both"
+    },
+    "silk_spawners": {
+      "version": "1.3.0",
+      "side": "both"
+    },
+    "simplylight": {
+      "version": "0.2.3",
+      "side": "both"
+    },
+    "smooth_swapping": {
+      "version": "1.0.0",
+      "side": "client"
+    },
+    "snaplook": {
+      "version": "0.1.1",
+      "side": "client"
+    },
+    "storagedelight": {
+      "version": "0.2.7",
+      "side": "both"
+    },
+    "things": {
+      "version": "0.4.3",
+      "side": "both",
+      "dependencies": {
+        "trinkets": {
+          "version": "^0.4",
+          "optional": true
+        }
+      }
+    },
+    "toms_storage": {
+      "version": "0.4.1",
+      "side": "both"
+    },
+    "totemcounter": {
+      "version": "1.1.8",
+      "side": "client"
+    },
+    "trinketlantern": {
+      "version": "1.0.1-horizon.3",
+      "side": "both",
+      "dependencies": {
+        "radiantgear": {
+          "version": "^0.4",
+          "optional": true
+        },
+        "trinkets": "^0.4"
+      }
+    },
+    "trinkets": {
+      "version": "0.4.4",
+      "side": "both"
+    },
+    "underground_villages": {
+      "version": "0.1.2",
+      "side": "both"
+    },
+    "universalbonemeal": {
+      "version": "0.4.2",
+      "side": "both"
+    },
+    "useful_armory": {
+      "version": "0.1.6",
+      "side": "both"
+    },
+    "vastcompressed": {
+      "version": "0.1.1",
+      "side": "both"
+    },
+    "vastdepths": {
+      "version": "0.4.2",
+      "side": "both"
+    },
+    "vastores": {
+      "version": "0.4.1",
+      "side": "both"
+    },
+    "vaststar": {
+      "version": "0.1.1",
+      "side": "both"
+    },
+    "vastunify": {
+      "version": "0.1.0",
+      "side": "both"
+    },
+    "villages": {
+      "version": "1.0.0",
+      "side": "both"
+    },
+    "wildruins": {
+      "version": "1.0.0",
+      "side": "both"
+    },
+    "xnet": {
+      "version": "0.2.51",
+      "side": "both"
+    },
+    "xtonesreworked": {
+      "version": "1.1.1-1.21.1",
+      "side": "both"
+    },
+    "yungsbridges": {
+      "version": "0.4.2",
+      "side": "both"
+    },
+    "zoom": {
+      "version": "3.0.5",
+      "side": "client"
+    }
+  }
+}

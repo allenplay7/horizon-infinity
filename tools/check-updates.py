@@ -31,7 +31,7 @@ def registry_pins(pins, ports):
 
 def dependency_issues(package, pins):
     issues = []
-    for dependency, rule in package["dependencies"].items():
+    for dependency, rule in package.get("dependencies", {}).items():
         optional = isinstance(rule, dict) and rule.get("optional")
         requirement = rule["version"] if isinstance(rule, dict) else rule
         if dependency not in pins:
@@ -39,7 +39,7 @@ def dependency_issues(package, pins):
                 issues.append("missing " + dependency)
         elif not audit["version_matches"](requirement, pins[dependency]["version"]):
             issues.append("incompatible " + dependency)
-    for other, rule in package["incompatible"].items():
+    for other, rule in package.get("incompatible", {}).items():
         requirement = rule["version"] if isinstance(rule, dict) else rule
         if other in pins and (requirement == "*" or audit["version_matches"](requirement, pins[other]["version"])):
             issues.append("conflict " + other)
@@ -105,7 +105,44 @@ def staged_profiles(root=ROOT):
     if listed_sides.keys() != {pin["id"] for pin in manifest["mods"]}:
         raise ValueError("Listed archive and side table differ")
     listed = {pin["id"]: pin | {"side": listed_sides[pin["id"]]} for pin in manifest["mods"]}
-    return {"Full Outlands": role_pins(outlands), "Outlands RC2": role_pins(listed)}
+    helper = runpy.run_path(str(root / "tools/workshop-update-lock.py"))
+    artifacts = helper["runtime"]()
+    workshop = helper["verify"](read("pack/workshop-update-roles.json"), artifacts)
+    _, native = helper["tool"]("check-trial")["native_pins"](foundry_jei=True)
+    if native.keys() != artifacts["native"].keys():
+        raise ValueError("Incomplete Workshop native source pins")
+    for key, runtime in workshop.items():
+        # Native build receipts hash source trees. Match the registry archive
+        # using its own identity, never the compiled project's source digest.
+        if key in native:
+            upstream = native[key]
+            runtime["source_pin"] = upstream["version"], upstream["sha256"]
+        elif key == "ae2_horizon":
+            stock = outlands[key]
+            runtime["source_pin"] = stock["version"], stock["sha256"]
+        elif key == "vaststar":
+            runtime["source_pin"] = runtime["version"], read("pack/workshop-outlands.json")["client"][key]
+        elif key in outlands and runtime["sha256"] == outlands[key].get("sha256"):
+            if "source_pin" in outlands[key]:
+                runtime["source_pin"] = outlands[key]["source_pin"]
+    # A manifest belongs to the exact runtime archive. Reuse it in other
+    # editions only when the installed bytes match.
+    for edition in (outlands, listed):
+        for key, pin in edition.items():
+            reviewed = workshop.get(key)
+            if reviewed and reviewed["sha256"] == pin.get("sha256"):
+                if any(reviewed[field] != pin[field] for field in ("side", "version")):
+                    raise ValueError(f"Conflicting metadata for identical archive: {key}")
+                for field in ("dependencies", "incompatible"):
+                    if field in reviewed:
+                        pin[field] = reviewed[field]
+    sides = role_pins(workshop)
+    for side, packages in sides.items():
+        for key, pin in packages.items():
+            issues = dependency_issues(pin, packages)
+            if issues:
+                raise ValueError(f"Workshop {side} {key}: {', '.join(issues)}")
+    return {"Full Outlands": role_pins(outlands), "Outlands RC2": role_pins(listed), "Workshop": sides}
 
 
 def matches(pin, old):
@@ -200,7 +237,18 @@ def check_roles(package, key, contexts, candidates, sources=None):
             name: pin for name, pin in candidates.items()
             if name in staged and (sources is None or matches(staged[name], sources[name]))
         }
-        issues = dependency_issues(package, staged | replacements)
+        proposed = staged | replacements
+        issues = dependency_issues(package, proposed)
+        # Keep existing consumers in view. A candidate can drop its own
+        # dependency checks while another installed mod still pins its API.
+        for other, installed in staged.items():
+            if other in replacements:
+                continue
+            rules = {field: {key: installed[field][key]} for field in ("dependencies", "incompatible")
+                     if key in installed.get(field, {})}
+            if not rules:
+                continue
+            issues.extend(f"{other} reports {issue}" for issue in dependency_issues(rules, proposed))
         side = staged[key]["side"]
         if package["side"] != side:
             issues.append(f"side changes from {side} to {package['side']}")
