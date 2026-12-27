@@ -1,0 +1,34 @@
+--- a/infinity_nexus_miner/data/infinity_nexus_miner/loot_table/blocks/miner.json
++++ b/infinity_nexus_miner/data/infinity_nexus_miner/loot_table/blocks/miner.json
+@@ -3,11 +3,9 @@
+   "pools": [
+     {
+       "bonus_rolls": 0.0,
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      },
+       "entries": [
+         {
+           "type": "minecraft:item",
+--- a/infinity_nexus_miner/data/infinity_nexus_miner/loot_table/blocks/compact_miner.json
++++ b/infinity_nexus_miner/data/infinity_nexus_miner/loot_table/blocks/compact_miner.json
+@@ -3,11 +3,9 @@
+   "pools": [
+     {
+       "bonus_rolls": 0.0,
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      },
+       "entries": [
+         {
+           "type": "minecraft:item",
