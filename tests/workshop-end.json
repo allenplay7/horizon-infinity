@@ -1,0 +1,590 @@
+{
+  "profile": "Workshop with Outlands on 0342a42, Windows solo",
+  "seed": 4242,
+  "assistance": [
+    "supplied gear, eyes and blocks",
+    "teleportation for travel and attack positioning",
+    "regeneration, slow falling, instant health and resistance",
+    "temporary destination force loading during the pearl diagnostic"
+  ],
+  "portal": {
+    "minimum": [
+      1448,
+      -20,
+      552
+    ],
+    "maximum": [
+      1452,
+      -20,
+      556
+    ],
+    "counts": {
+      "minecraft:chiseled_stone_bricks": 4,
+      "minecraft:end_portal": 9,
+      "minecraft:end_portal_frame": 12
+    }
+  },
+  "advancements_after_restart": [
+    "minecraft:end/kill_dragon",
+    "minecraft:end/enter_end_gateway"
+  ],
+  "sword": {
+    "attack": 12,
+    "before": 190.0,
+    "remaining_hp": [
+      190.0,
+      190.0,
+      178.0,
+      174.0,
+      174.0,
+      174.0,
+      170.0,
+      166.0,
+      166.0,
+      166.0,
+      166.0,
+      166.0,
+      166.0,
+      166.0,
+      166.0,
+      162.0,
+      158.0,
+      154.0,
+      150.0,
+      146.0,
+      142.0,
+      138.0,
+      134.0,
+      130.0,
+      126.0,
+      122.0,
+      118.0,
+      118.0,
+      118.0,
+      114.0,
+      114.0,
+      110.0,
+      110.0,
+      110.0,
+      106.0,
+      102.0,
+      102.0,
+      102.0,
+      102.0,
+      98.0,
+      94.0,
+      90.0,
+      86.0,
+      82.0,
+      78.0,
+      78.0,
+      78.0,
+      78.0,
+      74.0,
+      70.0,
+      70.0,
+      66.0,
+      66.0,
+      62.0,
+      62.0,
+      58.0,
+      54.0,
+      54.0,
+      50.0,
+      46.0,
+      46.0,
+      46.0,
+      42.0,
+      42.0,
+      42.0,
+      38.0,
+      34.0,
+      30.0,
+      26.0,
+      22.0,
+      22.0,
+      18.0,
+      14.0,
+      10.0,
+      10.0,
+      6.0,
+      2.0,
+      2.0,
+      1.0
+    ],
+    "durability_before_swing": [
+      4096,
+      4096,
+      4096,
+      4095,
+      4094,
+      4094,
+      4094,
+      4093,
+      4092,
+      4092,
+      4092,
+      4092,
+      4092,
+      4092,
+      4092,
+      4092,
+      4091,
+      4090,
+      4089,
+      4088,
+      4087,
+      4086,
+      4085,
+      4084,
+      4083,
+      4082,
+      4081,
+      4080,
+      4080,
+      4080,
+      4079,
+      4079,
+      4078,
+      4078,
+      4078,
+      4077,
+      4076,
+      4076,
+      4076,
+      4076,
+      4075,
+      4074,
+      4073,
+      4072,
+      4071,
+      4070,
+      4070,
+      4070,
+      4070,
+      4069,
+      4068,
+      4068,
+      4067,
+      4067,
+      4066,
+      4066,
+      4065,
+      4064,
+      4064,
+      4063,
+      4062,
+      4062,
+      4062,
+      4061,
+      4061,
+      4061,
+      4060,
+      4059,
+      4058,
+      4057,
+      4056,
+      4056,
+      4055,
+      4054,
+      4053,
+      4053,
+      4052,
+      4051,
+      4051
+    ]
+  },
+  "checkpoints": {
+    "arrival": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        100.5,
+        49.0,
+        0.5
+      ],
+      "mode": "survival",
+      "xp": 0,
+      "held": "mekanismtools:refined_obsidian_sword",
+      "durability": 4096,
+      "dragon_hp": 200.0,
+      "crystals": 3
+    },
+    "arena": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        0.5,
+        117.153,
+        0.5
+      ],
+      "mode": "survival",
+      "xp": 0,
+      "held": "minecraft:bow",
+      "durability": 383,
+      "dragon_hp": 200.0,
+      "crystals": 10
+    },
+    "cleared": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -33.5,
+        85.474,
+        24.5
+      ],
+      "mode": "survival",
+      "xp": 0,
+      "held": "minecraft:bow",
+      "durability": 371,
+      "dragon_hp": 190.0,
+      "crystals": 0
+    },
+    "melee": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        23.259,
+        62.666,
+        1.975
+      ],
+      "mode": "survival",
+      "xp": 0,
+      "held": "mekanismtools:refined_obsidian_sword",
+      "durability": 4094,
+      "dragon_hp": 174.0,
+      "crystals": 0
+    },
+    "half": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -13.543,
+        60.663,
+        -3.305
+      ],
+      "mode": "survival",
+      "xp": 0,
+      "held": "mekanismtools:refined_obsidian_sword",
+      "durability": 4076,
+      "dragon_hp": 102.0,
+      "crystals": 0
+    },
+    "finishing": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -54.353,
+        82.708,
+        -34.491
+      ],
+      "mode": "survival",
+      "xp": 0,
+      "held": "mekanismtools:refined_obsidian_sword",
+      "durability": 4050,
+      "dragon_hp": 1.0,
+      "crystals": 0
+    },
+    "victory": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        4.607,
+        60.056,
+        25.697
+      ],
+      "mode": "survival",
+      "xp": 0,
+      "held": "mekanismtools:refined_obsidian_sword",
+      "durability": 4050,
+      "dragon_hp": null,
+      "crystals": 0,
+      "reported_killed": false
+    },
+    "gateway": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -85.5,
+        74.0,
+        29.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": "minecraft:ender_pearl",
+      "count": 4,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "second_pearl": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -85.5,
+        74.0,
+        29.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": "minecraft:ender_pearl",
+      "count": 3,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "crawl2": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -1140.101,
+        249.0,
+        364.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": "mekanismtools:refined_obsidian_sword",
+      "durability": 4050,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "back_pearl": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -1126.5,
+        196.0,
+        359.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": "minecraft:ender_pearl",
+      "count": 2,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "back_wait": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -1126.5,
+        196.0,
+        359.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": "minecraft:ender_pearl",
+      "count": 2,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "back_crawl": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -90.7,
+        74.492,
+        28.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": "mekanismtools:refined_obsidian_sword",
+      "durability": 4050,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "loaded_pearl": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -1137.5,
+        249.0,
+        364.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": "minecraft:ender_pearl",
+      "count": 1,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "unloaded_control": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -91.5,
+        74.0,
+        35.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": "minecraft:ender_pearl",
+      "count": 3,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "unloaded_wait": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -91.5,
+        74.0,
+        35.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": "minecraft:ender_pearl",
+      "count": 3,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "resumed": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -1137.5,
+        249.0,
+        364.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": "minecraft:ender_pearl",
+      "count": 3,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "credits": {
+      "dimension": "minecraft:the_end",
+      "screen": "win",
+      "position": [
+        1.5,
+        57.0,
+        0.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": "minecraft:ender_pearl",
+      "count": 3,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "returned": {
+      "dimension": "minecraft:overworld",
+      "screen": "playing",
+      "position": [
+        7.548,
+        65.041,
+        -4.436
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": "minecraft:ender_pearl",
+      "count": 3,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "second_entry": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        100.5,
+        49.0,
+        0.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": "minecraft:ender_pearl",
+      "count": 3,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "second_out": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -1140.003,
+        249.0,
+        364.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": "mekanismtools:refined_obsidian_sword",
+      "durability": 4050,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "second_back": {
+      "dimension": "minecraft:the_end",
+      "screen": "playing",
+      "position": [
+        -90.7,
+        74.176,
+        28.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": null,
+      "dragon_hp": null,
+      "crystals": 0
+    },
+    "second_exit": {
+      "dimension": "minecraft:overworld",
+      "screen": "playing",
+      "position": [
+        -1.5,
+        220.0,
+        -1.5
+      ],
+      "mode": "survival",
+      "xp": 7200,
+      "held": null,
+      "dragon_hp": null,
+      "crystals": 0
+    }
+  },
+  "closed_save": {
+    "dragon_killed": 1,
+    "previously_killed": 1,
+    "needs_state_scanning": 0,
+    "respawn_stage": null,
+    "exit_portal_location": [
+      0,
+      57,
+      0
+    ],
+    "active_portal_blocks": 20,
+    "podium_center": "minecraft:bedrock",
+    "dragon_egg": [
+      0,
+      61,
+      0
+    ],
+    "remaining_gateway_slots": [
+      5,
+      16,
+      12,
+      4,
+      1,
+      7,
+      17,
+      2,
+      15,
+      11,
+      10,
+      18,
+      13,
+      8,
+      0,
+      6,
+      3,
+      19,
+      14
+    ],
+    "pending_gateways": [],
+    "saved_gateways": [
+      [
+        -92,
+        75,
+        29
+      ]
+    ]
+  }
+}

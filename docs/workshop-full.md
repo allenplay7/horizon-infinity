@@ -74,6 +74,8 @@ Storage Delight reported 169 catalog entries through `/storagedelight client` wh
 
 [Grow Inferium and craft seeds](workshop-field.md) with wheat and Inferium Essence. Keep the [reactor output slot](workshop-reactor.md#collect-cyanite-from-a-solid-access-port) clear to collect Cyanite.
 
+**Going to the End?** Bring trapdoors and building blocks. [See how to get back if a pearl stalls](workshop-end.md).
+
 ## Personal loot
 
 New `--outlands` stages fetch [the tested Lootr source](https://github.com/allenplay7/lootr-horizon/commit/c5036f92debfb4975c3abc904b18ec9b5633e6c5) and check the [source hashes](../pack/workshop-lootr.json) before the native build. Existing stages retain the version they were built with. The original and revised builds use the same mod version string, so the installer checks the source as well.

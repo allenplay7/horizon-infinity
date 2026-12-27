@@ -56,6 +56,8 @@ The [extra structure test](structures.md) covered solo play and one guest on a l
 
 ## Horizon and launcher
 
+- [End gateway travel](workshop-end.md) can leave the player behind after a pearl enters the gateway. A delayed pearl can still teleport you later. Crawling through with a trapdoor worked both ways in solo Workshop. [Check saved return coordinates](workshop-end.md#find-your-return-gateway) before searching below an island.
+
 - **Installation.** The native pack installer resolves packs through Horizon’s registry. The Java pack importer accepts different formats. Until listing, use the [instance installer](setup.md).
 - **Version matching.** Native packages declare a game version, Horizon source revision and mixin revision. Combining arbitrary releases can fail before play. A native mod runs with your account permissions. Review its source before granting trust.
 - **Settings.** Pack overrides allow selected game settings, resource packs and scoped mod storage. The installer seeds the existing base defaults and an AutoPickup file for Experimental 2 and 3. Existing files are preserved.

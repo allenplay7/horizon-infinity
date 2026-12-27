@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Defeated the Ender Dragon and confirmed the return trip after a restart](docs/workshop-end.md). Added a read-only gateway finder and a tested trapdoor route for stalled Ender Pearls.
+
 - [Tested Inferium growth and seed crafting](docs/workshop-field.md) alongside a [reactor with a blocked waste slot](docs/workshop-reactor.md#collect-cyanite-from-a-solid-access-port). Two Cyanite ingots, a full Powah cell and the replanted crop survived a restart.
 
 - [Install Workshop, Harvest, Automation and Outlands together](docs/setup.md#install-workshop-with-outlands) from the main Windows installer. It reuses a matching native build, prepares a separate server and checks both sides. Regular Outlands still works without native code.

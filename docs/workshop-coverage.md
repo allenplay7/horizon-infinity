@@ -10,7 +10,7 @@ The last column links to the scope of each check. **Workshop with fix** covers t
 
 ## What still needs a playthrough
 
-A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in solo play. We also tested [Cyanite output across a restart](workshop-reactor.md#collect-cyanite-from-a-solid-access-port) and [Inferium growth and seed crafting](workshop-field.md). The dragon fight still needs a playthrough. [Two simultaneous guests](workshop-pair.md) tested shared storage, personal loot and reconnects.
+A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in solo play. We also tested [Cyanite output across a restart](workshop-reactor.md#collect-cyanite-from-a-solid-access-port) and [Inferium growth and seed crafting](workshop-field.md). The [dragon fight and return trip](workshop-end.md) passed with supplied gear and travel assistance. Dragon resummoning and a multiplayer fight still need testing. [Two simultaneous guests](workshop-pair.md) tested shared storage, personal loot and reconnects.
 
 ## Native projects
 
@@ -34,7 +34,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Iron Furnaces: Foundry Edition <br>`ironfurnaces_foundry` | 0.3.5-dev.17 | Smelted ingots survived restart | [Harvest trial](harvest-results.md) |
 | Lootr for Horizon <br>`lootr` | 0.4.7+hz.0342a42 | 104 claims survived restart. [Two simultaneous players kept separate loot](workshop-pair.md#personal-lootr-chest) | [Workshop with fix](workshop-full.md#personal-loot) |
 | Mekanism for Horizon <br>`mekanism` | 0.4.0+hz.0342a42 | Cable powered ore processing | [Native trial](results.md) |
-| Mekanism: Tools <br>`mekanismtools` | 0.2.9 | Gold repair tag resolved | [Native trial](combined.md#multiplayer-gameplay-checks) |
+| Mekanism: Tools <br>`mekanismtools` | 0.2.9 | Refined Obsidian Pickaxe opened cages and the sword damaged the dragon | [Workshop solo](workshop-end.md#stronghold-and-dragon) |
 | Mining Gadgets <br>`mininggadgets` | 0.2.25 | Mining stone consumed 200 FE | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | Mystical Agriculture <br>`mysticalagriculture` | 0.2.46 | [Grew, harvested, crafted seeds and replanted Inferium](workshop-field.md) | [Workshop with fix](workshop-play.md) |
 | Occultism <br>`occultism_horizon` | 0.14.0-alpha.1 | Spirit Fire converted a diamond | [Field trial](trial-results.md) |
@@ -123,7 +123,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | YUNG's Better Jungle Temples <br>`betterjungletemples` | 0.2.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | YUNG's Better Nether Fortresses <br>`betterfortresses` | 0.2.4 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | YUNG's Better Ocean Monuments <br>`betteroceanmonuments` | 0.2.2 | See individual result and limitations | [Outlands](outlands-checks.md) |
-| YUNG's Better Strongholds <br>`betterstrongholds` | 0.2.6 | See individual result and limitations | [Outlands](outlands-checks.md) |
+| YUNG's Better Strongholds <br>`betterstrongholds` | 0.2.6 | Opened a 12-eye portal and returned after restart | [Workshop solo](workshop-end.md#stronghold-and-dragon) |
 | YUNG's Better Witch Huts <br>`betterwitchhuts` | 0.2.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 
 ## Client only

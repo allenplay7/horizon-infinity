@@ -57,7 +57,7 @@ The test world used random tick speeds of 200 and 360 during the crop check. We 
 
 **Expect the original End arena.** Better End Island 0.2.2 supplies structure templates. We could place its platform manually. We found no automatic placement hook in the staged data or native sources.
 
-In [two fresh Workshop worlds on seed 4242](workshop-terrain.md), we checked all 81 central End chunks per save, from chunk -4 through +4 on both axes. All 41 templates use End Stone Bricks, including 2,909 in the initial tower. The saved area contained **zero** End Stone Bricks in both worlds. This rules out an intact copy of those templates fully inside the sample. It does not test distant gateways, altered structures, other seeds or the dragon fight.
+In [two fresh Workshop worlds on seed 4242](workshop-terrain.md), we checked all 81 central End chunks per save, from chunk -4 through +4 on both axes. All 41 templates use End Stone Bricks, including 2,909 in the initial tower. The saved area contained **zero** End Stone Bricks in both worlds. This rules out an intact copy of those templates fully inside the sample. A [later solo run](workshop-end.md) tested the dragon fight, both gateways and a return to the Overworld. Other seeds and altered structures remain untested.
 
 [Template and world counts](../tests/workshop-end-island.json) · [Read-only checker](../integrations/materials/end_island.py)
 
