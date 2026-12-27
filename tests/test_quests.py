@@ -154,6 +154,20 @@ class QuestTests(unittest.TestCase):
         self.assertNotIn("gate", magic)
         self.assertFalse(any(key.endswith(":arcane_network") for key in quests.build_advancements(self.chapters)))
 
+    def test_guides_keep_the_same_game_rewards(self):
+        rendered = quests.render_log(self.chapters)
+        guides = {g["id"]: g for g in quests.goals(self.chapters) if g.get("steps")}
+        self.assertEqual(guides["arcane_network"]["guide"], "Ritual steps")
+        expedition = guides["end_expedition"]
+        self.assertIn("End gateway", expedition["guide"])
+        self.assertIn("trapdoor", " ".join(expedition["steps"]))
+        self.assertIn('node("summary", goal.guide)', rendered)
+        with_guides = quests.build_advancements(self.chapters)
+        for goal in guides.values():
+            goal.pop("steps")
+            goal.pop("guide")
+        self.assertEqual(quests.build_advancements(self.chapters), with_guides)
+
     def test_addons_are_reproducible(self):
         with tempfile.TemporaryDirectory() as temp:
             first = quests.build_addons(self.chapters, Path(temp) / "first")

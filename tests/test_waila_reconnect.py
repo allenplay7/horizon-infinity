@@ -1,4 +1,6 @@
 import json
+from collections import Counter
+from copy import deepcopy
 import runpy
 import tempfile
 import unittest
@@ -7,6 +9,21 @@ from pathlib import Path
 tools = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/test-waila-reconnect.py"))
 guest = tools["Guest"]("West", Path("a.sock"), Path("a.log"), "chest", "emerald")
 reply = r'waila: first reply for minecraft:chest: 1 stacks (Some("{\"id\":\"minecraft:emerald\"}")), progress 0/0'
+
+
+def inventory(stacks=None):
+    stacks = stacks or {}
+    counts = Counter()
+    for row in stacks.values():
+        counts[row["item"]] += row["count"]
+
+    def slot(index):
+        return {"slot": index, **stacks.get(index, {"item": None})}
+
+    return {"carried": None, "selected": 1, "held": deepcopy(stacks.get(0)), "counts": dict(counts),
+            "hotbar": [slot(index) for index in range(9)], "main": [slot(index) for index in range(9, 36)],
+            "armor": [slot(index) | {"part": part} for index, part in
+                      enumerate(("head", "chest", "legs", "feet"), 560)], "offhand": slot(564)}
 
 
 class ReconnectTests(unittest.TestCase):
@@ -59,22 +76,75 @@ class ReconnectTests(unittest.TestCase):
 
     def test_refuse_open_menu_occupied_cursor_or_unverified_inventory(self):
         idle = {"screen": "playing"}
-        empty = {"carried": None, "counts": {}}
+        empty = inventory()
         for state, data in [({"screen": "inventory"}, empty), ({"screen": "container"}, empty),
-                            (idle, {"carried": {"count": 1}, "counts": {}}),
-                            (idle, {"counts": {}}), (idle, {"carried": None})]:
+                            (idle, empty | {"carried": {"count": 1}}), (idle, {"counts": {}}),
+                            (idle, {"carried": None}), (None, empty)]:
             with self.subTest(state=state, data=data), self.assertRaises(ValueError):
                 tools["check_inventories"]({"status": [idle, state], "inventory": [empty, data]}.__getitem__)
 
     def test_verify_per_guest_ownership_even_if_totals_match(self):
-        players = [{"carried": None, "counts": {"minecraft:cobblestone": n}} for n in (9, 18)]
+        players = [inventory({0: {"item": "minecraft:cobblestone", "count": n}}) for n in (9, 18)]
         answers = {"status": [{"screen": "playing"}] * 2, "inventory": players}
         check = tools["check_inventories"]
         baseline = check(answers.__getitem__)
         self.assertEqual(check(answers.__getitem__, baseline), baseline)
         answers["inventory"] = players[::-1]
-        with self.assertRaisesRegex(ValueError, "counts changed"):
+        with self.assertRaisesRegex(ValueError, "slots changed"):
             check(answers.__getitem__, baseline)
+
+    def test_inventory_slots_and_nested_json_key_order_are_normalized(self):
+        potion = {"item": "minecraft:potion", "count": 1,
+                  "components": '{"minecraft:potion_contents":{"custom_color":12,"potion":"water"},"minecraft:damage":0}'}
+        original = inventory({0: potion, 560: {"item": "minecraft:iron_helmet", "count": 1}, 564: potion})
+        shuffled = deepcopy(original)
+        for key in ("hotbar", "main", "armor"):
+            shuffled[key].reverse()
+        for row in (shuffled["hotbar"][-1], shuffled["offhand"], shuffled["held"]):
+            row["components"] = '{"minecraft:damage":0,"minecraft:potion_contents":{"potion":"water","custom_color":12}}'
+        self.assertEqual(tools["inventory_snapshot"](original), tools["inventory_snapshot"](shuffled))
+
+    def test_inventory_detects_slot_swaps_component_loss_and_wear_with_equal_totals(self):
+        helmet = {"item": "minecraft:iron_helmet", "count": 1, "damage": 3, "max_damage": 165, "durability_left": 162}
+        shield = {"item": "minecraft:shield", "count": 1, "damage": 1, "max_damage": 336, "durability_left": 335}
+        tool = {"item": "minecraft:iron_pickaxe", "count": 1, "components": '{"minecraft:custom_name":"test"}'}
+        base = {0: tool, 9: {"item": "minecraft:oak_log", "count": 5}, 560: helmet, 564: shield}
+        before = inventory(base)
+        answer = {"status": [{"screen": "playing"}] * 2, "inventory": [before, inventory()]}
+        check = tools["check_inventories"]
+        baseline = check(answer.__getitem__)
+        for stacks in (base | {0: base[9], 9: tool}, base | {560: shield, 564: helmet},
+                       base | {560: helmet | {"damage": 4, "durability_left": 161}},
+                       base | {564: shield | {"damage": 2, "durability_left": 334}},
+                       base | {0: {"item": tool["item"], "count": 1}}):
+            with self.subTest(stacks=stacks), self.assertRaisesRegex(ValueError, "slots changed"):
+                changed = inventory(stacks)
+                self.assertEqual(changed["counts"], before["counts"])
+                answer["inventory"][0] = changed
+                check(answer.__getitem__, baseline)
+
+    def test_inventory_refuses_missing_duplicate_or_malformed_slot_data(self):
+        baseline = inventory({0: {"item": "minecraft:iron_pickaxe", "count": 1,
+                                  "damage": 2, "max_damage": 250, "durability_left": 248}})
+        for changes in ({"main": baseline["main"][:-1]}, {"armor": baseline["armor"][:-1]}, {"offhand": {}},
+                        {"hotbar": baseline["hotbar"][:-1] + baseline["hotbar"][-2:-1]},
+                        {"hotbar": [{"slot": False, "item": None}] + baseline["hotbar"][1:]},
+                        {"held": None}, {"counts": {}}, {"counts": {"minecraft:iron_pickaxe": True}},
+                        {"hotbar": [baseline["hotbar"][0] | {"damage": 3}] + baseline["hotbar"][1:]},
+                        {"hotbar": [baseline["hotbar"][0] | {"components": '{"private":"x",}'}] + baseline["hotbar"][1:]},
+                        {"hotbar": [baseline["hotbar"][0] | {"components": '{bad:}'}] + baseline["hotbar"][1:]}):
+            answers = {"status": [{"screen": "playing"}] * 2, "inventory": [baseline, baseline | changes]}
+            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, "complete guest inventory slots"):
+                tools["check_inventories"](answers.__getitem__)
+
+    def test_compact_snbt_components_compare_exactly_and_reject_corruption(self):
+        snapshot = tools["component_snapshot"]
+        original = r'''{"minecraft:custom_data":{marker:1b,values:[I;1,2],note:'say "hi"\x01'}}'''
+        self.assertEqual(snapshot(original), ("snbt", original))
+        self.assertNotEqual(snapshot(original), snapshot(original.replace("1b", "1s")))
+        for malformed in ("{a:[I;1,]}", "{a:[B;1]}", "{a:[1b,2s}", '{"a":1,"a":2}', "{a:[I;1],a:2b}"):
+            with self.subTest(malformed=malformed), self.assertRaises(ValueError):
+                snapshot(malformed)
 
     def test_only_new_replies_count(self):
         with tempfile.TemporaryDirectory() as d:

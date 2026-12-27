@@ -140,7 +140,7 @@ function render() {
         const steps = node("ol");
         steps.append(...goal.steps.map(step => node("li", step)));
         const guide = node("details");
-        guide.append(node("summary", "Ritual steps"), steps);
+        guide.append(node("summary", goal.guide), steps);
         row.append(guide);
       }
       if (!isActive(goal)) {

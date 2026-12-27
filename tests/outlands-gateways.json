@@ -1,0 +1,70 @@
+{
+  "edition": "Full Outlands",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "archives": {"client": 70, "server": 55, "world_zips": 10},
+  "versions": {"ae2": "0.8.7-preview.12.1+infinity.6", "jei": "0.5.0+infinity.5", "waila": "0.1.2+infinity.1"},
+  "method": {
+    "environment": "Two Survival guests on a dedicated Windows loopback server",
+    "tick_target": 20,
+    "assistance": "Teleports to test platforms, Resistance V during the initial trials, and five supplied pearls each. The second guest already had one pearl.",
+    "entry": "Players used a thrown pearl or walked through a gateway while crawling under a trapdoor.",
+    "initial_force_load": "The host force-loaded two destination chunks for the first landing, then removed both before the second throw. The first guest was still at the shared landing site.",
+    "rescue": "The thrower stayed in place until the other guest crawled through to the destination. Both crossed, with no forced chunks, in both directions."
+  },
+  "layout": {
+    "inner": [-1, 75, 96],
+    "outer": [-5, 142, 1168],
+    "outer_pearl_landing": [-4, 130, 1168],
+    "initial_force_load_block_bounds": [-16, 1152, -1, 1183],
+    "eye_heights": {"standing": 1.62, "crawling": 0.4}
+  },
+  "outbound": {
+    "phases": ["entry", "ready", "pending", "loaded", "together"],
+    "blocks_by_guest": [
+      [[100, 49, 0], [-1, 74, 92], [-1, 74, 92], [-4, 130, 1168], [-4, 130, 1168]],
+      [[100, 49, 0], [0, 74, 92], [0, 74, 92], [0, 74, 92], [-4, 130, 1168]]
+    ],
+    "pearls_by_guest": [[5, 5, 4, 4, 4], [6, 6, 6, 6, 5]],
+    "capture_ticks_after_throw": [109, 8]
+  },
+  "stall_watch_started_about_seconds_after_throw": 5,
+  "stall_watch_time_order": ["last_visible", "first_unloaded", "final_poll"],
+  "stalls": [
+    {"destination": "inner", "capture_ticks_after_throw": 109, "watch_seconds": [9.469, 10.519, 14.719], "pearl_position": [-1.5, 74.0, 91.5], "visible_polls": 10, "unloaded_polls": 5},
+    {"destination": "outer", "capture_ticks_after_throw": 110, "watch_seconds": [9.466, 10.523, 14.715], "pearl_position": [-4.5, 142.0, 1166.5], "visible_polls": 10, "unloaded_polls": 5}
+  ],
+  "crossings": {
+    "back": {
+      "blocks_by_guest": [[[-5, 141, 1164], [-2, 74, 91]], [[-5, 142, 1166], [-2, 74, 93]]],
+      "crawling_by_guest": [[false, false], [true, false]]
+    },
+    "out": {
+      "blocks_by_guest": [[[-1, 75, 94], [-5, 142, 1167]], [[-2, 74, 93], [-2, 74, 93]]],
+      "crawling_by_guest": [[true, true], [false, false]]
+    },
+    "home": {
+      "blocks_by_guest": [[[-5, 142, 1167], [-1, 75, 95]], [[-2, 74, 93], [-2, 74, 93]]],
+      "crawling_by_guest": [[true, true], [false, false]]
+    },
+    "rescue": {
+      "blocks_by_guest": [[[-1, 75, 94], [-5, 142, 1167]], [[-2, 74, 92], [-5, 142, 1166]]],
+      "crawling_by_guest": [[true, true], [false, true]]
+    }
+  },
+  "split_restart": {
+    "blocks_by_guest": [[-5, 142, 1167], [-2, 74, 93]],
+    "crawling_by_guest": [true, false],
+    "x_shift_by_guest": [0.369, 0.0],
+    "occupied_slots_by_guest": [23, 15],
+    "xp_total_and_level_by_guest": [[7267, 56], [4874, 48]]
+  },
+  "unprotected_return": {
+    "method": "Short forward taps under the trapdoor, using zero pearls.",
+    "blocks_by_guest": [
+      [[-5, 142, 1167], [-1, 75, 94], [-1, 75, 94]],
+      [[-5, 142, 1166], [-5, 142, 1166], [-1, 75, 94]]
+    ],
+    "pearls_by_guest": [3, 4],
+    "health_by_guest": [20, 20]
+  }
+}

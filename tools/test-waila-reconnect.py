@@ -1,5 +1,6 @@
 """Exercise two existing disposable loopback guests without changing the world."""
 import argparse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 import json
@@ -8,6 +9,119 @@ import re
 import subprocess
 import time
 import tomllib
+
+
+ARMOR_PARTS = dict(enumerate(("head", "chest", "legs", "feet"), 560))
+ITEM_ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+")
+SNBT_TOKENS = re.compile(r"""
+    (?P<string>"(?:[^"\\\x00-\x1f]|\\(?:["'\\/bfnrt]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}))*"
+              | '(?:[^'\\\x00-\x1f]|\\(?:["'\\/bfnrt]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}))*')
+    | \[(?P<array>[BIL]);(?P<values>[^\[\]"']*)\]
+    | (?P<key>[a-zA-Z._][a-zA-Z0-9._+-]*) (?=\s*:)
+    | (?P<number>[+-]?(?:\d+(?:\.\d*)?(?:[eE][+-]?\d+)?|Infinity|NaN)[bBsSlLfFdD]) (?=\s*[,}\]])
+""", re.VERBOSE)
+
+
+def unique_keys(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Duplicate control data key")
+    return result
+
+
+def check_snbt_token(match):
+    if match["string"] is not None:
+        # Translate the extra quote and hex escapes of the compact SNBT writer.
+        def escape(part):
+            token = part[0]
+            if token.startswith(r"\x"):
+                return r"\u00" + token[2:]
+            return {r"\'": "'", '"': r'\"'}.get(token, token)
+
+        inner = re.sub(r'\\(?:x[0-9a-fA-F]{2}|.)|"', escape, match["string"][1:-1])
+        return '"' + inner + '"'
+    if match["array"] is not None:
+        suffix = {"B": "[bB]", "I": "", "L": "[lL]"}[match["array"]]
+        integer = r"[+-]?\d+" + suffix
+        if re.fullmatch(rf"\s*(?:{integer}(?:\s*,\s*{integer})*)?\s*", match["values"]) is None:
+            raise ValueError("Malformed typed inventory component array")
+        return "[]"
+    return json.dumps(match[0])
+
+
+def component_snapshot(text):
+    if not isinstance(text, str):
+        raise ValueError("Invalid inventory components")
+    try:
+        parsed = json.loads(text, object_pairs_hook=unique_keys)
+    except json.JSONDecodeError:
+        # The CLI also emits compact SNBT. Check its structure while retaining
+        # the original text, including numeric types and array types.
+        parsed = json.loads(SNBT_TOKENS.sub(check_snbt_token, text), object_pairs_hook=unique_keys)
+        if not isinstance(parsed, dict):
+            raise ValueError("Invalid inventory component compound")
+        json.dumps(parsed, allow_nan=False)
+        return "snbt", text
+    if not isinstance(parsed, dict):
+        raise ValueError("Invalid inventory component compound")
+    return "json", json.dumps(parsed, sort_keys=True, allow_nan=False)
+
+
+def stack_snapshot(row):
+    item = row["item"]
+    if item is None:
+        if len(row) != 1:
+            raise ValueError("Empty inventory slot has stack data")
+        return None
+    if not isinstance(item, str) or not ITEM_ID.fullmatch(item):
+        raise ValueError("Invalid inventory item")
+    if (set(row) - {"item", "count", "components", "damage", "max_damage", "durability_left"}
+            or type(row.get("count")) is not int or row["count"] < 1):
+        raise ValueError("Invalid inventory stack")
+    damage = row.get("damage", 0)
+    if type(damage) is not int or damage < 0:
+        raise ValueError("Invalid inventory damage")
+    durability = None
+    if "max_damage" in row or "durability_left" in row:
+        maximum, left = row.get("max_damage"), row.get("durability_left")
+        if (type(maximum) is not int or maximum < 1 or type(left) is not int
+                or left != max(maximum - damage, 0)):
+            raise ValueError("Incomplete or inconsistent inventory durability")
+        durability = maximum
+    components = component_snapshot(row["components"]) if "components" in row else None
+    return item, row["count"], components, damage, durability
+
+
+def inventory_snapshot(inventory):
+    slots = {}
+    for name, expected in (("hotbar", range(9)), ("main", range(9, 36)),
+                           ("armor", ARMOR_PARTS), ("offhand", (564,))):
+        rows = [inventory[name]] if name == "offhand" else inventory[name]
+        if not isinstance(rows, list) or len(rows) != len(expected):
+            raise ValueError("Incomplete inventory slots")
+        for row in rows:
+            slot = row["slot"]
+            if type(slot) is not int or slot not in expected or slot in slots:
+                raise ValueError("Invalid or duplicate inventory slot")
+            armor = name == "armor"
+            if armor and row.get("part") != ARMOR_PARTS[slot]:
+                raise ValueError("Invalid inventory armor slot")
+            slots[slot] = stack_snapshot({key: val for key, val in row.items()
+                                          if key != "slot" and not (armor and key == "part")})
+    counts = Counter()
+    for stack in slots.values():
+        if stack is not None:
+            counts[stack[0]] += stack[1]
+    reported = inventory["counts"]
+    if (not isinstance(reported, dict) or any(type(count) is not int for count in reported.values())
+            or reported != dict(counts)):
+        raise ValueError("Inventory counts do not match its slots")
+    selected, held = inventory["selected"], inventory["held"]
+    held_snapshot = stack_snapshot(held) if held is not None else None
+    if (type(selected) is not int or not 1 <= selected <= 9 or (held is not None and held_snapshot is None)
+            or held_snapshot != slots[selected - 1]):
+        raise ValueError("Held stack does not match the selected slot")
+    return tuple(sorted(slots.items()))
 
 
 @dataclass(frozen=True)
@@ -36,8 +150,8 @@ def call(exe, *args):
 
 
 def control(ctl, guest, *args):
-    result = json.loads(call(ctl, "--socket", guest.socket, "--timeout", 25, *args))
-    if "error" in result or result.get("ok") is False:
+    result = json.loads(call(ctl, "--socket", guest.socket, "--timeout", 25, *args), object_pairs_hook=unique_keys)
+    if not isinstance(result, dict) or "error" in result or result.get("ok") is False:
         raise ValueError(f"Control operation failed for {guest.block}")
     return result
 
@@ -93,19 +207,20 @@ def check_inventories(together, expected=None):
     """Refuse to drop grid or cursor items and compare each guest separately."""
     snapshots = together("inventory")
     screens = together("status")
-    if len(snapshots) != 2 or len(screens) != 2 or any(
-        row.get("screen") != "playing" for row in screens
+    if not isinstance(snapshots, list) or not isinstance(screens, list) or len(snapshots) != 2 or len(screens) != 2 or any(
+        not isinstance(row, dict) or row.get("screen") != "playing" for row in screens
     ):
         raise ValueError("Close both guests' menus and check their inventories before reconnecting")
     for snapshot in snapshots:
-        if "carried" not in snapshot or snapshot["carried"] is not None:
+        if not isinstance(snapshot, dict) or "carried" not in snapshot or snapshot["carried"] is not None:
             raise ValueError("Verify both cursors are empty before reconnecting")
-        if not isinstance(snapshot.get("counts"), dict):
-            raise ValueError("Cannot verify guest item counts")
-    counts = [row["counts"] for row in snapshots]
-    if expected is not None and counts != expected:
-        raise ValueError("Guest item counts changed during reconnect testing")
-    return counts
+    try:
+        inventories = [inventory_snapshot(row) for row in snapshots]
+    except (KeyError, TypeError, AttributeError, ValueError, RecursionError):
+        raise ValueError("Cannot verify complete guest inventory slots") from None
+    if expected is not None and inventories != expected:
+        raise ValueError("Guest inventory slots changed during reconnect testing")
+    return inventories
 
 
 def run(game, server, guests, rounds, *, jei=False):

@@ -1,0 +1,55 @@
+{
+  "gamemode": "survival",
+  "player_inventory_slots": 36,
+  "catch_lanes": 3,
+  "guests": {
+    "west": {
+      "start_used_slots": 22,
+      "full_filler": {"sandstone": 896, "iron_helmet": 1, "shield": 1},
+      "xp": {"level": 56, "total": 7267}
+    },
+    "east": {
+      "start_used_slots": 15,
+      "full_filler": {"andesite": 1344, "iron_helmet": 1, "shield": 1},
+      "xp": {"level": 48, "total": 4874}
+    }
+  },
+  "closes": [
+    {
+      "free_slots": 1,
+      "cursor": {"item": "cobblestone", "count": 64, "from_slot": 6},
+      "grid": {"item": "sandstone", "count": 64, "from_slot": 23, "grid_slot": 100},
+      "operator_filled_slots": {"6": "basalt"},
+      "returned_to_inventory": {"cobblestone": 64},
+      "overflow": {"sandstone": 64}
+    },
+    {
+      "free_slots": 0,
+      "cursor": {"item": "cobblestone", "count": 64, "from_slot": 7},
+      "grid": {"item": "sandstone", "count": 64, "from_slot": 24, "grid_slot": 100},
+      "operator_filled_slots": {"7": "diorite", "24": "diorite"},
+      "returned_to_inventory": {},
+      "overflow": {"cobblestone": 64, "sandstone": 64}
+    }
+  ],
+  "catch": {
+    "first_drain": {
+      "hoppers": [{}, {}, {}],
+      "barrels": [{"sandstone": 64}, {}, {}]
+    },
+    "stopped": {
+      "hoppers": [{"sandstone": 60}, {"cobblestone": 61}, {}],
+      "barrels": [{"sandstone": 68}, {"cobblestone": 3}, {}]
+    },
+    "restarted": {
+      "hoppers": [{}, {}, {}],
+      "barrels": [{"sandstone": 128}, {"cobblestone": 64}, {}]
+    }
+  },
+  "recovery": {
+    "operator_cleared_before_retrieval": {"basalt": 64, "diorite": 128, "granite": 64},
+    "west_withdrew_from_catch": {"cobblestone": 64, "sandstone": 128},
+    "east_returned_through_barrel": {"sandstone": 64},
+    "east_restored_filler": {"andesite": 64}
+  }
+}

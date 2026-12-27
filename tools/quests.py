@@ -58,6 +58,12 @@ def load_catalog():
         if identifier in ids or not re.fullmatch(r"[a-z0-9_]+", identifier):
             raise ValueError(f"Invalid or duplicate quest ID {identifier}")
         ids.add(identifier)
+        if "steps" in goal or "guide" in goal:
+            steps = goal.get("steps")
+            if (not isinstance(goal.get("guide"), str) or not goal["guide"].strip()
+                    or not isinstance(steps, list) or not steps
+                    or not all(isinstance(step, str) and step.strip() for step in steps)):
+                raise ValueError(f"Invalid guide on {identifier}")
         profile = goal.get("pack", "base")
         if profile not in MODS and profile not in BROWSER_ONLY_PROFILES:
             raise ValueError(f"Unknown profile on {identifier}")

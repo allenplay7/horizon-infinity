@@ -1,5 +1,9 @@
 # Unreleased
 
+- The [Expedition log](docs/quests.html) shows how to collect dragon's breath and [crawl through an End gateway](docs/outlands-multiplayer.md#using-an-end-gateway). In paired tests a pearl could teleport its owner long after the throw.
+
+- The [reconnect test](docs/outlands-multiplayer.md#check-both-guests-in-one-run) now compares all 41 inventory slots per player. Two full inventories survived 16 paired rounds. [Overflow tests](docs/outlands-multiplayer.md#before-disconnecting) show where spare crafting stacks go when space runs out.
+
 - [Two guests earned Nether Samples and End Expedition](docs/outlands-multiplayer.md#taking-a-portal-with-a-friend). The host saved them in different dimensions, then together in an End city. Use the perched dragon’s breath to fill glass bottles.
 
 - [Moving an AE2 crafting CPU](docs/outlands-terminal.md#moving-a-cpu-during-a-job) in the controls trial returned the contents of paused and active orders. Another order finished after the chunk unloaded and reloaded.

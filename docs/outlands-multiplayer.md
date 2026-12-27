@@ -45,9 +45,21 @@ Both guests came back from the city and defeated the same dragon. We supplied bo
 
 - Both players saw the credits on their first exit. They gained 7,200 and 4,800 XP, including one 960 XP orb collected separately. Only the player who finished the dragon earned the dragon kill advancement.
 - After restarting, both players kept their inventory slots, tool damage and total XP. The same stronghold portal sent them to the End again. The dragon stayed gone. This time both returned directly to the Overworld.
-- Both closed saves contained 20 active exit blocks, one egg above the center and a gateway at `-1, 75, 96`. The city trip used teleports, so travel through this gateway remains untested.
+- Both closed saves contained 20 active exit blocks, one egg above the center and a gateway at `-1, 75, 96`. The city trip used teleports. We tested the [gateway separately](#using-an-end-gateway).
 
 Across the four host sessions both guests completed all eight recipe loads, each with 5,588 entries. The slowest host read took 75 ms. No mod group stopped. This test used two local clients on the same Windows computer. Authenticated play across separate computers still needs a test.
+
+### Using an End gateway
+
+**Crawl through one player at a time.** A pearl can stall if nobody is at the other end. If you already threw one, stay put and ask a teammate to crawl through. When the destination loads, the first pearl can still teleport you. Avoid throwing more.
+
+1. Bring building blocks and two wooden trapdoors. Build a guarded platform to one side of the bedrock structure. Make its floor level with the bedrock just below the gateway.
+2. Stand two blocks from the center, facing the one-block opening. Mount an open wooden trapdoor behind your head in the bottom half of the block above your feet. Close it to start crawling.
+3. Tap forward into the opening. Stop moving as you arrive and give the next player room. Save the other trapdoor for the return.
+
+[Two guests on full Outlands](../tests/outlands-gateways.json) used the link between `-1, 75, 96` and `-5, 142, 1168`. A pearl worked immediately with a teammate waiting at the exit. Three throws toward an empty destination stalled. We temporarily loaded the destination chunks for the first one. For the other two the teammate crawled through, once in each direction. Both times the waiting player arrived too.
+
+The links, both inventories and XP survived a host restart with one player at each end. The crawling player shifted about 0.37 blocks within the same block. We supplied pearls, used Resistance and positioned guests on test platforms with commands. The last two returns used short forward taps without effects. Both guests had full health. This workaround was tested on the pinned Windows nightly with the AE2 controls trial.
 
 ## Shared crafting
 
@@ -57,17 +69,29 @@ Across the four host sessions both guests completed all eight recipe loads, each
 
 **[32 paired rounds](../tests/outlands-rejoins.json) passed on Windows loopback.** Both guests used full Outlands with the optional AE2 patch. Across 64 reconnects, the chest and barrel tooltips matched, each player kept their items and each JEI index contained 5,588 recipes. Host reads took 35–45 ms. The server logged one 42-tick delay before the first player joined. Both guests were stationary for this check. It does not measure remote latency or exploration performance.
 
+A second run filled all 36 inventory and hotbar slots on both guests, then equipped each with an iron helmet and shield. In [16 more paired rounds](../tests/outlands-full-rejoins.json) on the AE2 controls trial, both players kept every stack in its slot. Their Looting III swords still showed 7 and 24 damage, and XP stayed at 7,267 and 4,874. All 32 recipe loads contained 5,588 entries. Host reads took 34 to 45 ms.
+
 Use this only on a disposable loopback host with the two named guests and their private control sockets. Have the first guest look at a chest containing one stack of emeralds, the second at a barrel containing one stack of diamonds. Stay still, close all menus and clear both cursors. Give each player a different inventory. Use separate unrotated client logs containing the initial WAILA replies. Run the following from the repository with your own test paths.
 
 ```powershell
 python tools/test-waila-reconnect.py $game $server --chest West $westSocket $westLog --barrel East $eastSocket $eastLog --rounds 20 --jei-report .\rejoins.json
 ```
 
-Both clients stay open. Each round reconnects both guests and checks both tooltips and the two inventory counts independently. The optional report requires exactly one complete WASM JEI index per guest per round in full Outlands. It writes counts and timings to a new file. Omit `--jei-report` to run just the tooltip and inventory checks on other compatible setups. A simultaneous reload interrupts the measurement.
+Both clients stay open. Each round reconnects both guests and checks both tooltips. It compares all 41 slots per guest, including armor, offhand, damage and item components. It also checks the held stack against the current selection and totals against the slot contents. The optional report requires exactly one complete WASM JEI index per guest per round in full Outlands. It writes counts and timings to a new file. Omit `--jei-report` to run just the tooltip and inventory checks on other compatible setups. A simultaneous reload interrupts the measurement.
 
 ## Before disconnecting
 
-**Close the crafting screen and check that everything returned to your inventory.** Leave room for the ingredients and any stack on the cursor. Disconnecting with the menu open can drop items at your feet. Anyone nearby can pick them up. After a connection failure, have a teammate check the floor where you left.
+**Close the crafting screen and check that everything returned to your inventory.** Put away the cursor stack and every ingredient first. If space is tight, check nearby hoppers as well as the floor. Disconnecting with the menu open can drop items at your feet. Anyone nearby can pick them up. After a connection failure, have a teammate check the floor where you left.
+
+We closed a 2x2 inventory screen with 64 cobblestone on the cursor and 64 sandstone in the grid. Server commands filled spare slots with other materials while the screen was open.
+
+| Space before closing | Result |
+| --- | --- |
+| Two empty slots | Both stacks returned. |
+| One empty slot | The cursor stack returned. The other guest [picked up all 64 sandstone](../tests/outlands-full-rejoins.json). In another trial, a hopper collected it instead. |
+| No empty slots | Hoppers collected both stacks. |
+
+With the earlier hopper collection included, the [stopped server save](../tests/outlands-overflow.json) held 121 items in hoppers and 71 in barrels. After restart the barrels held 128 sandstone and 64 cobblestone. We used a target of up to 60 ticks per second during transfers. The players recovered every item and matched their original inventories and XP after we removed the test supplies.
 
 We tested [two Survival guests](../tests/jei-pair.json) standing one block apart on a disposable full Outlands server. Guest A had nine cobblestone and guest B had 18. A barrel let us split the same 27 items again between tests.
 
@@ -78,7 +102,7 @@ We tested [two Survival guests](../tests/jei-pair.json) standing one block apart
 | Both closed filled tables, checked their inventories and then disconnected | All five paired reconnects preserved nine and 18 respectively. Closing the 2×2 grid and the other player's cursor stack also worked. |
 | The host stopped normally while one guest still had a filled table | The guest got the inputs back. The other player kept a compressed block. Unpacking it restored the original nine and 18. |
 
-Horizon nightly `0342a42` handles [guest disconnection](https://github.com/horizon-rust/horizon/blob/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/crates/horizon-client/src/game/network/lan_actions/menus.rs#L549-L591) separately from [closing a crafting table](https://github.com/horizon-rust/horizon/blob/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/crates/horizon-client/src/game/network/lan_crafting.rs#L1939-L2005). The [paired reconnect tool](../tools/test-waila-reconnect.py) now refuses open menus and occupied cursors, and checks item counts per player each round. It cannot protect a player who loses their connection.
+Horizon nightly `0342a42` handles [guest disconnection](https://github.com/horizon-rust/horizon/blob/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/crates/horizon-client/src/game/network/lan_actions/menus.rs#L549-L591) separately from [closing a crafting table](https://github.com/horizon-rust/horizon/blob/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/crates/horizon-client/src/game/network/lan_crafting.rs#L1939-L2005). The [paired reconnect tool](../tools/test-waila-reconnect.py) now refuses open menus and occupied cursors, and checks slots per player each round. It cannot protect a player who loses their connection.
 
 ## Powered storage on ten ZIPs
 

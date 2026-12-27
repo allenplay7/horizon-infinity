@@ -41,7 +41,7 @@
     ]},
     {"title":"Magic","goals":[
       {"id":"enchanting_basics","title":"Enchanter's bench","text":"Acquire an enchanting table, lapis lazuli and a book. Enchant the book and use an anvil to apply it to a suitable item.","items":["minecraft:enchanting_table","minecraft:lapis_lazuli","minecraft:book"],"xp":12},
-      {"id":"arcane_network","title":"Arcane network","text":"Summon a Foliot Janitor in the Occultism native trial and have it deliver an item to your chest.","pack":"occultism","steps":[
+      {"id":"arcane_network","title":"Arcane network","text":"Summon a Foliot Janitor in the Occultism native trial and have it deliver an item to your chest.","pack":"occultism","guide":"Ritual steps","steps":[
         "Craft a Dictionary of Spirits from a book and Datura Seeds. Use Spirit Fire to purify Impure White Chalk.",
         "Follow the Dictionary's Foliot summoning pattern with White Chalk and the Golden Sacrificial Bowl. Craft a Book of Binding: Foliot and combine it with the Dictionary to bind it.",
         "Offer a Chalk Brush, chest, dispenser and hopper in separate Sacrificial Bowls near the circle. Activate the Golden Sacrificial Bowl with the bound Foliot book.",
@@ -56,7 +56,14 @@
       {"id":"lootr_claim_25","title":"Twenty-five personal claims","text":"Reach twenty-five personal Lootr claims.","pack":"frontier","lootr_claims":25},
       {"id":"lootr_claim_50","title":"Fifty personal claims","text":"Reach fifty personal Lootr claims.","pack":"frontier","lootr_claims":50},
       {"id":"lootr_claim_100","title":"One hundred personal claims","text":"Reach one hundred personal Lootr claims.","pack":"frontier","lootr_claims":100},
-      {"id":"end_expedition","title":"End expedition","text":"Collect dragon's breath during the fight and bring a shulker shell back from an End city.","items":["minecraft:dragon_breath","minecraft:shulker_shell"],"xp":25},
+      {"id":"end_expedition","title":"End expedition","text":"Collect dragon's breath during the fight and bring a shulker shell back from an End city.","items":["minecraft:dragon_breath","minecraft:shulker_shell"],"xp":25,"guide":"Collecting breath and using the End gateway","steps":[
+        "Bring glass bottles, building blocks and two wooden trapdoors. Keep a bottle of dragon's breath until you have a shell.",
+        "Use a bottle on the breath cloud while the dragon is perched. A cloud left by a fireball did not fill our bottles.",
+        "After the fight, build a platform with guardrails beside the small bedrock gateway. Leave a one-block passage into its center.",
+        "Stand two blocks from the center, level with the opening. Close a wooden trapdoor at head height to start crawling. Move into the opening in short steps and let each player cross separately.",
+        "On full Outlands multiplayer, a pearl can stall until someone loads the other side. If that happens, stay put and have a friend crawl through. The old pearl may teleport you then.",
+        "Collect a shulker shell in an End city. Use the second trapdoor for the trip back."
+      ]},
       {"id":"dark_archive","title":"Dark archive","text":"Recover echo shards from an Ancient City. Save four for the Infinity Core.","items":["minecraft:echo_shard"],"xp":15}
     ]},
     {"title":"Nuclear technology","goals":[

@@ -1,0 +1,54 @@
+{
+  "edition": "Full Outlands",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "archives": {"client": 70, "server": 55, "world_zips": 10},
+  "versions": {"ae2": "0.8.7-preview.12.1+infinity.6", "jei": "0.5.0+infinity.5", "waila": "0.1.2+infinity.1"},
+  "environment": "Two Survival guests on a dedicated Windows loopback server",
+  "reconnects": {
+    "paired_rounds": [4, 12],
+    "guest_checks": 32,
+    "fresh_waila_replies": 32,
+    "unchanged_inventory_checks": 32,
+    "jei_index": {"recipes": 5588, "bytes": 8695998},
+    "method": "Both closed their menus, disconnected, and rejoined after the server was empty. Each round required fresh WAILA replies, complete JEI indexes and matching inventory slots before the report recorded it.",
+    "timings_by_target": {
+      "chest": {
+        "host_ms": [42, 37, 37, 36, 37, 36, 40, 37, 45, 37, 41, 45, 34, 39, 41, 38],
+        "snapshot_ms": [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1],
+        "slices": [23, 23, 23, 22, 23, 23, 23, 23, 23, 23, 22, 22, 23, 23, 22, 23],
+        "longest_ms": [4, 4, 4, 3, 4, 4, 4, 4, 4, 4, 4, 3, 4, 4, 3, 4]
+      },
+      "barrel": {
+        "host_ms": [38, 39, 38, 37, 36, 37, 36, 38, 41, 40, 37, 42, 36, 39, 44, 34],
+        "snapshot_ms": [1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0],
+        "slices": [22, 23, 22, 22, 23, 22, 23, 23, 22, 23, 22, 22, 22, 22, 22, 22],
+        "longest_ms": [3, 4, 3, 3, 4, 4, 4, 4, 3, 4, 3, 4, 3, 4, 3, 3]
+      }
+    }
+  },
+  "inventory": {
+    "main_and_hotbar_slots": 36,
+    "supplied_equipment": {"560": "minecraft:iron_helmet", "564": "minecraft:shield"},
+    "looting_level": 3,
+    "guests": [
+      {"target": "chest", "supplied_fill": ["minecraft:sandstone", 896], "items": [720, 722, 1618, 1618], "sword_damage": 7, "xp": [7267, 56]},
+      {"target": "barrel", "supplied_fill": ["minecraft:andesite", 1344], "items": [84, 86, 1430, 1430], "sword_damage": 24, "xp": [4874, 48]}
+    ],
+    "item_checkpoints": ["carry-start", "gear", "full", "stressdone"]
+  },
+  "menu_close": {
+    "method": "The chest guest put sandstone in the 2×2 grid, accepted a granite grant, and closed the inventory holding cobblestone. The barrel guest picked up the overflow after the host cleared a supplied andesite stack. The control used the same grid and cursor stacks with two empty slots.",
+    "granite_grant": {"slot": 22, "stack": ["minecraft:granite", 64]},
+    "grid": {"slot": 100, "stack": ["minecraft:sandstone", 64]},
+    "cursor": {"source_slot": 6, "stack": ["minecraft:cobblestone", 64]},
+    "one_free": {
+      "free_slots_before_close": [6],
+      "dropped": ["minecraft:sandstone", 64],
+      "recipient_slot": 15,
+      "cleared_from_recipient": ["minecraft:andesite", 64]
+    },
+    "two_free": {"free_slots_before_close": [6, 23], "dropped_items": 0},
+    "first_guest_held_items_each_close": 1618,
+    "combined_held_items_after_transfer": 3048
+  }
+}
