@@ -1,5 +1,7 @@
 # Unreleased
 
+- The optional [full Outlands AE2 trial](docs/outlands-terminal.md#try-job-specific-controls) ties controls to the displayed job. Solo recovery finished with 64 planks. Two guests tested cancellation, replacement orders and 12 recipe transfers through nine reconnects.
+
 - [Filtered ME cells](docs/outlands-terminal.md#when-a-filter-blocks-the-return) held up both cancelled inputs and finished outputs. The two-guest test recovered all items after two restarts.
 
 - The [Outlands multiplayer checker](docs/outlands-multiplayer.md#check-the-host-and-clients-before-joining) catches mismatched builds even when their filenames match. A [Survival test with commands](docs/outlands.md#finding-the-rare-ingredients) made a second Core from Ancient City shards and a Wither drop.

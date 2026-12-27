@@ -27,6 +27,31 @@ Both sides should report **AE2 +infinity.4 verified**. [Compare all shared packa
 
 To undo an existing-profile upgrade, stop everyone again and repeat the repair command with `--restore` in place of `--apply`. Restore your pre-upgrade world backup separately. The tool restores AE2 only. Fresh installs made with the switch have no previous archive to restore.
 
+## Try job-specific controls
+
+**Full Outlands only.** This optional trial makes Pause, Resume and Cancel apply to the job shown in the CPU window. It also refreshes crafting recipes after a server data reload. All clients and the host need the same build. Keep the existing Workshop and registry setups separate.
+
+Back up your world and profiles, then stop every process using them. Use copies for the trial. Start from registry AE2 in a full Outlands installation or from the +infinity.4 patch above. Use the following commands from the source folder with your own paths. For solo play, omit `--server .\Server` and the pair check.
+
+```powershell
+python tools/outlands-ae2.py --controls --client "C:\Games\Outlands" --server .\Server
+python tools/check-outlands.py "C:\Games\Outlands" --ae2-controls --files-only
+python tools/check-outlands-pair.py --server .\Server --client "C:\Games\Outlands" --defaults
+```
+
+Look for **AE2 +infinity.6 verified** and a matching pair. Repeat `--client` for more local profiles. On separate machines, update and check each one. Add `--server` to the single-profile check for a server. The older `--ae2-terminal` check accepts either patched version.
+
+To leave the trial, stop everyone and run the first command with `--undo-controls` in place of `--controls`. It restores each profile’s own previous archive from `.infinity-ae2-before-controls.hmod`. The earlier stock backup stays separate. Check the versions again before playing, since the original profiles may have used different builds. Restore the world from your own backup if needed.
+
+### What the trial checked
+
+- **Solo recovery.** A copy of the interrupted order started with 11 logs and 20 planks. We saved it paused with six logs and 40 planks. Resume after reload finished with 64 stored planks and the original two in the player’s inventory.
+- **Two players on one CPU.** Both guests pressed Resume, then Pause. The restarted host kept 12 planks and 13 logs in the paused 64-plank order. Both players pressed Cancel. Those 25 items returned once. One player left the CPU open while the other requested 52 planks. Fresh Pause and Resume clicks controlled that replacement order. The CPU finished idle with 52 planks in storage.
+- **Recipe changes with the terminal open.** All 12 crafting table transfers worked on the first attempt across nine guest reconnects. A temporary test recipe changed the four-plank square to a five-plank X. After we removed it, the square returned. Clearing the grid restored 96 stored planks every time. Enabling and disabling the test pack put the host 6.1 and 5.3 seconds behind.
+- **Limits.** We tested delayed clicks against a replacement job in Rust. In game the guests sent fresh clicks. The multiplayer run used Windows loopback, one 4k CPU and supplied materials. Keep one person in charge of each order. Wait for Ready and verify the returned stock before ordering again.
+
+[Solo check](../tests/test_outlands_solo_controls.py) · [Multiplayer measurements](../tests/outlands-controls.json) · [Source and build notes](../integrations/terminal/README.md#full-outlands-controls-trial)
+
 ## Request a stack of planks
 
 1. Connect an ME Drive with an item cell, an ME Crafting Terminal, a Pattern Encoding Terminal, a Pattern Provider and a 4k Crafting Storage block to the powered network. Put the Molecular Assembler beside the provider.
@@ -54,7 +79,7 @@ Two allowlisted Survival guests on one Windows machine shared a full Outlands se
 - One player requested 256 planks. The other paused at 24. Both saw 24 of 256 before and after a server restart. The first player resumed the job, then the server ran at 60 ticks per second until completion and returned to 20. Both terminals and the stopped save showed 256 planks. The original 60 planks stayed with the first player.
 - For a second order, one player paused at four of 128 planks. The other took both cells out of the drive. **Cancel left the CPU busy** with 31 logs and four planks. The stopped save showed zero remaining work. After restart, putting the 1k cell back released the CPU automatically. All 31 logs and four planks returned to storage. The player’s 316 earlier planks stayed separate.
 
-If a cancelled order still shows items in the CPU, keep the network powered and make sure a writable cell has room for every item type. Wait for the items to return before placing a new order. The [saved counts](../tests/outlands-cpu.json) cover an empty drive and a cell at its item type limit. A separate test checked byte capacity below. Filtered cells still need testing.
+If a cancelled order still shows items in the CPU, keep the network powered and make sure a writable cell has room for every item type. Wait for the items to return before placing a new order. The [saved counts](../tests/outlands-cpu.json) cover an empty drive and a cell at its item type limit. We also tested [byte capacity](#when-the-cell-runs-out-of-bytes) and [filters](#when-a-filter-blocks-the-return) separately.
 
 ### When only one item type fits
 

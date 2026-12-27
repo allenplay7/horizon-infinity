@@ -1,4 +1,5 @@
 import gzip
+from hashlib import sha256
 import json
 from pathlib import Path
 import runpy
@@ -21,6 +22,20 @@ class OutlandsSmokeTests(unittest.TestCase):
     def test_recorded_terminal_install_and_reopen(self):
         report = json.loads((TOOLS.parent / "tests/outlands-ae2-smoke.json").read_bytes())
         self.assertTrue(report["ae2_terminal"])
+        self.check_recorded_runs(report)
+
+    def test_recorded_controls_upgrade_and_undo(self):
+        report = json.loads((TOOLS.parent / "tests/outlands-controls-smoke.json").read_bytes())
+        self.assertTrue(report["ae2_controls"])
+        self.check_recorded_runs(report)
+        for name, path in [("ae2", "outlands-controls"), ("jei", "jei-batches"),
+                           ("ae2_controls_undo", "workshop-terminal")]:
+            pin = json.loads((TOOLS.parent / f"pack/{path}.json").read_bytes())
+            if name == "ae2_controls_undo":
+                pin = pin["ae2"]
+            self.assertEqual(report[name], {key: pin[key] for key in ("version", "sha256")})
+
+    def check_recorded_runs(self, report):
         self.assertEqual(report["file_errors"], 0)
         self.assertEqual(report["build"], TOOL["BUILD"])
         self.assertEqual(report["world"], TOOL["WORLD"])
@@ -52,10 +67,22 @@ class OutlandsSmokeTests(unittest.TestCase):
         self.valid_save = True
         self.stage_names = []
         self.logs = None
+        self.ae2_filename = "ae2_horizon-0.8.7-preview.12.1.hmod"
+        self.terminal = {"file": self.ae2_filename, "version": "0.8.7-preview.12.1+infinity.4",
+                         "sha256": sha256(b"terminal edition").hexdigest()}
+        self.controls = {"file": self.ae2_filename, "version": "0.8.7-preview.12.1+infinity.6",
+                         "sha256": sha256(b"controls edition").hexdigest()}
+        self.jei = {"file": "jei_horizon-0.5.0+infinity.5.hmod", "version": "0.5.0+infinity.5",
+                    "sha256": sha256(b"current viewer").hexdigest()}
+        self.stock = {"version": "0.8.7-preview.12.1"}
+        pins = {"pack/workshop-terminal.json": {"ae2": self.terminal}, "pack/outlands-controls.json": self.controls,
+                "pack/jei-batches.json": self.jei, "pack/pack.lock.json": {"ae2_horizon": self.stock}}
+        self.repair = Mock(side_effect=self.repair_fixture)
         workers = {
             "outlands-viewer.py": runpy.run_path(str(TOOLS / "outlands-viewer.py")),
-            "check-outlands.py": {"check": self.check},
+            "check-outlands.py": {"check": self.check, "read": pins.__getitem__},
             "check-session.py": runpy.run_path(str(TOOLS / "check-session.py")),
+            "outlands-ae2.py": {"repair": self.repair},
         }
         patcher = patch.dict(TOOL["smoke"].__globals__, {
             "install_profile": self.install,
@@ -64,6 +91,22 @@ class OutlandsSmokeTests(unittest.TestCase):
         })
         patcher.start()
         self.addCleanup(patcher.stop)
+
+    def install_terminal_fixture(self, home, *, ae2_terminal):
+        self.assertTrue(ae2_terminal)
+        mods = home / "horizon-mods"
+        mods.mkdir(parents=True)
+        (mods / self.ae2_filename).write_bytes(b"terminal edition")
+        (mods / self.jei["file"]).write_bytes(b"current viewer")
+
+    def repair_fixture(self, homes, _cache, stock, *, controls, restore=False):
+        self.assertTrue(controls)
+        self.assertEqual(stock, self.stock)
+        home, = homes
+        active = home / "horizon-mods" / self.ae2_filename
+        self.assertEqual(active.read_bytes(), b"controls edition" if restore else b"terminal edition")
+        active.write_bytes(b"terminal edition" if restore else b"controls edition")
+        return 1
 
     def fake_client(self, command, cwd, stdout, **_kwargs):
         stage = command[command.index("--smoke-report") + 1]
@@ -113,7 +156,7 @@ class OutlandsSmokeTests(unittest.TestCase):
             self.assertEqual(run["map_journal_left"], 0)
 
     def test_ae2_terminal_staging_checks_both_runs_and_records_the_variant(self):
-        self.install.side_effect = lambda home, *, ae2_terminal: home.mkdir()
+        self.install.side_effect = self.install_terminal_fixture
         self.assertEqual(TOOL["smoke"](self.game, self.output, self.root, ae2_terminal=True), 0)
         home = self.install.call_args.args[0]
         self.install.assert_called_once_with(home, ae2_terminal=True)
@@ -123,6 +166,82 @@ class OutlandsSmokeTests(unittest.TestCase):
                             for call in self.check.call_args_list))
         report = json.loads((self.output / "results.json").read_bytes())
         self.assertIs(report["ae2_terminal"], True)
+        self.assertEqual(report["ae2"], {key: self.terminal[key] for key in ("version", "sha256")})
+        self.repair.assert_not_called()
+
+    def test_controls_stage_exact_editions_and_undo_on_the_same_profile(self):
+        self.install.side_effect = self.install_terminal_fixture
+
+        def launch(command, cwd, stdout, **kwargs):
+            self.assertEqual((cwd / "horizon-mods" / self.ae2_filename).read_bytes(), b"controls edition")
+            self.assertEqual((cwd / "horizon-mods" / self.jei["file"]).read_bytes(), b"current viewer")
+            return self.fake_client(command, cwd, stdout, **kwargs)
+
+        self.client.side_effect = launch
+        with patch.dict("os.environ", INFINITY_CACHE=str(self.root / "cache")):
+            self.assertEqual(TOOL["smoke"](self.game, self.output, self.root, ae2_controls=True), 0)
+        home = self.install.call_args.args[0]
+        self.install.assert_called_once_with(home, ae2_terminal=True)
+        self.assertEqual(self.stage_names, ["fresh.json", "reopen.json"])
+        self.assertEqual(self.repair.call_count, 2)
+        for call in self.repair.call_args_list:
+            self.assertEqual(call.args, ([home], self.root / "cache", self.stock))
+            self.assertTrue(call.kwargs["controls"])
+        self.assertFalse(self.repair.call_args_list[0].kwargs.get("restore", False))
+        self.assertTrue(self.repair.call_args_list[1].kwargs["restore"])
+        self.assertFalse(home.exists())
+        for call in self.check.call_args_list:
+            self.assertEqual(call.args, (home,))
+            self.assertEqual(call.kwargs, {"require_defaults": True, "hud": True, "ae2_controls": True})
+        report = json.loads((self.output / "results.json").read_bytes())
+        self.assertIs(report["ae2_controls"], True)
+        for key, pin in (("ae2", self.controls), ("jei", self.jei), ("ae2_controls_undo", self.terminal)):
+            self.assertEqual(report[key], {field: pin[field] for field in ("version", "sha256")})
+
+    def test_terminal_mode_rejects_the_same_filename_controls_build(self):
+        def install(home, *, ae2_terminal):
+            self.install_terminal_fixture(home, ae2_terminal=ae2_terminal)
+            (home / "horizon-mods" / self.ae2_filename).write_bytes(b"controls edition")
+
+        self.install.side_effect = install
+        with self.assertRaisesRegex(ValueError, r"AE2 .*\+infinity\.4"):
+            TOOL["smoke"](self.game, self.output, self.root, ae2_terminal=True)
+        self.client.assert_not_called()
+        self.repair.assert_not_called()
+
+    def test_controls_rejects_changed_viewer_before_reopen_and_undoes_trial(self):
+        self.install.side_effect = self.install_terminal_fixture
+
+        def launch(command, cwd, stdout, **kwargs):
+            result = self.fake_client(command, cwd, stdout, **kwargs)
+            (cwd / "horizon-mods" / self.jei["file"]).write_bytes(b"unexpected viewer bytes")
+            return result
+
+        self.client.side_effect = launch
+        with self.assertRaisesRegex(ValueError, r"JEI 0\.5\.0\+infinity\.5"):
+            TOOL["smoke"](self.game, self.output, self.root, ae2_controls=True)
+        self.assertEqual(self.stage_names, ["fresh.json"])
+        self.assertTrue(self.repair.call_args.kwargs["restore"])
+
+    def test_controls_rejects_an_undo_that_leaves_the_trial_installed(self):
+        self.install.side_effect = self.install_terminal_fixture
+
+        def repair(homes, cache, stock, *, controls, restore=False):
+            if restore:
+                return 1
+            return self.repair_fixture(homes, cache, stock, controls=controls)
+
+        self.repair.side_effect = repair
+        with self.assertRaisesRegex(ValueError, r"AE2 .*\+infinity\.4"):
+            TOOL["smoke"](self.game, self.output, self.root, ae2_controls=True)
+        self.assertEqual(self.stage_names, ["fresh.json", "reopen.json"])
+        self.assertFalse((self.output / "results.json").exists())
+
+    def test_controls_refuses_native_viewer_before_staging(self):
+        with self.assertRaisesRegex(ValueError, "WASM viewer trial"):
+            TOOL["smoke"](self.game, self.output, self.root, native_tag="native-example", trust=True, ae2_controls=True)
+        self.install.assert_not_called()
+        self.client.assert_not_called()
 
     def test_ae2_terminal_preflight_failure_prevents_launch(self):
         self.install.side_effect = lambda home, *, ae2_terminal: home.mkdir()
@@ -131,15 +250,15 @@ class OutlandsSmokeTests(unittest.TestCase):
             TOOL["smoke"](self.game, self.output, self.root, ae2_terminal=True)
         self.client.assert_not_called()
 
-    def test_main_passes_optional_ae2_flag_to_smoke(self):
-        worker = Mock(return_value=0)
-        with patch.object(sys, "argv", ["smoke-outlands.py", str(self.game), str(self.output),
-                                       "--work-dir", str(self.root), "--ae2-terminal"]), patch.dict(
-            TOOL["main"].__globals__, smoke=worker,
-        ):
-            self.assertEqual(TOOL["main"](), 0)
-        worker.assert_called_once_with(self.game, self.output, self.root, native_tag=None, trust=False,
-                                       ae2_terminal=True)
+    def test_main_passes_each_optional_ae2_flag_to_smoke(self):
+        for name in ("ae2-terminal", "ae2-controls"):
+            worker = Mock(return_value=0)
+            with self.subTest(name=name), patch.object(sys, "argv", [
+                "smoke-outlands.py", str(self.game), str(self.output), "--work-dir", str(self.root), "--" + name,
+            ]), patch.dict(TOOL["main"].__globals__, smoke=worker):
+                self.assertEqual(TOOL["main"](), 0)
+            worker.assert_called_once_with(self.game, self.output, self.root, native_tag=None, trust=False,
+                                           ae2_terminal=name == "ae2-terminal", ae2_controls=name == "ae2-controls")
 
     def test_solo_stage_detects_a_duplicate_read_even_when_the_index_finishes(self):
         self.ready = (b"JEI crafting host read starting\n"

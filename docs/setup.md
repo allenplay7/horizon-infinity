@@ -62,6 +62,8 @@ Use these switches on the original install command. You can combine the first th
 
 Existing saves keep their original world packs. To change only the extras on a stopped client, use the [reversible client installer](client-extras.md#change-only-the-client-extras).
 
+After installation, full Outlands testers can [try job-specific CPU controls](outlands-terminal.md#try-job-specific-controls) on stopped copies of all profiles.
+
 ## Excluded packs
 
 | Option | Why it stays separate |

@@ -18,7 +18,7 @@ The default world folder is `InfinityOutlandsPlus`. Set `--world` for a differen
 
 ## Shared crafting
 
-[Two guests paused and resumed an AE2 order across restart](outlands-terminal.md#shared-crafting-and-blocked-returns). Use the same AE2 build on both clients and the host. If the CPU still shows items after cancellation, restore a writable cell and wait for the returns.
+[Two guests paused and resumed an AE2 order across restart](outlands-terminal.md#shared-crafting-and-blocked-returns). Use the same AE2 build on both clients and the host. If the CPU still shows items after cancellation, restore a writable cell and wait for the returns. For job-specific buttons and recipe changes during play, see the [optional full Outlands trial](outlands-terminal.md#try-job-specific-controls).
 
 ## Check both guests in one run
 

@@ -1,0 +1,101 @@
+{
+  "build": "nightly-2026-12-25-0342a42",
+  "world": "InfinityOutlandsPlus",
+  "runs": [
+    {
+      "stage": "fresh",
+      "crafting": {
+        "recipes": 5588,
+        "slices": 23,
+        "longest_ms": 4
+      },
+      "wasm_counts": [
+        31
+      ],
+      "map_joined": true,
+      "map_scan": {
+        "entries": 0,
+        "pages": 1,
+        "peak_ms": 0,
+        "loose_files": 0
+      },
+      "map_journal_left": 0,
+      "saved": true,
+      "notices": {
+        "intentional-biome-tags": 2,
+        "silentgems-source": 28,
+        "unread:nullscape/worldgen": 2,
+        "unread:nullscape/worldgen/configured_surface_builder": 2,
+        "unread:structory-towers/tags/worldgen/structure": 1,
+        "unread:structory-towers/worldgen": 1,
+        "unread:structory/tags/worldgen/structure": 1,
+        "unread:structory/worldgen": 1,
+        "unread:structory/worldgen/structure": 1,
+        "unread:towns-and-towers/tags/worldgen/structure": 4
+      },
+      "report": {
+        "chunks": 117,
+        "meshed_sections": 2273,
+        "frames": 3382,
+        "generated": 117,
+        "elapsed_seconds": 24.3874407
+      },
+      "failures": []
+    },
+    {
+      "stage": "reopen",
+      "crafting": {
+        "recipes": 5588,
+        "slices": 23,
+        "longest_ms": 4
+      },
+      "wasm_counts": [
+        31
+      ],
+      "map_joined": true,
+      "map_scan": {
+        "entries": 7,
+        "pages": 6,
+        "peak_ms": 1,
+        "loose_files": 0
+      },
+      "map_journal_left": 0,
+      "saved": true,
+      "notices": {
+        "intentional-biome-tags": 2,
+        "silentgems-source": 28,
+        "unread:nullscape/worldgen": 2,
+        "unread:nullscape/worldgen/configured_surface_builder": 2,
+        "unread:structory-towers/tags/worldgen/structure": 1,
+        "unread:structory-towers/worldgen": 1,
+        "unread:structory/tags/worldgen/structure": 1,
+        "unread:structory/worldgen": 1,
+        "unread:structory/worldgen/structure": 1,
+        "unread:towns-and-towers/tags/worldgen/structure": 4,
+        "late-leave-on-shutdown": 1
+      },
+      "report": {
+        "chunks": 117,
+        "meshed_sections": 1931,
+        "frames": 2009,
+        "generated": 117,
+        "elapsed_seconds": 18.1659121
+      },
+      "failures": []
+    }
+  ],
+  "file_errors": 0,
+  "ae2": {
+    "version": "0.8.7-preview.12.1+infinity.6",
+    "sha256": "95d1c311e93b3fb28aa741327f4d5a7a1b869e77c7929c8831cb5f9bbfb7ea3e"
+  },
+  "jei": {
+    "version": "0.5.0+infinity.5",
+    "sha256": "1182e43cb01f5b85d0589c141277bdaaa9542f3d310e737b8c6b8e41a12ca17b"
+  },
+  "ae2_controls_undo": {
+    "version": "0.8.7-preview.12.1+infinity.4",
+    "sha256": "9caea204352f4ae17a6251004f6a2f7d7490dc198c4949b59f15564652ec64c4"
+  },
+  "ae2_controls": true
+}

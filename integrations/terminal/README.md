@@ -44,6 +44,24 @@ The new archive contains the corresponding source and notices. [repack.py](repac
 
 The AE2 code and this change are licensed under [LGPL 3.0 or later](LICENSE), with the [GPL terms](COPYING.GPL-3.0). The original archive retains its separate asset license and attribution.
 
+## Full Outlands controls trial
+
+[Trial and rollback](../../docs/outlands-terminal.md#try-job-specific-controls) · [Exact builds](../../pack/outlands-controls.json) · [Multiplayer results](../../tests/outlands-controls.json)
+
+In `+infinity.6` a click must match the last drawn menu, job token and pause state. The server checks the owner’s level, position, block entity handle including generation, job sequence and token when applying the action, even for deferred clicks. A nonzero 28-bit counter stops at its limit and never wraps. Two 14-bit parts ride above the low 16 capacity bits of the first two data slots. Action buttons use positive 32-bit IDs. Page buttons, all 136 slots and saved jobs retain their existing formats. The Rust test `stale_job_buttons_cannot_control_a_replacement` covers a delayed button. We have not injected a delayed packet in play.
+
+A guest joining used to invalidate the server recipe index. Now `tags_updated` invalidates it on `TagsUpdateCause::ServerDataLoad`. An open crafting or pattern terminal requests a rebuild of a previously built, dirty index on refresh. The deferred fetch and bounded decoding still apply. The initial unpaged SDK read can still exceed the 100 ms budget. If a transfer does nothing, check the grid and logs, reopen the terminal and retry after indexing.
+
+To rebuild, extract the verified `+infinity.4` output from the Workshop instructions above. Omit its old `mod.wasm` and `uses.json`. From that extracted folder use the same SDK and Rust toolchain.
+
+```powershell
+git -c core.autocrlf=false apply --whitespace=nowarn PATH_TO/ae2-controls.patch
+cargo test --lib --offline
+cargo horizon-mod build --wasm
+```
+
+The [incremental patch](ae2-controls.patch) starts from the `patch_base` digest. The [binary delta](ae2-controls.delta) instead starts from the **original registry archive**, including when upgrading a repaired profile. It reuses 3,861 compressed members including all 2,201 assets. The same license and notices apply. The intermediate `+infinity.5` build in the test record was a private experiment.
+
 ## Foundry JEI
 
 The [Foundry repository](https://github.com/allenplay7/iron-furnaces-horizon/blob/ffb64b0eb97d6df365501d387eaa6bff9b5b77c4/tools/stage_jei_ae2_transfer.py) maintains the JEI companion change under MIT. The Workshop installer applies [three exact substitutions](jei.json) to the verified dev.17 companion or the previous .17.1 companion before compilation. The .17.2 viewer adds the standard, compact and tall wireless crafting menus. Storage-only menus stay excluded. The changes cover the crafting menu list, manifest version and notice. The full source must match the expected digest before and after patching. Recipe placement stays with AE2's existing server handler.

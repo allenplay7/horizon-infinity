@@ -103,6 +103,12 @@ Add `--ae2-terminal` to smoke-test the optional AE2 terminal patch. The file che
 python tools/smoke-outlands.py "PATH_TO_VERSIONS/nightly-2026-12-25-0342a42" ae2-terminal-results --work-dir . --ae2-terminal
 ```
 
+Use `--ae2-controls` to exercise the [job-specific controls trial](outlands-terminal.md#try-job-specific-controls). The runner patches the same stopped .4 profile to .6, checks .6 and JEI .5 before each launch and after shutdown, then restores and verifies .4. See `ae2_controls_undo` in the [recorded Windows run](../tests/outlands-controls-smoke.json). The Windows run indexed 5,588 recipes on both launches and left zero map regions pending. Horizon logged one dropped leave notification on exit after reopening. This checks startup and rollback. The [separate gameplay checks](outlands-terminal.md#what-the-trial-checked) cover actual orders.
+
+```powershell
+python tools/smoke-outlands.py "PATH_TO_VERSIONS/nightly-2026-12-25-0342a42" ae2-controls-results --work-dir . --ae2-controls
+```
+
 Use the native-viewer command only if you trust the installed native build. Native code runs with your account permissions. Replace `NATIVE_BUILD_TAG` with the folder name printed by the native installer, beginning with `native-0342a42-`. The test checks the build receipt and library hashes before launch.
 
 ```powershell
@@ -111,7 +117,7 @@ python tools/smoke-outlands.py "PATH_TO_VERSIONS/nightly-2026-12-25-0342a42" nat
 
 The tool uses one temporary profile per command, shares cached packages where possible and removes the profile afterwards. It leaves `results.json`, `fresh.log` and, if the world saved, `reopen.log`. Review logs for personal information before sharing. The current test also compares the [fresh HUD defaults](outlands-hud.md) before launch and after both stages. The WASM viewer test requires a complete 5,588-recipe list on each launch. A hook trap fails the test even if the client exits normally. Known file notices are reported separately.
 
-The manual **Flowberry disposable world** workflow offers `outlands` and `outlands-ae2-terminal` for these two WASM viewer smoke runs. Each uses a fresh results directory on the runner. The workflow also offers the separate `registry` and `experimental-2` tests. [Workflow](../.github/workflows/windows.yml)
+The manual **Flowberry disposable world** workflow offers `outlands`, `outlands-ae2-terminal` and `outlands-ae2-controls` for the three WASM viewer smoke runs. Each uses a fresh results directory on the runner. The workflow also offers the separate `registry` and `experimental-2` tests. [Workflow](../.github/workflows/windows.yml)
 
 ## Earlier timing experiment
 

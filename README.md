@@ -10,7 +10,7 @@ Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Open **InfinityOutla
 
 **Already using Workshop?** [Update the installed profile](docs/workshop-terminal.md#update-workshop) for [AE2 Name Press crafting](docs/workshop-anchors.md), [silver recipes](docs/workshop-silver.md), [shared crafting CPUs](docs/workshop-terminal.md#keep-the-cpu-display-in-sync) and [cinnamon saplings](docs/workshop-checks.md#cinnamon-saplings-and-xnet-blocks). The same repair [protects DimStorage chests](docs/workshop-dimensional.md) from item loss and duplication across dimensions.
 
-**Using ME autocrafting?** In full Outlands, opening a busy crafting CPU can stop AE2. [Install the optional AE2 patch](docs/outlands-terminal.md) on both sides before testing a network.
+**Using ME autocrafting?** In full Outlands, opening a busy crafting CPU can stop AE2. [Install the optional AE2 patch](docs/outlands-terminal.md) on both sides before testing a network. The [controls trial](docs/outlands-terminal.md#try-job-specific-controls) also checks which job each player is controlling.
 
 **Moving machines?** [Check the drop and inventory fixes](docs/outlands-drops.md) before breaking equipment. Older [Importers](docs/outlands-power.md#send-mined-items-straight-to-the-disk) can lose items when storage fills up.
 

@@ -1,0 +1,434 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -4,7 +4,7 @@
+ 
+ [[package]]
+ name = "ae2-horizon-drive"
+-version = "0.8.7-preview.12.1+infinity.4"
++version = "0.8.7-preview.12.1+infinity.6"
+ dependencies = [
+  "horizon-mod-api",
+ ]
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "ae2-horizon-drive"
+-version = "0.8.7-preview.12.1+infinity.4"
++version = "0.8.7-preview.12.1+infinity.6"
+ edition = "2024"
+ license = "LGPL-3.0-or-later"
+ publish = false
+--- a/horizon-mod.toml
++++ b/horizon-mod.toml
+@@ -1,7 +1,7 @@
+ id = "ae2_horizon"
+ namespaces = ["ae2"]
+ name = "Applied Energistics 2 (Horizon preview)"
+-version = "0.8.7-preview.12.1+infinity.4"
++version = "0.8.7-preview.12.1+infinity.6"
+ description = "ME storage, automation, wireless terminals, portable cells, P2P tunnels and quantum network bridges."
+ authors = ["TeamAppliedEnergistics", "Joeypc6"]
+ api = "0.2"
+@@ -11,5 +11,5 @@
+ credits = "Unofficial Horizon port based on Applied Energistics 2 by TeamAppliedEnergistics and AlgorithmX2 et al. and the Rust port by Joeypc6. Textures and models by Ridanisaurus Rid and AlgorithmX2 et al., including the Inscriber model by Sea_Kerman. See NOTICE."
+ 
+ [wasm]
+-sha512 = "8d6b263825dc90604f1eccbba772e5631a78ee8402c3121595767fcb970ee5e6eff5819582a691e6328016ebf290b1d2f9554d94e3a190dab6be4466d5898ffe"
++sha512 = "86585814b02a2c853475dc3e06cd6675fea6a8fd3153746aa6c748d8ee74a9022dbfef689dd541c06a04830037fdfbfe2fd493fe1b332cef7368c2d74891663c"
+ toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
+--- a/src/autocrafting.rs
++++ b/src/autocrafting.rs
+@@ -3,6 +3,7 @@
+ use crate::storage::{self, Storage, key_for_stack, key_text, parse_key, stack_for_key};
+ use crate::{buses, patterns::{self, Mode, GRID}, power::{self, PoweredStorage}, terminal, upgrades::{self, Card}};
+ use mod_api::*;
++use std::cell::Cell;
+ use std::collections::{BTreeSet, HashMap, HashSet};
+ use std::sync::Mutex;
+ 
+@@ -40,6 +41,102 @@
+ static CPU_PAGES: Mutex<Option<HashMap<(LevelRef, Pos), usize>>> = Mutex::new(None);
+ static MACHINE_TICKS: Mutex<Vec<(LevelRef, Machine, Pos)>> = Mutex::new(Vec::new());
+ static CPU_ACTIONS: Mutex<Vec<(LevelRef, Pos, i32)>> = Mutex::new(Vec::new());
++static CPU_JOB_BUTTONS: Mutex<Option<CpuJobButtons>> = Mutex::new(None);
++
++const JOB_BUTTON_MARKER: u32 = 1 << 30;
++const JOB_TOKEN_PART_MASK: u32 = (1 << 14) - 1;
++const MAX_JOB_TOKEN: u32 = (1 << 28) - 1;
++
++#[derive(PartialEq, Eq)]
++struct CpuJobButtonBinding {
++    cpu: BlockEntityRef,
++    sequence: i64,
++    token: u32,
++}
++
++#[derive(Default)]
++struct CpuJobButtons {
++    last_token: u32,
++    jobs: HashMap<(LevelRef, Pos), CpuJobButtonBinding>,
++}
++
++impl CpuJobButtons {
++    fn token(&mut self, level: LevelRef, pos: Pos, cpu: BlockEntityRef, sequence: i64) -> Option<u32> {
++        if let Some(binding) = self.jobs.get(&(level, pos))
++            && binding.cpu == cpu && binding.sequence == sequence
++        {
++            return Some(binding.token);
++        }
++        self.jobs.remove(&(level, pos));
++        let token = next_job_token(&mut self.last_token)?;
++        self.jobs.insert((level, pos), CpuJobButtonBinding { cpu, sequence, token });
++        Some(token)
++    }
++
++    fn accepts(&self, level: LevelRef, pos: Pos, binding: CpuJobButtonBinding) -> bool {
++        self.jobs.get(&(level, pos)) == Some(&binding)
++    }
++}
++
++// A token is never reused by this instance, including after a server reset.
++fn next_job_token(last: &mut u32) -> Option<u32> {
++    if *last >= MAX_JOB_TOKEN { return None; }
++    *last += 1;
++    Some(*last)
++}
++
++fn encode_job_button(token: u32, action: JobAction) -> i32 {
++    let action = match action { JobAction::Cancel => 1, JobAction::Pause => 2, JobAction::Resume => 3 };
++    (JOB_BUTTON_MARKER | (token << 2) | action) as i32
++}
++
++fn decode_job_button(button: i32) -> Option<(u32, JobAction)> {
++    let button = button as u32;
++    if button >> 30 != 1 { return None; }
++    let token = (button & (JOB_BUTTON_MARKER - 1)) >> 2;
++    if token == 0 { return None; }
++    let action = match button & 3 {
++        1 => JobAction::Cancel,
++        2 => JobAction::Pause,
++        3 => JobAction::Resume,
++        _ => return None,
++    };
++    Some((token, action))
++}
++
++// The first two CPU slots use only their low 16 bits for storage capacity.
++// Keep those bits and all 136 slots. Horizon syncs the two full i32 values together.
++fn write_job_token(data: &mut [i32], token: u32) {
++    for (slot, part) in data.iter_mut().zip([token & JOB_TOKEN_PART_MASK, token >> 14]) {
++        *slot = (JOB_BUTTON_MARKER | (part << 16) | u32::from(*slot as u16)) as i32;
++    }
++}
++
++fn read_job_token(data: &[i32]) -> Option<u32> {
++    let &[low, high, ..] = data else { return None; };
++    let [low, high] = [low as u32, high as u32];
++    if low >> 30 != 1 || high >> 30 != 1 { return None; }
++    let token = ((low >> 16) & JOB_TOKEN_PART_MASK) | (((high >> 16) & JOB_TOKEN_PART_MASK) << 14);
++    (token != 0).then_some(token)
++}
++
++#[derive(Clone, Copy, PartialEq, Eq)]
++struct CpuButtonView {
++    menu: MenuRef,
++    token: u32,
++    paused: bool,
++}
++
++impl CpuButtonView {
++    fn read(host: &dyn ClientHost, data: &[i32]) -> Option<Self> {
++        let token = read_job_token(data)?;
++        Some(Self { menu: host.screen_menu()?, token, paused: data.get(4) == Some(&1) })
++    }
++}
++
++thread_local! {
++    static DRAWN_CPU_BUTTONS: Cell<Option<CpuButtonView>> = const { Cell::new(None) };
++}
+ 
+ pub(crate) fn neighbor(pos: Pos, side: Direction) -> Pos {
+     let offset = side.normal();
+@@ -374,6 +471,71 @@
+     let n=previous.max(LAST_SEQUENCE.get()).saturating_add(1).max(time);
+     LAST_SEQUENCE.set(n);
+     n
++}
++
++#[test]
++fn job_controls_preserve_capacity_and_legacy_slots() {
++    let capacity = 0xfedc_8abcu32;
++    let mut data = [0; CPU_DATA_SLOTS];
++    data[0] = i32::from(capacity as i16);
++    data[1] = i32::from((capacity >> 16) as i16);
++    assert_eq!(read_job_token(&data), None);
++
++    for token in [1, 1 << 14, MAX_JOB_TOKEN] {
++        write_job_token(&mut data[..2], token);
++        let observed = u32::from(data[0] as u16) | (u32::from(data[1] as u16) << 16);
++        assert_eq!(observed, capacity);
++        assert_eq!(read_job_token(&data), Some(token));
++        for action in [JobAction::Cancel, JobAction::Pause, JobAction::Resume] {
++            let button = encode_job_button(token, action);
++            assert!(button > 32767);
++            assert_eq!(decode_job_button(button), Some((token, action)));
++        }
++    }
++
++    data[1] = i32::from((capacity >> 16) as i16);
++    assert_eq!(read_job_token(&data), None);
++    for legacy in [i32::MIN, -1, 1, 2, 3, 100, 32767] {
++        assert_eq!(decode_job_button(legacy), None);
++    }
++    assert_eq!(decode_job_button(encode_job_button(0, JobAction::Cancel)), None);
++}
++
++#[test]
++fn job_button_tokens_stop_at_the_limit() {
++    let mut last = MAX_JOB_TOKEN - 2;
++    let first = next_job_token(&mut last).unwrap();
++    let next = next_job_token(&mut last).unwrap();
++    assert_ne!(first, next);
++    assert_eq!(decode_job_button(encode_job_button(first, JobAction::Cancel)),
++               Some((first, JobAction::Cancel)));
++    assert_eq!(next_job_token(&mut last), None);
++    assert_eq!(next_job_token(&mut last), None);
++}
++
++#[test]
++fn stale_job_buttons_cannot_control_a_replacement() {
++    let mut host = mod_api::testing::FakeHost::new();
++    let level = host.level.level();
++    let pos = [0, 64, 0];
++    host.level.block_entity(pos);
++    let cpu = (&host as &dyn Host).block_entity(level, pos).unwrap();
++    let mut buttons = CpuJobButtons::default();
++    let old = buttons.token(level, pos, cpu, 40).unwrap();
++    assert_eq!(buttons.token(level, pos, cpu, 40), Some(old));
++
++    for action in [JobAction::Cancel, JobAction::Pause, JobAction::Resume] {
++        let (token, _) = decode_job_button(encode_job_button(old, action)).unwrap();
++        assert!(buttons.accepts(level, pos, CpuJobButtonBinding { cpu, sequence: 40, token }));
++        assert!(!buttons.accepts(level, pos, CpuJobButtonBinding { cpu, sequence: 41, token }));
++    }
++
++    let current = buttons.token(level, pos, cpu, 41).unwrap();
++    assert_ne!(old, current);
++    assert!(!buttons.accepts(level, pos, CpuJobButtonBinding { cpu, sequence: 41, token: old }));
++    assert!(buttons.accepts(level, pos, CpuJobButtonBinding { cpu, sequence: 41, token: current }));
++    buttons.jobs.clear();
++    assert_ne!(buttons.token(level, pos, cpu, 41), Some(current));
+ }
+ 
+ #[test]
+@@ -768,12 +930,14 @@
+             Self::Provider if (7.0..125.0).contains(&event.at[0])&&(16.0..36.0).contains(&event.at[1])=>Some(3),
+             Self::Assembler => upgrades::machine_button(host, event, 199.0),
+             Self::Cpu if !event.right && event.data.get(2).is_some_and(|&tasks| tasks != 0) && (160.0..180.0).contains(&event.at[1]) => {
+-                if (163.0..213.0).contains(&event.at[0]) { Some(1) }
+-                else if (103.0..153.0).contains(&event.at[0]) {
+-                    // Two viewers can click the same button before either sees an update.
+-                    Some(if event.data.get(4) == Some(&1) { 3 } else { 2 })
+-                }
+-                else { None }
++                let view = CpuButtonView::read(host, event.data)?;
++                // A menu data update can land after drawing and before the mouse press.
++                if DRAWN_CPU_BUTTONS.get() != Some(view) { return None; }
++                let action = if (163.0..213.0).contains(&event.at[0]) { JobAction::Cancel }
++                    else if (103.0..153.0).contains(&event.at[0]) {
++                        if view.paused { JobAction::Resume } else { JobAction::Pause }
++                    } else { return None; };
++                Some(encode_job_button(view.token, action))
+             }
+             Self::Cpu if !event.right && (218.0..232.0).contains(&event.at[0]) && (19.0..157.0).contains(&event.at[1]) => {
+                 let pages = cpu_detail_count(event.data).div_ceil(CPU_PAGE_SIZE).max(1);
+@@ -825,7 +989,10 @@
+                 let bar = event.data.first().copied().unwrap_or(0).clamp(0, 18) as f32;
+                 if bar > 0.0 { event.draw.sprite(sprite, [176.0, 18.0 - bar, 6.0, bar], [x + 148.0, y + 66.0 - bar, 6.0, bar], None); }
+             }
+-            Self::Cpu => draw_cpu(host, event, width),
++            Self::Cpu => {
++                DRAWN_CPU_BUTTONS.set(CpuButtonView::read(host, event.data));
++                draw_cpu(host, event, width);
++            }
+         }
+     }
+     fn block_entity_ticks(&self, _: &dyn Host, event: &mut BlockEntityTicksEvent<'_>) { event.ticks = true; }
+@@ -889,11 +1056,14 @@
+     fn menu_button(&self, host: &mut dyn ServerHost, event: &mut MenuButtonEvent<'_>) {
+         if matches!(self,Self::Provider)&&event.context.id==3{crate::devices::toggle(&mut event.entity.nbt);return;}
+         if matches!(self, Self::Assembler) { upgrades::machine_click(host, event); return; }
+-        if !matches!(self, Self::Cpu) || !matches!(event.context.id, 1..=3 | 100..=32767) { return; }
++        let button = event.context.id;
++        if !matches!(self, Self::Cpu)
++            || (!(100..=32767).contains(&button) && decode_job_button(button).is_none())
++        { return; }
+         let Some(level) = host.level(host.dimension()) else { return; };
+         // The menu callback borrows the clicked block entity and temporarily detaches it.
+         // Resolve the whole cluster afterwards, including a job held by that exact block.
+-        CPU_ACTIONS.lock().unwrap().push((level, event.context.pos, event.context.id));
++        CPU_ACTIONS.lock().unwrap().push((level, event.context.pos, button));
+     }
+ }
+ 
+@@ -941,11 +1111,12 @@
+     }
+     for (left, key) in [(103.0, if paused { "gui.ae2.horizon.resume_job" } else { "gui.ae2.horizon.pause_job" }),
+         (163.0, "gui.ae2.horizon.cancel_job")] {
++        let disabled = tasks == 0 || DRAWN_CPU_BUTTONS.get().is_none();
+         event.draw.fill([x + left, y + 160.0, 50.0, 20.0], 0xff61657b);
+-        event.draw.fill([x + left + 1.0, y + 161.0, 48.0, 18.0], if tasks == 0 { 0xffa7a9bb } else { 0xffcbcddd });
++        event.draw.fill([x + left + 1.0, y + 161.0, 48.0, 18.0], if disabled { 0xffa7a9bb } else { 0xffcbcddd });
+         let text = host.translate(key).unwrap_or_else(|| key.to_owned());
+         let label = left + (50.0 - event.draw.text_width(&text)) / 2.0;
+-        event.draw.text(&text, [x + label, y + 166.0], if tasks == 0 { 0xff696b80 } else { 0xff404040 }, false);
++        event.draw.text(&text, [x + label, y + 166.0], if disabled { 0xff696b80 } else { 0xff404040 }, false);
+     }
+ }
+ 
+@@ -973,6 +1144,9 @@
+     LAST_SEQUENCE.set(0);
+     *CPU_PAGES.lock().unwrap() = None;
+     CPU_ACTIONS.lock().unwrap().clear();
++    if let Some(buttons) = CPU_JOB_BUTTONS.lock().unwrap().as_mut() {
++        buttons.jobs.clear();
++    }
+     MACHINE_TICKS.lock().unwrap().clear();
+ }
+ 
+@@ -1033,18 +1207,24 @@
+ fn cpu_action(host: &mut dyn ServerHost, level: LevelRef, pos: Pos, action: i32) {
+     let Some(network) = power::autocrafting_network(host, level, pos) else { return; };
+     let Some(cluster) = network.cpus.iter().find(|cluster| cluster.members.contains(&pos)) else { return; };
+-    if action >= 100 {
++    if (100..=32767).contains(&action) {
+         CPU_PAGES.lock().unwrap().get_or_insert_with(HashMap::new).insert((level, pos), (action - 100) as usize);
+         return;
+     }
+-    let Some((cpu, mut data, mut job)) = job_holders(host, level, cluster).into_iter().find_map(|(_, cpu, data)| {
++    let Some((token, action)) = decode_job_button(action) else { return; };
++    let Some((owner, cpu, mut data, mut job)) = job_holders(host, level, cluster).into_iter().find_map(|(owner, cpu, data)| {
+         let job = Job::read(&data)?;
+-        Some((cpu, data, job))
++        Some((owner, cpu, data, job))
+     }) else { return; };
++    let expected = CpuJobButtonBinding { cpu, sequence: job.sequence, token };
++    // A deferred button can only mutate the live job that advertised its token.
++    if job.remaining == 0 || !CPU_JOB_BUTTONS.lock().unwrap().as_ref()
++        .is_some_and(|buttons| buttons.accepts(level, owner, expected))
++    { return; }
+     match action {
+-        1 => job.cancel(),
+-        2 if !job.paused => job.paused = true,
+-        3 if job.paused => job.paused = false,
++        JobAction::Cancel => job.cancel(),
++        JobAction::Pause if !job.paused => job.paused = true,
++        JobAction::Resume if job.paused => job.paused = false,
+         _ => return,
+     }
+     job.write(&mut data);
+@@ -1115,6 +1295,9 @@
+         network.cpus.iter().find(|cluster| cluster.members.contains(&pos)).map(|cluster| (network, cluster))
+     }) else {
+         set_flag(host, pos, "busy", false);
++        if let Some(buttons) = CPU_JOB_BUTTONS.lock().unwrap().as_mut() {
++            buttons.jobs.remove(&(level, pos));
++        }
+         let _ = entity.set_data_slots(host, vec![0; CPU_DATA_SLOTS]);
+         sync_monitor(host, level, pos, entity, None);
+         return;
+@@ -1128,9 +1311,23 @@
+     let job = active.as_ref().map(|(_, _, _, job)| job);
+     let total = job.map_or(0, |job| job.remaining as i32);
+     let remaining = job.map_or(0, |job| (i64::from(job.remaining) - job.inventory.get(&job.output)).clamp(0, i64::from(job.remaining)) as i32);
+-    let status = vec![i32::from(cluster.bytes as i16), i32::from((cluster.bytes >> 16) as i16),
++    let token = {
++        let mut buttons = CPU_JOB_BUTTONS.lock().unwrap();
++        let buttons = buttons.get_or_insert_with(CpuJobButtons::default);
++        let controllable = active.as_ref().filter(|(_, _, _, job)| job.remaining > 0);
++        for &member in &cluster.members {
++            if controllable.is_none_or(|(owner, _, _, _)| *owner != member) {
++                buttons.jobs.remove(&(level, member));
++            }
++        }
++        controllable.and_then(|(owner, cpu, _, job)| buttons.token(level, *owner, *cpu, job.sequence))
++    };
++    let mut status = vec![i32::from(cluster.bytes as i16), i32::from((cluster.bytes >> 16) as i16),
+         tasks.min(i64::from(i16::MAX)) as i32, (cluster.coprocessors + 1) as i32,
+         i32::from(job.is_some_and(|job| job.paused)), i32::from(job.is_some_and(Job::waiting)), total, remaining];
++    if let Some(token) = token {
++        write_job_token(&mut status[..2], token);
++    }
+     let details = cpu_details(host, level, job);
+     for &member in &cluster.members {
+         set_flag(host, member, "busy", active.is_some());
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -499,9 +499,16 @@
+         ammo::load_weights(host);
+     }
+ 
++    fn tags_updated(&self, _: HostSide<'_>, event: &mut TagsUpdatedEvent) {
++        // Recipe tables change on data publication. An individual guest
++        // syncing recipes must not invalidate other players' open terminals.
++        if matches!(event.cause, TagsUpdateCause::ServerDataLoad { .. }) {
++            #[cfg(target_arch = "wasm32")]
++            transfer_index::invalidate();
++        }
++    }
++
+     fn datapack_sync(&self,h:&mut dyn ServerHost,e:&mut DatapackSyncEvent<'_>){
+-        #[cfg(target_arch = "wasm32")]
+-        transfer_index::invalidate();
+         ammo::load_weights(h);
+         for id in ["ae2:matter_cannon","ae2:transform"]{
+             if !e.recipe_types.iter().any(|t|t==id){e.recipe_types.push(id.into());}
+--- a/src/pattern_terminal.rs
++++ b/src/pattern_terminal.rs
+@@ -181,6 +181,8 @@
+             .map(|(&player, session)| (player, session.clone())).collect();
+         for (player, mut session) in sessions {
+             if terminal::in_reach(host, player, level, session.pos, BLOCK) && host.menu(player, session.window).is_some() {
++                #[cfg(target_arch = "wasm32")]
++                crate::transfer_index::refresh_open();
+                 if let Some(order) = self.orders.lock().unwrap().remove(&player).filter(|order| order.window == session.window) {
+                     if let Some(network) = crate::cables::access(host, level, session.pos,BLOCK) {
+                         terminal::submit_order(host, level, player, &network, &session.displayed, order);
+--- a/src/terminal.rs
++++ b/src/terminal.rs
+@@ -342,6 +342,8 @@
+     }
+ 
+     fn update(&self, host: &mut dyn ServerHost, power: &Power, uuid: u128, mut session: Session, force: bool) {
++        #[cfg(target_arch = "wasm32")]
++        if session.crafting { crate::transfer_index::refresh_open(); }
+         let access = session.refresh_access(host,power);
+         let previous = session.view.clone();
+         let view = session.view(host, access.as_ref());
+--- a/src/transfer_index.rs
++++ b/src/transfer_index.rs
+@@ -8,7 +8,7 @@
+ }
+ 
+ #[cfg(target_arch = "wasm32")]
+-pub(crate) use index::{advance, find, invalidate, request, reset};
++pub(crate) use index::{advance, find, invalidate, refresh_open, request, reset};
+ 
+ #[cfg(target_arch = "wasm32")]
+ mod index {
+@@ -84,6 +84,14 @@
+     pub(crate) fn invalidate() { STATE.lock().unwrap().dirty = true; }
+     pub(crate) fn request() { STATE.lock().unwrap().requested = true; }
+ 
++    // Data reloads invalidate recipes even for menus that stayed open.
++    // Refresh a previously loaded index in the normal end-tick budget. A cold
++    // or failed index still needs an explicit open or another transfer.
++    pub(crate) fn refresh_open() {
++        let mut state = STATE.lock().unwrap();
++        if state.dirty && state.index.is_some() { state.requested = true; }
++    }
++
+     pub(crate) fn advance(host: &dyn mod_api::ServerHost) {
+         let mut state = STATE.lock().unwrap();
+         // The host serializes the entire list in one synchronous call. Never

@@ -1,0 +1,9 @@
+{
+  "file": "ae2_horizon-0.8.7-preview.12.1.hmod",
+  "version": "0.8.7-preview.12.1+infinity.6",
+  "original": "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952",
+  "sha256": "95d1c311e93b3fb28aa741327f4d5a7a1b869e77c7929c8831cb5f9bbfb7ea3e",
+  "delta_sha256": "f29318a7056fcf76697255110036e8aadceeb4375999e4e15aca3ae6c4a183a7",
+  "patch_sha256": "eb79b8d420e14849c5f888b1a762d0931f32efee6ee1d38dbe3b0a12a4874023",
+  "patch_base": "9caea204352f4ae17a6251004f6a2f7d7490dc198c4949b59f15564652ec64c4"
+}

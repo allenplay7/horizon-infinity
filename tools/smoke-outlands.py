@@ -2,6 +2,7 @@
 import argparse
 from contextlib import redirect_stdout
 import gzip
+from hashlib import file_digest
 import io
 import json
 import math
@@ -285,7 +286,18 @@ def run_stage(game, resources, home, output, stage, classifier, expected):
             "notices": notices, "report": metrics, "failures": failures + log_failures + map_failures}
 
 
-def smoke(game, output, work_dir=None, *, native_tag=None, trust=False, ae2_terminal=False):
+def verify_edition(home, label, pin):
+    path = home / "horizon-mods" / pin["file"]
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"Expected {label} {pin['version']} in {path.name}")
+    with path.open("rb") as stream:
+        digest = file_digest(stream, "sha256").hexdigest()
+    if digest != pin["sha256"]:
+        raise ValueError(f"Expected exact {label} {pin['version']} in {path.name}")
+    return {"version": pin["version"], "sha256": digest}
+
+
+def smoke(game, output, work_dir=None, *, native_tag=None, trust=False, ae2_terminal=False, ae2_controls=False):
     game = game.resolve()
     output = output.resolve()
     resources = game / ".local/horizon-client/26.4.1"
@@ -295,9 +307,15 @@ def smoke(game, output, work_dir=None, *, native_tag=None, trust=False, ae2_term
         raise ValueError(f"Expected the installed Windows {BUILD} directory with prepared 26.4.1 resources")
     if bool(native_tag) != trust:
         raise ValueError("Use --native-jei BUILD_TAG and --trust-native-code together")
+    if ae2_controls and (native_tag or ae2_terminal):
+        raise ValueError("Use --ae2-controls by itself for the Full Outlands WASM viewer trial")
     viewer = native = None
-    install_options = {"ae2_terminal": True} if ae2_terminal else {}
-    options = {"require_defaults": True, "hud": True, **install_options}
+    install_options = {"ae2_terminal": True} if ae2_terminal or ae2_controls else {}
+    options = {"require_defaults": True, "hud": True}
+    if ae2_controls:
+        options["ae2_controls"] = True
+    elif ae2_terminal:
+        options["ae2_terminal"] = True
     if native_tag:
         viewer = runpy.run_path(str(TOOLS / "outlands-viewer.py"))
         native = viewer["verify"](game.parent, native_tag)
@@ -305,27 +323,55 @@ def smoke(game, output, work_dir=None, *, native_tag=None, trust=False, ae2_term
             raise ValueError("Missing native client")
         options["native_jei"] = True
     output.mkdir()
-    check = runpy.run_path(str(TOOLS / "check-outlands.py"))["check"]
+    audit = runpy.run_path(str(TOOLS / "check-outlands.py"))
+    check = audit["check"]
     classifier = runpy.run_path(str(TOOLS / "check-session.py"))
+    editions = {}
+    if ae2_terminal or ae2_controls:
+        terminal = audit["read"]("pack/workshop-terminal.json")["ae2"]
+        editions["ae2"] = audit["read"]("pack/outlands-controls.json") if ae2_controls else terminal
+        if not native:
+            editions["jei"] = audit["read"]("pack/jei-batches.json")
+    if ae2_controls:
+        repair = runpy.run_path(str(TOOLS / "outlands-ae2.py"))["repair"]
+        stock = audit["read"]("pack/pack.lock.json")["ae2_horizon"]
+        cache = Path(os.getenv("INFINITY_CACHE", TOOLS.parent / ".cache"))
     runs = []
+    observed = {}
     with tempfile.TemporaryDirectory(prefix="infinity-outlands-smoke-", dir=work_dir) as temporary:
         home = Path(temporary) / "profile"
         if native:
             install_profile(home, viewer, native, **install_options)
         else:
             install_profile(home, **install_options)
-        problems = check(home, **options)
-        if problems:
-            raise ValueError("Installed defaults failed verification: " + "; ".join(problems))
-        for stage in ("fresh", "reopen"):
-            if stage == "reopen" and not runs[0]["saved"]:
-                break
-            runs.append(run_stage(native or game, resources, home, output, stage, classifier,
-                                  WASM_COUNT - 1 if native else WASM_COUNT))
-        problems = check(home, **options)
+        if ae2_controls:
+            verify_edition(home, "AE2", terminal)
+            if repair([home], cache, stock, controls=True) != 1:
+                raise ValueError("Expected to apply the AE2 controls trial to the disposable profile")
+        try:
+            problems = check(home, **options)
+            if problems:
+                raise ValueError("Installed defaults failed verification: " + "; ".join(problems))
+            for stage in ("fresh", "reopen"):
+                if stage == "reopen" and not runs[0]["saved"]:
+                    break
+                for key, pin in editions.items():
+                    verify_edition(home, key.upper(), pin)
+                runs.append(run_stage(native or game, resources, home, output, stage, classifier,
+                                      WASM_COUNT - 1 if native else WASM_COUNT))
+            problems = check(home, **options)
+            observed = {key: verify_edition(home, key.upper(), pin) for key, pin in editions.items()}
+        finally:
+            if ae2_controls:
+                if repair([home], cache, stock, restore=True, controls=True) != 1:
+                    raise ValueError("Expected to undo the AE2 controls trial on the disposable profile")
+                observed["ae2_controls_undo"] = verify_edition(home, "AE2", terminal)
     result = {"build": native_tag or BUILD, "world": WORLD, "runs": runs, "file_errors": len(problems)}
+    result.update(observed)
     if ae2_terminal:
         result["ae2_terminal"] = True
+    if ae2_controls:
+        result["ae2_controls"] = True
     with (output / "results.json").open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=2)
         stream.write("\n")
@@ -344,15 +390,18 @@ def main():
                         help="Existing scratch directory for the disposable profile, preferably on the cache drive")
     parser.add_argument("--native-jei", metavar="BUILD_TAG",
                         help="Reuse the installed native JEI build beside the pinned nightly")
-    parser.add_argument("--ae2-terminal", action="store_true",
-                        help="Install and verify the optional Full Outlands AE2 terminal patch")
+    ae2 = parser.add_mutually_exclusive_group()
+    ae2.add_argument("--ae2-terminal", action="store_true",
+                     help="Install and verify the Full Outlands AE2 terminal patch (+infinity.4)")
+    ae2.add_argument("--ae2-controls", action="store_true",
+                     help="Try the Full Outlands AE2 controls patch (+infinity.6) with the current WASM viewer")
     parser.add_argument("--trust-native-code", action="store_true",
                         help="Run the specified installed build with your Windows account permissions")
     args = parser.parse_args()
     try:
         return smoke(args.version, args.results, args.work_dir, native_tag=args.native_jei,
-                     trust=args.trust_native_code, ae2_terminal=args.ae2_terminal)
-    except (OSError, ValueError) as exc:
+                     trust=args.trust_native_code, ae2_terminal=args.ae2_terminal, ae2_controls=args.ae2_controls)
+    except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(2, str(exc) + "\n")
 
 

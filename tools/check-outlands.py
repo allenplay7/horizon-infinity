@@ -97,9 +97,9 @@ def audit_files(folder, wanted, suffix):
     return errors
 
 
-def ae2_digest(mods, stock):
+def ae2_edition(mods, stock):
     worker = runpy.run_path(str(Path(__file__).with_name("outlands-ae2.py")))
-    return worker["check"](mods / stock["url"].rsplit("/", 1)[-1], stock)
+    return worker["inspect"](mods / stock["url"].rsplit("/", 1)[-1], stock)
 
 
 def select_tool_wear_pin(mods, pins, archives):
@@ -273,7 +273,7 @@ def check_hud(profile, lines, fps):
 
 
 def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False, small_structures=False, *,
-          require_defaults=False, hud=False, ae2_terminal=False):
+          require_defaults=False, hud=False, ae2_terminal=False, ae2_controls=False):
     if hud and server:
         raise ValueError("HUD settings apply to clients only")
     if not world or world in (".", "..") or any(c in world for c in "/\\:"):
@@ -292,7 +292,9 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
         stock = pins["ae2_horizon"]
         filename = stock["url"].rsplit("/", 1)[-1]
         if (mods / filename).is_file():
-            archives[filename] = ae2_digest(mods, stock)
+            archives[filename], version = ae2_edition(mods, stock)
+            if ae2_controls and version != stock["version"] + "+infinity.6":
+                raise ValueError(f"Expected the AE2 controls trial (+infinity.6), found {version}")
             if ae2_terminal and archives[filename] == stock["sha256"]:
                 raise ValueError("Expected the AE2 terminal patch, found registry AE2")
     select_tool_wear_pin(mods, pins, archives)
@@ -386,7 +388,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", type=Path)
     parser.add_argument("--server", action="store_true")
-    parser.add_argument("--ae2-terminal", action="store_true", help="Require the optional AE2 terminal patch")
+    parser.add_argument("--ae2-terminal", action="store_true", help="Require a reviewed AE2 terminal patch (+infinity.4 or +infinity.6)")
+    parser.add_argument("--ae2-controls", action="store_true", help="Require the AE2 controls trial (+infinity.6)")
     parser.add_argument("--world", default="InfinityOutlandsPlus")
     parser.add_argument("--native-jei", action="store_true", help="Expect the reversible native viewer layout")
     parser.add_argument("--small-structures", action="store_true", help="Require Small Structures in the world ZIPs")
@@ -400,7 +403,8 @@ def main():
     args = parser.parse_args()
     try:
         errors = check(args.profile, args.server, args.world, args.native_jei, args.small_structures,
-                       require_defaults=args.defaults, hud=args.hud, ae2_terminal=args.ae2_terminal)
+                       require_defaults=args.defaults, hud=args.hud, ae2_terminal=args.ae2_terminal,
+                       ae2_controls=args.ae2_controls)
         pins = expected(args.server)
         original_storage, active_storage = storage_pins(
             args.profile / "horizon-mods", pins, require_defaults=args.defaults
@@ -411,10 +415,11 @@ def main():
         parser.exit(1, "\n".join(errors) + "\n")
     if "ae2_horizon" in pins:
         stock = pins["ae2_horizon"]
-        if ae2_digest(args.profile / "horizon-mods", stock) == stock["sha256"]:
-            print("Registry AE2 verified. Opening a busy CPU can stop AE2. See docs/outlands-terminal.md.")
+        digest, version = ae2_edition(args.profile / "horizon-mods", stock)
+        if digest == stock["sha256"]:
+            print(f"Registry AE2 verified ({version}). Opening a busy CPU can stop AE2. See docs/outlands-terminal.md.")
         else:
-            print("AE2 +infinity.4 verified. Match the host and all clients.")
+            print(f"AE2 +{version.split('+', 1)[1]} verified ({version}). Match the host and all clients.")
     if args.hud:
         print("Client HUD matches fresh defaults.")
     if args.native_jei:
