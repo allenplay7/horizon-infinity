@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Build an automatic iron smelter](docs/workshop-smelter.md) with a coordinate planner for XNet and DimStorage. Two batches produced 16 ingots across a full chest and restart. A separate channel transferred 48,000 FE.
+
 - [Defeated the Ender Dragon and confirmed the return trip after a restart](docs/workshop-end.md). Added a read-only gateway finder and a tested trapdoor route for stalled Ender Pearls.
 
 - [Tested Inferium growth and seed crafting](docs/workshop-field.md) alongside a [reactor with a blocked waste slot](docs/workshop-reactor.md#collect-cyanite-from-a-solid-access-port). Two Cyanite ingots, a full Powah cell and the replanted crop survived a restart.

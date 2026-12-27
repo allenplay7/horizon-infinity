@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Iron smelter · Horizon Infinity</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--sky:#8bcaff;--sea:#7de0bd;--gold:#ffcb80;--line:#34465a;--text:#edfafb;--muted:#b1c3d4}
+body{margin:0;background:#0f1620;color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1010px;padding:30px 20px 64px;margin:auto}
+header,.heading,.legend,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}
+header b{letter-spacing:.1em;color:var(--sea)}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:28px 0 10px;letter-spacing:-.04em}
+h2{font-size:1.2rem;margin:0}
+h3{font-size:1rem;margin:24px 0 8px;color:var(--sea)}
+p{color:var(--muted);margin:6px 0 14px}
+a{color:var(--sky)}
+button,input{font:inherit;border:1px solid var(--line);background:#152333;color:var(--text);border-radius:6px;padding:8px 12px}
+input{width:100%;margin-top:4px;background:#0c141e}
+button{cursor:pointer;color:var(--sky);font-weight:600}
+button:hover,button:focus-visible,input:focus-visible{border-color:var(--sea);outline:2px solid var(--sea);outline-offset:2px}
+section{margin-top:24px}
+fieldset{border:0;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+label,small{font-size:.92rem;color:var(--muted)}
+#warning{color:var(--gold)}
+#plan{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin:20px 0 12px;background:repeating-linear-gradient(90deg,#16222f 0 1px,transparent 1px calc((100% + 4px)/14))}
+#plan button{position:relative;padding:0;aspect-ratio:1;min-width:0;font:700 clamp(.76rem,2vw,1rem) ui-monospace,monospace;border:1px solid currentColor}
+#plan button[aria-pressed=true]{outline:3px solid white;outline-offset:1px;z-index:1}
+.net{color:var(--sky);background:#163555}
+.power{color:var(--gold);background:#443422}
+.item{color:var(--sea);background:#143934}
+.legend{gap:8px 18px;font-size:.88rem}
+.legend span{background:none}
+#picked{padding:14px 16px;background:#1c2938;border-left:4px solid var(--sky);margin:14px 0;min-height:56px}
+details{border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin-top:14px}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:10px 0}
+th,td{text-align:left;padding:7px;border-bottom:1px solid var(--line)}
+.line{flex-wrap:nowrap;padding:8px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+.line button{font-size:.9rem;min-width:82px}
+code{overflow-wrap:anywhere;user-select:all;font: .92rem/1.6 ui-monospace,monospace}
+.heading{justify-content:space-between}
+[hidden]{display:none!important}
+@media(max-width:650px){main{padding:18px 14px}fieldset{grid-template-columns:1fr 1fr}#plan{gap:3px;grid-template-columns:repeat(14,minmax(38px,1fr));overflow:auto;background:none;padding:6px}
+.line{gap:8px}code{font-size:.82rem}td,th{padding:6px 2px}#picked{min-height:82px}}
+</style>
+<main>
+<header><b>HORIZON INFINITY / WORKSHOP</b><a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/workshop-smelter.md">Build guide ↗</a></header>
+<h1>Iron smelter</h1>
+<p>Route ore and fuel into an Iron Furnace, collect the ingots in DimStorage and transfer energy between two Powah cells. This planner works offline. It only prints commands.</p>
+<section>
+<div class="heading"><h2>1. Set the XNet controller position</h2><button id="reset">Use test layout</button></div>
+<fieldset>
+<label>Block X<input id="x" type="number" value="1" required></label>
+<label>Block Y<input id="y" type="number" value="222" required></label>
+<label>Block Z<input id="z" type="number" value="-8" required></label>
+<label>Public frequency<input id="freq" type="number" value="271" required></label>
+</fieldset>
+<small>Use a fresh controller and an unused public frequency. Anyone on the same public frequency can access the contents.</small>
+<p id="warning" role="alert"></p>
+</section>
+<div id="output" hidden>
+<section>
+<h2>2. Build the line</h2>
+<p>Face north. East (+X) is to the right. Every block in the diagram has the same Z coordinate. Select a block for its position. On small screens, scroll across the diagram.</p>
+<div class="legend"><span class="net">XNet</span><span class="item">Items</span><span class="power">Power</span></div>
+<div id="plan" aria-label="Smelter front view"></div>
+<div id="picked" aria-live="polite"></div>
+<p id="mirror"></p>
+<p>Keep the solar panel under open sky. Use standard blue connectors (C) and blue network cables (—). Each connector serves the face of the machine it touches.</p>
+<details><summary>All block positions and the second chest</summary><table><thead><tr><th>Block</th><th>X, Y, Z</th></tr></thead><tbody id="positions"></tbody></table></details>
+</section>
+<section>
+<h2>3. Configure the channels</h2>
+<p>Keep both barrels empty until setup is complete. Run each command in order. XNet editing requires operator access. The two chests share one inventory.</p>
+<div id="commands"></div>
+</section>
+<section><h2>4. Test with eight raw iron</h2>
+<p>Put eight raw iron in the ore barrel and one coal in the fuel barrel. Expect eight ingots in linked storage. For the energy test, add a separate coal to the Basic Furnator's fuel slot. The Starter cell should gain 48,000 FE.</p></section>
+</div>
+<noscript>Enable JavaScript to calculate positions, or open the linked build guide.</noscript>
+</main>
+<script id="layout">
+function blueprint(x,y,z,freq) {
+  const at=(dx,dy=0,dz=0)=>[x+dx,y+dy,z+dz].join(" ");
+  const blocks=[];
+  const add=(dx,dy,name,short,type,dz=0)=>blocks.push({dx,dy,dz,name,short,type,pos:at(dx,dy,dz)});
+  add(0,1,"Basic Solar Panel","PV","power");
+  add(0,0,"XNet Controller","X","net");
+  for(let i=1;i<=13;i++){
+    const connector=[1,2,3,5,9,11,13].includes(i);
+    add(i,0,connector?"Connector":"Network Cable",connector?"C":"—","net");
+  }
+  add(2,-1,"Raw iron barrel","Fe","item");
+  add(3,-1,"Coal barrel","Coal","item");
+  add(4,-1,"Connector · fuel","C","net");
+  add(4,-2,"Network Cable","—","net");
+  add(5,-1,"Iron Furnace","IF","item");
+  add(5,-2,"Connector · output","C","net");
+  add(9,-1,"Dimensional Chest","D","item");
+  add(11,-1,"Basic Energy Cell","B","power");
+  add(11,-2,"Basic Furnator","F","power");
+  add(13,-1,"Starter Energy Cell","S","power");
+  add(14,-1,"Second Dimensional Chest","D","item",4);
+  const config=[
+    ["DimStorage · public "+freq,["/dimstorage channel "+at(9,-1)+" "+freq,"/dimstorage channel "+at(14,-1,4)+" "+freq]]
+  ];
+  const routes=[
+    ["Raw iron",at(2)+" down",at(5)+" down","minecraft:raw_iron"],
+    ["Coal",at(3)+" down",at(4,-1)+" east","minecraft:coal"],
+    ["Iron ingots",at(5,-2)+" up",at(9)+" down","minecraft:iron_ingot"],
+    ["Energy",at(11)+" down",at(13)+" down",null]
+  ];
+  routes.forEach(([name,a,b,item],i)=>{
+    const cmd=key=>"/xnet "+key+" "+at(0)+" "+i+" ";
+    config.push([i+" · "+name,[cmd("channel")+(item?"item":"energy"),cmd("connector")+a+" ext",
+      cmd("connector")+b+" ins",...(item?[cmd("filter")+a+" "+item]:[cmd("rate")+a+" 32",cmd("rate")+b+" 32"])]]);
+  });
+  config.push(["Check the network",["/xnet info "+at(0),"/dimstorage info "+at(9,-1),"/dimstorage info "+at(14,-1,4)]]);
+  return {blocks,config};
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const inputs=["x","y","z","freq"].map($);
+function node(tag,parent,text){
+  const element=document.createElement(tag);
+  if(text!==undefined)element.textContent=text;
+  parent.append(element);
+  return element;
+}
+function update(){
+  const [x,y,z,freq]=inputs.map(input=>input.valueAsNumber);
+  $("output").hidden=true;
+  $("warning").textContent="";
+  if(![x,y,z,freq].every(Number.isSafeInteger)||x < -30000000||x > 29999985||
+      z < -30000000||z > 29999995||y < -62||y > 318||freq < 0||freq > 2147483647){
+    $("warning").textContent="Enter whole block coordinates that fit in the Overworld and a frequency between 0 and 2147483647. Controller Y must be between −62 and 318.";
+    return;
+  }
+  const {blocks,config}=blueprint(x,y,z,freq);
+  for(const id of ["positions","plan","commands"])$(id).replaceChildren();
+  for(const b of blocks){
+    const row=node("tr",$("positions"));
+    node("td",row,b.name);
+    node("td",row,b.pos.split(" ").join(", "));
+    if(b.dz){
+      $("mirror").textContent="Place the second chest at "+b.pos+" (four blocks south of this line).";
+      continue;
+    }
+    const button=node("button",$("plan"),b.short);
+    button.className=b.type;
+    button.style.gridColumn=b.dx+1;
+    button.style.gridRow=2-b.dy;
+    button.title=b.name+" · "+b.pos;
+    button.setAttribute("aria-label",button.title);
+    button.setAttribute("aria-pressed","false");
+    button.onclick=()=>{
+      for(const item of $("plan").children)item.setAttribute("aria-pressed",String(item===button));
+      $("picked").textContent=button.title;
+    };
+    if(b.name==="XNet Controller")button.onclick();
+  }
+  for(const [name,lines] of config){
+    node("h3",$("commands"),name);
+    for(const line of lines){
+      const row=node("div",$("commands"));
+      row.className="line";
+      const code=node("code",row,line);
+      const copy=node("button",row,"Copy");
+      copy.setAttribute("aria-label","Copy "+line);
+      copy.onclick=async()=>{
+        try{
+          await navigator.clipboard.writeText(line);
+          copy.textContent="Copied";
+        }catch{
+          const range=document.createRange();
+          range.selectNodeContents(code);
+          getSelection().removeAllRanges();
+          getSelection().addRange(range);
+          copy.textContent="Selected";
+        }
+        setTimeout(()=>copy.textContent="Copy",1800);
+      };
+    }
+  }
+  $("output").hidden=false;
+}
+inputs.forEach(el=>el.addEventListener("input",update));
+$("reset").onclick=()=>{inputs.forEach(el=>el.value=el.defaultValue);update()};
+update();
+</script>
+</html>

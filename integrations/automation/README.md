@@ -1,5 +1,7 @@
 # Workshop command routing
 
+[Build the XNet smelter](../../docs/workshop-smelter.md) or [inspect the two-batch test](../../tests/workshop-smelter.json). The [save checker](check_smelter.py) checks the dedicated test layout after closing the game.
+
 In the [two-player trial](../../tests/native-viewer.json), `/gateways list`, `/mininggadgets info` and `/mininggadgets energy 1000` all returned DimStorage usage. The DimStorage handler cancelled the command even when its first word belonged to another mod.
 
 The [native viewer setup](../../docs/combined.md) now checks the original [DimStorage 0.2.37](https://github.com/AdLf0208/dimstorage) source against the [Harvest lock](../../pack/harvest.json). In the unpublished local staging directory, [route-commands.py](route-commands.py) inserts one check in `src/support.rs`. Commands beginning with `dimstorage` or `dimtablet` keep their original handling. Other commands continue to the next handler.

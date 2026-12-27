@@ -74,6 +74,8 @@ Storage Delight reported 169 catalog entries through `/storagedelight client` wh
 
 [Grow Inferium and craft seeds](workshop-field.md) with wheat and Inferium Essence. Keep the [reactor output slot](workshop-reactor.md#collect-cyanite-from-a-solid-access-port) clear to collect Cyanite.
 
+[Automate iron smelting](workshop-smelter.md) with four XNet channels. The offline planner in `docs/smelter.html` gives the wiring and commands for your coordinates.
+
 **Going to the End?** Bring trapdoors and building blocks. [See how to get back if a pearl stalls](workshop-end.md).
 
 ## Personal loot

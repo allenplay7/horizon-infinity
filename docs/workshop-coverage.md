@@ -19,7 +19,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Carry On <br>`carryon` | 0.3.2 | Barrel moved with its contents | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | CC: Tweaked <br>`computercraft` | 0.2.88 | Program stored 42, full ROM absent | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | craftingpad <br>`craftingpad` | 0.4.1 | Opened 3×3 crafting on a dedicated guest | [Workshop with fix](workshop-play.md) |
-| DimStorage <br>`dimstorage` | 0.2.37 | Commands routed to the right mod | [Native trial](combined.md#multiplayer-gameplay-checks) |
+| DimStorage <br>`dimstorage` | 0.2.37 | Linked chests agreed after hopper withdrawal and a full inventory | [Workshop solo](workshop-smelter.md#try-it) |
 | easymagic <br>`easymagic` | 0.4.3 | Sword and lapis survived restart | [Field trial](trial-results.md) |
 | ElevatorMod <br>`elevatorid` | 0.2.19 | Two-way travel over seven blocks | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | EnderStorage <br>`enderstorage` | 0.2.26 | Recovered 11 emeralds and [tested 16 contested withdrawals](workshop-pair.md) | [Workshop with fix](workshop-play.md) |
@@ -31,14 +31,14 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | grindenchantments <br>`grindenchantments` | 0.4.2 | Sharpness transferred to a book | [Field trial](trial-results.md) |
 | Hippeds JEI + Foundry Item Guide <br>`jei_hzn` | 0.10.12+foundry.17 | Searched and followed ingredients | [Native trial](combined.md#native-recipe-viewer) |
 | Integrated Dynamics <br>`integrateddynamics` | 0.2.49 | Coal generated energy | [Workshop with fix](workshop-play.md) |
-| Iron Furnaces: Foundry Edition <br>`ironfurnaces_foundry` | 0.3.5-dev.17 | Smelted ingots survived restart | [Harvest trial](harvest-results.md) |
+| Iron Furnaces: Foundry Edition <br>`ironfurnaces_foundry` | 0.3.5-dev.17 | Resumed mid-batch with XNet and held eight ingots while storage was full | [Workshop solo](workshop-smelter.md#try-it) |
 | Lootr for Horizon <br>`lootr` | 0.4.7+hz.0342a42 | 104 claims survived restart. [Two simultaneous players kept separate loot](workshop-pair.md#personal-lootr-chest) | [Workshop with fix](workshop-full.md#personal-loot) |
 | Mekanism for Horizon <br>`mekanism` | 0.4.0+hz.0342a42 | Cable powered ore processing | [Native trial](results.md) |
 | Mekanism: Tools <br>`mekanismtools` | 0.2.9 | Refined Obsidian Pickaxe opened cages and the sword damaged the dragon | [Workshop solo](workshop-end.md#stronghold-and-dragon) |
 | Mining Gadgets <br>`mininggadgets` | 0.2.25 | Mining stone consumed 200 FE | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | Mystical Agriculture <br>`mysticalagriculture` | 0.2.46 | [Grew, harvested, crafted seeds and replanted Inferium](workshop-field.md) | [Workshop with fix](workshop-play.md) |
 | Occultism <br>`occultism_horizon` | 0.14.0-alpha.1 | Spirit Fire converted a diamond | [Field trial](trial-results.md) |
-| Powah <br>`powah` | 0.2.78 | Cell powered adjacent controller and [retained reactor energy](workshop-reactor.md) | [Harvest trial](harvest-results.md) |
+| Powah <br>`powah` | 0.2.78 | Cell [received 48,000 FE through XNet](workshop-smelter.md#try-it) and [retained reactor energy](workshop-reactor.md) | [Harvest trial](harvest-results.md) |
 | radiantgear <br>`radiantgear` | 0.4.2 | Needs an equipped light source check | [Workshop with fix](workshop-play.md) |
 | RFTools Builder <br>`rftoolsbuilder` | 0.2.39 | [Three placements at 500 FE each](workshop-reactor.md) and a 5×5×5 card check | [Workshop with fix](workshop-play.md) |
 | RFToolsBase <br>`rftoolsbase` | 0.2.34 | Frame resolved four XNet recipes | [Harvest trial](harvest-results.md) |
@@ -47,7 +47,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Tom's Simple Storage <br>`toms_storage` | 0.4.1 | Extracted three ingots | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | Trinkets <br>`trinkets` | 0.4.4 | Glove stayed equipped | [Field trial](trial-results.md) |
 | universalbonemeal <br>`universalbonemeal` | 0.4.2 | Cactus grew and persisted | [Field trial](trial-results.md) |
-| XNet <br>`xnet` | 0.2.51 | Recipes unlocked | [Harvest trial](harvest-results.md) |
+| XNet <br>`xnet` | 0.2.51 | Three filtered item channels and a power channel ran together | [Workshop solo](workshop-smelter.md) |
 | YUNG's Bridges <br>`yungsbridges` | 0.4.2 | River crossing persisted | [Field trial](trial-results.md) |
 
 ## Shared archives

@@ -1,0 +1,386 @@
+{
+  "profile": "Workshop with Outlands, 0342a42, Windows solo",
+  "inputs": {
+    "raw_iron_per_batch": 8,
+    "coal_per_batch": 1,
+    "furnator_coal": 1
+  },
+  "commands": [
+    "dimstorage channel 10 221 -8 271",
+    "dimstorage channel 15 221 -4 271",
+    "xnet channel 1 222 -8 0 item",
+    "xnet connector 1 222 -8 0 3 222 -8 down ext",
+    "xnet connector 1 222 -8 0 6 222 -8 down ins",
+    "xnet filter 1 222 -8 0 3 222 -8 down minecraft:raw_iron",
+    "xnet channel 1 222 -8 1 item",
+    "xnet connector 1 222 -8 1 4 222 -8 down ext",
+    "xnet connector 1 222 -8 1 5 221 -8 east ins",
+    "xnet filter 1 222 -8 1 4 222 -8 down minecraft:coal",
+    "xnet channel 1 222 -8 2 item",
+    "xnet connector 1 222 -8 2 6 220 -8 up ext",
+    "xnet connector 1 222 -8 2 10 222 -8 down ins",
+    "xnet filter 1 222 -8 2 6 220 -8 up minecraft:iron_ingot",
+    "xnet channel 1 222 -8 3 energy",
+    "xnet connector 1 222 -8 3 12 222 -8 down ext",
+    "xnet connector 1 222 -8 3 14 222 -8 down ins",
+    "xnet rate 1 222 -8 3 12 222 -8 down 32",
+    "xnet rate 1 222 -8 3 14 222 -8 down 32",
+    "xnet info 1 222 -8",
+    "dimstorage info 10 221 -8",
+    "dimstorage info 15 221 -4"
+  ],
+  "observations": {
+    "gated": {
+      "ore": {
+        "cobblestone": 9
+      },
+      "fuel": {
+        "charcoal": 3
+      },
+      "furnace": {
+        "raw_iron": 5,
+        "iron_ingot": 3
+      },
+      "local": [
+        0,
+        0
+      ],
+      "remote": [
+        0,
+        0
+      ],
+      "basic_fe": 14960,
+      "starter_fe": 0
+    },
+    "running": {
+      "ore": {
+        "cobblestone": 9
+      },
+      "fuel": {
+        "charcoal": 3
+      },
+      "furnace": {
+        "raw_iron": 4
+      },
+      "local": [
+        1,
+        4
+      ],
+      "remote": [
+        1,
+        4
+      ],
+      "basic_fe": 23296,
+      "starter_fe": 4736
+    },
+    "nearly": {
+      "ore": {
+        "cobblestone": 9
+      },
+      "fuel": {
+        "charcoal": 3
+      },
+      "furnace": {
+        "raw_iron": 2
+      },
+      "local": [
+        1,
+        6
+      ],
+      "remote": [
+        1,
+        6
+      ],
+      "basic_fe": 33152,
+      "starter_fe": 14880
+    },
+    "smelted": {
+      "ore": {
+        "cobblestone": 9
+      },
+      "fuel": {
+        "charcoal": 3
+      },
+      "furnace": {},
+      "local": [
+        1,
+        8
+      ],
+      "remote": [
+        1,
+        8
+      ],
+      "basic_fe": 23552,
+      "starter_fe": 24480
+    },
+    "full": {
+      "ore": {
+        "cobblestone": 9
+      },
+      "fuel": {
+        "charcoal": 3
+      },
+      "furnace": {
+        "raw_iron": 7,
+        "iron_ingot": 1
+      },
+      "barrel": {
+        "iron_ingot": 8
+      },
+      "hopper": {},
+      "local": [
+        54,
+        54
+      ],
+      "remote": [
+        54,
+        54
+      ],
+      "basic_fe": 0,
+      "starter_fe": 48000
+    },
+    "before_restart": {
+      "ore": {
+        "cobblestone": 9
+      },
+      "fuel": {
+        "charcoal": 3
+      },
+      "furnace": {
+        "raw_iron": 5,
+        "iron_ingot": 3
+      },
+      "barrel": {
+        "iron_ingot": 8
+      },
+      "hopper": {},
+      "local": [
+        54,
+        54
+      ],
+      "remote": [
+        54,
+        54
+      ],
+      "basic_fe": 0,
+      "starter_fe": 48000
+    },
+    "after_restart": {
+      "ore": {
+        "cobblestone": 9
+      },
+      "fuel": {
+        "charcoal": 3
+      },
+      "furnace": {
+        "raw_iron": 5,
+        "iron_ingot": 3
+      },
+      "barrel": {
+        "iron_ingot": 8
+      },
+      "hopper": {},
+      "local": [
+        54,
+        54
+      ],
+      "remote": [
+        54,
+        54
+      ],
+      "basic_fe": 0,
+      "starter_fe": 48000
+    },
+    "blocked": {
+      "ore": {
+        "cobblestone": 9
+      },
+      "fuel": {
+        "charcoal": 3
+      },
+      "furnace": {
+        "raw_iron": 1,
+        "iron_ingot": 7
+      },
+      "barrel": {
+        "iron_ingot": 8
+      },
+      "hopper": {},
+      "local": [
+        54,
+        54
+      ],
+      "remote": [
+        54,
+        54
+      ],
+      "basic_fe": 0,
+      "starter_fe": 48000
+    },
+    "backed_up": {
+      "ore": {
+        "cobblestone": 9
+      },
+      "fuel": {
+        "charcoal": 3
+      },
+      "furnace": {
+        "iron_ingot": 8
+      },
+      "barrel": {
+        "iron_ingot": 8
+      },
+      "hopper": {},
+      "local": [
+        54,
+        54
+      ],
+      "remote": [
+        54,
+        54
+      ],
+      "basic_fe": 0,
+      "starter_fe": 48000
+    },
+    "settled": {
+      "ore": {
+        "cobblestone": 9
+      },
+      "fuel": {
+        "charcoal": 3
+      },
+      "furnace": {},
+      "barrel": {
+        "iron_ingot": 8
+      },
+      "hopper": {},
+      "local": [
+        54,
+        61
+      ],
+      "remote": [
+        54,
+        61
+      ],
+      "basic_fe": 0,
+      "starter_fe": 48000
+    },
+    "verified": {
+      "ore": {
+        "cobblestone": 9
+      },
+      "fuel": {
+        "charcoal": 3
+      },
+      "furnace": {},
+      "barrel": {
+        "iron_ingot": 8
+      },
+      "hopper": {},
+      "local": [
+        1,
+        8
+      ],
+      "remote": [
+        1,
+        8
+      ],
+      "basic_fe": 0,
+      "starter_fe": 48000
+    }
+  },
+  "remote_menu": {
+    "filled": {
+      "chest_dirt": 54,
+      "player_dirt": 0,
+      "chest_iron_ingot": 0
+    },
+    "first_moved": {
+      "chest_dirt": 53,
+      "player_dirt": 1,
+      "chest_iron_ingot": 2
+    },
+    "settled": {
+      "chest_dirt": 53,
+      "player_dirt": 1,
+      "chest_iron_ingot": 8
+    },
+    "cleared": {
+      "chest_dirt": 0,
+      "player_dirt": 54,
+      "chest_iron_ingot": 8
+    }
+  },
+  "save": {
+    "channels": [
+      {
+        "type": "item",
+        "enabled": 1,
+        "entries": "3,222,-8,down,ext,10,0,w,single,1,-,ignored,first,off,off,off,-,minecraft:raw_iron,off,off,off,off;6,222,-8,down,ins,10,0,w,single,1,-,ignored,first,off,off,off,-,off,off,off,off"
+      },
+      {
+        "type": "item",
+        "enabled": 1,
+        "entries": "4,222,-8,down,ext,10,0,w,single,1,-,ignored,first,off,off,off,-,minecraft:coal,off,off,off,off;5,221,-8,east,ins,10,0,w,single,1,-,ignored,first,off,off,off,-,off,off,off,off"
+      },
+      {
+        "type": "item",
+        "enabled": 1,
+        "entries": "6,220,-8,up,ext,10,0,w,single,1,-,ignored,first,off,off,off,-,minecraft:iron_ingot,off,off,off,off;10,222,-8,down,ins,10,0,w,single,1,-,ignored,first,off,off,off,-,off,off,off,off"
+      },
+      {
+        "type": "energy",
+        "enabled": 1,
+        "entries": "12,222,-8,down,ext,0,32,-,ignored,off,off,off,off;14,222,-8,down,ins,0,32,-,ignored,off,off,off,off"
+      }
+    ],
+    "items": {
+      "raw": [
+        {
+          "Slot": 0,
+          "count": 9,
+          "id": "minecraft:cobblestone"
+        }
+      ],
+      "fuel": [
+        {
+          "Slot": 0,
+          "count": 3,
+          "id": "minecraft:charcoal"
+        }
+      ],
+      "furnace": [],
+      "hopper": [],
+      "barrel": [
+        {
+          "Slot": 0,
+          "count": 8,
+          "id": "minecraft:iron_ingot"
+        }
+      ],
+      "furnator": [],
+      "output": [
+        {
+          "Slot": 0,
+          "count": 8,
+          "id": "minecraft:iron_ingot"
+        }
+      ],
+      "mirror": [
+        {
+          "Slot": 0,
+          "count": 8,
+          "id": "minecraft:iron_ingot"
+        }
+      ]
+    },
+    "frequencies": {
+      "output": "public,271",
+      "mirror": "public,271"
+    },
+    "energy": {
+      "basic": 0,
+      "starter": 48000
+    }
+  }
+}
