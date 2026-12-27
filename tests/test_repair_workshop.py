@@ -86,6 +86,17 @@ class TestWorkshopRepair(unittest.TestCase):
         self.wear.write_bytes(b"fixed wear")
         self.stock_wear_digest = sha256(b"stock wear").hexdigest()
         self.wear_digest = sha256(b"fixed wear").hexdigest()
+        self.silver_name = "zz_infinity_regions_recipes.zip"
+        self.stock_silver_digest = sha256(b"stock silver").hexdigest()
+        self.silver_digest = sha256(b"fixed silver").hexdigest()
+        world_name = GLOBALS["PAIR"]["WORLD"]
+        self.silver = tuple(
+            world / "datapacks" / self.silver_name
+            for world in (self.workshop / "server" / world_name, self.home / "saves" / world_name)
+        )
+        for path in self.silver:
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"fixed silver")
         self.crystalite_digest = sha256(b"crystalite layers").hexdigest()
         self.cinnamon_digest = sha256(b"cinnamon layers").hexdigest()
         self.old = {"dimstorage": {"version": "0.2.37", "sha256": "old"},
@@ -102,6 +113,9 @@ class TestWorkshopRepair(unittest.TestCase):
             False: self.new,
         }
         self.pins = {
+            "pack/workshop-silver.json": {
+                "file": self.silver_name, "original": self.stock_silver_digest, "sha256": self.silver_digest,
+            },
             "pack/tool-wear.json": {
                 "id": "durabilityviewer", "file": self.wear.name, "sha256": self.wear_digest,
                 "source": {"file": self.wear.name, "sha256": self.stock_wear_digest},
@@ -125,7 +139,7 @@ class TestWorkshopRepair(unittest.TestCase):
         old_hashes = {name: row["sha256"] for name, row in self.old.items()}
         self.combined.write_text(json.dumps({"native_sources": old_hashes, "profiles": {"client": 119}}))
         self.receipt.write_text(json.dumps({
-            "native": old_hashes, "world": {"pack": "hash"},
+            "native": old_hashes, "world": {"pack": "hash", self.silver_name: self.silver_digest},
             "resources": {self.layers.name: self.cinnamon_digest},
             "client": {"ae2_horizon": "old WASM", "durabilityviewer": self.wear_digest},
             "server": {"ae2_horizon": "old WASM"},
@@ -134,10 +148,10 @@ class TestWorkshopRepair(unittest.TestCase):
         old_engine = json.dumps((self.versions / OLD / "horizon-client.exe").as_posix())
         self.config.write_bytes(f"[engine]\r\npath = {old_engine}\r\nresources = 'verified'\r\n".encode())
         self.save = self.home / "saves/InfinityHarvest/level.dat"
-        self.save.parent.mkdir(parents=True)
+        self.save.parent.mkdir(parents=True, exist_ok=True)
         self.save.write_bytes(b"existing world")
         self.files = (self.support, self.combined, self.receipt, self.config, self.save, self.entry,
-                      self.layers, self.wear, *self.jei_files, *self.archives)
+                      self.layers, self.wear, *self.jei_files, *self.archives, *self.silver)
         self.baseline = tuple(path.read_bytes() for path in self.files)
         self.launcher = Launcher(self.home)
 
@@ -147,6 +161,7 @@ class TestWorkshopRepair(unittest.TestCase):
         self.patch_jei = Mock(side_effect=self.install_jei)
         self.render_layers = Mock(return_value=b"cinnamon layers")
         self.patch_wear = Mock(return_value=b"fixed wear")
+        self.patch_silver = Mock(return_value=b"fixed silver")
         self.upgrade_jei = Mock(side_effect=self.install_jei)
         self.patch_ae2 = Mock(side_effect=lambda original, _: {
             b"old WASM": b"new WASM"}[original])
@@ -164,7 +179,8 @@ class TestWorkshopRepair(unittest.TestCase):
                                          "ae2_payload": self.patch_ae2}}[name]))
         self.enterContext(patch.dict(GLOBALS["PAIR"], read=self.pins.__getitem__))
         self.enterContext(patch.dict(GLOBALS["PAIR"]["wear_payload"].__globals__,
-                                     tool=lambda name: {"tool-wear": {"payload": self.patch_wear}}[name]))
+                                     tool=lambda name: {"tool-wear": {"payload": self.patch_wear},
+                                                        "workshop-silver": {"payload": self.patch_silver}}[name]))
         self.enterContext(patch.dict(GLOBALS["CHECK"], native_pins=lambda **_: (None, {key: {} for key in self.old}),
                                      source_hash=self.source_hash))
         self.enterContext(patch.dict(GLOBALS["FIX"], install=self.fix_chest))
@@ -196,7 +212,8 @@ class TestWorkshopRepair(unittest.TestCase):
                          {"dimstorage": "new", "other": "Reviewed code", "jei_hzn": "new renderer"})
         self.assertEqual(combined["profiles"], {"client": 119})
         self.assertEqual(json.loads(self.receipt.read_bytes()),
-                         {"native": combined["native_sources"], "world": {"pack": "hash"},
+                         {"native": combined["native_sources"],
+                          "world": {"pack": "hash", self.silver_name: self.silver_digest},
                           "resources": {self.layers.name: self.cinnamon_digest},
                           "client": {"ae2_horizon": "new WASM", "durabilityviewer": self.wear_digest},
                           "server": {"ae2_horizon": "new WASM"}})
@@ -475,9 +492,41 @@ class TestWorkshopRepair(unittest.TestCase):
         self.assertEqual(self.launcher.rows[1]["version"], NEW)
         self.assertFalse((self.workshop / ".repair-dimstorage").exists())
 
+    def set_stock_silver(self):
+        for path in self.silver:
+            path.write_bytes(b"stock silver")
+        receipt = json.loads(self.receipt.read_bytes())
+        receipt["world"][self.silver_name] = self.stock_silver_digest
+        self.receipt.write_text(json.dumps(receipt))
+
+    def test_silver_only_upgrade_needs_no_native_build(self):
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.set_stock_silver()
+        self.reuse.reset_mock()
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.reuse.assert_not_called()
+        self.patch_silver.assert_called_once_with(b"stock silver")
+        self.assertEqual(self.launcher.builds, 1)
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertEqual(self.save.read_bytes(), b"existing world")
+        self.assertEqual([path.read_bytes() for path in self.silver], [b"fixed silver"] * 2)
+        self.assertEqual(json.loads(self.receipt.read_bytes())["world"][self.silver_name], self.silver_digest)
+        self.assertFalse(REPAIR(self.launcher, self.versions)[1])
+
+    def test_silver_mixed_versions_refuse_to_write(self):
+        self.set_stock_silver()
+        self.silver[0].write_bytes(b"fixed silver")
+        before = tuple(path.read_bytes() for path in self.files)
+        with self.assertRaisesRegex(ValueError, "Unexpected original Workshop silver datapack"):
+            REPAIR(self.launcher, self.versions)
+        self.assertEqual(tuple(path.read_bytes() for path in self.files), before)
+        self.patch_silver.assert_not_called()
+        self.assertEqual(self.launcher.builds, 0)
+
     def test_joint_upgrade_rolls_back_layers_and_native_changes(self):
         self.set_crystalite_pack()
         self.set_stock_wear()
+        self.set_stock_silver()
         before = tuple(path.read_bytes() for path in self.files)
         self.check.side_effect = [None, ValueError("final check failed")]
         with self.assertRaisesRegex(ValueError, "final check failed"):

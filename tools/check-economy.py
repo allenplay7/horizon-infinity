@@ -45,8 +45,11 @@ class Recipe:
         return value
 
 
+FILTER = re.compile(r"data/([^/]+)/recipe_filter/(.+)[.]json")
+
+
 def relevant(name):
-    return RECIPE.fullmatch(name) or TAG.fullmatch(name)
+    return RECIPE.fullmatch(name) or TAG.fullmatch(name) or FILTER.fullmatch(name)
 
 
 def local_data(archive_paths, source_root, vanilla):

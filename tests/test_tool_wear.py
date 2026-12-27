@@ -28,6 +28,10 @@ class WearTests(unittest.TestCase):
     def test_two_survival_guests(self):
         data = json.loads((ROOT / "tests/tool-wear.json").read_bytes())
         self.assertEqual(data["clients"], [PIN["source"]["version"], PIN["version"]])
+        counts = data["solo_red_pixels"]
+        self.assertGreater(counts["soloWear"], 0)
+        self.assertGreater(counts["soloLast"], 0)
+        self.assertEqual(counts["soloGone"], 0)
         first = data["first_warning_pixels"]
         for stage, damage, count, color in (
             ("healthy", 1550, 1, None), ("yellow", 1551, 2, "yellow"),

@@ -75,7 +75,7 @@ The [extra structure test](structures.md) covered solo play and one guest on a l
 | Native preview setup | The separate native profile uses exact source archives and requires source review and explicit trust before building. [Mekanism archive](https://github.com/allenplay7/horizon-infinity/releases/tag/native-input-0342a42) · [Native setup](native-setup.md) |
 | Lootr | Horizon rejected nine advancement files using five custom trigger IDs. Two players received independent loot and retained both claims on restart. New [Workshop + Outlands builds](workshop-full.md#personal-loot) restore all nine. Older builds still skip them. [Upstream QA](https://github.com/allenplay7/lootr-horizon/blob/cce461a/docs/QA-ADVANCEMENT-ADMISSION-0342A42.md) · [Technical diagnosis](../integrations/lootr/README.md) |
 | Foundry | Foundry and the original Iron Furnaces share block and item IDs. Install one only. Foundry’s optional recipe transfer hook targets a different JEI port from the public pack. Six conditional recipes require Allthemodium. |
-| Shared materials | The native preview lacked a silver provider. The optional materials add-on supplies one. All five ores generated in fresh chunks. Silver ingot and silver furnace crafting worked with seeded inputs. Miner tag lookup still needs testing. |
+| Shared materials | Packing and unpacking can change silver and gem item IDs. [Update Workshop](workshop-silver.md) to use all three silver ingots in the affected Vast Ores recipes. Exact item filters still distinguish the IDs. |
 | Power and inventories | The [coal-fed Miner link](outlands-power.md) supports a regular Refined Storage Controller directly above a standard Miner. It provides up to 100 FE per 20 ticks with a 200 FE reserve. Larger networks, cables and simultaneous mining need separate tests. |
 | Java scripts | We have no verified KubeJS execution path on this build. Custom content uses original data and Horizon APIs. No ATM10 quests, rewards or scripts are redistributed. |
 
@@ -83,7 +83,7 @@ The [extra structure test](structures.md) covered solo play and one guest on a l
 
 The [preflight](../integrations/native/README.md) checks package hashes, declared dependencies, namespaces, tags and comparable recipe inputs. It cannot detect every dynamically registered ID, key collision, item duplication loop, side effect or balance issue. GitHub and GitLab searches are bounded. Maintainers still need to review source, licenses and gameplay before promoting a candidate.
 
-[Recipe audit](economy.md) covers 2,991 active recipes in the field trial. Five shared tags have multiple item IDs. Machine processing and mixed-material loops still need gameplay checks.
+The [Workshop audit](economy.md#full-workshop) checked 9,129 supported recipes and found 14 overlapping pairs. [Gameplay checks](workshop-silver.md) show the selected outputs. Machine processing and mixed-material loops still need separate checks.
 
 Submit individual mod fixes to the relevant upstream port repository. [Upstream projects](port-choices.md#upstream-projects)
 

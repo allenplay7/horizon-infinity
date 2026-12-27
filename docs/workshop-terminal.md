@@ -17,7 +17,7 @@ python tools/install.py --check-workshop
 
 The repair checks the original packages and updates the same profile and local server. It keeps your saves. Native code runs with your Windows account permissions. Update every guest and host together.
 
-If you have JEI `.17.2`, the repair can update the AE2 archives and [cinnamon sapling model](workshop-checks.md#cinnamon-saplings-and-xnet-blocks) without rebuilding the game. The repair also updates [Durability Viewer](outlands-hud.md#tool-wear-and-repair) on the client. Earlier JEI versions may require a native build. The repair also includes earlier DimStorage fixes.
+If you have JEI `.17.2`, the repair can update the AE2 archives and [cinnamon sapling model](workshop-checks.md#cinnamon-saplings-and-xnet-blocks) without rebuilding the game. It updates [Durability Viewer](outlands-hud.md#tool-wear-and-repair) on the client and [seven silver recipes](workshop-silver.md) in the existing ZIP on both sides. Earlier JEI versions may require a native build. The repair also includes earlier DimStorage fixes.
 
 Review the changes and choose **Back Up and Open**. If a recipe does not transfer immediately after opening the first terminal, wait a few seconds and try again. The regular Outlands profile uses a different recipe viewer.
 

@@ -19,7 +19,7 @@ The installer checks 62 registry packages, three client extras, the registration
 
 ## Install Workshop with Outlands
 
-**Existing Workshop players** can [repair the installed profile](workshop-terminal.md#update-workshop) without creating a new world. This updates ME terminals and JEI and includes the [DimStorage fix](workshop-dimensional.md) and [low durability warnings](outlands-hud.md#tool-wear-and-repair).
+**Existing Workshop players** can [repair the installed profile](workshop-terminal.md#update-workshop) without creating a new world. This updates [silver recipes](workshop-silver.md), ME terminals and JEI. It includes the [DimStorage fix](workshop-dimensional.md) and [low durability warnings](outlands-hud.md#tool-wear-and-repair).
 
 After steps 1 and 2 above, choose this command for [Workshop, Harvest, Automation and Outlands together](workshop-full.md). You only need one install. Keep the project and game on the same drive. **Native mods run with your Windows account permissions.** The launcher remembers this permission.
 

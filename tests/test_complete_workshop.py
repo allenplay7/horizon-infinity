@@ -119,6 +119,7 @@ class CompleteWorkshopTests(unittest.TestCase):
         files = TOOL["snapshot"](self.root)
         staged = []
         wear_patched = []
+        silver_patched = []
 
         def enhance(root, trial, cache, baseline, reuse):
             staged.append(trial)
@@ -136,6 +137,7 @@ class CompleteWorkshopTests(unittest.TestCase):
             "native_check": lambda _: result["native"],
             "enhance": enhance,
             "patch_wear": wear_patched.append,
+            "patch_silver": lambda trial: silver_patched.append(trial) or {},
             "inventory": lambda *_: {k: result[k] for k in ("client", "server", "resources")},
             "verify_lock": lambda record: self.assertEqual(record, result),
             "read": lambda name: TOOL["read"](name) if name == "pack/workshop-terminal.json" else result,
@@ -144,6 +146,7 @@ class CompleteWorkshopTests(unittest.TestCase):
                                               reuse=self.root.parent / "converted"), result)
         self.assertEqual(len(staged), 1)
         self.assertEqual(staged, wear_patched)
+        self.assertEqual(staged, silver_patched)
         self.assertFalse(staged[0].exists())
         self.assertEqual(TOOL["snapshot"](self.root), files)
         self.assertFalse((self.root / RECEIPT).exists())
@@ -318,6 +321,39 @@ class CompleteWorkshopTests(unittest.TestCase):
         pins["client"][key] = "0" * 64
         with self.assertRaisesRegex(ValueError, "client.*durabilityviewer"):
             TOOL["verify_lock"](pins)
+
+    def test_silver_patch_preserves_original_world_pack_links(self):
+        stock = self.root / "stock-silver.zip"
+        stock.write_bytes(b"original silver")
+        patched = b"patched silver"
+        pin = {"file": "zz_infinity_regions_recipes.zip", "original": sha256(stock.read_bytes()).hexdigest(),
+               "sha256": sha256(patched).hexdigest()}
+        paths = TOOL["silver_paths"](self.root, self.root / "client", pin)
+        for path in paths:
+            path.hardlink_to(stock)
+        with patch.dict(SCOPE, read=lambda _: pin, tool=lambda _: {"payload": lambda _: patched}):
+            self.assertEqual(TOOL["patch_silver"](self.root), {pin["file"]: pin["sha256"]})
+        self.assertEqual(stock.read_bytes(), b"original silver")
+        self.assertTrue(paths[0].samefile(paths[1]))
+        self.assertEqual(paths[0].read_bytes(), patched)
+
+    def test_silver_lock_accepts_only_reviewed_revisions(self):
+        record = TOOL["read"]("pack/workshop-outlands.json")
+        pin = TOOL["read"]("pack/workshop-silver.json")
+        TOOL["verify_lock"](record)
+        record["world"][pin["file"]] = pin["sha256"]
+        TOOL["verify_lock"](record)
+        record["world"][pin["file"]] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "world.*zz_infinity_regions_recipes"):
+            TOOL["verify_lock"](record)
+
+    def test_check_rejects_mixed_silver_revisions(self):
+        paths = TOOL["silver_paths"](self.root, self.root / "client", {"file": "zz_infinity_regions_recipes.zip"})
+        paths[0].write_bytes(b"old silver")
+        paths[1].write_bytes(b"new silver")
+        with patch.dict(SCOPE, inventory=lambda *_, **__: {}, native_check=lambda *_, **__: {}):
+            with self.assertRaisesRegex(ValueError, "world packs differ across sides"):
+                TOOL["check"](self.root)
 
     def test_client_atlases_require_the_entire_reviewed_combination(self):
         stock = TOOL["read"]("pack/workshop-outlands.json")

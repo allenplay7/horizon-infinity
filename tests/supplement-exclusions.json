@@ -6,6 +6,7 @@
       "wasm": 86
     },
     "minecraft": "26.4.1",
+    "recipes_sha256": "bc377946205ceb3f6687c68d1b0e3760d16e679fe2e0aec6951912a86c107d8c",
     "scope": "Static paths and exact recipe inputs. Runtime registrations, asset redirects and tag equivalences are outside this audit.",
     "workshop_world_zips": [
       "explorify.zip",

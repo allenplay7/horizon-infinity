@@ -202,6 +202,38 @@ def patch_wear(trial):
     pending.replace(client)
 
 
+def silver_paths(root, client, pin):
+    if pin["file"] != "zz_infinity_regions_recipes.zip":
+        raise ValueError("Unexpected Workshop silver datapack filename")
+    worlds = (root / "server" / WORLD, client / "saves" / WORLD)
+    return tuple(world / "datapacks" / pin["file"] for world in worlds)
+
+
+def silver_payload(originals, pin):
+    if any(hashlib.sha256(original).hexdigest() != pin["original"] for original in originals):
+        raise ValueError("Unexpected original Workshop silver datapack")
+    patched = tool("workshop-silver")["payload"](originals[0])
+    if hashlib.sha256(patched).hexdigest() != pin["sha256"]:
+        raise ValueError("Unexpected patched Workshop silver datapack")
+    return patched
+
+
+def patch_silver(trial):
+    pin = read("pack/workshop-silver.json")
+    server, client = silver_paths(trial, trial / "client", pin)
+    for path in (server, client):
+        ordinary(path)
+    payload = silver_payload((server.read_bytes(), client.read_bytes()), pin)
+    pending = trial / ".workshop-silver.zip"
+    link = trial / ".workshop-silver-client.zip"
+    with pending.open("xb") as output:
+        output.write(payload)
+    link.hardlink_to(pending)
+    pending.replace(server)
+    link.replace(client)
+    return {pin["file"]: pin["sha256"]}
+
+
 def enable_solo_pickup(client, server):
     """Workshop excludes server-only archives from its client. Solo uses an integrated server."""
     key = "autopickup"
@@ -339,6 +371,7 @@ def complete(root, cache, *, reuse=None, apply=False):
         if native["jei_hzn"] == read("pack/workshop-terminal.json")["jei"]["source"]:
             patch_terminal(trial)
         patch_wear(trial)
+        packs.update(patch_silver(trial))
         record = inventory(trial, root) | {"native": native, "world": packs}
         verify_lock(record)
         if apply:
@@ -360,6 +393,12 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
     if previous_ae2 and prior_archive:
         raise ValueError("Ambiguous AE2 repair")
     pins = read("pack/workshop-outlands.json")
+    silver = read("pack/workshop-silver.json")
+    name = silver["file"]
+    if name != "zz_infinity_regions_recipes.zip" or pins["world"][name] != silver["original"]:
+        raise ValueError("Unexpected Workshop silver datapack pin")
+    if record["world"].get(name) == silver["sha256"]:
+        pins["world"][name] = silver["sha256"]
     wear = read("pack/tool-wear.json")
     key = wear["id"]
     if key != "durabilityviewer" or pins["client"][key] != wear["source"]["sha256"] or key in pins["server"]:
@@ -449,8 +488,10 @@ def check(root, *, client=None, previous_ae2=False, prior_archive=False):
             if path.suffix != ".zip" or not path.is_file():
                 raise ValueError(f"Unexpected world pack {path}")
             found[path.name] = digest(path)
+        if "world" in record and found != record["world"]:
+            raise ValueError("Installed Workshop world packs differ across sides")
         record["world"] = found
-        verify_lock(record, previous_ae2=previous_ae2, prior_archive=prior_archive)
+    verify_lock(record, previous_ae2=previous_ae2, prior_archive=prior_archive)
     if record != json.loads((root / RECEIPT).read_bytes()):
         raise ValueError("Installed files differ from stage receipt")
 

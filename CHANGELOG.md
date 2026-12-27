@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Repair Workshop](docs/workshop-terminal.md#update-workshop) to keep [seven silver recipes](docs/workshop-silver.md) working after storage conversions. The [full recipe audit](docs/economy.md#full-workshop) now checks the installed ZIPs, recipe filters, overlapping inputs and longer conversion cycles.
+
 - [Tool wear warnings](docs/outlands-hud.md#tool-wear-and-repair) appear at ten uses or fewer on updated full clients. Inventory HUD Next still shows the regular counts beside the hotbar.
 
 - [Update Workshop](docs/workshop-terminal.md#update-workshop) to fix false offline messages and repeated clicks on a shared AE2 crafting CPU. [Two players finished the same paused order](docs/workshop-terminal.md#keep-the-cpu-display-in-sync) after updating the server and both clients.

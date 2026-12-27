@@ -2,7 +2,36 @@
 
 `tools/check-economy.py` compares the server's packaged recipe and material-tag data. It deduplicates identical client and server archives by mod ID and hash, reads the active native source packages, and checks the supplied data without running Horizon or compiling mods.
 
-## Larger multiplayer trial
+## Full Workshop
+
+**[Silver stopped working after you unpacked it?](workshop-silver.md)** The current repair accepts silver from all three ingot providers in the affected recipes.
+
+The [full scan](../tests/workshop-economy.json) covers the 119-package client, 104-package server and 13 enabled world ZIPs with Minecraft 26.4.1. It checks the installed files against their receipt and reads world packs in the order recorded in the solo save. It checks the dedicated save order when that world has started. The 28 world replacements take priority before testing load conditions. Vast Unify applied 260 rules and changed 33 recipe documents in the updated data.
+
+| Check | Result |
+| --- | --- |
+| Supported recipes | 9,129 |
+| Different outputs for identical normalized inputs | 0 |
+| Different outputs possible through overlapping inputs | 14 pairs |
+| Single-item conversions checked, including cooking | 9,160 distinct directed edges |
+| Positive quantity cycles detected | 0 |
+| Not modeled | 1,136 recipes with unsupported types and 8 unsupported shapes |
+
+**[All 14 pairs received a gameplay check](workshop-silver.md#how-we-tested).** Eight involve silver smelting or blasting, five involve silver storage, and one involves blackstone. We observed the actual output for each pair in either a dedicated or solo world. A different load order or version may select a different recipe.
+
+The scan uses concrete items from known additive tags. It found 128 ingredient slots without a resolved candidate. Optional references, dynamically registered recipes, recipes outside the supported types and missing tag members can hide other conflicts. The conversion check uses exact quantity ratios across cycles of any length where one ingredient can fill every input slot. It excludes mixed inputs, changing components, remainders and fuel costs. It does not prove the absence of duplication bugs.
+
+### Recheck a stopped Workshop profile
+
+Use the installed Workshop folder, the local 26.4.1 client JAR and the `crates/horizon-core/src/convention_tags.rs` file from Horizon `0342a42`. Open and save InfinityHarvest once before checking. From the project folder, run the following with your paths.
+
+```powershell
+python tools/check-workshop-economy.py PATH_TO_PROFILE --vanilla PATH_TO_JAR --horizon-tags PATH_TO_CONVENTION_TAGS
+```
+
+[Input matching](../tools/check-workshop-economy.py) · [Recipe filters](../tools/recipe-filters.py) · [Conversion checks](../tools/check-conversions.py) · [Live results](../tests/workshop-silver.json)
+
+## Earlier multiplayer trial
 
 The [96-package audit](../tests/regions-economy.json) covers the Automation trial, including the retained VastStar archive. It found two exact collisions. Both came from Regions Unexplored. Add `--regions-recipes` when running the command below to model the world overrides. The corrected scan found zero exact input conflicts and zero single-material conversion gains in up to four steps. We crafted all four outputs in the running world. The scan excludes 1,158 recipes with unsupported types, six unsupported shapes and six gated recipes. [Live results](harvest-results.md#after-the-automation-update)
 

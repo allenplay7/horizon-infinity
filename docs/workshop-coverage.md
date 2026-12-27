@@ -37,7 +37,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Mekanism: Tools <br>`mekanismtools` | 0.2.9 | Refined Obsidian Pickaxe opened cages and the sword damaged the dragon | [Workshop solo](workshop-end.md#stronghold-and-dragon) |
 | Mining Gadgets <br>`mininggadgets` | 0.2.25 | Mining stone consumed 200 FE | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | Mystical Agriculture <br>`mysticalagriculture` | 0.2.46 | [Grew, harvested, crafted seeds and replanted Inferium](workshop-field.md) | [Workshop with fix](workshop-play.md) |
-| Occultism <br>`occultism_horizon` | 0.14.0-alpha.1 | Spirit Fire converted a diamond | [Field trial](trial-results.md) |
+| Occultism <br>`occultism_horizon` | 0.14.0-alpha.1 | Spirit Fire converted a diamond. [Silver storage](workshop-silver.md#what-comes-out-of-storage) | [Field trial](trial-results.md) |
 | Powah <br>`powah` | 0.2.78 | Cell [received 48,000 FE through XNet](workshop-smelter.md#try-it) and [retained reactor energy](workshop-reactor.md) | [Harvest trial](harvest-results.md) |
 | Radiant Gear <br>`radiantgear` | 0.4.2 | A Wearable Lantern lit the room while equipped. Removing it restored darkness with both hands empty and Dynamic lights enabled. | [Workshop with fix](workshop-play.md) |
 | RFTools Builder <br>`rftoolsbuilder` | 0.2.39 | [Three placements at 500 FE each](workshop-reactor.md) and a 5×5×5 card check | [Workshop with fix](workshop-play.md) |
@@ -68,7 +68,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Factory Blocks <br>`factory_blocks` | 1.4.2 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Flesh to Leather <br>`flesh_to_leather` | 1.0.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | GearBox WAILA <br>`gearbox_waila` | 0.1.2+infinity.1 | Drawer identified after rejoining | [Full Workshop](workshop-full.md#what-passed) |
-| Horizon Infinity Materials <br>`infinity_materials` | 0.1.1-atm8.8 | Silver crafted and used in furnace | [Native trial](results.md) |
+| Horizon Infinity Materials <br>`infinity_materials` | 0.1.1-atm8.8 | Silver crafted and used in furnace. [Mixed silver rods](workshop-silver.md) | [Native trial](results.md) |
 | Horizon Infinity Occultism Dust Smelting <br>`infinity_occultism_dusts` | 0.1.0 | Three dusts smelted into ingots | [Harvest trial](harvest-results.md) |
 | Infinity Core <br>`infinity_core` | 0.1.0 | Core crafted with two Relays | [Native trial](results.md) |
 | Infinity Expedition <br>`infinity_expedition` | 0.1.0 | Quest progression | [Outlands](outlands-core.md) |
@@ -103,16 +103,16 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Repurposed Structures (Outposts, Witch Huts, Mineshafts and Ruins) <br>`repurposed_structures` | 0.1.11 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Right-Click Crops <br>`right_click_crops` | 2.0.1 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Salvage <br>`salvage` | 1.2.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
-| Silent's Gems <br>`silentgems` | 5.2.0 | All 28 ore families found in solo and on the server | [Three dimensions](workshop-terrain.md) |
+| Silent's Gems <br>`silentgems` | 5.2.0 | All 28 ore families found in solo and on the server. [Three gem round trips](workshop-silver.md#what-comes-out-of-storage) | [Three dimensions](workshop-terrain.md) |
 | Silk Spawners <br>`silk_spawners` | 1.3.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Simply Light <br>`simplylight` | 0.2.3 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Underground Villages Mod <br>`underground_villages` | 0.1.2 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Useful Armory <br>`useful_armory` | 0.1.6 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Vast Compressed <br>`vastcompressed` | 0.1.1 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Vast Depths <br>`vastdepths` | 0.4.2 | See individual result and limitations | [Outlands](outlands-checks.md) |
-| Vast Ores <br>`vastores` | 0.4.1 | See individual result and limitations | [Outlands](outlands-checks.md) |
+| Vast Ores <br>`vastores` | 0.4.1 | All seven repaired silver recipes and both furnace types | [Silver](workshop-silver.md) |
 | Vast Star <br>`vaststar` | 0.1.1 | Replacement Valor Core recipe unlocked | [Full Workshop](workshop-full.md#what-passed) |
-| Vast Unify <br>`vastunify` | 0.1.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
+| Vast Unify <br>`vastunify` | 0.1.0 | [260 recipe rules](economy.md#full-workshop) and gem storage conversions | [Storage](workshop-silver.md#what-comes-out-of-storage) |
 | Vein Miner <br>`gearbox_veinminer` | 0.1.3 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Wearable lanterns <br>`trinketlantern` | 1.0.1-horizon.3 | Lantern equipped in slot 310 | [Workshop with fix](workshop-play.md) |
 | Wild Ruins <br>`wildruins` | 1.0.0 | See individual result and limitations | [Outlands](outlands-checks.md) |

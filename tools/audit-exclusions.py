@@ -139,7 +139,7 @@ def examples(supplements, vanilla):
     }
 
 
-def client_files(client):
+def client_files(client, world):
     """Collect literal data and asset paths. Keep recipe inputs even when multiple mods use one path."""
     repair = runpy.run_path(str(ROOT / "tools/repair-workshop.py"))
     pair = repair["PAIR"]
@@ -148,7 +148,7 @@ def client_files(client):
     repair["verify_sources"](root / "native-source", projects)
     record = pair["inventory"](root, root, client=client)
     pair["verify_lock"](record | {"native": {k: p["sha256"] for k, p in projects.items()},
-                                  "world": pair["read"]("pack/workshop-outlands.json")["world"]})
+                                  "world": world})
     paths, assets, recipes = {}, set(), defaultdict(list)
 
     def add(data, names):
@@ -185,6 +185,10 @@ def audit(cache, vanilla_jar, workshop_datapacks, workshop_client=None):
     defaults = {}
     assets = set()
     world = json.loads((ROOT / "pack/workshop-outlands.json").read_bytes())["world"]
+    silver = json.loads((ROOT / "pack/workshop-silver.json").read_bytes())
+    recipe_file = workshop_datapacks / silver["file"]
+    if hashlib.sha256(recipe_file.read_bytes()).hexdigest() == silver["sha256"]:
+        world[silver["file"]] = silver["sha256"]
     for name, digest in world.items():
         path = workshop_datapacks / name
         verify(path, digest)
@@ -210,8 +214,9 @@ def audit(cache, vanilla_jar, workshop_datapacks, workshop_client=None):
         },
     }
     if workshop_client:
-        counts, baseline = client_files(workshop_client)
+        counts, baseline = client_files(workshop_client, world)
         result["baseline"]["client"] = counts
+        result["baseline"]["recipes_sha256"] = world[silver["file"]]
         result["baseline"]["scope"] = ("Static paths and exact recipe inputs. Runtime registrations, "
                                        "asset redirects and tag equivalences are outside this audit.")
         for name, (data, resource_paths) in supplements.items():

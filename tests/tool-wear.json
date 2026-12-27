@@ -350,5 +350,10 @@
         "ticks": 11
       }
     ]
+  },
+  "solo_red_pixels": {
+    "soloLast": 72,
+    "soloGone": 0,
+    "soloWear": 88
   }
 }

@@ -1,0 +1,946 @@
+{
+  "furnaces": [
+    {
+      "input": "vastores:silver_ore",
+      "station": "furnace",
+      "position": [
+        434,
+        221,
+        296
+      ],
+      "recipe": "vastores:smelting/silver_ingot_from_silver_ore",
+      "result": "vastores:silver_ingot"
+    },
+    {
+      "input": "vastores:silver_ore",
+      "station": "blast_furnace",
+      "position": [
+        434,
+        221,
+        297
+      ],
+      "recipe": "vastores:blasting/silver_ingot_from_silver_ore",
+      "result": "vastores:silver_ingot"
+    },
+    {
+      "input": "vastores:deepslate_silver_ore",
+      "station": "furnace",
+      "position": [
+        435,
+        221,
+        296
+      ],
+      "recipe": "vastores:smelting/silver_ingot_from_deepslate_silver_ore",
+      "result": "vastores:silver_ingot"
+    },
+    {
+      "input": "vastores:deepslate_silver_ore",
+      "station": "blast_furnace",
+      "position": [
+        435,
+        221,
+        297
+      ],
+      "recipe": "vastores:blasting/silver_ingot_from_deepslate_silver_ore",
+      "result": "vastores:silver_ingot"
+    },
+    {
+      "input": "vastores:raw_silver",
+      "station": "furnace",
+      "position": [
+        436,
+        221,
+        296
+      ],
+      "recipe": "vastores:smelting/silver_ingot_from_raw_silver",
+      "result": "vastores:silver_ingot"
+    },
+    {
+      "input": "vastores:raw_silver",
+      "station": "blast_furnace",
+      "position": [
+        436,
+        221,
+        297
+      ],
+      "recipe": "vastores:blasting/silver_ingot_from_raw_silver",
+      "result": "vastores:silver_ingot"
+    },
+    {
+      "input": "vastores:silver_dust",
+      "station": "furnace",
+      "position": [
+        437,
+        221,
+        296
+      ],
+      "recipe": "vastores:smelting/silver_ingot_from_dust",
+      "result": "vastores:silver_ingot"
+    },
+    {
+      "input": "vastores:silver_dust",
+      "station": "blast_furnace",
+      "position": [
+        437,
+        221,
+        297
+      ],
+      "recipe": "vastores:blasting/silver_ingot_from_dust",
+      "result": "vastores:silver_ingot"
+    },
+    {
+      "input": "occultism:silver_ore",
+      "station": "furnace",
+      "position": [
+        438,
+        221,
+        296
+      ],
+      "recipe": "occultism:smelting_silver_ingot_from_ore",
+      "result": "occultism:silver_ingot"
+    },
+    {
+      "input": "occultism:silver_ore",
+      "station": "blast_furnace",
+      "position": [
+        438,
+        221,
+        297
+      ],
+      "recipe": "occultism:blasting_silver_ingot_from_ore",
+      "result": "occultism:silver_ingot"
+    },
+    {
+      "input": "occultism:silver_ore_deepslate",
+      "station": "furnace",
+      "position": [
+        439,
+        221,
+        296
+      ],
+      "recipe": "occultism:smelting_silver_ingot_from_ore",
+      "result": "occultism:silver_ingot"
+    },
+    {
+      "input": "occultism:silver_ore_deepslate",
+      "station": "blast_furnace",
+      "position": [
+        439,
+        221,
+        297
+      ],
+      "recipe": "occultism:blasting_silver_ingot_from_ore",
+      "result": "occultism:silver_ingot"
+    },
+    {
+      "input": "occultism:raw_silver",
+      "station": "furnace",
+      "position": [
+        440,
+        221,
+        296
+      ],
+      "recipe": "occultism:smelting_silver_ingot_from_raw",
+      "result": "occultism:silver_ingot"
+    },
+    {
+      "input": "occultism:raw_silver",
+      "station": "blast_furnace",
+      "position": [
+        440,
+        221,
+        297
+      ],
+      "recipe": "occultism:blasting_silver_ingot_from_raw",
+      "result": "occultism:silver_ingot"
+    },
+    {
+      "input": "occultism:silver_dust",
+      "station": "furnace",
+      "position": [
+        441,
+        221,
+        296
+      ],
+      "recipe": "occultism:smelting_silver_ingot_from_dust",
+      "result": "occultism:silver_ingot"
+    },
+    {
+      "input": "occultism:silver_dust",
+      "station": "blast_furnace",
+      "position": [
+        441,
+        221,
+        297
+      ],
+      "recipe": "occultism:blasting_silver_ingot_from_dust",
+      "result": "occultism:silver_ingot"
+    }
+  ],
+  "storage": [
+    {
+      "input": "vastores:silver_ingot",
+      "packed": "occultism:silver_block",
+      "returned": [
+        "occultism:silver_ingot",
+        9
+      ]
+    },
+    {
+      "input": "vastores:silver_nugget",
+      "packed": "occultism:silver_ingot",
+      "returned": [
+        "occultism:silver_nugget",
+        9
+      ]
+    },
+    {
+      "input": "vastores:raw_silver",
+      "packed": "occultism:raw_silver_block",
+      "returned": [
+        "occultism:raw_silver",
+        9
+      ]
+    },
+    {
+      "input": "occultism:silver_ingot",
+      "packed": "occultism:silver_block",
+      "returned": [
+        "occultism:silver_ingot",
+        9
+      ]
+    },
+    {
+      "input": "occultism:silver_nugget",
+      "packed": "occultism:silver_ingot",
+      "returned": [
+        "occultism:silver_nugget",
+        9
+      ]
+    },
+    {
+      "input": "occultism:raw_silver",
+      "packed": "occultism:raw_silver_block",
+      "returned": [
+        "occultism:raw_silver",
+        9
+      ]
+    },
+    {
+      "input": "vastores:ruby",
+      "packed": "vastores:ruby_block",
+      "returned": [
+        "vastores:ruby",
+        9
+      ]
+    },
+    {
+      "input": "vastores:sapphire",
+      "packed": "vastores:sapphire_block",
+      "returned": [
+        "vastores:sapphire",
+        9
+      ]
+    },
+    {
+      "input": "vastores:peridot",
+      "packed": "vastores:peridot_block",
+      "returned": [
+        "vastores:peridot",
+        9
+      ]
+    },
+    {
+      "input": "silentgems:ruby",
+      "packed": "vastores:ruby_block",
+      "returned": [
+        "vastores:ruby",
+        9
+      ]
+    },
+    {
+      "input": "silentgems:sapphire",
+      "packed": "vastores:sapphire_block",
+      "returned": [
+        "vastores:sapphire",
+        9
+      ]
+    },
+    {
+      "input": "silentgems:peridot",
+      "packed": "vastores:peridot_block",
+      "returned": [
+        "vastores:peridot",
+        9
+      ]
+    },
+    {
+      "input": "infinity_materials:silver_ingot",
+      "packed": "occultism:silver_block",
+      "returned": [
+        "occultism:silver_ingot",
+        9
+      ]
+    }
+  ],
+  "other": {
+    "blackstone": {
+      "grid": [
+        "minecraft:blackstone",
+        "minecraft:blackstone",
+        "minecraft:blackstone",
+        "minecraft:blackstone",
+        null,
+        "minecraft:blackstone",
+        "minecraft:blackstone",
+        "minecraft:blackstone",
+        "minecraft:blackstone"
+      ],
+      "output": [
+        "nethersdelight:blackstone_furnace",
+        1
+      ]
+    },
+    "cobblestone": {
+      "grid": [
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        null,
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone"
+      ],
+      "output": [
+        "minecraft:furnace",
+        1
+      ]
+    },
+    "preBlock": {
+      "grid": [
+        "vastores:silver_block",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "output": [
+        "occultism:silver_ingot",
+        9
+      ]
+    },
+    "preRaw": {
+      "grid": [
+        "vastores:raw_silver_block",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "output": [
+        "vastores:raw_silver",
+        9
+      ]
+    },
+    "soloSingle": {
+      "grid": [
+        "vastores:silver_ingot",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "output": [
+        "occultism:silver_nugget",
+        9
+      ]
+    },
+    "soloIngots": {
+      "grid": [
+        "occultism:silver_nugget",
+        "occultism:silver_nugget",
+        "occultism:silver_nugget",
+        "occultism:silver_nugget",
+        "occultism:silver_nugget",
+        "occultism:silver_nugget",
+        "occultism:silver_nugget",
+        "occultism:silver_nugget",
+        "occultism:silver_nugget"
+      ],
+      "output": [
+        "occultism:silver_ingot",
+        1
+      ]
+    },
+    "soloRod": {
+      "grid": [
+        "infinity_materials:silver_ingot",
+        null,
+        null,
+        "occultism:silver_ingot",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "output": [
+        "vastores:silver_rod",
+        4
+      ]
+    },
+    "mixedRods": {
+      "grid": [
+        "infinity_materials:silver_ingot",
+        null,
+        null,
+        "occultism:silver_ingot",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "output": [
+        "vastores:silver_rod",
+        4
+      ]
+    },
+    "infinityRods": {
+      "grid": [
+        "infinity_materials:silver_ingot",
+        null,
+        null,
+        "infinity_materials:silver_ingot",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "output": [
+        "vastores:silver_rod",
+        4
+      ]
+    },
+    "infinityplate": {
+      "grid": [
+        "vastores:ore_hammer",
+        "infinity_materials:silver_ingot",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "output": [
+        "vastores:silver_plate",
+        1
+      ]
+    },
+    "infinitygear": {
+      "grid": [
+        null,
+        "vastores:silver_plate",
+        null,
+        "vastores:silver_plate",
+        "infinity_materials:silver_ingot",
+        "vastores:silver_plate",
+        null,
+        "vastores:silver_plate",
+        null
+      ],
+      "output": [
+        "vastores:silver_gear",
+        1
+      ]
+    }
+  },
+  "silver": {
+    "rod": {
+      "before": {
+        "grid": [
+          "occultism:silver_ingot",
+          null,
+          null,
+          "occultism:silver_ingot",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": null
+      },
+      "control": {
+        "grid": [
+          "vastores:silver_ingot",
+          null,
+          null,
+          "vastores:silver_ingot",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:silver_rod",
+          4
+        ]
+      },
+      "after": {
+        "grid": [
+          "occultism:silver_ingot",
+          null,
+          null,
+          "occultism:silver_ingot",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:silver_rod",
+          4
+        ]
+      },
+      "repeat": {
+        "grid": [
+          "vastores:silver_ingot",
+          null,
+          null,
+          "vastores:silver_ingot",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:silver_rod",
+          4
+        ]
+      }
+    },
+    "gear": {
+      "before": {
+        "grid": [
+          null,
+          "vastores:silver_plate",
+          null,
+          "vastores:silver_plate",
+          "occultism:silver_ingot",
+          "vastores:silver_plate",
+          null,
+          "vastores:silver_plate",
+          null
+        ],
+        "output": null
+      },
+      "control": {
+        "grid": [
+          null,
+          "vastores:silver_plate",
+          null,
+          "vastores:silver_plate",
+          "vastores:silver_ingot",
+          "vastores:silver_plate",
+          null,
+          "vastores:silver_plate",
+          null
+        ],
+        "output": [
+          "vastores:silver_gear",
+          1
+        ]
+      },
+      "after": {
+        "grid": [
+          null,
+          "vastores:silver_plate",
+          null,
+          "vastores:silver_plate",
+          "occultism:silver_ingot",
+          "vastores:silver_plate",
+          null,
+          "vastores:silver_plate",
+          null
+        ],
+        "output": [
+          "vastores:silver_gear",
+          1
+        ]
+      },
+      "repeat": {
+        "grid": [
+          null,
+          "vastores:silver_plate",
+          null,
+          "vastores:silver_plate",
+          "vastores:silver_ingot",
+          "vastores:silver_plate",
+          null,
+          "vastores:silver_plate",
+          null
+        ],
+        "output": [
+          "vastores:silver_gear",
+          1
+        ]
+      }
+    },
+    "plate": {
+      "before": {
+        "grid": [
+          "vastores:ore_hammer",
+          "occultism:silver_ingot",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": null
+      },
+      "control": {
+        "grid": [
+          "vastores:ore_hammer",
+          "vastores:silver_ingot",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:silver_plate",
+          1
+        ]
+      },
+      "after": {
+        "grid": [
+          "vastores:ore_hammer",
+          "occultism:silver_ingot",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:silver_plate",
+          1
+        ]
+      },
+      "repeat": {
+        "grid": [
+          "vastores:ore_hammer",
+          "vastores:silver_ingot",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:silver_plate",
+          1
+        ]
+      }
+    },
+    "dust": {
+      "before": {
+        "grid": [
+          "vastores:ore_hammer",
+          "occultism:raw_silver",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": null
+      },
+      "control": {
+        "grid": [
+          "vastores:ore_hammer",
+          "vastores:raw_silver",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:silver_dust",
+          2
+        ]
+      },
+      "after": {
+        "grid": [
+          "vastores:ore_hammer",
+          "occultism:raw_silver",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:silver_dust",
+          2
+        ]
+      },
+      "repeat": {
+        "grid": [
+          "vastores:ore_hammer",
+          "vastores:raw_silver",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:silver_dust",
+          2
+        ]
+      }
+    },
+    "electrum": {
+      "before": {
+        "grid": [
+          "occultism:silver_dust",
+          "vastores:gold_dust",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": null
+      },
+      "control": {
+        "grid": [
+          "vastores:silver_dust",
+          "vastores:gold_dust",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:electrum_dust",
+          2
+        ]
+      },
+      "after": {
+        "grid": [
+          "occultism:silver_dust",
+          "vastores:gold_dust",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:electrum_dust",
+          2
+        ]
+      },
+      "repeat": {
+        "grid": [
+          "vastores:silver_dust",
+          "vastores:gold_dust",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:electrum_dust",
+          2
+        ]
+      }
+    },
+    "lumium": {
+      "before": {
+        "grid": [
+          "occultism:silver_dust",
+          "vastores:tin_dust",
+          "vastores:tin_dust",
+          "vastores:tin_dust",
+          "minecraft:glowstone_dust",
+          "minecraft:glowstone_dust",
+          null,
+          null,
+          null
+        ],
+        "output": null
+      },
+      "control": {
+        "grid": [
+          "vastores:silver_dust",
+          "vastores:tin_dust",
+          "vastores:tin_dust",
+          "vastores:tin_dust",
+          "minecraft:glowstone_dust",
+          "minecraft:glowstone_dust",
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:lumium_dust",
+          4
+        ]
+      },
+      "after": {
+        "grid": [
+          "occultism:silver_dust",
+          "vastores:tin_dust",
+          "vastores:tin_dust",
+          "vastores:tin_dust",
+          "minecraft:glowstone_dust",
+          "minecraft:glowstone_dust",
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:lumium_dust",
+          4
+        ]
+      },
+      "repeat": {
+        "grid": [
+          "vastores:silver_dust",
+          "vastores:tin_dust",
+          "vastores:tin_dust",
+          "vastores:tin_dust",
+          "minecraft:glowstone_dust",
+          "minecraft:glowstone_dust",
+          null,
+          null,
+          null
+        ],
+        "output": [
+          "vastores:lumium_dust",
+          4
+        ]
+      }
+    },
+    "signalum": {
+      "before": {
+        "grid": [
+          "occultism:silver_dust",
+          "vastores:copper_dust",
+          "vastores:copper_dust",
+          "vastores:copper_dust",
+          "minecraft:redstone",
+          "minecraft:redstone",
+          "minecraft:redstone",
+          "minecraft:redstone",
+          null
+        ],
+        "output": null
+      },
+      "control": {
+        "grid": [
+          "vastores:silver_dust",
+          "vastores:copper_dust",
+          "vastores:copper_dust",
+          "vastores:copper_dust",
+          "minecraft:redstone",
+          "minecraft:redstone",
+          "minecraft:redstone",
+          "minecraft:redstone",
+          null
+        ],
+        "output": [
+          "vastores:signalum_dust",
+          4
+        ]
+      },
+      "after": {
+        "grid": [
+          "occultism:silver_dust",
+          "vastores:copper_dust",
+          "vastores:copper_dust",
+          "vastores:copper_dust",
+          "minecraft:redstone",
+          "minecraft:redstone",
+          "minecraft:redstone",
+          "minecraft:redstone",
+          null
+        ],
+        "output": [
+          "vastores:signalum_dust",
+          4
+        ]
+      },
+      "repeat": {
+        "grid": [
+          "vastores:silver_dust",
+          "vastores:copper_dust",
+          "vastores:copper_dust",
+          "vastores:copper_dust",
+          "minecraft:redstone",
+          "minecraft:redstone",
+          "minecraft:redstone",
+          "minecraft:redstone",
+          null
+        ],
+        "output": [
+          "vastores:signalum_dust",
+          4
+        ]
+      }
+    }
+  }
+}

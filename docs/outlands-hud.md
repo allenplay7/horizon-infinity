@@ -40,7 +40,7 @@ We compared the original and updated viewer side by side with two Survival guest
 
 ![Six low durability alerts visible with the regular equipment panel hidden](images/tool-wear.png)
 
-The warning checks the main hand, offhand, helmet, chestplate, leggings and boots in that order. We checked the display at 960 × 600 with GUI scale 2. This was a multiplayer test. Other GUI scales and the updated solo display still need checking.
+The warning checks the main hand, offhand, helmet, chestplate, leggings and boots in that order. We checked the display at 960 × 600 with GUI scale 2. In the repaired solo world we also saw the red warning at two uses, then one. It disappeared when the tool broke. Other GUI scales still need checking.
 
 [Recorded results](../tests/tool-wear.json) · [Checks](../tests/test_tool_wear.py) · [Source and verification](../integrations/wear/README.md)
 

@@ -52,6 +52,8 @@ class ExclusionAuditTests(unittest.TestCase):
         report = json.loads((ROOT / "tests/supplement-exclusions.json").read_bytes())
         world = json.loads((ROOT / "pack/workshop-outlands.json").read_bytes())["world"]
         self.assertEqual(report["baseline"]["workshop_world_zips"], sorted(world))
+        silver = json.loads((ROOT / "pack/workshop-silver.json").read_bytes())
+        self.assertEqual(report["baseline"]["recipes_sha256"], silver["sha256"])
         self.assertEqual(report["baseline"]["client"], {"native": 33, "resources": 3, "wasm": 86})
         pins = AUDIT["STAGE"]["read_lock"]()
         for name in AUDIT["EXCLUDED"]:
