@@ -1,0 +1,37 @@
+{
+  "pack": "Full Outlands on Windows",
+  "source": "707e78d",
+  "minecraft": "26.4.1",
+  "nightly": "0342a42",
+  "versions": {"ae2": "0.8.7-preview.12.1", "jei": "0.5.0+infinity.3"},
+  "ledger": "progression/pattern-bulk.json",
+  "method": "Assisted Survival on an isolated copy. The original growth save stayed stopped. The run followed the prepared-materials ledger with supplied inputs and operator assistance.",
+  "assistance": {
+    "supplied": "One barrel, one empty AE2 Energy Cell, the ledger's prepared metals, glass, glowstone and redstone, and the exact Storage Kit spares from the ledger.",
+    "coal_for_chamber": 20,
+    "coal_for_furnace": 4,
+    "camp_teleports": true,
+    "temporary_tps_range": [65, 115],
+    "restored_tps": 20
+  },
+  "original_stock": {
+    "certus_carried": 128,
+    "certus_reserved": 28,
+    "certus_used": 100,
+    "oak_logs": 3,
+    "nether_quartz": 3,
+    "barrel_position": [163, 28, 171],
+    "starting_xp": 157,
+    "presses": ["ae2:calculation_processor_press", "ae2:logic_processor_press", "ae2:silicon_press"]
+  },
+  "milestone_xp": {
+    "pattern_workshop": [165, 183],
+    "bulk_grid": [183, 208]
+  },
+  "power": {"cell_position": [163, 29, 173], "remaining_ae": 800},
+  "restart": {
+    "same_slots_components_position_and_xp": true,
+    "both_kits_stored_in_barrel": true,
+    "both_kits_retrieved": true
+  }
+}

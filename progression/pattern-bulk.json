@@ -1,0 +1,125 @@
+{
+  "scope": "Craft and carry both milestone item sets at once, starting with the Storage Kit spares and reusable equipment. The existing Storage Kit hardware stays available.",
+  "recipe_sources": {
+    "minecraft": "26.4.1",
+    "ae2": "0.8.7-preview.12.1",
+    "stock_ae2_sha256": "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952"
+  },
+  "milestones": {
+    "pattern_workshop": {
+      "ae2:pattern_provider": 1,
+      "ae2:molecular_assembler": 1,
+      "ae2:1k_crafting_storage": 1
+    },
+    "bulk_grid": {
+      "ae2:4k_crafting_storage": 1,
+      "ae2:item_storage_cell_16k": 1
+    }
+  },
+  "carry_over": {
+    "ae2:formation_core": 1,
+    "ae2:annihilation_core": 1,
+    "ae2:semi_dark_monitor": 2,
+    "ae2:fluix_glass_cable": 2,
+    "ae2:quartz_fiber": 2,
+    "ae2:quartz_glass": 2,
+    "ae2:fluix_crystal": 1
+  },
+  "materials": {
+    "ae2:certus_quartz_crystal": 100,
+    "minecraft:coal": 4,
+    "minecraft:copper_ingot": 1,
+    "minecraft:glass": 8,
+    "minecraft:glowstone_dust": 4,
+    "minecraft:gold_ingot": 17,
+    "minecraft:iron_ingot": 18,
+    "minecraft:oak_planks": 12,
+    "minecraft:quartz": 3,
+    "minecraft:redstone": 99
+  },
+  "materials_from_raw": {
+    "ae2:certus_quartz_crystal": 100,
+    "minecraft:coal": 9,
+    "minecraft:glowstone_dust": 4,
+    "minecraft:oak_log": 3,
+    "minecraft:quartz": 3,
+    "minecraft:raw_copper": 1,
+    "minecraft:raw_gold": 17,
+    "minecraft:raw_iron": 18,
+    "minecraft:redstone": 99,
+    "minecraft:sand": 8
+  },
+  "reusable": [
+    "minecraft:crafting_table",
+    "minecraft:stonecutter",
+    "minecraft:furnace",
+    "@world/water",
+    "ae2:charger",
+    "ae2:crank",
+    "ae2:inscriber",
+    "ae2:silicon_press",
+    "ae2:logic_processor_press",
+    "ae2:calculation_processor_press"
+  ],
+  "operation_budget": {
+    "furnace": {
+      "ticks": 5200,
+      "total_ticks_from_raw": 14000,
+      "ticks_per_coal": 1600
+    },
+    "inscriber": {
+      "operations": 78,
+      "work_ticks_each": 100,
+      "ae_each": 2000,
+      "total_ae": 156000
+    },
+    "charger": {
+      "operations": 2,
+      "ae_each": 1600,
+      "total_ae": 3200
+    },
+    "note": "Coal in the materials lists covers furnace work with continuous feeding. Budget Inscriber and Charger power separately according to stored charge and the power source."
+  },
+  "raw_preparation": [
+    {"method": "minecraft:crafting_shapeless", "recipe": "minecraft:oak_planks", "batches": 3, "ingredients": {"minecraft:oak_log": 1}, "yield": {"minecraft:oak_planks": 4}},
+    {"method": "minecraft:smelting", "recipe": "minecraft:iron_ingot_from_smelting_raw_iron", "batches": 18, "ingredients": {"minecraft:raw_iron": 1}, "yield": {"minecraft:iron_ingot": 1}, "ticks_per_batch": 200},
+    {"method": "minecraft:smelting", "recipe": "minecraft:gold_ingot_from_smelting_raw_gold", "batches": 17, "ingredients": {"minecraft:raw_gold": 1}, "yield": {"minecraft:gold_ingot": 1}, "ticks_per_batch": 200},
+    {"method": "minecraft:smelting", "recipe": "minecraft:copper_ingot_from_smelting_raw_copper", "batches": 1, "ingredients": {"minecraft:raw_copper": 1}, "yield": {"minecraft:copper_ingot": 1}, "ticks_per_batch": 200},
+    {"method": "minecraft:smelting", "recipe": "minecraft:glass", "batches": 8, "ingredients": {"minecraft:sand": 1}, "yield": {"minecraft:glass": 1}, "ticks_per_batch": 200}
+  ],
+  "steps": [
+    {"method": "minecraft:crafting_shaped", "recipe": "minecraft:crafting_table", "batches": 3, "ingredients": {"minecraft:oak_planks": 4}, "yield": {"minecraft:crafting_table": 1}},
+    {"method": "minecraft:stonecutting", "recipe": "ae2:components/certus_quartz_dust", "batches": 36, "ingredients": {"ae2:certus_quartz_crystal": 1}, "yield": {"ae2:certus_quartz_dust": 1}},
+    {"method": "minecraft:smelting", "recipe": "ae2:smelting/silicon_from_certus_quartz_dust", "batches": 26, "ingredients": {"ae2:certus_quartz_dust": 1}, "yield": {"ae2:silicon": 1}, "ticks_per_batch": 200},
+    {"method": "inscriber", "batches": 26, "ingredients": {"ae2:silicon": 1}, "slots": {"top": "ae2:silicon_press", "middle": "ae2:silicon"}, "yield": {"ae2:printed_silicon": 1}},
+    {"method": "inscriber", "batches": 17, "ingredients": {"minecraft:gold_ingot": 1}, "slots": {"top": "ae2:logic_processor_press", "middle": "minecraft:gold_ingot"}, "yield": {"ae2:printed_logic_processor": 1}},
+    {"method": "inscriber", "batches": 9, "ingredients": {"ae2:certus_quartz_crystal": 1}, "slots": {"top": "ae2:calculation_processor_press", "middle": "ae2:certus_quartz_crystal"}, "yield": {"ae2:printed_calculation_processor": 1}},
+    {"method": "inscriber", "batches": 17, "ingredients": {"ae2:printed_logic_processor": 1, "ae2:printed_silicon": 1, "minecraft:redstone": 1}, "slots": {"top": "ae2:printed_logic_processor", "bottom": "ae2:printed_silicon", "middle": "minecraft:redstone"}, "yield": {"ae2:logic_processor": 1}},
+    {"method": "inscriber", "batches": 9, "ingredients": {"ae2:printed_calculation_processor": 1, "ae2:printed_silicon": 1, "minecraft:redstone": 1}, "slots": {"top": "ae2:printed_calculation_processor", "bottom": "ae2:printed_silicon", "middle": "minecraft:redstone"}, "yield": {"ae2:calculation_processor": 1}},
+    {"method": "charger", "batches": 2, "ingredients": {"ae2:certus_quartz_crystal": 1}, "yield": {"ae2:charged_certus_quartz_crystal": 1}},
+    {"method": "ae2:transform", "recipe": "ae2:transform/fluix_crystals", "batches": 2, "ingredients": {"ae2:charged_certus_quartz_crystal": 1, "minecraft:quartz": 1, "minecraft:redstone": 1}, "yield": {"ae2:fluix_crystal": 2}},
+    {"method": "minecraft:stonecutting", "recipe": "ae2:components/fluix_dust", "batches": 2, "ingredients": {"ae2:fluix_crystal": 1}, "yield": {"ae2:fluix_dust": 1}},
+    {"method": "minecraft:crafting_shaped", "recipe": "ae2:decorative/quartz_glass", "batches": 2, "ingredients": {"ae2:certus_quartz_dust": 5, "minecraft:glass": 4}, "yield": {"ae2:quartz_glass": 4}},
+    {"method": "minecraft:crafting_shapeless", "recipe": "ae2:network/cables/glass_fluix", "batches": 1, "ingredients": {"ae2:fluix_crystal": 2, "ae2:quartz_fiber": 1}, "yield": {"ae2:fluix_glass_cable": 4}},
+    {"method": "minecraft:crafting_shaped", "recipe": "ae2:materials/formationcore", "batches": 1, "ingredients": {"ae2:certus_quartz_crystal": 1, "ae2:fluix_dust": 1, "ae2:logic_processor": 1}, "yield": {"ae2:formation_core": 2}},
+    {"method": "minecraft:crafting_shaped", "recipe": "ae2:materials/annihilationcore", "batches": 1, "ingredients": {"ae2:fluix_dust": 1, "ae2:logic_processor": 1, "minecraft:quartz": 1}, "yield": {"ae2:annihilation_core": 2}},
+    {"method": "minecraft:crafting_shaped", "recipe": "ae2:network/blocks/pattern_providers_interface", "batches": 1, "ingredients": {"ae2:annihilation_core": 1, "ae2:formation_core": 1, "minecraft:crafting_table": 2, "minecraft:iron_ingot": 4}, "yield": {"ae2:pattern_provider": 1}},
+    {"method": "minecraft:crafting_shaped", "recipe": "ae2:network/crafting/molecular_assembler", "batches": 1, "ingredients": {"ae2:annihilation_core": 1, "ae2:formation_core": 1, "ae2:quartz_glass": 2, "minecraft:crafting_table": 1, "minecraft:iron_ingot": 4}, "yield": {"ae2:molecular_assembler": 1}},
+    {"method": "minecraft:crafting_shaped", "recipe": "ae2:network/cells/item_storage_components_cell_1k_part", "batches": 13, "ingredients": {"ae2:certus_quartz_crystal": 4, "ae2:logic_processor": 1, "minecraft:redstone": 4}, "yield": {"ae2:cell_component_1k": 1}},
+    {"method": "minecraft:crafting_shaped", "recipe": "ae2:network/crafting/cpu_crafting_unit", "batches": 2, "ingredients": {"ae2:calculation_processor": 2, "ae2:fluix_glass_cable": 2, "ae2:logic_processor": 1, "minecraft:iron_ingot": 4}, "yield": {"ae2:crafting_unit": 1}},
+    {"method": "minecraft:crafting_shapeless", "recipe": "ae2:network/crafting/1k_cpu_crafting_storage", "batches": 1, "ingredients": {"ae2:cell_component_1k": 1, "ae2:crafting_unit": 1}, "yield": {"ae2:1k_crafting_storage": 1}},
+    {"method": "minecraft:crafting_shaped", "recipe": "ae2:network/cells/item_storage_components_cell_4k_part", "batches": 4, "ingredients": {"ae2:calculation_processor": 1, "ae2:cell_component_1k": 3, "ae2:quartz_glass": 1, "minecraft:redstone": 4}, "yield": {"ae2:cell_component_4k": 1}},
+    {"method": "minecraft:crafting_shapeless", "recipe": "ae2:network/crafting/4k_cpu_crafting_storage", "batches": 1, "ingredients": {"ae2:cell_component_4k": 1, "ae2:crafting_unit": 1}, "yield": {"ae2:4k_crafting_storage": 1}},
+    {"method": "minecraft:crafting_shaped", "recipe": "ae2:network/cells/item_storage_components_cell_16k_part", "batches": 1, "ingredients": {"ae2:calculation_processor": 1, "ae2:cell_component_4k": 3, "ae2:quartz_glass": 1, "minecraft:glowstone_dust": 4}, "yield": {"ae2:cell_component_16k": 1}},
+    {"method": "minecraft:crafting_shaped", "recipe": "ae2:network/cells/item_storage_cell_16k", "batches": 1, "ingredients": {"ae2:cell_component_16k": 1, "ae2:quartz_glass": 2, "minecraft:copper_ingot": 1, "minecraft:iron_ingot": 2, "minecraft:redstone": 3}, "yield": {"ae2:item_storage_cell_16k": 1}}
+  ],
+  "remaining_spares": {
+    "ae2:annihilation_core": 1,
+    "ae2:fluix_crystal": 1,
+    "ae2:fluix_glass_cable": 2,
+    "ae2:formation_core": 1,
+    "ae2:quartz_fiber": 1,
+    "ae2:quartz_glass": 1,
+    "ae2:semi_dark_monitor": 2
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-28",
+  "source": "707e78d",
+  "game": "26.4.1",
+  "nightly": "0342a42",
+  "edition": "Full Outlands, historical solo profile, stock AE2 0.8.7-preview.12.1 and JEI +infinity.3",
+  "seed": 1,
+  "method": "Survival copy of the seed 1 camp. Supplied the accelerator ingredients, a Vibration Chamber and 12 coal. Used teleportation, water breathing, night vision and a cleared access tunnel. Kept random tick speed at 3 and raised the tick rate from 20 to 60 or 65. Used an unenchanted diamond pickaxe on naturally grown mature clusters.",
+  "recipe": {
+    "ae2:fluix_crystal": 4,
+    "ae2:fluix_glass_cable": 2,
+    "ae2:quartz_glass": 2,
+    "minecraft:iron_ingot": 4
+  },
+  "source_position": [
+    174,
+    35,
+    -185
+  ],
+  "accelerator": [
+    174,
+    35,
+    -186
+  ],
+  "cost_per_cycle_ae": 80,
+  "cell": {
+    "position": [
+      174,
+      34,
+      -186
+    ],
+    "initial_ae": 50280,
+    "saved_ae": 30520,
+    "reopened_ae": 30120,
+    "crystals_at_restart": 24,
+    "cycles": 628,
+    "stopped_ae": 40
+  },
+  "chamber": {
+    "position": [
+      174,
+      33,
+      -186
+    ],
+    "coal": 12
+  },
+  "harvests": [
+    {
+      "stage": "Cell before restart",
+      "captures": [
+        "first",
+        "loop0",
+        "loop1",
+        "loop2",
+        "loop8"
+      ],
+      "by_face": {
+        "west": 2,
+        "up": 4
+      },
+      "clusters": 6,
+      "crystals": 24,
+      "inventory_total": 24
+    },
+    {
+      "stage": "Cell after restart",
+      "captures": [
+        "again6",
+        "again22",
+        "again29",
+        "again36",
+        "again43"
+      ],
+      "by_face": {
+        "north": 2,
+        "up": 3,
+        "west": 1
+      },
+      "clusters": 6,
+      "crystals": 24,
+      "inventory_total": 48
+    },
+    {
+      "stage": "Chamber and Cell",
+      "captures": [
+        "coal0",
+        "coal1",
+        "coal4",
+        "coal8",
+        "coal15",
+        "coal27",
+        "coal32",
+        "coal36",
+        "coal48",
+        "coal49",
+        "coal56",
+        "coal57",
+        "coal63",
+        "coal64",
+        "coal71",
+        "coal85",
+        "coal90",
+        "coal94",
+        "coal103",
+        "coal117"
+      ],
+      "by_face": {
+        "up": 15,
+        "north": 5
+      },
+      "clusters": 20,
+      "crystals": 80,
+      "inventory_total": 128
+    }
+  ],
+  "final": {
+    "crystals": 128,
+    "remaining_ae": 40,
+    "flawless_intact": true,
+    "worn_to_quartz_block": [
+      [
+        173,
+        35,
+        -186
+      ],
+      [
+        174,
+        35,
+        -187
+      ]
+    ],
+    "ticks_per_second": 20,
+    "random_tick_speed": 3
+  }
+}

@@ -125,6 +125,8 @@ To see the next goals, close the world and run the [saved player check](../progr
 
 ### Storage kit shopping list
 
+[Grow more Certus](#grow-more-certus) · [Budget for both later milestones](#pattern-workshop-and-bulk-grid)
+
 Keep **three Quartz Glass and one Fluix crystal** from Workshop power. The [calculated route](../progression/storage-kit.json) includes a new Inscriber, an ME Drive, a 1k Item Storage Cell and a Terminal. It assumes you have the Charger, a power source, a stonecutter, a crafting table, a furnace, and the Logic, Silicon and Engineering Presses. These quantities match the staged recipes. The Survival player has the Inscriber, both Engineering Processors and four printed Logic circuits. The list below includes those steps.
 
 | Gather | Quantity |
@@ -145,6 +147,42 @@ Allow fuel for smelting the glass and ingots, plus one coal for six silicon in a
 6. Craft the 1k cell directly around the component. Make a batch of three Semi-Dark Monitors. Combine one monitor, one of each core and the remaining Logic Processor for the Terminal. Hold the finished Drive, cell and Terminal together for Storage kit.
 
 You should have two spare cables, two Quartz Fiber, two Quartz Glass, two monitors, one of each core and one Fluix crystal.
+
+### Grow more Certus
+
+If you found a flawless budding block, leave it where it grew. Give it open faces and use a Growth Accelerator. Mine the **mature clusters** with a pickaxe. The smaller buds still need time. Two lower-grade sources wore out in our test and became ordinary Certus Quartz Blocks.
+
+| How to build the farm | What to check |
+| --- | --- |
+| Craft a Fluix Block from four Fluix crystals. Put it in the middle of the grid, with iron ingots in all four corners, Fluix glass cables above and below, and Quartz Glass on either side. | This uses the two cables and two Quartz Glass left by Storage kit. Make replacements before following the next shopping list. |
+| Place a Vibration Chamber, an Energy Cell on top and the Accelerator above that, facing up. Put the Accelerator directly beside the budding block. | Sneak when placing against a machine to avoid opening it. On seed 1 the Accelerator at (174, 35, −186) touched the flawless block at (174, 35, −185). |
+| Add coal and stay nearby. Harvest only mature clusters. | The Accelerator spends 80 AE every ten ticks, even between harvests. Plan around continuous power use. |
+
+In an [assisted Survival test](../tests/outlands-growth.json), we supplied the accelerator ingredients, cleared access beside the meteorite and moved the camp’s charged Cell. We used teleportation, water breathing, night vision and up to 65 ticks per second. Random tick speed stayed at three.
+
+The Cell kept 50,280 AE when moved. It powered six harvests before restart and six afterward, then stopped with 40 AE. A supplied Chamber and 12 coal restarted the Accelerator and powered another 20 harvests. The diamond pick had no Fortune. Each cluster yielded four crystals for **128 in total**. The flawless source survived. The yield depends on the available faces, random growth and wear.
+
+### Pattern workshop and Bulk grid
+
+Keep the [Storage kit leftovers](#storage-kit-shopping-list) for this route. You can keep the Drive, Terminal and 1k item cell intact. The [24-step recipe list](../progression/pattern-bulk.json) covers the hardware for both milestones. A working order also needs an encoded pattern and a connected network. See the [terminal guide](outlands-terminal.md).
+
+| Gather | Quantity |
+| --- | --- |
+| Certus, redstone and Nether quartz | 100 Certus crystals, 99 redstone dust, 3 Nether quartz |
+| Finished materials | 18 iron ingots, 17 gold ingots, 1 copper ingot, 8 glass, 4 glowstone dust |
+| Wood | 12 oak planks for three crafting tables |
+| Furnace fuel | 4 coal for 26 silicon. Allow 9 total if smelting the metals and glass too, with continuous feeding. |
+| AE power | 156,000 AE for 78 Inscriber operations and 3,200 AE for two Charger cycles |
+
+1. Stonecut 36 Certus into dust. Smelt 26 dust into silicon and use the remaining ten for two batches of Quartz Glass. Charge two Certus for four Fluix in water. Use two Fluix for cable and two for dust. Keep the spare Fluix crystal.
+2. Print 26 silicon, 17 gold and nine Certus with the matching presses. Remove the press and assemble 17 Logic and nine Calculation Processors with redstone and Printed Silicon.
+3. Make a pair of each core, using one Certus and the last Nether quartz. Craft the Pattern Provider and Molecular Assembler. Set aside both blocks.
+4. Use 52 Certus for 13 new 1k components. Make two Crafting Units. Combine one with a 1k component and hold it with the Provider and Assembler to earn **Pattern workshop**.
+5. Use the other 12 components to craft four 4k components. Combine one with the second Crafting Unit for 4k Crafting Storage. Use the other three for a 16k component. Craft the 16k item cell around it and hold it with the 4k Crafting Storage to earn **Bulk grid**.
+
+In the [assisted crafting run](../tests/outlands-bulk-run.json), the player set aside 28 of the 128 farmed crystals. The other 100, three logs and three Nether quartz came from the save. We supplied the Storage kit leftovers, metals, glass, glowstone, redstone, fuel, a barrel and an empty Energy Cell. We used teleports around camp and ran at up to 115 ticks per second, then returned to 20.
+
+Twenty coal in the existing Vibration Chamber powered the machines with 800 AE left. Four more coal smelted the silicon. The player earned 18 XP for Pattern workshop and 25 for Bulk grid. All five items survived restart. Storing and retrieving them left XP unchanged at 208.
 
 ### Check the recipes offline
 

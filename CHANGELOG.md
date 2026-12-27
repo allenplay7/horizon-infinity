@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Grow Certus and build the next storage tiers](docs/outlands.md#grow-more-certus). A powered meteorite farm yielded 128 crystals. Using 100 of them, the player crafted all 13 new 1k components and held the five Pattern workshop and Bulk grid items together. The guide lists supplied materials and fuel.
+
 - [Workshop disconnect tests](docs/workshop-pair.md#full-inventories-and-lost-connections) showed that one spare slot only helped on normal close. After an abrupt exit the hopper catch recovered both stacks, including 125 items still in transit at restart.
 - The [Survival route](docs/outlands.md#survival-route-to-the-infinity-core) reached six Expedition goals without item grants or teleports. A village anvil applied Sharpness I to a stone sword. The sword kept its enchantment after death, recovery and restart.
 
