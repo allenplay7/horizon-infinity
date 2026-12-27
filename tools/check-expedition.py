@@ -39,7 +39,7 @@ def read_save(path, kind):
     return data
 
 
-def completed_advancements(path):
+def completed_advancements(path, definitions):
     data = read_save(path, "advancement")
     completed = set()
     for identifier, record in data.items():
@@ -52,6 +52,9 @@ def completed_advancements(path):
                 or (record["done"] and not record["criteria"])):
             raise AuditError("Invalid advancement record.")
         if record["done"]:
+            known = definitions.get(identifier)
+            if known is not None and record["criteria"].keys() != known["criteria"].keys():
+                raise AuditError("A completed Expedition advancement has unexpected criteria.")
             completed.add(identifier)
     return completed
 
@@ -85,9 +88,9 @@ def lootr_claims(advancements):
 def audit(path, *, base_complete=False, lootr=False, core_complete=False, outlands_complete=False):
     if path.suffix.lower() != ".json":
         raise AuditError("Expected a player advancement JSON file.")
-    completed = completed_advancements(path)
     quests = runpy.run_path(str(QUEST_TOOL))
     catalog = quests["load_catalog"]()
+    completed = completed_advancements(path, quests["build_advancements"](catalog))
     goals = list(quests["goals"](catalog))
     identify = quests["advancement_id"]
     base = [goal for goal in goals if goal.get("pack", "base") == "base" and goal.get("items")]

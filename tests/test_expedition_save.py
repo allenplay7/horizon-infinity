@@ -9,6 +9,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 CHECK = runpy.run_path(str(TOOLS / "check-expedition.py"))
 QUESTS = runpy.run_path(str(TOOLS / "quests.py"))
+ADVANCEMENTS = QUESTS["build_advancements"](QUESTS["load_catalog"]())
 
 
 class ExpeditionSaveTests(unittest.TestCase):
@@ -23,7 +24,9 @@ class ExpeditionSaveTests(unittest.TestCase):
         self.saved = {"DataVersion": 5141}
 
     def record(self, identifier, done=True):
-        self.saved[identifier] = {"done": done, "criteria": {"matched": "saved"} if done else {}}
+        definition = ADVANCEMENTS.get(identifier, {"criteria": {"matched": {}}})
+        criteria = {key: "saved" for key in definition["criteria"]} if done else {}
+        self.saved[identifier] = {"done": done, "criteria": criteria}
 
     def write(self, path, data):
         path.write_text(json.dumps(data), encoding="utf-8")
@@ -136,6 +139,15 @@ class ExpeditionSaveTests(unittest.TestCase):
         for claims in (True, "10", -1):
             self.write_stats(claims)
             self.assertEqual(self.cli("--lootr")[0], 2)
+
+    def test_done_flag_requires_the_packaged_criterion(self):
+        self.record("infinity_expedition:camp_kit")
+        self.saved["infinity_expedition:camp_kit"]["criteria"] = {"private-stale-key": "saved"}
+        self.write(self.advancements, self.saved)
+        status, output = self.cli()
+        self.assertEqual(status, 2)
+        self.assertIn("unexpected criteria", output)
+        self.assertNotIn("private-stale-key", output)
 
     def test_cli_suppresses_private_arguments_on_usage_errors(self):
         self.assertEqual(self.cli("--private-player")[0], 2)

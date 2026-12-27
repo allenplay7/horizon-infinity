@@ -33,6 +33,30 @@ The source installer puts Expedition, Infinity Core and its quest add-on on both
 
 [In-game tab](images/outlands-expedition.png) · [Check a saved player](../progression/README.md#check-a-saved-player) · [Test record](../tests/expedition-gameplay.json)
 
+### Survival route to the Infinity Core
+
+Keep each milestone’s required items together until its advancement appears. Several kits contain blocks you’ll later place or use as ingredients. The chapter order allows you to follow the resources you find first.
+
+| Milestones | Survival route |
+| --- | --- |
+| Camp kit, Conductors, Workshop fittings | Craft a table, stone pickaxe and torch. Smelt raw iron and copper, mine redstone, and craft a furnace, chest and hopper. |
+| Field trial, Enchanter’s bench | Harvest wheat, carrots and potatoes. Craft a book and enchanting table with paper, leather, two diamonds and four obsidian. Gather lapis. |
+| Nether samples | Light a Nether portal. Gather quartz and glowstone dust, and find a fortress for blaze rods and Wither skeleton skulls. Keep soul sand for the Wither. |
+| Workshop power, Storage kit | Craft the AE2 Charger, Crank and Inscriber. Charge a vanilla compass to locate a meteorite. Mine its Mysterious Cube without Silk Touch for all four presses and harvest mature Certus clusters. Charge Certus in the Charger, then drop it into water with redstone and Nether quartz for Fluix. Use an Inscriber and the Logic and Silicon Presses to make processors for the ME Drive, 1k item cell and terminal. Fuel the Vibration Chamber with coal or charcoal to test Workshop power with an Energy Cell. |
+| Pattern workshop, Bulk grid | Use Certus in the Calculation Press and smelt Certus dust for silicon. Make the Pattern Provider, Molecular Assembler and 1k Crafting Storage before expanding to 4k Crafting Storage and a 16k item cell. To test a crafting request, also craft a Pattern Encoding Terminal, a blank pattern and Fluix cable. |
+| End expedition, Dark archive | Use Eyes of Ender to reach the End. Bottle the dragon’s breath during the fight and visit an End city for a shulker shell. Loot Ancient City chests for at least four echo shards. |
+| Engineering stock, Resonance relay, The Infinity Core | Summon and defeat a Wither with four soul sand and three Wither skeleton skulls. Use the Engineering Press on diamonds and finish two processors in the Inscriber. Craft two Infinity Nexus Advanced Components for two Relays. Follow the [final crafting grids](outlands-core.md), using both Relays, both processors, four echo shards and the Nether Star. |
+
+An offline check of a fresh full Outlands server stage found ingredient routes for all 15 goals. It used the 55 pinned archives, ten world ZIPs and a local Minecraft 26.4.1 archive. It traces ordinary recipes, staged loot definitions and selected engine or AE2 operations. Natural structure generation, harvesting and drops, machine behavior, and a continuous command-free Survival playthrough remain to be checked in-game.
+
+Repeat the offline check from the repository with a fresh, full Outlands stage from [the server setup](setup.md#host-a-server) and your local Minecraft 26.4.1 Java archive.
+
+```powershell
+python progression/outlands-survival.py "PATH_TO_26.4.1.jar" "PATH_TO_STAGED_SERVER" --server
+```
+
+The result lists every milestone and shows which ingredients and operations satisfy its route. Remove `--server` for a default local client profile. For the staged regression, set `OUTLANDS_SURVIVAL_MINECRAFT_JAR` and `OUTLANDS_SURVIVAL_SERVER` to the same paths and run `python -m unittest discover -s tests -p test_expedition_survival.py`.
+
 ## Earlier Windows results with registry JEI
 
 The engine opened and reopened a new save with seed `4242`. **JEI stopped on the first launch** after hitting Horizon’s 100 ms limit while a server was starting. The engine still reported success. The reopen had no recorded timeout. A second fresh solo run and a dedicated guest both showed three pages for `@useful` and opened the Aquite axe recipe. If the recipe list disappears, close and restart the game. The underlying timeout remains possible.
