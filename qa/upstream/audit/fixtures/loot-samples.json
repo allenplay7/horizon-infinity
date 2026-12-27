@@ -1,0 +1,34 @@
+[
+  {
+    "repo": "Reaviik/InfinityRustMods",
+    "ref": "84c0fc8cc5f2adab964283364c517850ad7519ed",
+    "path": "infinity_nexus_miner/data/infinity_nexus_miner/loot_table/blocks/miner.json",
+    "item": "infinity_nexus_miner:miner",
+    "source": "{\n  \"type\": \"minecraft:block\",\n  \"pools\": [\n    {\n      \"bonus_rolls\": 0.0,\n      \"conditions\": [\n        {\n          \"condition\": \"minecraft:survives_explosion\"\n        }\n      ],\n      \"entries\": [\n        {\n          \"type\": \"minecraft:item\",\n          \"name\": \"infinity_nexus_miner:miner\"\n        }\n      ],\n      \"rolls\": 1.0\n    }\n  ],\n  \"random_sequence\": \"infinity_nexus_miner:blocks/miner\"\n}",
+    "blob": "9c9b9d7059a9f5cb6a1264405f3d39f0a1cf1f16"
+  },
+  {
+    "repo": "Reaviik/InfinityRustMods",
+    "ref": "84c0fc8cc5f2adab964283364c517850ad7519ed",
+    "path": "infinity_nexus_miner/data/infinity_nexus_miner/loot_table/blocks/compact_miner.json",
+    "item": "infinity_nexus_miner:compact_miner",
+    "source": "{\n  \"type\": \"minecraft:block\",\n  \"pools\": [\n    {\n      \"bonus_rolls\": 0.0,\n      \"conditions\": [\n        {\n          \"condition\": \"minecraft:survives_explosion\"\n        }\n      ],\n      \"entries\": [\n        {\n          \"type\": \"minecraft:item\",\n          \"name\": \"infinity_nexus_miner:compact_miner\"\n        }\n      ],\n      \"rolls\": 1.0\n    }\n  ],\n  \"random_sequence\": \"infinity_nexus_miner:blocks/compact_miner\"\n}",
+    "blob": "b814727547c627ab0c12cdd19b40e2c31a862539"
+  },
+  {
+    "repo": "gtlux34/ae2-horizon",
+    "ref": "b43a0e3207e0155b156149d146a5e4c3547a3fbc",
+    "path": "data/ae2/loot_table/blocks/storage_bus.json",
+    "item": "ae2:storage_bus",
+    "source": "{\n  \"type\": \"minecraft:block\",\n  \"pools\": [\n    {\n      \"rolls\": 1,\n      \"entries\": [\n        {\n          \"type\": \"minecraft:item\",\n          \"name\": \"ae2:storage_bus\"\n        }\n      ],\n      \"conditions\": [\n        {\n          \"condition\": \"minecraft:survives_explosion\"\n        }\n      ]\n    }\n  ]\n}\n",
+    "blob": "ae23c392859db50e82e5c59d7f011196d709a210"
+  },
+  {
+    "repo": "redere1234/refined-storage-horizon",
+    "ref": "96c2e9075746a59d33f0f2ec3047920b7b3c00df",
+    "path": "data/refined_storage_horizon/loot_table/blocks/bloque_almacen_1k.json",
+    "item": "refined_storage_horizon:bloque_almacen_1k",
+    "source": "{\n  \"type\": \"minecraft:block\",\n  \"pools\": [\n    {\n      \"rolls\": 1,\n      \"entries\": [\n        {\n          \"type\": \"minecraft:item\",\n          \"name\": \"refined_storage_horizon:bloque_almacen_1k\"\n        }\n      ],\n      \"conditions\": [\n        {\n          \"condition\": \"minecraft:survives_explosion\"\n        }\n      ]\n    }\n  ]\n}",
+    "blob": "c084e31fab54b048ca3e2facca1eff2f67a7d2dd"
+  }
+]
