@@ -1,4 +1,5 @@
 import hashlib
+import tomllib
 from pathlib import Path
 import runpy
 import tempfile
@@ -51,3 +52,168 @@ class IsolationTests(unittest.TestCase):
         self.assertEqual(report["mod"]["status"], "Requires gameplay review")
         self.assertNotIn("pin_warning", report["mod"])
 
+    def test_every_listed_hash_and_workshop_archive_reaches_candidate_review(self):
+        registry, trial, extras = env["tracked_pins"]()
+        records = [*registry.values(), *trial.values(), *extras]
+        manifest = tomllib.loads((TOOLS.parent / "registry/horizon-modpack.toml").read_text("utf8"))
+        self.assertCountEqual(
+            [(row["id"], row["version"], row["sha256"]) for row in records if "listed" in row["profiles"]],
+            [(row["id"], row["version"], row["sha256"]) for row in manifest["mods"]],
+        )
+        for edition in ("outlands", "workshop", "foundry-jei", "client-extras"):
+            packages = env["load"](f"pack/{edition}.json")["packages"]
+            self.assertCountEqual(
+                [(row["id"], row["sha256"]) for row in records if edition in row["profiles"]],
+                [(key, row["sha256"]) for key, row in packages.items()],
+            )
+        by_id = {row["id"]: row for row in records}
+        for key, pin in env["load"]("pack/compression.json")["inputs"].items():
+            self.assertEqual(by_id[key]["sha256"], pin["sha256"])
+        for key in ("compact_blocks", "regions_unexplored", "vaststar"):
+            self.assertIn("workshop-outlands", by_id[key]["profiles"])
+        self.assertNotIn("workshop-outlands", by_id["infinity_nexus_miner"]["profiles"])
+        self.assertFalse(any(row["profiles"] == ["content"] and row["status"] != "feasible" for row in records))
+
+    def test_reports_all_distinct_pins_without_rebuilding_trials_as_base(self):
+        old, other, latest = pin(b"old"), pin(b"other"), pin(b"new")
+        extra = {**pin(b"extra"), "id": "mod", "profiles": ["listed"]}
+        del extra["url"]
+        ports = {"mod": {"versions": [latest, old, other]}}
+        evaluate = env["evaluate"]
+        calls = []
+
+        def review(key, release, registry, trial, scratch):
+            calls.append((key in registry, scratch))
+            return "checked"
+
+        with patch.dict(evaluate.__globals__, {"review": review}):
+            result = evaluate(ports, {"mod": old}, {"mod": other}, [extra])["mod"]
+        self.assertEqual([rebuild for rebuild, _ in calls], [True, False, False])
+        self.assertTrue(all(not scratch.exists() for _, scratch in calls))
+        self.assertEqual(len(result["alternates"]), 2)
+        self.assertEqual(result["alternates"][1]["profiles"], ["listed"])
+        self.assertIn("pin_warning", result["alternates"][1])
+
+    def test_newer_profile_can_be_current_while_older_one_needs_review(self):
+        old, latest = pin(b"old"), pin(b"new")
+        ports = {"mod": {"versions": [latest, old]}}
+        evaluate = env["evaluate"]
+        with patch.dict(evaluate.__globals__, {"review": lambda *args: "passed"}):
+            result = evaluate(ports, {"mod": latest}, {"mod": old})
+        self.assertEqual(result["mod"]["profile"], "trial")
+        self.assertNotIn("alternates", result["mod"])
+
+    def test_groups_only_connected_changes_including_indirect_dependencies(self):
+        deps = {
+            "addon": {"dependencies": {"machine": "^1"}},
+            "machine": {"dependencies": {"core": "^1"}},
+            "core": {"dependencies": {"addon": "^1"}},
+            "viewer": {"dependencies": {"unchanged": "^2"}},
+        }
+        changed = {"addon", "machine", "core", "viewer"}
+        self.assertEqual(list(env["related_groups"](changed, deps)), [["addon", "core", "machine"]])
+
+    def test_linked_changes_retry_as_a_batch_without_hiding_individual_failures(self):
+        old = {k: pin((k + "1").encode()) for k in ("core", "miner")}
+        new = {k: pin((k + "2").encode()) for k in old}
+        ports = {k: {"versions": [new[k], old[k]]} for k in old}
+        evaluate = env["evaluate"]
+        scratch_paths = []
+
+        def build(pins, changed, scratch):
+            scratch_paths.append(scratch)
+            if len(changed) == 1:
+                raise ValueError("linked against a different build")
+            self.assertEqual(pins, new)
+            return "verified together"
+
+        with patch.dict(evaluate.__globals__, {
+            "load": lambda *_: {"miner": {"dependencies": {"core": "^1"}}},
+            "check_manifest": lambda *_: None,
+            "build_review": build,
+        }):
+            results = evaluate(ports, old, {})
+        self.assertEqual(len(scratch_paths), 3)
+        self.assertEqual(len(set(scratch_paths)), 1)
+        self.assertFalse(scratch_paths[0].exists())
+        for row in results.values():
+            self.assertEqual(row["status"], "Static checks failed")
+            self.assertEqual(row["together"]["packages"], ["core", "miner"])
+            self.assertEqual(row["together"]["status"], "Requires gameplay review")
+            self.assertEqual(row["together"]["result"], "verified together")
+
+    def test_batch_builder_reads_changed_archives_only_from_scratch(self):
+        build = env["builder"]["build"]
+        ids = ("core", "miner", "other")
+        pins = {key: {**pin(key.encode()), "url": f"https://example.invalid/{key}.hmod"} for key in ids}
+        registry = {key: {"kind": "mod", "versions": [pins[key]]} for key in ids}
+        reads = {}
+
+        def inspect(item, cache):
+            key, record = item
+            reads[key] = cache
+            return key, {"version": record["version"]}, [], {}
+
+        with tempfile.TemporaryDirectory() as temp, patch.dict(build.__globals__, {
+            "ROOT": Path(temp), "read": lambda *_: registry, "inspect": inspect,
+        }):
+            scratch = Path(temp) / "review"
+            build(pins, candidate=({"core", "miner"}, scratch))
+            self.assertEqual(reads, {"core": scratch, "miner": scratch, "other": None})
+            self.assertEqual(list(Path(temp).iterdir()), [scratch])
+            self.assertEqual(len(list(scratch.glob("*.hpack"))), 1)
+
+    def test_rejected_miner_pair_does_not_blacklist_a_new_build(self):
+        run = env["load"]("tests/miner-update.json")
+        pins = run["packages"]
+        apply = env["apply_gameplay_evidence"]
+        result = {}
+        apply(result, pins)
+        self.assertEqual(result["status"], "Gameplay checks failed")
+        self.assertEqual(result["evidence"], "tests/miner-update.json")
+        for key in pins:
+            for field in ("version", "sha256"):
+                candidates = pins | {key: pins[key] | {field: "new"}}
+                result = {}
+                apply(result, candidates)
+                self.assertEqual(result, {})
+            result = {}
+            apply(result, {k: v for k, v in pins.items() if k != key})
+            self.assertEqual(result, {})
+
+    def test_compression_review_checks_both_overlay_hashes_with_isolated_input(self):
+        lock = env["load"]("pack/compression.json")
+        key = "compact_blocks"
+        release = env["load"]("database/horizon-ports.json")[key]["versions"][0]
+        checked = []
+
+        def assemble(left, right, package, *, with_valor):
+            checked.append(with_valor)
+            return (b"workshop" if with_valor else b"outlands"), None
+
+        def fetch(key, pin, cache):
+            if key == "compact_blocks":
+                self.assertEqual(cache, scratch)
+                self.assertEqual(pin["sha256"], release["sha256"])
+            else:
+                self.assertNotEqual(cache, scratch)
+                self.assertEqual(pin["sha256"], lock["inputs"][key]["sha256"])
+            return cache / pin["file"]
+
+        recipes = {
+            "CATALOG": env["load"]("database/content-catalog.json")["packages"],
+            "FRONTIER": {"check_registry": lambda *_: None},
+            "EXPAND": {"inspect": lambda *_: None},
+            "assemble": assemble,
+        }
+        lock["overlay"]["sha256"] = hashlib.sha256(b"outlands").hexdigest()
+        check = env["check_compression"]
+        load = env["load"]
+        with tempfile.TemporaryDirectory() as temp, patch.object(runpy, "run_path", return_value=recipes), \
+                patch.dict(env["builder"], {"registry_file": fetch}), patch.dict(check.__globals__, {
+                    "load": lambda f: lock if f == "pack/compression.json" else load(f)
+                }):
+            scratch = Path(temp)
+            with self.assertRaisesRegex(ValueError, "Compression overlay"):
+                check(key, release, scratch)
+        self.assertEqual(checked, [False, True])

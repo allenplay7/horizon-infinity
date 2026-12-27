@@ -2,6 +2,10 @@
 
 Use the [full Outlands installer](setup.md) on the host and every client. Keep older saves on their original setup. These changes ship in the existing compatibility ZIP and a matched pair of Infinity Nexus packages. The six-ZIP option and original launcher pack do not include them.
 
+## Tested update to avoid
+
+Keep the full installer’s matched Core `1.0.1+infinity.1` and Miner `1.0.2+infinity.1`. The newer registry Core `1.0.2` and Miner `1.0.3` [built together](../database/candidates.json), but a [fresh server test](../tests/miner-update.json) reproduced duplicate inventory drops for both sizes of Miner. The server-command control returned the right amounts. Testing with a Survival guest caught the problem.
+
 ## Moving equipment
 
 - **Wood Structure** needs an axe. An iron axe and a netherite axe each recovered one block. An iron pickaxe destroyed the wood without a drop.

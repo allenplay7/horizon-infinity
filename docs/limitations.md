@@ -10,6 +10,8 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 ## Outlands
 
+- **Keep the patched Infinity Nexus pair.** A Survival player breaking either size of Miner with the newer registry Core 1.0.2 and Miner 1.0.3 received duplicate contents. [Tested versions](outlands-drops.md#tested-update-to-avoid)
+
 - **Keep Refined Storage `2.1.9+infinity.3` in full Outlands.** In [two dedicated server tests](outlands-power.md#why-full-outlands-keeps-its-patched-build), upstream 2.4.0 left a Controller unpowered above a Miner and moved blocked output into an upgrade slot. Installing 2.4.0 over an existing world is untested.
 
 - [Full Outlands Survival](outlands.md#what-worked-in-survival) reached Camp kit, Workshop fittings and Conductors and produced a Meteorite Compass. The test used nearby block searches for ore. The other 12 goals still need a playthrough with gathered items. Solo shutdowns can log a dropped leave notification even when the player inventory reloads correctly.

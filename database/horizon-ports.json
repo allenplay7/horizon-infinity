@@ -145,6 +145,24 @@
     "source": "https://github.com/AdLf0208/actually_additions",
     "versions": [
       {
+        "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "dc55a38325cfa471fbe27a6cbd89f74d4a159b5f357f7186daae14deb7abc1c5",
+        "size": 826005,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/actuallyadditions-0.2.76/actuallyadditions.hmod",
+        "version": "0.2.76"
+      },
+      {
+        "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "ddd7dad962e54544d2ecdc6490ad720407d0d0aed30aae2f8d76fc192c064b11",
+        "size": 815302,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/actuallyadditions-0.2.75/actuallyadditions.hmod",
+        "version": "0.2.75"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.3",
         "published": "2026-12-24",
@@ -656,6 +674,15 @@
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/advanced_spawners",
     "versions": [
       {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "2ac7466a53d644f464150e267e97c8b947bdcfff5f0424dbbb05e7646458cc56",
+        "size": 83849,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/advanced_spawners-0.1.1/advanced_spawners-0.1.1.hmod",
+        "version": "0.1.1"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-12-22",
@@ -1004,6 +1031,15 @@
     "name": "Artifacts",
     "source": "https://github.com/AdLf0208/artifacts",
     "versions": [
+      {
+        "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "b96a432120d2c06b921aed46449ff4006f80e4f5a26c9454e0978bda52d2d650",
+        "size": 175160,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/artifacts-0.2.62/artifacts.hmod",
+        "version": "0.2.62"
+      },
       {
         "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -1722,6 +1758,15 @@
     "name": "Better Enchants",
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/better_enchants",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "e58944e749dd355eaf8dedf017cb785c20db0c88a1200e2bc91b2984983bfaf7",
+        "size": 27697,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/better_enchants-0.1.2/better_enchants-0.1.2.hmod",
+        "version": "0.1.2"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -2915,6 +2960,15 @@
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/block_preview",
     "versions": [
       {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "7a5af481e806a6006d77fb4b8d73a3b059377416acb2a1916035c5e0bf0218e9",
+        "size": 66143,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/block_preview-0.1.1/block_preview-0.1.1.hmod",
+        "version": "0.1.1"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-12-22",
@@ -3533,6 +3587,15 @@
     "name": "Building Wand",
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/building_wand",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "923b91d2a80f0501f5019f8a86949a703574d9b76cf3ce085d7dbf52c10a131c",
+        "size": 50282,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/building_wand-0.1.1/building_wand-0.1.1.hmod",
+        "version": "0.1.1"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -4266,6 +4329,15 @@
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/chest_finder",
     "versions": [
       {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "eba588436d187d05e4731e57b659c9de4661f52c8ae376ae5b05949cb09eb580",
+        "size": 53763,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/chest_finder-0.1.1/chest_finder-0.1.1.hmod",
+        "version": "0.1.1"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-12-22",
@@ -4308,6 +4380,15 @@
     "name": "Chisel Reborn",
     "source": "https://github.com/AdLf0208/chisel_reborn",
     "versions": [
+      {
+        "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "3c60fba02f0accd1d85f6e9df4ef456f82665afd45f6c2965c5493d29498f872",
+        "size": 3782736,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/chisel-0.2.76/chisel.hmod",
+        "version": "0.2.76"
+      },
       {
         "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -4731,6 +4812,23 @@
       }
     ]
   },
+  "civilization": {
+    "kind": "native-mod",
+    "license": "AGPL-3.0-only",
+    "name": "Civilization",
+    "source": "https://github.com/lunaticabs/civilization",
+    "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "c322a4dc0c174338cb71b20301707e7f33d899bcd24bec9791ce4a3fc04ec942",
+        "size": 557847,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/civilization-0.1.0/civilization-0.1.0.hmod",
+        "version": "0.1.0"
+      }
+    ]
+  },
   "clickthrough": {
     "kind": "mod",
     "license": "MIT",
@@ -5043,6 +5141,15 @@
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/coffin",
     "versions": [
       {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "7a1cce7ba30d8c55390b6cbe7bf8a8d6598dcae374a8c6000b554de1a6a0fbd3",
+        "size": 51025,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/coffin-0.1.1/coffin-0.1.1.hmod",
+        "version": "0.1.1"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-12-22",
@@ -5059,6 +5166,15 @@
     "name": "Colored Bars",
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/colored_bars",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "60b73592d695b11e64d2e5b95db3cd5980ece9b117c3082f1ae464dd0d7d5372",
+        "size": 17133,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/colored_bars-0.1.1/colored_bars-0.1.1.hmod",
+        "version": "0.1.1"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -5201,6 +5317,15 @@
     "name": "Compact Blocks",
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/compact_blocks",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "bb83719b3042bf5857f1305584a86d9e85b3fb3fd7394df30dadd41946cd4382",
+        "size": 133133,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/compact_blocks-0.1.1/compact_blocks-0.1.1.hmod",
+        "version": "0.1.1"
+      },
       {
         "api": "0.2",
         "game": "26.3",
@@ -7904,6 +8029,15 @@
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/custom_skin",
     "versions": [
       {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "22c5092deede8660f87bc46b159d78c4a2cd723e8d1f7b7b6f5a667f7a81abe5",
+        "size": 26276,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/custom_skin-0.1.1/custom_skin-0.1.1.hmod",
+        "version": "0.1.1"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-12-22",
@@ -7946,6 +8080,15 @@
     "name": "Dark Mode Everywhere",
     "source": "https://github.com/AdLf0208/darkmodeeverywhere",
     "versions": [
+      {
+        "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "450f22d1b7fa5dd373c15087d0b319355d9275c044be65a2365d7bb29270e8b9",
+        "size": 11169,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/darkmodeeverywhere-0.1.1/darkmodeeverywhere.hmod",
+        "version": "0.1.1"
+      },
       {
         "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -8753,6 +8896,15 @@
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/durability_alerts",
     "versions": [
       {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "5300a1234e746dc543cc07e700a6f06379ac68912ca90d132f5d0c86f3615587",
+        "size": 26062,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/durability_alerts-0.1.1/durability_alerts-0.1.1.hmod",
+        "version": "0.1.1"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-12-22",
@@ -8829,6 +8981,15 @@
     "name": "Dynamic Light",
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/dynamic_light",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "44b9ad785b9ff070aa25227f1090744bd492edebc46801289c183b67585d1341",
+        "size": 10809,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/dynamic_light-0.1.2/dynamic_light-0.1.2.hmod",
+        "version": "0.1.2"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -10206,6 +10367,23 @@
       }
     ]
   },
+  "energizedpower": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Energized Power",
+    "source": "https://github.com/igoriv91/energized-power-horizon",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "92c015a8fa67ec33ab0e06a37cf7bede5108cb71f59a2721b42b3737ebaca3b1",
+        "size": 7643106,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/energizedpower-0.3.1/energizedpower-0.3.1.hmod",
+        "version": "0.3.1"
+      }
+    ]
+  },
   "enhanced_attack_indicator": {
     "kind": "native-mod",
     "license": "MIT",
@@ -10255,6 +10433,15 @@
     "name": "Equipment HUD",
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/equipment_hud",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "5d17c89d1304a8f4b4514bb2a7dc9a463d70fe9aac543dc7b9244165417fdb3e",
+        "size": 24789,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/equipment_hud-0.1.1/equipment_hud-0.1.1.hmod",
+        "version": "0.1.1"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -10960,6 +11147,23 @@
         "size": 37336,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/extended_industrialization-0.1.0/extended_industrialization.hmod",
         "version": "0.1.0"
+      }
+    ]
+  },
+  "extendedcrafting": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Extended Crafting",
+    "source": "https://github.com/igoriv91/extended-crafting-horizon",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "2196b40c35e3f1a150297b06c74a6d4a1eb437c7bfd0634fe928cceba69bf45c",
+        "size": 4524169,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/extendedcrafting-0.1.2/extendedcrafting-0.1.2.hmod",
+        "version": "0.1.2"
       }
     ]
   },
@@ -11985,6 +12189,15 @@
       {
         "api": "0.2",
         "game": "26.4.1",
+        "published": "2026-12-25",
+        "sha256": "c455965bf6b47d7d3036fceb4ec38eb1f00d3b266876aca81f2506f81960cc3d",
+        "size": 4184279,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/fluxxy_pvp-1.0.7/fluxxy_pvp-1.0.7.hmod",
+        "version": "1.0.7"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
         "published": "2026-12-23",
         "sha256": "3dcc8dbe6887e54f6641d432719bea21016529f0d9ec49fd2909087e562becaf",
         "size": 4117950,
@@ -12123,6 +12336,40 @@
         "size": 2883580,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/fps_overlay-3.0.0/fps_overlay-3.0.0.hmod",
         "version": "3.0.0"
+      }
+    ]
+  },
+  "fpsprof": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "FPS Profiler",
+    "source": "https://github.com/roman25565/fpsprof-horizon",
+    "versions": [
+      {
+        "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "5ffbbfdda2a76da74bee5c1b6edc1168f01fd9e8eba147e8ee81807efa19ea01",
+        "size": 22952,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/fpsprof-0.3.0/fpsprof-0.3.0.hmod",
+        "version": "0.3.0"
+      }
+    ]
+  },
+  "fpvfreecam": {
+    "kind": "native-mod",
+    "license": "MPL-2.0",
+    "name": "FPV Freecam",
+    "source": "https://github.com/ItsTheLemon/horizon-fpv-freecam",
+    "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "c8daa4ef61de11946e375f03b314b266735630c2fbb54d7634ed360952912a87",
+        "size": 255721,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/fpvfreecam-0.5.263-h1/fpvfreecam-0.5.263-h1.hmod",
+        "version": "0.5.263-h1"
       }
     ]
   },
@@ -13601,6 +13848,15 @@
     "name": "Horizonmatica",
     "source": "https://github.com/keksi2k/horizonmatica",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "76dac21e1dcb9ed0fbea658afa22c93cff48eec9eda7d69fc10a38cabb246fd9",
+        "size": 180341,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/horizonmatica-0.5.6/horizonmatica-0.5.6.hmod",
+        "version": "0.5.6"
+      },
       {
         "api": "native-1/11cd4438f756aa5ed1fb90802dfde0cf7a9e38be/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -15154,6 +15410,15 @@
       {
         "api": "0.2",
         "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "f4def2ba70a93df90337a73c5bfdc65524c5b24d45e76999ce9f87a694506a24",
+        "size": 4648807,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/infinity_nexus_cables-1.0.2/infinity_nexus_cables.hmod",
+        "version": "1.0.2"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
         "published": "2026-12-24",
         "sha256": "59688d3d7a3dfe5e23f7e49fd45b9e454d1b6949dfb3833629543c40ce971523",
         "size": 4581263,
@@ -15168,6 +15433,15 @@
     "name": "Infinity Nexus Core",
     "source": "https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_core",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "015f388ae694bba7ca30123d6a6e6a059b5ec66462af0b53877322ab273f8a3f",
+        "size": 4298066,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/infinity_nexus_core-1.0.2/infinity_nexus_core.hmod",
+        "version": "1.0.2"
+      },
       {
         "api": "0.2",
         "game": "26.4.1",
@@ -15194,6 +15468,15 @@
     "name": "Infinity Nexus Miner",
     "source": "https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_miner",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "f274f6c20129a7b8d9b1377a42be75827c8b4654420014ff9bf9576d78c5f7db",
+        "size": 4564078,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/infinity_nexus_miner-1.0.3/infinity_nexus_miner.hmod",
+        "version": "1.0.3"
+      },
       {
         "api": "0.2",
         "game": "26.4.1",
@@ -16006,6 +16289,15 @@
     "name": "Inventory Trash",
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/inventory_trash",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "32a40e3f2c46f65aede0e8d325c5041f573f9e8b14d2e3e4bee24f1b22296197",
+        "size": 28415,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/inventory_trash-0.1.1/inventory_trash-0.1.1.hmod",
+        "version": "0.1.1"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -17552,6 +17844,15 @@
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/liftcraft",
     "versions": [
       {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "8ebbdc67da624529d0ff474785537f65f0eba3a6980f385745a473e6681157a5",
+        "size": 159175,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/liftcraft-0.1.1/liftcraft-0.1.1.hmod",
+        "version": "0.1.1"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-12-22",
@@ -17919,6 +18220,15 @@
     "name": "Magnet Inventory",
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/magnet_inventory",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "8018d9b536f5ca03b9c0833f002c0f37c4de2bd8c3cb3c58129a4f904c1ac1e3",
+        "size": 28694,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/magnet_inventory-0.1.1/magnet_inventory-0.1.1.hmod",
+        "version": "0.1.1"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -18639,6 +18949,15 @@
     "name": "Mekanism: Horizon Edition",
     "source": "https://github.com/thomasxd24/horizon-mekanism",
     "versions": [
+      {
+        "api": "native-1/4d72ee15124290ff73153c4e6ae696e730b69484/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "f5c43801730fdc2a4b4aaeee1ed665a92844263be5a12025035b457698b7857b",
+        "size": 11810990,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mekanism_horizon-0.6.1/mekanism_horizon-0.6.1.hmod",
+        "version": "0.6.1"
+      },
       {
         "api": "native-1/4d72ee15124290ff73153c4e6ae696e730b69484/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -19376,8 +19695,17 @@
     "kind": "native-mod",
     "license": "CC-BY-NC-SA-4.0",
     "name": "MineLights",
-    "source": "https://github.com/megabytesme/MineLights/tree/a603d1c6c90b78f12df71fce566caaea1bea60c4/horizon",
+    "source": "https://github.com/megabytesme/MineLights/tree/61dd22e0bfdf8d00de93369590b7e1da2cf9bc33/horizon",
     "versions": [
+      {
+        "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "32eef33978aabcf77e9cf9f9ef8db1c46d6eef6b3cd9289826b4558ed0bf526d",
+        "size": 205021,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/minelights-2.4.2-26.4.1/minelights-2.4.2-26.4.1.hmod",
+        "version": "2.4.2-26.4.1"
+      },
       {
         "api": "native-1/0a875da91dbb0fdcb7ba8c42c11341aa229af51a/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -19795,6 +20123,15 @@
     "name": "Mobs Arena",
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/mobs_arena",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "9ce91d5973a44adb50c1dd51dd18d840774cc56c54b0e052aa210f14b3e3c8e9",
+        "size": 2814071,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mobs_arena-0.2.2/mobs_arena-0.2.2.hmod",
+        "version": "0.2.2"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -22852,6 +23189,15 @@
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/oniricraft",
     "versions": [
       {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "1229e8a55bbf65c018484efaa7db58e270feda2af998283eeaac8e36c9a47709",
+        "size": 142358,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/oniricraft-0.1.1/oniricraft-0.1.1.hmod",
+        "version": "0.1.1"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-12-22",
@@ -23369,6 +23715,23 @@
         "size": 199948,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/paperdoll-26.3.0-horizon.2/paperdoll-26.3.0-horizon.2.hmod",
         "version": "26.3.0-horizon.2"
+      }
+    ]
+  },
+  "papillon_aircraft": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Papillon Aircraft",
+    "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_aircraft",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "eb60ec6ac49e3a058c2636f9e935a814047378654e8810b99d9f0073da6c79a8",
+        "size": 4241038,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_aircraft-1.0.0/papillon_aircraft-1.0.0.hmod",
+        "version": "1.0.0"
       }
     ]
   },
@@ -24020,6 +24383,15 @@
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/portable_crafting",
     "versions": [
       {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "f60158f168b82b5f16c5c7cf2c419a3a9a932f37beb865e765931141e09164f4",
+        "size": 11276,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/portable_crafting-0.1.1/portable_crafting-0.1.1.hmod",
+        "version": "0.1.1"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-12-22",
@@ -24554,6 +24926,24 @@
     "name": "Progress",
     "source": "https://github.com/roman25565/progress-horizon",
     "versions": [
+      {
+        "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "d67a9b9a416ed28119ede86a1367ac44d86d6175fabbfbbf2b378711a346660d",
+        "size": 5109,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/progress-2.3.0/progress-2.3.0.hmod",
+        "version": "2.3.0"
+      },
+      {
+        "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "eaf0bda4246e5aeba0a5e175ac455101005fca98efd902e2c85f557d0f6d3cca",
+        "size": 5034,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/progress-2.2.1/progress-2.2.1.hmod",
+        "version": "2.2.1"
+      },
       {
         "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -28154,6 +28544,32 @@
       }
     ]
   },
+  "seedcrackerx_continued": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "SeedCrackerX Continued",
+    "source": "https://github.com/ThribhuwanR/seedcrackerx-horizon",
+    "versions": [
+      {
+        "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "2007fe37ee10b2c861ec1fadc03dfac9c7904a50a4beb254a10d2a4879812413",
+        "size": 104766,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/seedcrackerx_continued-0.5.3/seedcrackerx_continued-0.5.3.hmod",
+        "version": "0.5.3"
+      },
+      {
+        "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "dbe078390a07e437f1b2ce60d45b675a299978375e08cc69f695fa92e04334b6",
+        "size": 103805,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/seedcrackerx_continued-0.5.2/seedcrackerx_continued-0.5.2.hmod",
+        "version": "0.5.2"
+      }
+    ]
+  },
   "seedheart": {
     "kind": "native-mod",
     "license": "MIT",
@@ -28275,6 +28691,15 @@
     "name": "Progress: Keys",
     "source": "https://github.com/roman25565/serverkeys-horizon",
     "versions": [
+      {
+        "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "18f45ce2306e0491d055b8860b3ae18f52e539d9d5dc290c8dc686bd804be28c",
+        "size": 133647,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/serverkeys-0.14.7/serverkeys-0.14.7.hmod",
+        "version": "0.14.7"
+      },
       {
         "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -28512,6 +28937,15 @@
     "name": "Shulker Preview",
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/shulker_preview",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "5165969ba0c064bad3ffa5423fc46628621af9ae1f9563febcd46ac105af1849",
+        "size": 18296,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/shulker_preview-0.1.1/shulker_preview-0.1.1.hmod",
+        "version": "0.1.1"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -29272,6 +29706,15 @@
     "name": "Smart Inventory",
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/smart_inventory",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "3f1fc27e3cdf72f465f9432d9e9db12a26a7f453068f2d76cef7dab92881e891",
+        "size": 43813,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/smart_inventory-0.1.1/smart_inventory-0.1.1.hmod",
+        "version": "0.1.1"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -30535,6 +30978,24 @@
     "name": "The Bumblezone",
     "source": "https://github.com/AdLf0208/the_bumblezone",
     "versions": [
+      {
+        "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "35c5192398303f52e512ed8f9f336ef1a1023a666c616dd6b5b81bee78e3b431",
+        "size": 149911,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/the_bumblezone-0.1.21/the_bumblezone.hmod",
+        "version": "0.1.21"
+      },
+      {
+        "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "8dba7b6cc74c72629affa044d40ef8da1e3e92575d0f76796e48e69b65341dcc",
+        "size": 145473,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/the_bumblezone-0.1.20/the_bumblezone.hmod",
+        "version": "0.1.20"
+      },
       {
         "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -32042,6 +32503,23 @@
       }
     ]
   },
+  "transmuta": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Transmuta",
+    "source": "https://github.com/Guedein/transmuta",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "f96d13817fc293a4fbe0d9cd72e47572c68b81af262c493ba8783f5aaa434e6d",
+        "size": 5949366,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/transmuta-1.0.1/transmuta.hmod",
+        "version": "1.0.1"
+      }
+    ]
+  },
   "travelers_titles": {
     "kind": "native-mod",
     "license": "MIT",
@@ -32083,6 +32561,15 @@
     "name": "Tree Feller",
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/tree_feller",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "3a16f0812337bae04fe9819bc95be12cbf7f2e4e56a1084b5fc2e2d095f8c091",
+        "size": 20166,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/tree_feller-0.2.1/tree_feller-0.2.1.hmod",
+        "version": "0.2.1"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -33089,6 +33576,15 @@
     "source": "https://github.com/ChangGengCN/VeinSweep",
     "versions": [
       {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "d363289b15efcd2300b05e21401ddaf32bc69182a03d5d27b95a8cbc905e25dc",
+        "size": 40155,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/veinsweep-0.6.9/veinsweep-0.6.9.hmod",
+        "version": "0.6.9"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-12-21",
@@ -33185,6 +33681,15 @@
     "name": "Villagers in a Box",
     "source": "https://github.com/igoriv91/villagers-in-a-box",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-26",
+        "sha256": "22c2dd98d7a2a5db9a76c11c4e83d58e6ba8cc032e9e6d76f1f09dbddadeef1d",
+        "size": 4419858,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/villagers_in_a_box-0.20.4/villagers_in_a_box-0.20.4.hmod",
+        "version": "0.20.4"
+      },
       {
         "api": "0.2",
         "game": "26.4.1",
@@ -33366,6 +33871,15 @@
     "name": "Waila",
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/waila",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "b794193fb59a9096225f5cfee4226697aafc49ecf071334e5458c20e715ab182",
+        "size": 29850,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/waila-0.1.1/waila-0.1.1.hmod",
+        "version": "0.1.1"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -33556,6 +34070,15 @@
     "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/world_map_waypoints",
     "versions": [
       {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "4c0f9399c0e3f04575ef3674a9f89531fc595edf4c7242ec1ab4604eafb2d89a",
+        "size": 142085,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/world_map_waypoints-0.3.0/world_map_waypoints-0.3.0.hmod",
+        "version": "0.3.0"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-12-23",
@@ -33661,86 +34184,6 @@
         "size": 26954,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wstweaks-0.2.0/wstweaks.hmod",
         "version": "0.2.0"
-      }
-    ]
-  },
-  "wynncraft_all_in_one": {
-    "kind": "native-mod",
-    "license": "GPL-3.0-only AND LGPL-3.0-only AND AGPL-3.0-only AND MIT",
-    "name": "Wynncraft All in One (unofficial)",
-    "source": "https://github.com/Csanad213/wynncraft-all-in-one-horizon",
-    "versions": [
-      {
-        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
-        "game": "26.4.1",
-        "published": "2026-12-26",
-        "sha256": "ee301e2302f1dec6bf1ebfdc1152647e0557586e70ad8ce63b70b42b257a6f20",
-        "size": 12889272,
-        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wynncraft_all_in_one-0.28.0/wynncraft_all_in_one.hmod",
-        "version": "0.28.0"
-      },
-      {
-        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
-        "game": "26.4.1",
-        "published": "2026-12-26",
-        "sha256": "1f33373349e95b173c7578126ccb95aa95d4fec0c7818ee45e312b7b737dc77a",
-        "size": 12847483,
-        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wynncraft_all_in_one-0.26.0/wynncraft_all_in_one.hmod",
-        "version": "0.26.0"
-      },
-      {
-        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
-        "game": "26.4.1",
-        "published": "2026-12-26",
-        "sha256": "8fb0eb754fb45845d9594b077c7dd10ea48025aa925b7386911bd0b4ae76b688",
-        "size": 12843132,
-        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wynncraft_all_in_one-0.24.0/wynncraft_all_in_one.hmod",
-        "version": "0.24.0"
-      },
-      {
-        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
-        "game": "26.4.1",
-        "published": "2026-12-26",
-        "sha256": "776a4b5b238c2920364e173a4481ea92bc97c836e452fbd7acbbb4084dc9a030",
-        "size": 12841679,
-        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wynncraft_all_in_one-0.23.0/wynncraft_all_in_one.hmod",
-        "version": "0.23.0"
-      },
-      {
-        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
-        "game": "26.4.1",
-        "published": "2026-12-26",
-        "sha256": "af3957ad8abccff68c89c7ac9dbf13403af7fd496982245015ba735759f612d9",
-        "size": 12840081,
-        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wynncraft_all_in_one-0.22.0/wynncraft_all_in_one.hmod",
-        "version": "0.22.0"
-      },
-      {
-        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
-        "game": "26.4.1",
-        "published": "2026-12-26",
-        "sha256": "c9cb877ab4f3202ddd1eb772d1c8cc270305adefc2864c07537f588c819452c2",
-        "size": 12838683,
-        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wynncraft_all_in_one-0.21.0/wynncraft_all_in_one.hmod",
-        "version": "0.21.0"
-      },
-      {
-        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
-        "game": "26.4.1",
-        "published": "2026-12-25",
-        "sha256": "2d4b720939cca8f701fe06faa1951289d6cf6540d3a75f26890bcc24a1b99a0a",
-        "size": 12831204,
-        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wynncraft_all_in_one-0.19.1/wynncraft_all_in_one.hmod",
-        "version": "0.19.1"
-      },
-      {
-        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
-        "game": "26.4.1",
-        "published": "2026-12-25",
-        "sha256": "78b3c95d68e4a2362efb269f85aef91e54d4ee6f5ce2c4adfa84f21af8119256",
-        "size": 12829021,
-        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/wynncraft_all_in_one-0.19.0/wynncraft_all_in_one.hmod",
-        "version": "0.19.0"
       }
     ]
   },

@@ -19,6 +19,10 @@ The stonecutter exchanges work across the first three tiers. Each holds 9, 81 or
 
 ![A stonecutter exchanging third-tier compressed tuff with the stock recipe list open](images/outlands-compression.png)
 
+## Tested versions
+
+The full installer keeps Compact Blocks 0.1.0 and VastCompressed 0.1.1. [Compact Blocks 0.1.1](../database/candidates.json) reproduced both the Outlands and Workshop recipe ZIPs with the same 102 exchanges. Its in-game crafting, unpacking and stonecutter checks are still open.
+
 ## Setup options
 
 Add `--no-compression` to both the [client and server commands](setup.md) to skip Compact Blocks and its recipe ZIP. VastCompressed stays available. Use the same choice for all players. The [Workshop edition](late-crafts.md) uses a different ZIP that also has a late-game recipe. Do not mix the two ZIPs.

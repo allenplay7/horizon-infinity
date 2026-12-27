@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import tomllib
 from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
 
@@ -19,6 +20,8 @@ LOCKS = (
     ("expanded", "expansion.lock.json", "mods"),
     ("frontier", "frontier.json", "packages"),
     ("outlands", "outlands.json", "packages"),
+    ("client-extras", "client-extras.json", "packages"),
+    ("compression", "compression.json", "inputs"),
     ("foundry-jei", "foundry-jei.json", "packages"),
     ("workshop", "workshop.json", "packages"),
     ("automation", "automation.json", "packages"),
@@ -71,6 +74,20 @@ def load_pins(root):
                 if value is not None:
                     record.setdefault(field, value)
             record["profiles"].append(profile)
+    # The combined install approves some catalog entries only with its overlays.
+    # Match exact artifacts so a local patch never appears to be the stock file.
+    combined = root / "pack/workshop-outlands.json"
+    if combined.exists():
+        client = json.loads(combined.read_bytes())["client"]
+        for (mod_id, _, digest), pin in pins.items():
+            if client.get(mod_id) == digest:
+                pin["profiles"].append("workshop-outlands")
+    manifest = root / "registry/horizon-modpack.toml"
+    if manifest.exists():
+        for mod in tomllib.loads(manifest.read_text(encoding="utf8"))["mods"]:
+            artifact = (mod["id"], mod["version"], mod["sha256"])
+            record = pins.setdefault(artifact, {**mod, "profiles": []})
+            record["profiles"].append("listed")
     return sorted(pins.values(), key=lambda item: (item["id"], item["version"], item["sha256"]))
 
 

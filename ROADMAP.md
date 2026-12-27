@@ -8,7 +8,7 @@
 
 ## Registry progress
 
-[Outlands RC2](registry/README.md) is listed. The early Survival test covers mining, crafting and compression across a restart. [Two local guests](tests/registry-listed.json) transferred a gathered item and rejoined with matching inventories. Repeat on a second prepared computer with authenticated players over a real network. The [full Outlands ingredient audit](docs/outlands.md#survival-route-to-the-infinity-core) covers 15 milestones. The first live technology checkpoint is charging a compass, finding a meteorite and obtaining all four AE2 presses in Survival.
+[Outlands RC2](registry/README.md) is listed. The early Survival test covers mining, crafting and compression across a restart. [Two local guests](tests/registry-listed.json) transferred a gathered item and rejoined with matching inventories. Repeat on a second prepared computer with authenticated players over a real network. The [full Outlands ingredient audit](docs/outlands.md#survival-route-to-the-infinity-core) covers 15 milestones. [Survival testing](docs/outlands.md#what-worked-in-survival) reached the first three inventory kits and a charged Meteorite Compass. Find a meteorite and obtain all four AE2 presses next.
 
 ## Foundation blockers
 

@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-27",
+  "horizon": "0342a42",
+  "minecraft": "26.4.1",
+  "pack_source": "014cda73f819b969687d3257edda9cd83be42f11",
+  "setup": "Windows, fresh full Outlands, 55 server archives, ten world ZIPs and 70 guest archives. Only the two Infinity Nexus archives changed. Loopback server with an allowlisted offline Survival guest. Server supplied the platform, location, tool, machines and contents. Guest used Horizon control to mine and collect. No existing world was migrated.",
+  "packages": {
+    "infinity_nexus_core": {
+      "version": "1.0.2",
+      "sha256": "015f388ae694bba7ca30123d6a6e6a059b5ec66462af0b53877322ab273f8a3f"
+    },
+    "infinity_nexus_miner": {
+      "version": "1.0.3",
+      "sha256": "f274f6c20129a7b8d9b1377a42be75827c8b4654420014ff9bf9576d78c5f7db"
+    }
+  },
+  "checks": [
+    {
+      "method": "guest_pickaxe",
+      "machine": "infinity_nexus_miner:miner",
+      "item": "minecraft:cobblestone",
+      "loaded": 37,
+      "recovered": 74,
+      "machines_recovered": 1
+    },
+    {
+      "method": "guest_pickaxe",
+      "machine": "infinity_nexus_miner:compact_miner",
+      "item": "minecraft:flint",
+      "loaded": 13,
+      "recovered": 26,
+      "machines_recovered": 1
+    },
+    {
+      "method": "server_destroy",
+      "machine": "infinity_nexus_miner:miner",
+      "item": "minecraft:cobblestone",
+      "loaded": 37,
+      "recovered": 37,
+      "machines_recovered": 1
+    },
+    {
+      "method": "server_destroy",
+      "machine": "infinity_nexus_miner:compact_miner",
+      "item": "minecraft:flint",
+      "loaded": 13,
+      "recovered": 13,
+      "machines_recovered": 1
+    }
+  ],
+  "decision": "Reject the tested pair. Player breaks returned twice the loaded contents. Server-command controls returned the expected counts. Keep the patched full Outlands pair."
+}

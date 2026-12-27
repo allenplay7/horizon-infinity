@@ -111,7 +111,9 @@
       {
         "profiles": [
           "frontier",
-          "content"
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "8183fb780b7f2ce953fcdd653eb254e2410b35af2d04272441a0afd871f27df4",
@@ -123,7 +125,8 @@
     "ae2_horizon": [
       {
         "profiles": [
-          "registry"
+          "registry",
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952",
@@ -135,7 +138,9 @@
     "appleskin_plus": [
       {
         "profiles": [
-          "registry"
+          "registry",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "cd1d5bc41d320e9494b0274a0fdfdf5e24d76985eafa7d42527ebabc08d1ba67",
@@ -159,7 +164,9 @@
     "autopickup": [
       {
         "profiles": [
-          "expanded"
+          "expanded",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "05df5ef81c3aff19d1bd02b67e24c666417906d922cf041edd501c3be963f872",
@@ -171,7 +178,10 @@
     "betterdeserttemples": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "07e446f04d91c6ceb83a5cd55ad7f09995993587a9e8f52905aa10df64d60d48",
@@ -183,7 +193,8 @@
     "betterendisland": [
       {
         "profiles": [
-          "content"
+          "content",
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "331373a2b0517c0b78c47f7cfe7cd5093f63db2c5ed1aa778428fe54ab38a054",
@@ -196,7 +207,9 @@
       {
         "profiles": [
           "frontier",
-          "content"
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "3c10a6d2063f91ef210902e86ea910d27a8fb5780d707044dfb2e16f41c1daee",
@@ -208,7 +221,10 @@
     "betterjungletemples": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "74394afa0ebd90f1b24d017ec427dfd744fc8c23da83b33ea3f5c283e9729615",
@@ -220,7 +236,10 @@
     "betteroceanmonuments": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "a7849af79156e592f9bdd76e3249e0f9863ec110fa86081cefe82852ed968940",
@@ -232,7 +251,9 @@
     "betterpingdisplay": [
       {
         "profiles": [
-          "registry"
+          "registry",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "b3a0ee52c8eb5c8139517462a60416716757aedd0b7215fb7664dac7ff179d00",
@@ -245,7 +266,9 @@
       {
         "profiles": [
           "expanded",
-          "content"
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "4de527d4dfa7a8f4adc6d5c6389b05c3825d3a25fc3af8ae2adc53e7a4880ffb",
@@ -257,7 +280,10 @@
     "betterwitchhuts": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "a3e8391ddc8ccc87a122256e0b10e86751e396dca8829783a16858bc9fda9a87",
@@ -278,16 +304,44 @@
         "version": "0.2.38"
       }
     ],
+    "blockmeter": [
+      {
+        "profiles": [
+          "outlands",
+          "workshop-outlands",
+          "listed"
+        ],
+        "registry_status": "current",
+        "sha256": "336a7717c62462493da3954e5dcb99bbcf5ed972bb172cdd094d68c1414e9e7b",
+        "source": "https://github.com/BlackD14/blockmeter_horizon",
+        "source_status": "checked",
+        "version": "0.1.0"
+      }
+    ],
     "boatiview": [
       {
         "profiles": [
-          "registry"
+          "registry",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "47c455d7c603f4fb7d2caede82e34dbe63ee2499f7f1eff52286cb41c0ecbb8b",
         "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon",
         "source_status": "checked",
         "version": "1.0.3"
+      }
+    ],
+    "carryon": [
+      {
+        "profiles": [
+          "workshop"
+        ],
+        "registry_status": "current",
+        "sha256": "96738a7d9b99ff9daa27c0078b782d1c9b2cbaec291d5ba6621dbfea0cb44b47",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/carryon",
+        "source_status": "checked",
+        "version": "0.3.2"
       }
     ],
     "chunkmap": [
@@ -302,16 +356,58 @@
         "version": "0.3.0"
       }
     ],
+    "clickthrough": [
+      {
+        "profiles": [
+          "outlands",
+          "workshop-outlands",
+          "listed"
+        ],
+        "registry_status": "current",
+        "sha256": "f5c54cd4aeb5e41de7812b78b045857d51ce4317c73e0818ac290ce9fdbb4173",
+        "source": "https://github.com/RaggedyBlueBox/horizon-clickthrough",
+        "source_status": "checked",
+        "version": "0.3.1"
+      }
+    ],
+    "clumps": [
+      {
+        "profiles": [
+          "outlands",
+          "workshop-outlands",
+          "listed"
+        ],
+        "registry_status": "current",
+        "sha256": "43af825f42673998c648483b5d8b74984f60c7f0b84f4df23b332aafe09f7929",
+        "source": "https://github.com/GoldenRose01/Clumps/tree/horizon-port/horizon",
+        "source_status": "checked",
+        "version": "26.3.2"
+      }
+    ],
     "compact_blocks": [
       {
         "profiles": [
-          "content"
+          "compression",
+          "content",
+          "workshop-outlands"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "5e0920e6858c772d0102a39fb7cb4ea011051966dc16d524eb686b66b08e0531",
         "source": "https://github.com/gutirodrii/horizon-mods-src/tree/main/compact_blocks",
         "source_status": "checked",
         "version": "0.1.0"
+      }
+    ],
+    "computercraft": [
+      {
+        "profiles": [
+          "workshop"
+        ],
+        "registry_status": "current",
+        "sha256": "71124d48afc2f5f7b247ac9549f33f2ba4efe487d7451957113b0460f345bbd2",
+        "source": "https://github.com/AdLf0208/cc_tweaked",
+        "source_status": "checked",
+        "version": "0.2.88"
       }
     ],
     "craftingpad": [
@@ -329,8 +425,8 @@
     "cratedelight": [
       {
         "profiles": [
-          "frontier",
-          "content"
+          "content",
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "1c4089becedfde7fc6bd3123c1f00deef25c622f87c3ce5e90c5638c502f9160",
@@ -342,7 +438,10 @@
     "crystalix": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "eb3435a34db26bb7c9d11423c7c304df9194003379720abf639e708df939bdec",
@@ -354,7 +453,10 @@
     "day_counter": [
       {
         "profiles": [
-          "content"
+          "outlands",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "fd07ec5e5e316756e95600523f3ad5d664e5fabcf1c1b42c6fc3b3af3835f5f5",
@@ -387,6 +489,19 @@
         "version": "0.2.37"
       }
     ],
+    "durabilityviewer": [
+      {
+        "profiles": [
+          "outlands",
+          "workshop-outlands"
+        ],
+        "registry_status": "current",
+        "sha256": "aaa616735757b90a6f87621571c44b2bafa43264682422b5ca19662ec1181c9e",
+        "source": "https://github.com/GoldenRose01/DurabilityViewer/tree/horizon-port/horizon",
+        "source_status": "checked",
+        "version": "1.13.1"
+      }
+    ],
     "easymagic": [
       {
         "profiles": [
@@ -399,10 +514,24 @@
         "version": "0.4.3"
       }
     ],
+    "elevatorid": [
+      {
+        "profiles": [
+          "workshop"
+        ],
+        "registry_status": "current",
+        "sha256": "4552fded6713172ee2a2843b2298dec0b10039be7659f5c9534a54ab5c9f0435",
+        "source": "https://github.com/AdLf0208/elevatormod",
+        "source_status": "checked",
+        "version": "0.2.19"
+      }
+    ],
     "ench_desc": [
       {
         "profiles": [
-          "registry"
+          "registry",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "8d294d8e1c406b671f70a00ca69f44357fa4b93eb1a95180e3befc077f08dc05",
@@ -427,7 +556,8 @@
       {
         "profiles": [
           "harvest",
-          "content"
+          "content",
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "04cc4b6ef7b6a86da5508c9b80d0be0bec5e4ee4b7641ed4f801ef0d7e20daf8",
@@ -451,7 +581,10 @@
     "factory_blocks": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "520ad2ca64d2d4a0711a56f538074be64ab9a19337dae018bfee625e8672e43b",
@@ -475,13 +608,30 @@
     "flesh_to_leather": [
       {
         "profiles": [
-          "content"
+          "outlands",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "2caac39306a051b53ae489137fa2a3a204fc8f156860fcbc4568275392a7e5c6",
         "source": "https://github.com/CGRLabs/flesh-to-leather",
         "source_status": "no_releases",
         "version": "1.0.0"
+      }
+    ],
+    "fps_overlay": [
+      {
+        "profiles": [
+          "client-extras",
+          "workshop-outlands",
+          "listed"
+        ],
+        "registry_status": "current",
+        "sha256": "bfce69c2df68d8db6f650169a9e3ccddd3750f53da4665be37ba7dc1461548da",
+        "source": "https://github.com/horizon-rust/horizon-mods/tree/main/native/fps-overlay",
+        "source_status": "checked",
+        "version": "3.0.4"
       }
     ],
     "functionalstorage": [
@@ -496,10 +646,24 @@
         "version": "0.2.31"
       }
     ],
+    "gateways": [
+      {
+        "profiles": [
+          "workshop"
+        ],
+        "registry_status": "current",
+        "sha256": "81a54fb47aaf050547cdfb37675e485146da72aff84e787f0b05ecca57b9f1aa",
+        "source": "https://github.com/AdLf0208/gateways_to_eternity",
+        "source_status": "checked",
+        "version": "0.2.37"
+      }
+    ],
     "gearbox_veinminer": [
       {
         "profiles": [
-          "registry"
+          "registry",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "6619fa7613007da607122558f39213d3beafcf6e03a75167bbdbb5bba925c132",
@@ -537,7 +701,7 @@
         "profiles": [
           "registry"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "2f775284a3f2f28e41c67b5f29972a7813386c29b02d724d2b549f93cbd464ce",
         "source": "https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_core",
         "source_status": "checked",
@@ -549,7 +713,7 @@
         "profiles": [
           "registry"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "59d334a91c88655aedc973a0ba64e68c81529b0e491d291437107435593feac4",
         "source": "https://github.com/Reaviik/InfinityRustMods/tree/main/infinity_nexus_miner",
         "source_status": "checked",
@@ -571,7 +735,9 @@
     "inventory_hud_next": [
       {
         "profiles": [
-          "registry"
+          "registry",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "95298252aa63fb76dbae4b7b31e692d2bb1533125756651eaab399468d5a52a2",
@@ -592,6 +758,20 @@
         "version": "0.3.5-dev.17"
       }
     ],
+    "item_scroller": [
+      {
+        "profiles": [
+          "outlands",
+          "workshop-outlands",
+          "listed"
+        ],
+        "registry_status": "current",
+        "sha256": "997fbf4f3165ff218d791ff7f6fa9821e51d7aa98e668c2e54b28cb89908facb",
+        "source": "https://github.com/caskh/item-scroller",
+        "source_status": "checked",
+        "version": "0.5.1"
+      }
+    ],
     "jei_horizon": [
       {
         "profiles": [
@@ -604,10 +784,25 @@
         "version": "0.5.0"
       }
     ],
+    "jei_hzn": [
+      {
+        "profiles": [
+          "foundry-jei"
+        ],
+        "registry_status": "upstream_native",
+        "sha256": "f5b513b486a09238668c1ed919c5a21a4657103ef8821de0365dac8ce4968071",
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17",
+        "source_status": "checked",
+        "version": "0.10.12+foundry.17"
+      }
+    ],
     "karak_house": [
       {
         "profiles": [
-          "content"
+          "outlands",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "ea0db324ecfab441994811829cd3cd544b522576438a2f597a9f956b71f57b64",
@@ -619,7 +814,9 @@
     "kotost_gems": [
       {
         "profiles": [
-          "content"
+          "outlands",
+          "content",
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "e3aad2eebf6d82ffdd367e28db1f76f56d3c5339bf019175a12893d1fd11412c",
@@ -631,13 +828,30 @@
     "kotost_mage_items": [
       {
         "profiles": [
-          "content"
+          "outlands",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "30ac207a97283ec84af6cc49dc4e5494c183aad2e568e1568560a535e8f121ce",
         "source": "https://github.com/Leks2000/kotost-mage",
         "source_status": "checked",
         "version": "0.6.2"
+      }
+    ],
+    "librarian_filter": [
+      {
+        "profiles": [
+          "outlands",
+          "workshop-outlands",
+          "listed"
+        ],
+        "registry_status": "current",
+        "sha256": "cd7d765f4ce39daa3e3c9b6896c84f9e7b4b93171a153dc0ff4c44004b7822dc",
+        "source": "https://github.com/jiaozhu114/librarian-filter-horizon",
+        "source_status": "checked",
+        "version": "0.1.0"
       }
     ],
     "lootr": [
@@ -655,7 +869,10 @@
     "mcwdoors": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "c700189996a89e80e350c0c143fa808e8b63fc6f4fa6da5828c7e493e3222142",
@@ -667,7 +884,10 @@
     "mcwfences": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "2613024a492f3a566eedd94c5218876271ded4506871e97a5f4474cf7932ee4b",
@@ -679,7 +899,10 @@
     "mcwpaths": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "9f4800ee7ed2be45446afc477fcb83b6d8f250b991897d502314e1ed465eefa0",
@@ -691,7 +914,10 @@
     "mcwtrpdoors": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "c75926e47c2649be36cc86880ac3e09a40035b5134ae96dfb4403be3c2d95905",
@@ -712,6 +938,18 @@
         "version": "0.4.0+hz.0342a42"
       }
     ],
+    "mekanismtools": [
+      {
+        "profiles": [
+          "workshop"
+        ],
+        "registry_status": "current",
+        "sha256": "12a80b8dc18d25d2009f5cee1a051fe274aa84ba085918d96ecb61c188cc8365",
+        "source": "https://github.com/AdLf0208/mekanism_tools",
+        "source_status": "checked",
+        "version": "0.2.9"
+      }
+    ],
     "mifa": [
       {
         "profiles": [
@@ -724,12 +962,26 @@
         "version": "0.2.4"
       }
     ],
+    "mininggadgets": [
+      {
+        "profiles": [
+          "workshop"
+        ],
+        "registry_status": "current",
+        "sha256": "1c4fbc0ad8b5ba695be9ec7256ac2a2bb36e0504267955c16364c49659229efe",
+        "source": "https://github.com/AdLf0208/mining_gadgets",
+        "source_status": "checked",
+        "version": "0.2.25"
+      }
+    ],
     "mostructures": [
       {
         "profiles": [
           "frontier",
           "field",
-          "content"
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "dfb5e10ae2d7e54a149e733f2c285b5514d0a2689f5e9a31679f032971a12e1a",
@@ -741,7 +993,10 @@
     "mvs": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "19b54b1fecade3ff2894eb598d63629fb6f9aaaad8422eeaee8dd95401592ac2",
@@ -766,7 +1021,8 @@
       {
         "profiles": [
           "harvest",
-          "content"
+          "content",
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "48c5e628046e2e7cd805c4697bd581e42f1b440a4dd32211dbd950e6143491cc",
@@ -778,13 +1034,28 @@
     "netherstarrecipe": [
       {
         "profiles": [
-          "content"
+          "content",
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "8ce5770dc39156b64f872938e810e6cc037b8d711a82374eaf4e228adda9b266",
         "source": "https://github.com/MyaJP/Nether-Star-Crafting-Horizon",
         "source_status": "checked",
         "version": "1.0.0"
+      }
+    ],
+    "nismos_better_double_doors": [
+      {
+        "profiles": [
+          "outlands",
+          "workshop-outlands",
+          "listed"
+        ],
+        "registry_status": "current",
+        "sha256": "309b65e6f4e4734cf7c135b9577d5a4d7a786db5e4b11c10f1473516bbc64be0",
+        "source": "https://github.com/anthonykour/nismos-better-double-doors",
+        "source_status": "checked",
+        "version": "1.0.1"
       }
     ],
     "occultism_horizon": [
@@ -803,7 +1074,8 @@
       {
         "profiles": [
           "harvest",
-          "content"
+          "content",
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "e4f612894742bb3a501400360d0575b32dd3419d3fe0129b169cfb372f48f4e7",
@@ -815,7 +1087,8 @@
     "papillon_combat": [
       {
         "profiles": [
-          "expanded"
+          "expanded",
+          "workshop-outlands"
         ],
         "registry_status": "registry_drift",
         "sha256": "582fdfe4b73ea61a50c2bedcecfc2af96b0ae8e81d9fa9e8790d043f69d96f69",
@@ -825,7 +1098,8 @@
       },
       {
         "profiles": [
-          "frontier"
+          "frontier",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "2c70afe7ffbf71e9b2c79a86a04cc667d68af717f4f24d44a656d04740f49239",
@@ -838,13 +1112,29 @@
       {
         "profiles": [
           "expanded",
-          "next-trials"
+          "next-trials",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "3ee53bcd73ee318f55e8d0db6fc9a1a3143923752db096d4252442d04bf59530",
         "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_compass",
         "source_status": "checked",
         "version": "1.0.0"
+      }
+    ],
+    "particlerain": [
+      {
+        "profiles": [
+          "client-extras",
+          "workshop-outlands",
+          "listed"
+        ],
+        "registry_status": "current",
+        "sha256": "0945b7fe2052524356a34a4599bdbaa696d0958c9c241802a6d1398678708a9c",
+        "source": "https://github.com/sivorytks/particle-rain-horizon",
+        "source_status": "checked",
+        "version": "0.1.0"
       }
     ],
     "powah": [
@@ -886,7 +1176,8 @@
     "regions_unexplored": [
       {
         "profiles": [
-          "content"
+          "content",
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e",
@@ -898,7 +1189,10 @@
     "repurposed_structures": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "3b3819935dbcc8e66c290b725deda7b0db0ff48d633905b6c79a8d80739c9a1b",
@@ -907,11 +1201,37 @@
         "version": "0.1.11"
       }
     ],
+    "rftoolsbase": [
+      {
+        "profiles": [
+          "automation"
+        ],
+        "registry_status": "current",
+        "sha256": "8ce24f2730137972ffc754b58fcf6530dec03da5f3acd201831b9021f13fe294",
+        "source": "https://github.com/AdLf0208/rftools_base",
+        "source_status": "checked",
+        "version": "0.2.34"
+      }
+    ],
+    "rftoolsbuilder": [
+      {
+        "profiles": [
+          "automation"
+        ],
+        "registry_status": "current",
+        "sha256": "d2315173642de6f170703af439dd8c3548561a5811efb2631862fc6328c27cc8",
+        "source": "https://github.com/AdLf0208/rftools_builder",
+        "source_status": "checked",
+        "version": "0.2.39"
+      }
+    ],
     "right_click_crops": [
       {
         "profiles": [
           "frontier",
-          "field"
+          "field",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "e6b741f6d45f0d498eaf8fddbef5a517955befbedacca0093a4a5b3e64d8b1a1",
@@ -923,7 +1243,10 @@
     "salvage": [
       {
         "profiles": [
-          "content"
+          "outlands",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "6aa95ed89c3e23f20c47a87543eafa123b96bc3e1c3f231e6fc72359c26726f6",
@@ -935,7 +1258,9 @@
     "shulkerboxtooltip_hzn": [
       {
         "profiles": [
-          "registry"
+          "registry",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "380bf7ebcfbc21f890716529484c20a47a0717d640927d888dfe8a592a04a9dc",
@@ -947,7 +1272,9 @@
     "silentgems": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "cd47ec932c984e81ce5b9450a65eeec8ac3b3c48206cc468a63d9979eee0343b",
@@ -959,7 +1286,9 @@
     "silk_spawners": [
       {
         "profiles": [
-          "content"
+          "outlands",
+          "content",
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "8e5299ed7459298290303d44cb5f45407f21c0e7fd995a8980457468c55b6f82",
@@ -971,7 +1300,10 @@
     "simplylight": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "c86a2de6af650d1a1cabf17ace2e27bc697247938717561067b8e1bef4de43a2",
@@ -980,10 +1312,26 @@
         "version": "0.2.3"
       }
     ],
+    "smooth_swapping": [
+      {
+        "profiles": [
+          "client-extras",
+          "workshop-outlands",
+          "listed"
+        ],
+        "registry_status": "current",
+        "sha256": "d8ca245a9d4eacd41bd8fd8a359dcd6c4304e33ac94ca7fb8c0e4fd8563cc503",
+        "source": "https://github.com/Mafinovich/smooth-swapping-horizon",
+        "source_status": "checked",
+        "version": "1.0.0"
+      }
+    ],
     "snaplook": [
       {
         "profiles": [
-          "registry"
+          "registry",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "5b73a2f92247fb190b7df1894bf4a80b732a032c3ee0409fa80ffbc511cab387",
@@ -1016,10 +1364,24 @@
         "version": "0.4.3"
       }
     ],
+    "toms_storage": [
+      {
+        "profiles": [
+          "workshop"
+        ],
+        "registry_status": "current",
+        "sha256": "2a5148225425270d07f54cbc5d242d4996ea41328081695bc96efdc6f3b2bad6",
+        "source": "https://github.com/lavoide/horizon-ports/tree/main/toms_storage",
+        "source_status": "checked",
+        "version": "0.4.1"
+      }
+    ],
     "totemcounter": [
       {
         "profiles": [
-          "registry"
+          "registry",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "81740634ec66e5a4973ada307d573ad3bd4abd22e2cc20841b93451a5f3258a2",
@@ -1044,7 +1406,8 @@
       {
         "profiles": [
           "field",
-          "content"
+          "content",
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "70300534395e401c231135e5cb52defed042ae619cb7cf3586d5b257b4528390",
@@ -1068,7 +1431,10 @@
     "underground_villages": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "08bbde0c234fb0ef84ba192cb82b56823fedceac7dedb704747e725e57a323ec",
@@ -1092,7 +1458,10 @@
     "useful_armory": [
       {
         "profiles": [
-          "content"
+          "outlands",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "5013bd4fd853d30506a39686c51d163f32e047eca375079e177ac2a988b50218",
@@ -1104,7 +1473,11 @@
     "vastcompressed": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "compression",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "827bacfddf297e32480eb5fce18904dc1724b4470debf5f667f0b6ad67c15cdf",
@@ -1116,7 +1489,10 @@
     "vastdepths": [
       {
         "profiles": [
-          "content"
+          "outlands",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "295bdcfe744f61acbabcdae483f4faa9dab7115b3f8f19f04bba00f740ce0d02",
@@ -1128,7 +1504,10 @@
     "vastores": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "d50a6839ce8f52d0961ba5887431e194a6f7e9756c7958562e2e6d615af36af4",
@@ -1152,7 +1531,8 @@
     "vaststar": [
       {
         "profiles": [
-          "content"
+          "content",
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "65fad9ffe488b425dd5ee1ac02c86e5edafb784a57ca2b3fa5f396ae178b6c7c",
@@ -1164,7 +1544,10 @@
     "vastunify": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "ddd150ec10aacc2b07fc2230056f187999cccf30dcdd746accaf018afce6c411",
@@ -1176,7 +1559,10 @@
     "villages": [
       {
         "profiles": [
-          "content"
+          "outlands",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "d433de8fbaf3d197788efef2f893dc4401215ba2b199c021b368a7b7a26e548c",
@@ -1212,7 +1598,10 @@
     "wildruins": [
       {
         "profiles": [
-          "content"
+          "outlands",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "e74940b104599fba2ed0d97df365fb372dcfbd19b987c19b051e51620b8435ae",
@@ -1236,7 +1625,10 @@
     "xtonesreworked": [
       {
         "profiles": [
-          "content"
+          "frontier",
+          "content",
+          "workshop-outlands",
+          "listed"
         ],
         "registry_status": "current",
         "sha256": "5952a00793cfc9b1eb999569a3e69be7a5a1cd4e1fb6e4453e3c06ed1198ea00",
@@ -1255,6 +1647,20 @@
         "source": "https://github.com/lavoide/horizon-ports/tree/main/yungsbridges",
         "source_status": "checked",
         "version": "0.4.2"
+      }
+    ],
+    "zoom": [
+      {
+        "profiles": [
+          "outlands",
+          "workshop-outlands",
+          "listed"
+        ],
+        "registry_status": "current",
+        "sha256": "f56b90e6af96e0b79fda53ffe61d7b3da4b2ff702120abd45162c70184eb452e",
+        "source": "https://github.com/horizon-rust/horizon-mods/tree/main/native/zoom",
+        "source_status": "checked",
+        "version": "3.0.5"
       }
     ]
   },
@@ -1542,6 +1948,13 @@
         "tag": "bigreactors-0.2.35"
       }
     ],
+    "blockmeter": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/BlackD14/blockmeter_horizon/releases/tag/v0.1.0",
+        "tag": "v0.1.0"
+      }
+    ],
     "boatiview": [
       {
         "prerelease": false,
@@ -1569,6 +1982,33 @@
         "tag": "v0.1.4"
       }
     ],
+    "carryon": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
     "chunkmap": [
       {
         "prerelease": false,
@@ -1589,6 +2029,25 @@
         "prerelease": false,
         "source": "https://github.com/GearBox-MC/chunkmap/releases/tag/v0.1.0",
         "tag": "v0.1.0"
+      }
+    ],
+    "clickthrough": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/RaggedyBlueBox/horizon-clickthrough/releases/tag/v0.3.1",
+        "tag": "v0.3.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/RaggedyBlueBox/horizon-clickthrough/releases/tag/v0.3.0",
+        "tag": "v0.3.0"
+      }
+    ],
+    "clumps": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/GoldenRose01/Clumps/releases/tag/v26.3.2-horizon",
+        "tag": "v26.3.2-horizon"
       }
     ],
     "compact_blocks": [
@@ -1616,6 +2075,33 @@
         "prerelease": false,
         "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/colored_bars-v0.1.0",
         "tag": "colored_bars-v0.1.0"
+      }
+    ],
+    "computercraft": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/cc_tweaked/releases/tag/computercraft-0.2.88",
+        "tag": "computercraft-0.2.88"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/cc_tweaked/releases/tag/computercraft-0.2.87",
+        "tag": "computercraft-0.2.87"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/cc_tweaked/releases/tag/computercraft-0.2.86",
+        "tag": "computercraft-0.2.86"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/cc_tweaked/releases/tag/computercraft-0.2.85",
+        "tag": "computercraft-0.2.85"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/cc_tweaked/releases/tag/computercraft-0.2.84",
+        "tag": "computercraft-0.2.84"
       }
     ],
     "craftingpad": [
@@ -1739,6 +2225,13 @@
         "tag": "dimstorage-0.2.6"
       }
     ],
+    "durabilityviewer": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/GoldenRose01/DurabilityViewer/releases/tag/v1.13.1-horizon",
+        "tag": "v1.13.1-horizon"
+      }
+    ],
     "easymagic": [
       {
         "prerelease": false,
@@ -1764,6 +2257,33 @@
         "prerelease": false,
         "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
         "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
+    "elevatorid": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/elevatormod/releases/tag/elevatorid-0.2.19",
+        "tag": "elevatorid-0.2.19"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/elevatormod/releases/tag/elevatorid-0.2.9",
+        "tag": "elevatorid-0.2.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/elevatormod/releases/tag/elevatorid-0.2.8",
+        "tag": "elevatorid-0.2.8"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/elevatormod/releases/tag/elevatorid-0.2.7",
+        "tag": "elevatorid-0.2.7"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/elevatormod/releases/tag/elevatorid-0.2.6",
+        "tag": "elevatorid-0.2.6"
       }
     ],
     "ench_desc": [
@@ -1909,6 +2429,33 @@
       }
     ],
     "flesh_to_leather": [],
+    "fps_overlay": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/world_map_waypoints-0.3.0",
+        "tag": "world_map_waypoints-0.3.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/waila-0.1.1",
+        "tag": "waila-0.1.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/veinsweep-0.6.9",
+        "tag": "veinsweep-0.6.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/tree_feller-0.2.1",
+        "tag": "tree_feller-0.2.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/transmuta-1.0.1",
+        "tag": "transmuta-1.0.1"
+      }
+    ],
     "functionalstorage": [
       {
         "prerelease": false,
@@ -1934,6 +2481,33 @@
         "prerelease": false,
         "source": "https://github.com/AdLf0208/functional_storage/releases/tag/functionalstorage-0.2.7",
         "tag": "functionalstorage-0.2.7"
+      }
+    ],
+    "gateways": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/gateways_to_eternity/releases/tag/gateways-0.2.37",
+        "tag": "gateways-0.2.37"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/gateways_to_eternity/releases/tag/gateways-0.2.9",
+        "tag": "gateways-0.2.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/gateways_to_eternity/releases/tag/gateways-0.2.8",
+        "tag": "gateways-0.2.8"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/gateways_to_eternity/releases/tag/gateways-0.2.7",
+        "tag": "gateways-0.2.7"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/gateways_to_eternity/releases/tag/gateways-0.2.6",
+        "tag": "gateways-0.2.6"
       }
     ],
     "gearbox_veinminer": [
@@ -2005,6 +2579,16 @@
     "infinity_nexus_core": [
       {
         "prerelease": false,
+        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/v1.0.3",
+        "tag": "v1.0.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/cables-v1.0.2",
+        "tag": "cables-v1.0.2"
+      },
+      {
+        "prerelease": false,
         "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/v1.0.2",
         "tag": "v1.0.2"
       },
@@ -2017,21 +2601,21 @@
         "prerelease": false,
         "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/cables-v1.0.1",
         "tag": "cables-v1.0.1"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/cables-v1.0.0",
-        "tag": "cables-v1.0.0"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/Mods",
-        "tag": "Mods"
       }
     ],
     "infinity_nexus_miner": [
       {
         "prerelease": false,
+        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/v1.0.3",
+        "tag": "v1.0.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/cables-v1.0.2",
+        "tag": "cables-v1.0.2"
+      },
+      {
+        "prerelease": false,
         "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/v1.0.2",
         "tag": "v1.0.2"
       },
@@ -2044,16 +2628,6 @@
         "prerelease": false,
         "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/cables-v1.0.1",
         "tag": "cables-v1.0.1"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/cables-v1.0.0",
-        "tag": "cables-v1.0.0"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Reaviik/InfinityRustMods/releases/tag/Mods",
-        "tag": "Mods"
       }
     ],
     "integrateddynamics": [
@@ -2117,6 +2691,33 @@
         "tag": "v0.3.1"
       }
     ],
+    "item_scroller": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/caskh/item-scroller/releases/tag/v0.5.2",
+        "tag": "v0.5.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/caskh/item-scroller/releases/tag/v0.5.1",
+        "tag": "v0.5.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/caskh/item-scroller/releases/tag/v0.5.0",
+        "tag": "v0.5.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/caskh/item-scroller/releases/tag/v0.4.7",
+        "tag": "v0.4.7"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/caskh/item-scroller/releases/tag/v0.4.6",
+        "tag": "v0.4.6"
+      }
+    ],
     "jei_horizon": [
       {
         "prerelease": false,
@@ -2144,6 +2745,33 @@
         "tag": "v0.4.8"
       }
     ],
+    "jei_hzn": [
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17",
+        "tag": "foundry-v0.3.5-dev.17"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.4",
+        "tag": "foundry-v0.3.4"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.3",
+        "tag": "foundry-v0.3.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/v0.3.2",
+        "tag": "v0.3.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/v0.3.1",
+        "tag": "v0.3.1"
+      }
+    ],
     "karak_house": [
       {
         "prerelease": false,
@@ -2168,6 +2796,13 @@
         "prerelease": false,
         "source": "https://github.com/Leks2000/kotost-mage/releases/tag/v0.6.1",
         "tag": "v0.6.1"
+      }
+    ],
+    "librarian_filter": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/jiaozhu114/librarian-filter-horizon/releases/tag/v0.1.0",
+        "tag": "v0.1.0"
       }
     ],
     "lootr": [
@@ -2252,6 +2887,33 @@
         "tag": "native-input-0342a42"
       }
     ],
+    "mekanismtools": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mekanism_tools/releases/tag/mekanismtools-0.2.9",
+        "tag": "mekanismtools-0.2.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mekanism_tools/releases/tag/mekanismtools-0.2.8",
+        "tag": "mekanismtools-0.2.8"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mekanism_tools/releases/tag/mekanismtools-0.2.7",
+        "tag": "mekanismtools-0.2.7"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mekanism_tools/releases/tag/mekanismtools-0.2.6",
+        "tag": "mekanismtools-0.2.6"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mekanism_tools/releases/tag/mekanismtools-0.2.5",
+        "tag": "mekanismtools-0.2.5"
+      }
+    ],
     "mifa": [
       {
         "prerelease": false,
@@ -2277,6 +2939,33 @@
         "prerelease": false,
         "source": "https://github.com/AdLf0208/mifa/releases/tag/mifa-0.2.0",
         "tag": "mifa-0.2.0"
+      }
+    ],
+    "mininggadgets": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mining_gadgets/releases/tag/mininggadgets-0.2.25",
+        "tag": "mininggadgets-0.2.25"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mining_gadgets/releases/tag/mininggadgets-0.2.9",
+        "tag": "mininggadgets-0.2.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mining_gadgets/releases/tag/mininggadgets-0.2.8",
+        "tag": "mininggadgets-0.2.8"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mining_gadgets/releases/tag/mininggadgets-0.2.7",
+        "tag": "mininggadgets-0.2.7"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/mining_gadgets/releases/tag/mininggadgets-0.2.6",
+        "tag": "mininggadgets-0.2.6"
       }
     ],
     "mostructures": [
@@ -2351,6 +3040,18 @@
       {
         "prerelease": false,
         "source": "https://github.com/MyaJP/Nether-Star-Crafting-Horizon/releases/tag/v1.0.0",
+        "tag": "v1.0.0"
+      }
+    ],
+    "nismos_better_double_doors": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/anthonykour/nismos-better-double-doors/releases/tag/v1.0.1",
+        "tag": "v1.0.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/anthonykour/nismos-better-double-doors/releases/tag/v1.0.0",
         "tag": "v1.0.0"
       }
     ],
@@ -2462,6 +3163,13 @@
         "tag": "papillon_compass-1.0.0"
       }
     ],
+    "particlerain": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/sivorytks/particle-rain-horizon/releases/tag/v0.1.0",
+        "tag": "v0.1.0"
+      }
+    ],
     "powah": [
       {
         "prerelease": false,
@@ -2519,6 +3227,11 @@
     "refined_storage_horizon": [
       {
         "prerelease": false,
+        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.4.0",
+        "tag": "v2.4.0"
+      },
+      {
+        "prerelease": false,
         "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.3.1",
         "tag": "v2.3.1"
       },
@@ -2536,11 +3249,6 @@
         "prerelease": false,
         "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.1.8",
         "tag": "v2.1.8"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.1.7",
-        "tag": "v2.1.7"
       }
     ],
     "regions_unexplored": [
@@ -2590,6 +3298,60 @@
         "prerelease": false,
         "source": "https://github.com/AdLf0208/repurposed_structures/releases/tag/repurposed_structures-0.1.5",
         "tag": "repurposed_structures-0.1.5"
+      }
+    ],
+    "rftoolsbase": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/rftools_base/releases/tag/rftoolsbase-0.2.34",
+        "tag": "rftoolsbase-0.2.34"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/rftools_base/releases/tag/rftoolsbase-0.2.33",
+        "tag": "rftoolsbase-0.2.33"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/rftools_base/releases/tag/rftoolsbase-0.2.32",
+        "tag": "rftoolsbase-0.2.32"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/rftools_base/releases/tag/rftoolsbase-0.2.31",
+        "tag": "rftoolsbase-0.2.31"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/rftools_base/releases/tag/rftoolsbase-0.2.30",
+        "tag": "rftoolsbase-0.2.30"
+      }
+    ],
+    "rftoolsbuilder": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/rftools_builder/releases/tag/rftoolsbuilder-0.2.39",
+        "tag": "rftoolsbuilder-0.2.39"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/rftools_builder/releases/tag/rftoolsbuilder-0.2.37",
+        "tag": "rftoolsbuilder-0.2.37"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/rftools_builder/releases/tag/rftoolsbuilder-0.2.36",
+        "tag": "rftoolsbuilder-0.2.36"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/rftools_builder/releases/tag/rftoolsbuilder-0.2.35",
+        "tag": "rftoolsbuilder-0.2.35"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/AdLf0208/rftools_builder/releases/tag/rftoolsbuilder-0.2.34",
+        "tag": "rftoolsbuilder-0.2.34"
       }
     ],
     "right_click_crops": [
@@ -2709,6 +3471,13 @@
         "tag": "simplylight-0.1.0"
       }
     ],
+    "smooth_swapping": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Mafinovich/smooth-swapping-horizon/releases/tag/v1.0.0",
+        "tag": "v1.0.0"
+      }
+    ],
     "snaplook": [
       {
         "prerelease": false,
@@ -2749,6 +3518,33 @@
       }
     ],
     "things": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
+        "tag": "yungsbridges-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
+        "tag": "universalgraves-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
+        "tag": "universalbonemeal-v0.4.2"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
+        "tag": "trinkets-v0.4.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
+        "tag": "trinketlantern-v1.0.1-horizon.3"
+      }
+    ],
+    "toms_storage": [
       {
         "prerelease": false,
         "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
@@ -3194,9 +3990,63 @@
         "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
         "tag": "trinketlantern-v1.0.1-horizon.3"
       }
+    ],
+    "zoom": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/world_map_waypoints-0.3.0",
+        "tag": "world_map_waypoints-0.3.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/waila-0.1.1",
+        "tag": "waila-0.1.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/veinsweep-0.6.9",
+        "tag": "veinsweep-0.6.9"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/tree_feller-0.2.1",
+        "tag": "tree_feller-0.2.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/transmuta-1.0.1",
+        "tag": "transmuta-1.0.1"
+      }
     ]
   },
   "updates": {
+    "compact_blocks": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-27",
+      "sha256": "bb83719b3042bf5857f1305584a86d9e85b3fb3fd7394df30dadd41946cd4382",
+      "size": 133133,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/compact_blocks-0.1.1/compact_blocks-0.1.1.hmod",
+      "version": "0.1.1"
+    },
+    "infinity_nexus_core": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-26",
+      "sha256": "015f388ae694bba7ca30123d6a6e6a059b5ec66462af0b53877322ab273f8a3f",
+      "size": 4298066,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/infinity_nexus_core-1.0.2/infinity_nexus_core.hmod",
+      "version": "1.0.2"
+    },
+    "infinity_nexus_miner": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-26",
+      "sha256": "f274f6c20129a7b8d9b1377a42be75827c8b4654420014ff9bf9576d78c5f7db",
+      "size": 4564078,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/infinity_nexus_miner-1.0.3/infinity_nexus_miner.hmod",
+      "version": "1.0.3"
+    },
     "papillon_combat": {
       "api": "0.2",
       "game": "26.4.1",
@@ -3215,6 +4065,15 @@
         "pinned_tag": "foundry-v0.3.5-dev.17",
         "status": "no_newer_release_seen",
         "version": "0.3.5-dev.17"
+      }
+    ],
+    "jei_hzn": [
+      {
+        "newer_releases": [],
+        "pinned_digest_verified": true,
+        "pinned_tag": "foundry-v0.3.5-dev.17",
+        "status": "no_newer_release_seen",
+        "version": "0.10.12+foundry.17"
       }
     ],
     "lootr": [

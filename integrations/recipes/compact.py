@@ -72,6 +72,11 @@ def star_package(path):
 def prepare(compact, vast, *, with_valor=True):
     package = inspect(compact, MOD)
     inspect(vast, "vastcompressed")
+    return assemble(compact, vast, package, with_valor=with_valor)
+
+
+def assemble(compact, vast, package, *, with_valor):
+    """Build the conversions after both input archives have passed inspection."""
     changes, replaced = {}, set()
     with ZipFile(compact) as first, ZipFile(vast) as second:
         for material in MATERIALS:

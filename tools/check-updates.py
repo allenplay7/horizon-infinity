@@ -1,7 +1,9 @@
 """Test registry changes without replacing installed mods, locks or published artifacts."""
 import contextlib
+import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import runpy
 import subprocess
@@ -10,9 +12,11 @@ from zipfile import BadZipFile
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
+REGISTRY_URL = "https://github.com/horizon-rust/horizon-mods/releases/download/"
 builder = runpy.run_path(str(TOOLS / "build-pack.py"))
 audit = runpy.run_path(str(TOOLS / "audit-native.py"))
 load = builder["read"]
+watch = runpy.run_path(str(TOOLS / "watch.py"))
 
 
 def registry_pins(pins, ports):
@@ -21,7 +25,7 @@ def registry_pins(pins, ports):
                        if v["sha256"] == pin["sha256"]), pin) for key, pin in pins.items()}
 
 
-def review(key, release, registry, trial, scratch):
+def check_manifest(key, release, pins, scratch):
     path = builder["registry_file"](key, release, scratch)
     package, findings, _, _ = audit["inspect"](path, None, audit["TARGET"])
     if package["id"] != key or package["version"] != release["version"]:
@@ -29,7 +33,6 @@ def review(key, release, registry, trial, scratch):
     issues = [code for level,code,_ in findings if level == "error"]
     if release["game"] != audit["TARGET"]["game"]:
         issues.append("different-game-target")
-    pins = (registry if key in registry else trial) | {key:release}
     for dependency, rule in package["dependencies"].items():
         optional = isinstance(rule, dict) and rule.get("optional")
         requirement = rule["version"] if isinstance(rule, dict) else rule
@@ -44,53 +47,174 @@ def review(key, release, registry, trial, scratch):
             issues.append("conflict " + other)
     if issues:
         raise ValueError(", ".join(issues))
+
+
+def review(key, release, registry, trial, scratch):
+    pins = (registry if key in registry else trial) | {key: release}
+    check_manifest(key, release, pins, scratch)
+    if key in ("compact_blocks", "vastcompressed"):
+        check_compression(key, release, scratch)
+        if key not in registry:
+            return "Manifest and dependencies checked. Both Outlands and Workshop compression ZIPs reproduced."
     if key not in registry:
         return "Trial manifest and dependencies checked. Rebuild both sides before gameplay review."
-    # The changed archive stays in scratch. All unchanged packages use the shared verified cache.
+    return build_review(pins, {key}, scratch)
+
+
+def check_compression(key, release, scratch):
+    recipes = runpy.run_path(str(ROOT / "integrations/recipes/compact.py"))
+    lock = load("pack/compression.json")
+    paths, packages = {}, {}
+    ports = load("database/horizon-ports.json")
+    cache = Path(os.environ.get("INFINITY_CACHE", ROOT / ".cache"))
+    for mod in ("compact_blocks", "vastcompressed"):
+        stock = recipes["CATALOG"][mod]
+        if stock["sha256"] != lock["inputs"][mod]["sha256"]:
+            raise ValueError("Compression input differs from the lock")
+        pin = stock | {"kind": "data"}
+        if mod == key:
+            pin.update(release)
+        recipes["FRONTIER"]["check_registry"](mod, pin, ports[mod])
+        path = builder["registry_file"](mod, pin, scratch if mod == key else cache)
+        packages[mod] = recipes["EXPAND"]["inspect"](path, mod, pin)
+        paths[mod] = path
+    for valor, expected in ((False, lock["overlay"]["sha256"]),
+                            (True, load("tests/late-crafts.json")["world_overlay_sha256"])):
+        payload, _ = recipes["assemble"](paths["compact_blocks"], paths["vastcompressed"],
+                                         packages["compact_blocks"], with_valor=valor)
+        if hashlib.sha256(payload).hexdigest() != expected:
+            raise ValueError("Compression overlay differs from the reviewed build")
+
+
+def build_review(pins, changed, scratch):
+    # Only changed archives and the test pack are written to scratch.
     report = io.StringIO()
     with contextlib.redirect_stdout(report):
-        builder["build"](pins, candidate=(key, scratch))
+        builder["build"](pins, candidate=(changed, scratch))
     return report.getvalue().strip().splitlines()[-1]
 
 
-def evaluate(ports, registry, trial):
-    results = {}
-    registry = registry_pins(registry, ports)
-    for key, old in sorted((trial | registry).items()):
-        versions = ports.get(key, {}).get("versions", [])
-        if not versions:
-            results[key] = {"status":"Unavailable"}
+def tracked_pins(root=ROOT):
+    # Only the original 20 packages can be rebuilt by build-pack.py. All other
+    # profiles use manifest review, including distinct versions of the same ID.
+    registry, trial, extras = {}, {}, []
+    for pin in watch["load_pins"](root):
+        profiles = set(pin["profiles"])
+        if profiles == {"content"} and pin.get("status") != "feasible":
             continue
-        new = versions[0]
-        if old["sha256"] == new["sha256"]:
-            continue
-        record = {"version":new["version"], "sha256":new["sha256"],
-                  "pinned":old["version"], "profile":"registry" if key in registry else "trial"}
-        results[key] = record
-        if old["url"].startswith("https://github.com/horizon-rust/horizon-mods/releases/download/"):
-            if not any(v["sha256"] == old["sha256"] for v in versions):
-                record["pin_warning"] = "Pinned archive absent from the active registry"
+        group = registry if profiles & {"registry", "expanded"} else trial
+        key = pin["id"]
+        if key in group:
+            extras.append(pin)
         else:
-            record["note"] = "Independent upstream pin. Registry differences can be older builds."
+            group[key] = pin
+    return registry, trial, extras
+
+
+def related_groups(changed, dependencies):
+    edges = {key: set() for key in changed}
+    for key in changed:
+        for dependency in dependencies.get(key, {}).get("dependencies", {}):
+            if dependency in edges:
+                edges[key].add(dependency)
+                edges[dependency].add(key)
+    while edges:
+        pending = {min(edges)}
+        group = set()
+        while pending:
+            key = pending.pop()
+            group.add(key)
+            pending.update(edges.pop(key) - group)
+        if len(group) > 1:
+            yield sorted(group)
+
+
+REVIEW_ERRORS = (OSError, ValueError, KeyError, TypeError, BadZipFile, subprocess.SubprocessError)
+
+
+def failure(error):
+    detail = str(error)[:350] if isinstance(error, (ValueError, KeyError)) else type(error).__name__
+    return {"status": "Static checks failed", "result": detail}
+
+
+def apply_gameplay_evidence(batch, candidates):
+    evidence = "tests/miner-update.json"
+    run = load(evidence)
+    if not run.get("packages") or not all(
+        key in candidates and all(candidates[key][field] == pin[field] for field in ("version", "sha256"))
+        for key, pin in run["packages"].items()
+    ):
+        return
+    if any(row["recovered"] != row["loaded"] or row["machines_recovered"] != 1 for row in run["checks"]):
+        batch["status"] = "Gameplay checks failed"
+        batch["evidence"] = evidence
+        batch["reason"] = run["decision"]
+
+
+def evaluate(ports, registry, trial, extras=()):
+    with tempfile.TemporaryDirectory() as folder:
+        return review_all(ports, registry, trial, extras, Path(folder))
+
+
+def review_all(ports, registry, trial, extras, scratch):
+    results = {}
+    rebuild = registry_pins(registry, ports)
+    groups = [("registry", registry), ("trial", trial)]
+    groups.extend(("trial", {pin["id"]: pin}) for pin in extras)
+    seen = set()
+    for profile, group in groups:
+        for key, old in sorted(group.items()):
+            artifact = key, old["version"], old["sha256"]
+            if artifact in seen:
+                continue
+            seen.add(artifact)
+            versions = ports.get(key, {}).get("versions", [])
+            if versions and all(old[k] == versions[0][k] for k in ("sha256", "version")):
+                continue
+            record = {"pinned": old["version"], "profile": profile}
+            if "profiles" in old:
+                record["profiles"] = old["profiles"]
+            if key in results:
+                results[key].setdefault("alternates", []).append(record)
+            else:
+                results[key] = record
+            if not versions:
+                record["status"] = "Unavailable"
+                continue
+            new = versions[0]
+            record.update(version=new["version"], sha256=new["sha256"])
+            if not old.get("url") or old["url"].startswith(REGISTRY_URL):
+                if not any(v["sha256"] == old["sha256"] for v in versions):
+                    record["pin_warning"] = "Pinned archive absent from the active registry"
+            else:
+                record["note"] = "Independent upstream pin. Registry differences can be older builds."
+            try:
+                public = rebuild if profile == "registry" else {}
+                record["result"] = review(key, new, public, registry | trial, scratch)
+                record["status"] = "Requires gameplay review"
+            except REVIEW_ERRORS as error:
+                record.update(failure(error))
+
+    changed = {key for key, row in results.items() if row["profile"] == "registry" and "sha256" in row}
+    for group in related_groups(changed, load("database/dependencies.json")):
+        candidates = {key: ports[key]["versions"][0] for key in group}
+        pins = rebuild | candidates
+        batch = {"packages": group}
         try:
-            with tempfile.TemporaryDirectory() as folder:
-                record["result"] = review(key, new, registry, trial, Path(folder))
-            record["status"] = "Requires gameplay review"
-        except (OSError, ValueError, KeyError, TypeError, BadZipFile, subprocess.SubprocessError) as error:
-            record["status"] = "Static checks failed"
-            record["result"] = str(error)[:350] if isinstance(error, (ValueError, KeyError)) else type(error).__name__
+            for key, new in candidates.items():
+                check_manifest(key, new, pins, scratch)
+            batch["result"] = build_review(pins, group, scratch)
+            batch["status"] = "Requires gameplay review"
+            apply_gameplay_evidence(batch, candidates)
+        except REVIEW_ERRORS as error:
+            batch.update(failure(error))
+        for key in group:
+            results[key]["together"] = batch
     return results
 
 
 if __name__ == "__main__":
-    public = load("pack/pack.lock.json") | load("pack/expansion.lock.json")["mods"]
-    optional = (load("pack/next-trials.json")["candidates"] | load("pack/native.lock.json")
-                | load("pack/field-trial.json") | load("pack/harvest.json")["packages"]
-                | load("pack/frontier.json")["packages"] | load("pack/automation.json")["packages"])
-    for key, pin in load("database/content-catalog.json")["packages"].items():
-        if pin["status"] == "feasible":
-            optional.setdefault(key, pin)
-    report = evaluate(load("database/horizon-ports.json"), public, optional)
-    (ROOT / "database/candidates.json").write_text(json.dumps(report, indent=2, sort_keys=True)+"\n", "utf8")
+    report = evaluate(load("database/horizon-ports.json"), *tracked_pins())
+    (ROOT / "database/candidates.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n",
+                                                   encoding="utf8", newline="\n")
     print(len(report), "registry differences inspected")
-

@@ -78,8 +78,13 @@ def build(pins=None, *, candidate=None):
         check(v in registry[i]['versions'] and registry[i]['kind']=='mod',i+' unavailable')
     names=[v['url'].split('/')[-1].casefold() for v in pins.values()]
     check(len(names)==len(set(names)), 'duplicate archive filename')
+    changed = set()
+    if candidate:
+        keys, scratch = candidate
+        changed = {keys} if isinstance(keys, str) else set(keys)
+        check(bool(changed) and changed <= pins.keys(), 'unknown candidate package')
     def inspect_pin(item):
-        return inspect(item, candidate[1] if candidate and item[0]==candidate[0] else None)
+        return inspect(item, scratch if item[0] in changed else None)
     with ThreadPoolExecutor(4) as pool:results=list(pool.map(inspect_pin,pins.items()))
     mods={i:m for i,m,_,_ in results}
     resolve(mods)
