@@ -76,6 +76,23 @@ In a [separate Survival copy](../tests/outlands-exploration.json) we put the fir
 
 We used coordinates, teleports, protective effects, Strength, a Looting III sword and supplied equipment. We raised the target to 55–64 ticks per second for the breath, spawner and skeleton tests, returning to 20 after each. This checks the sources and crafting recipe. It leaves travel, gearing, unassisted combat and multiplayer exploration open.
 
+### A blaze farm for seed 1
+
+We tested this layout on a disposable copy of full Outlands on Horizon `0342a42`. The fortress cage is at **−98, 61, 183**. The first open ladder shaft let a blaze spawn behind the player. That cost a death and 21 XP even though all items came back. Enclose the approach before waiting for spawns.
+
+The table follows the passage east from the cage at Z 183. Use solid nonflammable walls on both sides and support the floor over the drop. Check your footing before digging down.
+
+| X | Layout |
+| --- | --- |
+| −98 | Preserve the spawner at Y 61. Close the space above it. |
+| −97 | Leave a single spawn space with floor at Y 60, air at Y 61 and 62, and a roof at Y 63. Fill other spawn spaces around the cage to concentrate the blazes. |
+| −96 through −93 | Floor at Y 59, air at Y 60, **top slabs** at Y 61. This leaves a half-block opening at the blaze's feet. |
+| −92 | Put the ladder here from Y 60 through 65, attached to the east wall. Exit west into the tunnel at Y 65. |
+
+Crouch and walk west until the step stops you. Face west and aim straight ahead at the blaze's feet. Aiming up at the middle of the blaze hit the slab. Four fully charged hits with a Sharpness I stone sword took its health from 20 to 14, 8, 2 and 0. The drops came through the opening.
+
+We used teleports, supplied building blocks, an early heal, moved stray blazes and sped up the waits. The kills used normal speed and Normal difficulty. Eight kills yielded five rods before restart. The player reopened safely under the slabs with all five rods, then earned a sixth. The nine kills gave 90 XP with no further injury. Back at camp, picking up four stored quartz awarded **Nether samples** once for 15 XP. Neither ingredient was supplied. This brought the assisted copy to 8 of 15. The command-free save remains at 7. [Farm measurements](../tests/outlands-blaze.json)
+
 ### What worked in Survival
 
 A [fresh Windows playthrough on seed 1](../tests/outlands-survival.json) reached five goals from an empty inventory. A [copy of that save](../tests/outlands-enchanting.json) added Enchanter’s bench. The [Storage kit run](../tests/outlands-kit.json) brought the same player to **7 of 15** with the Infinity Core pickaxe repair, JEI .3 and stock AE2. We used block coordinates from saved terrain and Horizon’s control tool for normal Survival actions. The test used no operator commands, spawned items or teleports.

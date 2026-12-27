@@ -47,8 +47,10 @@ def core_metadata(root=ROOT):
     return tuple(rows)
 
 
-def runtime(*, legacy_core=False, atm_seeds=False):
+def runtime(*, legacy_core=False, atm_seeds=False, safe_quarry=False):
     """Use source digests for compiled mods and archive digests for data and WASM."""
+    if legacy_core and (atm_seeds or safe_quarry):
+        raise ValueError("The seed and quarry options require the current Workshop build")
     record = read("workshop-outlands")
     ae2 = read("workshop-terminal")["ae2"]
     original_core, repaired_core = core_metadata()
@@ -60,7 +62,7 @@ def runtime(*, legacy_core=False, atm_seeds=False):
         record[role]["ae2_horizon"] = ae2["sha256"]
         record[role]["vaststar"] = read("workshop-layers")["vaststar_sha256"]
     record["client"]["durabilityviewer"] = read("tool-wear")["sha256"]
-    native = tool("install-workshop")["projects"](atm_seeds=atm_seeds)
+    native = tool("install-workshop")["projects"](atm_seeds=atm_seeds, safe_quarry=safe_quarry)
     return {role: record[role] for role in ("client", "server")} | {
         "native": {key: pin["sha256"] for key, pin in native.items()}
     }
@@ -162,9 +164,9 @@ def verify(rows, artifacts):
     return pins
 
 
-def collect(profile, *, legacy_core=False, atm_seeds=False):
+def collect(profile, *, legacy_core=False, atm_seeds=False, safe_quarry=False):
     workshop = profile / "Workshop"
-    expected = runtime(legacy_core=legacy_core, atm_seeds=atm_seeds)
+    expected = runtime(legacy_core=legacy_core, atm_seeds=atm_seeds, safe_quarry=safe_quarry)
     observed = tool("complete-workshop")["inventory"](workshop, workshop, client=profile)
     if any(observed[role] != expected[role] for role in ("client", "server")):
         raise ValueError("Expected reviewed Workshop client and server archives")
@@ -174,7 +176,7 @@ def collect(profile, *, legacy_core=False, atm_seeds=False):
             data = tomllib.loads(archive.read("horizon-mod.toml").decode())
         packages[data["id"]] = rule_fields(data)
     check = tool("check-trial")
-    for key, pin in tool("install-workshop")["projects"](atm_seeds=atm_seeds).items():
+    for key, pin in tool("install-workshop")["projects"](atm_seeds=atm_seeds, safe_quarry=safe_quarry).items():
         folder = workshop / "native-source" / key
         if check["source_hash"](folder) != expected["native"][key]:
             raise ValueError(f"Changed Workshop project {key}")
@@ -195,17 +197,26 @@ def legacy_core_rows(rows):
             "packages": rows["packages"] | {key: rule_fields(original)}}
 
 
-def seed_rows(rows):
-    """The native hash changes, but all dependencies and versions must still match."""
+def variant_rows(rows, *, atm_seeds=False, safe_quarry=False):
+    """Derive an optional source fingerprint from the verified standard lock."""
     stock = runtime()
     verify(rows, stock)
-    variant = runtime(atm_seeds=True)
-    rules = tool("workshop-seeds")
-    key = rules["MOD"]
-    if (stock["native"][key] != rules["STOCK"]
-            or variant != stock | {"native": stock["native"] | {key: rules["CANDIDATE"]}}):
-        raise ValueError("Unexpected Workshop seed trial inputs")
+    variant = runtime(atm_seeds=atm_seeds, safe_quarry=safe_quarry)
+    source = stock["native"].copy()
+    for enabled, name in ((atm_seeds, "workshop-seeds"), (safe_quarry, "workshop-quarry")):
+        if enabled:
+            rules = tool(name)
+            key = rules["MOD"]
+            if source[key] != rules["STOCK"]:
+                raise ValueError(f"Unexpected Workshop source baseline: {key}")
+            source[key] = rules["CANDIDATE"]
+    if variant != stock | {"native": source}:
+        raise ValueError("Unexpected Workshop optional source inputs")
     return rows | {"runtime_sha256": fingerprint(variant)}
+
+
+def seed_rows(rows):
+    return variant_rows(rows, atm_seeds=True)
 
 
 if __name__ == "__main__":
@@ -214,17 +225,21 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--write", action="store_true", help="Regenerate the tracked metadata after verification")
     mode.add_argument("--legacy-core", action="store_true", help="Compare with the reviewed legacy Infinity Core archive")
-    mode.add_argument("--atm-seeds", action="store_true", help="Check the one-seed build against the standard lock")
+    parser.add_argument("--atm-seeds", action="store_true", help="Check the one-seed build against the standard lock")
+    parser.add_argument("--safe-quarry", action="store_true", help="Check the fixed Builder against the standard lock")
     options = parser.parse_args()
-    actual = collect(options.profile, legacy_core=options.legacy_core, atm_seeds=options.atm_seeds)
+    if (options.atm_seeds or options.safe_quarry) and (options.write or options.legacy_core):
+        parser.error("The seed and quarry options are checks against the current standard lock")
+    actual = collect(options.profile, legacy_core=options.legacy_core, atm_seeds=options.atm_seeds,
+                     safe_quarry=options.safe_quarry)
     if options.write:
         LOCK.write_bytes((json.dumps(actual, indent=2) + "\n").encode())
     else:
         expected = json.loads(LOCK.read_bytes())
         if options.legacy_core:
             expected = legacy_core_rows(expected)
-        elif options.atm_seeds:
-            expected = seed_rows(expected)
+        elif options.atm_seeds or options.safe_quarry:
+            expected = variant_rows(expected, atm_seeds=options.atm_seeds, safe_quarry=options.safe_quarry)
         if actual != expected:
             parser.error("Installed Workshop manifest metadata differs from the update lock")
     print(f"Verified {len(actual['packages'])} Workshop manifests.")

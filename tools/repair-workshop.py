@@ -17,6 +17,7 @@ CHECK = WORKSHOP["tool"]("check-trial")
 PAIR = WORKSHOP["PAIR"]
 CORE = PAIR["CORE"]
 FIX = WORKSHOP["tool"]("workshop-dimstorage")
+QUARRY_SUPPORT = Path("native-source/rftoolsbuilder/src/support.rs")
 SUPPORT = Path("native-source/dimstorage/src/support.rs")
 JEI = Path("native-source/jei_hzn")
 JEI_FILES = tuple(JEI / name for name in ("src/render.rs", "horizon-mod.toml", "NOTICE"))
@@ -69,9 +70,9 @@ def replace_receipt(content, updates):
 
 
 def stage_sources(root, scratch, old, new, project_names, chest, terminal, terminal_tool):
-    changed_projects = {"jei_hzn"}
-    if old["dimstorage"] != new["dimstorage"]:
-        changed_projects.add("dimstorage")
+    changed_projects = {key for key in old if old[key] != new[key]}
+    if not changed_projects or changed_projects - {"jei_hzn", "dimstorage", "rftoolsbuilder"}:
+        raise ValueError("Unexpected Workshop source upgrade")
     stage = scratch / "native-source"
     project_names = project_names or changed_projects
     for name in project_names:
@@ -81,8 +82,11 @@ def stage_sources(root, scratch, old, new, project_names, chest, terminal, termi
     verify_sources(stage, {name: old[name] for name in project_names})
     if "dimstorage" in changed_projects:
         FIX["install"](stage / "dimstorage", chest)
-    upgrade = old["jei_hzn"]["sha256"] == terminal["jei"]["previous_source"]
-    terminal_tool["upgrade_jei" if upgrade else "install_jei"](stage / "jei_hzn", terminal)
+    if "jei_hzn" in changed_projects:
+        upgrade = old["jei_hzn"]["sha256"] == terminal["jei"]["previous_source"]
+        terminal_tool["upgrade_jei" if upgrade else "install_jei"](stage / "jei_hzn", terminal)
+    if "rftoolsbuilder" in changed_projects:
+        WORKSHOP["QUARRY"]["patch_project"](stage / "rftoolsbuilder")
     verify_sources(stage, {name: new[name] for name in project_names})
     return stage
 
@@ -98,7 +102,7 @@ def stock_ae2(ae2):
     return WORKSHOP["tool"]("build-pack")["registry_file"]("ae2_horizon", pin, cache).read_bytes()
 
 
-def repair(launcher, versions):
+def repair(launcher, versions, *, safe_quarry=False):
     query = launcher.query
 
     def instances():
@@ -163,12 +167,13 @@ def repair(launcher, versions):
     for path in (combined_file, receipt, config, *mod_paths, *core_files):
         PAIR["ordinary"](path)
     combined = json.loads(combined_file.read_bytes())["native_sources"]
-    # A current one-seed installation is already built. Never silently
-    # replace it with the stock seed policy during an unrelated repair.
-    if "mysticalagriculture" in new and combined.get("mysticalagriculture") != new["mysticalagriculture"]["sha256"]:
-        seed_projects = WORKSHOP["projects"](atm_seeds=True)
-        if combined == {name: pin["sha256"] for name, pin in seed_projects.items()}:
-            new = seed_projects
+    # Optional native changes are independent. Preserve both on unrelated repairs.
+    atm_seeds = ("mysticalagriculture" in new
+                 and combined.get("mysticalagriculture") == WORKSHOP["SEEDS"]["CANDIDATE"])
+    protected = ("rftoolsbuilder" in new
+                 and combined.get("rftoolsbuilder") == WORKSHOP["QUARRY"]["CANDIDATE"])
+    if atm_seeds or protected:
+        new = WORKSHOP["projects"](atm_seeds=atm_seeds, safe_quarry=protected)
     new_hashes = {key: value["sha256"] for key, value in new.items()}
 
     scratch = root / ".repair-dimstorage"
@@ -204,14 +209,23 @@ def repair(launcher, versions):
         WORKSHOP["check_home"](original, versions, legacy=revision)
         update_archive = True
     verify_sources(root / "native-source", old)
-    if not (update_archive or update_core or update_layers or update_wear or update_silver):
+    if safe_quarry and not protected:
+        repaired_projects = WORKSHOP["projects"](atm_seeds=atm_seeds, safe_quarry=True)
+        if repaired_projects != new | {"rftoolsbuilder": repaired_projects["rftoolsbuilder"]}:
+            raise ValueError("Unexpected change to another Workshop project")
+        new = repaired_projects
+        new_hashes = {key: value["sha256"] for key, value in new.items()}
+        update_native = True
+    if not (update_native or update_archive or update_core or update_layers or update_wear or update_silver):
         return original, False
     scratch.mkdir()
     keep_backups = False
     changed = []
     launcher_changed = False
     try:
-        source_files = JEI_FILES if update_native else ()
+        source_files = JEI_FILES if old["jei_hzn"] != new["jei_hzn"] else ()
+        if old.get("rftoolsbuilder") != new.get("rftoolsbuilder"):
+            source_files += (QUARRY_SUPPORT,)
         if old["dimstorage"] != new["dimstorage"]:
             source_files += (SUPPORT, SUPPORT.with_name("lib.rs"))
         paths = (receipt,)
@@ -233,6 +247,7 @@ def repair(launcher, versions):
             originals[path] = path.read_bytes()
         receipt_updates = [(("native",), old_hashes, new_hashes)]
         updated = {}
+        terminal_tool = None
         if update_archive:
             receipt_updates.extend(
                 ((side, "ae2_horizon"), archive_before, ae2["sha256"]) for side in ("client", "server")
@@ -345,13 +360,15 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__, epilog="Close Workshop solo and the dedicated server before repair.")
     cli.add_argument("--trust-native-code", action="store_true", required=True,
                      help="Allow the launcher to compile and install the reviewed native sources")
+    cli.add_argument("--safe-quarry", action="store_true",
+                     help="Also prevent partial RFTools Builder quarry deposits. Keeps the current seed setting.")
     cli.add_argument("--launcher", type=Path, help="Path to horizon-launcher.exe")
     args = cli.parse_args()
     native = WORKSHOP["NATIVE"]
     try:
         executable = args.launcher or Path(os.environ["LOCALAPPDATA"]) / "Programs/Horizon Launcher/horizon-launcher.exe"
         versions = native["launcher_data_folder"]().resolve() / "versions"
-        instance, changed = repair(native["Launcher"](executable), versions)
+        instance, changed = repair(native["Launcher"](executable), versions, safe_quarry=args.safe_quarry)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
         cli.exit(1, f"Workshop repair failed: {exc}\n")
     print("Repaired Workshop" if changed else "Workshop already repaired", instance["version"])

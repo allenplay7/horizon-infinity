@@ -14,6 +14,7 @@ PAIR = runpy.run_path(str(ROOT / "tools/complete-workshop.py"))
 STAGE, tool = PAIR["STAGE"], PAIR["tool"]
 NATIVE = tool("install-native")
 SEEDS = tool("workshop-seeds")
+QUARRY = tool("workshop-quarry")
 BASE, COMMIT = NATIVE["VERSION"], NATIVE["SDK_COMMIT"]
 NAME = "Horizon Infinity Workshop"
 EXTRA = "Workshop"
@@ -50,7 +51,7 @@ def sdk_files(cache, launcher_home, supplied):
     return folder
 
 
-def projects(*, legacy=False, atm_seeds=False):
+def projects(*, legacy=False, atm_seeds=False, safe_quarry=False):
     sources = PAIR["read"]("pack/workshop-outlands.json")["native"]
     sources.update(PAIR["read"]("pack/workshop-layers.json")["native"])
     sources["lootr"] = PAIR["read"]("pack/workshop-lootr.json")["source"]
@@ -71,11 +72,12 @@ def projects(*, legacy=False, atm_seeds=False):
         prefix = "previous_" if legacy == "terminal" else ""
         sources["jei_hzn"] = viewer[prefix + "source"]
         pins["jei_hzn"] = pins["jei_hzn"] | {"version": viewer[prefix + "version"]}
-    if atm_seeds:
-        key = SEEDS["MOD"]
-        if legacy or sources.get(key) != SEEDS["STOCK"] or pins[key]["version"] != SEEDS["VERSION"]:
-            raise ValueError("ATM seeds require the current Workshop source set")
-        sources[key] = SEEDS["CANDIDATE"]
+    for enabled, rules in ((atm_seeds, SEEDS), (safe_quarry, QUARRY)):
+        if enabled:
+            key = rules["MOD"]
+            if legacy or sources.get(key) != rules["STOCK"] or pins[key]["version"] != rules["VERSION"]:
+                raise ValueError(f"{key} option requires the current Workshop source set")
+            sources[key] = rules["CANDIDATE"]
     return {k: {"version": pins[k]["version"], "sha256": v} for k, v in sources.items()}
 
 
@@ -140,16 +142,22 @@ def check_home(instance, versions, *, legacy=False, prior_archive=False):
         raise ValueError("Workshop server authentication is disabled")
     receipt = extra / "combined.json"
     PAIR["ordinary"](receipt)
-    digest = json.loads(receipt.read_bytes())["native_sources"].get(SEEDS["MOD"])
+    hashes = json.loads(receipt.read_bytes())["native_sources"]
+    digest = hashes.get(SEEDS["MOD"])
     if digest not in (SEEDS["STOCK"], SEEDS["CANDIDATE"]):
         raise ValueError("Unexpected Mystical Agriculture source in Workshop")
     atm_seeds = digest == SEEDS["CANDIDATE"]
-    if atm_seeds and (legacy or prior_archive):
-        raise ValueError("ATM seeds require the current Workshop build")
+    quarry = hashes.get(QUARRY["MOD"])
+    if quarry not in (QUARRY["STOCK"], QUARRY["CANDIDATE"]):
+        raise ValueError("Unexpected RFTools Builder source in Workshop")
+    safe_quarry = quarry == QUARRY["CANDIDATE"]
+    if (atm_seeds or safe_quarry) and (legacy or prior_archive):
+        raise ValueError("The seed and quarry options require the current Workshop build")
     try:
-        build = verify_engine(versions, instance["version"], projects(legacy=legacy, atm_seeds=atm_seeds))
+        build = verify_engine(versions, instance["version"],
+                              projects(legacy=legacy, atm_seeds=atm_seeds, safe_quarry=safe_quarry))
     except ValueError as error:
-        if legacy or atm_seeds:
+        if legacy or atm_seeds or safe_quarry:
             raise
         for previous in (True, "menus", "hoppers", "terminal"):
             try:
@@ -231,27 +239,35 @@ def finish(stage, build, resources, cache, reuse):
     PAIR["check"](stage)
 
 
-def stage_atm_seeds(stage, receipt):
+def stage_native_variant(stage, receipt, rules):
     path = stage / "combined.json"
     PAIR["ordinary"](path)
     original = path.read_bytes()
-    key = SEEDS["MOD"]
-    if json.loads(original) != receipt or receipt["native_sources"].get(key) != SEEDS["STOCK"]:
+    key = rules["MOD"]
+    if json.loads(original) != receipt or receipt["native_sources"].get(key) != rules["STOCK"]:
         raise ValueError("Expected the original Workshop source receipt")
-    SEEDS["patch_project"](stage / "native-source" / key)
-    updated = receipt | {"native_sources": receipt["native_sources"] | {key: SEEDS["CANDIDATE"]}}
+    rules["patch_project"](stage / "native-source" / key)
+    updated = receipt | {"native_sources": receipt["native_sources"] | {key: rules["CANDIDATE"]}}
     with tempfile.TemporaryDirectory(dir=stage) as temporary:
         pending = Path(temporary) / path.name
         pending.write_text(json.dumps(updated, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         if path.read_bytes() != original:
             raise ValueError("Workshop source receipt changed during staging")
         pending.replace(path)
+    return updated
+
+
+def stage_atm_seeds(stage, receipt):
+    return stage_native_variant(stage, receipt, SEEDS)
 
 
 def install(launcher, versions, args):
     atm_seeds = getattr(args, "atm_seeds", False)
+    safe_quarry = getattr(args, "safe_quarry", False)
     if atm_seeds and args.check_workshop:
         raise ValueError("--atm-seeds requires a fresh Workshop installation")
+    if safe_quarry and args.check_workshop:
+        raise ValueError("--safe-quarry requires a fresh Workshop installation")
     query = launcher.query
     before = query("instance", "list")
     present = [x for x in before if x["name"].casefold() == NAME.casefold()]
@@ -282,7 +298,7 @@ def install(launcher, versions, args):
         raise ValueError("Set INFINITY_CACHE to a folder on the launcher game drive")
     sdk = sdk_files(cache, versions.parent, args.sdk)
     stock = projects()
-    expected = projects(atm_seeds=True) if atm_seeds else stock
+    expected = projects(atm_seeds=atm_seeds, safe_quarry=safe_quarry) if atm_seeds or safe_quarry else stock
     build = reuse_engine(versions, expected) if consent(versions) else None
     print("Reusing verified build " + build.name if build else "A native Workshop build will be required.", flush=True)
     with tempfile.TemporaryDirectory(prefix=".ws-", dir=cache) as tmp:
@@ -301,7 +317,9 @@ def install(launcher, versions, args):
         if receipt["native_sources"] != {k: v["sha256"] for k, v in stock.items()}:
             raise ValueError("Workshop source hashes changed before build")
         if atm_seeds:
-            stage_atm_seeds(stage, receipt)
+            receipt = stage_atm_seeds(stage, receipt)
+        if safe_quarry:
+            stage_native_variant(stage, receipt, QUARRY)
         if build:
             finish(stage, build, resources, cache, reuse)
         try:
@@ -339,9 +357,12 @@ def main(args):
     instance = install(NATIVE["Launcher"](executable), versions, args)
     print("Verified 119 client packages, 104 server packages and 13 world ZIPs per side.")
     receipt = Path(instance["home"]) / EXTRA / "combined.json"
-    source = json.loads(receipt.read_bytes())["native_sources"][SEEDS["MOD"]]
+    hashes = json.loads(receipt.read_bytes())["native_sources"]
+    source = hashes[SEEDS["MOD"]]
     print("Workshop seed drops:", {SEEDS["CANDIDATE"]: "ATM10 (extra seeds disabled)",
                                    SEEDS["STOCK"]: "standard (extra seeds enabled)"}[source])
+    print("Workshop quarry:", {QUARRY["CANDIDATE"]: "verified output rollback",
+                               QUARRY["STOCK"]: "standard"}[hashes[QUARRY["MOD"]]])
     print("Server directory:", Path(instance["home"]) / EXTRA / "server")
     print("Start solo from PowerShell:")
     version = instance["version"]

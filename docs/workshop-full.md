@@ -4,6 +4,8 @@
 
 **This Windows option combines the Outlands fixes with Workshop, Harvest and Automation.** It needs the trusted native Workshop engine. Both roles share 33 native projects and 71 archives. The client adds 15 more archives. Each world gets the same 13 ZIPs.
 
+**[Repair Builder quarries](#prevent-duplicate-quarry-drops) before using them on shared worlds.** Partial storage space can cause repeated item drops.
+
 Use a new **InfinityHarvest** world. Never point this installer at an existing save. The regular Outlands installer remains the simpler choice if you don't want to compile and trust native code.
 
 **Already installed Workshop?** [Repair the existing installation](workshop-terminal.md#update-workshop) for the [AE2 pickaxe repair](outlands-drops.md#recover-ae2-machines-with-a-pickaxe), terminal and JEI changes. This also updates [DimStorage](workshop-dimensional.md). Older builds can delete or duplicate items across dimensions.
@@ -43,6 +45,24 @@ Omit `--apply` to preview. The preview can populate the download cache. It leave
 ```powershell
 python tools/complete-workshop.py .\trial --check
 ```
+
+## Prevent duplicate quarry drops
+
+Use **the same build on every guest and the host**. [RFTools Builder 0.2.39 can duplicate items](limitations.md#quarry-output-in-workshop) if only part of a harvest fits. The optional repair checks space for every drop across both containers before completing a harvest.
+
+- **New Workshop**. Add `--safe-quarry` to the install command above. You can combine it with `--atm-seeds`.
+- **Existing Workshop**. Stop the game and server. Back up the profile and world first. Run the repair command below. It keeps your seed setting and applies outstanding [Workshop fixes](workshop-terminal.md#update-workshop) as needed. It cannot identify extra items already in storage.
+
+```powershell
+python tools/repair-workshop.py --trust-native-code --safe-quarry
+python tools/install.py --check-workshop
+```
+
+Check that the verifier reports **verified output rollback**. If it says **standard**, leave quarries off. The first repair may compile a native engine. The [installer patch](../tools/workshop-quarry.py) applies to the exact [0.2.39 sources](https://github.com/AdLf0208/rftools_builder/commit/5d155b08c0e7686a7074815256a8e036f697c297) and verifies the result.
+
+**Dedicated test with both options enabled.** A guest saw 63 books in a full barrel with one book of space. That count held across a host restart. Freeing another slot brought it to 66 once. A pair of barrels with one space each both held until a third space opened. A Diamond crop produced nothing while blocked for 160 ticks. With room for two drops it yielded one seed and one essence. [Recorded results](../tests/workshop-quarry.json)
+
+The game tests covered a normal clearing quarry, a bookshelf and a ripe Diamond crop. Silk Touch, Fortune, chunk boundaries and rejected block changes still need separate checks. The dedicated test used a private local server. The other seed setting has installer tests only for this fix.
 
 ## What it combines
 

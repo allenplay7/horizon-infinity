@@ -24,12 +24,16 @@ def parse_args(argv=None):
                         help="Install Outlands with Workshop, Harvest and Automation, including the local server")
     parser.add_argument("--atm-seeds", action="store_true",
                         help="Use ATM10's Mystical Agriculture seed drops in a fresh Workshop install")
+    parser.add_argument("--safe-quarry", action="store_true",
+                        help="Use the verified RFTools Builder quarry fix in a fresh Workshop install")
     parser.add_argument("--sdk", type=Path, help="Workshop SDK folder if stored separately")
     parser.add_argument("--reuse-structures", type=Path, help="Folder with both converted Workshop structure ZIPs")
     parser.add_argument("--check-workshop", action="store_true", help="Check the installed Workshop pair without changes")
     args = parser.parse_args(argv)
     if args.atm_seeds and (not args.workshop or args.check_workshop):
         parser.error("--atm-seeds requires a fresh --workshop installation")
+    if args.safe_quarry and (not args.workshop or args.check_workshop):
+        parser.error("--safe-quarry requires a fresh --workshop installation")
     if args.workshop or args.check_workshop:
         if args.workshop and args.check_workshop:
             parser.error("choose --workshop or --check-workshop")

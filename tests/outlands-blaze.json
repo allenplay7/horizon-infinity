@@ -1,0 +1,16 @@
+{
+  "world": "Disposable seed 1 copy of the full Outlands Survival branch. Windows Horizon 0342a42, Core mining repair, JEI +infinity.3.",
+  "assistance": "Spectator travel, teleports, supplied building blocks and ladders, an instant heal during early testing, moving stray blazes away, and accelerated waiting. No supplied rods, quartz, XP or combat gear. Melee at normal speed on Normal difficulty.",
+  "spawner": [-98, 61, 183],
+  "spawn_cell": [-97, 61, 183],
+  "attack_position": [-96, 60, 183],
+  "ladder": [-92, 60, 183],
+  "failure": "An early ladder entrance allowed a blaze in behind the player. After death all carried items were recovered. XP dropped from 49 to 28.",
+  "sword": "minecraft:stone_sword",
+  "health_after_hits": [14, 8, 2, 0],
+  "baseline": {"xp": 28, "wear": 2},
+  "rods_after_each_kill": [0, 1, 2, 3, 3, 3, 4, 5, 6],
+  "restart": {"kills": 8, "xp": 108, "rods": 5, "wear": 34, "health": 20},
+  "final": {"kills": 9, "xp": 118, "rods": 6, "wear": 38, "health": 20},
+  "return": {"quartz_from_chest": 4, "reward": "nether_samples", "xp": 133, "xp_after_retake": 133, "milestones": 8}
+}

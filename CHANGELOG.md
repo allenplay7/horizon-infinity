@@ -1,5 +1,8 @@
 # Unreleased
 
+- [Prevent duplicate quarry drops](docs/workshop-full.md#prevent-duplicate-quarry-drops) with `--safe-quarry` on new or existing Workshop installations. A dedicated host tested limited storage and restart.
+- [Build a protected blaze farm](docs/outlands.md#a-blaze-farm-for-seed-1) at the seed 1 fortress. An assisted copy earned Nether samples with six dropped rods and quartz from camp.
+
 - Use [`--atm-seeds`](docs/workshop-field.md#match-atm10-seed-drops) on a fresh Workshop installation to disable extra seed drops. Two guests tested 250 ripe plants, replanting and a server restart.
 
 - [Check an AE2 job in a stopped world](docs/outlands-terminal.md#check-a-saved-crafting-job) and review the [Preview 13.1 trial](docs/outlands-terminal.md#preview-131-trial). Both orders survived on a disposable solo copy. Current AE2 pins are unchanged.

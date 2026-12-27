@@ -1,0 +1,28 @@
+{
+  "environment": "Workshop with Outlands, Windows 0342a42, disposable dedicated loopback host with one Survival guest, RFTools Builder 0.2.39.",
+  "source_sha256": "f5002343e19811591f147f9322249936bc1f5405eb8d9975caee377949d4f830",
+  "method": "A guest configured and installed a single-cell clearing quarry card. The operator supplied the rig, FE, target and storage and reset the scan between tests. The bookshelf remained loaded across a clean server restart. A mature Diamond crop on ordinary farmland tested two different outputs.",
+  "stock": {
+    "bookshelf": {
+      "before": 63,
+      "drops": 3,
+      "blocked": 64,
+      "reopened": 64,
+      "completed": 67,
+      "spent_while_blocked": 0,
+      "spent_when_complete": 1500
+    },
+    "exact_fit": {"before": 61, "completed": 64},
+    "split": {"before": 63, "above": 64, "below": 2},
+    "crop": {"essence_first_observed": 18, "essence_slot_full": 64, "spent_while_blocked": 0,
+             "unblocked_after_emptying": {"diamond_essence": 1, "diamond_seeds": 1, "spent": 600}}
+  },
+  "repair": {
+    "source_sha256": "1c2b9e0a332770d8814b756097863ddf87ddf3920ffaf14a396fab01dd24e916",
+    "setup": "Same host save with the one-seed setting and the local RFTools Builder repair. All 33 projects and 35 libraries checked. Host commands supplied test blocks and reset the scan. Normal speed, frozen ticks, controlled steps and a 160-tick sprint.",
+    "bookshelf": {"before": 63, "after_15_ticks": 63, "reopened": 63, "completed": 66, "spent": 1500},
+    "two_short": {"before": [63, 63], "after_12_ticks": [63, 63], "spent": 0},
+    "two_fit": {"before": [63, 62], "completed": [64, 64], "spent": 1500},
+    "crop": {"after_160_ticks": {"diamond_essence": 0, "diamond_seeds": 0, "spent": 0}, "completed": {"diamond_essence": 1, "diamond_seeds": 1, "spent": 600}}
+  }
+}

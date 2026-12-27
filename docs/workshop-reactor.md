@@ -2,6 +2,8 @@
 
 [Install Workshop with Outlands](workshop-full.md) · [Mod list](workshop-coverage.md) · [Recorded results](../tests/workshop-reactor.json)
 
+**Use a construction card for this setup.** [Quarry cards can duplicate drops](limitations.md#quarry-output-in-workshop) on the installed Builder version.
+
 A **3×3×3 basic reactor** ran an RFTools Builder directly and then charged a Powah Starter Energy Cell. The completed job and both energy buffers survived a full game restart.
 
 ![A Builder below a chest beside the reactor, with the three magenta wool blocks it placed](images/workshop-reactor.png)

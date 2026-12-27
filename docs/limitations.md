@@ -6,6 +6,14 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 - **[Match Compact Blocks versions](compression.md#match-compact-blocks-on-every-computer) in Outlands and Workshop.** A guest running 0.1.0 cannot join a 0.1.1 host or vice versa. Both installers still use 0.1.0.
 
+## Quarry output in Workshop
+
+**Use the [quarry repair](workshop-full.md#prevent-duplicate-quarry-drops) before running RFTools Builder 0.2.39 on shared worlds.** If only part of a harvest fits, the output can increase while the source block remains. This can repeat without spending energy. Stop the quarry before changing storage. A full container or a restart does not undo previous extra items. Check stock against a known good save before moving it into a shared network.
+
+On an isolated dedicated host, the Builder kept one extra book across restart. Once space opened it cleared the bookshelf and deposited the full three books. The result was **67 books instead of 66** and one 1,500 FE charge. With room for all three from the start, or room split between two barrels, the counts were correct. A ripe Mystical Agriculture Diamond crop also produced repeated essence while blocked. With enough space a single harvest yielded one seed and one essence for 600 FE.
+
+The issue concerns collecting quarry drops. The [three-block placement check](harvest-results.md) exercises a different mode. [Test records](../tests/workshop-quarry.json)
+
 ## Workshop crafting
 
 - **[Mining the 1k Crafting Storage cancels its job](workshop-terminal.md#moving-the-storage-block-during-an-order).** Reinstall the exact dropped item to recover its stock. Both tested players had inventory room. A full inventory during removal still needs testing.

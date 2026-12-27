@@ -62,18 +62,22 @@ def verify(folder, side, target, expected):
     print(f"{side}: {len(built)} mods, {len(receipt['libraries'])} verified libraries")
 
 
-def seed_pins(pins, receipt, rules):
-    """Only the reviewed one-line seed variant may replace the baseline."""
+def variant_pins(pins, receipt, rules):
+    """Allow only a reviewed stock or optional source digest."""
     mod = rules["MOD"]
     original = pins[mod]
     if (original["version"], original["source_sha256"]) != (rules["VERSION"], rules["STOCK"]):
-        raise ValueError("Review the seed setting for the new Mystical Agriculture version")
-    source = receipt["native_sources"][mod]
+        raise ValueError(f"Unexpected Workshop source baseline for {mod}")
+    source = receipt["native_sources"].get(mod)
     if source == rules["STOCK"]:
         return pins
     if source != rules["CANDIDATE"]:
-        raise ValueError("Unrecognized Mystical Agriculture source hash")
+        raise ValueError(f"Unrecognized Workshop source hash for {mod}")
     return pins | {mod: original | {"source_sha256": source}}
+
+
+def seed_pins(pins, receipt, rules):
+    return variant_pins(pins, receipt, rules)
 
 
 def client_layers(source, pins):
@@ -104,11 +108,17 @@ def client_layers(source, pins):
         revised["jei_hzn"] = pins["jei_hzn"] | {
             "version": viewer["version"], "source_sha256": viewer["source"]}
     receipt = client.parent / "combined.json"
-    if "mysticalagriculture" in revised and receipt.is_file():
+    if receipt.is_file():
         if receipt.is_symlink():
             raise ValueError("Unexpected Workshop receipt link")
-        rules = runpy.run_path(str(Path(__file__).with_name("workshop-seeds.py")))
-        revised = seed_pins(revised, read(receipt), rules)
+        record = read(receipt)
+        for name in ("workshop-seeds.py", "workshop-quarry.py"):
+            rules = runpy.run_path(str(Path(__file__).with_name(name)))
+            if rules["MOD"] in revised:
+                revised = variant_pins(revised, record, rules)
+                if (revised[rules["MOD"]]["source_sha256"] == rules["CANDIDATE"]
+                        and revised.get("jei_hzn", {}).get("source_sha256") != viewer["source"]):
+                    raise ValueError("Workshop source options require the current native build")
     return revised
 
 

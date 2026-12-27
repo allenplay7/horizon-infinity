@@ -45,7 +45,7 @@ python tools/install.py --workshop --trust-native-code --atm-seeds
 
 This changes one constant in the staged [Mystical Agriculture 0.2.46 source](https://github.com/AdLf0208/mystical_agriculture). The installer checks the source before and after the change. The remaining 32 native projects use the same source hashes. An existing Workshop installation keeps its current setting. Use `python tools/install.py --check-workshop` to verify either build and see which setting it uses. The standard command still allows extra seeds on essence farmland.
 
-For a source and dependency check, run `python tools/workshop-update-lock.py PATH_TO_STOPPED_PROFILE --atm-seeds` on the one-seed installation. Use the folder containing `Workshop`. Omit the flag for a standard installation.
+For a source and dependency check, run `python tools/workshop-update-lock.py PATH_TO_STOPPED_PROFILE --atm-seeds` on the one-seed installation. Use the folder containing `Workshop`. Include `--safe-quarry` too if you installed the [Builder repair](workshop-full.md#prevent-duplicate-quarry-drops). Omit both flags for a standard installation.
 
 **Two-player test.** On irrigated Inferium farmland, 150 ripe Inferium plants yielded 150 seeds and 150 essence. Another 100 ripe Stone plants yielded 100 seeds and 118 essence. One harvest included both players breaking opposite ends of the same plot. It counted once. One guest broke an immature plant, got its seed back and replanted it. After restarting the host, all 25 plants and both inventories matched.
 

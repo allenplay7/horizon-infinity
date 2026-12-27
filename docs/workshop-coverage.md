@@ -40,7 +40,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Occultism <br>`occultism_horizon` | 0.14.0-alpha.1 | Spirit Fire converted a diamond. [Silver storage](workshop-silver.md#what-comes-out-of-storage) | [Field trial](trial-results.md) |
 | Powah <br>`powah` | 0.2.78 | Cell [received 48,000 FE through XNet](workshop-smelter.md#try-it) and [retained reactor energy](workshop-reactor.md) | [Harvest trial](harvest-results.md) |
 | Radiant Gear <br>`radiantgear` | 0.4.2 | A Wearable Lantern lit the room while equipped. Removing it restored darkness with both hands empty and Dynamic lights enabled. | [Workshop with fix](workshop-play.md) |
-| RFTools Builder <br>`rftoolsbuilder` | 0.2.39 | [Three placements at 500 FE each](workshop-reactor.md) and a 5×5×5 card check | [Workshop with fix](workshop-play.md) |
+| RFTools Builder <br>`rftoolsbuilder` | 0.2.39 | [Three placements at 500 FE each](workshop-reactor.md), a 5×5×5 card check and a [quarry duplication issue](limitations.md#quarry-output-in-workshop) | [Workshop with fix](workshop-play.md) |
 | RFToolsBase <br>`rftoolsbase` | 0.2.34 | Frame resolved four XNet recipes | [Harvest trial](harvest-results.md) |
 | Storage Delight <br>`storagedelight` | 0.2.7 | Drawer contents survived six rejoins | [Full Workshop](workshop-full.md#what-passed) |
 | Things <br>`things` | 0.4.3 | Glove applied Haste II | [Field trial](trial-results.md) |
