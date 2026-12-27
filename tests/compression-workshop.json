@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-27",
+  "source": "a3e099d00d6c851a9486057e2375162aad6f9917",
+  "horizon": "0342a42",
+  "minecraft": "26.4.1",
+  "platform": "Windows",
+  "setup": "Fresh disposable Workshop world with 13 ZIPs. Unmodified installed native build, one allowlisted non-operator offline Survival guest on loopback. Only Compact Blocks changed. Server commands supplied test stations and materials. Horizon control used the actual stonecutter and crafting table.",
+  "client": 119,
+  "server": 104,
+  "client_archives": 86,
+  "server_archives": 71,
+  "native_projects": 33,
+  "native_libraries": 35,
+  "world_zips": 13,
+  "compact_blocks": {
+    "version": "0.1.1",
+    "sha256": "bb83719b3042bf5857f1305584a86d9e85b3fb3fd7394df30dadd41946cd4382",
+    "game": "26.4.1"
+  },
+  "vastcompressed": {
+    "file": "vastcompressed-0.1.1.hmod",
+    "version": "0.1.1",
+    "sha256": "827bacfddf297e32480eb5fce18904dc1724b4470debf5f667f0b6ad67c15cdf"
+  },
+  "overlay": {
+    "file": "zzz_infinity_endgame.zip",
+    "sha256": "535392a7fa9a5a2bb31b653d1b2d358cbb174094bc7dabd5489f58e5e29a221e"
+  },
+  "procedure": "Supply one VastCompressed block. Select its corresponding Compact Blocks output. Verify a single item in both inventories. Reverse the exchange. Recheck both counts, remove only the recovered test stack and require empty inventories before advancing. A separate triple tuff rehearsal preceded the 51 pairs.",
+  "completed_tiers": {
+    "andesite": [
+      1,
+      2,
+      3
+    ],
+    "basalt": [
+      1,
+      2,
+      3
+    ],
+    "blackstone": [
+      1,
+      2,
+      3
+    ],
+    "calcite": [
+      1,
+      2,
+      3
+    ],
+    "cobbled_deepslate": [
+      1,
+      2,
+      3
+    ],
+    "cobblestone": [
+      1,
+      2,
+      3
+    ],
+    "diorite": [
+      1,
+      2,
+      3
+    ],
+    "dirt": [
+      1,
+      2,
+      3
+    ],
+    "end_stone": [
+      1,
+      2,
+      3
+    ],
+    "granite": [
+      1,
+      2,
+      3
+    ],
+    "gravel": [
+      1,
+      2,
+      3
+    ],
+    "netherrack": [
+      1,
+      2,
+      3
+    ],
+    "red_sand": [
+      1,
+      2,
+      3
+    ],
+    "sand": [
+      1,
+      2,
+      3
+    ],
+    "soul_sand": [
+      1,
+      2,
+      3
+    ],
+    "stone": [
+      1,
+      2,
+      3
+    ],
+    "tuff": [
+      1,
+      2,
+      3
+    ]
+  },
+  "pairs": 51,
+  "stonecutter_exchanges": 102,
+  "unpack": {
+    "compact_blocks:double_compact_tuff": 9
+  },
+  "unpack_input": {
+    "compact_blocks:triple_compact_tuff": 1
+  },
+  "crafted": {
+    "vaststar:valor_core": 1,
+    "minecraft:glass_bottle": 1
+  },
+  "after_rejoin": {
+    "vaststar:valor_core": 1,
+    "minecraft:glass_bottle": 1
+  },
+  "limits": "One guest, no Workshop world migration or host restart. Ingredients supplied. The server fell 43 ticks behind during startup. XNet blockstate, Storage Delight command, Silent Gems source and Regions Unexplored noise diagnostics remained. No claim of a clean Workshop launch."
+}

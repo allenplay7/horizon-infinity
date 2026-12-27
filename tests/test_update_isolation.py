@@ -225,7 +225,10 @@ class IsolationTests(unittest.TestCase):
         key = "compact_blocks"
         record = {}
         check(record, key, run[key])
-        self.assertIn("Migration", record["status"])
+        self.assertIn("Outlands migration passed", record["status"])
+        self.assertIn("Workshop recipe test passed", record["status"])
+        self.assertEqual(record["migration_evidence"], "tests/compression-migration.json")
+        self.assertEqual(record["workshop_evidence"], "tests/compression-workshop.json")
         self.assertEqual(run["pairs"], 51)
         self.assertEqual(run["stonecutter_exchanges"], 102)
         self.assertEqual(run["restart"]["chest_before"], run["restart"]["chest_after"])
@@ -240,3 +243,28 @@ class IsolationTests(unittest.TestCase):
             }):
                 check(record, key, run[key])
                 self.assertEqual(record, {})
+
+    def test_followup_evidence_is_independent_and_requires_the_matching_results(self):
+        check = env["compression_evidence"]
+        load = env["load"]
+        run = load("tests/compression-update.json")
+
+        def result(path, changed):
+            record = {}
+            with patch.dict(check.__globals__, {"load": lambda name: changed if name == path else load(name)}):
+                check(record, "compact_blocks", run["compact_blocks"])
+            return record
+
+        workshop = "tests/compression-workshop.json"
+        tested = load(workshop)
+        for field in ("compact_blocks", "vastcompressed", "overlay", "unpack", "completed_tiers", "after_rejoin"):
+            with self.subTest(field=field):
+                report = result(workshop, tested | {field: {}})
+                self.assertNotIn("workshop_evidence", report)
+                self.assertIn("migration_evidence", report)
+        migration = "tests/compression-migration.json"
+        tested = load(migration)
+        tested["after_reopen"]["hotbar"][0]["count"] += 1
+        report = result(migration, tested)
+        self.assertIn("workshop_evidence", report)
+        self.assertNotIn("migration_evidence", report)

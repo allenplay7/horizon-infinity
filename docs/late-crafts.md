@@ -27,7 +27,11 @@ For the regular installer, see [Outlands compression](compression.md). Keep the 
 
 Use a 3×3 crafting grid to compress nine ordinary blocks into the first VastCompressed tier. Put that block in a stonecutter to switch to Compact Blocks. The exchange also works in reverse. Both families keep their normal unpacking recipes. The pack checks each of the first three tiers for 17 materials, covering 51 block pairs.
 
-In the dedicated test, nine andesite became one VastCompressed block. The guest converted it to a Compact Blocks variant and back, then unpacked exactly nine andesite. The other materials have static recipe checks only.
+In the dedicated test, nine andesite became one VastCompressed block. The guest converted it to a Compact Blocks variant and back, then unpacked exactly nine andesite. That early trial covered one material.
+
+In the [Compact Blocks 0.1.1 trial](../tests/compression-workshop.json), a non-operator Survival guest tested the full 119-package Workshop client and 104-package server with all 13 world ZIPs. The guest exchanged one block in both directions for all 51 pairs. The server and client agreed on each count. One triple tuff also unpacked into nine double tuff. The guest then crafted one Valor Core using the table recipe below and kept both the core and the empty bottle through a reconnect.
+
+This trial used supplied ingredients, a new world and one offline guest on loopback. The server fell 43 ticks behind at startup. [Known diagnostics](limitations.md) still appeared. Existing Workshop saves have not been tested with this candidate.
 
 ## Vast Star
 

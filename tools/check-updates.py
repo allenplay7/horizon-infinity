@@ -150,8 +150,36 @@ def compression_evidence(record, key, release):
     expected = {material: [9] * lock["tiers"] for material in lock["materials"]}
     if (run["recovered_per_tier"] == expected and run["restart"]["unpacked"] == [9, 81, 729]
             and run["restart"]["final_inventory"]["counts"] == {"minecraft:tuff": 729}):
-        record["status"] = "Outlands server test passed. Migration and Workshop review pending"
+        record["status"] = "Outlands server test passed"
         record["evidence"] = evidence
+        if key == "compact_blocks":
+            compression_followups(record, run, lock)
+
+
+def compression_followups(record, run, lock):
+    """Attach the separate upgrade and Workshop results only to their tested inputs."""
+    migration = "tests/compression-migration.json"
+    workshop = "tests/compression-workshop.json"
+    upgrade, guest = load(migration), load(workshop)
+    expected = {material: run["tier_order"] for material in lock["materials"]}
+    pairs = len(expected) * lock["tiers"]
+    before = upgrade["before"]
+    baseline = run["compared_with"]
+    if (baseline == lock["inputs"]["compact_blocks"] and before["archive"] == baseline["sha256"]
+            and before["placed"] == pairs and before["chest"] and before["hotbar"]
+            and upgrade["after_reopen"] == before | {"archive": run["compact_blocks"]["sha256"]}):
+        record["migration_evidence"] = migration
+        record["status"] += ". Outlands migration passed"
+    overlay = "zzz_infinity_endgame.zip"
+    if (all(guest[key] == run[key] for key in ("compact_blocks", "vastcompressed", "minecraft", "horizon"))
+            and guest["overlay"] == {"file": overlay, "sha256": load("pack/workshop-outlands.json")["world"][overlay]}
+            and guest["completed_tiers"] == expected and guest["pairs"] == pairs
+            and guest["stonecutter_exchanges"] == 2 * pairs
+            and guest["unpack_input"] == {"compact_blocks:triple_compact_tuff": 1}
+            and guest["unpack"] == {"compact_blocks:double_compact_tuff": 9}
+            and guest["after_rejoin"] == guest["crafted"] == {"vaststar:valor_core": 1, "minecraft:glass_bottle": 1}):
+        record["workshop_evidence"] = workshop
+        record["status"] += ". Workshop recipe test passed"
 
 
 def apply_gameplay_evidence(batch, candidates):

@@ -2,7 +2,7 @@
 
 - New full Outlands installs use [JEI .5](docs/outlands-smoke.md#current-full-outlands-viewer). Seven solo launches, six dedicated connections and two reloads each loaded the full list once. The installer leaves existing profiles alone.
 
-- [Compact Blocks 0.1.1](docs/compression.md#tested-versions) passed 51 round trips and a chest restart on a fresh Outlands server. The daily check matches the tested pair and recipe ZIP before reporting this result.
+- [Compact Blocks 0.1.1](docs/compression.md#tested-versions) passed 51 round trips and a chest restart on a fresh Outlands server. A stopped Outlands save retained all 51 placements across the upgrade. A [Workshop guest](docs/late-crafts.md#compact-blocks) passed 102 stonecutter exchanges and a Valor Core craft. Daily checks match the corresponding archives and recipe ZIPs before crediting those runs.
 
 - [Daily update checks](docs/setup.md#daily-update-checks) now cover the listed pack and additional edition locks. Related updates get a combined rebuild in the original 20-package profile. The [latest tested Miner pair](docs/outlands-drops.md#tested-update-to-avoid) failed the guest inventory check and remains excluded.
 - [Compared Refined Storage 2.4.0 with the pack build](docs/outlands-power.md#why-full-outlands-keeps-its-patched-build). Keep the pack build for Miner power and automatic retries. The optional Importer test now checks drops when a full disk blocks the Miner.
