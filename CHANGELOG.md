@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Outlands 0.1.0-rc.1](registry/README.md) is a standalone registry candidate with 55 pinned packages, eight settings and a separate profile. The full Workshop and Outlands installers remain available.
+
 - [Both AE2 knives now make a Name Press with iron](docs/workshop-anchors.md). Six other ingots still make four cable anchors. The Workshop repair upgrades both earlier recipe packs.
 
 - [Repair Workshop](docs/workshop-terminal.md#update-workshop) to keep [seven silver recipes](docs/workshop-silver.md) working after storage conversions. The [full recipe audit](docs/economy.md#full-workshop) now checks the installed ZIPs, recipe filters, overlapping inputs and longer conversion cycles.

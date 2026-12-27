@@ -2,6 +2,8 @@
 
 An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage network, explore new structures or start a factory.
 
+**[Registry candidate 0.1.0-rc.1](registry/README.md)** brings 55 mods for exploration and building to a fresh profile. [Release files](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-rc.1) · [Included mods](registry/README.md#included-mods). For machines, quests and custom world packs, use the Windows installer below.
+
 **[Download Horizon Infinity](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip)** · [Install on Windows](docs/setup.md) · [Browse the mod list](https://allenplay7.github.io/horizon-infinity/)
 
 Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Open **InfinityOutlandsPlus** for regular Outlands or **InfinityHarvest** for [Workshop](docs/setup.md#install-workshop-with-outlands). Keep existing saves on their original setup. [Recipe viewer fix and tests](docs/outlands-smoke.md) · [Map loading and recovery](docs/map-recovery.md)

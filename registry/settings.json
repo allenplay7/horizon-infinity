@@ -1,0 +1,16 @@
+{
+  "inventory_hud_next": {
+    "armor_mode": 1,
+    "inv_mini": true,
+    "inv_offset_y": -84,
+    "potions_enabled": false
+  },
+  "jei_horizon": {
+    "max_columns": 18,
+    "max_rows": 99
+  },
+  "totemcounter": {
+    "x": 6,
+    "y": 36
+  }
+}

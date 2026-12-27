@@ -1,0 +1,238 @@
+{
+  "id": "horizon_infinity",
+  "version": "0.1.0-rc.1",
+  "sha256": "c5b9ffa83660e0b63cc6e47e94aaaf14d1a3185297e071a37a198db96fa61f73",
+  "launcher": "0.2.136",
+  "index_generated": "2026-12-27T06:09:11Z",
+  "os": "Windows",
+  "build": "0342a42",
+  "setup": "Horizon mods install via local test registry. Switched the 56-mod trial to 55 after removing Silent's Gems, then started a new world on the stock client.",
+  "packages": 55,
+  "settings": 8,
+  "seed": 4242,
+  "initial": {
+    "chunks": 117,
+    "elapsed_seconds": 27.1002278,
+    "error": null,
+    "frames": 2288,
+    "generated": 117,
+    "meshed_sections": 2573,
+    "player": [
+      10.5,
+      191.0,
+      12.5
+    ],
+    "wasm_loaded": 24,
+    "skipped_pools": [
+      "betterdeserttemples:hall_doorway",
+      "repurposed_structures:mineshafts/birch/main_start",
+      "repurposed_structures:mineshafts/dark_forest/main_start",
+      "repurposed_structures:mineshafts/desert/main_start",
+      "repurposed_structures:mineshafts/icy/main_start",
+      "repurposed_structures:mineshafts/jungle/main_start",
+      "repurposed_structures:mineshafts/ocean/main_start",
+      "repurposed_structures:mineshafts/savanna/main_start",
+      "repurposed_structures:mineshafts/stone/main_start",
+      "repurposed_structures:mineshafts/swamp/main_start",
+      "repurposed_structures:mineshafts/taiga/main_start"
+    ]
+  },
+  "reopened": {
+    "chunks": 117,
+    "elapsed_seconds": 82.7400482,
+    "error": null,
+    "frames": 8983,
+    "generated": 593,
+    "meshed_sections": 11569,
+    "player": [
+      10.5,
+      191.0,
+      12.5
+    ],
+    "wasm_loaded": 24,
+    "skipped_pools": [
+      "betterdeserttemples:hall_doorway",
+      "repurposed_structures:mineshafts/birch/main_start",
+      "repurposed_structures:mineshafts/dark_forest/main_start",
+      "repurposed_structures:mineshafts/desert/main_start",
+      "repurposed_structures:mineshafts/icy/main_start",
+      "repurposed_structures:mineshafts/jungle/main_start",
+      "repurposed_structures:mineshafts/ocean/main_start",
+      "repurposed_structures:mineshafts/savanna/main_start",
+      "repurposed_structures:mineshafts/stone/main_start",
+      "repurposed_structures:mineshafts/swamp/main_start",
+      "repurposed_structures:mineshafts/taiga/main_start"
+    ]
+  },
+  "survival_crafts_with_supplied_items": [
+    {
+      "input": [
+        "minecraft:glowstone",
+        null,
+        null,
+        "minecraft:blackstone",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "result": [
+        "additional_lights:al_lamp_blackstone",
+        4
+      ],
+      "inventory": {
+        "minecraft:glass": 8,
+        "minecraft:iron_ingot": 4,
+        "minecraft:acacia_log": 2,
+        "vastores:tin_ingot": 2,
+        "minecraft:cobblestone": 9,
+        "additional_lights:al_lamp_blackstone": 4
+      }
+    },
+    {
+      "input": [
+        "minecraft:glass",
+        "minecraft:iron_ingot",
+        "minecraft:glass",
+        "minecraft:iron_ingot",
+        null,
+        "minecraft:iron_ingot",
+        "minecraft:glass",
+        "minecraft:iron_ingot",
+        "minecraft:glass"
+      ],
+      "result": [
+        "crystalix:bordered_crystalix_glass",
+        4
+      ],
+      "inventory": {
+        "minecraft:glass": 4,
+        "minecraft:acacia_log": 2,
+        "vastores:tin_ingot": 2,
+        "minecraft:cobblestone": 9,
+        "crystalix:bordered_crystalix_glass": 4,
+        "additional_lights:al_lamp_blackstone": 4
+      }
+    },
+    {
+      "input": [
+        "minecraft:acacia_log",
+        "minecraft:glass",
+        null,
+        "minecraft:glass",
+        "minecraft:glass",
+        null,
+        "minecraft:acacia_log",
+        "minecraft:glass",
+        null
+      ],
+      "result": [
+        "mcwdoors:acacia_bark_glass_door",
+        3
+      ],
+      "inventory": {
+        "mcwdoors:acacia_bark_glass_door": 3,
+        "vastores:tin_ingot": 2,
+        "minecraft:cobblestone": 9,
+        "crystalix:bordered_crystalix_glass": 4,
+        "additional_lights:al_lamp_blackstone": 4
+      }
+    },
+    {
+      "input": [
+        "vastores:tin_ingot",
+        null,
+        null,
+        "vastores:tin_ingot",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "result": [
+        "vastores:tin_rod",
+        4
+      ],
+      "inventory": {
+        "mcwdoors:acacia_bark_glass_door": 3,
+        "vastores:tin_rod": 4,
+        "minecraft:cobblestone": 9,
+        "crystalix:bordered_crystalix_glass": 4,
+        "additional_lights:al_lamp_blackstone": 4
+      }
+    },
+    {
+      "input": [
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone",
+        "minecraft:cobblestone"
+      ],
+      "result": [
+        "vastcompressed:cobblestone_1",
+        1
+      ],
+      "inventory": {
+        "mcwdoors:acacia_bark_glass_door": 3,
+        "vastores:tin_rod": 4,
+        "vastcompressed:cobblestone_1": 1,
+        "crystalix:bordered_crystalix_glass": 4,
+        "additional_lights:al_lamp_blackstone": 4
+      }
+    },
+    {
+      "input": [
+        "vastcompressed:cobblestone_1",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "result": [
+        "minecraft:cobblestone",
+        9
+      ],
+      "inventory": {
+        "mcwdoors:acacia_bark_glass_door": 3,
+        "vastores:tin_rod": 4,
+        "minecraft:cobblestone": 9,
+        "crystalix:bordered_crystalix_glass": 4,
+        "additional_lights:al_lamp_blackstone": 4
+      }
+    }
+  ],
+  "after_restart": {
+    "inventory": {
+      "minecraft:cobblestone": 9,
+      "vastores:tin_rod": 4,
+      "crystalix:bordered_crystalix_glass": 4,
+      "additional_lights:al_lamp_blackstone": 4,
+      "mcwdoors:acacia_bark_glass_door": 3
+    },
+    "furnace": {
+      "minecraft:leather": 1
+    },
+    "viewer_visible": true
+  },
+  "spectator_visits": {
+    "repurposed_structures:village_badlands": [
+      976,
+      -4432
+    ],
+    "betterdeserttemples:desert_temple": [
+      2992,
+      -400
+    ]
+  }
+}
