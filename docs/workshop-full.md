@@ -8,6 +8,23 @@ Use a new **InfinityHarvest** world. Never point this installer at an existing s
 
 ## Install before the first launch
 
+Follow the [Windows prerequisites](setup.md#install-on-windows), close Horizon and keep the project and game on the same drive. Native code runs with your Windows account permissions. Horizon remembers that permission in this launcher.
+
+```powershell
+python tools/install.py --workshop --trust-native-code
+```
+
+The installer reuses a matching engine after checking its build receipt and libraries. Otherwise the launcher needs to compile the 33 projects. Allow time for the first build. If the Nether Trials download fails, supply the [original file](nether-trials.md) with `--atm-structures PATH_TO_JAR`. Use `--reuse-structures PATH_TO_DATAPACKS` if you already have both converted ZIPs. A separate pinned SDK folder can be supplied with `--sdk PATH_TO_SDK`.
+
+- **Play solo** with the printed PowerShell command. Keep its explicit `--version` and `--world InfinityHarvest`. The installer restores the previously selected profile.
+- **Host locally** using the printed `Workshop/server` directory inside the new instance. Follow [Horizon's server guide](https://github.com/horizon-rust/horizon/blob/0342a42/docs/hosting.md) for the EULA and supervisor. The server starts only when you run it. Its settings use loopback and require authentication.
+- **Check a stopped installation** with `python tools/install.py --check-workshop`. It checks the pinned packages, libraries, enabled resource packs, both worlds' ZIPs and local server settings. It prints the play command again. If the check fails, keep the save closed and correct the reported issue. The installer refuses to replace a populated profile.
+- **Retry an interrupted build** by running the install command again. The installer can resume with its own empty pending instance. Leave any existing worlds in place.
+
+### Manual setup for a separate test folder
+
+Skip these steps if you used the main installer.
+
 1. [Stage Workshop with Outlands](combined.md#prepare-the-files) using `--outlands`. Build and [bind the verified engine](combined.md#build-and-verify). Fresh stages include the [Lootr fix](#personal-loot). Rebuild if your engine predates it. An engine is reusable only when all 33 project hashes match.
 2. With both programs closed, run the command below from the project directory. Use the original stage, before any optional steps. Keep the project cache and stage on the same drive.
 
@@ -36,6 +53,10 @@ python tools/complete-workshop.py .\trial --check
 The installer checks the assembled files against a reviewed list before publishing both profiles together. It uses hard links for large archives. A failed input check leaves the old pair in place. Existing worlds cannot be upgraded by this command. Avoid running the older individual recipe, ore or structure steps on top of this setup.
 
 ## What passed
+
+The main installer registered a fresh test instance, kept the previous selection and reused `native-0342a42-f96dd67b88d2`. The installed receipt matched the [two-player build](workshop-pair.md). A second install was refused. We checked the SDK and structure downloads separately. The automated installer tests simulate first compilation and recovery from an interrupted build.
+
+The isolated launcher had no signed-in account, so we opened the installed world directly with the pinned client. On seed 4242 the game reported vanilla and all 13 world ZIPs enabled. The inventory showed 93 JEI pages. After rejoining, the player received three Mekanism osmium ingots and the game counted all three. The stopped profile passed verification, including 35 native libraries. Signed-in launcher play and a fresh compilation through this installer still need a live test.
 
 [Two simultaneous guests](workshop-pair.md) shared an EnderStorage stack through 16 contested withdrawals and a server restart. Their Lootr chest kept separate slots and claim counts. **Empty your cursor before leaving.** A held stack dropped on disconnect and the other guest could collect it.
 

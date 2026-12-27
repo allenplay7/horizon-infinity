@@ -2,9 +2,9 @@
 
 An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage network, explore new structures or start a factory.
 
-**[Download Outlands](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip)** · [Install on Windows](docs/setup.md) · [Browse the mod list](https://allenplay7.github.io/horizon-infinity/)
+**[Download Horizon Infinity](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip)** · [Install on Windows](docs/setup.md) · [Browse the mod list](https://allenplay7.github.io/horizon-infinity/)
 
-Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Launch the prepared **InfinityOutlandsPlus** world. Keep existing saves on their original setup. [Recipe viewer fix and tests](docs/outlands-smoke.md) · [Map loading and recovery](docs/map-recovery.md)
+Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Open **InfinityOutlandsPlus** for regular Outlands or **InfinityHarvest** for [Workshop](docs/setup.md#install-workshop-with-outlands). Keep existing saves on their original setup. [Recipe viewer fix and tests](docs/outlands-smoke.md) · [Map loading and recovery](docs/map-recovery.md)
 
 **Moving machines?** [Check the drop and inventory fixes](docs/outlands-drops.md) before breaking equipment. Older [Importers](docs/outlands-power.md#send-mined-items-straight-to-the-disk) can lose items when storage fills up.
 
@@ -15,7 +15,7 @@ Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Launch the prepared 
 | [Outlands](docs/setup.md#install-on-windows) | The main installer stages 70 client and 55 server archives, with [batched recipe loading](docs/outlands-viewer.md), three client extras, [Compact Blocks](docs/compression.md), ten world ZIPs and [15 quests through the Infinity Core](docs/outlands.md#expedition-quests). Explore camps, villages, Illager Warships and Nether Trials. No native build required. |
 | [Customize Outlands](docs/setup.md#add-the-tested-extras) | Skip Small Structures, Compact Blocks, the quest line or the three client extras. [See what each adds](docs/client-extras.md) |
 | [Outlands without world packs](docs/setup.md#add-world-packs) | Use `--outlands --bare` for the original 62 mods and your own new world. |
-| [Outlands with Workshop](docs/workshop-full.md) | The larger Windows setup combines Workshop, Harvest and Automation with the Outlands fixes, client extras, [late-game recipes](docs/late-crafts.md), [ATM10 ore settings](integrations/materials/README.md#atm10-ore-settings) with [three-dimension checks](docs/workshop-terrain.md) and 13 world ZIPs. Includes [reactor-powered construction](docs/workshop-reactor.md), [two-player storage and personal loot](docs/workshop-pair.md) and [startup fixes](docs/workshop-full.md#startup-and-graphics). Requires a trusted native build. [119 client and 104 server packages](docs/workshop-full.md#what-passed). |
+| [Outlands with Workshop](docs/setup.md#install-workshop-with-outlands) | Run `python tools/install.py --workshop --trust-native-code` for Workshop, Harvest and Automation with the Outlands fixes, client extras, [late-game recipes](docs/late-crafts.md), [ATM10 ore settings](integrations/materials/README.md#atm10-ore-settings) with [three-dimension checks](docs/workshop-terrain.md) and 13 world ZIPs. Includes [reactor-powered construction](docs/workshop-reactor.md), [two-player storage and personal loot](docs/workshop-pair.md) and [startup fixes](docs/workshop-full.md#startup-and-graphics). Requires a trusted native build. [119 client and 104 server packages](docs/workshop-full.md#what-passed). |
 
 [Compass and tool wear](docs/outlands-hud.md) · [Outlands mining guide](docs/outlands-mining.md) · [Power Refined Storage with coal](docs/outlands-power.md) · [Start Mekanism in Survival](docs/survival-tech.md#workshop-survival) · [Quest log](https://allenplay7.github.io/horizon-infinity/quests.html) · [Host a server](docs/setup.md#host-a-server)
 

@@ -97,6 +97,17 @@ def prepare(root, trial, files):
             shutil.copyfile(src, dst)
 
 
+def verified_structures(reuse):
+    pins = OUTLANDS["world_pins"]()
+    payloads = []
+    for name in STRUCTURES:
+        path = reuse / name
+        if path.is_symlink() or digest(path) != pins[name]:
+            raise ValueError(f"Unexpected converted archive: {name}")
+        payloads.append(path.read_bytes())
+    return payloads
+
+
 def add_structures(root, trial, cache, reuse):
     server, solo = worlds(trial)
     pins = OUTLANDS["world_pins"]()
@@ -104,12 +115,7 @@ def add_structures(root, trial, cache, reuse):
     if reuse is None:
         payloads = staging["preflight_structures"]()
     else:
-        payloads = []
-        for name in STRUCTURES:
-            path = reuse / name
-            if path.is_symlink() or digest(path) != pins[name]:
-                raise ValueError(f"Unexpected converted archive: {name}")
-            payloads.append(path.read_bytes())
+        payloads = verified_structures(reuse)
     staging["stage_structures"](server, payloads)
     tool("stage-supplements")["stage"](trial / "server", server, root / "native-source",
                                        ["small-structures"], apply=True, cache=cache)
@@ -200,7 +206,8 @@ def enhance(root, trial, cache, baseline, reuse):
     validate_worlds(trial, expected)
     return expected
 
-def inventory(root, source):
+def inventory(root, source, *, client=None):
+    client = client or root / "client"
     harvest = tool("stage-harvest")
     native = {}
     for path in (source / "native-source").glob("*/horizon-mod.toml"):
@@ -210,7 +217,7 @@ def inventory(root, source):
         raise ValueError("Expected the 33-project native build with JEI")
     result = {}
     for side in SIDES:
-        home = root / side
+        home = client if side == "client" else root / side
         _, flags = harvest["read_flags"](home / "horizon-mods.txt")
         selected, hashes = {}, {}
         for path in sorted((home / "horizon-mods").glob("*.hmod")):
@@ -227,13 +234,13 @@ def inventory(root, source):
         result[side] = hashes
     if any(result["client"].get(key) != sha for key, sha in result["server"].items()):
         raise ValueError("Shared packages differ across sides")
-    result["resources"] = {name: digest(root / "client/resourcepacks" / name)
+    result["resources"] = {name: digest(client / "resourcepacks" / name)
                            for name in ("elevator-chunkmap.zip", "infinity-xnet.zip")}
-    layer = root / "client/resourcepacks/infinity-layers.zip"
+    layer = client / "resourcepacks/infinity-layers.zip"
     if layer.exists() or layer.is_symlink():
         ordinary(layer)
         ordinary(layer.parent)
-        options = root / "client/options.txt"
+        options = client / "options.txt"
         ordinary(options)
         entries = [json.loads(line.partition(":")[2]) for line in options.read_text("utf-8-sig").splitlines()
                    if line.startswith("resourcePacks:")]
@@ -314,10 +321,11 @@ def verify_lock(record):
             raise ValueError(f"Unexpected {group} inputs: {changed}")
 
 
-def check(root):
+def check(root, *, client=None):
     root = Path(os.path.abspath(root))
-    record = inventory(root, root) | {"native": native_check(root)}
-    for world in worlds(root):
+    client = client or root / "client"
+    record = inventory(root, root, client=client) | {"native": native_check(root)}
+    for world in (root / "server" / WORLD, client / "saves" / WORLD):
         packs = world / "datapacks"
         ordinary(packs)
         found = {}

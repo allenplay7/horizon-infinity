@@ -4,7 +4,7 @@
 
 1. Prepare Horizon Nightly **2026-12-25 `0342a42`** for Minecraft **26.4.1** using your own Minecraft installation and sign in to the launcher.
 2. Download and extract the [current installer ZIP](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip). Open PowerShell in the extracted project folder with Python 3.11 or later and curl on your PATH.
-3. Install Outlands and start its prepared world. Keep the project cache and launcher profile on the same drive for hard links.
+3. Choose [Workshop with Outlands](#install-workshop-with-outlands) for the combined Windows pack or use the commands below for regular Outlands. Keep the project cache and launcher profile on the same drive for hard links.
 
 ```powershell
 python tools/install.py --outlands
@@ -16,6 +16,22 @@ Fresh full installs include [block drop and Miner fixes](outlands-drops.md). Use
 **Use InfinityOutlandsPlus.** Creating a different world through the menu skips the prepared world ZIPs. Keep the registration companion and ZIPs enabled for the life of this save. Removing Nullscape can prevent it from opening.
 
 The installer checks 62 registry packages, three client extras, the registration companion, Infinity Core, [Expedition quests](outlands.md#expedition-quests), Compact Blocks and ten world ZIPs. It patches [WAILA multiplayer replies](outlands-multiplayer.md#block-details-after-a-disconnect), [Chunk Map loading](map-recovery.md), [JEI recipe loading](outlands-viewer.md), [Refined Storage](outlands-power.md) and [Miner inventories](outlands-drops.md). These fixes run without a native build. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
+
+## Install Workshop with Outlands
+
+After steps 1 and 2 above, choose this command for [Workshop, Harvest, Automation and Outlands together](workshop-full.md). You only need one install. Keep the project and game on the same drive. **Native mods run with your Windows account permissions.** The launcher remembers this permission.
+
+```powershell
+python tools/install.py --workshop --trust-native-code
+```
+
+Wait for verification, then run the printed PowerShell play command. It selects **Horizon Infinity Workshop**, its native build and the **InfinityHarvest** world. This creates a fresh profile and a matching [local server folder](workshop-full.md#install-before-the-first-launch). Existing saves stay separate.
+
+With the game and server closed, check the installation and print the play command again with
+
+```powershell
+python tools/install.py --check-workshop
+```
 
 <a id="add-the-tested-extras"></a>
 
@@ -41,12 +57,10 @@ Use these switches on the original install command. You can combine the first th
 
 Existing saves keep their original world packs. To change only the extras on a stopped client, use the [reversible client installer](client-extras.md#change-only-the-client-extras).
 
-## Options that need a different setup
+## Excluded packs
 
 | Option | Why it stays separate |
 | --- | --- |
-| [Native JEI](outlands-viewer.md) | It passed both launches but requires a trusted Windows build. The default viewer works without it. |
-| [Outlands with Workshop](workshop-full.md) | Workshop, Harvest and Automation use a trusted native engine on both sides. [One setup command](workshop-full.md#install-before-the-first-launch) adds the tested extras, shared fixes and ATM10 ores to that build. Install before starting a new world. |
 | [Other terrain and food packs](structures.md) | Amplified Nether changes terrain. Better Bites and Silly Eatables change food or crafting progression. Better Bites also needs client assets. The [compatibility review](../pack/supplements.json) excludes all three from the main pack. |
 
 ## Add world packs

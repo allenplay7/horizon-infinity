@@ -1,0 +1,263 @@
+"""Install the full Workshop pair in a new Horizon launcher instance on Windows."""
+import json
+import os
+from pathlib import Path
+import re
+import runpy
+import subprocess
+import tempfile
+import tomllib
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PAIR = runpy.run_path(str(ROOT / "tools/complete-workshop.py"))
+STAGE, tool = PAIR["STAGE"], PAIR["tool"]
+NATIVE = tool("install-native")
+BASE, COMMIT = NATIVE["VERSION"], NATIVE["SDK_COMMIT"]
+NAME = "Horizon Infinity Workshop"
+EXTRA = "Workshop"
+PENDING = ".infinity-workshop-pending"
+SDK = {
+    "sdk.json": (24982, "71eecbca0599a1aa042d04e66567a86277bc8ac87f4be35560a899c335634a47"),
+    "surface.json": (9823878, "04d4a61635e125057c8e72dbb7e7350ebc5f20b800c850f7f9fd1597a5e0460f"),
+}
+
+
+def sdk_files(cache, launcher_home, supplied):
+    """Use a verified cached SDK, or fetch only the two data files used by staging."""
+    cached = launcher_home / "native/sdk" / COMMIT
+    folder = supplied or (cached if all((cached / n).is_file() for n in SDK)
+                          else cache / ("sdk-" + COMMIT))
+    for name, (size, digest) in SDK.items():
+        path = folder / name
+        if supplied is None and folder != cached and not path.exists():
+            folder.mkdir(parents=True, exist_ok=True)
+            existing = cache / f"sdk-{COMMIT}-{name}"
+            if existing.is_file() and not existing.is_symlink() and NATIVE["sha"](existing) == digest:
+                path.hardlink_to(existing)
+            else:
+                with tempfile.TemporaryDirectory(dir=folder) as tmp:
+                    file = Path(tmp) / name
+                    subprocess.run(["curl", "-fsSL", "--proto", "=https", "--retry", "2",
+                                    "--max-filesize", str(size), "-o", str(file),
+                                    f"https://dl.playhorizon.dev/sdk-{COMMIT}/{name}"], check=True)
+                    if file.stat().st_size != size or NATIVE["sha"](file) != digest:
+                        raise ValueError(f"Unexpected Workshop SDK download: {name}")
+                    file.rename(path)
+        if path.is_symlink() or path.stat().st_size != size or NATIVE["sha"](path) != digest:
+            raise ValueError(f"Unexpected Workshop SDK: {path}")
+    return folder
+
+
+def projects():
+    sources = PAIR["read"]("pack/workshop-outlands.json")["native"]
+    sources.update(PAIR["read"]("pack/workshop-layers.json")["native"])
+    sources["lootr"] = PAIR["read"]("pack/workshop-lootr.json")["source"]
+    _, pins = tool("check-trial")["native_pins"](foundry_jei=True)
+    if len(sources) != 33 or sources.keys() != pins.keys():
+        raise ValueError("Unexpected Workshop project list")
+    return {k: {"version": pins[k]["version"], "sha256": v} for k, v in sources.items()}
+
+
+def verify_engine(versions, tag, expected):
+    folder = NATIVE["verify_build"](versions, tag, expected).parent
+    for name in (".installed", "horizon-client.exe", "horizon-server.exe"):
+        file = folder / name
+        if file.is_symlink() or not file.is_file():
+            raise ValueError(f"Missing installed build component: {name}")
+    return folder
+
+
+def reuse_engine(versions, expected):
+    for path in sorted(versions.glob("native-0342a42-*")):
+        if not re.fullmatch(r"native-0342a42-[a-f0-9]{12}", path.name):
+            continue
+        receipt = path / "native-mods.json"
+        if path.is_symlink() or not receipt.is_file() or receipt.is_symlink():
+            continue
+        try:
+            data = json.loads(receipt.read_bytes())
+            sources = {m["id"]: m["sha256"] for m in data["mods"]}
+        except (OSError, ValueError, KeyError, TypeError):
+            # An unrelated broken or partial receipt cannot be used as a match.
+            continue
+        if sources == {k: p["sha256"] for k, p in expected.items()}:
+            # A damaged matching build must be repaired, not silently trusted or replaced.
+            return verify_engine(versions, path.name, expected)
+    return None
+
+
+def consent(versions):
+    # The native-build CLI owns this preference. Never set it by editing launcher data.
+    settings = versions.parent / "settings.json"
+    return (settings.is_file() and not settings.is_symlink()
+            and json.loads(settings.read_bytes()).get("native_mods_allowed_at") is not None)
+
+
+def prepared_resources(versions):
+    base = versions / BASE
+    resources = base / ".local/horizon-client/26.4.1"
+    if not (base / ".installed").is_file() or not all(
+            (resources / d).is_dir() for d in ("assets", "data", "worldgen")):
+        raise ValueError(f"Install and prepare {BASE} with this launcher first")
+    return resources
+
+
+def check_home(instance, versions):
+    if not consent(versions):
+        raise ValueError("Native permission is off in this launcher. Do not open Workshop on the stock version.")
+    home = Path(instance["home"]).absolute()
+    extra = home / EXTRA
+    for path in (home, extra):
+        PAIR["ordinary"](path)
+    build = verify_engine(versions, instance["version"], projects())
+    settings = tomllib.loads((extra / "server/server.toml").read_text("utf-8-sig"))
+    if Path(settings["engine"]["path"]).resolve() != (build / "horizon-client.exe").resolve():
+        raise ValueError("The server and launcher use different engines")
+    if Path(settings["engine"]["resources"]).resolve() != prepared_resources(versions).resolve():
+        raise ValueError("Workshop server resources differ from the prepared nightly")
+    if settings["server"].get("online_mode") is not True:
+        raise ValueError("Workshop server authentication is disabled")
+    PAIR["check"](extra, client=home)
+
+
+def fresh_home(instance, before, *, pending=False):
+    home = Path(instance["home"]).absolute()
+    PAIR["ordinary"](home)
+    if (instance["name"] != NAME or not home.is_dir()
+            or any(instance["id"] == row["id"] or home == Path(row["home"]).resolve() for row in before)):
+        raise ValueError("Expected a new Workshop instance")
+    if pending:
+        marker = home / PENDING
+        if (not marker.is_file() or marker.is_symlink()
+                or marker.read_text("utf8") != instance["id"]):
+            raise ValueError("Existing Workshop instance. Keep its saves. Use --check-workshop to verify it.")
+    for path in home.iterdir():
+        if pending and path.name == PENDING:
+            continue
+        if path.name not in ("options.txt", "horizon-player.txt") or path.is_symlink() or not path.is_file():
+            raise ValueError(f"Unexpected existing Workshop file: {path.name}")
+    return home
+
+
+def publish(root, home, verify):
+    """Move a fully checked stage onto this volume. Preserve fresh launcher preferences."""
+    client = root / "client"
+    old = home / "options.txt"
+    if old.exists():
+        lines = [s for s in old.read_text("utf-8-sig").splitlines() if not s.startswith("resourcePacks:")]
+        options = client / "options.txt"
+        if lines:
+            options.write_bytes(("\n".join(lines) + "\n").encode() + options.read_bytes())
+    moved = []
+
+    def move(src, dst):
+        if dst.exists() or dst.is_symlink():
+            raise FileExistsError(dst)
+        src.rename(dst)
+        moved.append((dst, src))
+
+    try:
+        if old.exists():
+            move(old, root / "launcher-options.txt")
+        for entry in sorted(client.iterdir()):
+            move(entry, home / entry.name)
+        move(root, home / EXTRA)
+        verify()
+    except BaseException:
+        for src, dst in reversed(moved):
+            if dst.exists() or dst.is_symlink():
+                raise ValueError(f"Concurrent change during Workshop rollback: {dst}")
+            src.rename(dst)
+        raise
+
+
+def finish(stage, build, resources, cache, reuse):
+    tool("bind-combined")["bind"](stage, build, resources, outlands=True, apply=True)
+    PAIR["complete"](stage, cache, reuse=reuse, apply=True)
+    PAIR["check"](stage)
+
+
+def install(launcher, versions, args):
+    query = launcher.query
+    before = query("instance", "list")
+    present = [x for x in before if x["name"].casefold() == NAME.casefold()]
+    if args.check_workshop:
+        if len(present) != 1:
+            raise ValueError("Expected exactly one installed Workshop instance")
+        check_home(present[0], versions)
+        return present[0]
+    if not args.trust_native_code:
+        raise ValueError("Workshop requires explicit --trust-native-code")
+    if len(present) > 1:
+        raise ValueError("Ambiguous Workshop instances")
+    other = [x for x in before if x not in present]
+    if present:
+        fresh_home(present[0], other, pending=True)
+    previous, = (row["id"] for row in before if row["selected"])
+    resources = prepared_resources(versions)
+    cache = Path(os.getenv("INFINITY_CACHE", ROOT / ".cache")).resolve()
+    cache.mkdir(parents=True, exist_ok=True)
+    # All launcher-managed Horizon homes live on the game volume.
+    game_home = next((Path(x["home"]) for x in before if x["id"] == "horizon"), None)
+    if game_home and game_home.is_dir() and game_home.stat().st_dev != cache.stat().st_dev:
+        raise ValueError("Set INFINITY_CACHE to a folder on the launcher game drive")
+    sdk = sdk_files(cache, versions.parent, args.sdk)
+    expected = projects()
+    build = reuse_engine(versions, expected) if consent(versions) else None
+    print("Reusing verified build " + build.name if build else "A native Workshop build will be required.", flush=True)
+    with tempfile.TemporaryDirectory(prefix=".ws-", dir=cache) as tmp:
+        stage = Path(tmp) / "pair"
+        reuse = args.reuse_structures
+        if reuse is not None:
+            PAIR["verified_structures"](reuse)
+        else:
+            structures = tool("outlands-world")["preflight_structures"](args.atm_structures)
+            reuse = Path(tmp) / "structures"
+            reuse.mkdir()
+            for name, payload in zip(PAIR["STRUCTURES"], structures, strict=True):
+                (reuse / name).write_bytes(payload)
+        print("Preparing the Workshop client and server together...", flush=True)
+        receipt = STAGE["stage"](stage, sdk, outlands=True)
+        if receipt["native_sources"] != {k: v["sha256"] for k, v in expected.items()}:
+            raise ValueError("Workshop source hashes changed before build")
+        if build:
+            finish(stage, build, resources, cache, reuse)
+        try:
+            fresh = present[0] if present else query("instance", "create", NAME)
+            ident = fresh["id"]
+            home = fresh_home(fresh, other, pending=bool(present))
+            if not present:
+                with (home / PENDING).open("x", encoding="utf8") as marker:
+                    marker.write(ident)
+            if stage.stat().st_dev != home.stat().st_dev:
+                raise ValueError("Set INFINITY_CACHE to a folder on the launcher game drive")
+            if build:
+                query("instance", "version", ident, build.name)
+            else:
+                query("instance", "version", ident, BASE)
+                launcher.build(stage / "native-source", ident)
+                selected = next(x for x in query("instance", "list") if x["id"] == ident)
+                build = verify_engine(versions, selected["version"], expected)
+                finish(stage, build, resources, cache, reuse)
+            current = next(x for x in query("instance", "list") if x["id"] == ident)
+            if fresh_home(current, other, pending=True) != home or current["version"] != build.name:
+                raise ValueError("Launcher did not keep the verified Workshop version")
+            publish(stage, home, lambda: check_home(current, versions))
+            (home / PENDING).unlink()
+            return current
+        finally:
+            if not any(x["id"] == previous and x["selected"] for x in query("instance", "list")):
+                query("instance", "select", previous)
+
+
+def main(args):
+    executable = Path(args.launcher) if args.launcher else (
+        Path(os.environ["LOCALAPPDATA"]) / "Programs/Horizon Launcher/horizon-launcher.exe")
+    versions = NATIVE["launcher_data_folder"]().resolve() / "versions"
+    instance = install(NATIVE["Launcher"](executable), versions, args)
+    print("Verified 119 client packages, 104 server packages and 13 world ZIPs per side.")
+    print("Server directory:", Path(instance["home"]) / EXTRA / "server")
+    print("Start solo from PowerShell:")
+    version = instance["version"]
+    print(f'& "{executable}" play --instance "{NAME}" --version "{version}" --world InfinityHarvest')

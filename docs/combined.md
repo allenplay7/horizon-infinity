@@ -1,6 +1,6 @@
 # Combined multiplayer trial
 
-**[Install the full Workshop option](workshop-full.md)** for 119 client and 104 server packages. Follow the staging and binding steps below, then complete both profiles with one command before first launch. The tables below describe the smaller groups and earlier tests.
+**[Install the full Workshop option](workshop-full.md)** for 119 client and 104 server packages. The main installer handles staging, native builds and both profiles. Use the steps below for a manual installation. The tables below describe the smaller groups and earlier tests.
 
 [Home](../README.md) · [Windows release](setup.md) · [Earlier multiplayer results](harvest-results.md) · [ATM10 settings](atm-settings.md)
 

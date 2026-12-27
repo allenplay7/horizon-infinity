@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Install Workshop, Harvest, Automation and Outlands together](docs/setup.md#install-workshop-with-outlands) from the main Windows installer. It reuses a matching native build, prepares a separate server and checks both sides. Regular Outlands still works without native code.
+
 - [Two guests tested Workshop together](docs/workshop-pair.md). Sixteen contested withdrawals preserved all 37 shards. Personal loot survived a restart. Close your inventory before disconnecting to avoid dropping items held on the cursor.
 
 - [Ran a Builder and charged a Powah cell](docs/workshop-reactor.md) with a basic reactor. Verified inventory and energy across a full restart. Fresh Workshop with Outlands stages also include a model for Blue Crystalite.

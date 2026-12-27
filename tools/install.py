@@ -19,8 +19,33 @@ def parse_args(argv=None):
     OPTIONS["add_options"](parser, client=True)
     parser.add_argument("--native-jei", action="store_true", help="Build the reviewed native JEI in this new Outlands instance")
     parser.add_argument("--trust-native-code", action="store_true",
-                        help="Acknowledge that native JEI runs with your account permissions. The launcher remembers trust.")
-    args = OPTIONS["resolve"](parser, parser.parse_args(argv))
+                        help="Acknowledge that native code runs with your account permissions. The launcher remembers trust.")
+    parser.add_argument("--workshop", action="store_true",
+                        help="Install Outlands with Workshop, Harvest and Automation, including the local server")
+    parser.add_argument("--sdk", type=Path, help="Workshop SDK folder if stored separately")
+    parser.add_argument("--reuse-structures", type=Path, help="Folder with both converted Workshop structure ZIPs")
+    parser.add_argument("--check-workshop", action="store_true", help="Check the installed Workshop pair without changes")
+    args = parser.parse_args(argv)
+    if args.workshop or args.check_workshop:
+        if args.workshop and args.check_workshop:
+            parser.error("choose --workshop or --check-workshop")
+        if args.workshop != args.trust_native_code:
+            parser.error("installing Workshop requires --trust-native-code. Omit trust for --check-workshop")
+        if args.check_workshop and (args.sdk or args.reuse_structures or args.atm_structures):
+            parser.error("--check-workshop checks an existing installation")
+        if args.reuse_structures and args.atm_structures:
+            parser.error("supply either the two converted ZIPs or a Nether Trials jar")
+        if any((args.expanded, args.frontier, args.bare, args.world_packs, args.native_jei,
+                args.stock_jei, args.stock_storage, args.stock_waila, args.stock_map)) or any(
+                getattr(args, key) is not None for key in
+                ("small_structures", "compression", "expedition", "client_extras")):
+            parser.error("Workshop uses the full tested combination. Omit individual Outlands switches")
+        args.outlands = True
+    elif args.sdk or args.reuse_structures:
+        parser.error("--sdk and --reuse-structures require --workshop")
+    args = OPTIONS["resolve"](parser, args)
+    if args.workshop or args.check_workshop:
+        return args
     if args.native_jei != args.trust_native_code:
         parser.error("--native-jei and --trust-native-code must be used together")
     if args.native_jei and not OPTIONS["full_outlands"](args):
@@ -62,6 +87,8 @@ def install_native_viewer(launcher, ident):
 
 
 def install(args):
+    if getattr(args, "workshop", False) or getattr(args, "check_workshop", False):
+        return runpy.run_path(str(tools / "install-workshop.py"))["main"](args)
     quests = OPTIONS["read_outlands_quests"](Path(__file__).resolve().parents[1]) if args.expedition else ()
     cache = Path(os.getenv("INFINITY_CACHE", root / ".cache"))
     world_worker = None
