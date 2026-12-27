@@ -1,6 +1,6 @@
 # Outlands with Workshop
 
-[Install the regular pack](setup.md) · [Build Workshop](combined.md#prepare-the-files) · [Pinned packages](../pack/workshop-outlands.json) · [Test results](../tests/workshop-full.json)
+[Install the regular pack](setup.md) · [Build Workshop](combined.md#prepare-the-files) · [Per-mod checks](workshop-coverage.md) · [Pinned packages](../pack/workshop-outlands.json) · [Test results](../tests/workshop-full.json)
 
 **This Windows option combines the Outlands fixes with Workshop, Harvest and Automation.** It needs the trusted native Workshop engine. Both roles share 33 native projects and 71 archives. The client adds 15 more archives. Each world gets the same 13 ZIPs.
 
@@ -44,6 +44,8 @@ The guest stored 11 AE2 Certus Quartz Crystals and the Compact Miner in a 64k di
 ![The powered Grid holds 11 Certus Quartz Crystals and one Compact Miner after restarting](images/workshop-grid-restart.png)
 
 Storage Delight reported 169 catalog entries through `/storagedelight client` while connected to the server. The guest placed 13 flint in an oak drawer, rejoined six times and withdrew all 13. WAILA read the drawer after each rejoin.
+
+[More gameplay checks](workshop-play.md) cover the Wearable Lantern, Crafting Pad, Mekanism quests, shared EnderStorage chests, Inferium and power. For a lit lantern, turn on **Dynamic lights** in Video Settings → Quality. Harvest mature Inferium by breaking it and replanting the dropped seed.
 
 ## Personal loot
 

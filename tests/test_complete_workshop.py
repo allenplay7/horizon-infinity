@@ -169,6 +169,25 @@ class CompleteWorkshopTests(unittest.TestCase):
         self.assertEqual(pins["server"]["infinity_materials"], TOOL["ORE"]["MATERIALS_SHA"])
         self.assertEqual(pins["server"]["infinity_workshop_capstone"], TOOL["ORE"]["CAPSTONE_SHA"])
 
+    def test_coverage_lists_each_workshop_package_and_world_pack_once(self):
+        import re
+        pins = TOOL["read"]("pack/workshop-outlands.json")
+        page = (ROOT / "docs/workshop-coverage.md").read_text("utf8")
+        for section, keys in (
+            ("Native projects", pins["native"]),
+            ("Shared archives", pins["server"]),
+            ("Client only", pins["client"].keys() - pins["server"].keys()),
+        ):
+            table = page.split("## " + section + "\n")[1].split("## ")[0]
+            self.assertCountEqual(re.findall(r"<br>`([a-z0-9_]+)`", table), keys)
+        self.assertCountEqual(re.findall(r"^- `([^`]+[.]zip)`$", page, flags=re.M), pins["world"])
+        detail = (ROOT / "docs/workshop-play.md").read_text("utf8")
+        self.assertEqual(page.count("(workshop-play.md) |"), 16)
+        for link in re.findall(r"\]\(([^)]+)\)", page + detail):
+            path = link.split("#")[0]
+            if path:
+                self.assertTrue((ROOT / "docs" / path).is_file(), path)
+
     def test_only_reviewed_lootr_sources_are_accepted(self):
         original = TOOL["read"]("pack/workshop-outlands.json")
         upgrade = TOOL["read"]("pack/workshop-lootr.json")
