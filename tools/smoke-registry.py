@@ -98,21 +98,43 @@ def client(game, home, stage, result):
 
 
 def craft(ctl, items, output, quantity):
-    def slots():
-        return {s["slot"]: s for s in ctl("screen")["slots"] if s.get("item")}
+    def slots(screen):
+        return {s["slot"]: s for s in screen["slots"] if s.get("item")}
 
     before = ctl("inventory")["counts"].get(output, 0)
-    require(not any(100 <= slot <= 200 for slot in slots()), "Grid is not empty")
-    for item, targets in items.items():
-        src = next((i for i, s in slots().items() if i < 36 and s["item"] == item
-                    and s["count"] >= len(targets)), None)
-        require(src is not None, f"Missing stack for {item}")
+    screen = ctl("screen")
+    inventory = slots(screen)
+    require(not any(100 <= slot <= 200 for slot in inventory), "Grid is not empty")
+    require(not screen.get("carried"), "Cursor is not empty")
+
+    plan = []
+    for item, target_slots in items.items():
+        targets = tuple(target_slots)
+        if not targets:
+            continue
+        sources = [(slot, stack["count"]) for slot, stack in inventory.items()
+                   if 0 <= slot < 36 and stack["item"] == item]
+        single = next((slot for slot, count in sources if count >= len(targets)), None)
+        if single is not None:
+            plan.append((single, targets))
+            continue
+        filled = 0
+        for src, count in sources:
+            end = min(filled + count, len(targets))
+            plan.append((src, targets[filled:end]))
+            filled = end
+            if filled == len(targets):
+                break
+        require(filled == len(targets), f"Missing stack for {item}: need {len(targets)}, have {filled}")
+
+    for src, targets in plan:
         ctl("click-slot", src)
         for target in targets:
             ctl("click-slot", target, "right")
         if ctl("screen").get("carried"):
             ctl("click-slot", src)
-    wait_for(lambda: slots().get(200, {}).get("item") == output, 4, f"Missing recipe for {output}")
+    wait_for(lambda: slots(ctl("screen")).get(200, {}).get("item") == output, 4,
+             f"Missing recipe for {output}")
     ctl("click-slot", 200, "shift")
     wait_for(lambda: ctl("inventory")["counts"].get(output, 0) == before + quantity,
              4, f"Wrong yield for {output}")

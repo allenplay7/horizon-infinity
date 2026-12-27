@@ -24,6 +24,17 @@ Use a crafting table. The quantities below are for **one** Relay.
 
 [See the recipe on the test server](images/outlands-core.png)
 
+## Automate the Core with AE2
+
+Use the [AE2 job controls build](outlands-terminal.md#try-job-specific-controls) on a test copy. The registry build has a known crash when you inspect a busy CPU.
+
+1. Craft one Relay at the bench and hold it for the 15 XP reward. Leave the other Advanced Component, two copper and two redstone unused.
+2. In a Pattern Encoding Terminal, encode the two grids above on separate blank patterns. Install both patterns in a Pattern Provider beside a Molecular Assembler. Keep the network powered.
+3. Store the first Relay, the remaining Relay ingredients, four shards, two processors and a star on the network. In the Crafting Terminal, request **one Infinity Core**. AE2 should make the missing Relay and use both in the final craft.
+4. Take the Core out of the terminal for the 50 XP reward. Leaving it in the drive does not count.
+
+In the [assisted solo test](../tests/outlands-chain.json), a 4k crafting CPU and a 16k cell handled the order. The drive kept its 64 oak planks and consumed the exact ingredients above. The player had 225 XP when the Core appeared in storage and 275 after taking it. Both patterns and the chest holding the Core survived restart. Withdrawing the Core again left XP at 275.
+
 ## What earns XP
 
 Each player earns 15 XP the first time they hold a Relay and 50 XP the first time they hold a Core. The goals check inventory. A teammate who takes the Core from storage can earn the 50 XP without crafting it. The two goals bring the full quest reward to **261 XP**.

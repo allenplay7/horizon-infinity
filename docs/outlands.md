@@ -35,6 +35,8 @@ The source installer puts Expedition, Infinity Core and its quest add-on on both
 
 ### Survival route to the Infinity Core
 
+You can [automate the final recipes with AE2](outlands-core.md#automate-the-core-with-ae2). We continued the seven-goal save on an assisted copy, built a blaze farm and a crafting network, then finished **15 of 15**. We used coordinates, teleportation, temporary protection, faster ticks and supplied materials including the End drops, shards, star, processors and Advanced Components. The network made the second Relay and the Core. The earlier seven-goal checkpoint is unchanged.
+
 Keep each milestone’s required items together until its advancement appears. Several kits contain blocks you’ll later place or use as ingredients. The chapter order allows you to follow the resources you find first.
 
 | Milestones | Survival route |
