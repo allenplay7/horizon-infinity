@@ -229,6 +229,20 @@ def _palette(container, *, biome, per_block=True):
     return values
 
 
+def block_entities(raw: bytes):
+    """Return saved block entities with their absolute coordinates as keys."""
+    records = _NBT(raw).root().get("block_entities")
+    if not isinstance(records, list):
+        raise ValueError("no block entity list")
+    found = {}
+    for entity in records:
+        pos = tuple(entity.get(k) for k in "xyz")
+        if any(type(n) is not int for n in pos) or pos in found:
+            raise ValueError("invalid or duplicate block entity position")
+        found[pos] = entity
+    return found
+
+
 def decode(raw: bytes) -> tuple[int, int, dict[int, dict[str, tuple[str, ...]]]] | None:
     """Decode a full chunk. Both tuples have 4096 resource IDs in Y/Z/X order.
 

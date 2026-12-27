@@ -24,6 +24,7 @@ SKIP = re.compile(
 SERVER_START = re.compile(r"starting minecraft server version\b", re.I)
 ATLAS_ERROR = re.compile(r"atlas (?:file|layer) skipped|unknown sprite source type", re.I)
 CLIENT_ERROR = re.compile(
+    r"missing block model regions_unexplored:block/blue_crystalite\b|"
     r"\bmissing (?:atlas )?(?:sprite|texture)s?\b|\b(?:sprite|texture)\b.*"
     r"\b(?:not found|missing|does not exist)\b"
     r"|\b(?:failed|unable|could not|cannot) to (?:load|find|read|stitch) .*\b(?:atlas|sprite|texture)\b",
@@ -53,6 +54,10 @@ def parse_json(data, path):
     return result
 
 
+CRYSTALITE = "assets/regions_unexplored/models/block/blue_crystalite.json"
+CRYSTAL_MODEL = {"parent": "minecraft:block/ice_crystal"}
+
+
 def inspect_client_pack(path):
     definitions = {
         f"assets/minecraft/atlases/{atlas}.json": {
@@ -64,8 +69,10 @@ def inspect_client_pack(path):
     with ZipFile(path) as pack:
         members = pack.infolist()
         names = {item.orig_filename for item in members}
+        if CRYSTALITE in names:
+            definitions[CRYSTALITE] = CRYSTAL_MODEL
         if len(names) != len(members) or names != definitions.keys() | {"pack.mcmeta"}:
-            raise ValueError(f"{path}: expected exactly pack.mcmeta and the two client atlas files")
+            raise ValueError(f"{path}: expected exactly pack.mcmeta, both atlases and optionally the Crystalite model")
         parse_json(pack.read("pack.mcmeta"), f"{path}/pack.mcmeta")
         for name, expected in definitions.items():
             if parse_json(pack.read(name), f"{path}/{name}") != expected:

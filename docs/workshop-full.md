@@ -37,6 +37,8 @@ The installer checks the assembled files against a reviewed list before publishi
 
 ## What passed
 
+A [basic reactor](workshop-reactor.md) supplied an RFTools Builder with 1,500 FE for three placements. The job and a Powah cell holding 55,125 FE survived a full solo restart.
+
 In Windows tests, a solo player and one non-operator guest each mined an amethyst cluster from about four blocks away with an iron pickaxe. AutoPickup collected four shards. Each broke a loaded Compact Miner and got one machine and all 13 flint. We supplied the test equipment and blocks. The solo save reopened with those items, 12 emeralds in a chest and a powered Controller.
 
 The guest stored 11 AE2 Certus Quartz Crystals and the Compact Miner in a 64k disk. After a dedicated server restart the guest took back exactly those items. The disk was empty. The Controller stayed at 200 energy with the Miner below it. Both worlds unlocked the replacement Valor Core recipe.
@@ -64,7 +66,7 @@ These guests joined one at a time over loopback. We supplied the containers and 
 
 ## Startup and graphics
 
-Two [dedicated sessions](../tests/workshop-startup.json) logged **zero errors** on Windows. The earlier builds logged 16, then seven after the Lootr fix. The client now loads the six layered texture sources through **infinity-layers.zip**. Keep it enabled with the ElevatorID and XNet resource packs. The new build needs the [four revised native source hashes](../pack/workshop-layers.json). Use the engine built from the same stage as your client and server.
+Two [dedicated sessions](../tests/workshop-startup.json) logged **zero errors** on Windows. The earlier builds logged 16, then seven after the Lootr fix. The client now loads the six layered texture sources through **infinity-layers.zip**. Fresh builds also include the [Blue Crystalite fallback model](workshop-reactor.md#blue-crystalite) in this ZIP. Keep it enabled with the ElevatorID and XNet resource packs. The new build needs the [four revised native source hashes](../pack/workshop-layers.json). Use the engine built from the same stage as your client and server.
 
 The installer also puts the [tested Valor Core recipe](late-crafts.md#vast-star) into the local Vast Star archive on both sides. A guest crafted one core and kept it through restart. We rechecked all 104 Lootr claims. The solo world reopened with the Compact Miner, 13 flint and four amethyst shards in the player's inventory, 12 emeralds in a chest and 200 energy in the Controller.
 

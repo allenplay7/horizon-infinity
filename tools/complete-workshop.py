@@ -299,6 +299,11 @@ def verify_lock(record):
         layer = read("pack/workshop-layers.json")
         pins["native"].update(layer["native"])
         pins["native"]["lootr"] = read("pack/workshop-lootr.json")["source"]
+        crystal = read("pack/workshop-crystalite.json")
+        if record["resources"]["infinity-layers.zip"] == crystal["resource_sha256"]:
+            if crystal["regions_unexplored"] != pins["client"]["regions_unexplored"]:
+                raise ValueError("Blue Crystalite model does not match the Regions Unexplored pin")
+            layer.update(crystal)
         pins["resources"]["infinity-layers.zip"] = layer["resource_sha256"]
         for side in SIDES:
             pins[side]["vaststar"] = layer["vaststar_sha256"]

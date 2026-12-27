@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Ran a Builder and charged a Powah cell](docs/workshop-reactor.md) with a basic reactor. Verified inventory and energy across a full restart. Fresh Workshop with Outlands stages also include a model for Blue Crystalite.
+
 - [Compared Workshop terrain](docs/workshop-terrain.md) across 147 pairs of chunks in solo and on a dedicated server. All 28 Silent's Gems ore families appeared. Biome IDs and ore locations matched on seed 4242. Some vanilla blocks differed.
 
 - [Outlands with Workshop](docs/workshop-full.md) now assembles 119 client and 104 server packages using the same native build. The installer checks 13 world ZIPs on both sides, includes AutoPickup in solo play and fixes the late-game recipe installer for the updated Certus Quartz overlay.

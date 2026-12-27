@@ -105,6 +105,29 @@ class WorkshopAtlasTests(unittest.TestCase):
         self.assertEqual(counts, self.counts)
         self.assertEqual(sum(map(sum, sprites.values())), 56)
 
+    def test_crystalite_model_and_updated_pin(self):
+        from hashlib import sha256
+        from zipfile import ZipFile
+
+        base = Path(__file__).resolve().parents[1]
+        layer = runpy.run_path(str(base / "tools/workshop-layers.py"))
+        pin = json.loads((base / "pack/workshop-crystalite.json").read_bytes())
+        data = layer["render"](crystalite=True)
+        self.assertEqual(sha256(data).hexdigest(), pin["resource_sha256"])
+        path = self.root / "current.zip"
+        path.write_bytes(data)
+        self.assertEqual(TOOL["inspect_client_pack"](path), self.counts)
+        with ZipFile(path) as pack:
+            entries = {k: json.loads(pack.read(k)) for k in pack.namelist()}
+        key = "assets/regions_unexplored/models/block/blue_crystalite.json"
+        self.assertEqual(entries[key], {"parent": "minecraft:block/ice_crystal"})
+        entries[key] = {"parent": "minecraft:block/air"}
+        with self.assertRaisesRegex(ValueError, "unexpected client"):
+            TOOL["inspect_client_pack"](self.write_client_pack(entries.items()))
+        log = self.root / "missing.log"
+        log.write_text("Horizon: missing block model regions_unexplored:block/blue_crystalite: file")
+        self.assertTrue(TOOL["inspect_log"](log)[1])
+
     def test_source_counts_and_crc(self):
         self.make_sources()
         counts, sprites = TOOL["inspect_sources"](self.root)

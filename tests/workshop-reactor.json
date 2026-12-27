@@ -1,0 +1,91 @@
+{
+  "profile": "Workshop with Outlands, Windows 26.4.1, Horizon 0342a42, solo with supplied materials",
+  "packages": {
+    "bigreactors": "0.2.38",
+    "rftoolsbuilder": "0.2.39",
+    "powah": "0.2.78"
+  },
+  "checkpoints": {
+    "inactive": {
+      "fuel": 2000,
+      "waste": 0,
+      "placed": 0,
+      "reason": "not enough power"
+    },
+    "started": {
+      "builder_fe": 450,
+      "placed": 0,
+      "spent_fe": 0,
+      "chest_wool": 3
+    },
+    "completed": {
+      "builder_fe": 3056,
+      "placed": 3,
+      "spent_fe": 1500,
+      "chest_wool": 0,
+      "fuel": 1999,
+      "waste": 1
+    },
+    "second_tap_cell_fe": [
+      171,
+      9569,
+      48752,
+      54592,
+      55125
+    ]
+  },
+  "before_restart": [
+    "Reactor at 81,221,560: formed 3x3x3, 1 fuel rods, 1 control rods, 0/216000 FE, fuel 1989, waste 11, heat 19.9, fuel heat 20.5, insertion 100%, moderators 0, active true, t=2453, scans=0, variant basic, charging ports 0, water 0, steam 0, mode passive, waste ejection automatic",
+    "Builder at 83 221 561: Box (Solid) 3x1x1 offset 4 0 0, 3 cells, 3 placed, scan complete",
+    "Builder at 83 221 561: energy 13223/1000000 FE, spent 1500 FE, build 500 FE/cell, quarry 300 FE/cell, void 250 FE/cell, skip 50 FE/cell, infusion 0, filter skipped 0 FE",
+    "83, 221, 561 has the following block data: 1500L",
+    "83, 222, 561 has the following block data: []",
+    "81, 221, 563 has the following block data: 55125",
+    "Found no elements matching Items",
+    "[lootwest] wool-present"
+  ],
+  "after_restart": [
+    "Reactor at 81,221,560: formed 3x3x3, 1 fuel rods, 1 control rods, 0/216000 FE, fuel 1989, waste 11, heat 20.0, fuel heat 20.0, insertion 100%, moderators 0, active true, t=2753, scans=1, variant basic, charging ports 0, water 0, steam 0, mode passive, waste ejection automatic",
+    "Builder at 83 221 561: Box (Solid) 3x1x1 offset 4 0 0, 3 cells, 3 placed, scan complete",
+    "Builder at 83 221 561: energy 13223/1000000 FE, spent 1500 FE, build 500 FE/cell, quarry 300 FE/cell, void 250 FE/cell, skip 50 FE/cell, infusion 0, filter skipped 0 FE",
+    "83, 221, 561 has the following block data: 1500L",
+    "83, 222, 561 has the following block data: []",
+    "81, 221, 563 has the following block data: 55125",
+    "Found no elements matching Items",
+    "[lootwest] wool-present"
+  ],
+  "save": {
+    "reactor": {
+      "active": 1,
+      "insertion": 100,
+      "fuel": 1989,
+      "waste": 11
+    },
+    "access_items": [],
+    "builder": {
+      "done": 1,
+      "cells": 3,
+      "placed": 3,
+      "energy": 13223,
+      "energySpent": 1500,
+      "cardItem": "rftoolsbuilder:shape_card_def"
+    },
+    "dimensions": [
+      3,
+      1,
+      1
+    ],
+    "offset": [
+      4,
+      0,
+      0
+    ],
+    "chest_items": [],
+    "cell_fe": 55125,
+    "output": [
+      "minecraft:magenta_wool",
+      "minecraft:magenta_wool",
+      "minecraft:magenta_wool"
+    ]
+  }
+}

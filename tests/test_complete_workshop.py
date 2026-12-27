@@ -227,6 +227,13 @@ class CompleteWorkshopTests(unittest.TestCase):
         self.assertCountEqual(proof["client_resources"], active["resources"])
         self.assertEqual([boot["errors"] for boot in proof["dedicated"]], [0, 0])
         self.assertTrue((ROOT / proof["client"]["sample"]).is_file())
+        current = deepcopy(active)
+        crystal = TOOL["read"]("pack/workshop-crystalite.json")
+        current["resources"]["infinity-layers.zip"] = crystal["resource_sha256"]
+        TOOL["verify_lock"](current)
+        current["resources"]["infinity-layers.zip"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "infinity-layers.zip"):
+            TOOL["verify_lock"](current)
         for target in ["lootr", *change["native"]]:
             reverted = deepcopy(active)
             reverted["native"][target] = stock["native"][target]

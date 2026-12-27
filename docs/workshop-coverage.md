@@ -10,7 +10,7 @@ The last column links to the scope of each check. **Workshop with fix** covers t
 
 ## What still needs a playthrough
 
-Priority checks include building a complete reactor, running the Builder with energy, measuring normal Inferium growth time and finding the End arena naturally. The latest multiplayer tests used one guest at a time.
+A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in solo play. Priority checks include reactor waste output, normal Inferium growth time and finding the End arena naturally. The latest multiplayer tests used one guest at a time.
 
 ## Native projects
 
@@ -24,7 +24,7 @@ Priority checks include building a complete reactor, running the Builder with en
 | ElevatorMod <br>`elevatorid` | 0.2.19 | Two-way travel over seven blocks | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | EnderStorage <br>`enderstorage` | 0.2.26 | Recovered 11 emeralds from a linked chest | [Workshop with fix](workshop-play.md) |
 | Expanded Delight <br>`expandeddelight` | 0.6.2 | Cinnamon textures sampled | [Texture check](workshop-checks.md) |
-| Extreme Reactors <br>`bigreactors` | 0.2.38 | Switched the power port both ways | [Workshop with fix](workshop-play.md) |
+| Extreme Reactors <br>`bigreactors` | 0.2.38 | [Basic reactor supplied two taps](workshop-reactor.md) and switched the power port both ways | [Workshop with fix](workshop-play.md) |
 | Farmer's Delight <br>`farmersdelight` | 0.5.6 | Stove and food textures sampled | [Texture check](workshop-checks.md) |
 | Functional Storage <br>`functionalstorage` | 0.2.31 | Recovered seven flint after restart | [Workshop with fix](workshop-play.md) |
 | Gateways to Eternity <br>`gateways` | 0.2.37 | Command listed six entries | [Native trial](combined.md#multiplayer-gameplay-checks) |
@@ -38,9 +38,9 @@ Priority checks include building a complete reactor, running the Builder with en
 | Mining Gadgets <br>`mininggadgets` | 0.2.25 | Mining stone consumed 200 FE | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | Mystical Agriculture <br>`mysticalagriculture` | 0.2.46 | Grew, harvested and replanted Inferium | [Workshop with fix](workshop-play.md) |
 | Occultism <br>`occultism_horizon` | 0.14.0-alpha.1 | Spirit Fire converted a diamond | [Field trial](trial-results.md) |
-| Powah <br>`powah` | 0.2.78 | Cell powered adjacent controller | [Harvest trial](harvest-results.md) |
+| Powah <br>`powah` | 0.2.78 | Cell powered adjacent controller and [retained reactor energy](workshop-reactor.md) | [Harvest trial](harvest-results.md) |
 | radiantgear <br>`radiantgear` | 0.4.2 | Needs an equipped light source check | [Workshop with fix](workshop-play.md) |
-| RFTools Builder <br>`rftoolsbuilder` | 0.2.39 | Builder accepted a 5×5×5 box card | [Workshop with fix](workshop-play.md) |
+| RFTools Builder <br>`rftoolsbuilder` | 0.2.39 | [Three placements at 500 FE each](workshop-reactor.md) and a 5×5×5 card check | [Workshop with fix](workshop-play.md) |
 | RFToolsBase <br>`rftoolsbase` | 0.2.34 | Frame resolved four XNet recipes | [Harvest trial](harvest-results.md) |
 | Storage Delight <br>`storagedelight` | 0.2.7 | Drawer contents survived six rejoins | [Full Workshop](workshop-full.md#what-passed) |
 | Things <br>`things` | 0.4.3 | Glove applied Haste II | [Field trial](trial-results.md) |
@@ -99,7 +99,7 @@ Priority checks include building a complete reactor, running the Builder with en
 | Papillon Combat Animations <br>`papillon_combat` | 1.0.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Papillon Compass <br>`papillon_compass` | 1.0.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Refined Storage Horizon <br>`refined_storage_horizon` | 2.1.9+infinity.3 | Disk retrieval after restart | [Full Workshop](workshop-full.md#what-passed) |
-| Regions Unexplored <br>`regions_unexplored` | 0.5.12 | Four collision fixes crafted | [Harvest trial](harvest-results.md) |
+| Regions Unexplored <br>`regions_unexplored` | 0.5.12 | Four collision fixes crafted and [Blue Crystalite rendered](workshop-reactor.md#blue-crystalite) | [Harvest trial](harvest-results.md) |
 | Repurposed Structures (Outposts, Witch Huts, Mineshafts and Ruins) <br>`repurposed_structures` | 0.1.11 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Right-Click Crops <br>`right_click_crops` | 2.0.1 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Salvage <br>`salvage` | 1.2.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
