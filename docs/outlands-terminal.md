@@ -14,9 +14,17 @@ python -B tools/check-ae2-job.py .\Server\InfinityOutlandsPlus 162 29 174
 
 | Exit code | What the save shows |
 | --- | --- |
-| 0 | No saved job at this Crafting Storage block. Check the rest of a multiblock before ordering again. |
+| 0 | No saved job on this Crafting Storage block or item. Check the rest of a multiblock before ordering again. |
 | 1 | A job is present. It can be active, paused or waiting to return items. |
-| 2 | The checker could not verify the block or job. Check the coordinates, dimension and save version. |
+| 2 | The checker could not verify the block, item or job. Check the coordinates, dimension, slot and save version. |
+
+If you mined the CPU and stored the block, check the **container coordinates** and add `--container-slot N`. The top left slot is 0. Count from left to right, starting again on the next row with slot 9 in a barrel or single chest. For a double chest, use the coordinates and local slots of the half holding the item. This example reads the first slot of the Workshop handoff barrel.
+
+```powershell
+python -B tools/check-ae2-job.py .\Server\InfinityHarvest 408 220 301 --container-slot 0
+```
+
+Use a barrel, chest or hopper containing one Crafting Storage item in the selected slot. If the checker reports **return waiting**, keep the item. [Replace it on the powered network](workshop-terminal.md) with room for the ingredients. Check for returned stock before starting another order. Empty slots, stacks of multiple CPUs and unknown data give exit code 2.
 
 For a multiblock, start with the member with the lowest X, breaking ties by Y and then Z. Check the original location too if the shape changed. The result covers one saved block. It cannot tell you if a running network has power, room in a cell or an available assembler.
 

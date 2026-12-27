@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Check a stored AE2 crafting CPU](docs/outlands-terminal.md#check-a-saved-crafting-job) in a stopped world with `--container-slot`. The checker can read a single item inside a barrel, chest or hopper.
+
 - Faster checks of Workshop source files. The verifier still reads every source file on each pass and rejects links and junctions.
 
 - [Check Workshop recipes](docs/economy.md#recheck-a-stopped-workshop-profile) and excluded packs with either or both of the seed and quarry options installed.

@@ -77,6 +77,40 @@ class SavedCpuTests(unittest.TestCase):
             self.assertNotIn(private, output.getvalue())
         return output.getvalue()
 
+    def store(self, *jobs, slot=0, count=1, duplicate=False, container="minecraft:barrel", entity=CPU):
+        fields = [(8, "id", text(CPU)), number(3, "count", count), number(1, "Slot", slot)]
+        if jobs:
+            data = compound((8, "id", text(entity)), *jobs)
+            fields.append((10, "components", compound((10, "minecraft:block_entity_data", data))))
+        entries = [compound(*fields)] * (2 if duplicate else 1)
+        return self.save((9, "Items", nbt_list(10, *entries)), block=container, entity=container)
+
+    def test_cpu_item_waiting_to_return_materials(self):
+        held = ((LOG, 15), (OUTPUT, 4))
+        for block, slot in (("minecraft:barrel", 0), ("minecraft:chest", 26), ("minecraft:hopper", 4)):
+            path = self.store(job(0, held, fields=(number(4, "sequence", 123384),)),
+                              slot=slot, container=block)
+            before = path.read_bytes(), path.stat().st_mtime_ns
+            result = self.check(1, "Saved AE2 job is return waiting.", ("--container-slot", str(slot)))
+            self.assertIn("Job sequence 123384.", result)
+            self.assertIn("Held stock 19 raw units across 2 resource types.", result)
+            self.assertEqual((path.read_bytes(), path.stat().st_mtime_ns), before)
+
+    def test_container_slot_rejects_wrong_or_uncertain_stack(self):
+        args = ("--container-slot", "0")
+        self.store()
+        self.check(0, "No saved AE2 job on the Crafting Storage item", args)
+        for options in ({"duplicate": True}, {"slot": -1}, {"slot": 1}, {"count": 2},
+                        {"entity": "ae2:16k_crafting_storage"}, {"container": "minecraft:furnace"}):
+            self.store(job(0, ((LOG, 1),)), **options)
+            self.check(2, "Cannot verify a single Crafting Storage item", args)
+        self.store(slot=5, container="minecraft:hopper")
+        self.check(2, "Cannot verify a single Crafting Storage item", ("--container-slot", "5"))
+        self.store((8, "unknown", text("private")))
+        self.check(2, "Cannot verify a single Crafting Storage item", args)
+        self.store(job(1, ((LOG, 0),)))
+        self.check(2, "Cannot verify a saved AE2 job", args)
+
     def test_active_job_with_pending_work_and_held_output(self):
         path = self.save(job(64, ((LOG, 11), (OUTPUT, 20)), tasks=11, fields=(
             number(4, "sequence", 912), work((0, 2, 3)), entries("pending", (LOG, 2)),

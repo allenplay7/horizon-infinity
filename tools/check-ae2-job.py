@@ -1,4 +1,4 @@
-"""Report the AE2 job saved at one CPU block in a stopped Horizon world."""
+"""Report the AE2 job saved at a CPU block or in a stored CPU item in a stopped Horizon world."""
 
 import argparse
 from collections import Counter
@@ -15,6 +15,7 @@ from horizon_chunks import _NBT, chunk_at, decode
 
 STORAGE = {f"ae2:{size}k_crafting_storage" for size in (1, 4, 16, 64, 256)}
 CPU_BLOCKS = STORAGE | {"ae2:crafting_unit", "ae2:crafting_accelerator", "ae2:crafting_monitor"}
+CONTAINERS = {"minecraft:barrel": 27, "minecraft:chest": 27, "minecraft:hopper": 5}
 JOB = "ae2_crafting_job"
 RESOURCE_ID = re.compile(r"(?:[a-z0-9_.-]+:)?[a-z0-9_./-]+")
 ANCHOR_HINT = ("For a multiblock CPU, start with the member that sorts first by X, then Y, then Z. "
@@ -38,7 +39,7 @@ def typed(value, tag):
     return value.value
 
 
-def saved_cpu(world, dimension, position):
+def saved_block(world, dimension, position, allowed):
     x, y, z = position
     point = x // 16, z // 16
     raw = chunk_at(world, dimension, point)
@@ -47,7 +48,7 @@ def saved_cpu(world, dimension, position):
         raise ValueError("Missing or invalid chunk section")
     index = (y % 16) * 256 + (z % 16) * 16 + x % 16
     block = column[2][y // 16]["block_states"][index]
-    if block not in CPU_BLOCKS:
+    if block not in allowed:
         return block, None
     entities = _CpuNBT(raw).root().get("block_entities")
     if not isinstance(entities, list):
@@ -60,10 +61,34 @@ def saved_cpu(world, dimension, position):
         if coords in found:
             raise ValueError("Duplicate block entity position")
         found[coords] = entity
-    cpu = found.get(position)
-    if cpu is not None and cpu.get("id") != block:
+    entity = found.get(position)
+    if entity is not None and entity.get("id") != block:
         raise ValueError("Block and block entity IDs differ")
-    return block, cpu
+    return block, entity
+
+
+def stored_cpu(block, entity, slot):
+    """Read one Crafting Storage stack. Refuse missing or ambiguous items."""
+    if block not in CONTAINERS or not entity or not isinstance(entity.get("Items"), list):
+        raise ValueError("Expected a supported container")
+    slots = {}
+    for entry in entity["Items"]:
+        index = typed(entry["Slot"], 1)
+        if index in slots or not 0 <= index < CONTAINERS[block]:
+            raise ValueError("Invalid container slot")
+        slots[index] = entry
+    item = slots[slot]
+    if item["id"] not in STORAGE or typed(item["count"], 3) != 1:
+        raise ValueError("Expected one crafting storage item")
+    components = item.get("components", {})
+    if not isinstance(components, dict):
+        raise ValueError("Invalid item components")
+    data = components.get("minecraft:block_entity_data", {})
+    if not isinstance(data, dict) or (data and data.get("id") != item["id"]):
+        raise ValueError("Invalid crafting storage component")
+    if JOB not in data and (data or components):
+        raise ValueError("Unrecognized crafting storage data")
+    return item["id"], data
 
 
 def key(value):
@@ -147,13 +172,21 @@ def job_details(job):
     )
 
 
-def check_job(world, dimension, position):
+def check_job(world, dimension, position, slot=None):
     try:
-        block, cpu = saved_cpu(world, dimension, position)
+        allowed = CPU_BLOCKS if slot is None else CONTAINERS
+        block, cpu = saved_block(world, dimension, position, allowed)
     except FileNotFoundError:
         return 2, ("Cannot verify a saved CPU. The world or region is missing.",)
     except (OSError, ValueError, KeyError, TypeError, zlib.error):
         return 2, ("Cannot verify a saved CPU. Check the dimension, coordinates and chunk data.",)
+    if slot is not None:
+        try:
+            block, cpu = stored_cpu(block, cpu, slot)
+        except (ValueError, KeyError, TypeError):
+            return 2, ("Cannot verify a single Crafting Storage item in this container slot.",)
+        if JOB not in cpu:
+            return 0, ("No saved AE2 job on the Crafting Storage item in this slot.",)
     if block not in CPU_BLOCKS or cpu is None:
         return 2, ("Cannot verify a saved CPU block and its block entity at those coordinates.", ANCHOR_HINT)
     if JOB not in cpu:
@@ -169,15 +202,17 @@ def check_job(world, dimension, position):
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="Exit 0 for no saved job at a verified crafting storage block, 1 for a saved job, "
+        epilog="Exit 0 for no saved job on a verified storage block or item, 1 for a saved job, "
         "or 2 if inconclusive. " + ANCHOR_HINT,
     )
     parser.add_argument("world", type=Path, help="stopped world directory")
     for axis in "xyz":
         parser.add_argument(axis, type=int, help=f"block {axis.upper()} coordinate")
     parser.add_argument("--dimension", default="minecraft:overworld", help="dimension resource ID")
+    parser.add_argument("--container-slot", type=int, metavar="N",
+                        help="read a single Crafting Storage item in a barrel, chest or hopper, starting at slot 0")
     args = parser.parse_args(argv)
-    status, lines = check_job(args.world, args.dimension, (args.x, args.y, args.z))
+    status, lines = check_job(args.world, args.dimension, (args.x, args.y, args.z), args.container_slot)
     print("\n".join(lines))
     return status
 
