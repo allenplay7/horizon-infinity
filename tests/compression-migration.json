@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-27",
+  "source": "0d9d900ccc1292e88524a7674de1abade8ff423a",
+  "horizon": "0342a42",
+  "minecraft": "26.4.1",
+  "profiles": {
+    "client": 70,
+    "server": 55,
+    "world_zips": 10
+  },
+  "setup": "Windows loopback. One allowlisted offline Survival guest, flat Overworld. Server commands placed the samples and supplied tuff. Baseline shut down before copying its world. Changed only Compact Blocks on host and guest. Guest disconnected before the second host restart and rejoined with the same identity.",
+  "original_version": "0.1.0",
+  "upgrade_version": "0.1.1",
+  "before": {
+    "archive": "5e0920e6858c772d0102a39fb7cb4ea011051966dc16d524eb686b66b08e0531",
+    "placed": 51,
+    "chest": [
+      {
+        "slot": 0,
+        "item": "compact_blocks:compact_tuff",
+        "count": 11
+      },
+      {
+        "slot": 1,
+        "item": "compact_blocks:double_compact_tuff",
+        "count": 12
+      },
+      {
+        "slot": 2,
+        "item": "compact_blocks:triple_compact_tuff",
+        "count": 13
+      }
+    ],
+    "hotbar": [
+      {
+        "slot": 0,
+        "item": "compact_blocks:compact_tuff",
+        "count": 3
+      },
+      {
+        "slot": 1,
+        "item": "compact_blocks:double_compact_tuff",
+        "count": 5
+      },
+      {
+        "slot": 2,
+        "item": "compact_blocks:triple_compact_tuff",
+        "count": 7
+      }
+    ]
+  },
+  "after_reopen": {
+    "archive": "bb83719b3042bf5857f1305584a86d9e85b3fb3fd7394df30dadd41946cd4382",
+    "placed": 51,
+    "chest": [
+      {
+        "slot": 0,
+        "item": "compact_blocks:compact_tuff",
+        "count": 11
+      },
+      {
+        "slot": 1,
+        "item": "compact_blocks:double_compact_tuff",
+        "count": 12
+      },
+      {
+        "slot": 2,
+        "item": "compact_blocks:triple_compact_tuff",
+        "count": 13
+      }
+    ],
+    "hotbar": [
+      {
+        "slot": 0,
+        "item": "compact_blocks:compact_tuff",
+        "count": 3
+      },
+      {
+        "slot": 1,
+        "item": "compact_blocks:double_compact_tuff",
+        "count": 5
+      },
+      {
+        "slot": 2,
+        "item": "compact_blocks:triple_compact_tuff",
+        "count": 7
+      }
+    ]
+  },
+  "client_and_server_checks": [
+    "baseline",
+    "first upgraded join",
+    "upgraded server restart and guest rejoin"
+  ],
+  "saved_comparison": "Compared every Compact Blocks placement in chunk (0, 0), direct chest slots and guest inventory including components after stopping. Recipe ZIP unchanged.",
+  "limits": "No Workshop world, nested storage, natural terrain, cross-dimension or authenticated session tested here. The candidate server declined its WASM cache and compiled normally. The launcher held a process pipe open, so server checks ran directly after startup. The fresh-world unpacking test is separate."
+}

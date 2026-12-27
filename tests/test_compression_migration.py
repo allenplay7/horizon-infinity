@@ -1,5 +1,6 @@
 """Test the offline Compact Blocks migration preflight with disposable Anvil saves."""
 import gzip
+import json
 from hashlib import sha256
 from io import StringIO
 import os
@@ -157,6 +158,23 @@ class SaveFixtureTests(unittest.TestCase):
         fixture(self.before, self.overlay, changed="missing player tier")
         with self.assertRaisesRegex(ValueError, r"player stacks is missing Compact Blocks tiers \[3\]"):
             TOOL["verify_coverage"](self.read(self.before))
+
+
+class UpgradeEvidenceTests(unittest.TestCase):
+    def test_rehearsal_matches_reviewed_archives_and_all_three_tiers(self):
+        reports = ROOT / "tests"
+        trial = json.loads((reports / "compression-migration.json").read_bytes())
+        review = json.loads((reports / "compression-update.json").read_bytes())
+        self.assertEqual(trial["before"]["archive"], review["compared_with"]["sha256"])
+        self.assertEqual(trial["after_reopen"]["archive"], review["compact_blocks"]["sha256"])
+        self.assertEqual(trial["before"]["placed"], len(ALL_IDS))
+        self.assertEqual(trial["before"] | {"archive": review["compact_blocks"]["sha256"]},
+                         trial["after_reopen"])
+        for key, counts in (("chest", [11, 12, 13]), ("hotbar", [3, 5, 7])):
+            slots = trial["before"][key]
+            self.assertEqual([s["slot"] for s in slots], [0, 1, 2])
+            self.assertEqual(tuple(s["item"] for s in slots), SAMPLE)
+            self.assertEqual([s["count"] for s in slots], counts)
 
 
 class CachedArchiveTests(unittest.TestCase):

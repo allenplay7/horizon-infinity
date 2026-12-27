@@ -21,7 +21,7 @@ The stonecutter exchanges work across the first three tiers. Each holds 9, 81 or
 
 ## Tested versions
 
-The full installer keeps Compact Blocks 0.1.0 and VastCompressed 0.1.1. [Compact Blocks 0.1.1](../database/candidates.json) reproduced both the Outlands and Workshop recipe ZIPs with the same 102 exchanges. A [fresh dedicated test](../tests/compression-update.json) passed all 51 round trips with a Survival guest and supplied materials. One third-tier Compact tuff block stayed in a chest through a server restart and unpacked into 729 ordinary tuff. The server confirmed all 729. Testing upgrades from 0.1.0 and the combined Workshop install remains open.
+The full installer keeps Compact Blocks 0.1.0 and VastCompressed 0.1.1. [Compact Blocks 0.1.1](../database/candidates.json) reproduced both the Outlands and Workshop recipe ZIPs with the same 102 exchanges. A [fresh dedicated test](../tests/compression-update.json) passed all 51 round trips with a Survival guest and supplied materials. One third-tier Compact tuff block stayed in a chest through a server restart and unpacked into 729 ordinary tuff. The server confirmed all 729. A separate [upgrade rehearsal](../tests/compression-migration.json) passed on a disposable copy of a flat 0.1.0 world. The client and server agreed on all 51 placed blocks before the change, after upgrading and after restarting the server. Each tier of tuff kept its slot and count in the chest (11, 12, 13) and guest hotbar (3, 5, 7). The stopped saves matched too. Workshop still needs a separate test with its own recipe ZIP.
 
 ### Rehearse an upgrade on disposable copies
 
