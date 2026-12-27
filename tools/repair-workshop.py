@@ -163,6 +163,12 @@ def repair(launcher, versions):
     for path in (combined_file, receipt, config, *mod_paths, *core_files):
         PAIR["ordinary"](path)
     combined = json.loads(combined_file.read_bytes())["native_sources"]
+    # A current one-seed installation is already built. Never silently
+    # replace it with the stock seed policy during an unrelated repair.
+    if "mysticalagriculture" in new and combined.get("mysticalagriculture") != new["mysticalagriculture"]["sha256"]:
+        seed_projects = WORKSHOP["projects"](atm_seeds=True)
+        if combined == {name: pin["sha256"] for name, pin in seed_projects.items()}:
+            new = seed_projects
     new_hashes = {key: value["sha256"] for key, value in new.items()}
 
     scratch = root / ".repair-dimstorage"

@@ -4,6 +4,40 @@
 
 On Horizon `0342a42`, opening a busy 4k CPU at normal speed stopped registry AE2 in a solo test. [Check the session log](outlands-smoke.md) for `trap/ae2-epoch-budget`. A single `ae2-wasm-busy` notice means a call was refused while another call was running. Reopen the menu and confirm the counts if the display lags.
 
+## Check a saved crafting job
+
+Stop the host first. Use the [read-only checker](../tools/check-ae2-job.py) from the pack source folder. Supply the world folder and the three block coordinates of the CPU. This example uses our Overworld test location. Add `--dimension minecraft:the_nether` for a Nether CPU.
+
+```powershell
+python -B tools/check-ae2-job.py .\Server\InfinityOutlandsPlus 162 29 174
+```
+
+| Exit code | What the save shows |
+| --- | --- |
+| 0 | No saved job at this Crafting Storage block. Check the rest of a multiblock before ordering again. |
+| 1 | A job is present. It can be active, paused or waiting to return items. |
+| 2 | The checker could not verify the block or job. Check the coordinates, dimension and save version. |
+
+For a multiblock, start with the member with the lowest X, breaking ties by Y and then Z. Check the original location too if the shape changed. The result covers one saved block. It cannot tell you if a running network has power, room in a cell or an available assembler.
+
+The interrupted order recorded 64 planks remaining. The CPU already held 20 planks along with 11 logs. That left **44 to produce**. One of the 11 queued crafts was in flight. Counting it twice would overstate the work left.
+
+## Preview 13.1 trial
+
+**Keep the current pack builds.** Upstream merged the [CPU menu fix](https://github.com/gtlux34/ae2-horizon/pull/10) and [terminal work split](https://github.com/gtlux34/ae2-horizon/pull/11). We built [Preview 13.1 from source](https://github.com/gtlux34/ae2-horizon/commit/64904cfe5fe8ad4d64992fc40339a640a4f4543a) and tested a disposable solo copy. The update checker correctly rejects a direct replacement on both sides of Outlands and Workshop. Expedition and Core require Preview 12.1. We changed those two requirements for the trial only and kept the [Core mining repair](outlands-drops.md#recover-ae2-machines-with-a-pickaxe).
+
+| Test | Saved result |
+| --- | --- |
+| Open a busy CPU on the interrupted 64-plank order | The drive rose from 107 to 171 items. The player's two planks and all other carried items were unchanged. |
+| Supply 32 logs and pause a new 128-plank order | The save held 30 logs and eight planks. It reopened paused. |
+| Resume and run a 660-tick sprint | All 192 planks from the two orders were in storage. The original nine item types were unchanged. |
+| Change the block Pattern Provider settings | Blocking on, Hidden and Until next pulse survived restart with the original pattern. |
+| Mine the four repaired blocks and a Mysterious Cube | Each repaired block returned once. The Charger also returned its crystal. The Mysterious Cube dropped all four presses. |
+
+Across four launches, JEI indexed 5,588 recipes each time. Five AE2 calls reported busy. The four saves preserved the player's item counts after removing test supplies. The pickaxe used five durability. [Trial measurements](../tests/ae2-preview13.json)
+
+All 45 monitored progression files matched, but the provider menus and spatial pylon changed. This test covers saved settings only. We still need to check processing locks, cable providers, spatial migration and two guests. Preview 13.1 also lacks the pack trial's job-specific controls and repair for a paused return. Older readers cannot interpret new custom storage keys. Keep a complete pre-upgrade world and profile backup for rollback.
+
 ## Choose a build
 
 Full Outlands offers the [Workshop AE2 fixes](workshop-terminal.md) as an option. Use **the same AE2 build on the host and every client**. Pause and Resume use different button IDs between builds. The filename stays the same, so check the version with the tool below. This change keeps the existing viewer and world packs. Workshop has its [own repair command](workshop-terminal.md#update-workshop). Registry RC2 does not include this setup.

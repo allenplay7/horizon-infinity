@@ -16,6 +16,8 @@ Follow the [Windows prerequisites](setup.md#install-on-windows), close Horizon a
 python tools/install.py --workshop --trust-native-code
 ```
 
+For [ATM10 seed drops](workshop-field.md#match-atm10-seed-drops), add `--atm-seeds` to that command before the first installation. All players and the host should make the same choice. The one-seed build keeps bonus essence. Existing installations keep their original behavior.
+
 The installer reuses a matching engine after checking its build receipt and libraries. Otherwise the launcher needs to compile the 33 projects. Allow time for the first build. If the Nether Trials download fails, supply the [original file](nether-trials.md) with `--atm-structures PATH_TO_JAR`. Use `--reuse-structures PATH_TO_DATAPACKS` if you already have both converted ZIPs. A separate pinned SDK folder can be supplied with `--sdk PATH_TO_SDK`.
 
 - **Play solo** with the printed PowerShell command. Keep its explicit `--version` and `--world InfinityHarvest`. The installer restores the previously selected profile.

@@ -1,5 +1,9 @@
 # Unreleased
 
+- Use [`--atm-seeds`](docs/workshop-field.md#match-atm10-seed-drops) on a fresh Workshop installation to disable extra seed drops. Two guests tested 250 ripe plants, replanting and a server restart.
+
+- [Check an AE2 job in a stopped world](docs/outlands-terminal.md#check-a-saved-crafting-job) and review the [Preview 13.1 trial](docs/outlands-terminal.md#preview-131-trial). Both orders survived on a disposable solo copy. Current AE2 pins are unchanged.
+
 - New Workshop with Outlands profiles [group Menril logs and wood](docs/atm-settings.md#mine-mixed-menril-logs) like ATM10. Custom settings are preserved.
 - [Workshop multiplayer checks](docs/workshop-play.md#two-player-checks) cover seven axe swings and four simultaneous harvests. Vein Miner also removes young Inferium plants.
 

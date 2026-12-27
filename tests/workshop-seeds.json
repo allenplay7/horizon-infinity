@@ -1,0 +1,9 @@
+{
+  "build": "Workshop with Outlands and Core repair, Horizon 0342a42, Windows. Dedicated loopback host with two non-operator Survival guests.",
+  "source_sha256": "4b446869e5fe4ad6c637ff16ff7bc98040766584a7196d439129fe4f7d24038d",
+  "change": "Mystical Agriculture 0.2.46 secondary seed drops disabled. Other 32 native sources unchanged.",
+  "setup": "An operator supplied the field, water, lighting, crops and positions. The first 25 Inferium grew from age zero at random tick speed 500 during a 1200-tick sprint. Other ripe crops were placed at age seven. Harvesting used Vein Miner at 20 TPS and random tick speed 3.",
+  "inferium": {"plants": 150, "seeds": 150, "essence": 150},
+  "stone": {"plants": 100, "seeds": 100, "essence": 118},
+  "restart": "One simultaneous harvest counted once. A guest broke one young plant and replanted its seed. Random ticks paused during the restart comparison. Both inventories and all 25 ages matched. The host restored random tick speed 3."
+}

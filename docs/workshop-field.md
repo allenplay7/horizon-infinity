@@ -29,11 +29,27 @@ Keep water near Inferium farmland too. On a dry plot, eight of 25 plants disappe
 | Irrigated ordinary farmland, 10 ripe and 15 young | 10 | 25 |
 | Irrigated Inferium farmland, 25 ripe | 25 | 31 |
 
-**ATM10 difference.** ATM10 8.8 sets `secondarySeedDrops` to `false` in `mysticalagriculture-common.toml`. Workshop's Mystical Agriculture 0.2.46 enables the extra seed roll in native code. Six extra seeds were one observed result. Use ordinary farmland to avoid this bonus.
+**ATM10 difference.** ATM10 8.8 sets `secondarySeedDrops` to `false` in `mysticalagriculture-common.toml`. The standard Workshop build of Mystical Agriculture 0.2.46 enables the extra seed roll in native code. Six extra seeds were one observed result. Use ordinary farmland to avoid this bonus.
 
 **Two players.** In four attempts, both guests tried to break opposite ends of the same ripe plot at once. The same guest collected all 25 seeds and 25 essence every time. Nothing was left on the ground. The other guest then harvested a fresh plot alone and got the full yield. Agree on how to split the harvest first.
 
 [Measurements](../tests/workshop-harvest.json) came from the dedicated Workshop server with the Core repair. The host placed the crops and supplied light, water and positions. We used random tick speed 500 and two 500-tick sprints for the watered Inferium soil, then one 1,050-tick sprint for ordinary soil. Both guests saw the same growth stages. We restored random tick speed 3 and normal 20-tick play before breaking plants. These accelerated trials measure drops separately from the growth times below.
+
+## Match ATM10 seed drops
+
+For a **fresh Workshop install**, choose this command instead of the standard one if you want a single seed back per harvested plant. The option applies to the whole build, including solo and the dedicated host. All guests and the host should use the same option.
+
+```powershell
+python tools/install.py --workshop --trust-native-code --atm-seeds
+```
+
+This changes one constant in the staged [Mystical Agriculture 0.2.46 source](https://github.com/AdLf0208/mystical_agriculture). The installer checks the source before and after the change. The remaining 32 native projects use the same source hashes. An existing Workshop installation keeps its current setting. Use `python tools/install.py --check-workshop` to verify either build and see which setting it uses. The standard command still allows extra seeds on essence farmland.
+
+For a source and dependency check, run `python tools/workshop-update-lock.py PATH_TO_STOPPED_PROFILE --atm-seeds` on the one-seed installation. Use the folder containing `Workshop`. Omit the flag for a standard installation.
+
+**Two-player test.** On irrigated Inferium farmland, 150 ripe Inferium plants yielded 150 seeds and 150 essence. Another 100 ripe Stone plants yielded 100 seeds and 118 essence. One harvest included both players breaking opposite ends of the same plot. It counted once. One guest broke an immature plant, got its seed back and replanted it. After restarting the host, all 25 plants and both inventories matched.
+
+[Trial details](../tests/workshop-seeds.json) include the initial accelerated growth check. The other plots started ripe to speed up the comparison. These observations cover two crops. Other resource seeds use the same switch but need individual checks.
 
 ## How long did it take?
 

@@ -25,6 +25,10 @@ On an existing Workshop profile, stop the game or server and back up `config/gea
 
 **Watch nearby builds.** The group includes regular, filled and stripped logs as well as Menril wood and stripped wood. Release the grave accent key when removing a single block. On a private server with two Survival guests we placed those five variants in a row next to oak. The original settings removed just the first log. Two identical logs came down together in a separate check. With only the host setting changed, both guests saw all five Menril blocks disappear together. The guest recovered one of each type for five points of iron axe wear. The oak stayed in place.
 
+## Mystical Agriculture
+
+ATM10 8.8 disables `secondarySeedDrops`. The pinned native port compiles this setting into the game. Fresh Workshop installs can [choose the ATM10 behavior](workshop-field.md#match-atm10-seed-drops) with `--atm-seeds`. The Workshop checker verifies the selected native build. This switch is outside the file comparison below.
+
 ## Check your profile
 
 Run from the source folder and replace `PATH_TO_PROFILE` with the guest game folder that contains `config`. The checker reads files without changing them.

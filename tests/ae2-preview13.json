@@ -1,0 +1,15 @@
+{
+  "version": "0.8.7-preview.13.1",
+  "commit": "64904cfe5fe8ad4d64992fc40339a640a4f4543a",
+  "archive_sha256": "df97ec872890b7274b114fb4122c9a90fa1c9e434831ab85ce8df70ac8914588",
+  "setup": "Windows Horizon 0342a42, private full Outlands copy with JEI +infinity.5. Local offline WASM build of upstream main. Only the trial Core +infinity.1 and Expedition archives were adjusted to require 13.1. The existing pack pins reject this candidate.",
+  "build": {"lib_tests": 119, "progression_files_unchanged": 45, "data_and_asset_paths_removed": 0, "data_and_asset_paths_added": 375},
+  "test": "Started with an interrupted 64-plank order. Then supplied 32 more logs, restarted while paused, resumed and ran a 660-tick sprint. Used teleports and supplied blocks and a crystal for mining. Four solo launches. No new multiplayer result for 13.1.",
+  "base_items": 107,
+  "first": {"logs": 11, "planks": 20, "order": 64, "stored_total": 171},
+  "second": {"supplied_logs": 32, "paused_logs": 30, "paused_planks": 8, "order": 128, "stored_total": 299},
+  "provider": {"ae2_blocking": 1, "ae2_provider_hidden": 1, "ae2_lock_mode": 1},
+  "mining": ["charger", "crank", "mysterious_cube", "growth_accelerator", "not_so_mysterious_cube"],
+  "busy_notices": [2, 1, 2, 0],
+  "decision": "Keep the current pins. The upstream pickaxe tag still needs the pack repair. This trial does not establish cancellation safety, spatial migration, processing locks, cable provider behavior or add-on compatibility."
+}

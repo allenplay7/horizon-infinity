@@ -47,7 +47,7 @@ def core_metadata(root=ROOT):
     return tuple(rows)
 
 
-def runtime(*, legacy_core=False):
+def runtime(*, legacy_core=False, atm_seeds=False):
     """Use source digests for compiled mods and archive digests for data and WASM."""
     record = read("workshop-outlands")
     ae2 = read("workshop-terminal")["ae2"]
@@ -60,7 +60,7 @@ def runtime(*, legacy_core=False):
         record[role]["ae2_horizon"] = ae2["sha256"]
         record[role]["vaststar"] = read("workshop-layers")["vaststar_sha256"]
     record["client"]["durabilityviewer"] = read("tool-wear")["sha256"]
-    native = tool("install-workshop")["projects"]()
+    native = tool("install-workshop")["projects"](atm_seeds=atm_seeds)
     return {role: record[role] for role in ("client", "server")} | {
         "native": {key: pin["sha256"] for key, pin in native.items()}
     }
@@ -162,9 +162,9 @@ def verify(rows, artifacts):
     return pins
 
 
-def collect(profile, *, legacy_core=False):
+def collect(profile, *, legacy_core=False, atm_seeds=False):
     workshop = profile / "Workshop"
-    expected = runtime(legacy_core=legacy_core)
+    expected = runtime(legacy_core=legacy_core, atm_seeds=atm_seeds)
     observed = tool("complete-workshop")["inventory"](workshop, workshop, client=profile)
     if any(observed[role] != expected[role] for role in ("client", "server")):
         raise ValueError("Expected reviewed Workshop client and server archives")
@@ -174,7 +174,7 @@ def collect(profile, *, legacy_core=False):
             data = tomllib.loads(archive.read("horizon-mod.toml").decode())
         packages[data["id"]] = rule_fields(data)
     check = tool("check-trial")
-    for key, pin in tool("install-workshop")["projects"]().items():
+    for key, pin in tool("install-workshop")["projects"](atm_seeds=atm_seeds).items():
         folder = workshop / "native-source" / key
         if check["source_hash"](folder) != expected["native"][key]:
             raise ValueError(f"Changed Workshop project {key}")
@@ -195,20 +195,36 @@ def legacy_core_rows(rows):
             "packages": rows["packages"] | {key: rule_fields(original)}}
 
 
+def seed_rows(rows):
+    """The native hash changes, but all dependencies and versions must still match."""
+    stock = runtime()
+    verify(rows, stock)
+    variant = runtime(atm_seeds=True)
+    rules = tool("workshop-seeds")
+    key = rules["MOD"]
+    if (stock["native"][key] != rules["STOCK"]
+            or variant != stock | {"native": stock["native"] | {key: rules["CANDIDATE"]}}):
+        raise ValueError("Unexpected Workshop seed trial inputs")
+    return rows | {"runtime_sha256": fingerprint(variant)}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", type=Path, help="Stopped Workshop profile with its Workshop folder")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--write", action="store_true", help="Regenerate the tracked metadata after verification")
     mode.add_argument("--legacy-core", action="store_true", help="Compare with the reviewed legacy Infinity Core archive")
+    mode.add_argument("--atm-seeds", action="store_true", help="Check the one-seed build against the standard lock")
     options = parser.parse_args()
-    actual = collect(options.profile, legacy_core=options.legacy_core)
+    actual = collect(options.profile, legacy_core=options.legacy_core, atm_seeds=options.atm_seeds)
     if options.write:
         LOCK.write_bytes((json.dumps(actual, indent=2) + "\n").encode())
     else:
         expected = json.loads(LOCK.read_bytes())
         if options.legacy_core:
             expected = legacy_core_rows(expected)
+        elif options.atm_seeds:
+            expected = seed_rows(expected)
         if actual != expected:
             parser.error("Installed Workshop manifest metadata differs from the update lock")
     print(f"Verified {len(actual['packages'])} Workshop manifests.")

@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import os
+import runpy
 import json
 from pathlib import Path
 
@@ -61,6 +62,20 @@ def verify(folder, side, target, expected):
     print(f"{side}: {len(built)} mods, {len(receipt['libraries'])} verified libraries")
 
 
+def seed_pins(pins, receipt, rules):
+    """Only the reviewed one-line seed variant may replace the baseline."""
+    mod = rules["MOD"]
+    original = pins[mod]
+    if (original["version"], original["source_sha256"]) != (rules["VERSION"], rules["STOCK"]):
+        raise ValueError("Review the seed setting for the new Mystical Agriculture version")
+    source = receipt["native_sources"][mod]
+    if source == rules["STOCK"]:
+        return pins
+    if source != rules["CANDIDATE"]:
+        raise ValueError("Unrecognized Mystical Agriculture source hash")
+    return pins | {mod: original | {"source_sha256": source}}
+
+
 def client_layers(source, pins):
     """Select the exact four revised source hashes only with the paired resource pack."""
     client = Path(os.path.abspath(source)).parent / "client"
@@ -88,6 +103,12 @@ def client_layers(source, pins):
             raise ValueError("Unexpected Workshop viewer combination")
         revised["jei_hzn"] = pins["jei_hzn"] | {
             "version": viewer["version"], "source_sha256": viewer["source"]}
+    receipt = client.parent / "combined.json"
+    if "mysticalagriculture" in revised and receipt.is_file():
+        if receipt.is_symlink():
+            raise ValueError("Unexpected Workshop receipt link")
+        rules = runpy.run_path(str(Path(__file__).with_name("workshop-seeds.py")))
+        revised = seed_pins(revised, read(receipt), rules)
     return revised
 
 

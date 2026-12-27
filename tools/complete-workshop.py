@@ -19,6 +19,7 @@ SIDES = ("server", "client")
 RECEIPT = "workshop-outlands.json"
 ORE = tool("align-ores")
 OUTLANDS = tool("check-outlands")
+SEEDS = tool("workshop-seeds")
 COMPACT = runpy.run_path(str(ROOT / "integrations/recipes/compact.py"))
 COMPACT_ID = "compact_blocks"
 COMPACT_FILES = tool("compression-versions")["reviewed_compact_files"]()
@@ -540,6 +541,13 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
             if pins[side]["ae2_horizon"] != ae2["original"]:
                 raise ValueError("Unexpected base AE2 archive")
             pins[side]["ae2_horizon"] = expected
+    key = SEEDS["MOD"]
+    if pins["native"].get(key) != SEEDS["STOCK"]:
+        raise ValueError("Unexpected base Workshop Mystical Agriculture pin")
+    if record["native"].get(key) == SEEDS["CANDIDATE"]:
+        if previous_ae2 or prior_archive or record["native"].get("jei_hzn") != terminal["jei"]["source"]:
+            raise ValueError("ATM seeds require the current Workshop build")
+        pins["native"][key] = SEEDS["CANDIDATE"]
     for group in ("client", "server", "resources", "native", "world"):
         if record[group] != pins[group]:
             changed = sorted(k for k in record[group].keys() | pins[group].keys()
