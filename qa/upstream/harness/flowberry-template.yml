@@ -1,0 +1,65 @@
+# Deliberately non-active until reviewed and installed on the trusted default branch.
+name: Infinity upstream candidate preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/upstream-preflight]
+permissions:
+  contents: read
+jobs:
+  hosted_source_preflight:
+    if: github.repository == 'allenplay7/horizon-infinity' && github.ref == 'refs/heads/qa/upstream-preflight'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Apply exact-base patches in disposable checkouts
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$(mktemp -d "${RUNNER_TEMP}/infinity-qa.XXXXXXXX")"
+          trap 'rm -rf -- "$root"' EXIT
+          export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_NOSYSTEM=1
+          export GIT_CONFIG_GLOBAL="$root/empty.gitconfig"
+          touch "$GIT_CONFIG_GLOBAL"
+          python3 -I qa/upstream/harness/preflight.py --root "$root" --manifest qa/upstream/harness/candidates.json
+  source_preflight:
+    if: github.repository == 'allenplay7/horizon-infinity' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, windows, flowberry-windows]
+    timeout-minutes: 25
+    steps:
+      - name: Checkout trusted harness
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Source identity and patch preflight
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP ('infinity-upstream-' + [Guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $root | Out-Null
+          try {
+            $env:CARGO_HOME = Join-Path $root 'cargo'
+            $env:RUSTUP_HOME = Join-Path $root 'rustup'
+            $env:HOME = Join-Path $root 'home'
+            $env:USERPROFILE = $env:HOME
+            $env:APPDATA = Join-Path $root 'appdata'
+            $env:LOCALAPPDATA = Join-Path $root 'localappdata'
+            $env:XDG_CONFIG_HOME = Join-Path $root 'config'
+            $env:XDG_DATA_HOME = Join-Path $root 'data'
+            $env:XDG_CACHE_HOME = Join-Path $root 'cache'
+            $env:GIT_CONFIG_NOSYSTEM = '1'
+            $env:GIT_CONFIG_GLOBAL = Join-Path $root 'empty.gitconfig'
+            $env:GIT_TERMINAL_PROMPT = '0'
+            New-Item -ItemType Directory -Path $env:HOME | Out-Null
+            New-Item -ItemType File -Path $env:GIT_CONFIG_GLOBAL | Out-Null
+            # No foreign checkout is executed by this workflow.
+            python -I qa/upstream/harness/preflight.py --root $root --manifest qa/upstream/harness/candidates.json
+            if ($LASTEXITCODE -ne 0) { throw 'Source patch preflight failed' }
+          } finally {
+            Remove-Item -LiteralPath $root -Recurse -Force
+          }
