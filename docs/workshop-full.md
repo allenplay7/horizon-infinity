@@ -62,7 +62,11 @@ Check that the verifier reports **verified output rollback**. If it says **stand
 
 **Dedicated test with both options enabled.** A guest saw 63 books in a full barrel with one book of space. That count held across a host restart. Freeing another slot brought it to 66 once. A pair of barrels with one space each both held until a third space opened. A Diamond crop produced nothing while blocked for 160 ticks. With room for two drops it yielded one seed and one essence. [Recorded results](../tests/workshop-quarry.json)
 
-The game tests covered a normal clearing quarry, a bookshelf and a ripe Diamond crop. Silk Touch, Fortune, chunk boundaries and rejected block changes still need separate checks. The dedicated test used a private local server. The other seed setting has installer tests only for this fix.
+A guest switched the clearing card to **Silk Touch** and then **Fortune**. Both modes waited without spending FE against full barrels. Freeing one space let Silk Touch collect one stone for 4,500 FE and Fortune turn one gravel into one flint for 1,800 FE.
+
+With a hopper draining the lower barrel, Fortune waited until all three books from a shelf would fit. The total across both barrels, hopper and receiving chest went from 127 to 130. A second blocked shelf survived a chunk unload. It cleared once for another three books. The stopped save held 133 books. Each shelf cost 3,000 FE.
+
+The dedicated tests used a private local server. The Builder and target shared a chunk. Separate chunk boundaries, rejected block changes and the standard seed setting still need gameplay checks.
 
 ## What it combines
 

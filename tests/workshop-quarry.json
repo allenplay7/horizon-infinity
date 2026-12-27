@@ -23,6 +23,21 @@
     "bookshelf": {"before": 63, "after_15_ticks": 63, "reopened": 63, "completed": 66, "spent": 1500},
     "two_short": {"before": [63, 63], "after_12_ticks": [63, 63], "spent": 0},
     "two_fit": {"before": [63, 62], "completed": [64, 64], "spent": 1500},
+    "card_trials": {
+      "method": "A Survival guest removed, changed and reinstalled the card. The operator supplied targets, filled storage and reset the scan and FE for each target. Full storage for 12 ticks, then one free space for 5 ticks.",
+      "silk": {"target": "stone", "drop": "stone", "spent": 4500},
+      "fortune": {"target": "gravel", "drop": "flint", "spent": 1800}
+    },
+    "hopper": {
+      "method": "Fortune clearing card on two successive bookshelves. The hopper under the lower barrel fed a chest. Both targets used the same chunk as the Builder. The second shelf waited across a confirmed chunk unload.",
+      "order": ["top", "bottom", "hopper", "receiver"],
+      "locked": [63, 64, 0, 0],
+      "pull1": [63, 63, 1, 0],
+      "pull2": [64, 64, 1, 1],
+      "retry2": [64, 62, 1, 3],
+      "retry3": [64, 64, 1, 4],
+      "spent_per_shelf": 3000
+    },
     "crop": {"after_160_ticks": {"diamond_essence": 0, "diamond_seeds": 0, "spent": 0}, "completed": {"diamond_essence": 1, "diamond_seeds": 1, "spent": 600}}
   }
 }

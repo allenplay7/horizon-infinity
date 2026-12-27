@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Checked the Workshop quarry repair](docs/workshop-full.md#prevent-duplicate-quarry-drops) with Silk Touch, Fortune, a draining hopper and a chunk unload. Both shelves paid out once.
+
 - [Automate the Infinity Core with AE2](docs/outlands-core.md#automate-the-core-with-ae2). An assisted solo run completed all 15 goals and retained the Core after restart. The crafting test helper can now combine split inventory stacks.
 
 - [Prevent duplicate quarry drops](docs/workshop-full.md#prevent-duplicate-quarry-drops) with `--safe-quarry` on new or existing Workshop installations. A dedicated host tested limited storage and restart.

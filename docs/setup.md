@@ -21,6 +21,8 @@ The installer checks 62 registry packages, three client extras, the registration
 
 ## Install Workshop with Outlands
 
+**Before running a quarry**, use [`--safe-quarry`](workshop-full.md#prevent-duplicate-quarry-drops) to prevent repeated drops when storage fills up. For [ATM10 seed drops](workshop-field.md#match-atm10-seed-drops), include `--atm-seeds` on a new installation. Use matching options on every computer.
+
 **Existing Workshop players** can [repair the installed profile](workshop-terminal.md#update-workshop) without creating a new world. This updates [silver recipes](workshop-silver.md), ME terminals and JEI. It includes the [DimStorage fix](workshop-dimensional.md) and [low durability warnings](outlands-hud.md#tool-wear-and-repair).
 
 After steps 1 and 2 above, choose this command for [Workshop, Harvest, Automation and Outlands together](workshop-full.md). You only need one install. Keep the project and game on the same drive. **Native mods run with your Windows account permissions.** The launcher remembers this permission.

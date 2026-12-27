@@ -136,3 +136,74 @@ class WorkshopQuarry(unittest.TestCase):
         for y, total in (("221", 66), ("219", 64)):
             self.assertEqual(sum(item["count"] for item in disk["blocks"][y]["Items"]
                                  if item["id"] == "minecraft:book"), total)
+
+
+def card_trial(name):
+    return read(Path(EVIDENCE) / "workshop-core-pair" / ("silk-" + name + ".json"))
+
+
+HOPPER = RUN["repair"]["hopper"]
+
+
+class HopperReport(unittest.TestCase):
+    def test_only_complete_shelves_add_three_books(self):
+        totals = [sum(HOPPER[k]) for k in ("locked", "pull1", "pull2", "retry2", "retry3")]
+        self.assertEqual(totals, [127, 127, 130, 130, 133])
+        for key in ("pull1", "retry2"):
+            self.assertEqual(128 - sum(HOPPER[key][:2]), 2)
+        self.assertEqual(HOPPER["spent_per_shelf"], 2 * RUN["repair"]["bookshelf"]["spent"])
+
+
+@unittest.skipUnless(EVIDENCE, "requires private Workshop card and hopper trials")
+class WorkshopCards(unittest.TestCase):
+    def check_scan(self, data, spent):
+        self.assertIn(f"energy {10000 - spent}/", data["buffer"])
+        self.assertIn(f"spent {spent} FE", data["buffer"])
+        self.assertIn("1 quarried" if spent else "no room for the drops", data["status"])
+        self.assertEqual(data["target"], "Test failed" if spent else "Test passed")
+        self.assertEqual(data["air"], "Test passed" if spent else "Test failed")
+
+    def test_silk_and_fortune(self):
+        for mode in ("silk", "fortune"):
+            result = RUN["repair"]["card_trials"][mode]
+            before = card_trial(mode + "-full")
+            after = card_trial(mode + "-free")
+            self.check_scan(before, 0)
+            self.check_scan(after, result["spent"])
+            for data in (before, after):
+                self.assertIn("quarry_clear_" + mode, data["raw"])
+                self.assertEqual(items(data, "minecraft:" + result["drop"], "top"), 64)
+                for field in ("top", "bottom"):
+                    self.assertEqual(data[field].count("Slot:"), 27)
+            # Freeing one stack space must yield the same full inventories again.
+            for field in ("top", "bottom"):
+                self.assertEqual(before[field], after[field])
+
+    def test_hopper_and_chunk_unload(self):
+        self.assertEqual(card_trial("unloaded")["loaded"], "Test failed")
+        for label, stage, complete in (
+            ("locked", "locked", False), ("pull1", "pull1", False),
+            ("pull2", "pull2", True), ("settle", "pull2", True),
+            ("relocked", "pull2", True), ("guest", "pull2", True),
+            ("unload-before", "pull2", False), ("unload-after", "pull2", False),
+            ("retry2", "retry2", False), ("retry3", "retry3", True), ("end", "retry3", True)
+        ):
+            data = card_trial(label)
+            self.assertIn("quarry_clear_fortune", data["raw"])
+            self.check_scan(data, HOPPER["spent_per_shelf"] if complete else 0)
+            self.assertEqual([items(data, field=field) for field in HOPPER["order"]], HOPPER[stage], label)
+
+    def test_guest_menus_and_saved_stock(self):
+        disk = card_trial("disk")
+        self.assertEqual(disk["target"]["block"], "minecraft:air")
+        self.assertEqual(disk["lock"]["block"], "minecraft:redstone_block")
+        self.assertEqual(disk["builder"]["entity"]["energy"], 7000)
+        self.assertEqual(card_trial("guest-start")["inventory"], card_trial("guest-end")["inventory"])
+        for i, field in enumerate(HOPPER["order"]):
+            slots = card_trial("view-" + field)["slots"]
+            self.assertEqual(sum(s["count"] for s in slots if s["slot"] >= 300
+                                 and s.get("item") == "minecraft:book"), HOPPER["pull2"][i])
+            self.assertEqual(sum(s["count"] for s in disk[field]["entity"]["Items"]
+                                 if s["id"] == "minecraft:book"), HOPPER["retry3"][i])
+        self.assertEqual(sum(s["count"] for s in card_trial("view-again")["slots"]
+                             if s["slot"] >= 300 and s.get("item") == "minecraft:book"), 4)
