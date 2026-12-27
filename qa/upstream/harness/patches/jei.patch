@@ -1,0 +1,294 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 3fe40a2..01eced3 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -134,6 +134,7 @@ name = "jei-horizon"
+ version = "0.5.1"
+ dependencies = [
+  "horizon-mod-api",
++ "log",
+ ]
+ 
+ [[package]]
+diff --git a/Cargo.toml b/Cargo.toml
+index 72679b2..cd8a2f4 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -10,6 +10,7 @@ publish = false
+ path = "src/lib.rs"
+ 
+ [dependencies]
++log = "0.4"
+ # The pinned SDK's API crate, fetched into .horizon/sdk/ by any `cargo horizon-mod` command.
+ horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+ 
+diff --git a/src/index.rs b/src/index.rs
+index 4633f63..9de5f66 100644
+--- a/src/index.rs
++++ b/src/index.rs
+@@ -334,6 +334,8 @@ impl Clock<'_> {
+ /// The lazy parts of [`RecipeIndex`]: what has been read and built so far.
+ #[derive(Default)]
+ pub struct Lazy {
++    #[cfg(target_arch = "wasm32")]
++    pending_crafting: Option<crate::pages::Pending<Recipe>>,
+     /// Per recipe type, the game's list (one host call each, kept).
+     raw: Vec<Option<std::sync::Arc<[Recipe]>>>,
+     /// Per recipe type, the text of each special rule (its ingredients and template), to tell
+@@ -386,7 +388,15 @@ impl RecipeIndex {
+     pub fn prefetch(&mut self, host: &dyn ClientHost) -> bool {
+         match (0..RECIPE_STAGES.len()).find(|&s| self.lazy.raw[s].is_none()) {
+             Some(s) => {
+-                self.lazy.raw[s] = Some(host.recipes_of_type(RECIPE_STAGES[s]));
++                #[cfg(target_arch = "wasm32")]
++                {
++                    let deadline = host.millis().saturating_add(4);
++                    let _ = self.raw(&mut Clock { host, deadline, worked: false }, s);
++                }
++                #[cfg(not(target_arch = "wasm32"))]
++                {
++                    self.lazy.raw[s] = Some(host.recipes_of_type(RECIPE_STAGES[s]));
++                }
+                 false
+             }
+             None => true,
+@@ -400,6 +410,36 @@ impl RecipeIndex {
+         if !clk.more() {
+             return None;
+         }
++        #[cfg(target_arch = "wasm32")]
++        if stage == 0 {
++            clk.did();
++            let result = if let Some(pending) = self.lazy.pending_crafting.as_mut() {
++                let deadline = clk.deadline.min(clk.host.millis().saturating_add(4));
++                pending.advance(|| clk.host.millis() >= deadline)
++            } else {
++                match crate::pages::start(clk.host, RECIPE_STAGES[stage]) {
++                    Ok(pending) => {
++                        self.lazy.pending_crafting = Some(pending);
++                        return None;
++                    }
++                    Err(error) => Err(error),
++                }
++            };
++            let list = match result {
++                Ok(None) => return None,
++                Ok(Some(list)) => list,
++                Err(error) => {
++                    // Do not trap, retry a malformed snapshot forever, or publish
++                    // a partial index. Other categories remain usable; the next
++                    // recipe sync resets the index and allows a fresh attempt.
++                    log::error!("JEI crafting snapshot invalid: {error:?}; waiting for recipe sync");
++                    std::sync::Arc::from([])
++                }
++            };
++            self.lazy.pending_crafting = None;
++            self.lazy.raw[stage] = Some(list.clone());
++            return Some(list);
++        }
+         let l = clk.host.recipes_of_type(RECIPE_STAGES[stage]);
+         clk.did();
+         self.lazy.raw[stage] = Some(l.clone());
+diff --git a/src/lib.rs b/src/lib.rs
+index 445e8cb..d6d8fdb 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -28,6 +28,8 @@ mod config;
+ mod keys;
+ mod drag;
+ mod index;
++#[cfg(any(target_arch = "wasm32", test))]
++mod pages;
+ mod layout;
+ mod recipe_gui;
+ mod recipes;
+@@ -857,8 +859,9 @@ impl State {
+     /// world loads) the game's recipe lists one type per tick, then the tag names the recipes
+     /// use, so the first lookups have little to read. Each step is one host call or a slice.
+     fn tick_work(&mut self, host: &dyn ClientHost) {
++        let busy = cfg!(target_arch = "wasm32") && !self.recipe_work.is_empty();
+         self.pump(host, TICK_BUDGET_MS);
+-        if !self.recipe_work.is_empty() {
++        if busy || !self.recipe_work.is_empty() {
+             return;
+         }
+         if self.recipes.is_none() {
+@@ -3750,7 +3753,15 @@ impl Hooks for Mod {
+ 
+     fn client_player_logging_out(&self, _host: &mut dyn ClientHost, _event: &mut ClientPlayerLoggingOutEvent) {
+         // Each world or server is asked again: permission is per server.
+-        with_state(|s| s.cheat = Cheat::Off);
++        // Drop unfinished recipe snapshots before another world's data can be read.
++        with_state(|s| {
++            s.cheat = Cheat::Off;
++            s.recipes = None;
++            s.recipe_work.clear();
++            s.pending = None;
++            s.tags_filled = false;
++            s.close_view();
++        });
+     }
+ 
+     fn item_tooltip(&self, host: &dyn ClientHost, event: &mut ItemTooltipEvent<'_>) {
+diff --git a/src/pages.rs b/src/pages.rs
+new file mode 100644
+index 0000000..bd4db50
+--- /dev/null
++++ b/src/pages.rs
+@@ -0,0 +1,156 @@
++//! Incremental decoding for the crafting category on the pinned ee172b7 SDK.
++//! The initial import/serialization still happens synchronously (not a paged host API).
++use mod_api::wire::{Reader, Wire, WireError};
++use std::sync::Arc;
++
++#[cfg(target_arch = "wasm32")]
++use mod_api::{ClientHost, Recipe, wire::{guest, Writer}};
++
++#[cfg(target_arch = "wasm32")]
++struct Encoded(Vec<u8>);
++#[cfg(target_arch = "wasm32")]
++impl Wire for Encoded {
++    const MIN: usize = 4;
++    const LAYOUT_SEED: u64 = <Arc<[Recipe]> as Wire>::LAYOUT_SEED;
++    fn put(&self, out: &mut Writer) {
++        out.put_bytes(&self.0);
++    }
++    fn take(r: &mut Reader<'_>) -> Result<Self, WireError> {
++        Ok(Self(r.take_bytes(r.rest().len())?.to_vec()))
++    }
++}
++
++const MAX_BATCH: usize = 256;
++const CHECK_INTERVAL: usize = 8;
++
++pub struct Pending<T> {
++    buf: Vec<u8>,
++    offset: usize,
++    count: usize,
++    list: Vec<T>,
++}
++
++impl<T: Wire> Pending<T> {
++    pub fn from_bytes(buf: Vec<u8>) -> Result<Self, WireError> {
++        let mut r = Reader::new(&buf);
++        let count = r.take_len(T::MIN)?;
++        let offset = buf.len() - r.rest().len();
++        Ok(Self { buf, offset, count, list: Vec::new() })
++    }
++
++    // A partial result is never exposed. The owner discards the pending snapshot
++    // after an error or completion instead of retrying against damaged data.
++    pub fn advance(&mut self, mut time_up: impl FnMut() -> bool) -> Result<Option<Arc<[T]>>, WireError> {
++        let mut r = Reader::new(self.buf.get(self.offset..).ok_or(WireError::Eof)?);
++        let mut next = Vec::new();
++        let remain = self.count.checked_sub(self.list.len()).ok_or(WireError::Length)?;
++        for n in 0..remain.min(MAX_BATCH) {
++            // Always make progress on one item even if a tick's deadline was reached.
++            if n > 0 && n % CHECK_INTERVAL == 0 && time_up() {
++                break;
++            }
++            next.push(r.take::<T>()?);
++        }
++        let done = self.list.len() + next.len() == self.count;
++        if done && !r.rest().is_empty() {
++            return Err(WireError::Trailing);
++        }
++        self.offset = self.buf.len() - r.rest().len();
++        self.list.extend(next);
++        if !done {
++            return Ok(None);
++        }
++        Ok(Some(std::mem::take(&mut self.list).into()))
++    }
++}
++
++#[cfg(target_arch = "wasm32")]
++pub fn start(host: &dyn ClientHost, kind: &str) -> Result<Pending<Recipe>, WireError> {
++    // Same named, signature-checked SDK import as ClientHost::recipes_of_type.
++    // Revisit the signature and wire contract when updating the pinned SDK.
++    #[link(wasm_import_module = "horizon")]
++    unsafe extern "C" {
++        #[link_name = "Host::recipes_of_type#06a126ed8dfbaa69"]
++        fn read_kind(input: *const u8, len: u32, out: *mut u8, cap: u32) -> u32;
++    }
++    let begin = host.millis();
++    let mut args = guest::begin();
++    args.put(kind);
++    // SAFETY: SDK host_via supplies the argument/reply buffers and handles
++    // oversized replies for this synchronous call. No pointers are retained.
++    let reply = guest::host_via(|p, len, q, cap| unsafe { read_kind(p, len, q, cap) }, args);
++    let copied = host.millis();
++    let Encoded(buf) = reply.take()?;
++    let bytes = buf.len();
++    let pending = Pending::from_bytes(buf)?;
++    log::info!("JEI crafting read: {} recipes, {} bytes, host {} ms, snapshot {} ms", pending.count, bytes,
++        copied.saturating_sub(begin), host.millis().saturating_sub(copied));
++    Ok(pending)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use mod_api::wire::Writer;
++
++    fn encoded<T: Wire>(items: &[T]) -> Vec<u8> {
++        let mut w = Writer::new();
++        w.put(items);
++        w.into_bytes()
++    }
++
++    #[test]
++    fn incremental_matches_full_typed_decode() {
++        for n in [0usize, 1, 255, 256, 257, 5_586] {
++            let expected: Vec<String> = (0..n).map(|i| format!("item:{i}/{{tag:[1,2,3]}}")).collect();
++            let data = encoded(&expected);
++            let whole = Reader::decode::<Arc<[String]>>(&data).unwrap();
++            let mut pending = Pending::<String>::from_bytes(data).unwrap();
++            let mut batches = 0;
++            loop {
++                batches += 1;
++                if let Some(actual) = pending.advance(|| false).unwrap() {
++                    assert_eq!(actual, whole);
++                    break;
++                }
++                assert!(batches < 100);
++            }
++            assert_eq!(batches, n.div_ceil(MAX_BATCH).max(1));
++        }
++    }
++
++    #[test]
++    fn deadline_still_produces_bounded_progress() {
++        let mut pending = Pending::<u32>::from_bytes(encoded(&(0..20).collect::<Vec<_>>())).unwrap();
++        assert!(pending.advance(|| true).unwrap().is_none());
++        assert_eq!(pending.list.len(), CHECK_INTERVAL);
++        assert!(pending.advance(|| true).unwrap().is_none());
++        assert_eq!(pending.list.len(), 2 * CHECK_INTERVAL);
++        assert_eq!(&*pending.advance(|| true).unwrap().unwrap(), &(0..20).collect::<Vec<_>>()[..]);
++    }
++
++    #[test]
++    fn rejects_invalid_length_truncated_value_and_trailing_without_publishing() {
++        assert!(Pending::<u32>::from_bytes(vec![1, 0, 0]).is_err());
++        assert!(Pending::<u32>::from_bytes(vec![2, 0, 0, 0, 1, 0, 0, 0]).is_err());
++        let mut truncated = encoded(&["first".to_owned(), "second".to_owned()]);
++        truncated.pop();
++        let mut pending = Pending::<String>::from_bytes(truncated).unwrap();
++        assert!(pending.advance(|| false).is_err());
++        assert!(pending.list.is_empty());
++        let mut trailing = encoded(&[123u32]);
++        trailing.push(0);
++        let mut pending = Pending::<u32>::from_bytes(trailing).unwrap();
++        assert!(matches!(pending.advance(|| false), Err(WireError::Trailing)));
++        assert!(pending.list.is_empty());
++    }
++
++    #[test]
++    fn replacement_snapshot_never_combines_old_rows() {
++        let mut old = Pending::<u32>::from_bytes(encoded(&(0..500).collect::<Vec<_>>())).unwrap();
++        assert!(old.advance(|| false).unwrap().is_none());
++        drop(old);
++        let mut fresh = Pending::<u32>::from_bytes(encoded(&[999u32])).unwrap();
++        assert_eq!(&*fresh.advance(|| false).unwrap().unwrap(), &[999]);
++    }
++}
