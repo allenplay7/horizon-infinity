@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import ExitStack, contextmanager
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -83,7 +84,8 @@ def validate(homes, native):
             CHECK["has_small_structures"](home, server, "InfinityOutlandsPlus"),
             (home / "horizon-mods" / CHECK["COMPACT_FILE"]).is_file(),
             (home / "horizon-mods" / CHECK["EXPEDITION_FILE"]).is_file(),
-            all((home / "horizon-mods" / pin["file"]).is_file() for pin in core.values()),
+            tuple(hashlib.sha256(path.read_bytes()).digest() if path.is_file() else None
+                  for path in (home / "horizon-mods" / pin["file"] for pin in core.values())),
         ))
     if len(layouts) != 1:
         raise ValueError("Client and server must use the same world packs and shared add-ons")

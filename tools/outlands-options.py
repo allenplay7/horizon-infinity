@@ -13,6 +13,7 @@ EXPEDITION_FILE = "infinity_expedition-0.1.0.hmod"
 EXPEDITION_SHA256 = "00697f6bada3bd4e5893d43c210e5ccddb362a462fd69c1ff1b1ef6495fd9b8e"
 CORE_DIRECTORIES = {"infinity_core": "dist", "infinity_expedition_core": "progression/build"}
 TOOL_WEAR = "durabilityviewer"
+HARVEST = runpy.run_path(str(Path(__file__).with_name("ae2-harvest.py")))
 
 
 def full_outlands(args):
@@ -37,6 +38,10 @@ def read_outlands_quests(root):
         payload = (root / CORE_DIRECTORIES[key] / pin["file"]).read_bytes()
         if hashlib.sha256(payload).hexdigest() != pin["sha256"]:
             raise ValueError(f"{key} archive differs from its reviewed pin")
+        if key == HARVEST["KEY"]:
+            if pin["file"] != HARVEST["FILE"] or pin["sha256"] != HARVEST["ORIGINAL"]:
+                raise ValueError("Review the Infinity Core pickaxe repair for this release")
+            payload = HARVEST["payload"](payload)
         packages.append((key, pin["file"], payload))
     return packages
 

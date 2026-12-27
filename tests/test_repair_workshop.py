@@ -13,6 +13,9 @@ from unittest.mock import Mock, patch
 ROOT = Path(__file__).resolve().parents[1]
 REPAIR = runpy.run_path(str(ROOT / "tools/repair-workshop.py"))["repair"]
 GLOBALS = REPAIR.__globals__
+CORE = GLOBALS["CORE"]
+CORE_STOCK = (ROOT / "dist" / CORE["FILE"]).read_bytes()
+CORE_PATCHED = CORE["payload"](CORE_STOCK)
 OLD = "native-0342a42-012345abcdef"
 NEW = "native-0342a42-abcdef012345"
 
@@ -77,6 +80,9 @@ class TestWorkshopRepair(unittest.TestCase):
         for path in self.archives:
             path.parent.mkdir(parents=True)
             path.write_bytes(b"old WASM")
+        self.core_files = GLOBALS["PAIR"]["core_paths"](self.workshop, self.home, CORE)
+        for path in self.core_files:
+            path.write_bytes(CORE_STOCK)
         self.combined = self.workshop / "combined.json"
         self.receipt = self.workshop / GLOBALS["PAIR"]["RECEIPT"]
         self.layers = self.home / "resourcepacks" / GLOBALS["LAYERS"]
@@ -143,8 +149,8 @@ class TestWorkshopRepair(unittest.TestCase):
         self.receipt.write_text(json.dumps({
             "native": old_hashes, "world": {"pack": "hash", self.silver_name: self.silver_digest},
             "resources": {self.layers.name: self.cinnamon_digest},
-            "client": {"ae2_horizon": "old WASM", "durabilityviewer": self.wear_digest},
-            "server": {"ae2_horizon": "old WASM"},
+            "client": {"ae2_horizon": "old WASM", "durabilityviewer": self.wear_digest, CORE["KEY"]: CORE["ORIGINAL"]},
+            "server": {"ae2_horizon": "old WASM", CORE["KEY"]: CORE["ORIGINAL"]},
         }))
         self.config = self.workshop / "server/server.toml"
         old_engine = json.dumps((self.versions / OLD / "horizon-client.exe").as_posix())
@@ -153,7 +159,7 @@ class TestWorkshopRepair(unittest.TestCase):
         self.save.parent.mkdir(parents=True, exist_ok=True)
         self.save.write_bytes(b"existing world")
         self.files = (self.support, self.combined, self.receipt, self.config, self.save, self.entry,
-                      self.layers, self.wear, *self.jei_files, *self.archives, *self.silver)
+                      self.layers, self.wear, *self.jei_files, *self.archives, *self.silver, *self.core_files)
         self.baseline = tuple(path.read_bytes() for path in self.files)
         self.launcher = Launcher(self.home)
 
@@ -217,9 +223,11 @@ class TestWorkshopRepair(unittest.TestCase):
                          {"native": combined["native_sources"],
                           "world": {"pack": "hash", self.silver_name: self.silver_digest},
                           "resources": {self.layers.name: self.cinnamon_digest},
-                          "client": {"ae2_horizon": "new WASM", "durabilityviewer": self.wear_digest},
-                          "server": {"ae2_horizon": "new WASM"}})
+                          "client": {"ae2_horizon": "new WASM", "durabilityviewer": self.wear_digest,
+                                     CORE["KEY"]: CORE["SHA256"]},
+                          "server": {"ae2_horizon": "new WASM", CORE["KEY"]: CORE["SHA256"]}})
         self.assertEqual([path.read_bytes() for path in self.archives], [b"new WASM", b"new WASM"])
+        self.assertEqual([path.read_bytes() for path in self.core_files], [CORE_PATCHED] * 2)
         self.assertEqual(tomllib.loads(self.config.read_text())["engine"],
                          {"path": (self.engine / "horizon-client.exe").as_posix(), "resources": "verified"})
         self.assertIn(b"\r\nresources", self.config.read_bytes())
@@ -357,10 +365,10 @@ class TestWorkshopRepair(unittest.TestCase):
         self.stock_ae2.assert_called_once()
         for path, previous_content in zip(self.files, before, strict=True):
             if path == self.receipt:
-                self.assertEqual(json.loads(path.read_bytes()), json.loads(previous_content) | {
-                    "client": {"ae2_horizon": "newer WASM", "durabilityviewer": self.wear_digest},
-                    "server": {"ae2_horizon": "newer WASM"},
-                })
+                expected = json.loads(previous_content)
+                for side in ("client", "server"):
+                    expected[side]["ae2_horizon"] = "newer WASM"
+                self.assertEqual(json.loads(path.read_bytes()), expected)
             elif path in self.archives:
                 self.assertEqual(path.read_bytes(), b"newer WASM")
             else:
@@ -396,6 +404,53 @@ class TestWorkshopRepair(unittest.TestCase):
         self.assertEqual(tuple(path.read_bytes() for path in self.files), before)
         self.stock_ae2.assert_not_called()
         self.patch_ae2.assert_not_called()
+
+    def test_core_only_repair_replaces_links_without_build_or_unrelated_changes(self):
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        cache = self.versions.parent / CORE["FILE"]
+        cache.write_bytes(CORE_STOCK)
+        old_record = json.loads(self.receipt.read_bytes())
+        for side, path in zip(("client", "server"), self.core_files, strict=True):
+            path.unlink()
+            path.hardlink_to(cache)
+            old_record[side][CORE["KEY"]] = CORE["ORIGINAL"]
+        self.receipt.write_text(json.dumps(old_record))
+        before = {path: path.read_bytes() for path in self.files}
+        self.reuse.reset_mock()
+        self.patch_ae2.reset_mock()
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.reuse.assert_not_called()
+        self.patch_ae2.assert_not_called()
+        self.assertEqual(self.launcher.builds, 1)
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertEqual(cache.read_bytes(), CORE_STOCK)
+        for side, path in zip(("client", "server"), self.core_files, strict=True):
+            self.assertEqual(path.read_bytes(), CORE_PATCHED)
+            old_record[side][CORE["KEY"]] = CORE["SHA256"]
+        self.assertEqual(json.loads(self.receipt.read_bytes()), old_record)
+        for path in before.keys() - {*self.core_files, self.receipt}:
+            self.assertEqual(path.read_bytes(), before[path], path.name)
+        self.assertFalse(REPAIR(self.launcher, self.versions)[1])
+
+    def test_core_repair_refuses_mixed_or_unexpected_bytes_and_receipts(self):
+        for client, server, error in (
+            (CORE_STOCK, CORE_PATCHED, "Infinity Core archives differ"),
+            (CORE_PATCHED, CORE_PATCHED, "Infinity Core archive differs from the Workshop receipt"),
+        ):
+            for path, data in zip(self.core_files, (client, server), strict=True):
+                path.write_bytes(data)
+            before = tuple(path.read_bytes() for path in self.files)
+            with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                REPAIR(self.launcher, self.versions)
+            self.assertEqual(tuple(path.read_bytes() for path in self.files), before)
+        receipt = json.loads(self.receipt.read_bytes())
+        receipt["server"][CORE["KEY"]] = CORE["SHA256"]
+        self.receipt.write_text(json.dumps(receipt))
+        self.check.reset_mock()
+        with self.assertRaisesRegex(ValueError, "matching reviewed Infinity Core pins"):
+            REPAIR(self.launcher, self.versions)
+        self.check.assert_not_called()
+        self.assertEqual(self.launcher.builds, 0)
 
     def set_crystalite_pack(self):
         self.layers.write_bytes(b"crystalite layers")

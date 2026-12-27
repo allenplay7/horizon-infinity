@@ -16,6 +16,7 @@ TOOL = runpy.run_path(str(ROOT / "tools/complete-workshop.py"))
 SCOPE = TOOL["complete"].__globals__
 WORLD = TOOL["WORLD"]
 RECEIPT = TOOL["RECEIPT"]
+CORE = TOOL["CORE"]
 
 
 def hmod(path, key):
@@ -116,6 +117,11 @@ class CompleteWorkshopTests(unittest.TestCase):
                 TOOL["validate_start"](self.root)
 
     def test_dry_run_prepares_private_settings_and_does_not_publish(self):
+        cache_core = self.root.parent / CORE["FILE"]
+        stock = (ROOT / "dist" / CORE["FILE"]).read_bytes()
+        cache_core.write_bytes(stock)
+        for path in TOOL["core_paths"](self.root, self.root / "client", CORE):
+            path.hardlink_to(cache_core)
         files = TOOL["snapshot"](self.root)
         staged = []
         wear_patched = []
@@ -131,14 +137,23 @@ class CompleteWorkshopTests(unittest.TestCase):
             self.assertEqual((root / "server/horizon-mods.txt").read_bytes(), b"mod.original:true\n")
             return baseline
 
-        result = {"client": {}, "server": {}, "resources": {}, "native": {"jei_hzn": "fixture"}, "world": self.baseline}
+        def inventory(trial, _):
+            paths = TOOL["core_paths"](trial, trial / "client", CORE)
+            self.assertTrue(paths[0].samefile(paths[1]))
+            return {
+                side: {CORE["KEY"]: sha256(path.read_bytes()).hexdigest()}
+                for side, path in zip(("client", "server"), paths, strict=True)
+            } | {"resources": {}}
+
+        result = {side: {CORE["KEY"]: CORE["SHA256"]} for side in TOOL["SIDES"]}
+        result.update({"resources": {}, "native": {"jei_hzn": "fixture"}, "world": self.baseline})
         with patch.dict(SCOPE, {
             "validate_start": lambda _: self.baseline,
             "native_check": lambda _: result["native"],
             "enhance": enhance,
             "patch_wear": wear_patched.append,
             "patch_silver": lambda trial: silver_patched.append(trial) or {},
-            "inventory": lambda *_: {k: result[k] for k in ("client", "server", "resources")},
+            "inventory": inventory,
             "verify_lock": lambda record: self.assertEqual(record, result),
             "read": lambda name: TOOL["read"](name) if name == "pack/workshop-terminal.json" else result,
         }):
@@ -149,6 +164,7 @@ class CompleteWorkshopTests(unittest.TestCase):
         self.assertEqual(staged, silver_patched)
         self.assertFalse(staged[0].exists())
         self.assertEqual(TOOL["snapshot"](self.root), files)
+        self.assertEqual(cache_core.read_bytes(), stock)
         self.assertFalse((self.root / RECEIPT).exists())
 
     def test_live_results_cover_current_outlands_replacements_and_shared_world_pins(self):
@@ -292,6 +308,35 @@ class CompleteWorkshopTests(unittest.TestCase):
         self.assertEqual(cache.read_bytes(), b"original")
         self.assertTrue(paths[0].samefile(paths[1]))
         self.assertEqual(paths[0].read_bytes(), b"original modified")
+
+    def test_core_stage_refuses_mixed_archives_and_accepts_already_patched_pair(self):
+        stock = (ROOT / "dist" / CORE["FILE"]).read_bytes()
+        patched = CORE["payload"](stock)
+        client, server = TOOL["core_paths"](self.root, self.root / "client", CORE)
+        client.write_bytes(patched)
+        server.write_bytes(stock)
+        with self.assertRaisesRegex(ValueError, "Infinity Core archives differ"):
+            TOOL["patch_core"](self.root)
+        self.assertEqual(client.read_bytes(), patched)
+        self.assertEqual(server.read_bytes(), stock)
+        server.write_bytes(patched)
+        before = TOOL["snapshot"](self.root)
+        TOOL["patch_core"](self.root)
+        self.assertEqual(TOOL["snapshot"](self.root), before)
+
+    def test_core_lock_accepts_only_matching_reviewed_pairs(self):
+        record = TOOL["read"]("pack/workshop-outlands.json")
+        TOOL["verify_lock"](record)
+        for side in TOOL["SIDES"]:
+            record[side][CORE["KEY"]] = CORE["SHA256"]
+        TOOL["verify_lock"](record)
+        for client, server in ((CORE["ORIGINAL"], CORE["SHA256"]),
+                               (CORE["SHA256"], CORE["ORIGINAL"]),
+                               ("unknown", "unknown")):
+            record["client"][CORE["KEY"]] = client
+            record["server"][CORE["KEY"]] = server
+            with self.assertRaisesRegex(ValueError, "matching reviewed Infinity Core pins"):
+                TOOL["verify_lock"](record)
 
     def test_patching_wear_preserves_original_hardlink_and_server(self):
         cache = self.root / "stock-durabilityviewer.hmod"

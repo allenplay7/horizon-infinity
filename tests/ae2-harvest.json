@@ -1,0 +1,31 @@
+{
+  "pack": "Full Outlands on Windows",
+  "minecraft": "26.4.1",
+  "nightly": "0342a42",
+  "ae2": "0.8.7-preview.12.1",
+  "infinity_core": {
+    "version": "0.1.0+infinity.1",
+    "sha256": "474eedeae9fed0114cc3ec7bef07c603955d999df34df669848124f30cab405d"
+  },
+  "method": "Assisted Survival on a disposable copy. Commands supplied items, placed test blocks, moved the player and set time. The first stock diamond-pickaxe trial ran at 95 TPS. Subsequent trials used 20 TPS.",
+  "tools": {"minecraft:stone_pickaxe": 131, "minecraft:iron_pickaxe": 250, "minecraft:diamond_pickaxe": 1561},
+  "blocks": ["ae2:growth_accelerator", "ae2:charger", "ae2:crank", "ae2:not_so_mysterious_cube"],
+  "earlier_loss": {"block": "ae2:growth_accelerator", "tool": "minecraft:stone_pickaxe", "damage_after": 67, "position": [162, 29, 173]},
+  "comparisons": {
+    "registry": {"breaks": 9, "completed_without_pickup": 9, "cube_reply_timeouts": 1, "starting_tool_damage": 0},
+    "world_datapack_tag": {"breaks": 9, "completed_without_pickup": 9, "cube_reply_timeouts": 1, "starting_tool_damage": 3},
+    "core_archive_tag": {"breaks": 12, "completed_without_pickup": 0, "cube_reply_timeouts": 0, "starting_tool_damage": 0}
+  },
+  "reopen": {
+    "total_xp": 208,
+    "level": 11,
+    "damage_each_pickaxe": 4,
+    "pickups": {"ae2:growth_accelerator": 3, "ae2:charger": 3, "ae2:crank": 3, "ae2:not_so_mysterious_cube": 3}
+  },
+  "loaded_charger": {
+    "tool": "minecraft:stone_pickaxe",
+    "inserted": {"ae2:certus_quartz_crystal": 1},
+    "pickups": {"ae2:charger": 1, "ae2:certus_quartz_crystal": 1},
+    "damage_before_after": [4, 5]
+  }
+}

@@ -1,6 +1,7 @@
 """Read Workshop manifest metadata from the exact reviewed installation, offline."""
 import argparse
 from hashlib import file_digest, sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import runpy
@@ -17,15 +18,45 @@ def tool(name):
     return runpy.run_path(str(TOOLS / f"{name}.py"))
 
 
+CORE = tool("ae2-harvest")
+
+
 def read(name):
     return json.loads((ROOT / "pack" / f"{name}.json").read_bytes())
 
 
-def runtime():
+def core_metadata(root=ROOT):
+    """Read both the published Core and the exact locally rebuilt edition."""
+    content = json.loads((root / "pack/content.lock.json").read_bytes())
+    original = content[CORE["KEY"]]
+    if (original["file"], original["sha256"]) != (CORE["FILE"], CORE["ORIGINAL"]):
+        raise ValueError("Infinity Core pickaxe repair source pin changed")
+    old = (root / "dist" / original["file"]).read_bytes()
+    if sha256(old).hexdigest() != original["sha256"]:
+        raise ValueError("Infinity Core stock archive differs from its pin")
+    new = CORE["payload"](old)
+    rows = []
+    for payload, expected in ((old, original["version"]), (new, original["version"] + "+infinity.1")):
+        with ZipFile(BytesIO(payload)) as archive:
+            manifest = tomllib.loads(archive.read("horizon-mod.toml").decode("utf8"))
+        if (manifest["id"], manifest["version"], manifest["side"]) != (CORE["KEY"], expected, "both"):
+            raise ValueError("Unexpected Infinity Core update manifest")
+        rows.append(original | rule_fields(manifest) | {"sha256": sha256(payload).hexdigest()})
+    if rows[1]["sha256"] != CORE["SHA256"]:
+        raise ValueError("Rebuilt Infinity Core differs from the pickaxe repair pin")
+    return tuple(rows)
+
+
+def runtime(*, legacy_core=False):
     """Use source digests for compiled mods and archive digests for data and WASM."""
     record = read("workshop-outlands")
     ae2 = read("workshop-terminal")["ae2"]
+    original_core, repaired_core = core_metadata()
+    core_key = CORE["KEY"]
     for role in ("client", "server"):
+        if record[role][core_key] != original_core["sha256"]:
+            raise ValueError("Legacy Workshop Infinity Core pin changed")
+        record[role][core_key] = (original_core if legacy_core else repaired_core)["sha256"]
         record[role]["ae2_horizon"] = ae2["sha256"]
         record[role]["vaststar"] = read("workshop-layers")["vaststar_sha256"]
     record["client"]["durabilityviewer"] = read("tool-wear")["sha256"]
@@ -116,6 +147,10 @@ def verify(rows, artifacts):
     client, server, native = (artifacts[key] for key in ("client", "server", "native"))
     if set(client) & set(native) or mods.keys() != client.keys() | native.keys():
         raise ValueError("Wrong Workshop runtime package set")
+    core_key = CORE["KEY"]
+    core = next((pin for pin in core_metadata() if pin["sha256"] == client[core_key]), None)
+    if core is None or mods[core_key] != rule_fields(core):
+        raise ValueError("Workshop Infinity Core manifest differs from its archive")
     if {k: h for k, h in client.items() if mods[k]["side"] != "client"} != server:
         raise ValueError("Workshop server archive selection changed")
     pins = {}
@@ -127,9 +162,9 @@ def verify(rows, artifacts):
     return pins
 
 
-def collect(profile):
+def collect(profile, *, legacy_core=False):
     workshop = profile / "Workshop"
-    expected = runtime()
+    expected = runtime(legacy_core=legacy_core)
     observed = tool("complete-workshop")["inventory"](workshop, workshop, client=profile)
     if any(observed[role] != expected[role] for role in ("client", "server")):
         raise ValueError("Expected reviewed Workshop client and server archives")
@@ -152,14 +187,28 @@ def collect(profile):
     return result
 
 
+def legacy_core_rows(rows):
+    """Compare a stopped legacy fixture with the original Core without replacing the live lock."""
+    original, _ = core_metadata()
+    key = CORE["KEY"]
+    return {"runtime_sha256": fingerprint(runtime(legacy_core=True)),
+            "packages": rows["packages"] | {key: rule_fields(original)}}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", type=Path, help="Stopped Workshop profile with its Workshop folder")
-    parser.add_argument("--write", action="store_true", help="Regenerate the tracked metadata after verification")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true", help="Regenerate the tracked metadata after verification")
+    mode.add_argument("--legacy-core", action="store_true", help="Compare with the reviewed legacy Infinity Core archive")
     options = parser.parse_args()
-    actual = collect(options.profile)
+    actual = collect(options.profile, legacy_core=options.legacy_core)
     if options.write:
         LOCK.write_bytes((json.dumps(actual, indent=2) + "\n").encode())
-    elif actual != json.loads(LOCK.read_bytes()):
-        parser.error("Installed Workshop manifest metadata differs from the update lock")
+    else:
+        expected = json.loads(LOCK.read_bytes())
+        if options.legacy_core:
+            expected = legacy_core_rows(expected)
+        if actual != expected:
+            parser.error("Installed Workshop manifest metadata differs from the update lock")
     print(f"Verified {len(actual['packages'])} Workshop manifests.")

@@ -20,6 +20,7 @@ RECEIPT = "workshop-outlands.json"
 ORE = tool("align-ores")
 OUTLANDS = tool("check-outlands")
 COMPACT = runpy.run_path(str(ROOT / "integrations/recipes/compact.py"))
+CORE = tool("ae2-harvest")
 STRUCTURES = ("illager-warship-local.zip", "nether-trials-local.zip")
 
 
@@ -171,6 +172,46 @@ def patch_terminal(trial):
     server.unlink()
     with client.open("xb") as handle:
         handle.write(payload)
+    server.hardlink_to(client)
+
+
+def core_paths(root, client, core):
+    name = core["FILE"]
+    if name != "infinity_core-0.1.0.hmod":
+        raise ValueError("Unexpected Workshop Infinity Core filename")
+    return tuple(profile / "horizon-mods" / name for profile in (client, root / "server"))
+
+
+def core_digest(record, core):
+    key = core["KEY"]
+    installed = record["client"].get(key)
+    if installed not in (core["ORIGINAL"], core["SHA256"]) or record["server"].get(key) != installed:
+        raise ValueError("Expected matching reviewed Infinity Core pins on client and server")
+    return installed
+
+
+def core_payload(originals, core, *, expected=None):
+    client, server = originals
+    if client != server:
+        raise ValueError("The client and server Infinity Core archives differ")
+    if expected is not None and hashlib.sha256(client).hexdigest() != expected:
+        raise ValueError("The installed Infinity Core archive differs from the Workshop receipt")
+    return core["payload"](client)
+
+
+def patch_core(trial):
+    client, server = core_paths(trial, trial / "client", CORE)
+    for path in (client, server):
+        ordinary(path)
+    originals = client.read_bytes(), server.read_bytes()
+    payload = core_payload(originals, CORE)
+    if payload == originals[0]:
+        return
+    # Detach the private stage from its original hardlinks before writing.
+    client.unlink()
+    server.unlink()
+    with client.open("xb") as output:
+        output.write(payload)
     server.hardlink_to(client)
 
 
@@ -371,6 +412,7 @@ def complete(root, cache, *, reuse=None, apply=False):
         packs = enhance(root, trial, cache, baseline, reuse)
         if native["jei_hzn"] == read("pack/workshop-terminal.json")["jei"]["source"]:
             patch_terminal(trial)
+        patch_core(trial)
         patch_wear(trial)
         packs.update(patch_silver(trial))
         record = inventory(trial, root) | {"native": native, "world": packs}
@@ -394,6 +436,12 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
     if previous_ae2 and prior_archive:
         raise ValueError("Ambiguous AE2 repair")
     pins = read("pack/workshop-outlands.json")
+    core = core_digest(record, CORE)
+    key = CORE["KEY"]
+    for side in SIDES:
+        if pins[side].get(key) != CORE["ORIGINAL"]:
+            raise ValueError("Unexpected base Workshop Infinity Core pin")
+        pins[side][key] = core
     models = read("pack/workshop-xnet-models.json")
     name = models["file"]
     if (name != "infinity-xnet.zip" or pins["resources"][name] != models["original"]

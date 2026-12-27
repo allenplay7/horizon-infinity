@@ -398,7 +398,9 @@ class ATMStructureTests(unittest.TestCase):
         for key, pin in module["OPTIONS"]["core_pins"](ROOT).items():
             package = output / "horizon-mods" / pin["file"]
             if use_quests:
-                self.assertEqual(hashlib.sha256(package.read_bytes()).hexdigest(), pin["sha256"])
+                harvest = module["OPTIONS"]["HARVEST"]
+                expected = harvest["SHA256"] if key == harvest["KEY"] else pin["sha256"]
+                self.assertEqual(hashlib.sha256(package.read_bytes()).hexdigest(), expected)
                 self.assertEqual(flags.count(f"mod.{key}:true"), 1)
             else:
                 self.assertFalse(package.exists())

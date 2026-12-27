@@ -15,6 +15,7 @@ TOOLS = Path(__file__).resolve().parent
 WORKSHOP = runpy.run_path(str(TOOLS / "install-workshop.py"))
 CHECK = WORKSHOP["tool"]("check-trial")
 PAIR = WORKSHOP["PAIR"]
+CORE = PAIR["CORE"]
 FIX = WORKSHOP["tool"]("workshop-dimstorage")
 SUPPORT = Path("native-source/dimstorage/src/support.rs")
 JEI = Path("native-source/jei_hzn")
@@ -158,7 +159,8 @@ def repair(launcher, versions):
     wear_path = PAIR["wear_path"](home, wear)
     silver_files = PAIR["silver_paths"](root, home, silver)
     mod_paths = tuple(side / "horizon-mods" / archive for side in (home, root / "server"))
-    for path in (combined_file, receipt, config, *mod_paths):
+    core_files = PAIR["core_paths"](root, home, CORE)
+    for path in (combined_file, receipt, config, *mod_paths, *core_files):
         PAIR["ordinary"](path)
     combined = json.loads(combined_file.read_bytes())["native_sources"]
     new_hashes = {key: value["sha256"] for key, value in new.items()}
@@ -168,6 +170,8 @@ def repair(launcher, versions):
     if scratch.exists():
         raise ValueError(f"A repair is in progress or was interrupted. Inspect {scratch} before continuing")
     recorded = json.loads(receipt.read_bytes())
+    core_before = PAIR["core_digest"](recorded, CORE)
+    update_core = core_before == CORE["ORIGINAL"]
     update_layers = (cinnamon["previous_sha256"] != cinnamon["resource_sha256"]
                      and recorded["resources"].get(LAYERS) == cinnamon["previous_sha256"])
     update_wear = recorded["client"].get(wear["id"]) == wear["source"]["sha256"]
@@ -194,7 +198,7 @@ def repair(launcher, versions):
         WORKSHOP["check_home"](original, versions, legacy=revision)
         update_archive = True
     verify_sources(root / "native-source", old)
-    if not (update_archive or update_layers or update_wear or update_silver):
+    if not (update_archive or update_core or update_layers or update_wear or update_silver):
         return original, False
     scratch.mkdir()
     keep_backups = False
@@ -207,6 +211,8 @@ def repair(launcher, versions):
         paths = (receipt,)
         if update_archive:
             paths += mod_paths
+        if update_core:
+            paths += core_files
         if update_layers:
             paths += (layers,)
         if update_wear:
@@ -234,6 +240,12 @@ def repair(launcher, versions):
             base_ae2 = stock_ae2(ae2) if use_stock_archive else originals[mod_paths[0]]
             payload = terminal_tool["ae2_payload"](base_ae2, terminal)
             updated.update(dict.fromkeys(mod_paths, payload))
+        if update_core:
+            patched = PAIR["core_payload"](tuple(originals[path] for path in core_files), CORE, expected=core_before)
+            updated.update(dict.fromkeys(core_files, patched))
+            receipt_updates.extend(
+                ((side, CORE["KEY"]), core_before, CORE["SHA256"]) for side in PAIR["SIDES"]
+            )
         if update_layers:
             if sha256(originals[layers]).hexdigest() != cinnamon["previous_sha256"]:
                 raise ValueError("The installed layer resource pack differs from the previous Workshop pin")

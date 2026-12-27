@@ -1,5 +1,5 @@
 {
-  "runtime_sha256": "68c4d71bb3ace2f62e047cbca71a92f87eadbc4da7d0de0acaee0a72891434f5",
+  "runtime_sha256": "fa6d82b9cf1c39b3f0aa6b1c974f4714dfc7e0cad6e8f4796996a6ea41ed0bff",
   "packages": {
     "additional_lights": {
       "version": "3.1.5",
@@ -186,7 +186,7 @@
       "side": "both"
     },
     "infinity_core": {
-      "version": "0.1.0",
+      "version": "0.1.0+infinity.1",
       "side": "both",
       "dependencies": {
         "ae2_horizon": "=0.8.7-preview.12.1",

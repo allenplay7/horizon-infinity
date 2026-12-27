@@ -95,7 +95,10 @@ def staged_profiles(root=ROOT, *, native_caches=()):
     outlands.update(read("pack/client-extras.json")["packages"])
     compact = read("pack/compression.json")["inputs"]["compact_blocks"]
     content = read("pack/content.lock.json")
-    local = {key: content[key] for key in ("infinity_core", "infinity_expedition", "infinity_expedition_core")}
+    helper = runpy.run_path(str(root / "tools/workshop-update-lock.py"))
+    _, core = helper["core_metadata"](root)
+    local = {key: content[key] for key in ("infinity_expedition", "infinity_expedition_core")}
+    local[helper["CORE"]["KEY"]] = core
     local["compact_blocks"] = compact
     local["infinity_local_world_registrations"] = {"version": "0.1.0"}
     outlands.update({key: pin | {"side": "both"} for key, pin in local.items()})
@@ -105,7 +108,6 @@ def staged_profiles(root=ROOT, *, native_caches=()):
     if listed_sides.keys() != {pin["id"] for pin in manifest["mods"]}:
         raise ValueError("Listed archive and side table differ")
     listed = {pin["id"]: pin | {"side": listed_sides[pin["id"]]} for pin in manifest["mods"]}
-    helper = runpy.run_path(str(root / "tools/workshop-update-lock.py"))
     artifacts = helper["runtime"]()
     workshop = helper["verify"](read("pack/workshop-update-roles.json"), artifacts)
     native, verified_native = helper["native_inputs"](artifacts, native_caches)

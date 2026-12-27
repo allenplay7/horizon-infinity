@@ -1,0 +1,37 @@
+{
+  "pack": "Full Outlands on Windows",
+  "game": "26.4.1",
+  "nightly": "0342a42",
+  "ae2": "0.8.7-preview.12.1+infinity.4",
+  "jei": "0.5.0+infinity.5",
+  "infinity_core": {
+    "version": "0.1.0+infinity.1",
+    "sha256": "474eedeae9fed0114cc3ec7bef07c603955d999df34df669848124f30cab405d"
+  },
+  "method": "Two non-operator Survival guests on a disposable loopback host. Commands placed targets and supplied tools, inputs and filler. Both guests started each break through a shared barrier and used normal mining. A guest inserted the Certus into each charger. The accelerator was powered and the crank was mounted on a charger.",
+  "guests": 2,
+  "tool": {"item": "minecraft:stone_pickaxe", "max_damage": 131},
+  "inserted_each_charger": {"ae2:certus_quartz_crystal": 1},
+  "trials": {
+    "charger": {"block": "ae2:charger", "wear": "west", "pickup": "west"},
+    "accelerator": {"block": "ae2:growth_accelerator", "wear": "west", "pickup": "west"},
+    "crank": {"block": "ae2:crank", "wear": "west", "pickup": "west"},
+    "cube": {"block": "ae2:not_so_mysterious_cube", "wear": "east", "pickup": "east"},
+    "full": {"block": "ae2:charger", "wear": "west", "pickup": null}
+  },
+  "resulting_block": "minecraft:air",
+  "ground_scan_radius": 6,
+  "nearby_ground_entities_after_breaks": 0,
+  "overflow": {
+    "occupied_slots_each": 36,
+    "drop_report_each": {"ae2:charger": 1, "ae2:certus_quartz_crystal": 1},
+    "containers_saved_and_reopened": {
+      "barrel": {"ae2:charger": 1, "ae2:certus_quartz_crystal": 1},
+      "hopper": {"ae2:charger": 1, "ae2:certus_quartz_crystal": 1}
+    }
+  },
+  "reopened_damage": {"west": 4, "east": 1},
+  "xp_each": 0,
+  "retrieved_each": {"ae2:charger": 1, "ae2:certus_quartz_crystal": 1},
+  "filler_removed_each": {"minecraft:stone": 128}
+}

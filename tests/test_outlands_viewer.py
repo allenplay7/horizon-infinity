@@ -174,6 +174,11 @@ class ViewerTests(unittest.TestCase):
                     else:
                         VIEW["validate"]([self.client, self.server], False)
 
+            archive = self.server / "horizon-mods" / core["infinity_core"]["file"]
+            archive.write_bytes(b"other Core version under the same filename")
+            with self.assertRaisesRegex(ValueError, "shared add-ons"):
+                VIEW["validate"]([self.client, self.server], False)
+
     def test_mismatched_shared_wasm_editions_block_viewer_change(self):
         stock = {"version": "0.3.0", "sha256": "0" * 64}
         patched = {"version": "0.3.0+infinity.1", "sha256": "1" * 64}

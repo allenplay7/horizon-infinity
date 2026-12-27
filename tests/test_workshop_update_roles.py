@@ -14,6 +14,7 @@ lock = runpy.run_path(str(TOOLS / "workshop-update-lock.py"))
 updates = runpy.run_path(str(TOOLS / "check-updates.py"))
 WORKSHOP = os.getenv("INFINITY_WORKSHOP_INSTANCE")
 OUTLANDS = os.getenv("INFINITY_OUTLANDS_CPU_DIR")
+CURRENT_OUTLANDS = os.getenv("INFINITY_OUTLANDS_CURRENT_INSTANCE")
 
 
 class WorkshopUpdateTests(unittest.TestCase):
@@ -36,6 +37,36 @@ class WorkshopUpdateTests(unittest.TestCase):
                 changed = dict(packages[role])
                 changed[min(changed)] = "0" * 64
                 lock["verify"](rows, packages | {role: changed})
+
+    def test_core_lock_tracks_the_exact_rebuilt_archive_and_preserves_legacy_comparison(self):
+        rows = lock["read"]("workshop-update-roles")
+        original, repaired = lock["core_metadata"]()
+        key = lock["CORE"]["KEY"]
+        content = lock["read"]("content.lock")[key]
+        self.assertEqual((original["version"], original["sha256"], original["file"]),
+                         (content["version"], content["sha256"], content["file"]))
+        self.assertEqual((repaired["version"], repaired["sha256"], repaired["file"]),
+                         ("0.1.0+infinity.1", lock["CORE"]["SHA256"], original["file"]))
+        installer = lock["tool"]("outlands-options")
+        _, filename, payload = next(row for row in installer["read_outlands_quests"](TOOLS.parent) if row[0] == key)
+        self.assertEqual((filename, sha256(payload).hexdigest()), (repaired["file"], repaired["sha256"]))
+        self.assertEqual(lock["rule_fields"](repaired) | {"version": original["version"]},
+                         lock["rule_fields"](original))
+        self.assertEqual(rows["packages"][key], lock["rule_fields"](repaired))
+        current = lock["runtime"]()
+        legacy = lock["runtime"](legacy_core=True)
+        published = lock["read"]("workshop-outlands")
+        for role in ("client", "server"):
+            self.assertEqual(legacy[role], current[role] | {key: published[role][key]})
+            for edition in ("Full Outlands", "Workshop"):
+                staged = self.editions[edition][role][key]
+                self.assertEqual((staged["version"], staged["sha256"]), (repaired["version"], repaired["sha256"]))
+            self.assertNotIn(key, self.editions["Outlands RC2"][role])
+        self.assertEqual(lock["verify"](lock["legacy_core_rows"](rows), legacy)[key]["sha256"], original["sha256"])
+        with self.assertRaisesRegex(ValueError, "hashes changed"):
+            lock["verify"](rows, legacy)
+        with self.assertRaisesRegex(ValueError, "Core manifest differs"):
+            lock["verify"](rows | {"packages": rows["packages"] | {key: lock["rule_fields"](original)}}, current)
 
     def test_every_native_source_traces_to_the_archive_that_supplied_it(self):
         _, inputs = lock["tool"]("check-trial")["native_pins"](foundry_jei=True)
@@ -126,26 +157,49 @@ class WorkshopUpdateTests(unittest.TestCase):
 
     @unittest.skipUnless(WORKSHOP, "Set INFINITY_WORKSHOP_INSTANCE for local manifest comparison")
     def test_lock_matches_the_stopped_workshop_profile(self):
-        self.assertEqual(lock["collect"](Path(WORKSHOP)), lock["read"]("workshop-update-roles"))
+        home = Path(WORKSHOP)
+        core = lock["CORE"]
+        digest = sha256((home / "horizon-mods" / core["FILE"]).read_bytes()).hexdigest()
+        self.assertIn(digest, (core["ORIGINAL"], core["SHA256"]))
+        legacy = digest == core["ORIGINAL"]
+        expected = lock["read"]("workshop-update-roles")
+        if legacy:
+            expected = lock["legacy_core_rows"](expected)
+        self.assertEqual(lock["collect"](home, legacy_core=legacy), expected)
+
+    def assert_installed_rules(self, edition, home, *, legacy_core=False):
+        sides = self.editions[edition]
+        pins = sides["client"] | sides["server"]
+        if legacy_core:
+            pins[lock["CORE"]["KEY"]], _ = lock["core_metadata"]()
+        seen = set()
+        for file in (home / "horizon-mods").glob("*.hmod"):
+            with ZipFile(file) as archive:
+                manifest = tomllib.loads(archive.read("horizon-mod.toml").decode())
+            key = manifest["id"]
+            self.assertNotIn(key, seen)
+            seen.add(key)
+            actual = lock["rule_fields"](manifest)
+            expected = pins[key]
+            if "sha256" in expected:
+                self.assertEqual(sha256(file.read_bytes()).hexdigest(), expected["sha256"], key)
+            for field in ("side", "version", "dependencies", "incompatible"):
+                self.assertEqual(actual.get(field, {}), expected.get(field, {}), (edition, key, field))
+        self.assertEqual(seen, set(pins))
 
     @unittest.skipUnless(OUTLANDS, "Set INFINITY_OUTLANDS_CPU_DIR for the other stopped profiles")
     def test_every_reused_rule_matches_the_installed_archive(self):
         root = Path(OUTLANDS)
-        for name, home in (("Outlands RC2", root / "prepared/horizon-packs/horizon_infinity/home"),
-                           ("Full Outlands", root / "jei-04/client")):
-            sides = self.editions[name]
-            pins = sides["client"] | sides["server"]
-            seen = set()
-            for file in (home / "horizon-mods").glob("*.hmod"):
-                with ZipFile(file) as archive:
-                    manifest = tomllib.loads(archive.read("horizon-mod.toml").decode())
-                key = manifest["id"]
-                self.assertNotIn(key, seen)
-                seen.add(key)
-                actual = lock["rule_fields"](manifest)
-                expected = pins[key]
-                if "sha256" in expected:
-                    self.assertEqual(sha256(file.read_bytes()).hexdigest(), expected["sha256"], key)
-                for field in ("side", "version", "dependencies", "incompatible"):
-                    self.assertEqual(actual.get(field, {}), expected.get(field, {}), (name, key, field))
-            self.assertEqual(seen, set(pins))
+        self.assert_installed_rules("Outlands RC2", root / "prepared/horizon-packs/horizon_infinity/home")
+        self.assert_installed_rules("Full Outlands", root / "jei-04/client", legacy_core=True)
+
+    @unittest.skipUnless(CURRENT_OUTLANDS, "Set INFINITY_OUTLANDS_CURRENT_INSTANCE for a stopped Core-patched install")
+    def test_installed_outlands_core_matches_the_current_archive_rules(self):
+        key, filename = (lock["CORE"][field] for field in ("KEY", "FILE"))
+        path = Path(CURRENT_OUTLANDS) / "horizon-mods" / filename
+        expected = self.editions["Full Outlands"]["client"][key]
+        self.assertEqual(sha256(path.read_bytes()).hexdigest(), expected["sha256"])
+        with ZipFile(path) as archive:
+            manifest = tomllib.loads(archive.read("horizon-mod.toml").decode())
+        self.assertEqual(manifest["id"], key)
+        self.assertEqual(lock["rule_fields"](manifest), lock["rule_fields"](expected))

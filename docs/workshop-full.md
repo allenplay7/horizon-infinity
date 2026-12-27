@@ -6,7 +6,7 @@
 
 Use a new **InfinityHarvest** world. Never point this installer at an existing save. The regular Outlands installer remains the simpler choice if you don't want to compile and trust native code.
 
-**Already installed Workshop?** [Repair the existing installation](workshop-terminal.md#update-workshop) for the AE2 and JEI changes. This also updates [DimStorage](workshop-dimensional.md). Older builds can delete or duplicate items across dimensions.
+**Already installed Workshop?** [Repair the existing installation](workshop-terminal.md#update-workshop) for the [AE2 pickaxe repair](outlands-drops.md#recover-ae2-machines-with-a-pickaxe), terminal and JEI changes. This also updates [DimStorage](workshop-dimensional.md). Older builds can delete or duplicate items across dimensions.
 
 ## Install before the first launch
 

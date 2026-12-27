@@ -150,6 +150,8 @@ You should have two spare cables, two Quartz Fiber, two Quartz Glass, two monito
 
 ### Grow more Certus
 
+**Check the [AE2 pickaxe repair](outlands-drops.md#recover-ae2-machines-with-a-pickaxe) before moving equipment.** On a command-free trip the first Accelerator attached to the ceiling and drew no power. A stone pick destroyed it. On a repaired copy, sneaking and clicking the side of a charged Cell powered the Accelerator horizontally. Two mature clusters yielded eight crystals and a stone pick recovered the running machine. Aim at the Cell itself so the facing axis lines up with the power source.
+
 If you found a flawless budding block, leave it where it grew. Give it open faces and use a Growth Accelerator. Mine the **mature clusters** with a pickaxe. The smaller buds still need time. Two lower-grade sources wore out in our test and became ordinary Certus Quartz Blocks.
 
 | How to build the farm | What to check |

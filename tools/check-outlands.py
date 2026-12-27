@@ -141,6 +141,11 @@ def add_quest_pins(mods, lines, archives, enabled, require_defaults):
         enabled.add(EXPEDITION)
     if require_core:
         archives.update({pin["file"]: pin["sha256"] for pin in core.values()})
+        harvest = OPTIONS["HARVEST"]
+        path = mods / harvest["FILE"]
+        if require_defaults or (not path.is_symlink() and path.is_file() and
+                                hashlib.sha256(path.read_bytes()).hexdigest() == harvest["SHA256"]):
+            archives[harvest["FILE"]] = harvest["SHA256"]
         enabled.update(core)
 
 
@@ -446,6 +451,12 @@ def main():
         print("Base Infinity Expedition matches.")
     if any((args.profile / "horizon-mods" / pin["file"]).is_file() for pin in OPTIONS["core_pins"](ROOT).values()):
         print("Infinity Core and its Expedition chapter match.")
+        harvest = OPTIONS["HARVEST"]
+        core = args.profile / "horizon-mods" / harvest["FILE"]
+        if hashlib.sha256(core.read_bytes()).hexdigest() == harvest["SHA256"]:
+            print("AE2 pickaxe repair verified. Match the host and all clients.")
+        else:
+            print("Original Core. Breaking a Charger, Crank or Growth Accelerator can lose it. See docs/outlands-drops.md.")
     if has_compression:
         print("Compact Blocks and its compression recipes match.")
     extras = tracked_extras(args.profile, args.server, read("pack/client-extras.json")["packages"])
