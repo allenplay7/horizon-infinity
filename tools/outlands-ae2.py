@@ -20,6 +20,8 @@ MOD_ID = "ae2_horizon"
 BACKUP = ".infinity-ae2-stock.hmod"
 CONTROLS_BACKUP = ".infinity-ae2-before-controls.hmod"
 LOCK = ".infinity-ae2.lock"
+CONTROLS_SUFFIX = "+infinity.7"
+LEGACY_CONTROLS_SUFFIX = "+infinity.6"
 TERMINAL = json.loads((ROOT / "pack/workshop-terminal.json").read_bytes())
 
 
@@ -34,17 +36,19 @@ def _reviewed(pin):
     return reviewed
 
 
-def _controls(pin, *, missing=False):
+def _controls(pin, *, legacy=False, missing=False):
     workshop = _reviewed(pin)
+    filename = "outlands-controls-v6.json" if legacy else "outlands-controls.json"
+    suffix = LEGACY_CONTROLS_SUFFIX if legacy else CONTROLS_SUFFIX
     try:
-        reviewed = json.loads((ROOT / "pack/outlands-controls.json").read_bytes())
+        reviewed = json.loads((ROOT / "pack" / filename).read_bytes())
     except FileNotFoundError:
         if missing:
             return None
         raise ValueError("Missing the reviewed Full Outlands AE2 controls pin") from None
     if (not isinstance(reviewed, dict) or reviewed.get("file") != workshop["file"]
             or reviewed.get("original") != pin["sha256"]
-            or reviewed.get("version") != pin["version"] + "+infinity.6"
+            or reviewed.get("version") != pin["version"] + suffix
             or reviewed.get("sha256") in (pin["sha256"], workshop["sha256"])
             or not all(isinstance(reviewed.get(key), str) and re.fullmatch(r"[0-9a-f]{64}", reviewed[key])
                        for key in ("sha256", "delta_sha256"))):
@@ -88,10 +92,13 @@ def inspect(path: Path, pin: dict) -> tuple[str, str]:
         elif digest == workshop["sha256"]:
             version = workshop["version"]
         else:
-            controls = _controls(pin, missing=True)
-            if controls is None or controls["sha256"] != digest:
+            for legacy in (False, True):
+                controls = _controls(pin, legacy=legacy, missing=True)
+                if controls is not None and controls["sha256"] == digest:
+                    version = controls["version"]
+                    break
+            else:
                 raise ValueError(f"Unrecognized AE2 archive: {path}")
-            version = controls["version"]
         with ZipFile(stream) as archive:
             manifest = tomllib.loads(archive.read("horizon-mod.toml").decode())
     if (manifest.get("id") != MOD_ID or manifest.get("version") != version
@@ -201,14 +208,14 @@ def _backup(home, installed, pin, digest, restore):
     return path
 
 
-def _controls_backup(home, installed, pin, digest, restore):
+def _controls_backup(home, installed, pin, digest, *, require_existing=False):
     path = home / CONTROLS_BACKUP
     previous = None
     if _ordinary(path, stat.S_ISREG, missing=True) is not None:
         previous = check(path, pin)
         if previous not in (pin["sha256"], _reviewed(pin)["sha256"]):
             raise ValueError(f"Expected stock or terminal-patched AE2 in the controls backup: {path}")
-    if restore:
+    if require_existing:
         if previous is None:
             raise ValueError(f"Missing verified AE2 controls backup: {path}")
         return path, previous
@@ -219,7 +226,7 @@ def _controls_backup(home, installed, pin, digest, restore):
 
 def repair(homes, cache, pin, *, restore=False, controls=False):
     """Switch the named stopped profiles together, rolling back failed replacements."""
-    reviewed = _controls(pin) if controls else _reviewed(pin)
+    reviewed = _controls(pin) if controls and not restore else _reviewed(pin)
     homes = tuple(_directory(home) for home in homes)
     if not homes or len({os.path.normcase(str(home)) for home in homes}) != len(homes):
         raise ValueError("Supply distinct stopped profile paths")
@@ -231,25 +238,34 @@ def repair(homes, cache, pin, *, restore=False, controls=False):
             stack.callback(lock.unlink)
         installed = {home: _archive(home, pin) for home in homes}
         active = {home: inspect(path, pin) for home, path in installed.items()}
+        trial_versions = {pin["version"] + suffix for suffix in (CONTROLS_SUFFIX, LEGACY_CONTROLS_SUFFIX)}
+        trials = {home for home, (_, version) in active.items() if version in trial_versions}
         if not controls:
-            for home, (_, version) in active.items():
-                if version == pin["version"] + "+infinity.6":
+            for home in homes:
+                if home in trials:
                     raise ValueError(f"Run --undo-controls first for {home}")
         before = {home: digest for home, (digest, _) in active.items()}
-        desired = pin["sha256"] if restore and not controls else reviewed["sha256"]
+        desired = pin["sha256"] if restore else reviewed["sha256"]
         if controls and restore:
-            pending = [home for home in homes if before[home] == desired]
+            pending = [home for home in homes if home in trials]
         else:
             pending = [home for home in homes if before[home] != desired]
         if not pending:
             return 0
+        # Keep the original pre-trial archive when switching between controls releases.
+        trial_backups = {
+            home: _controls_backup(home, installed[home], pin, before[home], require_existing=True)
+            for home in pending if home in trials
+        }
         if not restore:
             replacement, _ = resolve(cache, pin, controls=True) if controls else resolve(cache, pin)
         changes = []
         for home in pending:
             path = installed[home]
-            if controls:
-                backup, previous = _controls_backup(home, path, pin, before[home], restore)
+            if home in trial_backups:
+                backup, previous = trial_backups[home]
+            elif controls:
+                backup, previous = _controls_backup(home, path, pin, before[home])
             else:
                 backup = _backup(home, path, pin, before[home], restore)
                 previous = pin["sha256"]
@@ -298,7 +314,7 @@ def main():
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--apply", action="store_true", help="Confirm the named profiles are stopped and patch AE2")
     action.add_argument("--restore", action="store_true", help="Confirm the named profiles are stopped and restore each stock backup")
-    action.add_argument("--controls", action="store_true", help="Install the AE2 controls trial on the named stopped profiles")
+    action.add_argument("--controls", action="store_true", help="Install the current AE2 controls trial (+infinity.7) on the named stopped profiles")
     action.add_argument("--undo-controls", action="store_true", help="Restore each stopped profile's pre-trial AE2 archive")
     options = parser.parse_args()
     homes = [*options.client, *([options.server] if options.server else [])]

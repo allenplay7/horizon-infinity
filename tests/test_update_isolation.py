@@ -182,6 +182,94 @@ class IsolationTests(unittest.TestCase):
         self.assertEqual(result["mod"]["profile"], "trial")
         self.assertNotIn("alternates", result["mod"])
 
+    def test_profile_editions_use_exact_runtime_roles_and_patched_outlands_versions(self):
+        profiles = env["staged_profiles"]()
+        checker = runpy.run_path(str(TOOLS / "check-outlands.py"))
+        full = profiles["Full Outlands"]
+        local = {"infinity_local_world_registrations", "infinity_core", "infinity_expedition",
+                 "infinity_expedition_core", "compact_blocks"}
+        self.assertEqual(full["server"].keys(), checker["expected"](True).keys() | local)
+        self.assertEqual(full["client"].keys() | full["server"].keys(),
+                         checker["expected"]().keys() | checker["read"]("pack/client-extras.json")["packages"].keys() | local)
+        self.assertEqual(full["server"]["jei_horizon"]["version"], "0.5.0+infinity.5")
+        self.assertEqual(full["server"]["refined_storage_horizon"]["version"], "2.1.9+infinity.3")
+        self.assertIn("fps_overlay", full["client"])
+        self.assertNotIn("fps_overlay", full["server"])
+        self.assertIn("librarian_filter", full["server"])
+        self.assertNotIn("librarian_filter", full["client"])
+        listed = tomllib.loads((TOOLS.parent / "registry/horizon-modpack.toml").read_text("utf8"))["mods"]
+        sides = env["load"]("registry/sides.json")
+        for role, pins in profiles["Outlands RC2"].items():
+            self.assertDictEqual(pins, {p["id"]: p | {"side": sides[p["id"]]} for p in listed
+                                        if sides[p["id"]] in (role, "both")})
+
+    def test_trial_rejects_dependency_available_only_on_another_role(self):
+        evaluate = env["evaluate"]
+        _, trial, _ = env["tracked_pins"]()
+        key = "librarian_filter"
+        candidates = {key: trial[key], "fps_overlay": trial["fps_overlay"]}
+        release = pin(b"next librarian filter") | {"game": env["audit"]["TARGET"]["game"]}
+        manifest = {"id": key, "version": release["version"], "side": "server", "incompatible": {}}
+        ports = {key: {"versions": [release]}}
+        trials = [(dict(fps_overlay="*"), "Static checks failed", "Full Outlands server: missing fps_overlay"),
+                  ({"fps_overlay": {"version": "*", "optional": True}}, "Requires gameplay review", "Full Outlands server"),
+                  ({"infinity_core": "=0.1.0"}, "Static checks failed", "Outlands RC2 server: missing infinity_core")]
+        for dependencies, status, text in trials:
+            with self.subTest(dependencies=dependencies), patch.dict(env["builder"], registry_file=Mock()), patch.dict(
+                env["audit"], inspect=lambda *_: (manifest | {"dependencies": dependencies}, [], None, None),
+            ):
+                row = evaluate(ports, {}, candidates)[key]
+                self.assertEqual(row["status"], status)
+                self.assertIn(text, row["result"])
+                self.assertNotIn("Full Outlands client", row["result"])
+
+    def test_each_role_and_edition_uses_its_own_exact_provider_pin(self):
+        evaluate = env["evaluate"]
+        current = pin(b"current shared") | {"side": "both"}
+        alternate = pin(b"current workshop") | {"side": "both"}
+        next_ = pin(b"next shared") | {"game": env["audit"]["TARGET"]["game"]}
+        provider_v1 = pin(b"provider")
+        provider_v2 = pin(b"other provider") | {"version": "2.0.0"}
+        profiles = {
+            "Full Outlands": {"client": {"mod": current, "provider": provider_v1},
+                              "server": {"mod": current, "provider": provider_v2}},
+            "Outlands RC2": {"client": {"mod": current, "provider": provider_v2}, "server": {"mod": alternate}},
+        }
+        manifest = {"id": "mod", "version": next_["version"], "side": "both",
+                    "dependencies": {"provider": "=1.0.0"}, "incompatible": {}}
+        with patch.dict(env["builder"], registry_file=Mock()), patch.dict(
+            env["audit"], inspect=lambda *_: (manifest, [], None, None),
+        ):
+            row = evaluate({"mod": {"versions": [next_]}}, {}, {"mod": current}, profiles=profiles)["mod"]
+            self.assertEqual(row["status"], "Static checks failed")
+            self.assertIn("Full Outlands server: incompatible provider", row["result"])
+            self.assertIn("Outlands RC2 client: incompatible provider", row["result"])
+            self.assertNotIn("Full Outlands client", row["result"])
+            self.assertNotIn("Outlands RC2 server", row["result"])
+            row = evaluate({"mod": {"versions": [next_]}}, {}, {"mod": alternate}, profiles={})["mod"]
+            self.assertIn("No exact staged role was identified", row["result"])
+
+    def test_offline_lookup_uses_exact_hash_and_never_falls_back_to_download(self):
+        current, update = b"current", b"updated"
+        old, new = pin(current), pin(update)
+        builder = env["builder"]
+        original = builder["registry_file"]
+        with tempfile.TemporaryDirectory() as temp:
+            cache = Path(temp)
+            candidate_cache = cache / "candidate"
+            candidate_cache.mkdir()
+            (cache / "mod.hmod").write_bytes(current)
+            (candidate_cache / "mod.hmod").write_bytes(update)
+            with env["offline_archives"]([candidate_cache]):
+                read = builder["registry_file"]
+                self.assertEqual(read("mod", old, cache).read_bytes(), current)
+                self.assertEqual(read("mod", new, cache).read_bytes(), update)
+                self.assertIs(read, builder["inspect"].__globals__["registry_file"])
+                with self.assertRaises(env["OfflineArchiveMissing"]):
+                    read("mod", pin(b"not cached"), cache)
+            self.assertIs(builder["registry_file"], original)
+            self.assertIs(builder["inspect"].__globals__["registry_file"], original)
+
     def test_groups_only_connected_changes_including_indirect_dependencies(self):
         deps = {
             "addon": {"dependencies": {"machine": "^1"}},
@@ -220,6 +308,18 @@ class IsolationTests(unittest.TestCase):
             self.assertEqual(row["together"]["packages"], ["core", "miner"])
             self.assertEqual(row["together"]["status"], "Requires gameplay review")
             self.assertEqual(row["together"]["result"], "verified together")
+
+    def test_a_batch_cannot_supply_a_dependency_from_another_edition_or_side(self):
+        old = {k: pin(k.encode()) | {"side": "both"} for k in ("consumer", "library")}
+        new = {k: pin((k + "2").encode()) | {"version": "2.0.0"} for k in old}
+        package = {"side": "both", "dependencies": {"library": "=2.0.0"}, "incompatible": {}}
+        check = env["check_roles"]
+        self.assertEqual(check(package, "consumer", [("example client", old)], new, old), ["example client"])
+        for pins, error in [({"consumer": old["consumer"]}, "missing"),
+                            (old | {"library": old["library"] | {"sha256": "another build",
+                                                                  "version": "1.0.0"}}, "incompatible")]:
+            with self.assertRaisesRegex(ValueError, f"example server: {error} library"):
+                check(package, "consumer", [("example server", pins)], new, old)
 
     def test_batch_builder_reads_changed_archives_only_from_scratch(self):
         build = env["builder"]["build"]

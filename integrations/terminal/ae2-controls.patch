@@ -5,7 +5,7 @@
  [[package]]
  name = "ae2-horizon-drive"
 -version = "0.8.7-preview.12.1+infinity.4"
-+version = "0.8.7-preview.12.1+infinity.6"
++version = "0.8.7-preview.12.1+infinity.7"
  dependencies = [
   "horizon-mod-api",
  ]
@@ -15,7 +15,7 @@
  [package]
  name = "ae2-horizon-drive"
 -version = "0.8.7-preview.12.1+infinity.4"
-+version = "0.8.7-preview.12.1+infinity.6"
++version = "0.8.7-preview.12.1+infinity.7"
  edition = "2024"
  license = "LGPL-3.0-or-later"
  publish = false
@@ -26,7 +26,7 @@
  namespaces = ["ae2"]
  name = "Applied Energistics 2 (Horizon preview)"
 -version = "0.8.7-preview.12.1+infinity.4"
-+version = "0.8.7-preview.12.1+infinity.6"
++version = "0.8.7-preview.12.1+infinity.7"
  description = "ME storage, automation, wireless terminals, portable cells, P2P tunnels and quantum network bridges."
  authors = ["TeamAppliedEnergistics", "Joeypc6"]
  api = "0.2"
@@ -35,7 +35,7 @@
  
  [wasm]
 -sha512 = "8d6b263825dc90604f1eccbba772e5631a78ee8402c3121595767fcb970ee5e6eff5819582a691e6328016ebf290b1d2f9554d94e3a190dab6be4466d5898ffe"
-+sha512 = "86585814b02a2c853475dc3e06cd6675fea6a8fd3153746aa6c748d8ee74a9022dbfef689dd541c06a04830037fdfbfe2fd493fe1b332cef7368c2d74891663c"
++sha512 = "c15bd8a6e64bf2857120cdd0e8f186caaa1fa703bfa48ef6909af433ad26fd75c603b8670a2f35628d41f812fb104111b06dc7efb620f5b67a5720c6b69c7e90"
  toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
 --- a/src/autocrafting.rs
 +++ b/src/autocrafting.rs
@@ -150,13 +150,21 @@
  
  pub(crate) fn neighbor(pos: Pos, side: Direction) -> Pos {
      let offset = side.normal();
-@@ -374,6 +471,71 @@
-     let n=previous.max(LAST_SEQUENCE.get()).saturating_add(1).max(time);
-     LAST_SEQUENCE.set(n);
-     n
-+}
-+
-+#[test]
+@@ -179,7 +276,9 @@
+         }
+         Some(Self { sequence: match job.get(&"sequence".into()){Some(Tag::Long(n))=>*n,_=>0}, output: parse_key(&output.to_string().ok()?)?, remaining: u32::try_from(*remaining).ok()?, requester, inventory,
+             tasks: read_keys(job.get(&"tasks".into())?)?, work, pending,
+-            paused: matches!(job.get(&"paused".into()), Some(Tag::Byte(1))) })
++            // Old CPU menus could pause the return of cancelled stock. With
++            // no order left there is no Resume button, so let the drive drain it.
++            paused: *remaining > 0 && matches!(job.get(&"paused".into()), Some(Tag::Byte(1))) })
+     }
+ 
+     fn write(&self, data: &mut Compound) {
+@@ -377,6 +476,71 @@
+ }
+ 
+ #[test]
 +fn job_controls_preserve_capacity_and_legacy_slots() {
 +    let capacity = 0xfedc_8abcu32;
 +    let mut data = [0; CPU_DATA_SLOTS];
@@ -219,10 +227,46 @@
 +    assert!(buttons.accepts(level, pos, CpuJobButtonBinding { cpu, sequence: 41, token: current }));
 +    buttons.jobs.clear();
 +    assert_ne!(buttons.token(level, pos, cpu, 41), Some(current));
++}
++
++#[test]
+ fn rebuilt_cpu_does_not_reuse_a_job_and_cancel_preserves_stock(){
+     let key=AeKey::item("minecraft:iron_ingot","",0,0);
+     let mut inventory=KeyCounter::new();
+@@ -393,6 +557,32 @@
+     let saved=Job::read(&data).unwrap();
+     assert!(!saved.paused && saved.tasks.is_empty() && saved.remaining==0);
+     assert_eq!(saved.inventory.get(&key),7);
++}
++
++#[test]
++fn paused_returns_from_older_menus_recover_without_resuming_live_orders() {
++    let log = AeKey::item("minecraft:oak_log", "", 0, 0);
++    let plank = AeKey::item("minecraft:oak_planks", "", 0, 0);
++    let mut inventory = KeyCounter::new();
++    inventory.add(&log, 15);
++    inventory.add(&plank, 4);
++    let mut job = Job {
++        sequence: 113084, output: AeKey::item("minecraft:chest", "", 0, 0),
++        remaining: 8, requester: None, inventory, tasks: vec![(plank.clone(), 15)],
++        work: Vec::new(), pending: KeyCounter::new(), paused: true,
++    };
++    let mut data = Compound::new();
++    job.write(&mut data);
++    assert!(Job::read(&data).unwrap().paused);
++    job.cancel();
++    job.paused = true; // Legacy Pause arrived after Cancel, with no cell.
++    job.write(&mut data);
++    let saved = Job::read(&data).unwrap();
++    assert!(!saved.paused);
++    assert_eq!((saved.sequence, saved.remaining), (113084, 0));
++    assert!(saved.tasks.is_empty() && saved.work.is_empty() && !saved.waiting());
++    assert_eq!(saved.inventory.get(&log), 15);
++    assert_eq!(saved.inventory.get(&plank), 4);
  }
  
- #[test]
-@@ -768,12 +930,14 @@
+ // Horizon 0342a42 rebuilds a block entity during replace_data. Its persistent
+@@ -768,12 +958,14 @@
              Self::Provider if (7.0..125.0).contains(&event.at[0])&&(16.0..36.0).contains(&event.at[1])=>Some(3),
              Self::Assembler => upgrades::machine_button(host, event, 199.0),
              Self::Cpu if !event.right && event.data.get(2).is_some_and(|&tasks| tasks != 0) && (160.0..180.0).contains(&event.at[1]) => {
@@ -243,7 +287,7 @@
              }
              Self::Cpu if !event.right && (218.0..232.0).contains(&event.at[0]) && (19.0..157.0).contains(&event.at[1]) => {
                  let pages = cpu_detail_count(event.data).div_ceil(CPU_PAGE_SIZE).max(1);
-@@ -825,7 +989,10 @@
+@@ -825,7 +1017,10 @@
                  let bar = event.data.first().copied().unwrap_or(0).clamp(0, 18) as f32;
                  if bar > 0.0 { event.draw.sprite(sprite, [176.0, 18.0 - bar, 6.0, bar], [x + 148.0, y + 66.0 - bar, 6.0, bar], None); }
              }
@@ -255,7 +299,7 @@
          }
      }
      fn block_entity_ticks(&self, _: &dyn Host, event: &mut BlockEntityTicksEvent<'_>) { event.ticks = true; }
-@@ -889,11 +1056,14 @@
+@@ -889,11 +1084,14 @@
      fn menu_button(&self, host: &mut dyn ServerHost, event: &mut MenuButtonEvent<'_>) {
          if matches!(self,Self::Provider)&&event.context.id==3{crate::devices::toggle(&mut event.entity.nbt);return;}
          if matches!(self, Self::Assembler) { upgrades::machine_click(host, event); return; }
@@ -272,7 +316,7 @@
      }
  }
  
-@@ -941,11 +1111,12 @@
+@@ -941,11 +1139,12 @@
      }
      for (left, key) in [(103.0, if paused { "gui.ae2.horizon.resume_job" } else { "gui.ae2.horizon.pause_job" }),
          (163.0, "gui.ae2.horizon.cancel_job")] {
@@ -287,7 +331,7 @@
      }
  }
  
-@@ -973,6 +1144,9 @@
+@@ -973,6 +1172,9 @@
      LAST_SEQUENCE.set(0);
      *CPU_PAGES.lock().unwrap() = None;
      CPU_ACTIONS.lock().unwrap().clear();
@@ -297,7 +341,7 @@
      MACHINE_TICKS.lock().unwrap().clear();
  }
  
-@@ -1033,18 +1207,24 @@
+@@ -1033,18 +1235,24 @@
  fn cpu_action(host: &mut dyn ServerHost, level: LevelRef, pos: Pos, action: i32) {
      let Some(network) = power::autocrafting_network(host, level, pos) else { return; };
      let Some(cluster) = network.cpus.iter().find(|cluster| cluster.members.contains(&pos)) else { return; };
@@ -328,7 +372,7 @@
          _ => return,
      }
      job.write(&mut data);
-@@ -1115,6 +1295,9 @@
+@@ -1115,6 +1323,9 @@
          network.cpus.iter().find(|cluster| cluster.members.contains(&pos)).map(|cluster| (network, cluster))
      }) else {
          set_flag(host, pos, "busy", false);
@@ -338,7 +382,7 @@
          let _ = entity.set_data_slots(host, vec![0; CPU_DATA_SLOTS]);
          sync_monitor(host, level, pos, entity, None);
          return;
-@@ -1128,9 +1311,23 @@
+@@ -1128,9 +1339,23 @@
      let job = active.as_ref().map(|(_, _, _, job)| job);
      let total = job.map_or(0, |job| job.remaining as i32);
      let remaining = job.map_or(0, |job| (i64::from(job.remaining) - job.inventory.get(&job.output)).clamp(0, i64::from(job.remaining)) as i32);
@@ -363,6 +407,15 @@
      let details = cpu_details(host, level, job);
      for &member in &cluster.members {
          set_flag(host, member, "busy", active.is_some());
+@@ -1415,7 +1640,7 @@
+     for (pos,be,mut data) in net.cpus.iter().flat_map(|c|job_holders(h,l,c)).collect::<Vec<_>>(){
+         if pos!=id.cpu{continue;}
+         let Some(mut j)=Job::read(&data)else{return false};
+-        if j.sequence!=id.sequence{return false;}
++        if j.sequence!=id.sequence || j.remaining == 0 {return false;}
+         match action{JobAction::Pause=>j.paused=true,JobAction::Resume=>j.paused=false,JobAction::Cancel=>j.cancel()}
+         j.write(&mut data);
+         return save_cpu(h, be, data)
 --- a/src/lib.rs
 +++ b/src/lib.rs
 @@ -499,9 +499,16 @@

@@ -41,7 +41,7 @@ class OutlandsTravelTests(unittest.TestCase):
         self.assertEqual(RECEIPT["edition"], paired["edition"])
         self.assertEqual(RECEIPT["archives"], paired["archives"])
         versions = {mod: pin["version"] for mod, pin in paired["pins"].items()}
-        versions["ae2"] = read(TESTS.parent / "pack/outlands-controls.json")["version"]
+        versions["ae2"] = read(TESTS.parent / "pack/outlands-controls-v6.json")["version"]
         self.assertEqual(RECEIPT["versions"], versions)
 
     def test_both_guests_earned_the_samples_and_returned(self):

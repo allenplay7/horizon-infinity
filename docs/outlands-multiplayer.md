@@ -54,7 +54,7 @@ Across the four host sessions both guests completed all eight recipe loads, each
 **Crawl through one player at a time.** A pearl can stall if nobody is at the other end. If you already threw one, stay put and ask a teammate to crawl through. When the destination loads, the first pearl can still teleport you. Avoid throwing more.
 
 1. Bring building blocks and two wooden trapdoors. Build a guarded platform to one side of the bedrock structure. Make its floor level with the bedrock just below the gateway.
-2. Stand two blocks from the center, facing the one-block opening. Mount an open wooden trapdoor behind your head in the bottom half of the block above your feet. Close it to start crawling.
+2. Stand two blocks from the center, facing the one-block opening. Set an open wooden trapdoor behind your head, hinged in the lower half of the block above your feet. The [Workshop guide](workshop-end.md#get-through-an-end-gateway) shows another placement against bedrock. Close it to start crawling.
 3. Tap forward into the opening. Stop moving as you arrive and give the next player room. Save the other trapdoor for the return.
 
 [Two guests on full Outlands](../tests/outlands-gateways.json) used the link between `-1, 75, 96` and `-5, 142, 1168`. A pearl worked immediately with a teammate waiting at the exit. Three throws toward an empty destination stalled. We temporarily loaded the destination chunks for the first one. For the other two the teammate crawled through, once in each direction. Both times the waiting player arrived too.

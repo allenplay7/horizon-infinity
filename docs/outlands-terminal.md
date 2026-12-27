@@ -31,7 +31,7 @@ To undo an existing-profile upgrade, stop everyone again and repeat the repair c
 
 **Full Outlands only.** This optional trial makes Pause, Resume and Cancel apply to the job shown in the CPU window. It also refreshes crafting recipes after a server data reload. All clients and the host need the same build. Keep the existing Workshop and registry setups separate.
 
-Back up your world and profiles, then stop every process using them. Use copies for the trial. Start from registry AE2 in a full Outlands installation or from the +infinity.4 patch above. Use the following commands from the source folder with your own paths. For solo play, omit `--server .\Server` and the pair check.
+Back up your world and profiles, then stop every process using them. Use copies for the trial. Start from registry AE2 in full Outlands, the +infinity.4 patch above or a +infinity.6 trial with its original backup. Use the following commands from the source folder with your own paths. For solo play, omit `--server .\Server` and the pair check.
 
 ```powershell
 python tools/outlands-ae2.py --controls --client "C:\Games\Outlands" --server .\Server
@@ -39,11 +39,19 @@ python tools/check-outlands.py "C:\Games\Outlands" --ae2-controls --files-only
 python tools/check-outlands-pair.py --server .\Server --client "C:\Games\Outlands" --defaults
 ```
 
-Look for **AE2 +infinity.6 verified** and a matching pair. Repeat `--client` for more local profiles. On separate machines, update and check each one. Add `--server` to the single-profile check for a server. The older `--ae2-terminal` check accepts either patched version.
+Look for **AE2 +infinity.7 verified** and a matching pair. Repeat `--client` for more local profiles. On separate machines, update and check each one. Add `--server` to the single-profile check for a server. The older `--ae2-terminal` check also accepts the older patches.
 
 To leave the trial, stop everyone and run the first command with `--undo-controls` in place of `--controls`. It restores each profile’s own previous archive from `.infinity-ae2-before-controls.hmod`. The earlier stock backup stays separate. Check the versions again before playing, since the original profiles may have used different builds. Restore the world from your own backup if needed.
 
+### Recovering a paused return
+
+In an older build, pressing Pause after a cancellation could hold items indefinitely, even if a writable cell was later installed. The trial now recognizes an order that was already cancelled and lets storage take its remaining items. Make sure there is room for all the item types. Keep the original backups when updating from `+infinity.6`. Undo restores the archive from before the trial. The [.7 Windows test](outlands-smoke.md) indexed 5,588 recipes on each launch and verified a rollback to .4.
+
+In a [Workshop reproduction](workshop-terminal.md#when-cancelled-items-stay-in-the-cpu), the same saved network returned 15 logs and four planks after one Resume click on `+infinity.4` or automatically with `+infinity.7`.
+
 ### What the trial checked
+
+The following tests used `+infinity.6`.
 
 - **Solo recovery.** A copy of the interrupted order started with 11 logs and 20 planks. We saved it paused with six logs and 40 planks. Resume after reload finished with 64 stored planks and the original two in the player’s inventory.
 - **Two players on one CPU.** Both guests pressed Resume, then Pause. The restarted host kept 12 planks and 13 logs in the paused 64-plank order. Both players pressed Cancel. Those 25 items returned once. One player left the CPU open while the other requested 52 planks. Fresh Pause and Resume clicks controlled that replacement order. The CPU finished idle with 52 planks in storage.

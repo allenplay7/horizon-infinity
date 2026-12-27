@@ -293,8 +293,8 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
         filename = stock["url"].rsplit("/", 1)[-1]
         if (mods / filename).is_file():
             archives[filename], version = ae2_edition(mods, stock)
-            if ae2_controls and version != stock["version"] + "+infinity.6":
-                raise ValueError(f"Expected the AE2 controls trial (+infinity.6), found {version}")
+            if ae2_controls and version != stock["version"] + "+infinity.7":
+                raise ValueError(f"Expected the AE2 controls trial (+infinity.7), found {version}")
             if ae2_terminal and archives[filename] == stock["sha256"]:
                 raise ValueError("Expected the AE2 terminal patch, found registry AE2")
     select_tool_wear_pin(mods, pins, archives)
@@ -388,8 +388,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", type=Path)
     parser.add_argument("--server", action="store_true")
-    parser.add_argument("--ae2-terminal", action="store_true", help="Require a reviewed AE2 terminal patch (+infinity.4 or +infinity.6)")
-    parser.add_argument("--ae2-controls", action="store_true", help="Require the AE2 controls trial (+infinity.6)")
+    parser.add_argument("--ae2-terminal", action="store_true", help="Require a reviewed AE2 terminal or controls patch")
+    parser.add_argument("--ae2-controls", action="store_true", help="Require the current AE2 controls trial (+infinity.7)")
     parser.add_argument("--world", default="InfinityOutlandsPlus")
     parser.add_argument("--native-jei", action="store_true", help="Expect the reversible native viewer layout")
     parser.add_argument("--small-structures", action="store_true", help="Require Small Structures in the world ZIPs")
@@ -419,7 +419,8 @@ def main():
         if digest == stock["sha256"]:
             print(f"Registry AE2 verified ({version}). Opening a busy CPU can stop AE2. See docs/outlands-terminal.md.")
         else:
-            print(f"AE2 +{version.split('+', 1)[1]} verified ({version}). Match the host and all clients.")
+            label = "Legacy AE2" if version.endswith("+infinity.6") else "AE2"
+            print(f"{label} +{version.split('+', 1)[1]} verified ({version}). Match the host and all clients.")
     if args.hud:
         print("Client HUD matches fresh defaults.")
     if args.native_jei:

@@ -19,7 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 TOOL = runpy.run_path(str(ROOT / "tools/outlands-ae2.py"))
 STOCK_VERSION = "0.8.7-preview.12.1"
 PATCHED_VERSION = STOCK_VERSION + "+infinity.4"
-CONTROLS_VERSION = STOCK_VERSION + "+infinity.6"
+CONTROLS_VERSION = STOCK_VERSION + "+infinity.7"
+LEGACY_CONTROLS_VERSION = STOCK_VERSION + "+infinity.6"
 NAME = f"ae2_horizon-{STOCK_VERSION}.hmod"
 
 
@@ -40,6 +41,7 @@ class Ae2RepairTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         self.stock, self.patched, self.controls = map(archive, (STOCK_VERSION, PATCHED_VERSION, CONTROLS_VERSION))
+        self.legacy = archive(LEGACY_CONTROLS_VERSION)
         self.pin = {"version": STOCK_VERSION, "api": "0.2", "size": len(self.stock),
                     "url": f"https://example.test/{NAME}", "sha256": digest(self.stock)}
         self.reviewed = {"ae2": {"file": NAME, "original_file": NAME, "version": PATCHED_VERSION,
@@ -69,6 +71,16 @@ class Ae2RepairTests(unittest.TestCase):
         installed = home / "horizon-mods" / NAME
         os.link(self.stock_path, installed)
         return home, installed
+
+    def stage_legacy(self, home, installed, backup):
+        legacy_pin = self.controls_pin | {"version": LEGACY_CONTROLS_VERSION, "sha256": digest(self.legacy)}
+        (self.controls_pin_path.parent / "outlands-controls-v6.json").write_text(
+            json.dumps(legacy_pin), encoding="utf-8")
+        staged = home / "legacy.hmod"
+        staged.write_bytes(self.legacy)
+        staged.replace(installed)
+        if backup is not None:
+            (home / TOOL["CONTROLS_BACKUP"]).write_bytes(backup)
 
     def repair(self, homes, *, restore=False, controls=False):
         def resolve(cache, pin, *, controls=False):
@@ -281,11 +293,78 @@ class Ae2RepairTests(unittest.TestCase):
         self.assertEqual((server / TOOL["BACKUP"]).read_bytes(), self.stock)
         self.assertEqual((server / TOOL["CONTROLS_BACKUP"]).read_bytes(), self.patched)
 
+    def test_legacy_controls_are_recognized_only_with_the_exact_optional_pin(self):
+        candidate = self.root / "old.hmod"
+        candidate.write_bytes(self.legacy)
+        with self.assertRaisesRegex(ValueError, "Unrecognized AE2"):
+            TOOL["inspect"](candidate, self.pin)
+        home, installed = self.profile("guest")
+        self.stage_legacy(home, installed, self.stock)
+        self.assertEqual(TOOL["inspect"](candidate, self.pin), (digest(self.legacy), LEGACY_CONTROLS_VERSION))
+        candidate.write_bytes(self.legacy + b"changed")
+        with self.assertRaisesRegex(ValueError, "Unrecognized AE2"):
+            TOOL["inspect"](candidate, self.pin)
+
+    def test_legacy_upgrade_preserves_first_backups_and_undo_handles_both_releases(self):
+        client, guest_archive = self.profile("guest")
+        server, host_archive = self.profile("host")
+        self.repair([server])
+        self.stage_legacy(client, guest_archive, self.stock)
+        self.stage_legacy(server, host_archive, self.patched)
+        for restore in (False, True):
+            with self.assertRaisesRegex(ValueError, "--undo-controls first"):
+                self.repair([client, server], restore=restore)
+        self.assertEqual(self.repair([client, server], controls=True), 2)
+        self.assertEqual(self.repair([client, server], controls=True), 0)
+        for home, installed, original in ((client, guest_archive, self.stock),
+                                          (server, host_archive, self.patched)):
+            self.assertEqual(installed.read_bytes(), self.controls)
+            self.assertEqual((home / TOOL["CONTROLS_BACKUP"]).read_bytes(), original)
+        self.assertEqual((server / TOOL["BACKUP"]).read_bytes(), self.stock)
+        self.stage_legacy(client, guest_archive, None)
+        self.assertEqual(self.repair([client, server], controls=True, restore=True), 2)
+        self.assertEqual(guest_archive.read_bytes(), self.stock)
+        self.assertEqual(host_archive.read_bytes(), self.patched)
+
+    def test_legacy_upgrade_and_undo_refuse_missing_or_unverified_backups(self):
+        client, guest_archive = self.profile("guest")
+        server, host_archive = self.profile("host")
+        self.stage_legacy(server, host_archive, None)
+        backup = server / TOOL["CONTROLS_BACKUP"]
+        for bad in (None, self.legacy, self.controls, b"unexpected"):
+            if bad is not None:
+                backup.write_bytes(bad)
+            for restore in (False, True):
+                with self.subTest(bad=bad is not None, restore=restore), self.assertRaises(ValueError):
+                    self.repair([client, server], controls=True, restore=restore)
+                self.assertEqual(host_archive.read_bytes(), self.legacy)
+                self.assertEqual(guest_archive.read_bytes(), self.stock)
+                self.assertFalse((client / TOOL["CONTROLS_BACKUP"]).exists())
+
+    def test_failed_legacy_upgrade_restores_both_legacy_archives(self):
+        client, guest_archive = self.profile("guest")
+        server, host_archive = self.profile("host")
+        self.stage_legacy(client, guest_archive, self.stock)
+        self.stage_legacy(server, host_archive, self.patched)
+        replace = Path.replace
+
+        def fail_second(source, target):
+            if source.name == "next.hmod" and target == host_archive:
+                raise PermissionError("host archive remained open")
+            return replace(source, target)
+
+        with patch.object(Path, "replace", fail_second), self.assertRaisesRegex(PermissionError, "remained open"):
+            self.repair([client, server], controls=True)
+        for home, installed, original in ((client, guest_archive, self.stock),
+                                          (server, host_archive, self.patched)):
+            self.assertEqual(installed.read_bytes(), self.legacy)
+            self.assertEqual((home / TOOL["CONTROLS_BACKUP"]).read_bytes(), original)
+
     def test_outlands_audits_both_patches_and_compares_actual_versions(self):
         audit = runpy.run_path(str(ROOT / "tools/check-outlands.py"))
         pair = runpy.run_path(str(ROOT / "tools/check-outlands-pair.py"))
         host, _ = self.profile("host")
-        client, _ = self.profile("client")
+        client, guest_archive = self.profile("client")
         companion = "infinity_local_world_registrations"
         companion_payload = archive("0.1.0", mod=companion)
         for world in (host / "InfinityOutlandsPlus", client / "saves/InfinityOutlandsPlus"):
@@ -311,16 +390,26 @@ class Ae2RepairTests(unittest.TestCase):
             self.assertEqual(audit["check"](host, server=True, ae2_terminal=True), [])
             with self.assertRaisesRegex(ValueError, "controls trial"):
                 audit["check"](host, server=True, ae2_controls=True)
+            self.stage_legacy(client, guest_archive, self.patched)
+            self.assertEqual(audit["check"](client, ae2_terminal=True), [])
+            with self.assertRaisesRegex(ValueError, "Expected the AE2 controls trial"):
+                audit["check"](client, ae2_controls=True)
+            out = StringIO()
+            with patch.object(sys, "argv", ["check-outlands.py", str(client), "--files-only"]), redirect_stdout(out):
+                audit["main"]()
+            self.assertIn(f"Legacy AE2 +infinity.6 verified ({LEGACY_CONTROLS_VERSION})", out.getvalue())
             self.repair([host], controls=True)
             self.assertEqual(audit["check"](host, server=True, ae2_controls=True, ae2_terminal=True), [])
             message, = pair["check_pair"](host, [client], "InfinityOutlandsPlus", "InfinityOutlandsPlus")
             self.assertIn(f"Host has {NAME} ({CONTROLS_VERSION}, SHA-256 {digest(self.controls)[:12]}", message)
-            self.assertIn(f"Client has {NAME} ({PATCHED_VERSION}, SHA-256 {digest(self.patched)[:12]}", message)
+            self.assertIn(f"Client has {NAME} ({LEGACY_CONTROLS_VERSION}, SHA-256 {digest(self.legacy)[:12]}", message)
+            self.repair([client], controls=True)
+            self.assertEqual(pair["check_pair"](host, [client], "InfinityOutlandsPlus", "InfinityOutlandsPlus"), [])
             out = StringIO()
             argv = ["check-outlands.py", str(host), "--server", "--files-only", "--ae2-controls"]
             with patch.object(sys, "argv", argv), redirect_stdout(out):
                 audit["main"]()
-            self.assertIn(f"AE2 +infinity.6 verified ({CONTROLS_VERSION})", out.getvalue())
+            self.assertIn(f"AE2 +infinity.7 verified ({CONTROLS_VERSION})", out.getvalue())
 
 
 class CachedAe2ReleaseTest(unittest.TestCase):

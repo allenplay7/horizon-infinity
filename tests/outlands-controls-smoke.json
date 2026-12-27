@@ -35,10 +35,10 @@
       },
       "report": {
         "chunks": 117,
-        "meshed_sections": 2273,
-        "frames": 3382,
+        "meshed_sections": 2288,
+        "frames": 3389,
         "generated": 117,
-        "elapsed_seconds": 24.3874407
+        "elapsed_seconds": 23.9354683
       },
       "failures": []
     },
@@ -71,23 +71,22 @@
         "unread:structory/tags/worldgen/structure": 1,
         "unread:structory/worldgen": 1,
         "unread:structory/worldgen/structure": 1,
-        "unread:towns-and-towers/tags/worldgen/structure": 4,
-        "late-leave-on-shutdown": 1
+        "unread:towns-and-towers/tags/worldgen/structure": 4
       },
       "report": {
         "chunks": 117,
         "meshed_sections": 1931,
-        "frames": 2009,
+        "frames": 2017,
         "generated": 117,
-        "elapsed_seconds": 18.1659121
+        "elapsed_seconds": 18.3066658
       },
       "failures": []
     }
   ],
   "file_errors": 0,
   "ae2": {
-    "version": "0.8.7-preview.12.1+infinity.6",
-    "sha256": "95d1c311e93b3fb28aa741327f4d5a7a1b869e77c7929c8831cb5f9bbfb7ea3e"
+    "version": "0.8.7-preview.12.1+infinity.7",
+    "sha256": "c4633565fc89ff8f2c63d25c4d909a8536f25519d186496524f8822163c09e8d"
   },
   "jei": {
     "version": "0.5.0+infinity.5",

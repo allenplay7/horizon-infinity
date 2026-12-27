@@ -15,7 +15,7 @@
 
 The hand-placed trapdoor worked in Survival. We also used commands to make test platforms, approach the gates and reach the return gate below the island. The crawl itself carried the player between islands in both directions, twice.
 
-**If a pearl stalls, avoid throwing more.** The first throw can still move you later when the destination becomes active. The gateway advancement alone does not confirm that you travelled.
+**If a pearl stalls, avoid throwing more.** The first throw can still move you later when the destination becomes active. The gateway advancement alone does not confirm that you travelled. In [two-player Outlands](outlands-multiplayer.md#using-an-end-gateway), a teammate crawling through also brought the thrower along.
 
 ## Find your return gateway
 

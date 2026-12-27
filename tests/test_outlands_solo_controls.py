@@ -86,7 +86,7 @@ class OutlandsSoloControlFixtureTests(unittest.TestCase):
         self.assertRegex(result["components"], rf'gui\.ae2\.horizon\.stored",with:\[{TOTAL_PLANKS}\]')
 
         log = (self.folder / "sixsolo.log").read_text(encoding="utf-8")
-        pin = read(TESTS.parent / "pack/outlands-controls.json")
+        pin = read(TESTS.parent / "pack/outlands-controls-v6.json")
         self.assertIn(f"when the world was saved, now {pin['version']}", log)
         self.assertEqual(log.count("JEI crafting ready: 5588 recipes,"), 2)
         self.assertNotRegex(log, r"stopped its group|wasm trap:")

@@ -103,7 +103,7 @@ Add `--ae2-terminal` to smoke-test the optional AE2 terminal patch. The file che
 python tools/smoke-outlands.py "PATH_TO_VERSIONS/nightly-2026-12-25-0342a42" ae2-terminal-results --work-dir . --ae2-terminal
 ```
 
-Use `--ae2-controls` to exercise the [job-specific controls trial](outlands-terminal.md#try-job-specific-controls). The runner patches the same stopped .4 profile to .6, checks .6 and JEI .5 before each launch and after shutdown, then restores and verifies .4. See `ae2_controls_undo` in the [recorded Windows run](../tests/outlands-controls-smoke.json). The Windows run indexed 5,588 recipes on both launches and left zero map regions pending. Horizon logged one dropped leave notification on exit after reopening. This checks startup and rollback. The [separate gameplay checks](outlands-terminal.md#what-the-trial-checked) cover actual orders.
+Use `--ae2-controls` to exercise the [job-specific controls trial](outlands-terminal.md#try-job-specific-controls). The runner patches the same stopped .4 profile to .7, checks .7 and JEI .5 before each launch and after shutdown, then restores and verifies .4. See `ae2_controls_undo` in the [recorded Windows run](../tests/outlands-controls-smoke.json). The Windows run indexed 5,588 recipes on both launches and left zero map regions pending. The [earlier .6 run](../tests/outlands-controls-v6-smoke.json) logged one dropped leave notification on exit after reopening. This checks startup and rollback. The [separate gameplay checks](outlands-terminal.md#what-the-trial-checked) cover actual orders.
 
 ```powershell
 python tools/smoke-outlands.py "PATH_TO_VERSIONS/nightly-2026-12-25-0342a42" ae2-controls-results --work-dir . --ae2-controls

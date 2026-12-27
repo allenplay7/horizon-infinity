@@ -137,7 +137,13 @@ python -m unittest discover -s tests -v
 
 The [release watcher](../tools/watch.py) reads the edition locks and the listed pack manifest. The [candidate checker](../tools/check-updates.py) compares each distinct pin with the latest active registry file and inspects changed archives in temporary storage. It skips blocked catalog entries unless another profile uses them.
 
-The original 20-package build gets a test rebuild for each change. When connected dependencies change together, the report keeps the single-package results and adds a `together` result for the group. Other profiles get manifest and dependency checks.
+The original 20-package build gets a test rebuild for each change. When connected dependencies change together, the report keeps the single-package results and adds a `together` result for the group. For full Outlands and listed RC2, the checker matches each source pin to its edition. It checks the candidate's declared dependencies and conflicts against that edition's client and server roles separately. A client-only overlay cannot satisfy a required server dependency. Other profiles, including Workshop, get archive and manifest inspection where there is no exact role match.
+
+To repeat the check without downloading files, put the exact registry archives in a local folder alongside the usual cache and run this from the source checkout. Missing files appear as incomplete reviews. Use a separate output path to preserve the published report.
+
+```powershell
+python tools/check-updates.py --offline --archive-cache .\Candidates --output .\offline-review.json
+```
 
 For an AE2 candidate the checker compares 45 Survival definitions with the pinned archive. They cover selected drops, the Certus tag, recipes for Workshop power, the [Storage kit](outlands.md#storage-kit-shopping-list) and [autocrafting](outlands-terminal.md), plus the item definitions used to print processors and encode patterns. A mismatch stops the candidate rebuild for review. Machine code and world pack overrides need separate checks.
 

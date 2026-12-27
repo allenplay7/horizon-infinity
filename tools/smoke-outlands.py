@@ -329,12 +329,14 @@ def smoke(game, output, work_dir=None, *, native_tag=None, trust=False, ae2_term
     editions = {}
     if ae2_terminal or ae2_controls:
         terminal = audit["read"]("pack/workshop-terminal.json")["ae2"]
-        editions["ae2"] = audit["read"]("pack/outlands-controls.json") if ae2_controls else terminal
+        editions["ae2"] = terminal
         if not native:
             editions["jei"] = audit["read"]("pack/jei-batches.json")
     if ae2_controls:
-        repair = runpy.run_path(str(TOOLS / "outlands-ae2.py"))["repair"]
+        ae2 = runpy.run_path(str(TOOLS / "outlands-ae2.py"))
+        repair = ae2["repair"]
         stock = audit["read"]("pack/pack.lock.json")["ae2_horizon"]
+        editions["ae2"] = ae2["_controls"](stock)
         cache = Path(os.getenv("INFINITY_CACHE", TOOLS.parent / ".cache"))
     runs = []
     observed = {}
@@ -394,7 +396,7 @@ def main():
     ae2.add_argument("--ae2-terminal", action="store_true",
                      help="Install and verify the Full Outlands AE2 terminal patch (+infinity.4)")
     ae2.add_argument("--ae2-controls", action="store_true",
-                     help="Try the Full Outlands AE2 controls patch (+infinity.6) with the current WASM viewer")
+                     help="Try the Full Outlands AE2 controls patch (+infinity.7) with the current WASM viewer")
     parser.add_argument("--trust-native-code", action="store_true",
                         help="Run the specified installed build with your Windows account permissions")
     args = parser.parse_args()

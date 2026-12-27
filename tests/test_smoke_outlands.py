@@ -25,15 +25,17 @@ class OutlandsSmokeTests(unittest.TestCase):
         self.check_recorded_runs(report)
 
     def test_recorded_controls_upgrade_and_undo(self):
-        report = json.loads((TOOLS.parent / "tests/outlands-controls-smoke.json").read_bytes())
-        self.assertTrue(report["ae2_controls"])
-        self.check_recorded_runs(report)
-        for name, path in [("ae2", "outlands-controls"), ("jei", "jei-batches"),
-                           ("ae2_controls_undo", "workshop-terminal")]:
-            pin = json.loads((TOOLS.parent / f"pack/{path}.json").read_bytes())
-            if name == "ae2_controls_undo":
-                pin = pin["ae2"]
-            self.assertEqual(report[name], {key: pin[key] for key in ("version", "sha256")})
+        for suffix in ("-v6", ""):
+            with self.subTest(suffix=suffix):
+                name = f"outlands-controls{suffix}"
+                report = json.loads((TOOLS.parent / f"tests/{name}-smoke.json").read_bytes())
+                self.assertTrue(report["ae2_controls"])
+                self.check_recorded_runs(report)
+                for field, path in (("ae2", name), ("jei", "jei-batches"), ("ae2_controls_undo", "workshop-terminal")):
+                    pin = json.loads((TOOLS.parent / f"pack/{path}.json").read_bytes())
+                    if field == "ae2_controls_undo":
+                        pin = pin["ae2"]
+                    self.assertEqual(report[field], {key: pin[key] for key in ("version", "sha256")})
 
     def check_recorded_runs(self, report):
         self.assertEqual(report["file_errors"], 0)
@@ -70,19 +72,19 @@ class OutlandsSmokeTests(unittest.TestCase):
         self.ae2_filename = "ae2_horizon-0.8.7-preview.12.1.hmod"
         self.terminal = {"file": self.ae2_filename, "version": "0.8.7-preview.12.1+infinity.4",
                          "sha256": sha256(b"terminal edition").hexdigest()}
-        self.controls = {"file": self.ae2_filename, "version": "0.8.7-preview.12.1+infinity.6",
+        self.controls = {"file": self.ae2_filename, "version": "0.8.7-preview.12.1+infinity.7",
                          "sha256": sha256(b"controls edition").hexdigest()}
         self.jei = {"file": "jei_horizon-0.5.0+infinity.5.hmod", "version": "0.5.0+infinity.5",
                     "sha256": sha256(b"current viewer").hexdigest()}
         self.stock = {"version": "0.8.7-preview.12.1"}
-        pins = {"pack/workshop-terminal.json": {"ae2": self.terminal}, "pack/outlands-controls.json": self.controls,
+        pins = {"pack/workshop-terminal.json": {"ae2": self.terminal},
                 "pack/jei-batches.json": self.jei, "pack/pack.lock.json": {"ae2_horizon": self.stock}}
         self.repair = Mock(side_effect=self.repair_fixture)
         workers = {
             "outlands-viewer.py": runpy.run_path(str(TOOLS / "outlands-viewer.py")),
             "check-outlands.py": {"check": self.check, "read": pins.__getitem__},
             "check-session.py": runpy.run_path(str(TOOLS / "check-session.py")),
-            "outlands-ae2.py": {"repair": self.repair},
+            "outlands-ae2.py": {"repair": self.repair, "_controls": self.controls_fixture},
         }
         patcher = patch.dict(TOOL["smoke"].__globals__, {
             "install_profile": self.install,
@@ -98,6 +100,10 @@ class OutlandsSmokeTests(unittest.TestCase):
         mods.mkdir(parents=True)
         (mods / self.ae2_filename).write_bytes(b"terminal edition")
         (mods / self.jei["file"]).write_bytes(b"current viewer")
+
+    def controls_fixture(self, stock):
+        self.assertEqual(stock, self.stock)
+        return self.controls
 
     def repair_fixture(self, homes, _cache, stock, *, controls, restore=False):
         self.assertTrue(controls)

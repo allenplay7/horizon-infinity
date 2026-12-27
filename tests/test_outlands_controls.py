@@ -304,10 +304,10 @@ class OutlandsControlTests(unittest.TestCase):
 
     def test_candidate_matches_the_locked_build(self):
         root = TESTS.parent
-        pin = read(root / "pack/outlands-controls.json")
+        pin = read(root / "pack/outlands-controls-v6.json")
         self.assertEqual(self.candidate["version"], pin["version"])
         self.assertEqual(self.candidate["sha256"], pin["sha256"])
-        patch = root / "integrations/terminal/ae2-controls.patch"
+        patch = root / "integrations/terminal/ae2-controls-v6.patch"
         self.assertEqual(sha256(patch.read_bytes()).hexdigest(), pin["patch_sha256"])
         self.assertEqual(self.candidate["recipe_index_invalidation"], "tags_updated(ServerDataLoad)")
         self.assertEqual(self.candidate_observed["rust_only"], self.observed["rust_only"])

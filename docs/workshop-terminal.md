@@ -100,6 +100,14 @@ We sampled the two screens in sequence. This covers two local Survival guests us
 
 [Screen readings and inventories](../tests/workshop-cpu-display.json) · [Save checks](../tests/test_workshop_cpu_display.py) · [Repeat the screen check](../integrations/terminal/README.md#sample-two-cpu-windows)
 
+### When cancelled items stay in the CPU
+
+**Restore a writable cell and check the CPU.** On `+infinity.4`, if you know a teammate already cancelled this order and the CPU says *Crafting job paused*, press **Resume** once. Verify the materials in the terminal before ordering again. Resume on an unfinished order continues crafting.
+
+In a [two-player test](../tests/workshop-return-pause.json) we took the only cell out of the drive while making eight chests. Both guests pressed Cancel together twice. The CPU kept 15 logs and four planks until storage was available. It still accepted a Pause click after cancellation. Reinstalling the cell and restarting did not clear that pause. Resume returned all 19 items once. The original 45 chests were untouched.
+
+We also tested a private Workshop copy with the `+infinity.7` controls build. It recovered the same save automatically. We used the returned materials for a new eight-chest order. The CPU stayed paused with 14 logs and eight planks across restart. After Resume we raised the tick target to 60 until the order finished. The closed save held 53 chests and no leftover ingredients. These were assisted Windows loopback tests using a Creative Energy Cell and the earlier XNet resources. On five of six starts the host fell about two seconds behind before the first guest joined. The normal Workshop repair still installs `+infinity.4`. Use the Workshop repair command above for this edition.
+
 ### When both players press Cancel
 
 **Wait for Ready before placing another order.** If two people are watching, agree who will control the job. In AE2 `+infinity.4`, Cancel sends a button number without the job identifier. A delayed click could reach a replacement order on the same CPU. We have not reproduced that delay in play.

@@ -1,4 +1,5 @@
 """Test registry changes without replacing installed mods, locks or published artifacts."""
+import argparse
 from collections import Counter
 import contextlib
 import hashlib
@@ -6,9 +7,11 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import runpy
 import subprocess
 import tempfile
+import tomllib
 from zipfile import BadZipFile, ZipFile
 
 TOOLS = Path(__file__).resolve().parent
@@ -26,14 +29,8 @@ def registry_pins(pins, ports):
                        if v["sha256"] == pin["sha256"]), pin) for key, pin in pins.items()}
 
 
-def check_manifest(key, release, pins, scratch):
-    path = builder["registry_file"](key, release, scratch)
-    package, findings, _, _ = audit["inspect"](path, None, audit["TARGET"])
-    if package["id"] != key or package["version"] != release["version"]:
-        raise ValueError("Archive identity differs from the registry")
-    issues = [code for level,code,_ in findings if level == "error"]
-    if release["game"] != audit["TARGET"]["game"]:
-        issues.append("different-game-target")
+def dependency_issues(package, pins):
+    issues = []
     for dependency, rule in package["dependencies"].items():
         optional = isinstance(rule, dict) and rule.get("optional")
         requirement = rule["version"] if isinstance(rule, dict) else rule
@@ -44,8 +41,21 @@ def check_manifest(key, release, pins, scratch):
             issues.append("incompatible " + dependency)
     for other, rule in package["incompatible"].items():
         requirement = rule["version"] if isinstance(rule, dict) else rule
-        if other in pins and audit["version_matches"](requirement, pins[other]["version"]):
+        if other in pins and (requirement == "*" or audit["version_matches"](requirement, pins[other]["version"])):
             issues.append("conflict " + other)
+    return issues
+
+
+def check_manifest(key, release, pins, scratch):
+    path = builder["registry_file"](key, release, scratch)
+    package, findings, _, _ = audit["inspect"](path, None, audit["TARGET"])
+    if package["id"] != key or package["version"] != release["version"]:
+        raise ValueError("Archive identity differs from the registry")
+    issues = [code for level, code, _ in findings if level == "error"]
+    if release["game"] != audit["TARGET"]["game"]:
+        issues.append("different-game-target")
+    if pins is not None:
+        issues.extend(dependency_issues(package, pins))
     if issues:
         raise ValueError(", ".join(issues))
     if key == "ae2_horizon":
@@ -53,6 +63,62 @@ def check_manifest(key, release, pins, scratch):
         cache = Path(os.environ.get("INFINITY_CACHE", ROOT / ".cache"))
         baseline = builder["registry_file"](key, stock, cache)
         compare_ae2_progression(baseline, path)
+    return package
+
+
+def role_pins(pins):
+    if {pin["side"] for pin in pins.values()} - {"both", "client", "server"}:
+        raise ValueError("Invalid staged package side")
+    return {role: {key: pin for key, pin in pins.items() if pin["side"] in (role, "both")}
+            for role in ("client", "server")}
+
+
+def staged_profiles(root=ROOT):
+    def read(path):
+        return json.loads((root / path).read_bytes())
+
+    layers = (read("pack/expansion.lock.json")["mods"] | read("pack/frontier.json")["packages"]
+              | read("pack/outlands.json")["packages"])
+    declared = read("database/dependencies.json")
+    outlands = {key: pin | {"side": declared[key]["side"]}
+                for key, pin in read("pack/pack.lock.json").items()} | layers
+    patches = read("pack/miner-inventory.json")
+    for path in ("jei-batches", "miner-power", "map-scan", "waila-replies", "tool-wear"):
+        patch = read(f"pack/{path}.json")
+        patches[patch["id"]] = patch
+    for key, patch in patches.items():
+        stock = outlands[key]
+        if any(patch["source"][field] != stock[field] for field in ("version", "sha256")):
+            raise ValueError(f"Full Outlands patch source differs from its pin: {key}")
+        outlands[key] = stock | {"version": patch["version"], "sha256": patch["sha256"],
+                                "source_pin": (stock["version"], stock["sha256"])}
+    outlands.update(read("pack/client-extras.json")["packages"])
+    compact = read("pack/compression.json")["inputs"]["compact_blocks"]
+    content = read("pack/content.lock.json")
+    local = {key: content[key] for key in ("infinity_core", "infinity_expedition", "infinity_expedition_core")}
+    local["compact_blocks"] = compact
+    local["infinity_local_world_registrations"] = {"version": "0.1.0"}
+    outlands.update({key: pin | {"side": "both"} for key, pin in local.items()})
+
+    manifest = tomllib.loads((root / "registry/horizon-modpack.toml").read_text("utf-8"))
+    listed_sides = read("registry/sides.json")
+    if listed_sides.keys() != {pin["id"] for pin in manifest["mods"]}:
+        raise ValueError("Listed archive and side table differ")
+    listed = {pin["id"]: pin | {"side": listed_sides[pin["id"]]} for pin in manifest["mods"]}
+    return {"Full Outlands": role_pins(outlands), "Outlands RC2": role_pins(listed)}
+
+
+def matches(pin, old):
+    identity = old["version"], old["sha256"]
+    return identity in ((pin["version"], pin.get("sha256")), pin.get("source_pin"))
+
+
+def staged_contexts(profiles, key, old):
+    for label, sides in profiles.items():
+        for role, pins in sides.items():
+            pin = pins.get(key)
+            if pin and matches(pin, old):
+                yield f"{label} {role}", pins
 
 
 def ae2_progression_paths():
@@ -125,16 +191,44 @@ def compare_ae2_progression(baseline, candidate):
     return len(paths)
 
 
-def review(key, release, registry, trial, scratch):
-    pins = (registry if key in registry else trial) | {key: release}
-    check_manifest(key, release, pins, scratch)
+def check_roles(package, key, contexts, candidates, sources=None):
+    """A batch can change only the archives that actually ship together on this side."""
+    checked = []
+    failures = []
+    for role, staged in contexts:
+        replacements = {
+            name: pin for name, pin in candidates.items()
+            if name in staged and (sources is None or matches(staged[name], sources[name]))
+        }
+        issues = dependency_issues(package, staged | replacements)
+        side = staged[key]["side"]
+        if package["side"] != side:
+            issues.append(f"side changes from {side} to {package['side']}")
+        if issues:
+            failures.append(f"{role}: {', '.join(issues)}")
+        checked.append(role)
+    if failures:
+        raise ValueError("; ".join(failures))
+    return checked
+
+
+def review(key, release, registry, contexts, scratch):
+    pins = registry | {key: release} if key in registry else None
+    package = check_manifest(key, release, pins, scratch)
+    checked = check_roles(package, key, contexts, {key: release})
+    if checked:
+        scope = "Candidate dependencies and conflicts checked for " + ", ".join(checked) + "."
+    else:
+        scope = "Archive manifest checked. No exact staged role was identified for dependency review."
     if key in ("compact_blocks", "vastcompressed"):
         check_compression(key, release, scratch)
         if key not in registry:
-            return "Manifest and dependencies checked. Both Outlands and Workshop compression ZIPs reproduced."
+            return scope + " Both Outlands and Workshop compression ZIPs reproduced."
     if key not in registry:
-        return "Trial manifest and dependencies checked. Rebuild both sides before gameplay review."
+        return scope + " Rebuild both sides before gameplay review."
     result = build_review(pins, {key}, scratch)
+    if checked:
+        result += " " + scope
     if key == "ae2_horizon":
         result += " AE2 Survival recipe, tag, drop and item definitions matched. Retest inscribing and autocrafting."
     return result
@@ -211,7 +305,13 @@ def related_groups(changed, dependencies):
 REVIEW_ERRORS = (OSError, ValueError, KeyError, TypeError, BadZipFile, subprocess.SubprocessError)
 
 
+class OfflineArchiveMissing(ValueError):
+    pass
+
+
 def failure(error):
+    if isinstance(error, OfflineArchiveMissing):
+        return {"status": "Offline review incomplete", "result": str(error)}
     detail = str(error)[:350] if isinstance(error, (ValueError, KeyError)) else type(error).__name__
     return {"status": "Static checks failed", "result": detail}
 
@@ -275,14 +375,15 @@ def apply_gameplay_evidence(batch, candidates):
         batch["reason"] = run["decision"]
 
 
-def evaluate(ports, registry, trial, extras=()):
+def evaluate(ports, registry, trial, extras=(), *, profiles=None):
     with tempfile.TemporaryDirectory() as folder:
-        return review_all(ports, registry, trial, extras, Path(folder))
+        return review_all(ports, registry, trial, extras, Path(folder), profiles=profiles)
 
 
-def review_all(ports, registry, trial, extras, scratch):
+def review_all(ports, registry, trial, extras, scratch, *, profiles=None):
     results = {}
     rebuild = registry_pins(registry, ports)
+    profiles = staged_profiles() if profiles is None else profiles
     groups = [("registry", registry), ("trial", trial)]
     groups.extend(("trial", {pin["id"]: pin}) for pin in extras)
     seen = set()
@@ -314,7 +415,7 @@ def review_all(ports, registry, trial, extras, scratch):
                 record["note"] = "Independent upstream pin. Registry differences can be older builds."
             try:
                 public = rebuild if profile == "registry" else {}
-                record["result"] = review(key, new, public, registry | trial, scratch)
+                record["result"] = review(key, new, public, staged_contexts(profiles, key, old), scratch)
                 record["status"] = "Requires gameplay review"
                 if key in ("compact_blocks", "vastcompressed"):
                     compression_evidence(record, key, new)
@@ -328,7 +429,9 @@ def review_all(ports, registry, trial, extras, scratch):
         batch = {"packages": group}
         try:
             for key, new in candidates.items():
-                check_manifest(key, new, pins, scratch)
+                package = check_manifest(key, new, pins, scratch)
+                contexts = staged_contexts(profiles, key, registry[key])
+                check_roles(package, key, contexts, candidates, registry)
             batch["result"] = build_review(pins, group, scratch)
             batch["status"] = "Requires gameplay review"
             apply_gameplay_evidence(batch, candidates)
@@ -339,8 +442,47 @@ def review_all(ports, registry, trial, extras, scratch):
     return results
 
 
-if __name__ == "__main__":
-    report = evaluate(load("database/horizon-ports.json"), *tracked_pins())
-    (ROOT / "database/candidates.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n",
-                                                   encoding="utf8", newline="\n")
+@contextlib.contextmanager
+def offline_archives(caches):
+    def cached(key, pin, cache):
+        url = pin["url"]
+        if not url.startswith(REGISTRY_URL) or not re.fullmatch(
+                r"[A-Za-z0-9_+%.-]+/[A-Za-z0-9_+%.-]+[.]hmod", url.removeprefix(REGISTRY_URL)):
+            raise ValueError("Untrusted registry archive URL")
+        filename = url.rsplit("/", 1)[-1]
+        for directory in (cache, *caches):
+            path = directory / filename
+            if (not path.is_symlink() and path.is_file() and path.stat().st_size == pin["size"]
+                    and audit["file_digest"](path) == pin["sha256"]):
+                return path
+        raise OfflineArchiveMissing(f"Exact cached archive missing for {key} {pin['version']}")
+
+    original = builder["registry_file"]
+    globals_ = builder["inspect"].__globals__
+    original_inspect = globals_["registry_file"]
+    builder["registry_file"] = globals_["registry_file"] = cached
+    try:
+        yield
+    finally:
+        builder["registry_file"], globals_["registry_file"] = original, original_inspect
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", action="store_true", help="Read exact candidate archives only from local caches")
+    parser.add_argument("--archive-cache", type=Path, action="append", default=[],
+                        help="Additional offline cache directory (repeatable)")
+    parser.add_argument("--output", type=Path, default=ROOT / "database/candidates.json")
+    args = parser.parse_args(argv)
+    if args.archive_cache and not args.offline:
+        parser.error("--archive-cache requires --offline")
+    cache = Path(os.getenv("INFINITY_CACHE", ROOT / ".cache"))
+    source = offline_archives([cache, *args.archive_cache]) if args.offline else contextlib.nullcontext()
+    with source:
+        report = evaluate(load("database/horizon-ports.json"), *tracked_pins())
+    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf8", newline="\n")
     print(len(report), "registry differences inspected")
+
+
+if __name__ == "__main__":
+    main()
