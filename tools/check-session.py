@@ -78,6 +78,10 @@ KNOWN = {
         "notice", "Horizon refused an AE2 call while its WASM group was occupied. If an ME screen stalls, reopen it and "
         "check item counts or job status before retrying. Save and restart the session if the screen stays stuck.",
     ),
+    "jei-crafting-unavailable": (
+        r"wasm mod libjei_horizon\.so: JEI crafting unavailable until the next recipe update:",
+        "error", "JEI could not index the crafting reply. Save the log, reconnect and verify the recipe list.",
+    ),
     "jei-epoch-budget": (
         r"wasm mod libjei_horizon\.so stopped its group: .*epoch deadline:",
         "trap", "Horizon stopped JEI after a WASM call timed out. Restart the client or use the built-in recipe book. "

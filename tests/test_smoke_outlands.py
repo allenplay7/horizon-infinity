@@ -100,6 +100,15 @@ class OutlandsSmokeTests(unittest.TestCase):
             self.assertIsNone(row["crafting"])
             self.assertIn("5,588-recipe", row["failures"][0])
 
+    def test_new_crafting_acquisition_invalidates_an_earlier_ready_message(self):
+        log = self.root / "viewer.log"
+        for tail in (b"JEI crafting host read starting\n",
+                     b"JEI crafting unavailable until the next recipe update: Decode\n"):
+            log.write_bytes(self.ready + tail)
+            self.assertIsNone(TOOL["check_crafting"](log))
+            log.write_bytes(self.ready + tail + self.ready)
+            self.assertEqual(TOOL["check_crafting"](log)["recipes"], 5588)
+
     def test_incomplete_recipe_set_fails_even_if_the_client_saved(self):
         self.ready = self.ready.replace(b"5588", b"5586")
         self.assertEqual(TOOL["smoke"](self.game, self.output, self.root), 1)

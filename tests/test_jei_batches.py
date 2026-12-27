@@ -14,6 +14,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = runpy.run_path(str(ROOT / "tools/jei-batches.py"))
 DELTA = runpy.run_path(str(ROOT / "integrations/wasm/delta.py"))
+PREPARE = runpy.run_path(str(ROOT / "integrations/jei/prepare.py"))
 
 
 def digest(payload):
@@ -190,6 +191,61 @@ class BatchPatchTests(unittest.TestCase):
         self.calls["calls"][0]["export"] = True
         with self.assertRaisesRegex(ValueError, "Missing recipe import"):
             verify(self.cache, self.stock_pin)
+
+
+class ExperimentalSourceTests(unittest.TestCase):
+    def setUp(self):
+        self.stock = PREPARE["STOCK"]
+        if not self.stock.is_file():
+            self.skipTest("The pinned stock archive is not in the local cache")
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        folder = Path(temporary.name)
+        self.default = folder / "default"
+        self.candidate = folder / "candidate"
+        PREPARE["prepare"](self.stock, self.default)
+        PREPARE["prepare"](self.stock, self.candidate, experimental=True)
+
+    def test_default_reconstructs_the_pinned_source_and_candidate_retains_assets(self):
+        pin = TOOL["PIN"]
+        delta = (ROOT / "integrations/jei/viewer.delta").read_bytes()
+        published = DELTA["apply_delta"](self.stock.read_bytes(), delta)
+        self.assertEqual(digest(published), pin["sha256"])
+        with ZipFile(io.BytesIO(published)) as package:
+            for name in package.namelist():
+                if name in {"uses.json", "mod.wasm"}:
+                    continue
+                with self.subTest(member=name):
+                    data = package.read(name)
+                    if name == "horizon-mod.toml":
+                        data = data.partition(b"[wasm]")[0]
+                    self.assertEqual((self.default / name).read_bytes(), data)
+                    if name.startswith("assets/") or name in {"LICENSE", "icon.png"}:
+                        self.assertEqual((self.candidate / name).read_bytes(), data)
+        self.assertFalse((self.default / "src/recipe_settle.rs").exists())
+        self.assertTrue((self.candidate / "src/recipe_settle.rs").is_file())
+        for name in ("Cargo.toml", "Cargo.lock", "horizon-mod.toml"):
+            self.assertIn(b'version = "0.5.0+infinity.4"', (self.candidate / name).read_bytes())
+
+    def test_crafting_read_is_tick_only_and_lookups_survive_recipe_updates(self):
+        lib = (self.candidate / "src/lib.rs").read_text(encoding="utf8")
+        index = (self.candidate / "src/index.rs").read_text(encoding="utf8")
+        tick = lib.split("    fn tick_work(", 1)[1].split("    fn refresh_view(", 1)[0]
+        draw = lib.split("        self.pump(host, DRAW_BUDGET_MS);", 1)[1]
+        reload = lib.split("    fn recipes_received(", 1)[1].split("    fn client_tick_post(", 1)[0]
+        wasm_reload = reload.split('#[cfg(not(target_arch = "wasm32"))]', 1)[0]
+        self.assertEqual(lib.count("index.advance_crafting(host)"), 1)
+        self.assertIn("self.recipe_settle.ready_on_tick() && index.advance_crafting(host)", tick)
+        self.assertNotIn("advance_crafting(host)", draw)
+        self.assertEqual(index.count("crate::pages::Pending::start("), 1)
+        self.assertIn("RECIPE_STAGES[0]", index.split("    pub fn advance_crafting(", 1)[1]
+                      .split("    fn crafting_error(", 1)[0])
+        self.assertIn("return None; // Until the client tick publishes", index)
+        self.assertNotIn(".expect(\"invalid crafting", index)
+        self.assertIn("s.recipe_settle = recipe_settle::Settle::default();", wasm_reload)
+        self.assertIn("s.recipes = Some(index::build_recipes(&s.registry));", wasm_reload)
+        self.assertNotIn("s.recipe_work.clear()", wasm_reload)
+        self.assertNotIn("s.pending = None", wasm_reload)
 
 
 if __name__ == "__main__":

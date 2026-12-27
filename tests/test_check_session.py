@@ -60,6 +60,16 @@ class CheckSessionTest(unittest.TestCase):
         self.assertIn("Restart the client or use the built-in recipe book", result.stdout)
         self.assertEqual(self.run_tool(log, "--allow", "jei-epoch-budget").returncode, 0)
 
+    def test_crafting_reply_rejected_even_without_wasm_trap(self):
+        log = self.root / "latest.log"
+        message = "JEI crafting unavailable until the next recipe update: Decode"
+        log.write_text("[13:01:26] [Render thread/WARN]: wasm mod libjei_horizon.so: " + message)
+        result = self.run_tool(log, "--kind", "error")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("error/jei-crafting-unavailable", result.stdout)
+        log.write_text("wasm mod example.so: " + message)
+        self.assertEqual(self.run_tool(log).returncode, 0)
+
     def test_ae2_timeout_on_reopen_fails_and_points_to_repair(self):
         log = self.root / "latest.log"
         log.write_text("[14:34:30] [Server thread/ERROR]: " + TRAP.replace("jei_horizon", "ae2_horizon"))

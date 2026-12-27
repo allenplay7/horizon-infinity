@@ -180,7 +180,8 @@ def check_crafting(log):
     last = None
     with log.open(encoding="utf-8-sig", errors="replace") as stream:
         for line in stream:
-            if "JEI crafting read:" in line:
+            if ("JEI crafting read:" in line or "JEI crafting host read starting" in line
+                    or "JEI crafting unavailable until the next recipe update:" in line):
                 last = None  # a reload cancels any prior result
             match = re.search(r"JEI crafting ready: (\d+) recipes, (\d+) slices, longest (\d+) ms", line)
             if match:
