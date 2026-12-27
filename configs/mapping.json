@@ -129,7 +129,7 @@
     "ports": [
       "chunkmap"
     ],
-    "note": "Alternative claim and map system"
+    "note": "Chunk Map offers maps, waypoints and force-loading. In the two-guest test, a visitor could take items from a chest and place or break blocks in a claimed chunk."
   },
   "lootr": {
     "ports": [

@@ -1,6 +1,7 @@
 """Check that the public site and optional editions use the same release pins."""
 
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -10,7 +11,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from public_release import harvest_packages, load, matches_evidence, select
+from public_release import ALTERNATIVES, harvest_packages, load, matches_evidence, select
 
 
 def generate(tool, *args):
@@ -85,6 +86,24 @@ class PublicReleaseTests(unittest.TestCase):
             self.assertIn("Full Outlands checked disk storage, full-disk Importer handling and restart", text)
         self.assertNotIn("113 guest packages", html)
         self.assertNotIn("Nine Lootr achievements failed validation", html)
+
+    def test_alternative_filter_marks_the_matching_ports_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            page = Path(directory) / "index.html"
+            result = generate("generate-dashboard.py", "--output", str(page))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            html = page.read_text(encoding="utf8")
+        self.assertIn("<option>Functional alternatives</option>", html)
+        entries = re.findall(r"<tr [^>]*>.*?</tr>", html)
+        snapshot = load("database/compatibility.json")
+        for row, entry in zip(snapshot, entries, strict=True):
+            self.assertIn(f'#{row["projectID"]}</small>', entry)
+            expected = set(row["ports"]) & ALTERNATIVES.get(row["slug"], set())
+            self.assertIn(f'data-alternative="{int(bool(expected))}"', entry)
+            self.assertEqual(entry.count("<em>Functional alternative</em>"), len(expected))
+            for port in expected:
+                self.assertRegex(entry, re.escape(port) + r" · [^<]*</(?:span|strong)>"
+                                 r"<small>[^<]*</small><small><em>Functional alternative</em>")
 
     def test_inactive_edition_can_only_write_to_separate_outputs(self):
         metadata = load("pack/public-release.json")

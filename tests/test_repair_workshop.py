@@ -200,7 +200,8 @@ class TestWorkshopRepair(unittest.TestCase):
 
     @staticmethod
     def source_hash(path, pin):
-        filename = {"dimstorage": "support.rs", "rftoolsbuilder": "support.rs", "jei_hzn": "render.rs"}.get(path.name, "lib.rs")
+        filename = {"dimstorage": "support.rs", "rftoolsbuilder": "support.rs",
+                    "mysticalagriculture": "runtime.rs", "jei_hzn": "render.rs"}.get(path.name, "lib.rs")
         return (path / "src" / filename).read_text()
 
     def check_rollback(self):
@@ -329,7 +330,7 @@ class TestWorkshopRepair(unittest.TestCase):
         self.assertTrue(self.launcher.rows[0]["selected"])
         self.assertFalse((self.workshop / ".repair-dimstorage").exists())
 
-    def quarry_case(self, *, atm_seeds):
+    def quarry_case(self, *, atm_seeds, safe_quarry=False):
         self.assertTrue(REPAIR(self.launcher, self.versions)[1])
         self.check.reset_mock()
         self.patch_jei.reset_mock()
@@ -341,10 +342,10 @@ class TestWorkshopRepair(unittest.TestCase):
         builder = GLOBALS["WORKSHOP"]["QUARRY"]
         seeds = GLOBALS["WORKSHOP"]["SEEDS"]
         quarry = self.workshop / GLOBALS["QUARRY_SUPPORT"]
-        seed = self.workshop / "native-source/mysticalagriculture/src/lib.rs"
+        seed = self.workshop / GLOBALS["SEED_RUNTIME"]
         for file in (quarry, seed):
             file.parent.mkdir(parents=True)
-        quarry.write_text(builder["STOCK"])
+        quarry.write_text(builder["CANDIDATE" if safe_quarry else "STOCK"])
         seed.write_text(seeds["CANDIDATE" if atm_seeds else "STOCK"])
 
         def projects(*, legacy=False, atm_seeds=False, safe_quarry=False):
@@ -353,12 +354,14 @@ class TestWorkshopRepair(unittest.TestCase):
                 "rftoolsbuilder": {"sha256": builder["CANDIDATE" if safe_quarry else "STOCK"]},
             }
 
-        pins = projects(atm_seeds=atm_seeds)
+        pins = projects(atm_seeds=atm_seeds, safe_quarry=safe_quarry)
         for file, key in ((self.combined, "native_sources"), (self.receipt, "native")):
             data = json.loads(file.read_bytes())
             data[key] = {name: pin["sha256"] for name, pin in pins.items()}
             file.write_text(json.dumps(data))
         self.enterContext(patch.dict(GLOBALS["WORKSHOP"], projects=projects))
+        self.enterContext(patch.dict(seeds, patch_project=lambda project:
+                                     (project / "src/runtime.rs").write_text(seeds["CANDIDATE"])))
         self.enterContext(patch.dict(builder, patch_project=lambda project:
                                     (project / "src/support.rs").write_text(builder["CANDIDATE"])))
         self.enterContext(patch.dict(GLOBALS["CHECK"], native_pins=lambda **_: (None, {k: {} for k in pins})))
@@ -379,6 +382,37 @@ class TestWorkshopRepair(unittest.TestCase):
         self.patch_ae2.assert_not_called()
         self.fix_chest.assert_not_called()
         self.assertEqual(self.save.read_bytes(), b"existing world")
+
+    def test_seed_repair_preserves_installed_quarry_and_can_be_repeated(self):
+        quarry, seed = self.quarry_case(atm_seeds=False, safe_quarry=True)
+        initial = quarry.read_bytes(), quarry.stat().st_ino
+        self.reuse.return_value = self.engine
+        self.assertTrue(REPAIR(self.launcher, self.versions, atm_seeds=True)[1])
+        self.assertEqual(seed.read_text(), GLOBALS["WORKSHOP"]["SEEDS"]["CANDIDATE"])
+        self.assertEqual((quarry.read_bytes(), quarry.stat().st_ino), initial)
+        self.assertFalse(REPAIR(self.launcher, self.versions, atm_seeds=True)[1])
+        self.assertFalse(REPAIR(self.launcher, self.versions)[1])
+        self.assertEqual(self.launcher.builds, 0)
+        self.assertEqual(self.save.read_bytes(), b"existing world")
+
+    def test_both_native_options_share_one_build_and_preserve_original_links(self):
+        quarry, seed = self.quarry_case(atm_seeds=False)
+        alias = self.home / "original-runtime.rs"
+        alias.hardlink_to(seed)
+        self.assertTrue(REPAIR(self.launcher, self.versions, atm_seeds=True, safe_quarry=True)[1])
+        self.assertEqual(self.launcher.builds, 1)
+        self.assertEqual(seed.read_text(), GLOBALS["WORKSHOP"]["SEEDS"]["CANDIDATE"])
+        self.assertEqual(quarry.read_text(), GLOBALS["WORKSHOP"]["QUARRY"]["CANDIDATE"])
+        self.assertEqual(alias.read_text(), GLOBALS["WORKSHOP"]["SEEDS"]["STOCK"])
+        self.assertEqual(self.save.read_bytes(), b"existing world")
+        self.assertFalse(REPAIR(self.launcher, self.versions, safe_quarry=True)[1])
+
+    def test_both_options_restore_files_and_launcher_after_final_check_failure(self):
+        self.quarry_case(atm_seeds=False)
+        self.check.side_effect = [None, ValueError("test failed final check")]
+        with self.assertRaisesRegex(ValueError, "test failed final check"):
+            REPAIR(self.launcher, self.versions, atm_seeds=True, safe_quarry=True)
+        self.check_rollback()
 
     def test_quarry_fix_failed_check_restores_stock_and_launcher(self):
         self.quarry_case(atm_seeds=False)

@@ -9,27 +9,13 @@ import re
 from urllib.parse import urlsplit
 
 from public_release import (
-    LATER_PROFILE_EVIDENCE, harvest_packages, select, tested_profiles, world_candidates,
+    ALTERNATIVES, LATER_PROFILE_EVIDENCE, harvest_packages, select, tested_profiles, world_candidates,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
 DESTINATION = ROOT / "docs" / "ports"
 GAME = "26.4.1"
 
-# These candidates cover related functionality. Other matches are name-based
-# port candidates unless the compatibility snapshot records tested behavior.
-ALTERNATIVES = {
-    "ftb-chunks-forge": {"chunkmap"},
-    "ftb-ultimine-forge": {"gearbox_veinminer", "veinsweep"},
-    "jade": {"gearbox_waila"},
-    "journeymap": {"chunkmap", "world_map_waypoints"},
-    "mouse-tweaks": {"mousewheelie"},
-    "pipez": {"infinity_nexus_cables"},
-    "waystones": {"wayfarer_stones", "wayfarer_stones_native"},
-}
-
-for slug, details in json.loads((ROOT/'configs/additional-matches.json').read_bytes()).items():
-    ALTERNATIVES.setdefault(slug,set()).update(details.get('alternatives',[]))
 FIXED_CATEGORIES = {
     "Partial": "partial",
     "Missing": "missing",

@@ -11,6 +11,22 @@ def load(path):
     return json.loads((ROOT / path).read_bytes())
 
 
+# These candidates cover related functionality. Other matches are name-based
+# port candidates unless the compatibility snapshot records tested behavior.
+ALTERNATIVES = {
+    "ftb-chunks-forge": {"chunkmap"},
+    "ftb-ultimine-forge": {"gearbox_veinminer", "veinsweep"},
+    "jade": {"gearbox_waila"},
+    "journeymap": {"chunkmap", "world_map_waypoints"},
+    "mouse-tweaks": {"mousewheelie"},
+    "pipez": {"infinity_nexus_cables"},
+    "waystones": {"wayfarer_stones", "wayfarer_stones_native"},
+}
+
+for slug, details in load("configs/additional-matches.json").items():
+    ALTERNATIVES.setdefault(slug, set()).update(details.get('alternatives', []))
+
+
 def select(edition=None):
     release = load("pack/public-release.json")
     key = edition or release["active"]

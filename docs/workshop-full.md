@@ -51,7 +51,7 @@ python tools/complete-workshop.py .\trial --check
 Use **the same build on every guest and the host**. [RFTools Builder 0.2.39 can duplicate items](limitations.md#quarry-output-in-workshop) if only part of a harvest fits. The optional repair checks space for every drop across both containers before completing a harvest.
 
 - **New Workshop**. Add `--safe-quarry` to the install command above. You can combine it with `--atm-seeds`.
-- **Existing Workshop**. Stop the game and server. Back up the profile and world first. Run the repair command below. It keeps your seed setting and applies outstanding [Workshop fixes](workshop-terminal.md#update-workshop) as needed. It cannot identify extra items already in storage.
+- **Existing Workshop**. Stop the game and server. Back up the profile and world first. Run the repair command below. The repair applies outstanding [Workshop fixes](workshop-terminal.md#update-workshop). It keeps your seed setting unless you add [`--atm-seeds`](workshop-field.md#match-atm10-seed-drops). It cannot identify extra items already in storage.
 
 ```powershell
 python tools/repair-workshop.py --trust-native-code --safe-quarry

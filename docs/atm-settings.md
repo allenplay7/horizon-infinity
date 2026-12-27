@@ -27,7 +27,7 @@ On an existing Workshop profile, stop the game or server and back up `config/gea
 
 ## Mystical Agriculture
 
-ATM10 8.8 disables `secondarySeedDrops`. The pinned native port compiles this setting into the game. Fresh Workshop installs can [choose the ATM10 behavior](workshop-field.md#match-atm10-seed-drops) with `--atm-seeds`. The Workshop checker verifies the selected native build. This switch is outside the file comparison below.
+ATM10 8.8 disables `secondarySeedDrops`. The pinned native port compiles this setting into the game. New and existing Workshop installs can [choose the ATM10 behavior](workshop-field.md#match-atm10-seed-drops) with `--atm-seeds`. The Workshop checker verifies the selected native build. This switch is outside the file comparison below.
 
 ## Check your profile
 

@@ -3,15 +3,25 @@
     "ports": ["quarryplus"],
     "note": "QuarryPlus is the upstream name. The registered port targets Horizon 26.3 and covers part of the mining-machine suite."
   },
+  "ae2-jei-integration": {
+    "ports": ["ae2_horizon"],
+    "alternatives": ["ae2_horizon"],
+    "note": "Built-in AE2 Horizon recipe transfer covers wired crafting and pattern-encoding terminals with a compatible JEI viewer. Workshop also tested transfer to wireless crafting terminals with its native JEI companion."
+  },
   "allthecompressed": {
-    "ports": ["vastcompressed"],
-    "alternatives": ["vastcompressed"],
-    "note": "Vast Compressed offers reversible block compression with its own block list, item IDs and recipes."
+    "ports": ["compact_blocks", "vastcompressed"],
+    "alternatives": ["compact_blocks", "vastcompressed"],
+    "note": "Vast Compressed and Compact Blocks offer reversible block compression with distinct block lists, item IDs and recipes. Full Outlands and Workshop tested Compact Blocks stonecutter exchanges and matched-version multiplayer."
   },
   "almostunified": {
     "ports": ["vastunify"],
     "alternatives": ["vastunify"],
     "note": "Vast Unify supplies specific recipe and tag overrides for Vast Ores and selected mods. General recipe unification still needs a port."
+  },
+  "applied-energistics-2-wireless-terminals": {
+    "ports": ["ae2_horizon"],
+    "alternatives": ["ae2_horizon"],
+    "note": "AE2 Horizon includes handheld storage and crafting terminals. Workshop tested pairing, boosters, storage transfer and two-guest crafting. The Java add-on's other terminal features remain unverified."
   },
   "ato": {
     "ports": ["vastores"],
@@ -33,9 +43,9 @@
     "note": "Universal Graves covers grave-based item recovery. Corail's other survival, progression and magic features are outside this scope."
   },
   "crafting-on-a-stick": {
-    "ports": ["portable_crafting"],
-    "alternatives": ["portable_crafting"],
-    "note": "Portable Crafting opens a 3×3 crafting grid via an item. Other portable station types and Curios keybind integration are outside this scope."
+    "ports": ["craftingpad", "portable_crafting"],
+    "alternatives": ["craftingpad", "portable_crafting"],
+    "note": "Portable Crafting and Crafting Pad each provide a handheld 3×3 crafting grid. A Workshop guest used Crafting Pad to make a Valor Core and kept the bottle remainder after restart. Other portable stations and the Curios keybind are outside this coverage."
   },
   "create": {
     "ports": ["create_reborn"],

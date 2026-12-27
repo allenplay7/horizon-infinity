@@ -429,7 +429,9 @@
     },
     "ae2_horizon": {
       "atm_project_slugs": [
-        "applied-energistics-2"
+        "ae2-jei-integration",
+        "applied-energistics-2",
+        "applied-energistics-2-wireless-terminals"
       ],
       "atm_values": {
         "overrides/config/ae2-common.toml": {
@@ -658,11 +660,13 @@
       }
     },
     "compact_blocks": {
-      "atm_project_slugs": [],
+      "atm_project_slugs": [
+        "allthecompressed"
+      ],
       "atm_values": {},
       "horizon_config_catalogs": [],
       "note": "Workshop uses a world data pack to replace 17 competing grids with stonecutter conversions. No equivalent Java config import.",
-      "status": "no-mapped-atm-project",
+      "status": "no-pack-override-observed",
       "versions": {
         "late-crafts": "0.1.0"
       }
@@ -699,10 +703,12 @@
       }
     },
     "craftingpad": {
-      "atm_project_slugs": [],
+      "atm_project_slugs": [
+        "crafting-on-a-stick"
+      ],
       "atm_values": {},
       "horizon_config_catalogs": [],
-      "status": "no-mapped-atm-project",
+      "status": "no-pack-override-observed",
       "versions": {
         "harvest": "0.4.1"
       }

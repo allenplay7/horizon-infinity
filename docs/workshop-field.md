@@ -43,7 +43,16 @@ For a **fresh Workshop install**, choose this command instead of the standard on
 python tools/install.py --workshop --trust-native-code --atm-seeds
 ```
 
-This changes one constant in the staged [Mystical Agriculture 0.2.46 source](https://github.com/AdLf0208/mystical_agriculture). The installer checks the source before and after the change. The remaining 32 native projects use the same source hashes. An existing Workshop installation keeps its current setting. Use `python tools/install.py --check-workshop` to verify either build and see which setting it uses. The standard command still allows extra seeds on essence farmland.
+For an **existing Workshop install**, stop the game and host and back up the profile and world first. Run the following on each installation.
+
+```powershell
+python tools/repair-workshop.py --trust-native-code --atm-seeds
+python tools/install.py --check-workshop
+```
+
+Look for **ATM10 (extra seeds disabled)**. The repair preserves an existing [quarry fix](workshop-full.md#prevent-duplicate-quarry-drops). You can add `--safe-quarry` to apply both in one build. It also applies any pending standard Workshop repairs. Omitting an option keeps its installed setting. To return to extra seed drops, restore your backup on all sides.
+
+The seed option changes one constant in the staged [Mystical Agriculture 0.2.46 source](https://github.com/AdLf0208/mystical_agriculture). The installer checks the source before and after the change. On an otherwise current profile the other 32 native projects keep the same source hashes. In a staged upgrade we reused the cached builds and simulated launcher selection. Repeating the repair made no changes. The 13 world packs per side and all 17 configuration files kept their original hashes. Use `python tools/install.py --check-workshop` to verify either build and see which setting it uses. The standard command still allows extra seeds on essence farmland.
 
 For a source and dependency check, run `python tools/workshop-update-lock.py PATH_TO_STOPPED_PROFILE --atm-seeds` on the one-seed installation. Use the folder containing `Workshop`. Include `--safe-quarry` too if you installed the [Builder repair](workshop-full.md#prevent-duplicate-quarry-drops). Omit both flags for a standard installation.
 

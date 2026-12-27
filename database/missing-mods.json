@@ -55,17 +55,6 @@
     "status": "Missing"
   },
   {
-    "java": [
-      "ae2jeiintegration"
-    ],
-    "name": "AE2 JEI Integration",
-    "note": "",
-    "ports": [],
-    "projectID": 1074338,
-    "slug": "ae2-jei-integration",
-    "status": "Missing"
-  },
-  {
     "java": [],
     "name": "AE2 Network Analyser",
     "note": "",
@@ -193,15 +182,6 @@
     "ports": [],
     "projectID": 898963,
     "slug": "apothic-attributes",
-    "status": "Missing"
-  },
-  {
-    "java": [],
-    "name": "Applied Energistics 2 Wireless Terminals",
-    "note": "",
-    "ports": [],
-    "projectID": 459929,
-    "slug": "applied-energistics-2-wireless-terminals",
     "status": "Missing"
   },
   {

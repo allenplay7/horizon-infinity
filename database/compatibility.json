@@ -109,11 +109,13 @@
       "ae2jeiintegration"
     ],
     "name": "AE2 JEI Integration",
-    "note": "",
-    "ports": [],
+    "note": "Built-in AE2 Horizon recipe transfer covers wired crafting and pattern-encoding terminals with a compatible JEI viewer. Workshop also tested transfer to wireless crafting terminals with its native JEI companion.",
+    "ports": [
+      "ae2_horizon"
+    ],
     "projectID": 1074338,
     "slug": "ae2-jei-integration",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [],
@@ -208,8 +210,9 @@
       "allthecompressed"
     ],
     "name": "AllTheCompressed",
-    "note": "Vast Compressed offers reversible block compression with its own block list, item IDs and recipes.",
+    "note": "Vast Compressed and Compact Blocks offer reversible block compression with distinct block lists, item IDs and recipes. Full Outlands and Workshop tested Compact Blocks stonecutter exchanges and matched-version multiplayer.",
     "ports": [
+      "compact_blocks",
       "vastcompressed"
     ],
     "projectID": 514045,
@@ -340,11 +343,13 @@
   {
     "java": [],
     "name": "Applied Energistics 2 Wireless Terminals",
-    "note": "",
-    "ports": [],
+    "note": "AE2 Horizon includes handheld storage and crafting terminals. Workshop tested pairing, boosters, storage transfer and two-guest crafting. The Java add-on's other terminal features remain unverified.",
+    "ports": [
+      "ae2_horizon"
+    ],
     "projectID": 459929,
     "slug": "applied-energistics-2-wireless-terminals",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -1238,8 +1243,9 @@
       "crafting_on_a_stick"
     ],
     "name": "Crafting on a stick",
-    "note": "Portable Crafting opens a 3×3 crafting grid via an item. Other portable station types and Curios keybind integration are outside this scope.",
+    "note": "Portable Crafting and Crafting Pad each provide a handheld 3×3 crafting grid. A Workshop guest used Crafting Pad to make a Valor Core and kept the bottle remainder after restart. Other portable stations and the Curios keybind are outside this coverage.",
     "ports": [
+      "craftingpad",
       "portable_crafting"
     ],
     "projectID": 577850,
@@ -2108,7 +2114,7 @@
       "ftbchunks"
     ],
     "name": "FTB Chunks (NeoForge)",
-    "note": "Alternative claim and map system",
+    "note": "Chunk Map offers maps, waypoints and force-loading. In the two-guest test, a visitor could take items from a chest and place or break blocks in a claimed chunk.",
     "ports": [
       "chunkmap"
     ],

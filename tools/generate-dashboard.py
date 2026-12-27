@@ -2,7 +2,7 @@ import argparse
 import json,html
 from pathlib import Path
 from public_release import (
-    LATER_PROFILE_EVIDENCE, harvest_packages, select, tested_profiles, verified_windows,
+    ALTERNATIVES, LATER_PROFILE_EVIDENCE, harvest_packages, select, tested_profiles, verified_windows,
     world_candidates,
 )
 
@@ -46,7 +46,7 @@ profile_label = 'Preview archive' if release['preview'] else 'Experimental archi
 page+=f'</section><strong>{profile_label} · {e(release["name"])} · {len(pins)} mods</strong><p>'
 page+=('Windows smoke-test evidence matches this archive.' if tested else 'Windows smoke-test evidence for this archive is pending.')
 if release['version']=='0.1.0-experimental.4':page+=' JEI timed out on one launch. Recipe lookup worked in a second fresh world and on a server.'
-page += ' Highlighted ports are pinned in this archive. A candidate may cover only part of a Java mod.'
+page += ' Highlighted ports are pinned in this archive. A candidate may cover only part of a Java mod. Functional alternatives provide similar features and can use different items or controls.'
 if not release["preview"]:
     page += ' The install profiles above use their own pins.'
 page += '</p>'
@@ -56,15 +56,16 @@ page+='</ul></details><details><summary>Optional Harvest trial packages</summary
 for i,v in sorted(harvest_packages().items()):
     name=ports.get(i,{}).get('name') or i
     page+=f'<li><a href="{e(v["source"])}">{e(name)}</a> · {e(v["version"])} · {e(v["kind"])} · {e(v["side"])}</li>'
-page+='</ul></details><nav><input id=q placeholder="Find a mod or port" aria-label="Find a mod or port"><select id=s aria-label="Filter"><option value="">All statuses</option><option>Included in archive</option>'
+page+='</ul></details><nav><input id=q placeholder="Find a mod or port" aria-label="Find a mod or port"><select id=s aria-label="Filter"><option value="">All statuses</option><option>Included in archive</option><option>Functional alternatives</option>'
 for status in sorted({r['status'] for r in rows}):page+='<option>'+e(status)+'</option>'
 page+=f'</select><span id=count>{total} results</span></nav><div><table><thead><tr><th>Original project</th><th>Assessment</th><th>Horizon candidates</th></tr></thead><tbody>'
 urls={r['projectID']:r['url'] for r in original['files']}
 for r in rows:
     included=bool(set(r['ports'])&pins.keys())
+    alternatives = ALTERNATIVES.get(r['slug'], set()).intersection(r['ports'])
     later = LATER_PROFILE_EVIDENCE.get(r["slug"])
     note = f'Earlier build check. {r["note"]}' if later and r["note"] else r["note"]
-    page+=f'<tr data-status="{e(r["status"])}" data-included="{int(included)}"><td><a href="{e(urls[r["projectID"]])}">{e(r["name"])}</a><small>#{r["projectID"]}</small></td><td>{e(r["status"])}<small>{e(note)}</small>'
+    page+=f'<tr data-status="{e(r["status"])}" data-included="{int(included)}" data-alternative="{int(bool(alternatives))}"><td><a href="{e(urls[r["projectID"]])}">{e(r["name"])}</a><small>#{r["projectID"]}</small></td><td>{e(r["status"])}<small>{e(note)}</small>'
     if later:
         result, guide = later
         page += f'<small>{e(result)} <a href="{e(repository + guide)}">Later test</a></small>'
@@ -73,6 +74,8 @@ for r in rows:
         v=pins[i] if i in pins else ports[i]['versions'][0]
         tag='strong' if i in pins else 'span'
         page+=f'<{tag}>{e(i)} · {e(v["version"])}</{tag}><small>{e(v["game"])} / {e((v["api"] or "")[:16])}</small>'
+        if i in alternatives:
+            page += '<small><em>Functional alternative</em></small>'
         if i.startswith("datapack:"):
             page+=f'<small><a href="{e(v["source"])}">World pack release</a></small>'
         if i in native:
@@ -84,9 +87,19 @@ for r in rows:
     page+='</td></tr>'
 page+="""</tbody></table></div><script>
 const q=document.querySelector('#q'),s=document.querySelector('#s');
-function filter(){let n=0;for(let row of document.querySelectorAll('tbody tr')){
-row.hidden=!(row.textContent.toLowerCase().includes(q.value.toLowerCase())&&(!s.value||(s.value==='Included in archive'?row.dataset.included==='1':row.dataset.status===s.value)));if(!row.hidden)n++}
-document.querySelector('#count').textContent=n+' results'}q.oninput=s.onchange=filter;
+function filter(){
+  let n=0;
+  const query=q.value.toLowerCase().trim();
+  for(const row of document.querySelectorAll('tbody tr')){
+    const selected=s.value==='Included in archive' ? row.dataset.included==='1'
+      : s.value==='Functional alternatives' ? row.dataset.alternative==='1'
+      : !s.value || row.dataset.status===s.value;
+    row.hidden=!selected || !row.textContent.toLowerCase().includes(query);
+    if(!row.hidden)n++;
+  }
+  document.querySelector('#count').textContent=n+(n===1?' result':' results');
+}
+q.oninput=s.onchange=filter;
 </script></html>"""
 args.output.parent.mkdir(parents=True, exist_ok=True)
 args.output.write_text(page,'utf8',newline='\n')
