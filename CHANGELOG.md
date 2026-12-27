@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Prepare an RC2 server](registry/README.md#host-an-rc2-server) from a verified launcher install. Two players tested shared storage through a restart and 12 simultaneous withdrawals.
+
 - [Install Outlands RC2 on Windows](registry/README.md#install-the-preview-on-windows) before registry listing. The new installer uses Horizon Launcher for the downloads and checks the installed files.
 
 - [Outlands 0.1.0-rc.2](registry/README.md) removes JEI after a guest join timeout in RC1. The 54-mod release passed solo and dedicated save and reconnect tests.

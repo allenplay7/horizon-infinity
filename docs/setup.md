@@ -2,7 +2,7 @@
 
 ## Install on Windows
 
-Looking for the 54-mod registry candidate? Follow the [Outlands RC2 preview instructions](https://github.com/allenplay7/horizon-infinity/tree/main/registry#install-the-preview-on-windows). The steps below install the larger editions.
+Looking for the 54-mod registry candidate? Follow the [Outlands RC2 preview instructions](https://github.com/allenplay7/horizon-infinity/tree/main/registry#install-the-preview-on-windows). [Host an RC2 server](https://github.com/allenplay7/horizon-infinity/tree/main/registry#host-an-rc2-server) with the same versions. The steps below install the larger editions.
 
 1. Prepare Horizon Nightly **2026-12-25 `0342a42`** for Minecraft **26.4.1** using your own Minecraft installation and sign in to the launcher.
 2. Download and extract the [current installer ZIP](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip). Open PowerShell in the extracted project folder with Python 3.11 or later and curl on your PATH.

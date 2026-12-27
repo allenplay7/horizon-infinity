@@ -29,6 +29,32 @@ Create a **new world**. To check the installed files later, run `python tools/in
 
 **Already using Workshop or Experimental 4?** Keep those worlds on their original profiles. This candidate has its own ID and omits the full installer’s machines, quest lines, world packs and private compatibility changes. Use [the full installer](../docs/setup.md) for those features.
 
+## Host an RC2 server
+
+First install RC2 above. Stop the game. Open PowerShell in the extracted project folder and choose a **new** server folder. The following commands use the same drive as the game and link the mod files to save space.
+
+```powershell
+$folder = ".\Outlands-RC2"
+python tools/stage-registry-server.py $folder --share
+```
+
+Wait for **Verified 40 server packages**. The tool checks the installed profile and each archive's declared side. It leaves 14 client-only mods and all HUD settings on the client. With `--share`, edits to a linked archive affect both installations. Omit that option for independent files or a different drive.
+
+Find `horizon-server.exe` in the prepared nightly folder (`nightly-2026-12-25-0342a42`). Replace the example path below. Run setup, review the EULA and choose your allowlist.
+
+```powershell
+$server = "D:\Horizon\versions\nightly-2026-12-25-0342a42\horizon-server.exe"
+& $server --dir $folder init
+```
+
+For a local test, set `bind = "127.0.0.1"` under **[server]** in `Outlands-RC2\server.toml`. Leave the other bind settings alone. Keep `online_mode = true` and `whitelist = true`. Then run the server.
+
+```powershell
+& $server --dir $folder run
+```
+
+Launch RC2 and connect to `127.0.0.1` with the port you chose. Press **Ctrl+C** in the server console to stop. To check the server mods later, run `python tools/stage-registry-server.py $folder --check`. This checks local files offline and leaves saves and server settings alone.
+
 ## Three things to try
 
 - Put glowstone above blackstone at a crafting table to make four lamps.
@@ -41,7 +67,9 @@ Horizon Launcher 0.2.136 installed the archive using a local test index with the
 
 In Survival with supplied ingredients we made lamps, bordered glass, acacia doors and tin rods, then compressed and unpacked cobblestone. A furnace turned rotten flesh into leather. We checked the inventory and furnace again after restarting. We used spectator travel to visit a Badlands village and desert temple. [Test details](../tests/registry-outlands.json)
 
-On a separate loopback server we installed the 40 shared and server packages. One allowlisted local guest crafted four lamps and a compressed block. After restarting both game and server, the guest kept the items and unpacked all nine cobblestone. We supplied the materials. This test used local authentication only.
+On a separate loopback server we installed the 40 shared and server packages. One allowlisted local guest crafted four lamps and a compressed block. After restarting both game and server, the guest kept the items and unpacked all nine cobblestone. We supplied the materials.
+
+Two allowlisted guests then shared a barrel. One compressed nine cobblestone and the other unpacked the block. Both tried to withdraw the same four lamps six times before a restart and six times after it. Exactly one guest received them each time. Both clients and the server agreed on the final counts. [Two-player results](../tests/registry-outlands.json#L321)
 
 We also ran the [preview installer](../tools/install-registry.py) in an empty Windows profile using the public download links. All 54 packages and six initial settings matched. Repeating the install stopped before overwriting the profile. The offline check kept the edited totem position and a save marker intact. The isolated launcher reached the Microsoft sign-in requirement. The gameplay tests used the prepared game client directly.
 
@@ -50,7 +78,7 @@ We also ran the [preview installer](../tools/install-registry.py) in an empty Wi
 - Horizon skipped ten Repurposed Structures mineshaft pools and one Better Desert Temples doorway pool. Layouts can be incomplete.
 - RC1’s JEI viewer hit the 100 ms limit during a multiplayer join. RC2 leaves it out. Use the crafting table’s recipe book. [Full installer viewer fixes](../docs/outlands-smoke.md)
 - The full installer supplies fixes for machine drops, transfers, storage and map loading that a registry pack cannot install as world overrides. This candidate leaves those affected machines and map out. Horizon also skipped the Silent’s Gems ore files in an earlier trial, so that package is absent.
-- Check server rules for inventory helpers, vein mining and zoom. Multiple concurrent players, online authentication, long sessions, full progression and other platforms need further testing.
+- Check server rules for inventory helpers, vein mining and zoom. The two-player tests used local guests on one Windows PC. We started a separate server with account verification enabled. Authenticated joins, internet play, larger groups, long sessions, full progression and other platforms remain untested.
 
 ## Reproduce the archive
 

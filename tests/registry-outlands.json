@@ -317,5 +317,74 @@
       "stopped_groups": 0,
       "wasm_traps": 0
     }
+  },
+  "two_player": {
+    "scope": "Two allowlisted local guests on loopback, stock Windows nightly 0342a42, supplied ingredients. No online logins.",
+    "packages": {
+      "shared": 38,
+      "server_only": 2,
+      "client_only": 14
+    },
+    "west_crafts": [
+      [
+        "vastcompressed:cobblestone_1",
+        1
+      ],
+      [
+        "additional_lights:al_lamp_blackstone",
+        4
+      ]
+    ],
+    "east_unpacked": [
+      "minecraft:cobblestone",
+      9
+    ],
+    "method": "Both clients shift-clicked the same lamp slot. Checked both screens, cursor state, player inventories and barrel contents on the server after each withdrawal and return.",
+    "runs": [
+      {
+        "after_restart": false,
+        "winners": [
+          "ridgewest",
+          "ridgewest",
+          "ridgewest",
+          "ridgewest",
+          "ridgewest",
+          "ridgewest"
+        ]
+      },
+      {
+        "after_restart": true,
+        "winners": [
+          "ridgewest",
+          "ridgewest",
+          "ridgewest",
+          "ridgewest",
+          "ridgewest",
+          "ridgewest"
+        ]
+      }
+    ],
+    "barrel_before_restart": {
+      "minecraft:cobblestone": 9,
+      "additional_lights:al_lamp_blackstone": 4
+    },
+    "barrel_after_rejoin": {
+      "minecraft:cobblestone": 9,
+      "additional_lights:al_lamp_blackstone": 4
+    },
+    "barrel_final": {
+      "minecraft:cobblestone": 9,
+      "additional_lights:al_lamp_blackstone": 4
+    },
+    "player_inventories_final": [
+      [],
+      []
+    ],
+    "log_checks": {
+      "errors": 0,
+      "stopped_groups": 0,
+      "wasm_traps": 0
+    },
+    "fresh_server": "Staged 40 linked files with stage-registry-server.py --share. Verified before and after running. Online mode enabled on loopback. Placed and queried additional_lights:al_lamp_blackstone via console. No guest login in this separate check."
   }
 }

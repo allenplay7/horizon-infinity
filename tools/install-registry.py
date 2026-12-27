@@ -129,17 +129,23 @@ def install(launcher, root, pack, asset, data):
     verify(profile, pack, data, fresh=True)
 
 
+def release():
+    pack, data = BUILD["archive"]()
+    asset = ROOT / "dist" / f"{pack['id']}-{pack['version']}.hpack"
+    proof = json.loads((ROOT / "tests/registry-outlands.json").read_bytes())
+    if asset.read_bytes() != data or proof["sha256"] != sha256(data).hexdigest():
+        raise ValueError("The supplied .hpack differs from the tested release")
+    return pack, data
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--launcher", type=Path, help="Path to horizon-launcher.exe")
     parser.add_argument("--check", action="store_true", help="Check installed files offline. Keep personal settings.")
     args = parser.parse_args()
     try:
-        pack, data = BUILD["archive"]()
+        pack, data = release()
         asset = ROOT / "dist" / f"{pack['id']}-{pack['version']}.hpack"
-        proof = json.loads((ROOT / "tests/registry-outlands.json").read_bytes())
-        if asset.read_bytes() != data or proof["sha256"] != sha256(data).hexdigest():
-            raise ValueError("The supplied .hpack differs from the tested release")
         root = game_home()
         if not root.is_absolute():
             raise ValueError("Horizon needs an absolute game folder")
