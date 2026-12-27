@@ -23,7 +23,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | easymagic <br>`easymagic` | 0.4.3 | Sword and lapis survived restart | [Field trial](trial-results.md) |
 | ElevatorMod <br>`elevatorid` | 0.2.19 | Two-way travel over seven blocks | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | EnderStorage <br>`enderstorage` | 0.2.26 | Recovered 11 emeralds and [tested 16 contested withdrawals](workshop-pair.md) | [Workshop with fix](workshop-play.md) |
-| Expanded Delight <br>`expandeddelight` | 0.6.2 | [Cinnamon textures](workshop-checks.md), cinnamon rice and four juices | [Kitchen test](workshop-kitchen.md) |
+| Expanded Delight <br>`expandeddelight` | 0.6.2 | [Cinnamon sapling and tree](workshop-checks.md#cinnamon-saplings-and-xnet-blocks), cinnamon rice and four juices | [Kitchen test](workshop-kitchen.md) |
 | Extreme Reactors <br>`bigreactors` | 0.2.38 | [Basic reactor supplied two taps](workshop-reactor.md) and switched the power port both ways | [Workshop with fix](workshop-play.md) |
 | Farmer's Delight <br>`farmersdelight` | 0.5.6 | [Stove and food textures](workshop-checks.md), cooking and serving across restarts. [Both guests received tomato seeds](workshop-pair.md#personal-lootr-chest) | [Kitchen test](workshop-kitchen.md) |
 | Functional Storage <br>`functionalstorage` | 0.2.31 | Recovered seven flint after restart | [Workshop with fix](workshop-play.md) |
@@ -47,7 +47,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Tom's Simple Storage <br>`toms_storage` | 0.4.1 | Extracted three ingots | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | Trinkets <br>`trinkets` | 0.4.4 | Glove stayed equipped | [Field trial](trial-results.md) |
 | universalbonemeal <br>`universalbonemeal` | 0.4.2 | Cactus grew and persisted | [Field trial](trial-results.md) |
-| XNet <br>`xnet` | 0.2.51 | [Three item channels and a power channel](workshop-smelter.md) ran together. Paired controllers handled full barrels across dimensions | [Dedicated server](workshop-xnet.md#what-passed) |
+| XNet <br>`xnet` | 0.2.51 | [Three item channels and a power channel](workshop-smelter.md) ran together. Paired controllers handled full barrels across dimensions. [Five replacement models rendered](workshop-checks.md#cinnamon-saplings-and-xnet-blocks) | [Dedicated server](workshop-xnet.md#what-passed) |
 | YUNG's Bridges <br>`yungsbridges` | 0.4.2 | River crossing persisted | [Field trial](trial-results.md) |
 
 ## Shared archives
@@ -55,7 +55,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Package | Version | What was checked | Test setup |
 | --- | --- | --- | --- |
 | Additional Lights <br>`additional_lights` | 3.1.5 | See individual result and limitations | [Outlands](outlands-checks.md) |
-| Applied Energistics 2 (Horizon preview) <br>`ae2_horizon` | 0.8.7-preview.12.1+infinity.3 | [11 crystals recovered](workshop-full.md#what-passed) in the earlier trial. [Parallel orders](workshop-wireless.md#run-two-orders-together) and [CPU repair, travel and Level Emitter](workshop-wireless.md#travel-during-a-crafting-job) | [Solo](workshop-terminal.md) · [Two guests](workshop-terminal.md#two-players-sharing-one-cell) |
+| Applied Energistics 2 (Horizon preview) <br>`ae2_horizon` | 0.8.7-preview.12.1+infinity.3 | [11 crystals recovered](workshop-full.md#what-passed) in the earlier trial. [Parallel orders](workshop-wireless.md#run-two-orders-together) and [CPU repair, travel and Level Emitter](workshop-wireless.md#travel-during-a-crafting-job) | [Solo](workshop-terminal.md) · [Two guests](workshop-terminal.md#two-players-sharing-one-cell) · [Shared CPU](workshop-terminal.md#two-players-using-one-crafting-cpu) |
 | AutoPickup <br>`autopickup` | 1.4.21 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Chunk Map <br>`chunkmap` | 0.3.0+infinity.1 | 60 colours present on rejoin | [Workshop trial](combined.md#workshop-with-outlands) |
 | ClickThrough <br>`clickthrough` | 0.3.1 | See individual result and limitations | [Outlands](outlands-checks.md) |

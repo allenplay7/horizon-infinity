@@ -1,0 +1,91 @@
+{
+  "cpucommit": {
+    "tick": 57351,
+    "sequence": 57332,
+    "held": {
+      "oak_log": 48
+    },
+    "paused": false,
+    "requested": 24,
+    "cell": {}
+  },
+  "cpuone": {
+    "tick": 58099,
+    "sequence": 57332,
+    "held": {
+      "oak_planks": 124,
+      "oak_log": 17
+    },
+    "paused": true,
+    "requested": 24,
+    "cell": {}
+  },
+  "cpustill": {
+    "tick": 58259,
+    "sequence": 57332,
+    "held": {
+      "oak_planks": 124,
+      "oak_log": 17
+    },
+    "paused": true,
+    "requested": 24,
+    "cell": {}
+  },
+  "cpuresumed": {
+    "tick": 58459,
+    "sequence": 57332,
+    "held": {
+      "oak_planks": 128,
+      "oak_log": 16
+    },
+    "paused": false,
+    "requested": 24,
+    "cell": {}
+  },
+  "cpuprogress": {
+    "tick": 58898,
+    "sequence": 57332,
+    "held": {
+      "chest": 2,
+      "oak_planks": 176
+    },
+    "paused": false,
+    "requested": 24,
+    "cell": {}
+  },
+  "cpudone": {
+    "tick": 59426,
+    "sequence": 57332,
+    "held": {},
+    "paused": false,
+    "requested": null,
+    "cell": {
+      "chest": 24
+    }
+  },
+  "cancelpending": {
+    "tick": 59850,
+    "sequence": 59756,
+    "held": {
+      "oak_planks": 8,
+      "oak_log": 30
+    },
+    "paused": true,
+    "requested": 16,
+    "cell": {
+      "chest": 24
+    }
+  },
+  "cancelreturn": {
+    "tick": 60065,
+    "sequence": 59756,
+    "held": {},
+    "paused": false,
+    "requested": null,
+    "cell": {
+      "chest": 24,
+      "oak_log": 30,
+      "oak_planks": 8
+    }
+  }
+}

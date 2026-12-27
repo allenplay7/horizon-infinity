@@ -79,6 +79,11 @@ class TestWorkshopRepair(unittest.TestCase):
             path.write_bytes(b"old WASM")
         self.combined = self.workshop / "combined.json"
         self.receipt = self.workshop / GLOBALS["PAIR"]["RECEIPT"]
+        self.layers = self.home / "resourcepacks" / GLOBALS["LAYERS"]
+        self.layers.parent.mkdir()
+        self.layers.write_bytes(b"cinnamon layers")
+        self.crystalite_digest = sha256(b"crystalite layers").hexdigest()
+        self.cinnamon_digest = sha256(b"cinnamon layers").hexdigest()
         self.old = {"dimstorage": {"version": "0.2.37", "sha256": "old"},
                     "jei_hzn": {"version": "0.10.12+foundry.17", "sha256": "old renderer"},
                     "other": {"version": "1", "sha256": "Reviewed code"}}
@@ -93,6 +98,10 @@ class TestWorkshopRepair(unittest.TestCase):
             False: self.new,
         }
         self.pins = {
+            "pack/workshop-cinnamon.json": {
+                "previous_sha256": self.crystalite_digest, "resource_sha256": self.cinnamon_digest,
+                "expandeddelight": "reviewed",
+            },
             "pack/workshop-dimstorage.json": {"original": "old", "menus": "menus", "source": "new"},
             "pack/workshop-terminal.json": {
                 "jei": {
@@ -109,6 +118,7 @@ class TestWorkshopRepair(unittest.TestCase):
         self.combined.write_text(json.dumps({"native_sources": old_hashes, "profiles": {"client": 119}}))
         self.receipt.write_text(json.dumps({
             "native": old_hashes, "world": {"pack": "hash"},
+            "resources": {self.layers.name: self.cinnamon_digest},
             "client": {"ae2_horizon": "old WASM"}, "server": {"ae2_horizon": "old WASM"},
         }))
         self.config = self.workshop / "server/server.toml"
@@ -118,7 +128,7 @@ class TestWorkshopRepair(unittest.TestCase):
         self.save.parent.mkdir(parents=True)
         self.save.write_bytes(b"existing world")
         self.files = (self.support, self.combined, self.receipt, self.config, self.save, self.entry,
-                      *self.jei_files, *self.archives)
+                      self.layers, *self.jei_files, *self.archives)
         self.baseline = tuple(path.read_bytes() for path in self.files)
         self.launcher = Launcher(self.home)
 
@@ -126,6 +136,7 @@ class TestWorkshopRepair(unittest.TestCase):
         self.reuse = Mock(return_value=None)
         self.verify_engine = Mock(return_value=self.engine)
         self.patch_jei = Mock(side_effect=self.install_jei)
+        self.render_layers = Mock(return_value=b"cinnamon layers")
         self.upgrade_jei = Mock(side_effect=self.install_jei)
         self.patch_ae2 = Mock(side_effect=lambda original, _: {
             b"old WASM": b"new WASM"}[original])
@@ -137,7 +148,8 @@ class TestWorkshopRepair(unittest.TestCase):
         self.enterContext(patch.dict(GLOBALS["WORKSHOP"], check_home=self.check, reuse_engine=self.reuse,
                                      verify_engine=self.verify_engine,
                                      projects=lambda legacy=False: self.revisions[legacy],
-                                     tool=lambda name: {"workshop-terminal": {
+                                     tool=lambda name: {"workshop-layers": {"render": self.render_layers},
+                                                        "workshop-terminal": {
                                          "install_jei": self.patch_jei, "upgrade_jei": self.upgrade_jei,
                                          "ae2_payload": self.patch_ae2}}[name]))
         self.enterContext(patch.dict(GLOBALS["PAIR"], read=self.pins.__getitem__))
@@ -173,6 +185,7 @@ class TestWorkshopRepair(unittest.TestCase):
         self.assertEqual(combined["profiles"], {"client": 119})
         self.assertEqual(json.loads(self.receipt.read_bytes()),
                          {"native": combined["native_sources"], "world": {"pack": "hash"},
+                          "resources": {self.layers.name: self.cinnamon_digest},
                           "client": {"ae2_horizon": "new WASM"}, "server": {"ae2_horizon": "new WASM"}})
         self.assertEqual([path.read_bytes() for path in self.archives], [b"new WASM", b"new WASM"])
         self.assertEqual(tomllib.loads(self.config.read_text())["engine"],
@@ -338,6 +351,76 @@ class TestWorkshopRepair(unittest.TestCase):
         self.assertEqual(tuple(path.read_bytes() for path in self.files), before)
         self.stock_ae2.assert_not_called()
         self.patch_ae2.assert_not_called()
+
+    def set_crystalite_pack(self):
+        self.layers.write_bytes(b"crystalite layers")
+        receipt = json.loads(self.receipt.read_bytes())
+        receipt["resources"][self.layers.name] = self.crystalite_digest
+        self.receipt.write_text(json.dumps(receipt))
+        return tuple(path.read_bytes() for path in self.files)
+
+    def test_layers_only_upgrade_leaves_native_and_ae2_unchanged(self):
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        before = self.set_crystalite_pack()
+        self.reuse.reset_mock()
+        self.patch_ae2.reset_mock()
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.reuse.assert_not_called()
+        self.patch_ae2.assert_not_called()
+        self.render_layers.assert_called_once_with(crystalite=True, cinnamon=True)
+        self.assertEqual(self.launcher.builds, 1)
+        for path, content in zip(self.files, before, strict=True):
+            if path == self.layers:
+                self.assertEqual(path.read_bytes(), b"cinnamon layers")
+            elif path == self.receipt:
+                self.assertEqual(json.loads(path.read_bytes()), json.loads(content) | {
+                    "resources": {self.layers.name: self.cinnamon_digest},
+                })
+            else:
+                self.assertEqual(path.read_bytes(), content)
+        self.assertFalse(REPAIR(self.launcher, self.versions)[1])
+
+    def test_upgrade_layers_with_archives_and_unchanged_engine(self):
+        self.set_prior_archive_revision()
+        self.set_crystalite_pack()
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.assertEqual(self.launcher.builds, 0)
+        self.assertEqual(self.layers.read_bytes(), b"cinnamon layers")
+        self.assertEqual([path.read_bytes() for path in self.archives], [b"newer WASM", b"newer WASM"])
+
+    def test_upgrade_layers_with_reused_native_build(self):
+        self.set_previous_terminal_revision()
+        self.set_crystalite_pack()
+        self.reuse.return_value = self.engine
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertEqual(self.launcher.builds, 0)
+        self.assertEqual(self.layers.read_bytes(), b"cinnamon layers")
+        self.upgrade_jei.assert_called_once()
+
+    def test_layers_bad_input_or_output_does_not_write(self):
+        for invalid in ("installed", "rendered"):
+            with self.subTest(invalid=invalid):
+                self.set_crystalite_pack()
+                if invalid == "installed":
+                    self.layers.write_bytes(b"changed pack")
+                else:
+                    self.render_layers.return_value = b"unexpected pack"
+                before = tuple(path.read_bytes() for path in self.files)
+                with self.assertRaisesRegex(ValueError, f"The {invalid} layer resource pack differs"):
+                    REPAIR(self.launcher, self.versions)
+                self.assertEqual(tuple(path.read_bytes() for path in self.files), before)
+                self.assertEqual(self.launcher.builds, 0)
+
+    def test_joint_upgrade_rolls_back_layers_and_native_changes(self):
+        before = self.set_crystalite_pack()
+        self.check.side_effect = [None, ValueError("final check failed")]
+        with self.assertRaisesRegex(ValueError, "final check failed"):
+            REPAIR(self.launcher, self.versions)
+        self.assertEqual(tuple(path.read_bytes() for path in self.files), before)
+        self.assertEqual(self.launcher.rows[1]["version"], OLD)
+        self.assertTrue(self.launcher.rows[0]["selected"])
+        self.assertFalse((self.workshop / ".repair-dimstorage").exists())
 
     def test_mismatched_ae2_archives_never_build(self):
         self.archives[1].write_bytes(b"unexpected")

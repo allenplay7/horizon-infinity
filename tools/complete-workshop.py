@@ -341,10 +341,17 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
         pins["native"].update(layer["native"])
         pins["native"]["lootr"] = read("pack/workshop-lootr.json")["source"]
         crystal = read("pack/workshop-crystalite.json")
-        if record["resources"]["infinity-layers.zip"] == crystal["resource_sha256"]:
+        cinnamon = read("pack/workshop-cinnamon.json")
+        model_hash = record["resources"]["infinity-layers.zip"]
+        if model_hash in (crystal["resource_sha256"], cinnamon["resource_sha256"]):
             if crystal["regions_unexplored"] != pins["client"]["regions_unexplored"]:
                 raise ValueError("Blue Crystalite model does not match the Regions Unexplored pin")
             layer.update(crystal)
+            if model_hash == cinnamon["resource_sha256"]:
+                if (cinnamon["previous_sha256"] != crystal["resource_sha256"]
+                        or cinnamon["expandeddelight"] != pins["native"]["expandeddelight"]):
+                    raise ValueError("Cinnamon sapling model does not match the Workshop pins")
+                layer.update(cinnamon)
         pins["resources"]["infinity-layers.zip"] = layer["resource_sha256"]
         for side in SIDES:
             pins[side]["vaststar"] = layer["vaststar_sha256"]
@@ -355,7 +362,9 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
     if record["native"].get("jei_hzn") == viewer:
         if (pins["native"]["jei_hzn"] != terminal["jei"]["original"]
                 or pins["native"]["dimstorage"] != read("pack/workshop-dimstorage.json")["source"]
-                or pins["resources"].get("infinity-layers.zip") != read("pack/workshop-crystalite.json")["resource_sha256"]):
+                or pins["resources"].get("infinity-layers.zip") not in {
+                    read("pack/workshop-crystalite.json")["resource_sha256"],
+                    read("pack/workshop-cinnamon.json")["resource_sha256"]}):
             raise ValueError("Unexpected terminal build combination")
         pins["native"]["jei_hzn"] = viewer
         for side in SIDES:

@@ -101,8 +101,14 @@ class TestWorkshopInstall(unittest.TestCase):
         self.verifier.assert_called_once()
         with self.assertRaisesRegex(ValueError, "Existing Workshop"):
             self.install(self.client, self.versions, self.args)
-        self.install(self.client, self.versions, PARSE(["--check-workshop"]))
-        self.assertEqual(self.verifier.call_count, 2)
+        receipt = self.home / "Workshop" / WORKSHOP["PAIR"]["RECEIPT"]
+        pin = WORKSHOP["PAIR"]["read"]("pack/workshop-cinnamon.json")
+        for source, notice in (("previous_sha256", True), ("resource_sha256", False)):
+            receipt.write_text(json.dumps({"resources": {"infinity-layers.zip": pin[source]}}))
+            with patch("builtins.print") as log:
+                self.install(self.client, self.versions, PARSE(["--check-workshop"]))
+            self.assertEqual("repair-workshop.py" in str(log.call_args_list), notice)
+        self.assertEqual(self.verifier.call_count, 3)
 
     def test_first_build_failure_can_resume_without_new_instance(self):
         self.arrange()

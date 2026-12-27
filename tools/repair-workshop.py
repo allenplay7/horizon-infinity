@@ -1,4 +1,4 @@
-"""Update DimStorage and the AE2 terminal in an existing Workshop installation."""
+"""Apply reviewed fixes to an existing Workshop installation."""
 
 import argparse
 from hashlib import sha256
@@ -19,6 +19,7 @@ FIX = WORKSHOP["tool"]("workshop-dimstorage")
 SUPPORT = Path("native-source/dimstorage/src/support.rs")
 JEI = Path("native-source/jei_hzn")
 JEI_FILES = tuple(JEI / name for name in ("src/render.rs", "horizon-mod.toml", "NOTICE"))
+LAYERS = "infinity-layers.zip"
 
 
 def verify_sources(source, expected):
@@ -129,6 +130,7 @@ def repair(launcher, versions):
     new = WORKSHOP["projects"]()
     chest = PAIR["read"]("pack/workshop-dimstorage.json")
     terminal = PAIR["read"]("pack/workshop-terminal.json")
+    cinnamon = PAIR["read"]("pack/workshop-cinnamon.json")
     jei, ae2 = terminal["jei"], terminal["ae2"]
     previous = {revision: WORKSHOP["projects"](legacy=revision) for revision in (True, "menus", "hoppers")}
     if (new["dimstorage"]["sha256"] != chest["source"]
@@ -150,6 +152,7 @@ def repair(launcher, versions):
     combined_file = root / "combined.json"
     receipt = root / PAIR["RECEIPT"]
     config = root / "server/server.toml"
+    layers = home / "resourcepacks" / LAYERS
     mod_paths = tuple(side / "horizon-mods" / archive for side in (home, root / "server"))
     for path in (combined_file, receipt, config, *mod_paths):
         PAIR["ordinary"](path)
@@ -160,18 +163,19 @@ def repair(launcher, versions):
     PAIR["ordinary"](scratch)
     if scratch.exists():
         raise ValueError(f"A repair is in progress or was interrupted. Inspect {scratch} before continuing")
-    archive_only = False
-    if combined == new_hashes:
+    recorded = json.loads(receipt.read_bytes())
+    update_layers = (cinnamon["previous_sha256"] != cinnamon["resource_sha256"]
+                     and recorded["resources"].get(LAYERS) == cinnamon["previous_sha256"])
+    update_native = combined != new_hashes
+    if not update_native:
         archive_before = ae2.get("prior_archive")
-        recorded = json.loads(receipt.read_bytes())
-        archive_only = bool(archive_before and archive_before != ae2["sha256"] and all(
+        update_archive = bool(archive_before and archive_before != ae2["sha256"] and all(
             recorded[side]["ae2_horizon"] == archive_before for side in ("client", "server")
         ))
-        if not archive_only:
+        if update_archive:
+            WORKSHOP["check_home"](original, versions, prior_archive=True)
+        else:
             WORKSHOP["check_home"](original, versions)
-            verify_sources(root / "native-source", new)
-            return original, False
-        WORKSHOP["check_home"](original, versions, prior_archive=True)
         old, old_hashes = new, new_hashes
     else:
         for revision, old in previous.items():
@@ -182,37 +186,54 @@ def repair(launcher, versions):
             raise ValueError("Unrecognized Workshop source receipt")
         archive_before = ae2["previous_sha256"] if revision == "terminal" else ae2["original"]
         WORKSHOP["check_home"](original, versions, legacy=revision)
-    use_stock_archive = archive_before != ae2["original"]
+        update_archive = True
     verify_sources(root / "native-source", old)
+    if not (update_archive or update_layers):
+        return original, False
     scratch.mkdir()
     keep_backups = False
     changed = []
     launcher_changed = False
     try:
-        source_files = () if archive_only else JEI_FILES
+        source_files = JEI_FILES if update_native else ()
         if old["dimstorage"] != new["dimstorage"]:
             source_files += (SUPPORT, SUPPORT.with_name("lib.rs"))
-        paths = (receipt, *mod_paths)
-        if not archive_only:
+        paths = (receipt,)
+        if update_archive:
+            paths += mod_paths
+        if update_layers:
+            paths += (layers,)
+        if update_native:
             paths += (*(root / name for name in source_files), combined_file, config)
         originals = {}
         for path in paths:
             PAIR["ordinary"](path)
             originals[path] = path.read_bytes()
         receipt_updates = [(("native",), old_hashes, new_hashes)]
-        receipt_updates.extend(
-            ((side, "ae2_horizon"), archive_before, ae2["sha256"]) for side in ("client", "server")
-        )
-        updated = {receipt: replace_receipt(originals[receipt], receipt_updates)}
-        terminal_tool = WORKSHOP["tool"]("workshop-terminal")
-        if originals[mod_paths[0]] != originals[mod_paths[1]]:
-            raise ValueError("The client and server AE2 archives differ")
-        if use_stock_archive and sha256(originals[mod_paths[0]]).hexdigest() != archive_before:
-            raise ValueError("The installed AE2 archive differs from the previous Workshop pin")
-        base_ae2 = stock_ae2(ae2) if use_stock_archive else originals[mod_paths[0]]
-        payload = terminal_tool["ae2_payload"](base_ae2, terminal)
-        updated.update(dict.fromkeys(mod_paths, payload))
-        if not archive_only:
+        updated = {}
+        if update_archive:
+            receipt_updates.extend(
+                ((side, "ae2_horizon"), archive_before, ae2["sha256"]) for side in ("client", "server")
+            )
+            terminal_tool = WORKSHOP["tool"]("workshop-terminal")
+            if originals[mod_paths[0]] != originals[mod_paths[1]]:
+                raise ValueError("The client and server AE2 archives differ")
+            use_stock_archive = archive_before != ae2["original"]
+            if use_stock_archive and sha256(originals[mod_paths[0]]).hexdigest() != archive_before:
+                raise ValueError("The installed AE2 archive differs from the previous Workshop pin")
+            base_ae2 = stock_ae2(ae2) if use_stock_archive else originals[mod_paths[0]]
+            payload = terminal_tool["ae2_payload"](base_ae2, terminal)
+            updated.update(dict.fromkeys(mod_paths, payload))
+        if update_layers:
+            if sha256(originals[layers]).hexdigest() != cinnamon["previous_sha256"]:
+                raise ValueError("The installed layer resource pack differs from the previous Workshop pin")
+            layer_payload = WORKSHOP["tool"]("workshop-layers")["render"](crystalite=True, cinnamon=True)
+            if sha256(layer_payload).hexdigest() != cinnamon["resource_sha256"]:
+                raise ValueError("The rendered layer resource pack differs from the Workshop pin")
+            receipt_updates.append((("resources", LAYERS), cinnamon["previous_sha256"], cinnamon["resource_sha256"]))
+            updated[layers] = layer_payload
+        updated[receipt] = replace_receipt(originals[receipt], receipt_updates)
+        if update_native:
             updated[combined_file] = replace_receipt(
                 originals[combined_file], [(("native_sources",), old_hashes, new_hashes)])
             build = WORKSHOP["reuse_engine"](versions, new)
@@ -245,7 +266,7 @@ def repair(launcher, versions):
             pending.replace(path)
             changed.append((path, backup, after))
         repaired = current()
-        if archive_only and repaired["version"] != old_version:
+        if not update_native and repaired["version"] != old_version:
             raise ValueError("Workshop launcher version changed during repair")
         WORKSHOP["check_home"](repaired, versions)
         verify_sources(root / "native-source", new)

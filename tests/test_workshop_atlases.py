@@ -128,6 +128,39 @@ class WorkshopAtlasTests(unittest.TestCase):
         log.write_text("Horizon: missing block model regions_unexplored:block/blue_crystalite: file")
         self.assertTrue(TOOL["inspect_log"](log)[1])
 
+    def test_cinnamon_adds_only_a_block_model_to_the_crystalite_pack(self):
+        from hashlib import sha256
+        from zipfile import ZipFile
+
+        base = Path(__file__).resolve().parents[1]
+        render = runpy.run_path(str(base / "tools/workshop-layers.py"))["render"]
+        pin = json.loads((base / "pack/workshop-cinnamon.json").read_bytes())
+        old = render(crystalite=True)
+        data = render(crystalite=True, cinnamon=True)
+        self.assertEqual(sha256(old).hexdigest(), pin["previous_sha256"])
+        self.assertEqual(sha256(data).hexdigest(), pin["resource_sha256"])
+        with self.assertRaises(ValueError):
+            render(cinnamon=True)
+        path = self.root / "cinnamon.zip"
+        path.write_bytes(data)
+        self.assertEqual(TOOL["inspect_client_pack"](path), self.counts)
+        with ZipFile(path) as pack:
+            entries = {k: json.loads(pack.read(k)) for k in pack.namelist()}
+        key = "assets/expandeddelight/models/block/cinnamon_sapling.json"
+        self.assertEqual(entries[key], {"parent": "minecraft:block/cross",
+                                        "textures": {"cross": "expandeddelight:block/cinnamon_sapling"}})
+        previous = self.root / "crystal.zip"
+        previous.write_bytes(old)
+        with ZipFile(previous) as pack:
+            self.assertEqual({k: v for k, v in entries.items() if k != key},
+                             {k: json.loads(pack.read(k)) for k in pack.namelist()})
+        log = self.root / "missing-cinnamon.log"
+        log.write_text("Horizon: missing block model minecraft:builtin/generated: file")
+        self.assertTrue(TOOL["inspect_log"](log)[1])
+        entries[key]["parent"] = "minecraft:item/generated"
+        with self.assertRaisesRegex(ValueError, "unexpected client"):
+            TOOL["inspect_client_pack"](self.write_client_pack(entries.items()))
+
     def test_source_counts_and_crc(self):
         self.make_sources()
         counts, sprites = TOOL["inspect_sources"](self.root)

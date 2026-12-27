@@ -70,7 +70,8 @@ def client_layers(source, pins):
     layer = read(ROOT / "pack/workshop-layers.json")
     if (path.resolve() != path.absolute() or not path.is_file()
             or hashlib.sha256(path.read_bytes()).hexdigest() not in {
-                layer["resource_sha256"], read(ROOT / "pack/workshop-crystalite.json")["resource_sha256"]}):
+                layer["resource_sha256"], read(ROOT / "pack/workshop-crystalite.json")["resource_sha256"],
+                read(ROOT / "pack/workshop-cinnamon.json")["resource_sha256"]}):
         raise ValueError("Unexpected Workshop client atlas pack")
     if set(layer["native"]) != {"expandeddelight", "farmersdelight", "toms_storage", "things"}:
         raise ValueError("Unexpected Workshop atlas projects")

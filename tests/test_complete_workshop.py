@@ -228,6 +228,9 @@ class CompleteWorkshopTests(unittest.TestCase):
         for side in TOOL["SIDES"]:
             latest[side]["ae2_horizon"] = pair["ae2"]["sha256"]
         TOOL["verify_lock"](latest)
+        with_model = deepcopy(latest)
+        with_model["resources"]["infinity-layers.zip"] = read("pack/workshop-cinnamon.json")["resource_sha256"]
+        TOOL["verify_lock"](with_model)
         prior = deepcopy(latest)
         for side in TOOL["SIDES"]:
             prior[side]["ae2_horizon"] = pair["ae2"]["prior_archive"]
@@ -293,6 +296,9 @@ class CompleteWorkshopTests(unittest.TestCase):
         current = deepcopy(active)
         crystal = TOOL["read"]("pack/workshop-crystalite.json")
         current["resources"]["infinity-layers.zip"] = crystal["resource_sha256"]
+        TOOL["verify_lock"](current)
+        cinnamon = TOOL["read"]("pack/workshop-cinnamon.json")
+        current["resources"]["infinity-layers.zip"] = cinnamon["resource_sha256"]
         TOOL["verify_lock"](current)
         current["resources"]["infinity-layers.zip"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "infinity-layers.zip"):

@@ -17,7 +17,7 @@ python tools/install.py --check-workshop
 
 The repair checks the original packages and updates the same profile and local server. It keeps your saves. Native code runs with your Windows account permissions. Update every guest and host together.
 
-If you have JEI `.17.2` and AE2 `+infinity.2`, only the AE2 archives and their installation record change. Earlier versions may need a matching native build for the JEI update. It also includes earlier DimStorage fixes.
+If you have JEI `.17.2`, the repair can update the AE2 archives and [cinnamon sapling model](workshop-checks.md#cinnamon-saplings-and-xnet-blocks) without rebuilding the game. If AE2 is already current, only the client resource pack and installation record need to change. Earlier JEI versions may require a native build. The repair also includes earlier DimStorage fixes.
 
 Review the changes and choose **Back Up and Open**. If a recipe does not transfer immediately after opening the first terminal, wait a few seconds and try again. The regular Outlands profile uses a different recipe viewer.
 
@@ -62,6 +62,25 @@ We attached two standard ME Crafting Terminals to one powered Drive on a Windows
 The stopped server save also held one chest in the cell. The guests used local test identities on a loopback server. This checks shared crafting and reconnects. Internet play and account authentication remain untested.
 
 [Two-player counts](../tests/workshop-terminal-pair.json) · [Two-player checks](../tests/test_workshop_terminal_pair.py)
+
+## Two players using one crafting CPU
+
+**A preview does not reserve materials.** Two Survival guests each saw a plan for 24 chests using the same 48 oak logs and one 1k CPU. They pressed **Start** from separate wired terminals at nearly the same time. Both returned to the terminal screen. Only one order ran.
+
+| Checkpoint | CPU inventory | Shared cell |
+| --- | --- | --- |
+| Order accepted | 48 logs | Empty |
+| One guest paused the job | 17 logs and 124 planks | Empty |
+| 160 game ticks later | 17 logs and 124 planks | Empty |
+| The other guest resumed it | 16 logs and 128 planks | Empty |
+| During assembly | 2 chests and 176 planks | Empty |
+| Finished | Empty | 24 chests |
+
+**Take turns at the CPU.** With both guests looking at it, one window showed **CPU offline or incomplete** while the other showed progress. Some pause clicks did nothing. Closing one window and using the other worked. Check the status before clicking again.
+
+**Either guest could cancel.** We supplied 32 more logs. The first guest ordered 16 chests. The second paused and cancelled at the CPU. All 30 unused logs and eight crafted planks went back into storage beside the original 24 chests. The planks stayed planks. The stopped server save held the same amounts, both encoded patterns and no active job.
+
+This test used two local guests on one Windows dedicated server, AE2 `+infinity.3`, supplied materials and a powered test network. It did not establish which simultaneous request won. [Inventory records](../tests/workshop-cpu-pair.json) · [Save checks](../tests/test_workshop_cpu_pair.py)
 
 ## Scope
 

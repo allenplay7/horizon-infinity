@@ -224,6 +224,11 @@ def install(launcher, versions, args):
         if len(present) != 1:
             raise ValueError("Expected exactly one installed Workshop instance")
         check_home(present[0], versions)
+        receipt = Path(present[0]["home"]) / EXTRA / PAIR["RECEIPT"]
+        resources = json.loads(receipt.read_bytes())["resources"]
+        if resources.get("infinity-layers.zip") == PAIR["read"]("pack/workshop-cinnamon.json")["previous_sha256"]:
+            print("Cinnamon saplings can display as missing blocks on this installation. "
+                  "Run python tools/repair-workshop.py --trust-native-code to update the client textures.")
         return present[0]
     if not args.trust_native_code:
         raise ValueError("Workshop requires explicit --trust-native-code")

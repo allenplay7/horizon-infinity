@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Update Workshop](docs/workshop-terminal.md#update-workshop) to fix [cinnamon saplings](docs/workshop-checks.md#cinnamon-saplings-and-xnet-blocks). We also checked all five XNet replacement models and [two players sharing one crafting CPU](docs/workshop-terminal.md#two-players-using-one-crafting-cpu).
+
 - [Repair Workshop](docs/workshop-terminal.md#update-workshop) before inspecting a busy AE2 crafting CPU. The new version loads its icons in batches. [A 24-chest job](docs/workshop-wireless.md#travel-during-a-crafting-job) survived travel, the update and a pause. The Level Emitter tracked wireless withdrawals after restart.
 
 - [Update Workshop](docs/workshop-terminal.md#update-workshop) to keep AE2 recipe loading out of world startup and enable JEI transfer on wireless crafting terminals. [Two wireless orders](docs/workshop-wireless.md) finished after a restart. [Two guests](docs/workshop-wireless.md#share-a-wireless-network-with-a-friend) kept separate wireless crafting grids through reconnect.

@@ -53,3 +53,19 @@ For an older stage with embedded atlas sources, use the command below. The check
 ```powershell
 python tools/check-workshop-atlases.py PATH_TO_NATIVE_SOURCE --client-log CLIENT_LOG --server-log SERVER_LOG
 ```
+
+## Cinnamon saplings and XNet blocks
+
+If a **Cinnamon Sapling** looks like a black-and-magenta cube, [update Workshop](workshop-terminal.md#update-workshop) and keep **infinity-layers.zip** enabled. The fix uses Expanded Delight’s own texture on two crossed planes. It changes only the placed block model.
+
+| Before the update | Same sapling after reconnecting |
+| --- | --- |
+| ![Missing cinnamon sapling model](images/cinnamon-original.png) | ![Cinnamon sapling on the same dirt block](images/cinnamon-patched.png) |
+
+A Survival guest tried both versions on the same local server. The first sapling grew into a cinnamon tree after the guest applied bone meal. The guest also planted a second sapling on dirt. The original client logged a missing `minecraft:builtin/generated` block model. That warning disappeared with the updated pack.
+
+**Keep infinity-xnet.zip enabled.** Horizon still warns about five original XNet block definitions. We placed all five in the same world and saw their replacement models. From left to right, the image shows the upgraded redstone proxy, redstone proxy, antenna dish, antenna and antenna base. This checks their appearance only.
+
+![Five placed XNet blocks with their replacement models](images/workshop-xnet-models.png)
+
+These graphics checks used the combined 119-package client and 104-package server with 13 world packs. The installer can update the client ZIP in place without recompiling an up-to-date Workshop build.

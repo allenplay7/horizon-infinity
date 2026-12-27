@@ -369,7 +369,7 @@ def prepare(root, sdk, cache, inputs, *, workshop=False, foundry_jei=False, outl
             raise ValueError("Review Blue Crystalite for this Regions Unexplored version")
         tool("workshop-layers")["relocate"](source, folder, sources, check["source_hash"],
                                            read("pack/workshop-outlands.json")["native"],
-                                           read("pack/workshop-layers.json") | crystal)
+                                           read("pack/workshop-layers.json") | crystal | read("pack/workshop-cinnamon.json"))
         with (client / "options.txt").open("x", encoding="utf8") as options:
             options.write('resourcePacks:["file/elevator-chunkmap.zip","file/infinity-xnet.zip","file/infinity-layers.zip"]\n')
         profiles = verify_profiles(root, reference, workshop=workshop, foundry_jei=foundry_jei, outlands=additions)
