@@ -1,0 +1,189 @@
+{
+  "starting_logs": 64,
+  "before_update": {
+    "overworld": {
+      "sequence": 75388,
+      "free_logs": 16,
+      "reserved": {
+        "oak_log": 47,
+        "oak_planks": 4
+      },
+      "tasks": [
+        47,
+        24
+      ],
+      "chests": 24,
+      "paused": false,
+      "assembler_until": 75433
+    },
+    "nether": {
+      "sequence": 75388,
+      "free_logs": 16,
+      "reserved": {
+        "oak_log": 47,
+        "oak_planks": 4
+      },
+      "tasks": [
+        47,
+        24
+      ],
+      "chests": 24,
+      "paused": false,
+      "assembler_until": 75433
+    },
+    "shutdown": {
+      "sequence": 75388,
+      "free_logs": 16,
+      "reserved": {
+        "oak_planks": 36,
+        "oak_log": 39
+      },
+      "tasks": [
+        39,
+        24
+      ],
+      "chests": 24,
+      "paused": false,
+      "assembler_until": 78019
+    }
+  },
+  "after_update": {
+    "paused": {
+      "sequence": 75388,
+      "free_logs": 16,
+      "reserved": {
+        "oak_planks": 120,
+        "oak_log": 18
+      },
+      "tasks": [
+        18,
+        24
+      ],
+      "chests": 24,
+      "paused": true,
+      "assembler_until": 78637
+    },
+    "cpu_forced": {
+      "sequence": 75388,
+      "free_logs": 16,
+      "reserved": {
+        "oak_log": 9,
+        "oak_planks": 156
+      },
+      "tasks": [
+        9,
+        24
+      ],
+      "chests": 24,
+      "paused": false,
+      "assembler_until": 79126
+    },
+    "released": {
+      "sequence": 75388,
+      "free_logs": 16,
+      "reserved": {
+        "oak_planks": 176,
+        "oak_log": 4
+      },
+      "tasks": [
+        4,
+        24
+      ],
+      "chests": 24,
+      "paused": false,
+      "assembler_until": 79246
+    },
+    "overworld": {
+      "sequence": 75388,
+      "free_logs": 16,
+      "reserved": {
+        "oak_planks": 176,
+        "oak_log": 4
+      },
+      "tasks": [
+        4,
+        24
+      ],
+      "chests": 24,
+      "paused": false,
+      "assembler_until": 79246
+    },
+    "nether": {
+      "sequence": 75388,
+      "free_logs": 16,
+      "reserved": {
+        "oak_planks": 176,
+        "oak_log": 4
+      },
+      "tasks": [
+        4,
+        24
+      ],
+      "chests": 24,
+      "paused": false,
+      "assembler_until": 79246
+    }
+  },
+  "finished": {
+    "125,-100": {
+      "Items": [
+        {
+          "Slot": 0,
+          "components": {
+            "minecraft:custom_data": {
+              "ae2:cell": {
+                "a": [
+                  24,
+                  16
+                ],
+                "k": [
+                  "minecraft:chest|0|0|",
+                  "minecraft:oak_log|0|0|"
+                ]
+              }
+            }
+          },
+          "count": 1,
+          "id": "ae2:item_storage_cell_1k"
+        }
+      ],
+      "ae2_wireless_instance": 74952,
+      "id": "ae2:drive",
+      "x": 125,
+      "y": 220,
+      "z": -100
+    },
+    "127,-100": {
+      "ae2_sequence": 75388,
+      "ae2_wireless_instance": 74952,
+      "id": "ae2:1k_crafting_storage",
+      "x": 127,
+      "y": 220,
+      "z": -100
+    },
+    "129,-100": {
+      "ae2_crafting_cpu": [
+        127,
+        220,
+        -100
+      ],
+      "ae2_crafting_start": 80351,
+      "ae2_crafting_until": 80371,
+      "id": "ae2:molecular_assembler",
+      "x": 129,
+      "y": 220,
+      "z": -100
+    },
+    "124,-99": {
+      "ae2_level": 24,
+      "ae2_watch": {
+        "count": 1,
+        "id": "minecraft:chest"
+      },
+      "id": "ae2:level_emitter",
+      "x": 124,
+      "y": 220,
+      "z": -99
+    }
+  }
+}

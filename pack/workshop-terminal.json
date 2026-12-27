@@ -12,9 +12,10 @@
     "original": "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952",
     "file": "ae2_horizon-0.8.7-preview.12.1.hmod",
     "original_file": "ae2_horizon-0.8.7-preview.12.1.hmod",
-    "version": "0.8.7-preview.12.1+infinity.2",
-    "sha256": "ecf347e3f4e3fd07659821fb15271316ecdefcf0896e8e1b44e0234693d850e9",
-    "delta_sha256": "7dfb421183877e3c40347efd4d4402e39cb1865621c2063c23fb0e8ae40fba0b",
-    "previous_sha256": "0c6441a748df06f4a231c4ea6ab05af40c54eb95d83489a3c9fc3937b326ce6d"
+    "version": "0.8.7-preview.12.1+infinity.3",
+    "sha256": "c534efd572df5dcab7aab577d5f58f0df79b46b5960c879f7ff59f8b12964f4f",
+    "delta_sha256": "cca84f4c6f230c5ad4d676416d9c79b8ef5ac126e40d8085331accba2480094e",
+    "previous_sha256": "0c6441a748df06f4a231c4ea6ab05af40c54eb95d83489a3c9fc3937b326ce6d",
+    "prior_archive": "ecf347e3f4e3fd07659821fb15271316ecdefcf0896e8e1b44e0234693d850e9"
   }
 }

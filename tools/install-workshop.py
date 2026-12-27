@@ -117,7 +117,9 @@ def prepared_resources(versions):
     return resources
 
 
-def check_home(instance, versions, *, legacy=False):
+def check_home(instance, versions, *, legacy=False, prior_archive=False):
+    if legacy and prior_archive:
+        raise ValueError("Ambiguous Workshop migration")
     if not consent(versions):
         raise ValueError("Native permission is off in this launcher. Do not open Workshop on the stock version.")
     home = Path(instance["home"]).absolute()
@@ -151,6 +153,8 @@ def check_home(instance, versions, *, legacy=False):
         raise ValueError("Workshop server authentication is disabled")
     if legacy == "terminal":
         PAIR["check"](extra, client=home, previous_ae2=True)
+    elif prior_archive:
+        PAIR["check"](extra, client=home, prior_archive=True)
     else:
         PAIR["check"](extra, client=home)
 

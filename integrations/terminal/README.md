@@ -6,13 +6,14 @@
 
 The upstream [AE2 Horizon release](https://github.com/gtlux34/ae2-horizon/releases/tag/v0.8.7-preview.12.1) includes Rust source and notices. The installer verifies the [registry archive](https://github.com/horizon-rust/horizon-mods/releases/tag/ae2_horizon-0.8.7-preview.12.1) before using it. The local variant retains the upstream filename, with its own manifest version and SHA-256. It is used on both sides of the full Workshop installation.
 
-Three calls exceeded the default WASM hook budget in different test runs.
+Four calls exceeded the default WASM hook budget in different test runs.
 
 - On opening a crafting terminal, the client resolved registry IDs and display names for up to 3,000 items in one tick. The [source patch](ae2.patch) keeps the original limit and processes up to 48 entries per client tick with a four-millisecond time check. The server handles queries during indexing. Once ready, the client refreshes localized sorting. Resource reloads discard this cache.
 - Transferring a recipe decoded the full crafting list in one server call. The server now decodes only the requested entry during a transfer. Lookups return no recipe until that entry has been indexed.
 - The first fix, `+infinity.1`, fetched the crafting list during level startup. On one solo reopen the host call ran past the limit while receiving its response. Version `+infinity.2` waits for a crafting or pattern terminal to open. It uses a separate end-of-server-tick hook, waits up to 12 busy ticks for time to spare, then fetches the list. Subsequent end ticks decode at most 128 records, checking for spare time every 32. Data pack sync invalidates the index. Server shutdown clears it. The SDK still returns the list in one call, which can exceed the limit under load.
+- Opening a busy crafting CPU in `+infinity.2` exceeded the 100 ms hook deadline in `screen_draw` while looking up registry IDs. In `+infinity.3` the CPU and Level Emitter request missing icons from one cache. A client tick gets the key list on first demand, then looks up at most 48 keys per tick with a four-millisecond time check. Lookups pause when all requested icons are known. Connecting, leaving or reloading resources clears the cache.
 
-Both paths use the original Horizon hook limits. The server still validates the recipe, inventory and network before moving ingredients. This patch does not change the crafting recipes.
+These changes use the original Horizon hook limits. The server still validates the recipe, inventory and network before moving ingredients. This patch does not change the crafting recipes.
 
 ### Reproduce the code changes
 

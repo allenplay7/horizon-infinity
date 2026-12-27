@@ -160,29 +160,41 @@ def repair(launcher, versions):
     PAIR["ordinary"](scratch)
     if scratch.exists():
         raise ValueError(f"A repair is in progress or was interrupted. Inspect {scratch} before continuing")
+    archive_only = False
     if combined == new_hashes:
-        WORKSHOP["check_home"](original, versions)
-        verify_sources(root / "native-source", new)
-        return original, False
-    for revision, old in previous.items():
-        old_hashes = {key: value["sha256"] for key, value in old.items()}
-        if combined == old_hashes:
-            break
+        archive_before = ae2.get("prior_archive")
+        recorded = json.loads(receipt.read_bytes())
+        archive_only = bool(archive_before and archive_before != ae2["sha256"] and all(
+            recorded[side]["ae2_horizon"] == archive_before for side in ("client", "server")
+        ))
+        if not archive_only:
+            WORKSHOP["check_home"](original, versions)
+            verify_sources(root / "native-source", new)
+            return original, False
+        WORKSHOP["check_home"](original, versions, prior_archive=True)
+        old, old_hashes = new, new_hashes
     else:
-        raise ValueError("Unrecognized Workshop source receipt")
-    upgrading_terminal = revision == "terminal"
-    archive_before = ae2["previous_sha256"] if upgrading_terminal else ae2["original"]
-    WORKSHOP["check_home"](original, versions, legacy=revision)
+        for revision, old in previous.items():
+            old_hashes = {key: value["sha256"] for key, value in old.items()}
+            if combined == old_hashes:
+                break
+        else:
+            raise ValueError("Unrecognized Workshop source receipt")
+        archive_before = ae2["previous_sha256"] if revision == "terminal" else ae2["original"]
+        WORKSHOP["check_home"](original, versions, legacy=revision)
+    use_stock_archive = archive_before != ae2["original"]
     verify_sources(root / "native-source", old)
     scratch.mkdir()
     keep_backups = False
     changed = []
     launcher_changed = False
     try:
-        source_files = JEI_FILES
+        source_files = () if archive_only else JEI_FILES
         if old["dimstorage"] != new["dimstorage"]:
             source_files += (SUPPORT, SUPPORT.with_name("lib.rs"))
-        paths = (*(root / name for name in source_files), combined_file, receipt, *mod_paths, config)
+        paths = (receipt, *mod_paths)
+        if not archive_only:
+            paths += (*(root / name for name in source_files), combined_file, config)
         originals = {}
         for path in paths:
             PAIR["ordinary"](path)
@@ -195,29 +207,32 @@ def repair(launcher, versions):
         terminal_tool = WORKSHOP["tool"]("workshop-terminal")
         if originals[mod_paths[0]] != originals[mod_paths[1]]:
             raise ValueError("The client and server AE2 archives differ")
-        if upgrading_terminal and sha256(originals[mod_paths[0]]).hexdigest() != archive_before:
+        if use_stock_archive and sha256(originals[mod_paths[0]]).hexdigest() != archive_before:
             raise ValueError("The installed AE2 archive differs from the previous Workshop pin")
-        base_ae2 = stock_ae2(ae2) if upgrading_terminal else originals[mod_paths[0]]
+        base_ae2 = stock_ae2(ae2) if use_stock_archive else originals[mod_paths[0]]
         payload = terminal_tool["ae2_payload"](base_ae2, terminal)
         updated.update(dict.fromkeys(mod_paths, payload))
-        updated[combined_file] = replace_receipt(
-            originals[combined_file], [(("native_sources",), old_hashes, new_hashes)])
-        build = WORKSHOP["reuse_engine"](versions, new)
-        stage = stage_sources(root, scratch, old, new, old.keys() if build is None else (),
-                              chest, terminal, terminal_tool)
-        updated.update({root / name: (scratch / name).read_bytes() for name in source_files})
-        if current()["version"] != old_version:
+        if not archive_only:
+            updated[combined_file] = replace_receipt(
+                originals[combined_file], [(("native_sources",), old_hashes, new_hashes)])
+            build = WORKSHOP["reuse_engine"](versions, new)
+            stage = stage_sources(root, scratch, old, new, old.keys() if build is None else (),
+                                  chest, terminal, terminal_tool)
+            updated.update({root / name: (scratch / name).read_bytes() for name in source_files})
+            if current()["version"] != old_version:
+                raise ValueError("Workshop launcher version changed during repair")
+            launcher_changed = True
+            if build is None:
+                print("Building the reviewed native Workshop sources with the launcher.", flush=True)
+                launcher.build(stage, ident)
+                build = WORKSHOP["verify_engine"](versions, current()["version"], new)
+            else:
+                query("instance", "version", ident, build.name)
+            if build.name == old_version or current()["version"] != build.name:
+                raise ValueError("Launcher did not select the repaired Workshop version")
+            updated[config] = replace_engine(originals[config], build / "horizon-client.exe")
+        elif current()["version"] != old_version:
             raise ValueError("Workshop launcher version changed during repair")
-        launcher_changed = True
-        if build is None:
-            print("Building the reviewed native Workshop sources with the launcher.", flush=True)
-            launcher.build(stage, ident)
-            build = WORKSHOP["verify_engine"](versions, current()["version"], new)
-        else:
-            query("instance", "version", ident, build.name)
-        if build.name == old_version or current()["version"] != build.name:
-            raise ValueError("Launcher did not select the repaired Workshop version")
-        updated[config] = replace_engine(originals[config], build / "horizon-client.exe")
 
         for index, path in enumerate(paths):
             before, after = originals[path], updated[path]
@@ -230,6 +245,8 @@ def repair(launcher, versions):
             pending.replace(path)
             changed.append((path, backup, after))
         repaired = current()
+        if archive_only and repaired["version"] != old_version:
+            raise ValueError("Workshop launcher version changed during repair")
         WORKSHOP["check_home"](repaired, versions)
         verify_sources(root / "native-source", new)
         restore_selection()

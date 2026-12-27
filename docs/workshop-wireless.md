@@ -64,6 +64,24 @@ We connected two Survival guests to a local Windows dedicated server. Each had a
 
 Give the inventory a moment to load after opening a handheld. During reconnect one terminal first showed the grid before the hotbar appeared. Both menus then matched the server. [Guest menus and server counts](../tests/workshop-wireless-pair.json)
 
+## Travel during a crafting job
+
+[Update Workshop](workshop-terminal.md#update-workshop) before inspecting a busy CPU. In AE2 `+infinity.2`, opening the CPU during a 24-chest order stopped the mod. We repaired the same profile with the order still in the save. In `+infinity.3`, the icons loaded and **Pause** and **Resume** worked. Closing and reopening the paused menu kept the reserved materials intact.
+
+![The paused order with 18 logs and 120 planks reserved for 24 chests](images/workshop-cpu-paused.png)
+
+**What to expect while away**
+
+- About 475 blocks away the handheld said **Wireless Out Of Range**. In the Nether it said **Device is not linked**. Storage was hidden in both places. Returning to the Overworld access point restored access automatically.
+- We put the drive and CPU on one side of a chunk boundary and the pattern provider and assembler on the other. With both chunks reported unloaded, the saved order stayed unchanged. When only the CPU chunk was force loaded, work continued even though `execute if loaded` failed on the assembler side. Keep the network together if you need predictable timing.
+- After returning, the CPU sometimes said **CPU offline or incomplete** while work continued. Wait a few seconds and reopen the menu before placing another order. Check the stored count first.
+
+**Check the result with a lamp**
+
+The same order finished with **24 chests and 16 spare logs** from 64 logs. To signal when the order finishes, connect an ME Level Emitter to the network. Put a chest in its filter, use the **≥** setting and set the count to **24**. Place a redstone lamp next to the emitter. If you place it while the emitter is already on, raise the count to 25 and lower it again to refresh the signal.
+
+The lamp switched off at 25 and on at 24. After restarting, the filter, lit lamp and inventory persisted. Withdrawing all 24 chests from the handheld switched the lamp off. Returning them switched it on. [Saved inventory and job records](../tests/workshop-wireless-travel.json)
+
 ## What we tested
 
-This was a Windows solo Survival character with supplied equipment, patterns, power and materials. The chunk stayed loaded. We tested standard handheld terminals, one network, one dimension and two crafting CPUs. The restart test used AE2 `+infinity.2` with the earlier Foundry JEI `.17.1`. We verified recipe transfer and the completed inventory again on JEI `.17.2`. The two-guest trial also used `.17.2`, supplied items and local test identities. The compact and tall handheld layouts, unloaded chunks and Internet multiplayer still need testing.
+The Windows solo tests used a Survival character with supplied equipment, patterns, power and materials. The two-CPU test stayed in one loaded chunk. That restart test used AE2 `+infinity.2` with the earlier Foundry JEI `.17.1`. We verified recipe transfer and the completed inventory again on JEI `.17.2`. The two-guest trial also used `.17.2`, supplied items and local test identities. The separate travel test used command teleports, temporary chunk tickets and JEI `.17.2` through the AE2 update. We repeated the trip after updating and checked the finished save on another restart. Compact and tall handheld layouts, portal travel with orders in progress and Internet multiplayer still need testing.

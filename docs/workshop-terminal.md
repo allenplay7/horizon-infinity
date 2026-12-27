@@ -6,7 +6,9 @@
 
 An older build can leave the ME crafting screen blank on first use. The player inventory may still be visible. If that happens, close the game before moving anything. Horizon stopped the AE2 module after a client update exceeded its time limit.
 
-Update even if you already installed the first ME fix. AE2 `+infinity.1` could time out while opening the world. The current `+infinity.2` waits until you use a terminal to load the recipe list. If you already installed Workshop, **close the game and stop the server**. Back up your saves. In PowerShell, run these commands from the updated project folder.
+**Update to AE2 `+infinity.3` before opening a busy Crafting CPU.** On `+infinity.2` the CPU window went blank and Horizon stopped AE2 while drawing the item icons. The new build loads icons in small batches. It keeps the earlier fix for world startup.
+
+If you already installed Workshop, **close the game and stop the server**. Back up your saves. In PowerShell, run these commands from the updated project folder.
 
 ```powershell
 python tools/repair-workshop.py --trust-native-code
@@ -15,7 +17,7 @@ python tools/install.py --check-workshop
 
 The repair checks the original packages and updates the same profile and local server. It keeps your saves. Native code runs with your Windows account permissions. Update every guest and host together.
 
-Expect changes to `ae2_horizon` and `jei_hzn`, even if you installed the first ME fix. The repair reuses a matching native build or compiles one for the updated JEI companion. It also includes earlier DimStorage fixes.
+If you have JEI `.17.2` and AE2 `+infinity.2`, only the AE2 archives and their installation record change. Earlier versions may need a matching native build for the JEI update. It also includes earlier DimStorage fixes.
 
 Review the changes and choose **Back Up and Open**. If a recipe does not transfer immediately after opening the first terminal, wait a few seconds and try again. The regular Outlands profile uses a different recipe viewer.
 

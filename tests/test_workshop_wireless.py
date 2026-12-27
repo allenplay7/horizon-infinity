@@ -15,8 +15,8 @@ A, B = "102,-101", "103,-100"
 LOG, PLANK, CHEST = ("minecraft:" + name + "|0|0|" for name in ("oak_log", "oak_planks", "chest"))
 
 
-def cell(line):
-    drive, = line["101,-100"]["Items"]
+def cell(line, position="101,-100"):
+    drive, = line[position]["Items"]
     assert drive["id"] == "ae2:item_storage_cell_1k"
     content = drive["components"]["minecraft:custom_data"]["ae2:cell"]
     return sorted(zip(content["k"], content["a"], strict=True))
@@ -153,3 +153,48 @@ class WirelessPairTests(unittest.TestCase):
                 self.assertEqual(cell_data["k"], [CHEST])
                 return
         self.fail("Missing wireless multiplayer test chunk")
+
+
+TRAVEL = json.loads((ROOT / "tests/workshop-wireless-travel.json").read_bytes())
+
+
+class CraftingTravelTests(unittest.TestCase):
+    def test_in_flight_materials_and_resume(self):
+        before = TRAVEL["before_update"]
+        after = TRAVEL["after_update"]
+        self.assertEqual(before["overworld"], before["nether"])
+        self.assertEqual(after["overworld"], after["nether"])
+        self.assertEqual(after["released"], after["overworld"])
+        self.assertEqual(TRAVEL["starting_logs"], 64)
+        self.assertTrue(after["paused"]["paused"])
+        self.assertFalse(after["cpu_forced"]["paused"])
+        steps = [before["overworld"], before["shutdown"], after["paused"], after["cpu_forced"], after["released"]]
+        self.assertEqual([s["reserved"]["oak_log"] for s in steps], [47, 39, 18, 9, 4])
+        for step in steps:
+            held = step["reserved"]
+            self.assertEqual(step["sequence"], TRAVEL["finished"]["127,-100"]["ae2_sequence"])
+            self.assertEqual(step["tasks"], [held["oak_log"], 24])
+            self.assertEqual(step["chests"], 24)
+            self.assertEqual(4 * held["oak_log"] + held["oak_planks"], step["chests"] * 8)
+            self.assertEqual(step["free_logs"] + step["chests"] * 2, TRAVEL["starting_logs"])
+
+    def check_finished(self, line):
+        cpu = line["127,-100"]
+        self.assertNotIn("ae2_crafting_job", cpu)
+        self.assertEqual(cpu["ae2_sequence"], TRAVEL["before_update"]["overworld"]["sequence"])
+        self.assertFalse(line["129,-100"].get("Items"))
+        self.assertEqual(cell(line, "125,-100"), [(CHEST, 24), (LOG, 16)])
+        emitter = line["124,-99"]
+        self.assertEqual(emitter["ae2_watch"], {"count": 1, "id": "minecraft:chest"})
+        self.assertEqual(emitter["ae2_level"], 24)
+
+    def test_finished(self):
+        self.check_finished(TRAVEL["finished"])
+
+    @unittest.skipUnless(WORLD, "needs the stopped Workshop wireless test world")
+    def test_installed_world_after_travel(self):
+        line = {}
+        for key, raw in chunks(Path(WORLD), "minecraft:overworld"):
+            if key in ((7, -7), (8, -7)):
+                line.update({f"{x},{z}": v for (x, y, z), v in block_entities(raw).items() if y == 220})
+        self.check_finished(line)

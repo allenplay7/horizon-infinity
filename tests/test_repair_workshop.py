@@ -276,6 +276,69 @@ class TestWorkshopRepair(unittest.TestCase):
         self.assertTrue(self.launcher.rows[0]["selected"])
         self.assertFalse((self.workshop / ".repair-dimstorage").exists())
 
+    def set_prior_archive_revision(self):
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.launcher.builds = 0
+        self.check.reset_mock()
+        self.reuse.reset_mock()
+        self.patch_jei.reset_mock()
+        self.patch_ae2.reset_mock()
+        self.fix_chest.reset_mock()
+        pin = self.pins["pack/workshop-terminal.json"]["ae2"]
+        pin["prior_archive"] = sha256(b"new WASM").hexdigest()
+        pin["sha256"] = "newer WASM"
+        receipt = json.loads(self.receipt.read_bytes())
+        for side in ("client", "server"):
+            receipt[side]["ae2_horizon"] = pin["prior_archive"]
+        self.receipt.write_text(json.dumps(receipt))
+        self.patch_ae2.side_effect = lambda original, _: {b"old WASM": b"newer WASM"}[original]
+        return tuple(path.read_bytes() for path in self.files)
+
+    def test_archive_only_repair_skips_native_build(self):
+        before = self.set_prior_archive_revision()
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.assertEqual(self.check.call_args_list[0].kwargs, {"prior_archive": True})
+        self.assertEqual(self.check.call_args_list[1].kwargs, {})
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertTrue(self.launcher.rows[0]["selected"])
+        self.assertEqual(self.launcher.builds, 0)
+        self.reuse.assert_not_called()
+        self.patch_jei.assert_not_called()
+        self.upgrade_jei.assert_not_called()
+        self.fix_chest.assert_not_called()
+        self.stock_ae2.assert_called_once()
+        for path, previous_content in zip(self.files, before, strict=True):
+            if path == self.receipt:
+                self.assertEqual(json.loads(path.read_bytes()), json.loads(previous_content) | {
+                    "client": {"ae2_horizon": "newer WASM"}, "server": {"ae2_horizon": "newer WASM"},
+                })
+            elif path in self.archives:
+                self.assertEqual(path.read_bytes(), b"newer WASM")
+            else:
+                self.assertEqual(path.read_bytes(), previous_content)
+        self.assertFalse(REPAIR(self.launcher, self.versions)[1])
+
+    def test_archive_only_repair_rolls_back_on_failed_final_check(self):
+        before = self.set_prior_archive_revision()
+        self.check.side_effect = [None, ValueError("final check failed")]
+        with self.assertRaisesRegex(ValueError, "final check failed"):
+            REPAIR(self.launcher, self.versions)
+        self.assertEqual(tuple(path.read_bytes() for path in self.files), before)
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertTrue(self.launcher.rows[0]["selected"])
+        self.assertFalse((self.workshop / ".repair-dimstorage").exists())
+
+    def test_archive_only_repair_requires_exact_pinned_input(self):
+        self.set_prior_archive_revision()
+        for path in self.archives:
+            path.write_bytes(b"changed during precheck")
+        before = tuple(path.read_bytes() for path in self.files)
+        with self.assertRaisesRegex(ValueError, "differs from the previous Workshop pin"):
+            REPAIR(self.launcher, self.versions)
+        self.assertEqual(tuple(path.read_bytes() for path in self.files), before)
+        self.stock_ae2.assert_not_called()
+        self.patch_ae2.assert_not_called()
+
     def test_mismatched_ae2_archives_never_build(self):
         self.archives[1].write_bytes(b"unexpected")
         self.baseline = tuple(path.read_bytes() for path in self.files)

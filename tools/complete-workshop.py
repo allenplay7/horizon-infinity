@@ -317,7 +317,9 @@ def complete(root, cache, *, reuse=None, apply=False):
     return record
 
 
-def verify_lock(record, *, previous_ae2=False):
+def verify_lock(record, *, previous_ae2=False, prior_archive=False):
+    if previous_ae2 and prior_archive:
+        raise ValueError("Ambiguous AE2 repair")
     pins = read("pack/workshop-outlands.json")
     # Preserve check support for existing installs of the original 33-project build.
     if record["native"].get("lootr") != pins["native"].get("lootr"):
@@ -348,7 +350,7 @@ def verify_lock(record, *, previous_ae2=False):
             pins[side]["vaststar"] = layer["vaststar_sha256"]
     terminal = read("pack/workshop-terminal.json")
     viewer = terminal["jei"]["previous_source" if previous_ae2 else "source"]
-    if previous_ae2 and record["native"].get("jei_hzn") != viewer:
+    if (previous_ae2 or prior_archive) and record["native"].get("jei_hzn") != viewer:
         raise ValueError("Previous AE2 repair requires the matching JEI build")
     if record["native"].get("jei_hzn") == viewer:
         if (pins["native"]["jei_hzn"] != terminal["jei"]["original"]
@@ -359,7 +361,11 @@ def verify_lock(record, *, previous_ae2=False):
         for side in SIDES:
             if pins[side]["ae2_horizon"] != terminal["ae2"]["original"]:
                 raise ValueError("Unexpected base AE2 archive")
-            pins[side]["ae2_horizon"] = terminal["ae2"]["previous_sha256" if previous_ae2 else "sha256"]
+            key = "previous_sha256" if previous_ae2 else "prior_archive" if prior_archive else "sha256"
+            if key == "sha256" and record[side].get("ae2_horizon") == terminal["ae2"]["prior_archive"]:
+                raise ValueError("Opening a busy AE2 crafting CPU can stop this version. "
+                                 "Run python tools/repair-workshop.py --trust-native-code")
+            pins[side]["ae2_horizon"] = terminal["ae2"][key]
     for group in ("client", "server", "resources", "native", "world"):
         if record[group] != pins[group]:
             changed = sorted(k for k in record[group].keys() | pins[group].keys()
@@ -367,7 +373,7 @@ def verify_lock(record, *, previous_ae2=False):
             raise ValueError(f"Unexpected {group} inputs: {changed}")
 
 
-def check(root, *, client=None, previous_ae2=False):
+def check(root, *, client=None, previous_ae2=False, prior_archive=False):
     root = Path(os.path.abspath(root))
     client = client or root / "client"
     record = inventory(root, root, client=client) | {"native": native_check(root, previous_ae2=previous_ae2)}
@@ -381,7 +387,7 @@ def check(root, *, client=None, previous_ae2=False):
                 raise ValueError(f"Unexpected world pack {path}")
             found[path.name] = digest(path)
         record["world"] = found
-        verify_lock(record, previous_ae2=previous_ae2)
+        verify_lock(record, previous_ae2=previous_ae2, prior_archive=prior_archive)
     if record != json.loads((root / RECEIPT).read_bytes()):
         raise ValueError("Installed files differ from stage receipt")
 

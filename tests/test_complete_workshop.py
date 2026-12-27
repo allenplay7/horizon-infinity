@@ -228,6 +228,17 @@ class CompleteWorkshopTests(unittest.TestCase):
         for side in TOOL["SIDES"]:
             latest[side]["ae2_horizon"] = pair["ae2"]["sha256"]
         TOOL["verify_lock"](latest)
+        prior = deepcopy(latest)
+        for side in TOOL["SIDES"]:
+            prior[side]["ae2_horizon"] = pair["ae2"]["prior_archive"]
+        TOOL["verify_lock"](prior, prior_archive=True)
+        with self.assertRaisesRegex(ValueError, "repair-workshop"):
+            TOOL["verify_lock"](prior)
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            TOOL["verify_lock"](prior, previous_ae2=True, prior_archive=True)
+        for wrong in (latest, current, prior | {"client": latest["client"]}, prior | {"server": latest["server"]}):
+            with self.assertRaises(ValueError):
+                TOOL["verify_lock"](wrong, prior_archive=True)
         previous = deepcopy(latest)
         previous["native"]["jei_hzn"] = pair["jei"]["previous_source"]
         for side in TOOL["SIDES"]:
