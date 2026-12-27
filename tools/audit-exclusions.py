@@ -144,7 +144,10 @@ def client_files(client, world):
     repair = runpy.run_path(str(ROOT / "tools/repair-workshop.py"))
     pair = repair["PAIR"]
     root = client / "Workshop"
-    projects = repair["WORKSHOP"]["projects"]()
+    receipt = root / pair["RECEIPT"]
+    pair["ordinary"](receipt)
+    hashes = json.loads(receipt.read_bytes())["native"]
+    projects = repair["WORKSHOP"]["installed_projects"](hashes)
     repair["verify_sources"](root / "native-source", projects)
     record = pair["inventory"](root, root, client=client)
     pair["verify_lock"](record | {"native": {k: p["sha256"] for k, p in projects.items()},

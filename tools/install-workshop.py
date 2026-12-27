@@ -125,6 +125,27 @@ def prepared_resources(versions):
     return resources
 
 
+def native_options(hashes):
+    digest = hashes.get(SEEDS["MOD"])
+    if digest not in (SEEDS["STOCK"], SEEDS["CANDIDATE"]):
+        raise ValueError("Unexpected Mystical Agriculture source in Workshop")
+    atm_seeds = digest == SEEDS["CANDIDATE"]
+    quarry = hashes.get(QUARRY["MOD"])
+    if quarry not in (QUARRY["STOCK"], QUARRY["CANDIDATE"]):
+        raise ValueError("Unexpected RFTools Builder source in Workshop")
+    safe_quarry = quarry == QUARRY["CANDIDATE"]
+    return atm_seeds, safe_quarry
+
+
+def installed_projects(hashes):
+    """Resolve all current pins independently of the installed source tree."""
+    atm_seeds, safe_quarry = native_options(hashes)
+    expected = projects(atm_seeds=atm_seeds, safe_quarry=safe_quarry)
+    if hashes != {name: pin["sha256"] for name, pin in expected.items()}:
+        raise ValueError("Workshop source receipt does not match a reviewed build")
+    return expected
+
+
 def check_home(instance, versions, *, legacy=False, prior_archive=False):
     """Verify an installation, allowing a published prior AE2 pair only for repair."""
     if legacy and prior_archive:
@@ -143,14 +164,7 @@ def check_home(instance, versions, *, legacy=False, prior_archive=False):
     receipt = extra / "combined.json"
     PAIR["ordinary"](receipt)
     hashes = json.loads(receipt.read_bytes())["native_sources"]
-    digest = hashes.get(SEEDS["MOD"])
-    if digest not in (SEEDS["STOCK"], SEEDS["CANDIDATE"]):
-        raise ValueError("Unexpected Mystical Agriculture source in Workshop")
-    atm_seeds = digest == SEEDS["CANDIDATE"]
-    quarry = hashes.get(QUARRY["MOD"])
-    if quarry not in (QUARRY["STOCK"], QUARRY["CANDIDATE"]):
-        raise ValueError("Unexpected RFTools Builder source in Workshop")
-    safe_quarry = quarry == QUARRY["CANDIDATE"]
+    atm_seeds, safe_quarry = native_options(hashes)
     if (atm_seeds or safe_quarry) and (legacy or prior_archive):
         raise ValueError("The seed and quarry options require the current Workshop build")
     try:

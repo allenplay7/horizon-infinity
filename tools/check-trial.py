@@ -1,9 +1,10 @@
 """Check native client and server build receipts against one reviewed source tree."""
 import argparse
 import hashlib
+import json
 import os
 import runpy
-import json
+import stat
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,22 +23,43 @@ def source_hash(root, pin=None):
     if root.name == "occultism_horizon" and hashlib.sha256(
             (root / "uses.json").read_bytes()).hexdigest() != "b30b101547ac9668283e045055ef3c29c4beb67ddfcb159588c323651fc2ea78":
         raise ValueError("Changed Occultism internals report")
+
+    def checked_stat(path):
+        info = os.lstat(path)
+        if (stat.S_ISLNK(info.st_mode)
+                or (os.name == "nt" and info.st_reparse_tag == stat.IO_REPARSE_TAG_MOUNT_POINT)):
+            raise ValueError(f"Unexpected redirect {os.path.basename(path)}")
+        return info
+
+    files = []
+    directories = [(root, "")] if root.is_dir() else []
+    while directories:
+        directory, prefix = directories.pop()
+        with os.scandir(directory) as entries:
+            for entry in entries:
+                relative = prefix + entry.name
+                if entry.is_dir(follow_symlinks=False):
+                    checked_stat(entry.path)
+                    directories.append((entry.path, relative + "/"))
+                else:
+                    files.append((relative, entry.path))
+
     digest = hashlib.sha256()
-    for path in sorted(root.rglob("*"), key=lambda p: p.relative_to(root).as_posix()):
-        if path.is_symlink() or getattr(path, "is_junction", lambda: False)():
-            raise ValueError(f"Unexpected redirect {path.name}")
-        # The launcher omits the root internals report from its compilation digest.
-        # Check the report separately against the reviewed Occultism input.
-        if path == root / "uses.json":
+    for relative, path in sorted(files):
+        # Check redirects just before reading. This also checks the root usage report,
+        # whose bytes are verified separately instead of entering the launcher digest.
+        info = checked_stat(path)
+        if os.path.normcase(relative) == "uses.json" or not stat.S_ISREG(info.st_mode):
             continue
-        if path.is_file():
-            data = path.read_bytes()
-            digest.update(path.relative_to(root).as_posix().encode())
-            digest.update(len(data).to_bytes(8, "little"))
-            digest.update(data)
-    if pin and "source_sha256" in pin and digest.hexdigest() != pin["source_sha256"]:
+        with open(path, "rb") as stream:
+            data = stream.read()
+        digest.update(relative.encode())
+        digest.update(len(data).to_bytes(8, "little"))
+        digest.update(data)
+    actual = digest.hexdigest()
+    if pin and "source_sha256" in pin and actual != pin["source_sha256"]:
         raise ValueError(f"Changed source for {root.name}")
-    return digest.hexdigest()
+    return actual
 
 
 def verify(folder, side, target, expected):

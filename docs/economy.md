@@ -53,6 +53,10 @@ Use the installed Workshop folder, the local 26.4.1 client JAR and the `crates/h
 python tools/check-workshop-economy.py PATH_TO_PROFILE --vanilla PATH_TO_JAR --horizon-tags PATH_TO_CONVENTION_TAGS
 ```
 
+The recipe checker and [supplement audit](../tools/audit-exclusions.py) read the installed seed and quarry options automatically. They check the 33 project hashes against the reviewed combination. If `recorded_server_checks` is `null`, the saved live results do not cover this installation. The static checks still run.
+
+We checked a staged build with [ATM10 seed drops](workshop-field.md#match-atm10-seed-drops) and the [quarry repair](workshop-full.md#prevent-duplicate-quarry-drops) together. Using the standard test world's saved pack order, it matched the static results for all 9,129 recipes, the 13 world ZIPs and three excluded supplements. Live ingredient evidence stayed with the original build.
+
 [Input matching](../tools/check-workshop-economy.py) · [Recipe filters](../tools/recipe-filters.py) · [Conversion checks](../tools/check-conversions.py) · [Live results](../tests/workshop-silver.json)
 
 ## Earlier multiplayer trial

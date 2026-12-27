@@ -1,5 +1,9 @@
 # Unreleased
 
+- Faster checks of Workshop source files. The verifier still reads every source file on each pass and rejects links and junctions.
+
+- [Check Workshop recipes](docs/economy.md#recheck-a-stopped-workshop-profile) and excluded packs with either or both of the seed and quarry options installed.
+
 - [Checked the Workshop quarry repair](docs/workshop-full.md#prevent-duplicate-quarry-drops) with Silk Touch, Fortune, a draining hopper and a chunk unload. Both shelves paid out once.
 
 - [Automate the Infinity Core with AE2](docs/outlands-core.md#automate-the-core-with-ae2). An assisted solo run completed all 15 goals and retained the Core after restart. The crafting test helper can now combine split inventory stacks.

@@ -263,8 +263,8 @@ def audit(client, vanilla, horizon_tags, *, plan_out=None):
         pair["check"](root, client=client)
     repair = load("tools/repair-workshop.py")
     native = root / "native-source"
-    repair["verify_sources"](native, repair["WORKSHOP"]["projects"]())
     receipt = json.loads((root / pair["RECEIPT"]).read_bytes())
+    repair["verify_sources"](native, repair["WORKSHOP"]["installed_projects"](receipt["native"]))
     world = client / "saves" / pair["WORLD"]
     paths = ordered_zips(world, receipt["world"])
     server = root / "server" / pair["WORLD"]

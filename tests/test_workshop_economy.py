@@ -90,6 +90,24 @@ class WorkshopEconomyTests(unittest.TestCase):
         self.assertEqual(len(found["recorded_server_checks"]["shared_inputs"]), 1)
         self.assertIsNone(TOOL["analyze"](rows, {"m"}, {}, evidence=({"profile": 1}, record))["recorded_server_checks"])
 
+    def test_stopped_audit_uses_reviewed_native_options(self):
+        workshop = TOOL["load"]("tools/install-workshop.py")
+        for seeds in (False, True):
+            for quarry in (False, True):
+                projects = workshop["projects"](atm_seeds=seeds, safe_quarry=quarry)
+                hashes = {k: v["sha256"] for k, v in projects.items()}
+                receipt = {"native": hashes.copy()}
+                self.assertEqual(workshop["installed_projects"](receipt["native"]), projects)
+                self.assertEqual(receipt["native"], hashes)
+        with self.assertRaisesRegex(ValueError, "reviewed build"):
+            workshop["installed_projects"]({**hashes, "xnet": "0" * 64})
+        for option in ("SEEDS", "QUARRY"):
+            key = workshop[option]["MOD"]
+            for invalid in ({**hashes, key: "0" * 64},
+                            {k: v for k, v in hashes.items() if k != key}):
+                with self.assertRaises(ValueError):
+                    workshop["installed_projects"](invalid)
+
     def test_saved_order_wins_before_conditions(self):
         path = "data/m/recipe/part.json"
         with tempfile.TemporaryDirectory() as tmp:
