@@ -121,7 +121,7 @@ index ae4e679..086f900 100644
          client::logging_in();
      }
 diff --git a/src/net.rs b/src/net.rs
-index 4ac969f..317fd28 100644
+index 4ac969f..dacbc0d 100644
 --- a/src/net.rs
 +++ b/src/net.rs
 @@ -11,6 +11,9 @@ pub const TARGET_ENTITY: u8 = 2;
@@ -175,7 +175,7 @@ index 4ac969f..317fd28 100644
          }
          Ok(())
      });
-@@ -105,3 +113,49 @@ pub fn register(r: &mut dyn Registrar) {
+@@ -105,3 +113,51 @@ pub fn register(r: &mut dyn Registrar) {
      let _ = REQUEST.set(request);
      let _ = REPLY.set(reply);
  }
@@ -186,7 +186,9 @@ index 4ac969f..317fd28 100644
 +
 +fn enqueue(player: PlayerRef, req: InfoRequest) {
 +    let mut pending = PENDING.lock().unwrap_or_else(|e| e.into_inner());
-+    if let Some(slot) = pending.iter_mut().find(|slot| slot.0.uuid() == player.uuid()) {
++    // Key by the entire handle, not UUID alone: a delayed old-session packet
++    // must never replace a newer session's queued request.
++    if let Some(slot) = pending.iter_mut().find(|slot| slot.0 == player) {
 +        *slot = (player, req, 4);
 +    } else if pending.len() < 256 {
 +        pending.push((player, req, 4));
@@ -308,10 +310,10 @@ index 0000000..7268c2d
 +}
 diff --git a/tests/queue_standalone.rs b/tests/queue_standalone.rs
 new file mode 100644
-index 0000000..e7d91ed
+index 0000000..e647a8c
 --- /dev/null
 +++ b/tests/queue_standalone.rs
-@@ -0,0 +1,156 @@
+@@ -0,0 +1,163 @@
 +//! Exercise the shipped deferred reply queue without Horizon or the SDK.
 +use std::sync::OnceLock;
 +
@@ -398,18 +400,20 @@ index 0000000..e7d91ed
 +    request(first, 111);
 +    request(second, 222);
 +    request(first, 112);
++    // Real login/logout forget the old session. Then simulate a late request
++    // from the old exact handle after the new session has queued its own.
++    forget(first.uuid());
 +    request(rejoined, 333);
++    request(first, 114);
 +
 +    let mut host = Host::default();
-+    answer_pending(&mut host, first);
-+    answer_pending(&mut host, first);
-+    assert!(host.queries.is_empty(), "the old handle must not consume a request");
 +    answer_pending(&mut host, second);
 +    answer_pending(&mut host, rejoined);
 +    answer_pending(&mut host, second);
 +    answer_pending(&mut host, rejoined);
 +    assert_eq!(host.queries, [(second, 222), (rejoined, 333)]);
 +    assert_eq!(host.replies, host.queries);
++    assert_eq!(take(first), Some(InfoRequest { target: 114 }), "the old handle never replaces the new handle");
 +
 +    request(rejoined, -1);
 +    answer_pending(&mut host, rejoined);
@@ -452,8 +456,13 @@ index 0000000..e7d91ed
 +    request(rejected, 257);
 +    assert!(take(rejected).is_none());
 +    let rejoined = player(256, 2);
++    // Same exact handle can update while full, a different incarnation
++    // cannot displace it. Lifecycle forget clears the old player's entries.
++    request(player(256, 1), 258);
++    request(rejoined, 260);
++    assert!(take(rejoined).is_none());
++    assert_eq!(take(player(256, 1)), Some(InfoRequest { target: 258 }));
 +    request(rejoined, 258);
-+    assert!(take(player(256, 1)).is_none());
 +    assert_eq!(take(rejoined), Some(InfoRequest { target: 258 }));
 +    request(rejected, 259);
 +    assert_eq!(take(rejected), Some(InfoRequest { target: 259 }));
