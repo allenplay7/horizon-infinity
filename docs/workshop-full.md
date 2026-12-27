@@ -74,5 +74,5 @@ The installer also puts the [tested Valor Core recipe](late-crafts.md#vast-star)
 
 - Opening the first inventory after joining took about eight seconds in this test. On a 1152 × 720 window, **GUI Scale 2** separated the status icon from the minimap. Automatic scale put them against each other.
 - The two dedicated logs contained 55 and 53 warnings, including unsupported world-generation data and messages from the isolated offline test. The earlier client also warned about Storage Delight command registration.
-- Horizon flagged 142 biome differences at connection. Some [world data](limitations.md) is skipped. A late local leave notification appeared after the map finished saving. No WASM groups stopped during this trial.
+- Horizon compared 142 biome records at login. [Biome IDs and ore locations matched](workshop-terrain.md) across 147 pairs of chunks on one seed. Some vanilla blocks differed. Some [world data](limitations.md) is skipped. A late local leave notification appeared after the map finished saving. No WASM groups stopped during this trial.
 - The storage test used one local guest. It does not establish long-session performance, internet play or a complete Survival route through all of Workshop. The [two-guest results](outlands-multiplayer.md) cover regular Outlands.

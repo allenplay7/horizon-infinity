@@ -103,7 +103,7 @@ Priority checks include building a complete reactor, running the Builder with en
 | Repurposed Structures (Outposts, Witch Huts, Mineshafts and Ruins) <br>`repurposed_structures` | 0.1.11 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Right-Click Crops <br>`right_click_crops` | 2.0.1 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Salvage <br>`salvage` | 1.2.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
-| Silent's Gems <br>`silentgems` | 5.2.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
+| Silent's Gems <br>`silentgems` | 5.2.0 | All 28 ore families found in solo and on the server | [Three dimensions](workshop-terrain.md) |
 | Silk Spawners <br>`silk_spawners` | 1.3.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Simply Light <br>`simplylight` | 0.2.3 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Underground Villages Mod <br>`underground_villages` | 0.1.2 | See individual result and limitations | [Outlands](outlands-checks.md) |

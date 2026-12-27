@@ -1,0 +1,684 @@
+{
+  "seed": 4242,
+  "world_packs_in_order": [
+    [
+      "file/explorify.zip",
+      "cb0843ae978063a7778fd4e1c2df34979e651c950ef81c1a239aa51f387c8bde"
+    ],
+    [
+      "file/illager-warship-local.zip",
+      "5cfd31fb4bde3a93002b15b1c926c1ee5dfbbf3680da19bbfb985f2edf6deae2"
+    ],
+    [
+      "file/infinity_powah_loot-0.1.0.zip",
+      "dec37605ec6eb8df6c626b7f7e48ccabbea8c20583f23ee2862e4cc985055084"
+    ],
+    [
+      "file/nether-trials-local.zip",
+      "61a068171c01d4e89bf9217854fdc01105f1c82105ba2ed7ca6240bd17adbee4"
+    ],
+    [
+      "file/nullscape.zip",
+      "2b47a5abc5d662ca18129ff257dc8f7fa9bbd765af825925064d304bda185b0f"
+    ],
+    [
+      "file/structory-towers.zip",
+      "685e8a570b25ffefb57bb7a8878349a6651aa7dd8714d70054b045a671ddba93"
+    ],
+    [
+      "file/structory.zip",
+      "7a1b135c9a35a64fd42f1669b260adc63dd45a2f1dc6fda5d05cd3dede1e36a8"
+    ],
+    [
+      "file/supplement-small-structures.zip",
+      "2d25383c4e2007471a40658bae51053d3ca2841fbf21fb2a2cb06bbc3d31ce4f"
+    ],
+    [
+      "file/towns-and-towers.zip",
+      "84d50197a60bd3c286eba7f15c753d85a3fea57794a4b7eb4005578092079088"
+    ],
+    [
+      "file/zz_infinity_deserts.zip",
+      "ba48df6246254dc0f8398508da58ac9cbfec7cc9d876f2cfcd9d5651e7707bab"
+    ],
+    [
+      "file/zz_infinity_regions_recipes.zip",
+      "4bcd854d1dede98af6751e66d1ee3d1881d8175c737f1416a097eee35f951c31"
+    ],
+    [
+      "file/zzz_infinity_endgame.zip",
+      "535392a7fa9a5a2bb31b653d1b2d358cbb174094bc7dabd5489f58e5e29a221e"
+    ],
+    [
+      "file/zzz_infinity_features.zip",
+      "5e1d48feec269a66c35df3c5abe1a1835abc82d11bb4d5ed0bfedc4823b25f69"
+    ]
+  ],
+  "dimensions": {
+    "overworld": {
+      "first_chunk": [
+        3,
+        34
+      ],
+      "chunks": 49,
+      "positions": 4816896,
+      "biomes_seen": [
+        "minecraft:deep_dark",
+        "minecraft:dripstone_caves",
+        "minecraft:forest",
+        "minecraft:meadow"
+      ],
+      "biome_differences": 0,
+      "block_id_differences": 212,
+      "ore_differences": 0,
+      "changes": {
+        "block_states: minecraft:air -> minecraft:lava": 103,
+        "block_states: minecraft:air -> minecraft:water": 104,
+        "block_states: minecraft:grass_block -> minecraft:dirt": 4,
+        "block_states: minecraft:short_grass -> minecraft:air": 1
+      },
+      "examples": {
+        "block_states: minecraft:air -> minecraft:lava": [
+          56,
+          -42,
+          570
+        ],
+        "block_states: minecraft:air -> minecraft:water": [
+          48,
+          -16,
+          576
+        ],
+        "block_states: minecraft:grass_block -> minecraft:dirt": [
+          88,
+          110,
+          597
+        ],
+        "block_states: minecraft:short_grass -> minecraft:air": [
+          131,
+          117,
+          643
+        ]
+      },
+      "solo_ores": {
+        "bigreactors:deepslate_yellorite_ore": 663,
+        "bigreactors:yellorite_ore": 1161,
+        "mekanism:deepslate_fluorite_ore": 1756,
+        "mekanism:deepslate_lead_ore": 1139,
+        "mekanism:deepslate_osmium_ore": 771,
+        "mekanism:deepslate_tin_ore": 761,
+        "mekanism:deepslate_uranium_ore": 1510,
+        "mekanism:fluorite_ore": 163,
+        "mekanism:lead_ore": 533,
+        "mekanism:osmium_ore": 2026,
+        "mekanism:tin_ore": 3253,
+        "mekanism:uranium_ore": 3,
+        "minecraft:coal_ore": 12600,
+        "minecraft:copper_ore": 11028,
+        "minecraft:deepslate_coal_ore": 43,
+        "minecraft:deepslate_copper_ore": 160,
+        "minecraft:deepslate_diamond_ore": 1071,
+        "minecraft:deepslate_emerald_ore": 6,
+        "minecraft:deepslate_gold_ore": 942,
+        "minecraft:deepslate_iron_ore": 1055,
+        "minecraft:deepslate_lapis_ore": 533,
+        "minecraft:deepslate_redstone_ore": 1546,
+        "minecraft:diamond_ore": 41,
+        "minecraft:emerald_ore": 220,
+        "minecraft:gold_ore": 183,
+        "minecraft:iron_ore": 2964,
+        "minecraft:lapis_ore": 598,
+        "minecraft:redstone_ore": 127,
+        "occultism:silver_ore": 806,
+        "powah:deepslate_uraninite_ore": 286,
+        "powah:uraninite_ore": 100,
+        "silentgems:aquamarine_ore": 108,
+        "silentgems:deepslate_alexandrite_ore": 91,
+        "silentgems:deepslate_aquamarine_ore": 237,
+        "silentgems:deepslate_garnet_ore": 190,
+        "silentgems:deepslate_heliodor_ore": 101,
+        "silentgems:deepslate_iolite_ore": 107,
+        "silentgems:deepslate_opal_ore": 90,
+        "silentgems:deepslate_peridot_ore": 154,
+        "silentgems:deepslate_ruby_ore": 306,
+        "silentgems:deepslate_sapphire_ore": 176,
+        "silentgems:deepslate_topaz_ore": 184,
+        "silentgems:deepslate_turquoise_ore": 103,
+        "silentgems:garnet_ore": 110,
+        "silentgems:opal_ore": 1,
+        "silentgems:peridot_ore": 203,
+        "silentgems:ruby_ore": 100,
+        "silentgems:sapphire_ore": 121,
+        "silentgems:topaz_ore": 135,
+        "things:deepslate_gleaming_ore": 23,
+        "things:gleaming_ore": 26,
+        "vastdepths:stellarite_ore": 658,
+        "vastores:aluminum_ore": 1844,
+        "vastores:deepslate_aluminum_ore": 3060,
+        "vastores:deepslate_iridium_ore": 424,
+        "vastores:deepslate_lead_ore": 3289,
+        "vastores:deepslate_nickel_ore": 2394,
+        "vastores:deepslate_osmium_ore": 2561,
+        "vastores:deepslate_peridot_ore": 589,
+        "vastores:deepslate_platinum_ore": 1357,
+        "vastores:deepslate_ruby_ore": 527,
+        "vastores:deepslate_sapphire_ore": 554,
+        "vastores:deepslate_silver_ore": 2266,
+        "vastores:deepslate_tin_ore": 3197,
+        "vastores:deepslate_uranium_ore": 1320,
+        "vastores:deepslate_zinc_ore": 2703,
+        "vastores:lead_ore": 1034,
+        "vastores:nickel_ore": 835,
+        "vastores:osmium_ore": 588,
+        "vastores:peridot_ore": 140,
+        "vastores:platinum_ore": 21,
+        "vastores:ruby_ore": 161,
+        "vastores:sapphire_ore": 183,
+        "vastores:silver_ore": 282,
+        "vastores:tin_ore": 2045,
+        "vastores:uranium_ore": 115,
+        "vastores:zinc_ore": 1450
+      },
+      "server_ores": {
+        "bigreactors:deepslate_yellorite_ore": 663,
+        "bigreactors:yellorite_ore": 1161,
+        "mekanism:deepslate_fluorite_ore": 1756,
+        "mekanism:deepslate_lead_ore": 1139,
+        "mekanism:deepslate_osmium_ore": 771,
+        "mekanism:deepslate_tin_ore": 761,
+        "mekanism:deepslate_uranium_ore": 1510,
+        "mekanism:fluorite_ore": 163,
+        "mekanism:lead_ore": 533,
+        "mekanism:osmium_ore": 2026,
+        "mekanism:tin_ore": 3253,
+        "mekanism:uranium_ore": 3,
+        "minecraft:coal_ore": 12600,
+        "minecraft:copper_ore": 11028,
+        "minecraft:deepslate_coal_ore": 43,
+        "minecraft:deepslate_copper_ore": 160,
+        "minecraft:deepslate_diamond_ore": 1071,
+        "minecraft:deepslate_emerald_ore": 6,
+        "minecraft:deepslate_gold_ore": 942,
+        "minecraft:deepslate_iron_ore": 1055,
+        "minecraft:deepslate_lapis_ore": 533,
+        "minecraft:deepslate_redstone_ore": 1546,
+        "minecraft:diamond_ore": 41,
+        "minecraft:emerald_ore": 220,
+        "minecraft:gold_ore": 183,
+        "minecraft:iron_ore": 2964,
+        "minecraft:lapis_ore": 598,
+        "minecraft:redstone_ore": 127,
+        "occultism:silver_ore": 806,
+        "powah:deepslate_uraninite_ore": 286,
+        "powah:uraninite_ore": 100,
+        "silentgems:aquamarine_ore": 108,
+        "silentgems:deepslate_alexandrite_ore": 91,
+        "silentgems:deepslate_aquamarine_ore": 237,
+        "silentgems:deepslate_garnet_ore": 190,
+        "silentgems:deepslate_heliodor_ore": 101,
+        "silentgems:deepslate_iolite_ore": 107,
+        "silentgems:deepslate_opal_ore": 90,
+        "silentgems:deepslate_peridot_ore": 154,
+        "silentgems:deepslate_ruby_ore": 306,
+        "silentgems:deepslate_sapphire_ore": 176,
+        "silentgems:deepslate_topaz_ore": 184,
+        "silentgems:deepslate_turquoise_ore": 103,
+        "silentgems:garnet_ore": 110,
+        "silentgems:opal_ore": 1,
+        "silentgems:peridot_ore": 203,
+        "silentgems:ruby_ore": 100,
+        "silentgems:sapphire_ore": 121,
+        "silentgems:topaz_ore": 135,
+        "things:deepslate_gleaming_ore": 23,
+        "things:gleaming_ore": 26,
+        "vastdepths:stellarite_ore": 658,
+        "vastores:aluminum_ore": 1844,
+        "vastores:deepslate_aluminum_ore": 3060,
+        "vastores:deepslate_iridium_ore": 424,
+        "vastores:deepslate_lead_ore": 3289,
+        "vastores:deepslate_nickel_ore": 2394,
+        "vastores:deepslate_osmium_ore": 2561,
+        "vastores:deepslate_peridot_ore": 589,
+        "vastores:deepslate_platinum_ore": 1357,
+        "vastores:deepslate_ruby_ore": 527,
+        "vastores:deepslate_sapphire_ore": 554,
+        "vastores:deepslate_silver_ore": 2266,
+        "vastores:deepslate_tin_ore": 3197,
+        "vastores:deepslate_uranium_ore": 1320,
+        "vastores:deepslate_zinc_ore": 2703,
+        "vastores:lead_ore": 1034,
+        "vastores:nickel_ore": 835,
+        "vastores:osmium_ore": 588,
+        "vastores:peridot_ore": 140,
+        "vastores:platinum_ore": 21,
+        "vastores:ruby_ore": 161,
+        "vastores:sapphire_ore": 183,
+        "vastores:silver_ore": 282,
+        "vastores:tin_ore": 2045,
+        "vastores:uranium_ore": 115,
+        "vastores:zinc_ore": 1450
+      },
+      "gem_targets_solo_server": {
+        "alexandrite_ore": [
+          91,
+          91
+        ],
+        "aquamarine_ore": [
+          345,
+          345
+        ],
+        "garnet_ore": [
+          300,
+          300
+        ],
+        "heliodor_ore": [
+          101,
+          101
+        ],
+        "iolite_ore": [
+          107,
+          107
+        ],
+        "opal_ore": [
+          91,
+          91
+        ],
+        "peridot_ore": [
+          357,
+          357
+        ],
+        "ruby_ore": [
+          406,
+          406
+        ],
+        "sapphire_ore": [
+          297,
+          297
+        ],
+        "topaz_ore": [
+          319,
+          319
+        ],
+        "turquoise_ore": [
+          103,
+          103
+        ]
+      },
+      "after_solo_visit": {
+        "block_id_differences": 91,
+        "changes": {
+          "block_states: minecraft:air -> minecraft:lava": 85,
+          "block_states: minecraft:dirt -> minecraft:grass_block": 1,
+          "block_states: minecraft:grass_block -> minecraft:dirt": 3,
+          "block_states: minecraft:short_grass -> minecraft:air": 1,
+          "block_states: minecraft:small_amethyst_bud -> minecraft:air": 1
+        },
+        "examples": {
+          "block_states: minecraft:air -> minecraft:lava": [
+            56,
+            -42,
+            570
+          ],
+          "block_states: minecraft:dirt -> minecraft:grass_block": [
+            121,
+            99,
+            591
+          ],
+          "block_states: minecraft:grass_block -> minecraft:dirt": [
+            88,
+            110,
+            597
+          ],
+          "block_states: minecraft:short_grass -> minecraft:air": [
+            131,
+            117,
+            643
+          ],
+          "block_states: minecraft:small_amethyst_bud -> minecraft:air": [
+            125,
+            -32,
+            595
+          ]
+        }
+      }
+    },
+    "the_nether": {
+      "first_chunk": [
+        -41,
+        57
+      ],
+      "chunks": 49,
+      "positions": 3211264,
+      "biomes_seen": [
+        "minecraft:nether_wastes",
+        "minecraft:warped_forest"
+      ],
+      "biome_differences": 0,
+      "block_id_differences": 1488,
+      "ore_differences": 0,
+      "changes": {
+        "block_states: minecraft:air -> minecraft:lava": 495,
+        "block_states: minecraft:air -> minecraft:twisting_vines": 6,
+        "block_states: minecraft:nether_sprouts -> minecraft:lava": 11,
+        "block_states: minecraft:netherrack -> minecraft:warped_nylium": 49,
+        "block_states: minecraft:twisting_vines -> minecraft:air": 7,
+        "block_states: minecraft:twisting_vines -> minecraft:twisting_vines_plant": 6,
+        "block_states: minecraft:twisting_vines_plant -> minecraft:air": 14,
+        "block_states: minecraft:twisting_vines_plant -> minecraft:lava": 6,
+        "block_states: minecraft:twisting_vines_plant -> minecraft:twisting_vines": 3,
+        "block_states: minecraft:warped_fungus -> minecraft:lava": 9,
+        "block_states: minecraft:warped_nylium -> minecraft:netherrack": 838,
+        "block_states: minecraft:warped_roots -> minecraft:lava": 44
+      },
+      "examples": {
+        "block_states: minecraft:air -> minecraft:lava": [
+          -641,
+          95,
+          1019
+        ],
+        "block_states: minecraft:air -> minecraft:twisting_vines": [
+          -643,
+          80,
+          946
+        ],
+        "block_states: minecraft:nether_sprouts -> minecraft:lava": [
+          -626,
+          76,
+          1021
+        ],
+        "block_states: minecraft:netherrack -> minecraft:warped_nylium": [
+          -642,
+          13,
+          941
+        ],
+        "block_states: minecraft:twisting_vines -> minecraft:air": [
+          -642,
+          86,
+          939
+        ],
+        "block_states: minecraft:twisting_vines -> minecraft:twisting_vines_plant": [
+          -643,
+          79,
+          946
+        ],
+        "block_states: minecraft:twisting_vines_plant -> minecraft:air": [
+          -626,
+          76,
+          1023
+        ],
+        "block_states: minecraft:twisting_vines_plant -> minecraft:lava": [
+          -626,
+          75,
+          1023
+        ],
+        "block_states: minecraft:twisting_vines_plant -> minecraft:twisting_vines": [
+          -642,
+          85,
+          939
+        ],
+        "block_states: minecraft:warped_fungus -> minecraft:lava": [
+          -602,
+          74,
+          933
+        ],
+        "block_states: minecraft:warped_nylium -> minecraft:netherrack": [
+          -644,
+          13,
+          920
+        ],
+        "block_states: minecraft:warped_roots -> minecraft:lava": [
+          -626,
+          75,
+          1022
+        ]
+      },
+      "solo_ores": {
+        "bigreactors:benitoite_ore": 1940,
+        "minecraft:ancient_debris": 39,
+        "minecraft:nether_gold_ore": 2262,
+        "minecraft:nether_quartz_ore": 6288,
+        "silentgems:nether_alexandrite_ore": 237,
+        "silentgems:nether_black_diamond_ore": 259,
+        "silentgems:nether_carnelian_ore": 203,
+        "silentgems:nether_citrine_ore": 205,
+        "silentgems:nether_iolite_ore": 269,
+        "silentgems:nether_moldavite_ore": 256,
+        "silentgems:nether_pearl_ore": 88,
+        "silentgems:nether_tanzanite_ore": 201,
+        "vastdepths:infernium_ore": 130
+      },
+      "server_ores": {
+        "bigreactors:benitoite_ore": 1940,
+        "minecraft:ancient_debris": 39,
+        "minecraft:nether_gold_ore": 2262,
+        "minecraft:nether_quartz_ore": 6288,
+        "silentgems:nether_alexandrite_ore": 237,
+        "silentgems:nether_black_diamond_ore": 259,
+        "silentgems:nether_carnelian_ore": 203,
+        "silentgems:nether_citrine_ore": 205,
+        "silentgems:nether_iolite_ore": 269,
+        "silentgems:nether_moldavite_ore": 256,
+        "silentgems:nether_pearl_ore": 88,
+        "silentgems:nether_tanzanite_ore": 201,
+        "vastdepths:infernium_ore": 130
+      },
+      "gem_targets_solo_server": {
+        "alexandrite_ore": [
+          237,
+          237
+        ],
+        "black_diamond_ore": [
+          259,
+          259
+        ],
+        "carnelian_ore": [
+          203,
+          203
+        ],
+        "citrine_ore": [
+          205,
+          205
+        ],
+        "iolite_ore": [
+          269,
+          269
+        ],
+        "moldavite_ore": [
+          256,
+          256
+        ],
+        "pearl_ore": [
+          88,
+          88
+        ],
+        "tanzanite_ore": [
+          201,
+          201
+        ]
+      },
+      "after_solo_visit": {
+        "block_id_differences": 909,
+        "changes": {
+          "block_states: minecraft:air -> minecraft:lava": 87,
+          "block_states: minecraft:air -> minecraft:twisting_vines": 6,
+          "block_states: minecraft:nether_sprouts -> minecraft:lava": 1,
+          "block_states: minecraft:netherrack -> minecraft:warped_nylium": 146,
+          "block_states: minecraft:twisting_vines -> minecraft:air": 7,
+          "block_states: minecraft:twisting_vines -> minecraft:twisting_vines_plant": 6,
+          "block_states: minecraft:twisting_vines_plant -> minecraft:air": 14,
+          "block_states: minecraft:twisting_vines_plant -> minecraft:lava": 6,
+          "block_states: minecraft:twisting_vines_plant -> minecraft:twisting_vines": 3,
+          "block_states: minecraft:warped_nylium -> minecraft:netherrack": 629,
+          "block_states: minecraft:warped_roots -> minecraft:lava": 4
+        },
+        "examples": {
+          "block_states: minecraft:air -> minecraft:lava": [
+            -625,
+            75,
+            1023
+          ],
+          "block_states: minecraft:air -> minecraft:twisting_vines": [
+            -643,
+            80,
+            946
+          ],
+          "block_states: minecraft:nether_sprouts -> minecraft:lava": [
+            -626,
+            76,
+            1021
+          ],
+          "block_states: minecraft:netherrack -> minecraft:warped_nylium": [
+            -642,
+            13,
+            941
+          ],
+          "block_states: minecraft:twisting_vines -> minecraft:air": [
+            -642,
+            86,
+            939
+          ],
+          "block_states: minecraft:twisting_vines -> minecraft:twisting_vines_plant": [
+            -643,
+            79,
+            946
+          ],
+          "block_states: minecraft:twisting_vines_plant -> minecraft:air": [
+            -626,
+            76,
+            1023
+          ],
+          "block_states: minecraft:twisting_vines_plant -> minecraft:lava": [
+            -626,
+            75,
+            1023
+          ],
+          "block_states: minecraft:twisting_vines_plant -> minecraft:twisting_vines": [
+            -642,
+            85,
+            939
+          ],
+          "block_states: minecraft:warped_nylium -> minecraft:netherrack": [
+            -644,
+            13,
+            920
+          ],
+          "block_states: minecraft:warped_roots -> minecraft:lava": [
+            -626,
+            75,
+            1022
+          ]
+        }
+      }
+    },
+    "the_end": {
+      "first_chunk": [
+        -3,
+        -3
+      ],
+      "chunks": 49,
+      "positions": 4816896,
+      "biomes_seen": [
+        "minecraft:the_end"
+      ],
+      "biome_differences": 0,
+      "block_id_differences": 63,
+      "ore_differences": 0,
+      "changes": {
+        "block_states: minecraft:air -> minecraft:bedrock": 8,
+        "block_states: minecraft:air -> minecraft:wall_torch": 4,
+        "block_states: minecraft:end_stone -> minecraft:air": 18,
+        "block_states: minecraft:end_stone -> minecraft:bedrock": 33
+      },
+      "examples": {
+        "block_states: minecraft:air -> minecraft:bedrock": [
+          1,
+          57,
+          -3
+        ],
+        "block_states: minecraft:air -> minecraft:wall_torch": [
+          -1,
+          59,
+          0
+        ],
+        "block_states: minecraft:end_stone -> minecraft:air": [
+          -1,
+          57,
+          -2
+        ],
+        "block_states: minecraft:end_stone -> minecraft:bedrock": [
+          -1,
+          56,
+          -2
+        ]
+      },
+      "solo_ores": {
+        "bigreactors:anglesite_ore": 507,
+        "silentgems:end_ammolite_ore": 336,
+        "silentgems:end_garnet_ore": 99,
+        "silentgems:end_heliodor_ore": 286,
+        "silentgems:end_kyanite_ore": 225,
+        "silentgems:end_opal_ore": 267,
+        "silentgems:end_pearl_ore": 259,
+        "silentgems:end_rose_quartz_ore": 274,
+        "silentgems:end_turquoise_ore": 268,
+        "silentgems:end_white_diamond_ore": 217,
+        "vastdepths:voidium_ore": 134
+      },
+      "server_ores": {
+        "bigreactors:anglesite_ore": 507,
+        "silentgems:end_ammolite_ore": 336,
+        "silentgems:end_garnet_ore": 99,
+        "silentgems:end_heliodor_ore": 286,
+        "silentgems:end_kyanite_ore": 225,
+        "silentgems:end_opal_ore": 267,
+        "silentgems:end_pearl_ore": 259,
+        "silentgems:end_rose_quartz_ore": 274,
+        "silentgems:end_turquoise_ore": 268,
+        "silentgems:end_white_diamond_ore": 217,
+        "vastdepths:voidium_ore": 134
+      },
+      "gem_targets_solo_server": {
+        "ammolite_ore": [
+          336,
+          336
+        ],
+        "garnet_ore": [
+          99,
+          99
+        ],
+        "heliodor_ore": [
+          286,
+          286
+        ],
+        "kyanite_ore": [
+          225,
+          225
+        ],
+        "opal_ore": [
+          267,
+          267
+        ],
+        "pearl_ore": [
+          259,
+          259
+        ],
+        "rose_quartz_ore": [
+          274,
+          274
+        ],
+        "turquoise_ore": [
+          268,
+          268
+        ],
+        "white_diamond_ore": [
+          217,
+          217
+        ]
+      },
+      "after_solo_visit": {
+        "block_id_differences": 0,
+        "changes": {},
+        "examples": {}
+      }
+    }
+  }
+}
