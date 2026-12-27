@@ -30,6 +30,48 @@ def parsed(name, inputs, pattern=None):
 
 
 class WorkshopEconomyTests(unittest.TestCase):
+    def test_infusion_uses_exact_grid_and_resolved_catalysts(self):
+        ns = "mysticalagriculture:"
+        item = ns + "prudentium_essence"
+        regular, master = ns + "infusion_crystal", ns + "master_infusion_crystal"
+        keys = {"E": ns + "inferium_essence", "X": "#test:crystals"}
+        grid = [" E ", "EXE", " E "]
+        upgrade = parsed(item, keys, grid)
+        bad = [parsed(item, keys, ["E E", " X ", "E E"]),
+               parsed(item, keys, ["EE", "EX"]),
+               parsed(item, [keys["E"]] * 4 + [keys["X"]])]
+        check = TOOL["infusion_recipes"]
+        self.assertFalse(any(check([upgrade], {})["tiers"][item]["with_crystal"].values()))
+        tags = {"test:crystals": {regular}}
+        found = check([upgrade] + bad, tags)["tiers"][item]
+        self.assertEqual(found["with_crystal"], {regular: [item], master: []})
+        tags["test:crystals"].add(master)
+        self.assertEqual(check([upgrade], tags)["tiers"][item]["with_crystal"][master], [item])
+
+    def test_crystal_recipes_distinguish_the_gemstone_and_diamond(self):
+        ns = "mysticalagriculture:"
+        regular, master = ns + "infusion_crystal", ns + "master_infusion_crystal"
+        pattern = ["ESE", "SXS", "ESE"]
+        keys = {"E": ns + "inferium_essence", "S": ns + "prosperity_shard", "X": "#c:gems/diamond"}
+        higher = dict(keys, E=ns + "supremium_essence", X=ns + "supremium_gemstone")
+        recipes = [parsed(regular, keys, pattern), parsed(master, higher, pattern),
+                   parsed(master, dict(higher, X=regular), pattern)]
+        check = TOOL["infusion_recipes"]
+        self.assertEqual(check(recipes, {})["crystals"], {regular: [], master: [master]})
+        tags = {"c:gems/diamond": {"minecraft:diamond"}}
+        self.assertEqual(check(recipes, tags)["crystals"], {regular: [regular], master: [master]})
+
+    def test_installed_essence_recipes_only_go_down(self):
+        data = REPORT["infusion_recipes"]
+        self.assertFalse(any(data["crystals"].values()))
+        self.assertEqual(len(data["tiers"]), 4)
+        for higher, row in data["tiers"].items():
+            self.assertFalse(any(row["with_crystal"].values()))
+            self.assertEqual(row["reverse"], [higher + "_uncraft"])
+            expected = [recipe for other in data["tiers"].values() if other["from"] == higher
+                        for recipe in other["reverse"]]
+            self.assertEqual(row["all_output_recipes"], expected)
+
     def test_concrete_overlap_matching_and_mirroring(self):
         tags = {"c:metal": {"m:a", "m:b"}}
         mixed = parsed("m:1", ["#c:metal", "m:a"])

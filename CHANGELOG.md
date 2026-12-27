@@ -1,5 +1,7 @@
 # Unreleased
 
+- The Workshop recipe report now checks [essence progression](docs/workshop-field.md#where-essence-progression-stops). The current build has the four reverse recipes and lacks the crystal upgrades.
+
 - Existing Workshop installations can now [match ATM10 seed drops](docs/workshop-field.md#match-atm10-seed-drops) with `--atm-seeds` during repair. It works with the optional quarry repair.
 - The [tracker](docs/ports/available.md) now labels functional alternatives for JEI transfers, wireless terminals, compression and handheld crafting. The dashboard can filter them. Chunk Map claims still allow other players to change blocks and take items.
 

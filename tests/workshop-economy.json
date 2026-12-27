@@ -282,6 +282,64 @@
     "inactive-dependency": 47
   },
   "recipes_checked": 9129,
+  "infusion_recipes": {
+    "crystals": {
+      "mysticalagriculture:infusion_crystal": [],
+      "mysticalagriculture:master_infusion_crystal": []
+    },
+    "tiers": {
+      "mysticalagriculture:prudentium_essence": {
+        "from": "mysticalagriculture:inferium_essence",
+        "with_crystal": {
+          "mysticalagriculture:infusion_crystal": [],
+          "mysticalagriculture:master_infusion_crystal": []
+        },
+        "all_output_recipes": [
+          "mysticalagriculture:tertium_essence_uncraft"
+        ],
+        "reverse": [
+          "mysticalagriculture:prudentium_essence_uncraft"
+        ]
+      },
+      "mysticalagriculture:tertium_essence": {
+        "from": "mysticalagriculture:prudentium_essence",
+        "with_crystal": {
+          "mysticalagriculture:infusion_crystal": [],
+          "mysticalagriculture:master_infusion_crystal": []
+        },
+        "all_output_recipes": [
+          "mysticalagriculture:imperium_essence_uncraft"
+        ],
+        "reverse": [
+          "mysticalagriculture:tertium_essence_uncraft"
+        ]
+      },
+      "mysticalagriculture:imperium_essence": {
+        "from": "mysticalagriculture:tertium_essence",
+        "with_crystal": {
+          "mysticalagriculture:infusion_crystal": [],
+          "mysticalagriculture:master_infusion_crystal": []
+        },
+        "all_output_recipes": [
+          "mysticalagriculture:supremium_essence_uncraft"
+        ],
+        "reverse": [
+          "mysticalagriculture:imperium_essence_uncraft"
+        ]
+      },
+      "mysticalagriculture:supremium_essence": {
+        "from": "mysticalagriculture:imperium_essence",
+        "with_crystal": {
+          "mysticalagriculture:infusion_crystal": [],
+          "mysticalagriculture:master_infusion_crystal": []
+        },
+        "all_output_recipes": [],
+        "reverse": [
+          "mysticalagriculture:supremium_essence_uncraft"
+        ]
+      }
+    }
+  },
   "skipped_recipes": {
     "unsupported-shape": 8,
     "unsupported-type": 1136
@@ -739,6 +797,7 @@
     "Static crafting and cooking candidates use concrete members of known additive tags. Optional references and incomplete tags can hide overlaps.",
     "Recorded checks reuse dedicated server observations only for the exact profile, pack order and ingredient plan.",
     "A shared input is a review candidate. Only live tests establish which result players receive.",
+    "Infusion results check filtered recipe shapes and known tag members. They cannot prove crystal reuse.",
     "The conversion model also includes stonecutting. It excludes runtime registrations and custom processing."
   ]
 }

@@ -72,6 +72,49 @@ def layer_world(documents, paths):
     return rows, dict(sorted(replacements.items()))
 
 
+def infusion_recipes(recipes, tags):
+    """Check usable inputs in the filtered grids. Reusable items still need a live test."""
+    def accepts(slot, item):
+        return any(item in tags.get(term[1:], ()) if term.startswith("#") else term == item
+                   for term in slot)
+
+    def matches(output, grid):
+        return sorted(recipe.id for recipe in outputs[output]
+                      if recipe.kind == "crafting_shaped" and recipe.count == 1
+                      and not recipe.components and tuple(map(len, recipe.signature)) == (3, 3, 3)
+                      and all(accepts(slot, item) if item else not slot
+                              for row, expected in zip(recipe.signature, grid)
+                              for slot, item in zip(row, expected)))
+
+    outputs = defaultdict(list)
+    for recipe in recipes:
+        outputs[recipe.output].append(recipe)
+    ns = "mysticalagriculture:"
+    tiers = [ns + tier + "_essence" for tier in
+             ("inferium", "prudentium", "tertium", "imperium", "supremium")]
+    crystals = [ns + "infusion_crystal", ns + "master_infusion_crystal"]
+    shard = ns + "prosperity_shard"
+    crafting = {}
+    for crystal, corner, center in zip(crystals, (tiers[0], tiers[-1]),
+                                       ("minecraft:diamond", ns + "supremium_gemstone")):
+        edge = (corner, shard, corner)
+        crafting[crystal] = matches(crystal, (edge, (shard, center, shard), edge))
+
+    upgrades = {}
+    for lower, higher in zip(tiers, tiers[1:]):
+        edge = (None, lower, None)
+        upgrades[higher] = {
+            "from": lower,
+            "with_crystal": {item: matches(higher, (edge, (lower, item, lower), edge))
+                             for item in crystals},
+            "all_output_recipes": sorted(r.id for r in outputs[higher]),
+            "reverse": sorted(r.id for r in outputs[lower]
+                              if r.kind == "crafting_shapeless" and r.count == 4
+                              and not r.components and len(r.slots) == 1 and accepts(r.slots[0], higher)),
+        }
+    return {"crystals": crafting, "tiers": upgrades}
+
+
 def shared_inputs(recipes, tags):
     """Report a concrete shopping list when two recipes accept the same grid or cooking input."""
     @cache
@@ -240,6 +283,7 @@ def analyze(documents, server_mods, defaults, *, evidence=None, plan_out=None):
         "filters": summary,
         "inactive_resources": dict(inactive),
         "recipes_checked": len(recipes),
+        "infusion_recipes": infusion_recipes(recipes, known),
         "skipped_recipes": skipped,
         "exact_input_conflicts": E["input_conflicts"](recipes, items, unresolved),
         "shared_inputs": shared_inputs(recipes, known),
@@ -297,6 +341,7 @@ def audit(client, vanilla, horizon_tags, *, plan_out=None):
              if (result["recorded_server_checks"] or {}).get("client_resource_difference")
              else "Recorded checks reuse dedicated server observations only for the exact profile, pack order and ingredient plan."),
             "A shared input is a review candidate. Only live tests establish which result players receive.",
+            "Infusion results check filtered recipe shapes and known tag members. They cannot prove crystal reuse.",
             "The conversion model also includes stonecutting. It excludes runtime registrations and custom processing.",
         ],
     }

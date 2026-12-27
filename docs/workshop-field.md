@@ -8,6 +8,12 @@
 
 **Save your bone meal for wheat.** A young Inferium plant accepts bone meal but gains no growth. We spent three on a new plant and it stayed at age 0. A ripe Inferium plant refused it and left the stack intact. One use on wheat took it from age 3 to 7. This matches the crop's native rules in Mystical Agriculture 0.2.46.
 
+## Where essence progression stops
+
+**Keep your Inferium for seeds and other early recipes.** Workshop's Mystical Agriculture 0.2.46 has all four recipes that break higher essence down. The [active recipe report](../tests/workshop-economy.json) found no crafting recipe for either Infusion Crystal and no upgrade from Inferium to Prudentium. The same gap affects Tertium, Imperium and Supremium. Giving yourself a higher tier can test a machine, but skips this part of progression. The seed option below only changes harvest drops.
+
+In [ATM10 8.8](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859), [Mystical Agriculture 8.0.30](https://www.curseforge.com/minecraft/mc-mods/mystical-agriculture/files/10120346) uses one essence on each side of a crystal to make one of the next tier. The pack sets the regular crystal to 500 uses. A master crystal can be reused indefinitely. To check another Workshop build, [run the recipe audit](economy.md#recheck-a-stopped-workshop-profile) and look for `infusion_recipes`. Test crystal wear and reuse in game as a separate step.
+
 ## Expand the field
 
 1. Break **eight ripe Inferium plants** at age 7. On ordinary farmland, each returned one Inferium Essence and one seed. Keep those eight seeds to replace the plants you harvested.

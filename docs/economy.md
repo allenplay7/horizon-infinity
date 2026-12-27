@@ -53,6 +53,8 @@ Use the installed Workshop folder, the local 26.4.1 client JAR and the `crates/h
 python tools/check-workshop-economy.py PATH_TO_PROFILE --vanilla PATH_TO_JAR --horizon-tags PATH_TO_CONVENTION_TAGS
 ```
 
+The `infusion_recipes` section checks both crystal recipes, each four-to-one upgrade and its reverse. A tier’s `all_output_recipes` lists every modeled source, including recipes that break down a higher tier. Empty `with_crystal` lists mean the audit could not match the upgrade with the known ingredients. [Current Workshop results](workshop-field.md#where-essence-progression-stops)
+
 The recipe checker and [supplement audit](../tools/audit-exclusions.py) read the installed seed and quarry options automatically. They check the 33 project hashes against the reviewed combination. If `recorded_server_checks` is `null`, the saved live results do not cover this installation. The static checks still run.
 
 We checked a staged build with [ATM10 seed drops](workshop-field.md#match-atm10-seed-drops) and the [quarry repair](workshop-full.md#prevent-duplicate-quarry-drops) together. Using the standard test world's saved pack order, it matched the static results for all 9,129 recipes, the 13 world ZIPs and three excluded supplements. Live ingredient evidence stayed with the original build.
