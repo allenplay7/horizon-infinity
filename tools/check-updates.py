@@ -137,6 +137,23 @@ def failure(error):
     return {"status": "Static checks failed", "result": detail}
 
 
+def compression_evidence(record, key, release):
+    evidence = "tests/compression-update.json"
+    run = load(evidence)
+    lock = load("pack/compression.json")
+    if not all(release[field] == run[key][field] for field in ("version", "sha256")):
+        return
+    other = "vastcompressed" if key == "compact_blocks" else "compact_blocks"
+    if (lock["inputs"][other]["sha256"] != run[other]["sha256"]
+            or lock["overlay"] != run["overlay"] or lock["tiers"] != len(run["tier_order"])):
+        return
+    expected = {material: [9] * lock["tiers"] for material in lock["materials"]}
+    if (run["recovered_per_tier"] == expected and run["restart"]["unpacked"] == [9, 81, 729]
+            and run["restart"]["final_inventory"]["counts"] == {"minecraft:tuff": 729}):
+        record["status"] = "Outlands server test passed. Migration and Workshop review pending"
+        record["evidence"] = evidence
+
+
 def apply_gameplay_evidence(batch, candidates):
     evidence = "tests/miner-update.json"
     run = load(evidence)
@@ -192,6 +209,8 @@ def review_all(ports, registry, trial, extras, scratch):
                 public = rebuild if profile == "registry" else {}
                 record["result"] = review(key, new, public, registry | trial, scratch)
                 record["status"] = "Requires gameplay review"
+                if key in ("compact_blocks", "vastcompressed"):
+                    compression_evidence(record, key, new)
             except REVIEW_ERRORS as error:
                 record.update(failure(error))
 

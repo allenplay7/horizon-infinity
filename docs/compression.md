@@ -21,7 +21,7 @@ The stonecutter exchanges work across the first three tiers. Each holds 9, 81 or
 
 ## Tested versions
 
-The full installer keeps Compact Blocks 0.1.0 and VastCompressed 0.1.1. [Compact Blocks 0.1.1](../database/candidates.json) reproduced both the Outlands and Workshop recipe ZIPs with the same 102 exchanges. Its in-game crafting, unpacking and stonecutter checks are still open.
+The full installer keeps Compact Blocks 0.1.0 and VastCompressed 0.1.1. [Compact Blocks 0.1.1](../database/candidates.json) reproduced both the Outlands and Workshop recipe ZIPs with the same 102 exchanges. A [fresh dedicated test](../tests/compression-update.json) passed all 51 round trips with a Survival guest and supplied materials. One third-tier Compact tuff block stayed in a chest through a server restart and unpacked into 729 ordinary tuff. The server confirmed all 729. Testing upgrades from 0.1.0 and the combined Workshop install remains open.
 
 ## Setup options
 

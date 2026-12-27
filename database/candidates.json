@@ -1,5 +1,6 @@
 {
   "compact_blocks": {
+    "evidence": "tests/compression-update.json",
     "pinned": "0.1.0",
     "profile": "trial",
     "profiles": [
@@ -9,7 +10,7 @@
     ],
     "result": "Manifest and dependencies checked. Both Outlands and Workshop compression ZIPs reproduced.",
     "sha256": "bb83719b3042bf5857f1305584a86d9e85b3fb3fd7394df30dadd41946cd4382",
-    "status": "Requires gameplay review",
+    "status": "Outlands server test passed. Migration and Workshop review pending",
     "version": "0.1.1"
   },
   "infinity_nexus_core": {

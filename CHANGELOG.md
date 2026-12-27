@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Compact Blocks 0.1.1](docs/compression.md#tested-versions) passed 51 round trips and a chest restart on a fresh Outlands server. The daily check matches the tested pair and recipe ZIP before reporting this result.
+
 - [Daily update checks](docs/setup.md#daily-update-checks) now cover the listed pack and additional edition locks. Related updates get a combined rebuild in the original 20-package profile. The [latest tested Miner pair](docs/outlands-drops.md#tested-update-to-avoid) failed the guest inventory check and remains excluded.
 - [Compared Refined Storage 2.4.0 with the pack build](docs/outlands-power.md#why-full-outlands-keeps-its-patched-build). Keep the pack build for Miner power and automatic retries. The optional Importer test now checks drops when a full disk blocks the Miner.
 - [Three Expedition goals and a Meteorite Compass](docs/outlands.md#what-worked-in-survival) passed in full Outlands Survival from an empty inventory. `check-expedition.py --checklist` now shows saved progress and the item IDs for open goals.

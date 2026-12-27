@@ -217,3 +217,26 @@ class IsolationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Compression overlay"):
                 check(key, release, scratch)
         self.assertEqual(checked, [False, True])
+
+    def test_compression_receipt_requires_the_pair_and_overlay_that_ran(self):
+        check = env["compression_evidence"]
+        run = env["load"]("tests/compression-update.json")
+        lock = env["load"]("pack/compression.json")
+        key = "compact_blocks"
+        record = {}
+        check(record, key, run[key])
+        self.assertIn("Migration", record["status"])
+        self.assertEqual(run["pairs"], 51)
+        self.assertEqual(run["stonecutter_exchanges"], 102)
+        self.assertEqual(run["restart"]["chest_before"], run["restart"]["chest_after"])
+        self.assertEqual(run["restart"]["chest_after_withdrawal"], {})
+        self.assertEqual(sum(run["restart"]["final_inventory"]["stacks"]), 729)
+        record = {}
+        check(record, key, run[key] | {"sha256": "changed"})
+        self.assertEqual(record, {})
+        for changed in [lock["inputs"]["vastcompressed"], lock["overlay"]]:
+            with patch.dict(changed, {"sha256": "changed"}), patch.dict(check.__globals__, {
+                "load": lambda name: run if name.startswith("tests/") else lock,
+            }):
+                check(record, key, run[key])
+                self.assertEqual(record, {})

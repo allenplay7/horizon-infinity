@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-27",
+  "horizon": "0342a42",
+  "minecraft": "26.4.1",
+  "source": "7b991d700abad33dc1f5783fa29ef8298f857831",
+  "platform": "Windows",
+  "setup": "Two launches of a disposable loopback server and an allowlisted offline guest. First guest connection was refused before server startup completed. Reconnected after startup. Server commands supplied a work area, nine input items per case and player position. Horizon control operated the Survival crafting table and stonecutter. Only Compact Blocks changed from full Outlands.",
+  "client": 70,
+  "server": 55,
+  "zips": 10,
+  "compact_blocks": {
+    "version": "0.1.1",
+    "sha256": "bb83719b3042bf5857f1305584a86d9e85b3fb3fd7394df30dadd41946cd4382",
+    "game": "26.4.1"
+  },
+  "vastcompressed": {
+    "file": "vastcompressed-0.1.1.hmod",
+    "version": "0.1.1",
+    "sha256": "827bacfddf297e32480eb5fce18904dc1724b4470debf5f667f0b6ad67c15cdf"
+  },
+  "overlay": {
+    "sha256": "a81ff84630802175364b9d7b6249aa03c8e9ba9a06f7400853728fda021ec0a3",
+    "file": "zzz_infinity_compression.zip"
+  },
+  "compared_with": {
+    "file": "compact_blocks-0.1.0.hmod",
+    "version": "0.1.0",
+    "sha256": "5e0920e6858c772d0102a39fb7cb4ea011051966dc16d524eb686b66b08e0531"
+  },
+  "matching_parsed_json_documents": 379,
+  "matching_textures": 4,
+  "route": [
+    "craft nine previous-tier blocks",
+    "stonecut VastCompressed to Compact Blocks",
+    "stonecut back",
+    "unpack"
+  ],
+  "tier_order": [
+    1,
+    2,
+    3
+  ],
+  "recovered_per_tier": {
+    "andesite": [
+      9,
+      9,
+      9
+    ],
+    "basalt": [
+      9,
+      9,
+      9
+    ],
+    "blackstone": [
+      9,
+      9,
+      9
+    ],
+    "calcite": [
+      9,
+      9,
+      9
+    ],
+    "cobbled_deepslate": [
+      9,
+      9,
+      9
+    ],
+    "cobblestone": [
+      9,
+      9,
+      9
+    ],
+    "diorite": [
+      9,
+      9,
+      9
+    ],
+    "dirt": [
+      9,
+      9,
+      9
+    ],
+    "end_stone": [
+      9,
+      9,
+      9
+    ],
+    "granite": [
+      9,
+      9,
+      9
+    ],
+    "gravel": [
+      9,
+      9,
+      9
+    ],
+    "netherrack": [
+      9,
+      9,
+      9
+    ],
+    "red_sand": [
+      9,
+      9,
+      9
+    ],
+    "sand": [
+      9,
+      9,
+      9
+    ],
+    "soul_sand": [
+      9,
+      9,
+      9
+    ],
+    "stone": [
+      9,
+      9,
+      9
+    ],
+    "tuff": [
+      9,
+      9,
+      9
+    ]
+  },
+  "pairs": 51,
+  "stonecutter_exchanges": 102,
+  "restart": {
+    "chest_before": {
+      "compact_blocks:triple_compact_tuff": 1
+    },
+    "chest_after": {
+      "compact_blocks:triple_compact_tuff": 1
+    },
+    "chest_after_withdrawal": {},
+    "unpacked": [
+      9,
+      81,
+      729
+    ],
+    "final_inventory": {
+      "counts": {
+        "minecraft:tuff": 729
+      },
+      "stacks": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        25,
+        64,
+        64
+      ]
+    }
+  },
+  "limits": "Only this fresh full Outlands pair was tested. Old-world migration and Workshop gameplay remain open."
+}
