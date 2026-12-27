@@ -1,6 +1,14 @@
 name: Flowberry disposable world
 on:
   workflow_dispatch:
+    inputs:
+      edition:
+        description: Pack to test
+        type: choice
+        default: registry
+        options:
+          - registry
+          - experimental-2
 permissions:
   contents: read
 jobs:
@@ -12,7 +20,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - shell: pwsh
+      - name: Install published RC2 and play Survival across a restart
+        if: inputs.edition == 'registry'
+        shell: pwsh
+        run: |
+          $game = "$env:APPDATA/horizon-launcher/versions/nightly-2026-12-25-0342a42"
+          $trial = Join-Path $env:RUNNER_TEMP "outlands-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          python tools/smoke-registry.py $game $trial
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-Content -LiteralPath "$trial/survival.json"
+      - name: Launch Experimental 2 twice
+        if: inputs.edition == 'experimental-2'
+        shell: pwsh
         run: |
           python tools/build-expanded.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }

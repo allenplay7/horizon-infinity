@@ -1,0 +1,193 @@
+"""Install the listed pack in a new game folder and verify Survival crafting across a restart."""
+import argparse
+from contextlib import contextmanager
+from hashlib import sha256
+import json
+import os
+import re
+from pathlib import Path
+import runpy
+import subprocess
+import time
+
+TOOLS = Path(__file__).resolve().parent
+INSTALL = runpy.run_path(str(TOOLS / "install-registry.py"))
+SCAN = runpy.run_path(str(TOOLS / "check-session.py"))["scan"]
+WORLD = "ListedSurvival"
+TABLE = (164, 72, 158)
+COBBLE = "minecraft:cobblestone"
+COMPRESSED = "vastcompressed:cobblestone_1"
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def wait_for(test, seconds, message):
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline:
+        if result := test():
+            return result
+        time.sleep(0.15)
+    raise TimeoutError(message)
+
+
+def inspect_run(log, report):
+    text = log.read_text(encoding="utf8", errors="replace")
+    require("Horizon Nightly 2026-12-25 · 0342a42" in text, "Unexpected Horizon build")
+    require(text.count("wasm mods loaded (") == 1 and "wasm mods loaded (23)" in text, "Expected 23 WASM modules")
+    require(not re.search(r"^\s*(?:Horizon: )?(?:wasm trap:|payload \S+ failed:)", text, re.M),
+            f"Runtime failure in {log.name}")
+    known = {"intentional-biome-tags", "legacy-template-weights"}
+    for (_, name, _), (line, _, _) in SCAN(log, None, None).items():
+        require(name in known, f"Check {log.name} at line {line}")
+    metrics = json.loads(report.read_bytes())
+    require(metrics["error"] is None and metrics["chunks"] > 0 and metrics["frames"] > 0,
+            "Game reported an error or no rendered world")
+    return {"chunks": metrics["chunks"], "frames": metrics["frames"],
+            "late_leave_notice": "leave was dropped" in text}
+
+
+@contextmanager
+def client(game, home, stage, result):
+    socket = stage + ".sock"
+    report = stage + ".json"
+    log = home / (stage + ".log")
+    command = [game / "horizon-client.exe", "--resources", game / ".local/horizon-client/26.4.1",
+               "--game-dir", ".", "--home", ".", "--control", "--control-socket", socket,
+               "--world", WORLD, "--seed", "1", "--width", "900", "--height", "540",
+               "--render-distance", "4", "--no-experimental-warning", "--smoke-report", report]
+    with log.open("xb") as stream:
+        proc = subprocess.Popen(command, cwd=home, stdout=stream, stderr=subprocess.STDOUT,
+                                creationflags=0x08000000, env=dict(os.environ, HORIZON_HOME=str(home)))
+
+        def ctl(*args, polling=False):
+            if proc.poll() is not None:
+                raise RuntimeError(f"Client exited early. Check {log}")
+            reply = subprocess.run([game / "horizon-ctl.exe", "--socket", socket, "--timeout", "20",
+                                    *map(str, args)], cwd=home, capture_output=True, timeout=25)
+            if polling and reply.returncode:
+                return None
+            data = json.loads(reply.stdout)
+            require(not reply.returncode and not data.get("error"),
+                    f"{args} failed: {data.get('error', 'control error')}")
+            return data
+
+        def ready():
+            state = ctl("state", polling=True)
+            return state and state.get("world") == WORLD and state.get("screen") == "playing"
+
+        try:
+            wait_for(ready, 480, f"No world. Check {log}")
+            ctl("wait-ready", 15)
+            require(ctl("state")["gamemode"] == "survival", "Expected Survival")
+            yield ctl
+            ctl("quit")
+            require(proc.wait(timeout=90) == 0, "Client did not exit cleanly")
+        finally:
+            if proc.poll() is None:
+                try:
+                    ctl("quit")
+                    proc.wait(timeout=30)
+                except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired):
+                    if proc.poll() is None:
+                        proc.kill()
+                        proc.wait()
+    result[stage] = inspect_run(log, home / report)
+
+
+def craft(ctl, items, output, quantity):
+    def slots():
+        return {s["slot"]: s for s in ctl("screen")["slots"] if s.get("item")}
+
+    before = ctl("inventory")["counts"].get(output, 0)
+    require(not any(100 <= slot <= 200 for slot in slots()), "Grid is not empty")
+    for item, targets in items.items():
+        src = next((i for i, s in slots().items() if i < 36 and s["item"] == item
+                    and s["count"] >= len(targets)), None)
+        require(src is not None, f"Missing stack for {item}")
+        ctl("click-slot", src)
+        for target in targets:
+            ctl("click-slot", target, "right")
+        if ctl("screen").get("carried"):
+            ctl("click-slot", src)
+    wait_for(lambda: slots().get(200, {}).get("item") == output, 4, f"Missing recipe for {output}")
+    ctl("click-slot", 200, "shift")
+    wait_for(lambda: ctl("inventory")["counts"].get(output, 0) == before + quantity,
+             4, f"Wrong yield for {output}")
+
+
+def gather(ctl):
+    require(not ctl("inventory")["counts"], "Expected a new character")
+    ctl("goto", 164, 74, 158, "--near", 2, "--timeout", 12)
+    for y in (75, 74):
+        if ctl("block", 163, y, 158)["block"] == "minecraft:oak_leaves":
+            ctl("break", 163, y, 158)
+    ctl("break", 164, 74, 158)
+    ctl("goto", 164, 74, 158, "--near", 1.4, "--timeout", 10)
+    for y in (73, 72):
+        ctl("break", 164, y, 158)
+    ctl("open-inventory")
+    planks = "minecraft:oak_planks"
+    craft(ctl, {"minecraft:oak_log": [100] * 3}, planks, 12)
+    craft(ctl, {planks: range(100, 104)}, "minecraft:crafting_table", 1)
+    craft(ctl, {planks: [100, 102]}, "minecraft:stick", 4)
+    ctl("close")
+    ctl("place", *TABLE, "--item", "crafting_table")
+    ctl("interact", *TABLE)
+    craft(ctl, {planks: [100, 101, 102], "minecraft:stick": [104, 107]}, "minecraft:wooden_pickaxe", 1)
+    ctl("close")
+    ctl("select", "wooden_pickaxe")
+    ctl("goto", 161, 71, 156, "--near", 1.2, "--timeout", 12)
+    for x, y, z in [(161, 70, 156), *((x, 70, z) for z in (155, 154) for x in (161, 160, 162)),
+                    (161, 69, 155), (161, 69, 154)]:
+        require(ctl("break", x, y, z)["block_before"] == "minecraft:stone", "Unexpected mining site")
+    ctl("goto", 164, 73, 158, "--near", 2, "--timeout", 12)
+    ctl("interact", *TABLE)
+    require(ctl("inventory")["counts"].get(COBBLE) == 9, "Expected nine mined cobblestone")
+    craft(ctl, {COBBLE: range(100, 109)}, COMPRESSED, 1)
+    ctl("close")
+    inventory = ctl("inventory")["counts"]
+    require(COBBLE not in inventory and inventory.get(COMPRESSED) == 1, "Compression failed")
+    return inventory
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("game", type=Path, help="Prepared nightly-2026-12-25-0342a42 directory")
+    parser.add_argument("output", type=Path, help="New private test folder. Retained for inspection")
+    parser.add_argument("--launcher", type=Path, default=Path(os.environ.get("LOCALAPPDATA", ".")) /
+                        "Programs/Horizon Launcher/horizon-launcher.exe")
+    args = parser.parse_args()
+    game = args.game.resolve()
+    root = args.output.absolute()
+    require(game.name == "nightly-2026-12-25-0342a42" and (game / "horizon-ctl.exe").is_file()
+            and (game / ".local/horizon-client/26.4.1").is_dir(), "Expected the prepared pinned nightly")
+    pack, data = INSTALL["release"]()
+    root.mkdir(parents=True, exist_ok=False)
+    INSTALL["install"](args.launcher.resolve(), root, pack, data)
+    profile = root / "horizon-packs" / pack["id"]
+    home = profile / "home"
+    require(not (home / "saves" / WORLD).exists(), "Refusing an existing world")
+    result = {"version": pack["version"], "sha256": sha256(data).hexdigest(), "seed": 1}
+    with client(game, home, "fresh", result) as ctl:
+        saved = result["saved"] = gather(ctl)
+        ctl("save")
+    require((home / "saves" / WORLD / "level.dat").is_file(), "No saved level")
+    with client(game, home, "reopen", result) as ctl:
+        require(ctl("block", *TABLE)["block"] == "minecraft:crafting_table", "Missing saved table")
+        require(ctl("inventory")["counts"] == saved, "Changed inventory on reopen")
+        ctl("open-inventory")
+        craft(ctl, {COMPRESSED: [100]}, COBBLE, 9)
+        ctl("close")
+        actual = result["unpacked"] = ctl("inventory")["counts"]
+        require(actual == {k: v for k, v in saved.items() if k != COMPRESSED} | {COBBLE: 9},
+                "Unexpected inventory after unpacking")
+    INSTALL["verify"](profile, pack, data)
+    (root / "survival.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
+    print("Survival mining, compression, restart and unpacking passed.")
+
+
+if __name__ == "__main__":
+    main()

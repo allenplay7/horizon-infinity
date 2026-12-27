@@ -1,4 +1,4 @@
-"""Install or check the standalone Outlands preview in a fresh Horizon registry profile."""
+"""Install or check the published Outlands pack in a fresh Horizon registry profile."""
 from argparse import ArgumentParser
 from hashlib import sha256
 from io import BytesIO
@@ -21,7 +21,7 @@ DOWNLOAD = re.compile(r"https://github\.com/horizon-rust/horizon-mods/releases/d
 
 
 def read_index():
-    with urlopen(Request(INDEX, headers={"User-Agent": "Horizon-Infinity-Preview"}), timeout=45) as reply:
+    with urlopen(Request(INDEX, headers={"User-Agent": "Horizon-Infinity-Registry"}), timeout=45) as reply:
         if not reply.geturl().startswith("https://"):
             raise ValueError("Expected an HTTPS registry index")
         raw = reply.read(MAX_INDEX + 1)
@@ -30,26 +30,15 @@ def read_index():
     return json.loads(raw)
 
 
-def preview_index(index, pack, asset, data):
-    """Keep official URLs, signatures and revocations. Only the .hpack comes from this project."""
+def pinned_index(index, pack, data):
+    """Scope Horizon's published records to one pack version and its exact dependencies."""
     if index.get("schema") != 1:
         raise ValueError("Unsupported registry schema")
     BUILD["verify_index"](pack, index)
+    listed = BUILD["listed_version"](pack, data, index)
+    if not listed:
+        raise ValueError("This release is missing from the official Horizon registry")
     projects = {p["id"]: p for p in index["projects"]}
-    key = pack["id"]
-    if len(projects) != len(index["projects"]):
-        raise ValueError("Duplicate IDs in registry index")
-    checksum = sha256(data).hexdigest()
-    if any(r["id"] == key and r.get("sha256") in (None, checksum) for r in index["revoked"]):
-        raise ValueError("Horizon has withdrawn this modpack")
-    if key in projects:
-        current = projects[key]
-        if current["kind"] != "modpack" or not any(
-            v["version"] == pack["version"] and v["file"]["sha256"] == checksum
-            for v in current["versions"]
-        ):
-            raise ValueError("Different release in Horizon. Check the official listing before installing.")
-        raise ValueError("This release is now listed. Install Horizon Infinity: Outlands from Horizon's mod browser.")
     selected = []
     for mod in pack["mods"]:
         project = projects[mod["id"]]
@@ -57,17 +46,7 @@ def preview_index(index, pack, asset, data):
         if not DOWNLOAD.fullmatch(version["file"]["url"]):
             raise ValueError("Unexpected archive host or path for " + mod["id"])
         selected.append({**project, "versions": [version]})
-    path = asset.resolve().as_posix()
-    # Horizon's local index reader treats paths as literal text, including spaces.
-    url = "file://" + ("" if path.startswith("/") else "/") + path
-    version = {"version": pack["version"], "api": str(pack["format"]), "game": pack["game"],
-               "published": "2026-12-27", "requires": pack["mods"],
-               "file": {"name": asset.name, "size": len(data), "sha256": checksum, "url": url}}
-    selected.append({"id": key, "name": pack["name"], "kind": "modpack", "license": "MIT",
-                     "summary": pack["description"], "description": pack["description"],
-                     "authors": pack["authors"], "owners": pack["authors"],
-                     "source": "https://github.com/allenplay7/horizon-infinity",
-                     "versions": [version]})
+    selected.append({**projects[pack["id"]], "versions": [listed]})
     return {**index, "projects": selected}
 
 
@@ -114,12 +93,12 @@ def verify(profile, pack, data, *, fresh=False):
                     raise ValueError("Setting was not installed: " + key)
 
 
-def install(launcher, root, pack, asset, data):
+def install(launcher, root, pack, data):
     profile = root / "horizon-packs" / pack["id"]
     if os.path.lexists(profile):
         raise ValueError(f"Existing profile left untouched at {profile}. Use --check to verify it.")
-    index = preview_index(read_index(), pack, asset, data)
-    with TemporaryDirectory(prefix="infinity-preview-") as tmp:
+    index = pinned_index(read_index(), pack, data)
+    with TemporaryDirectory(prefix="infinity-registry-") as tmp:
         candidate = Path(tmp) / "index.json"
         candidate.write_bytes(json.dumps(index).encode())
         env = dict(os.environ, HORIZON_MOD_INDEX=str(candidate), HORIZON_HOME=str(root))
@@ -145,7 +124,6 @@ def main():
     args = parser.parse_args()
     try:
         pack, data = release()
-        asset = ROOT / "dist" / f"{pack['id']}-{pack['version']}.hpack"
         root = game_home()
         if not root.is_absolute():
             raise ValueError("Horizon needs an absolute game folder")
@@ -155,7 +133,7 @@ def main():
         else:
             if not launcher.is_file():
                 raise ValueError("Cannot find Horizon Launcher. Supply --launcher PATH.")
-            install(launcher, root, pack, asset, data)
+            install(launcher, root, pack, data)
         print(f"Verified {pack['name']} {pack['version']} with {len(pack['mods'])} mod packages.")
         print(f'& "{launcher}" modpack play {pack["id"]} --version nightly-2026-12-25-0342a42')
     except (ValueError, KeyError, OSError, subprocess.CalledProcessError, StopIteration) as error:

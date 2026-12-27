@@ -1,0 +1,343 @@
+{
+  "date": "2026-12-27",
+  "id": "horizon_infinity",
+  "version": "0.1.0-rc.2",
+  "sha256": "dae4abb7c8f38b0662e6e76816f865e2119dffdca8a5d24f29937d386d1ba61e",
+  "launcher": "0.2.136",
+  "os": "Windows",
+  "game": "26.4.1",
+  "build": "0342a42",
+  "index_generated": "2026-12-27T10:57:20Z",
+  "setup": "Official launcher registry in a fresh game folder with an existing prepared launcher home. Second profile via install-registry.py using the same official download records. Verified both. Ran the stock client and server directly.",
+  "unprepared_home": "An empty launcher home without installed versions rejected ClickThrough for removed clipboard host calls.",
+  "client_packages": 54,
+  "server_packages": 40,
+  "fresh_settings": 6,
+  "solo": {
+    "mode": "survival",
+    "seed": 1,
+    "assistance": "Local horizon-ctl block queries, pathfinding, mining, placement and slot clicks. No spawned supplies, teleports or operator commands.",
+    "start": {},
+    "table": [
+      164,
+      72,
+      158
+    ],
+    "wooden_pickaxe_crafted": {
+      "minecraft:oak_planks": 3,
+      "minecraft:oak_sapling": 1,
+      "minecraft:stick": 2,
+      "minecraft:wooden_pickaxe": 1
+    },
+    "mined": {
+      "minecraft:cobblestone": 9,
+      "minecraft:leaf_litter": 3,
+      "minecraft:oak_planks": 3,
+      "minecraft:oak_sapling": 1,
+      "minecraft:stick": 2,
+      "minecraft:wooden_pickaxe": 1
+    },
+    "saved": {
+      "minecraft:leaf_litter": 3,
+      "minecraft:oak_planks": 3,
+      "minecraft:oak_sapling": 1,
+      "minecraft:stick": 2,
+      "minecraft:wooden_pickaxe": 1,
+      "vastcompressed:cobblestone_1": 1
+    },
+    "restored": {
+      "minecraft:leaf_litter": 3,
+      "minecraft:oak_planks": 3,
+      "minecraft:oak_sapling": 1,
+      "minecraft:stick": 2,
+      "minecraft:wooden_pickaxe": 1,
+      "vastcompressed:cobblestone_1": 1
+    },
+    "unpacked": {
+      "minecraft:cobblestone": 9,
+      "minecraft:leaf_litter": 3,
+      "minecraft:oak_planks": 3,
+      "minecraft:oak_sapling": 1,
+      "minecraft:stick": 2,
+      "minecraft:wooden_pickaxe": 1
+    },
+    "initial": {
+      "chunks": 117,
+      "frames": 13624,
+      "elapsed_seconds": 124.1411687,
+      "generated": 128,
+      "error": null
+    },
+    "reopened": {
+      "chunks": 117,
+      "frames": 1444,
+      "elapsed_seconds": 20.1313328,
+      "generated": 117,
+      "error": null
+    }
+  },
+  "multiplayer": {
+    "seed": 1,
+    "mode": "survival",
+    "setup": "Two allowlisted offline guests on loopback, view and simulation distances 5. No spawned supplies. Read-only inventory queries from host console. Both guests disconnected before stopping and restarting the engine.",
+    "sender_start": {},
+    "recipient_start": {},
+    "harvested": {
+      "minecraft:oak_log": 1,
+      "minecraft:oak_sapling": 1
+    },
+    "dropped": {
+      "count": 1,
+      "item": "minecraft:oak_log"
+    },
+    "checkpoints": {
+      "before-stop": {
+        "sender": {
+          "minecraft:oak_sapling": 1
+        },
+        "recipient": {
+          "minecraft:oak_log": 1
+        }
+      },
+      "rejoined": {
+        "sender": {
+          "minecraft:oak_sapling": 1
+        },
+        "recipient": {
+          "minecraft:oak_log": 1
+        }
+      },
+      "end": {
+        "sender": {
+          "minecraft:oak_sapling": 1
+        },
+        "recipient": {
+          "minecraft:oak_log": 1
+        }
+      }
+    },
+    "host_counts_matched_clients": true,
+    "crashes": 0,
+    "sampling": "Two minutes after reconnect, including walking and stationary periods. Some paths timed out. Not an endurance test.",
+    "performance": {
+      "players": 2,
+      "samples": [
+        {
+          "second": 0.01,
+          "tps": 20.008,
+          "chunks": 225,
+          "p95_ms": 6.498,
+          "rss_mib": 741.6
+        },
+        {
+          "second": 5.01,
+          "tps": 20.002,
+          "chunks": 225,
+          "p95_ms": 6.012,
+          "rss_mib": 741.7
+        },
+        {
+          "second": 10.01,
+          "tps": 19.985,
+          "chunks": 225,
+          "p95_ms": 6.111,
+          "rss_mib": 741.7
+        },
+        {
+          "second": 15.01,
+          "tps": 20.013,
+          "chunks": 225,
+          "p95_ms": 6.224,
+          "rss_mib": 742.1
+        },
+        {
+          "second": 20.01,
+          "tps": 20.0,
+          "chunks": 225,
+          "p95_ms": 6.515,
+          "rss_mib": 736.6
+        },
+        {
+          "second": 25.01,
+          "tps": 20.002,
+          "chunks": 285,
+          "p95_ms": 8.454,
+          "rss_mib": 811.1
+        },
+        {
+          "second": 30.02,
+          "tps": 20.002,
+          "chunks": 285,
+          "p95_ms": 7.626,
+          "rss_mib": 751.6
+        },
+        {
+          "second": 35.01,
+          "tps": 20.006,
+          "chunks": 315,
+          "p95_ms": 7.577,
+          "rss_mib": 789.8
+        },
+        {
+          "second": 40.01,
+          "tps": 19.996,
+          "chunks": 330,
+          "p95_ms": 7.82,
+          "rss_mib": 790.6
+        },
+        {
+          "second": 45.01,
+          "tps": 20.005,
+          "chunks": 330,
+          "p95_ms": 8.309,
+          "rss_mib": 755.2
+        },
+        {
+          "second": 50.01,
+          "tps": 20.005,
+          "chunks": 330,
+          "p95_ms": 6.907,
+          "rss_mib": 755.2
+        },
+        {
+          "second": 55.01,
+          "tps": 20.001,
+          "chunks": 330,
+          "p95_ms": 7.56,
+          "rss_mib": 755.4
+        },
+        {
+          "second": 60.01,
+          "tps": 20.002,
+          "chunks": 330,
+          "p95_ms": 6.87,
+          "rss_mib": 755.4
+        },
+        {
+          "second": 65.01,
+          "tps": 19.994,
+          "chunks": 330,
+          "p95_ms": 8.019,
+          "rss_mib": 754.8
+        },
+        {
+          "second": 70.01,
+          "tps": 19.997,
+          "chunks": 330,
+          "p95_ms": 8.053,
+          "rss_mib": 751.9
+        },
+        {
+          "second": 75.01,
+          "tps": 20.002,
+          "chunks": 336,
+          "p95_ms": 7.107,
+          "rss_mib": 753.3
+        },
+        {
+          "second": 80.01,
+          "tps": 20.0,
+          "chunks": 336,
+          "p95_ms": 6.916,
+          "rss_mib": 753.8
+        },
+        {
+          "second": 85.01,
+          "tps": 20.002,
+          "chunks": 304,
+          "p95_ms": 7.111,
+          "rss_mib": 753.8
+        },
+        {
+          "second": 90.01,
+          "tps": 20.005,
+          "chunks": 336,
+          "p95_ms": 6.791,
+          "rss_mib": 757.8
+        },
+        {
+          "second": 95.01,
+          "tps": 20.001,
+          "chunks": 336,
+          "p95_ms": 6.806,
+          "rss_mib": 755.1
+        },
+        {
+          "second": 100.01,
+          "tps": 20.001,
+          "chunks": 336,
+          "p95_ms": 7.793,
+          "rss_mib": 755.3
+        },
+        {
+          "second": 105.01,
+          "tps": 19.997,
+          "chunks": 352,
+          "p95_ms": 7.457,
+          "rss_mib": 771.0
+        },
+        {
+          "second": 110.01,
+          "tps": 20.002,
+          "chunks": 367,
+          "p95_ms": 7.783,
+          "rss_mib": 767.2
+        },
+        {
+          "second": 115.01,
+          "tps": 20.0,
+          "chunks": 367,
+          "p95_ms": 7.54,
+          "rss_mib": 756.9
+        },
+        {
+          "second": 120.01,
+          "tps": 19.998,
+          "chunks": 367,
+          "p95_ms": 7.008,
+          "rss_mib": 757.0
+        }
+      ],
+      "median_tps": 20.002,
+      "max_reported_p95_ms": 8.454,
+      "peak_sampled_rss_mib": 811.1
+    }
+  },
+  "diagnostics": [
+    "Ten Repurposed Structures mineshaft pools skipped in solo.",
+    "Both solo shutdowns logged a dropped leave notification. Reopen preserved the inventory.",
+    "Each remote join applied 67 server biome definitions.",
+    "check-session.py found only known biome tag replacements and template weight warnings across six logs."
+  ],
+  "automated_replay": {
+    "version": "0.1.0-rc.2",
+    "sha256": "dae4abb7c8f38b0662e6e76816f865e2119dffdca8a5d24f29937d386d1ba61e",
+    "seed": 1,
+    "saved": {
+      "minecraft:leaf_litter": 3,
+      "minecraft:oak_planks": 3,
+      "minecraft:oak_sapling": 1,
+      "minecraft:stick": 2,
+      "minecraft:wooden_pickaxe": 1,
+      "vastcompressed:cobblestone_1": 1
+    },
+    "fresh": {
+      "chunks": 117,
+      "frames": 4298,
+      "late_leave_notice": false
+    },
+    "unpacked": {
+      "minecraft:cobblestone": 9,
+      "minecraft:leaf_litter": 3,
+      "minecraft:oak_planks": 3,
+      "minecraft:oak_sapling": 1,
+      "minecraft:stick": 2,
+      "minecraft:wooden_pickaxe": 1
+    },
+    "reopen": {
+      "chunks": 117,
+      "frames": 569,
+      "late_leave_notice": true
+    }
+  }
+}

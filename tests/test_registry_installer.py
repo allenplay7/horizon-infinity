@@ -13,9 +13,9 @@ TOOL = runpy.run_path(str(ROOT / "tools/install-registry.py"))
 BUILD = TOOL["BUILD"]
 
 
-class PreviewInstallerTests(unittest.TestCase):
+class RegistryInstallerTests(unittest.TestCase):
     def setUp(self):
-        tmp = TemporaryDirectory(prefix="Outlands preview ")
+        tmp = TemporaryDirectory(prefix="Outlands registry ")
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.pack, self.data = BUILD["archive"]()
@@ -30,41 +30,48 @@ class PreviewInstallerTests(unittest.TestCase):
                           "https://github.com/horizon-rust/horizon-mods/releases/download/v1/a.hmod"}}]}
             for pin in self.pack["mods"]]}
 
-    def preview(self):
-        return TOOL["preview_index"](self.index, self.pack, self.asset, self.data)
+        self.listing = {"version": self.pack["version"], "game": self.pack["game"], "api": "1",
+                        "requires": self.pack["mods"], "file": {
+                            "sha256": sha256(self.data).hexdigest(), "size": len(self.data),
+                            "name": self.asset.name,
+                            "url": "https://github.com/horizon-rust/horizon-mods/releases/download/"
+                                   f"{self.asset.stem}/{self.asset.name}"}}
+        self.index["projects"].append({"id": self.name, "kind": "modpack", "versions": [self.listing]})
 
-    def test_unchanged_official_versions_and_one_local_pack(self):
+    def pinned(self):
+        return TOOL["pinned_index"](self.index, self.pack, self.data)
+
+    def test_keeps_official_download_records_and_filters_unrelated_versions(self):
+        expected = self.pinned()
+        for project in self.index["projects"]:
+            project["versions"].insert(0, {"version": "next"})
         self.index["projects"].append({"id": "unused"})
-        result = self.preview()
-        self.assertEqual(result["projects"][:-1], self.index["projects"][:-1])
-        version = result["projects"][-1]["versions"][0]
-        self.assertEqual(version["requires"], self.pack["mods"])
-        self.assertEqual(version["file"]["sha256"], sha256(self.data).hexdigest())
-        self.assertTrue(version["file"]["url"].startswith("file:///"))
-        self.assertIn("Outlands preview ", version["file"]["url"])
+        self.assertEqual(self.pinned(), expected)
+        self.assertEqual(expected["projects"][-1]["versions"], [self.listing])
+        self.assertEqual(expected["projects"][0]["versions"][0]["file"]["signature"], "example")
 
     def test_refuses_another_host_or_local_mod_substitution(self):
         for bad in ("file:///somewhere/mod.hmod",
                     "https://github.com/other/project/releases/download/tag/file.hmod"):
             self.index["projects"][0]["versions"][0]["file"]["url"] = bad
             with self.assertRaisesRegex(ValueError, "host or path"):
-                self.preview()
+                self.pinned()
 
-    def test_revocation_duplicate_or_official_listing_stops_preview(self):
+    def test_revoked_ambiguous_changed_and_missing_listing_stop_install(self):
         self.index["revoked"].append({"id": self.name})
-        with self.assertRaisesRegex(ValueError, "withdrawn"):
-            self.preview()
+        with self.assertRaisesRegex(ValueError, "revoked"):
+            self.pinned()
         self.index["revoked"].clear()
         self.index["projects"].append(self.index["projects"][0])
         with self.assertRaisesRegex(ValueError, "Duplicate"):
-            self.preview()
+            self.pinned()
         self.index["projects"].pop()
-        self.index["projects"].append(self.preview()["projects"][-1])
-        with self.assertRaisesRegex(ValueError, "now listed"):
-            self.preview()
-        self.index["projects"][-1]["versions"][0]["file"]["sha256"] = "d" * 64
-        with self.assertRaisesRegex(ValueError, "Different release"):
-            self.preview()
+        self.listing["file"]["sha256"] = "d" * 64
+        with self.assertRaisesRegex(ValueError, "different checksum"):
+            self.pinned()
+        self.index["projects"].pop()
+        with self.assertRaisesRegex(ValueError, "missing from"):
+            self.pinned()
 
     def test_existing_profile_refused_before_network_or_launcher(self):
         self.profile.mkdir(parents=True)
@@ -72,7 +79,7 @@ class PreviewInstallerTests(unittest.TestCase):
         save.write_bytes(b"keep")
         with patch.dict(TOOL["install"].__globals__, read_index=lambda: self.fail("index requested")):
             with self.assertRaisesRegex(ValueError, "left untouched"):
-                TOOL["install"]("unused", self.root, self.pack, self.asset, self.data)
+                TOOL["install"]("unused", self.root, self.pack, self.data)
         self.assertEqual(save.read_bytes(), b"keep")
 
     def test_launcher_environment_and_temporary_index_are_scoped(self):
@@ -82,7 +89,7 @@ class PreviewInstallerTests(unittest.TestCase):
             self.assertEqual(command[1:5], ["mods", "install", self.name, "--source"])
             self.assertEqual(command[5], "horizon")
             path = Path(kwargs["env"]["HORIZON_MOD_INDEX"])
-            self.assertEqual(json.loads(path.read_bytes()), self.preview())
+            self.assertEqual(json.loads(path.read_bytes()), self.pinned())
             self.assertEqual(kwargs["env"]["HORIZON_HOME"], str(self.root))
             paths.append(path)
 
@@ -90,7 +97,7 @@ class PreviewInstallerTests(unittest.TestCase):
                 patch.dict(TOOL["install"].__globals__, read_index=lambda: self.index,
                            verify=lambda *args, **kw: self.assertTrue(kw["fresh"])), \
                 patch.object(TOOL["subprocess"], "run", launcher):
-            TOOL["install"]("test", self.root, self.pack, self.asset, self.data)
+            TOOL["install"]("test", self.root, self.pack, self.data)
             self.assertEqual(os.environ["HORIZON_MOD_INDEX"], "user setting")
         self.assertEqual(len(paths), 1)
         self.assertFalse(paths[0].exists())

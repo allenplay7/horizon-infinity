@@ -1,8 +1,12 @@
 # Unreleased
 
+- [Trace the 15 Expedition milestones](docs/outlands.md#survival-route-to-the-infinity-core) through the staged full Outlands recipes, loot and AE2 operations. The save checker now verifies each completed milestone’s actual criterion.
+- Full Outlands checks with `--defaults` reject the [older Importer build](docs/outlands-power.md#importer-checks) that can lose items on a full disk.
+- [RC2 Survival and multiplayer](registry/README.md#what-passed) passed an empty-inventory compression round trip and a two-guest item transfer across a server restart on the published pack.
+
 - [Prepare an RC2 server](registry/README.md#host-an-rc2-server) from a verified launcher install. Two players tested shared storage through a restart and 12 simultaneous withdrawals.
 
-- [Install Outlands RC2 on Windows](registry/README.md#install-the-preview-on-windows) before registry listing. The new installer uses Horizon Launcher for the downloads and checks the installed files.
+- [Install Outlands RC2 on Windows](registry/README.md#install-rc2-on-windows) from the [official Horizon listing](https://github.com/horizon-rust/horizon-mods/pull/4196). Daily checks now compare the registry download and dependency list with the tested build.
 
 - [Outlands 0.1.0-rc.2](registry/README.md) removes JEI after a guest join timeout in RC1. The 54-mod release passed solo and dedicated save and reconnect tests.
 

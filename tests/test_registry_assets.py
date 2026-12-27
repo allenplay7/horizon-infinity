@@ -42,9 +42,25 @@ class ReleaseAssetTests(unittest.TestCase):
     def test_reports_matching_assets_before_and_after_listing(self):
         expected = self.tag, len(self.pack["mods"]), self.digest
         self.assertEqual(self.verify(), (*expected, False))
-        listed_version = {"version": self.pack["version"], "file": {"sha256": self.digest}}
+        url = f"https://github.com/horizon-rust/horizon-mods/releases/download/{self.name.removesuffix('.hpack')}/{self.name}"
+        self.public[url] = self.local[self.name]
+        listed_version = {"version": self.pack["version"], "game": self.pack["game"], "api": "1",
+                          "requires": self.pack["mods"][::-1], "file": {"sha256": self.digest,
+                                  "url": url, "name": self.name, "size": len(self.public[url])}}
         self.index["projects"].append({"id": self.pack["id"], "kind": "modpack", "versions": [listed_version]})
         self.assertEqual(self.verify(), (*expected, True))
+        for obj, field, bad in [(listed_version, "requires", self.pack["mods"][:-1]),
+                                (listed_version, "game", "26.3"), (listed_version, "api", "2"),
+                                (listed_version["file"], "url", "file:///local.hpack"),
+                                (listed_version["file"], "size", 1)]:
+            with self.subTest(field=field):
+                original, obj[field] = obj[field], bad
+                with self.assertRaisesRegex(ValueError, "dependency list differs"):
+                    self.verify()
+                obj[field] = original
+        self.public[url] = b"broken"
+        with self.assertRaisesRegex(ValueError, "registry download differs"):
+            self.verify()
         listed_version["file"]["sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "Registry lists a different checksum"):
             self.verify()

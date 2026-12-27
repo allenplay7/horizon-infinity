@@ -4,34 +4,31 @@
 
 This is the standalone exploration and building edition. Start a new world. Look for a village, collect metals from Vast Ores and bring your materials home in compressed blocks. The launcher downloads 54 pinned registry packages. You don’t need a native compiler.
 
-## Install the preview on Windows
+## Install RC2 on Windows
 
-Use Minecraft **26.4.1**, Horizon Nightly **2026-12-25** (`0342a42`) and Python **3.11 or later**. Prepare the game and sign in to Horizon Launcher with your Minecraft account first.
+1. Prepare **Minecraft 26.4.1** with **Horizon Nightly 2026-12-25** (`0342a42`) in Horizon Launcher and sign in with your Minecraft account.
+2. In the mod browser choose **Horizon** as the source, open **Modpacks** and install **Horizon Infinity: Outlands** version **0.1.0-rc.2**. [Official listing](https://github.com/horizon-rust/horizon-mods/blob/main/mods/horizon_infinity.toml)
+3. Play the separate `horizon_infinity` profile on that nightly and create a **new world**. Keep other editions and their saves in their own profiles.
 
-1. [Download the current installer ZIP](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip) and extract it. Use the current project ZIP for this command. The original RC2 tag predates the installer.
-2. Open PowerShell in the extracted folder containing `tools` and run the following.
+If you already have RC2, keep that installation. To check it offline, [download and extract the current project ZIP](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip). In PowerShell, from the folder containing `tools`, run `python tools/install-registry.py --check` using Python 3.11 or later. This leaves personal settings alone.
 
-```powershell
-python tools/install-registry.py
-```
-
-3. After verification, run the Play command printed by the installer. With the usual launcher location, it looks like this.
+**PowerShell install.** For a fresh profile, the following launcher commands use the official registry. Check the version in the install result before playing.
 
 ```powershell
-& "$env:LOCALAPPDATA/Programs/Horizon Launcher/horizon-launcher.exe" modpack play horizon_infinity --version nightly-2026-12-25-0342a42
+$launcher = "$env:LOCALAPPDATA/Programs/Horizon Launcher/horizon-launcher.exe"
+& $launcher mods install horizon_infinity --source horizon --json | Out-Host
+& $launcher modpack play horizon_infinity --version nightly-2026-12-25-0342a42
 ```
 
-Create a **new world**. To check the installed files later, run `python tools/install-registry.py --check`. This works offline and leaves your settings alone. If you installed the launcher elsewhere, add `--launcher "D:\path\to\horizon-launcher.exe"` to the Python command.
+For an install pinned to RC2, run `python tools/install-registry.py` from the current ZIP instead. It refuses existing profiles, limits one launcher command to the official RC2 record and its 54 pinned downloads, and verifies the installed archive, mods and six initial settings. It downloads about 103 MiB. Use `--launcher "D:\path\to\horizon-launcher.exe"` for a custom launcher location.
 
-**How the preview works.** Before listing, the installer supplies a temporary index to one launcher command. It checks the pack against the tested SHA-256 and keeps the official download links, pins and revocations for all 54 dependencies. Horizon downloads about 103 MiB and creates a separate `horizon_infinity` profile. The installer refuses an existing profile with that ID. Keep older worlds on their original setup.
-
-**After listing**, choose Horizon as the mod source, select Modpacks and install **Horizon Infinity: Outlands**. The preview installer defers to the official listing once available. The Java import command does not install this archive.
+**ClickThrough error.** An empty launcher home with no installed engine rejected ClickThrough for removed clipboard calls. The same launcher installed the pack in a fresh game folder with the prepared engine available. Check the build and preparation before retrying. Keep the pack pins intact.
 
 **Already using Workshop or Experimental 4?** Keep those worlds on their original profiles. This candidate has its own ID and omits the full installer’s machines, quest lines, world packs and private compatibility changes. Use [the full installer](../docs/setup.md) for those features.
 
 ## Host an RC2 server
 
-First install RC2 above. Stop the game. Open PowerShell in the extracted project folder and choose a **new** server folder. The following commands use the same drive as the game and link the mod files to save space.
+Install RC2 above and stop the game. Download the current project ZIP linked above and extract it. With Python 3.11 or later, open PowerShell in the extracted project folder and choose a **new** server folder. The following commands use the same drive as the game and link the mod files to save space.
 
 ```powershell
 $folder = ".\Outlands-RC2"
@@ -63,6 +60,24 @@ Launch RC2 and connect to `127.0.0.1` with the port you chose. Press **Ctrl+C** 
 
 ## What passed
 
+[Registry PR #4196](https://github.com/horizon-rust/horizon-mods/pull/4196) merged on 27 December 2026. The official registry download, GitHub release and source build matched byte for byte. Launcher 0.2.136 installed RC2 into two new game folders on one prepared Windows machine. The first used the launcher’s normal Horizon source. The second used the pinned installer. Both matched the 54 archives and six settings. We ran the stock client directly for the following [post-publication tests](../tests/registry-listed.json).
+
+- **Survival from an empty inventory.** On seed 1 we harvested oak, crafted a table and wooden pickaxe, mined nine cobblestone and packed them into one block. The table and inventory survived reopening. Unpacking returned all nine. We used Horizon’s local controls to find blocks, walk, mine and craft. Both solo shutdowns logged a dropped leave notification.
+- **Dedicated restart.** Two allowlisted guests on loopback gathered and transferred an oak log. The recipient kept the log and the sender kept a sapling after both rejoined. Host and client counts agreed before shutdown, after reconnect and after walking. The client applied 67 server biome definitions at join.
+- **Short performance sample.** Across 25 observations over two minutes with two players, median TPS was 20.002, the highest reported p95 tick time was 8.454 ms and peak sampled server memory was 811 MiB. This included standing still and walking. Some pathfinding attempts timed out. View and simulation distances were both five chunks.
+
+### Repeat the Survival test
+
+Run the [Windows workflow](../.github/workflows/windows.yml) with `registry` selected, or use the command below on a prepared Windows PC. Substitute the installed nightly folder and a new test folder. The [runner](../tools/smoke-registry.py) downloads the listed pack in isolation and uses the stock client twice. It saves the world, logs and a `survival.json` summary locally. Never point it at a live profile.
+
+```powershell
+python tools/smoke-registry.py "D:\Horizon\versions\nightly-2026-12-25-0342a42" ".\RC2-Survival"
+```
+
+The automated replay in another fresh folder also recovered nine cobblestone. Both sessions loaded 117 chunks. The second shutdown logged the same leave warning. This seed-specific check covers early crafting and save persistence.
+
+### Earlier release tests
+
 Horizon Launcher 0.2.136 installed the archive using a local test index with the public versions and verified file hashes. We checked the exact 54 installed archives and six settings, then used the stock Windows client on Horizon Nightly `0342a42`. The client created a fresh solo world and reopened it. Both runs loaded 117 chunks. The logs showed no errors, WASM traps or stopped groups.
 
 In Survival with supplied ingredients we made lamps, bordered glass, acacia doors and tin rods, then compressed and unpacked cobblestone. A furnace turned rotten flesh into leather. We checked the inventory and furnace again after restarting. We used spectator travel to visit a Badlands village and desert temple. [Test details](../tests/registry-outlands.json)
@@ -71,7 +86,7 @@ On a separate loopback server we installed the 40 shared and server packages. On
 
 Two allowlisted guests then shared a barrel. One compressed nine cobblestone and the other unpacked the block. Both tried to withdraw the same four lamps six times before a restart and six times after it. Exactly one guest received them each time. Both clients and the server agreed on the final counts. [Two-player results](../tests/registry-outlands.json#L321)
 
-We also ran the [preview installer](../tools/install-registry.py) in an empty Windows profile using the public download links. All 54 packages and six initial settings matched. Repeating the install stopped before overwriting the profile. The offline check kept the edited totem position and a save marker intact. The isolated launcher reached the Microsoft sign-in requirement. The gameplay tests used the prepared game client directly.
+Before publication we also ran the [preview installer](../tools/install-registry.py) in an empty Windows profile using the public download links. All 54 packages and six initial settings matched. Repeating the install stopped before overwriting the profile. The offline check kept the edited totem position and a save marker intact. The isolated launcher reached the Microsoft sign-in requirement. The gameplay tests used the prepared game client directly.
 
 ## Known limits
 
@@ -88,7 +103,7 @@ The [MIT license](LICENSE) applies to the original registry pack manifest, setti
 
 The registry checker at `ee172b7b26ebc080a62d0914363e5e3c4de68c84` passed archive, registry review and registry check.
 
-From a Git checkout, run `python tools/verify-registry-release.py` to compare the source build, committed archives, public release and live pins. The command reports listing status. Add `--require-listed` to fail when this version is absent from the index.
+From a Git checkout, run `python tools/verify-registry-release.py --require-listed` to compare the source build, committed archives, GitHub assets, live listing, dependency list and Horizon download. The daily check requires this version to stay listed.
 
 ## Included mods
 

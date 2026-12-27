@@ -31,22 +31,6 @@ def committed_file(name):
     return result.stdout
 
 
-def is_listed(pack, checksum, index):
-    pack_id = pack["id"]
-    if any(item["id"] == pack_id and item.get("sha256") in (None, checksum) for item in index["revoked"]):
-        raise ValueError(f"Registry has revoked {pack_id}")
-    projects = [project for project in index["projects"] if project["id"] == pack_id]
-    if len(projects) > 1 or (projects and projects[0]["kind"] != "modpack"):
-        raise ValueError(f"Unexpected registry listing for {pack_id}")
-    versions = [version for project in projects for version in project["versions"]
-                if version["version"] == pack["version"]]
-    if not versions:
-        return False
-    if len(versions) != 1 or versions[0]["file"]["sha256"] != checksum:
-        raise ValueError(f"Registry lists a different checksum for {pack_id} {pack['version']}")
-    return True
-
-
 def verify(read_local, read_commit, fetch):
     pack, data = BUILD["archive"]()
     name = f"{pack['id']}-{pack['version']}.hpack"
@@ -64,7 +48,10 @@ def verify(read_local, read_commit, fetch):
     if index.get("schema") != 1:
         raise ValueError("Unsupported Horizon registry index schema")
     BUILD["verify_index"](pack, index)
-    return tag, len(pack["mods"]), checksum, is_listed(pack, checksum, index)
+    version = BUILD["listed_version"](pack, data, index)
+    if version and fetch(version["file"]["url"], len(data)) != data:
+        raise ValueError("The Horizon registry download differs from the build")
+    return tag, len(pack["mods"]), checksum, version is not None
 
 
 def main():

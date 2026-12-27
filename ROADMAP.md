@@ -6,6 +6,10 @@
 | Beta | Reproduce installation on a second machine, complete a command-free progression run, validate recipe discovery, automated transfers and migration. |
 | Stable | Verify long sessions, performance, saves, world generation and multiplayer across supported platforms. Resolve all critical issues. |
 
+## Registry progress
+
+[Outlands RC2](registry/README.md) is listed. The early Survival test covers mining, crafting and compression across a restart. [Two local guests](tests/registry-listed.json) transferred a gathered item and rejoined with matching inventories. Repeat on a second prepared computer with authenticated players over a real network. The [full Outlands ingredient audit](docs/outlands.md#survival-route-to-the-infinity-core) covers 15 milestones. The first live technology checkpoint is charging a compass, finding a meteorite and obtaining all four AE2 presses in Survival.
+
 ## Foundation blockers
 
 - Foundry 0.3.4 and Lootr 0.4.7 target 26.3 and separate builds. The public registry pins lag the [Foundry dev.17](https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17) and [Lootr](https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.7%2Bhz.0342a42) 0342a42 previews. Both native previews passed [limited multiplayer tests](docs/results.md). Choose a single Iron Furnaces provider. Never combine the two ID sets.

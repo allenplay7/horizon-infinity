@@ -34,6 +34,8 @@ def check_manifest(text):
 
 def verify_index(pack, index):
     projects = {p["id"]: p for p in index["projects"]}
+    if len(projects) != len(index["projects"]):
+        raise ValueError("Duplicate IDs in registry index")
     revoked = {(r["id"], r.get("sha256")) for r in index["revoked"]}
     for pin in pack["mods"]:
         key = pin["id"]
@@ -47,6 +49,34 @@ def verify_index(pack, index):
         if (version.get("requires") or version.get("dependencies") or version["api"] != "0.2" or
                 version["game"] not in ("26.3", pack["game"])):
             raise ValueError(f"Review dependencies or API for {key}")
+
+
+def listed_version(pack, data, index):
+    """Return the exact published record, or None before publication."""
+    key = pack["id"]
+    checksum = sha256(data).hexdigest()
+    if any(r["id"] == key and r.get("sha256") in (None, checksum) for r in index["revoked"]):
+        raise ValueError(f"Registry has revoked {key}")
+    project = next((p for p in index["projects"] if p["id"] == key), None)
+    if project is None:
+        return None
+    if project["kind"] != "modpack":
+        raise ValueError(f"Unexpected registry listing for {key}")
+    matches = [v for v in project["versions"] if v["version"] == pack["version"]]
+    if not matches:
+        return None
+    if len(matches) != 1 or matches[0]["file"]["sha256"] != checksum:
+        raise ValueError(f"Registry lists a different checksum for {key} {pack['version']}")
+    record = matches[0]
+    file = record["file"]
+    tag = f"{key}-{pack['version']}"
+    name = f"{tag}.hpack"
+    url = f"https://github.com/horizon-rust/horizon-mods/releases/download/{tag}/{name}"
+    if (file["name"] != name or file["size"] != len(data) or file["url"] != url or
+            record["game"] != pack["game"] or record["api"] != str(pack["format"]) or
+            sorted(record["requires"], key=lambda m: m["id"]) != sorted(pack["mods"], key=lambda m: m["id"])):
+        raise ValueError(f"Registry file, game, format or dependency list differs for {key}")
+    return record
 
 
 def archive():
