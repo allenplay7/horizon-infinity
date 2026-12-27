@@ -1,0 +1,65 @@
+[
+  {
+    "id": "miner-inventory",
+    "upstream": "Reaviik/InfinityRustMods",
+    "base": "84c0fc8cc5f2adab964283364c517850ad7519ed",
+    "patch": "patches/miner-inventory.patch",
+    "sha256": "405fe1aca048f70943c816a99777b41b42caaef965553149d2ca89531f5eb6ea"
+  },
+  {
+    "id": "miner-frame",
+    "upstream": "Reaviik/InfinityRustMods",
+    "base": "84c0fc8cc5f2adab964283364c517850ad7519ed",
+    "patch": "patches/miner-frame.patch",
+    "sha256": "7d1622ff79c8dbfeb92f2e2914f9b76a8bfcefbe29f716b3506c0e306c8e33dc"
+  },
+  {
+    "id": "jei",
+    "upstream": "redere1234/jei-horizon",
+    "base": "bed3f99ecbc073967c29a83813a2804e7bea7579",
+    "patch": "patches/jei.patch",
+    "sha256": "9a7b9c5c2a37ea21fd5c2cec02be825ddfd7403f1f9ad9ea9733bc78754b2405"
+  },
+  {
+    "id": "rs",
+    "upstream": "redere1234/refined-storage-horizon",
+    "base": "96c2e9075746a59d33f0f2ec3047920b7b3c00df",
+    "patch": "patches/rs.patch",
+    "sha256": "be82269eef0d28361f5a11415d1d30757b4bae72a32933a952f74af9ab8431a5"
+  },
+  {
+    "id": "chunkmap",
+    "upstream": "GearBox-MC/chunkmap",
+    "base": "50bf7ce8ab38b9bb04129059d81176c0508c07c8",
+    "patch": "patches/chunkmap.patch",
+    "sha256": "4a8bb3f33a612b356337b84fbe5486265520d2db01d4140c3f86f761a4e21130"
+  },
+  {
+    "id": "waila",
+    "upstream": "GearBox-MC/waila",
+    "base": "bd2afdc7ca4ffd65cc3540ea4f4a27c617173313",
+    "patch": "patches/waila.patch",
+    "sha256": "d07b815d1c9dea3f8c66a2a7e0de51eb28dadbb636af48bcc0bea8774d5994cc"
+  },
+  {
+    "id": "loot-miner-sample",
+    "upstream": "Reaviik/InfinityRustMods",
+    "base": "84c0fc8cc5f2adab964283364c517850ad7519ed",
+    "patch": "patches/loot-miner-sample.patch",
+    "sha256": "18d98121c5e5aacda369b906dc7335d50f900c7679f2371092687f4e8056bcfe"
+  },
+  {
+    "id": "loot-rs-sample",
+    "upstream": "redere1234/refined-storage-horizon",
+    "base": "96c2e9075746a59d33f0f2ec3047920b7b3c00df",
+    "patch": "patches/loot-rs-sample.patch",
+    "sha256": "cd68f63791105a9a6b1fe5f1de9546d26e26f9b0425cf4bcbb0fabf4a6b60b03"
+  },
+  {
+    "id": "loot-ae2-sample",
+    "upstream": "gtlux34/ae2-horizon",
+    "base": "b43a0e3207e0155b156149d146a5e4c3547a3fbc",
+    "patch": "patches/loot-ae2-sample.patch",
+    "sha256": "73ec5a4edb4633eae71bb3569a768953434486618a23db3a16b0a502e7a2c136"
+  }
+]
