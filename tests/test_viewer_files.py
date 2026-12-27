@@ -48,27 +48,42 @@ class ViewerFilesTests(unittest.TestCase):
             sha256=hashlib.sha256(self.before_archive).hexdigest(), size=len(self.before_archive),
         )
         lock.write_text(json.dumps(pin), encoding="utf-8")
-        self.paged = self.mods / "jei_horizon-0.5.0+infinity.3.hmod"
-        self.paged_archive = package(version="0.5.0+infinity.3")
-        lock.with_name("jei-batches.json").write_text(json.dumps({
-            "file": self.paged.name, "version": "0.5.0+infinity.3",
-            "sha256": hashlib.sha256(self.paged_archive).hexdigest(),
-        }), encoding="utf-8")
+        self.paged = {}
+        pins = []
+        for version in ("0.5.0+infinity.5", "0.5.0+infinity.3"):
+            path = self.mods / f"jei_horizon-{version}.hmod"
+            data = package(version=version)
+            self.paged[version] = path, data
+            pins.append({"file": path.name, "version": version,
+                         "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)})
+        lock.with_name("jei-batches.json").write_text(
+            json.dumps({**pins[0], "legacy": pins[1:]}), encoding="utf-8",
+        )
 
     def test_paged_roundtrip_and_duplicate_rejection(self):
-        self.paged.write_bytes(self.paged_archive)
+        for path, data in self.paged.values():
+            path.write_bytes(data)
+            with self.assertRaisesRegex(ValueError, "Two active JEI archives"):
+                check(self.home, False)
+            path.unlink()
+        self.stock.unlink()
+        for version, (path, data) in self.paged.items():
+            with self.subTest(version=version):
+                path.write_bytes(data)
+                self.assertEqual(check(self.home, False), version)
+                switch(self.home, True)
+                self.assertEqual(check(self.home, True), version)
+                self.assertEqual(self.keep.read_bytes(), data)
+                self.assertFalse(path.exists())
+                switch(self.home, False)
+                self.assertEqual(path.read_bytes(), data)
+                self.assertFalse(self.stock.exists())
+                self.assertEqual(self.flags.read_bytes(), self.before)
+                path.unlink()
+        for path, data in self.paged.values():
+            path.write_bytes(data)
         with self.assertRaisesRegex(ValueError, "Two active JEI archives"):
             check(self.home, False)
-        self.stock.unlink()
-        self.assertEqual(check(self.home, False), "0.5.0+infinity.3")
-        switch(self.home, True)
-        self.assertEqual(check(self.home, True), "0.5.0+infinity.3")
-        self.assertEqual(self.keep.read_bytes(), self.paged_archive)
-        self.assertFalse(self.paged.exists())
-        switch(self.home, False)
-        self.assertEqual(self.paged.read_bytes(), self.paged_archive)
-        self.assertFalse(self.stock.exists())
-        self.assertEqual(self.flags.read_bytes(), self.before)
 
     def assert_stock(self):
         self.assertEqual(self.flags.read_bytes(), self.before)

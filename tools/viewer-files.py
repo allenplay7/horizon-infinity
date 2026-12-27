@@ -28,13 +28,13 @@ def wasm_pins(stock):
         paged = read("pack/jei-batches.json")
     except FileNotFoundError:
         return (original,)
-    return original, {field: paged[field] for field in ("file", "version", "sha256")}
+    return original, paged, *paged.get("legacy", ())
 
 
 def active_pins(mods, pins):
     active = [pin for pin in pins if (mods / pin["file"]).exists() or (mods / pin["file"]).is_symlink()]
     if len(active) > 1:
-        raise ValueError("Two active JEI archives found. Keep only the original or the paged WASM viewer.")
+        raise ValueError("Two active JEI archives found. Keep only one supported WASM viewer.")
     return active
 
 
@@ -109,7 +109,7 @@ def _inspect(home, native):
     pin = next((pin for pin in (pins if native else active) if digest == pin["sha256"]
                 and item.st_size == pin.get("size", item.st_size)), None)
     if pin is None:
-        raise ValueError(f"Viewer does not match the locked stock archive or the pinned paged archive: {current}")
+        raise ValueError(f"Viewer does not match the locked stock archive or a pinned Outlands archive: {current}")
 
     installed = mods / pin["file"]
     destination = installed if native else parked

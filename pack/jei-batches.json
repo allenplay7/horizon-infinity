@@ -1,9 +1,9 @@
 {
   "id": "jei_horizon",
-  "version": "0.5.0+infinity.3",
-  "file": "jei_horizon-0.5.0+infinity.3.hmod",
-  "sha256": "8ae4103af44b401310fd0b7c1ba147bc85ad9a78f70ae8d0c77f85ce1ca66862",
-  "size": 4631247,
+  "version": "0.5.0+infinity.5",
+  "file": "jei_horizon-0.5.0+infinity.5.hmod",
+  "sha256": "1182e43cb01f5b85d0589c141277bdaaa9542f3d310e737b8c6b8e41a12ca17b",
+  "size": 4642978,
   "source": {
     "version": "0.5.0",
     "file": "jei_horizon-0.5.0.hmod",
@@ -11,11 +11,19 @@
   },
   "sdk": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
   "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
-  "delta_sha256": "6d2125c74b1817a6a783199d5209c73993d0b156e95dce7c4dd4d095116b4cd0",
-  "uses_sha256": "f03564a930b1e8930b4022c7730c24e0ce4ec2cda41798b1495d65932690467e",
-  "wasm_sha512": "e8fce74b911e9eca6adaba2b44fba4290c6530c08c8d9d6986804d80f479636c2c62e743cce22e62d6310c114a1e16192518ae9215846b295c66c85bb525e568",
+  "delta_sha256": "fd4b87ee1e834a1d78bd278df24a0d891f1d3bc46d98c5c1b1f5ebed0c58cfca",
+  "uses_sha256": "88d35e55c6cb867b474d5e89ed47e26d721cbc375c88986f181554c9755ed633",
+  "wasm_sha512": "1678ac80f4f8f8a706812885f20a73ad808061a8048ee0f2a785cb64abfb9bf1e2cf272f4205b860b06ad347f06dc4d8117fdec47d160d21c6e8593136fdc745",
   "game": "26.4.1",
   "side": "both",
   "kind": "wasm",
-  "api": "0.2"
+  "api": "0.2",
+  "legacy": [
+    {
+      "version": "0.5.0+infinity.3",
+      "file": "jei_horizon-0.5.0+infinity.3.hmod",
+      "sha256": "8ae4103af44b401310fd0b7c1ba147bc85ad9a78f70ae8d0c77f85ce1ca66862",
+      "size": 4631247
+    }
+  ]
 }

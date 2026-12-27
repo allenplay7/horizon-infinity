@@ -1,0 +1,179 @@
+{
+  "version": "0.5.0+infinity.4",
+  "sha256": "c82d96945a1587f0288a4aaf22724c49032ff2bcf4863f5f5bf42ad346caa318",
+  "date": "2026-12-27",
+  "source": "b805d8121b0ddafcd2f7f6615295d36378c94500",
+  "minecraft": "26.4.1",
+  "nightly": "0342a42",
+  "scope": "Disposable Windows full Outlands, 70 client and 55 server archives, ten world ZIPs. Only the viewer changed. Same seed 1 solo world across processes. One allowlisted offline guest on loopback, flat server, supplied materials. The same client process handled the first solo reopen, dedicated join, five rejoins and two server reloads.",
+  "trials": [
+    {
+      "launch": 1,
+      "event": "solo fresh",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 44,
+      "snapshot_ms": 3,
+      "slices": 23,
+      "longest_ms": 4
+    },
+    {
+      "launch": 2,
+      "event": "solo reopen",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 47,
+      "snapshot_ms": 2,
+      "slices": 23,
+      "longest_ms": 4
+    },
+    {
+      "launch": 2,
+      "event": "dedicated join",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 38,
+      "snapshot_ms": 0,
+      "slices": 22,
+      "longest_ms": 3
+    },
+    {
+      "launch": 2,
+      "event": "reload",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 40,
+      "snapshot_ms": 1,
+      "slices": 22,
+      "longest_ms": 3
+    },
+    {
+      "launch": 2,
+      "event": "rejoin 1",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 43,
+      "snapshot_ms": 0,
+      "slices": 23,
+      "longest_ms": 4
+    },
+    {
+      "launch": 2,
+      "event": "rejoin 2",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 37,
+      "snapshot_ms": 1,
+      "slices": 22,
+      "longest_ms": 3
+    },
+    {
+      "launch": 2,
+      "event": "rejoin 3",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 37,
+      "snapshot_ms": 2,
+      "slices": 23,
+      "longest_ms": 4
+    },
+    {
+      "launch": 2,
+      "event": "rejoin 4",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 37,
+      "snapshot_ms": 1,
+      "slices": 23,
+      "longest_ms": 4
+    },
+    {
+      "launch": 2,
+      "event": "rejoin 5",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 37,
+      "snapshot_ms": 0,
+      "slices": 23,
+      "longest_ms": 4
+    },
+    {
+      "launch": 2,
+      "event": "reload 2",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 46,
+      "snapshot_ms": 1,
+      "slices": 22,
+      "longest_ms": 3
+    },
+    {
+      "launch": 3,
+      "event": "solo reopen",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 44,
+      "snapshot_ms": 3,
+      "slices": 23,
+      "longest_ms": 4
+    },
+    {
+      "launch": 4,
+      "event": "solo reopen",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 46,
+      "snapshot_ms": 3,
+      "slices": 23,
+      "longest_ms": 4
+    },
+    {
+      "launch": 5,
+      "event": "solo reopen",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 49,
+      "snapshot_ms": 2,
+      "slices": 23,
+      "longest_ms": 4
+    },
+    {
+      "launch": 6,
+      "event": "solo reopen",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 48,
+      "snapshot_ms": 2,
+      "slices": 23,
+      "longest_ms": 4
+    },
+    {
+      "launch": 7,
+      "event": "solo reopen",
+      "recipes": 5588,
+      "bytes": 8695998,
+      "host_ms": 44,
+      "snapshot_ms": 3,
+      "slices": 23,
+      "longest_ms": 4
+    }
+  ],
+  "transfer": {
+    "cobblestone_supplied": 9,
+    "grid_slots_filled": 9,
+    "compressed": {
+      "vastcompressed:cobblestone_1": 1
+    },
+    "recovered_after_reload": 9,
+    "rejoin_counts": [
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "returned_when_grid_closed": 9
+  },
+  "interaction": "Solo crafting-table search, recipe view and uses. One click during terrain loading needed repeating. On the dedicated guest a stone lookup during decoding opened after loading. A Compressed Cobblestone I lookup before the second reload read began opened on completion. JEI transferred the ingredients to the table. Closing the filled grid returned all nine items.",
+  "limits": "No authenticated or high-latency guests. One host call still returns the entire recipe list. Timing varies with hardware. Busy callbacks and dropped-leave warnings occurred in the solo logs."
+}

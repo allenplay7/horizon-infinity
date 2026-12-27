@@ -58,8 +58,6 @@ def verify_sources(cache, archive):
         prepare(cache / PIN["source"]["file"], project)
         expected = set(package.namelist()) - {"uses.json", "mod.wasm"}
         actual = {p.relative_to(project).as_posix() for p in project.rglob("*") if p.is_file()}
-        # The packager skips the stock release's four historical changelogs.
-        actual -= {f"README_0.4.{i}.md" for i in range(4)}
         if expected != actual:
             raise ValueError("JEI rebuild source file list changed")
         for name in sorted(expected):

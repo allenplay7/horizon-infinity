@@ -245,7 +245,7 @@ class ATMStructureTests(unittest.TestCase):
         cache.mkdir()
         archive = cache / "jei_horizon-0.5.0.hmod"
         archive.write_bytes(b"stock viewer fixture")
-        paged = cache / "jei_horizon-0.5.0+infinity.3.hmod"
+        paged = cache / "jei_horizon-0.5.0+infinity.5.hmod"
         paged.write_bytes(b"paged viewer fixture")
         digest = lambda data: hashlib.sha256(data).hexdigest()
         hash_value = digest(archive.read_bytes())

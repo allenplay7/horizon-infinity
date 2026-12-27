@@ -175,6 +175,14 @@ def audit_log(path, classify, prefix, expected):
     return counts, joined, issues, notices
 
 
+def single_crafting_load(log):
+    """A fresh or reopened solo smoke stage has one join and no live reloads."""
+    with log.open(encoding="utf-8-sig", errors="replace") as stream:
+        events = [event[1] for line in stream
+                  if (event := re.search(r"JEI crafting (host read starting|read:|ready:|unavailable)", line))]
+    return events == ["host read starting", "read:", "ready:"]
+
+
 def check_crafting(log):
     """A successful client exit can hide an empty or interrupted recipe index."""
     last = None
@@ -265,6 +273,8 @@ def run_stage(game, resources, home, output, stage, classifier, expected):
         crafting = check_crafting(log)
         if not crafting or crafting["recipes"] != 5588 or crafting["slices"] < 22:
             log_failures.append("Expected the complete 5,588-recipe JEI index in batches of at most 256")
+        elif not single_crafting_load(log):
+            log_failures.append("Expected one JEI host read and one completed index for this solo launch")
     saved = level_saved(home / "saves" / WORLD / "level.dat")
     if not saved:
         failures.append("No valid saved level.dat")

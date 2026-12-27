@@ -1,10 +1,12 @@
 # Unreleased
 
+- New full Outlands installs use [JEI .5](docs/outlands-smoke.md#current-full-outlands-viewer). Seven solo launches, six dedicated connections and two reloads each loaded the full list once. The installer leaves existing profiles alone.
+
 - [Compact Blocks 0.1.1](docs/compression.md#tested-versions) passed 51 round trips and a chest restart on a fresh Outlands server. The daily check matches the tested pair and recipe ZIP before reporting this result.
 
 - [Daily update checks](docs/setup.md#daily-update-checks) now cover the listed pack and additional edition locks. Related updates get a combined rebuild in the original 20-package profile. The [latest tested Miner pair](docs/outlands-drops.md#tested-update-to-avoid) failed the guest inventory check and remains excluded.
 - [Compared Refined Storage 2.4.0 with the pack build](docs/outlands-power.md#why-full-outlands-keeps-its-patched-build). Keep the pack build for Miner power and automatic retries. The optional Importer test now checks drops when a full disk blocks the Miner.
-- [Three Expedition goals and a Meteorite Compass](docs/outlands.md#what-worked-in-survival) passed in full Outlands Survival from an empty inventory. `check-expedition.py --checklist` now shows saved progress and the item IDs for open goals.
+- [Four Expedition goals and all four AE2 presses](docs/outlands.md#what-worked-in-survival) passed in full Outlands Survival from an empty inventory. `check-expedition.py --checklist` now shows saved progress and the item IDs for open goals.
 - [Trace the 15 Expedition milestones](docs/outlands.md#survival-route-to-the-infinity-core) through the staged full Outlands recipes, loot and AE2 operations. The save checker now verifies each completed milestone’s actual criterion.
 - Full Outlands checks with `--defaults` reject the [older Importer build](docs/outlands-power.md#importer-checks) that can lose items on a full disk.
 - [RC2 Survival and multiplayer](registry/README.md#what-passed) passed an empty-inventory compression round trip and a two-guest item transfer across a server restart on the published pack.

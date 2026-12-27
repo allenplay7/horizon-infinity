@@ -72,6 +72,8 @@ class OutlandsSmokeTests(unittest.TestCase):
         }), encoding="utf-8")
         stdout.write(self.logs or (b"Horizon: wasm mods loaded (31): modules\n"
                                   + MAP_LOAD + MAP_JOIN + MAP_READY + MAP_SAVE))
+        stdout.write(b"JEI crafting host read starting\n"
+                     b"JEI crafting read: 5588 recipes, 8695998 bytes, host 44 ms, snapshot 3 ms\n")
         stdout.write(self.ready)
         if self.trap and stage == "fresh.json":
             stdout.write(b"wasm mod libjei_horizon.so stopped its group: Hook, epoch deadline: budget\n")
@@ -92,6 +94,15 @@ class OutlandsSmokeTests(unittest.TestCase):
             self.assertTrue(run["saved"])
             self.assertEqual(run["map_scan"], {"entries": 71, "pages": 21, "peak_ms": 3, "loose_files": 2})
             self.assertEqual(run["map_journal_left"], 0)
+
+    def test_solo_stage_detects_a_duplicate_read_even_when_the_index_finishes(self):
+        self.ready = (b"JEI crafting host read starting\n"
+                      b"JEI crafting read: 5588 recipes, 8695998 bytes, host 38 ms, snapshot 2 ms\n"
+                      + self.ready)
+        self.assertEqual(TOOL["smoke"](self.game, self.output, self.root), 1)
+        for row in json.loads((self.output / "results.json").read_bytes())["runs"]:
+            self.assertEqual(row["crafting"]["recipes"], 5588)
+            self.assertIn("one JEI host read", row["failures"][0])
 
     def test_unfinished_reload_after_success_fails(self):
         self.ready += b"JEI crafting read: 5588 recipes, 8694504 bytes, host 55 ms, snapshot 3 ms\n"

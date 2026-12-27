@@ -2,7 +2,21 @@
 
 [Install](setup.md) · [Choose a viewer](outlands-viewer.md) · [Per-mod gameplay checks](outlands-checks.md) · [Results](../tests/jei-batches.json)
 
-## Full installer with the tooltip fix
+## Current full Outlands viewer
+
+[JEI .5 results](../tests/jei-logout.json) cover seven Windows launches on seed 1 and a dedicated test on loopback. The trial used 70 client archives, 55 server archives and ten world ZIPs. The viewer was the only mod changed. The server reopened the same disposable world tested with [.4](../tests/jei-settle.json).
+
+| Event | Completed indexes | Host reads |
+| --- | ---: | ---: |
+| New solo world and six reopens | 7 | 7 |
+| Dedicated join and five rejoins | 6 | 6 |
+| Server reload while connected | 2 | 2 |
+
+Each index contained 5,588 recipes. The 8,695,998-byte reply took 36–50 ms of host time. The guest requested a recipe while JEI decoded the list, then requested uses during a reload. Both opened when ready. The crafting grid accepted nine cobblestone and produced one compressed block. Unpacking after reload restored all nine. Both sides retained the stack across five rejoins. Closing another filled grid returned the inputs.
+
+The smoke command now requires exactly one host read on each ordinary solo start without a reload. Late leave and busy callback warnings still occurred in this trial. Timings on one machine cannot establish safety under the 100 ms limit on other computers. [Viewer choices and recovery](outlands-viewer.md)
+
+## Earlier installer with the tooltip fix
 
 **[All four Windows launches passed](../tests/waila-replies.json).** Both setups loaded 117 chunks on first launch and reopen. Both reopened maps scanned six pages in batches of at most 1 ms. All four saves ended with no pending map regions.
 
@@ -35,7 +49,7 @@ The earlier [storage integration retest](../tests/miner-power.json) repeats thes
 
 Both default solo runs logged a dropped leave notification after Chunk Map finished saving with zero regions pending. The world reopened successfully. The same warning appeared before the storage change. The smoke check reports it as `late-leave-on-shutdown` only after that save message. An earlier occurrence fails the check. The dedicated storage test showed no dropped leave.
 
-**The default viewer passed both launches.** Full Outlands now applies a [recipe loading fix](../integrations/jei/README.md) to JEI on the client and server. The original registry viewer stopped during a previous reopen even though the game reported success.
+**The default viewer passed both launches.** That version applied a [recipe loading fix](../integrations/jei/README.md) to JEI on the client and server. The original registry viewer stopped during a previous reopen even though the game reported success.
 
 | Recipe viewer | First launch | Same world after restart |
 | --- | --- | --- |

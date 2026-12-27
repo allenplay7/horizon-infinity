@@ -14,6 +14,7 @@ STOCK = HERE.parents[1] / ".cache" / STOCK_NAME
 VERSION = 'version = "0.5.0"'
 PATCHED_VERSION = 'version = "0.5.0+infinity.3"'
 EXPERIMENTAL_VERSION = 'version = "0.5.0+infinity.4"'
+CURRENT_VERSION = 'version = "0.5.0+infinity.5"'
 SOURCE_FILES = {"Cargo.lock", "Cargo.toml", "horizon-mod.toml", "LICENSE", "README.md", "icon.png"}
 
 
@@ -190,7 +191,27 @@ def experimental_source(entries):
     entries["src/recipe_settle.rs"] = (HERE / "recipe_settle.rs").read_bytes()
 
 
-def prepare(stock, destination, *, experimental=False):
+def logout_source(entries):
+    for filename in ("Cargo.toml", "Cargo.lock", "horizon-mod.toml"):
+        patch(entries, filename, (EXPERIMENTAL_VERSION, CURRENT_VERSION))
+    patch(
+        entries, "src/lib.rs",
+        ("""        // Each world or server is asked again: permission is per server.
+        with_state(|s| {
+            s.cheat = Cheat::Off;""",
+         """        // Discard queued work owned by the connection that is closing.
+        if let Ok(mut replies) = INBOX.lock() {
+            replies.clear();
+        }
+        with_state(|s| {
+            s.outbox.clear();
+            s.cheat = Cheat::Off;"""),
+    )
+
+
+def prepare(stock, destination, *, revision=5):
+    if revision not in (3, 4, 5):
+        raise ValueError(f'Unsupported JEI revision {revision}')
     entries = source_entries(stock)
     patch(
         entries, "Cargo.toml",
@@ -240,8 +261,10 @@ def prepare(stock, destination, *, experimental=False):
         let l = clk.host.recipes_of_type(RECIPE_STAGES[stage]);"""),
     )
     entries["src/pages.rs"] = (HERE / "pages.rs").read_bytes()
-    if experimental:
+    if revision >= 4:
         experimental_source(entries)
+    if revision == 5:
+        logout_source(entries)
     destination.mkdir()
     for name, content in entries.items():
         path = destination.joinpath(*PurePosixPath(name).parts)
@@ -254,14 +277,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path, help="A new directory under an existing parent")
     parser.add_argument("--stock", type=Path, default=STOCK, help="Local copy of the exact stock archive")
-    parser.add_argument("--experimental", action="store_true",
-                        help="Prepare the opt-in 0.5.0+infinity.4 candidate")
+    editions = parser.add_mutually_exclusive_group()
+    editions.add_argument("--revision", type=int, choices=(3, 4, 5), default=5,
+                          help="Prepare a specific patch revision (default 5)")
+    editions.add_argument("--experimental", dest="revision", action="store_const", const=4,
+                          help="Alias for --revision 4")
     options = parser.parse_args()
     try:
-        prepare(options.stock, options.destination, experimental=options.experimental)
+        prepare(options.stock, options.destination, revision=options.revision)
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
-    print(f"Prepared JEI 0.5.0+infinity.{4 if options.experimental else 3} source.")
+    print(f"Prepared JEI 0.5.0+infinity.{options.revision} source.")
 
 
 if __name__ == "__main__":

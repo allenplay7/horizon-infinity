@@ -193,7 +193,7 @@ class BatchPatchTests(unittest.TestCase):
             verify(self.cache, self.stock_pin)
 
 
-class ExperimentalSourceTests(unittest.TestCase):
+class ViewerSourceTests(unittest.TestCase):
     def setUp(self):
         self.stock = PREPARE["STOCK"]
         if not self.stock.is_file():
@@ -201,31 +201,37 @@ class ExperimentalSourceTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         folder = Path(temporary.name)
-        self.default = folder / "default"
+        self.legacy = folder / "legacy"
         self.candidate = folder / "candidate"
-        PREPARE["prepare"](self.stock, self.default)
-        PREPARE["prepare"](self.stock, self.candidate, experimental=True)
+        PREPARE["prepare"](self.stock, self.legacy, revision=3)
+        PREPARE["prepare"](self.stock, self.candidate, revision=4)
 
-    def test_default_reconstructs_the_pinned_source_and_candidate_retains_assets(self):
+    def test_release_delta_matches_logout_source_and_preserves_assets(self):
         pin = TOOL["PIN"]
         delta = (ROOT / "integrations/jei/viewer.delta").read_bytes()
         published = DELTA["apply_delta"](self.stock.read_bytes(), delta)
         self.assertEqual(digest(published), pin["sha256"])
-        with ZipFile(io.BytesIO(published)) as package:
-            for name in package.namelist():
-                if name in {"uses.json", "mod.wasm"}:
-                    continue
+        archive = self.legacy.parent / pin["file"]
+        archive.write_bytes(published)
+        TOOL["verify_sources"](self.stock.parent, archive)
+        with ZipFile(io.BytesIO(published)) as package, ZipFile(self.stock) as stock:
+            for name in {n for n in package.namelist() if n.startswith("assets/") or n in {"LICENSE", "icon.png"}}:
                 with self.subTest(member=name):
-                    data = package.read(name)
-                    if name == "horizon-mod.toml":
-                        data = data.partition(b"[wasm]")[0]
-                    self.assertEqual((self.default / name).read_bytes(), data)
-                    if name.startswith("assets/") or name in {"LICENSE", "icon.png"}:
-                        self.assertEqual((self.candidate / name).read_bytes(), data)
-        self.assertFalse((self.default / "src/recipe_settle.rs").exists())
+                    self.assertEqual(stock.read(name), package.read(name))
+        self.assertIn(b'version = "0.5.0+infinity.3"', (self.legacy / "horizon-mod.toml").read_bytes())
+        self.assertFalse((self.legacy / "src/recipe_settle.rs").exists())
         self.assertTrue((self.candidate / "src/recipe_settle.rs").is_file())
         for name in ("Cargo.toml", "Cargo.lock", "horizon-mod.toml"):
             self.assertIn(b'version = "0.5.0+infinity.4"', (self.candidate / name).read_bytes())
+
+    def test_original_paged_pin_keeps_the_exact_reviewed_archive(self):
+        legacy, = TOOL["PIN"]["legacy"]
+        self.assertEqual(legacy, {
+            "version": "0.5.0+infinity.3",
+            "file": "jei_horizon-0.5.0+infinity.3.hmod",
+            "sha256": "8ae4103af44b401310fd0b7c1ba147bc85ad9a78f70ae8d0c77f85ce1ca66862",
+            "size": 4631247,
+        })
 
     def test_crafting_read_is_tick_only_and_lookups_survive_recipe_updates(self):
         lib = (self.candidate / "src/lib.rs").read_text(encoding="utf8")
@@ -246,6 +252,33 @@ class ExperimentalSourceTests(unittest.TestCase):
         self.assertIn("s.recipes = Some(index::build_recipes(&s.registry));", wasm_reload)
         self.assertNotIn("s.recipe_work.clear()", wasm_reload)
         self.assertNotIn("s.pending = None", wasm_reload)
+
+    def test_logout_successor_changes_only_version_and_logout(self):
+        successor = self.candidate.parent / "logout"
+        PREPARE["prepare"](self.stock, successor)
+        originals = {p.relative_to(self.candidate): p.read_bytes()
+                     for p in self.candidate.rglob("*") if p.is_file()}
+        revised = {p.relative_to(successor): p.read_bytes()
+                   for p in successor.rglob("*") if p.is_file()}
+        self.assertEqual(originals.keys(), revised.keys())
+        self.assertEqual({p.as_posix() for p in originals if originals[p] != revised[p]},
+                         {"Cargo.toml", "Cargo.lock", "horizon-mod.toml", "src/lib.rs"})
+        for name in ("Cargo.toml", "Cargo.lock", "horizon-mod.toml"):
+            path = Path(name)
+            self.assertEqual(revised[path], originals[path].replace(
+                b'version = "0.5.0+infinity.4"', b'version = "0.5.0+infinity.5"'))
+        original, updated = (files[Path("src/lib.rs")].decode() for files in (originals, revised))
+        hook = "    fn client_player_logging_out("
+        before, after = (lib.split(hook, 1) for lib in (original, updated))
+        self.assertEqual(before[0], after[0])
+        original_logout, original_rest = before[1].split("    fn item_tooltip(", 1)
+        logout, rest = after[1].split("    fn item_tooltip(", 1)
+        self.assertEqual(original_rest, rest)
+        self.assertNotIn("s.outbox.clear()", original_logout)
+        self.assertNotIn("INBOX.lock()", original_logout)
+        self.assertIn("if let Ok(mut replies) = INBOX.lock() {\n            replies.clear();\n        }", logout)
+        self.assertIn("with_state(|s| {\n            s.outbox.clear();\n            s.cheat = Cheat::Off;", logout)
+        self.assertIn("s.recipe_work.clear();\n                s.pending = None;", logout)
 
 
 if __name__ == "__main__":

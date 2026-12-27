@@ -515,13 +515,15 @@ class InstalledOutlandsTests(unittest.TestCase):
                 fixture_lock["inputs"][vast]["version"] = "wrong"
                 self.assertIn("Compression inputs or overlay differ from the reviewed Outlands layout", check())
 
-    def test_defaults_recognize_either_wasm_edition_and_reject_duplicate_viewers(self):
+    def test_defaults_recognize_current_legacy_and_stock_viewers_and_reject_duplicates(self):
         scope = TOOL["check"].__globals__
         viewer = runpy.run_path(str(TOOL["ROOT"] / "tools/viewer-files.py"))
         stock = {**TOOL["read"]("pack/pack.lock.json")["jei_horizon"],
                  "sha256": hashlib.sha256(b"stock fixture").hexdigest()}
         paged = {**TOOL["read"]("pack/jei-batches.json"),
                  "sha256": hashlib.sha256(b"paged fixture").hexdigest()}
+        legacy, = paged["legacy"]
+        paged["legacy"] = [{**legacy, "sha256": hashlib.sha256(b"legacy fixture").hexdigest()}]
         with tempfile.TemporaryDirectory() as temporary:
             home = Path(temporary)
             mods = home / "horizon-mods"
@@ -529,6 +531,7 @@ class InstalledOutlandsTests(unittest.TestCase):
             (home / "horizon-mods.txt").write_text("mod.jei_horizon:true\n")
             stock_file = mods / stock["url"].rsplit("/", 1)[-1]
             paged_file = mods / paged["file"]
+            legacy_file = mods / legacy["file"]
             with patch.dict(viewer["wasm_pins"].__globals__, {"read": lambda _: paged}), patch.dict(scope, {
                 "expected": lambda _: {"jei_horizon": stock},
                 "runpy": type("Loader", (), {"run_path": staticmethod(lambda _: viewer)}),
@@ -541,8 +544,17 @@ class InstalledOutlandsTests(unittest.TestCase):
                     check()
                 stock_file.unlink()
                 self.assertFalse(any("jei_horizon" in error for error in check()))
+                legacy_file.write_bytes(b"legacy fixture")
+                with self.assertRaisesRegex(ValueError, "Two active JEI archives"):
+                    check()
                 paged_file.write_bytes(b"changed")
+                legacy_file.unlink()
                 self.assertIn(f"Different SHA-256 for {paged_file.name}", check())
+                paged_file.unlink()
+                legacy_file.write_bytes(b"legacy fixture")
+                self.assertFalse(any("jei_horizon" in error for error in check()))
+                legacy_file.write_bytes(b"changed")
+                self.assertIn(f"Different SHA-256 for {legacy_file.name}", check())
 
     def test_accepts_one_exact_storage_edition_and_rejects_unknown_packages(self):
         scope = TOOL["check"].__globals__

@@ -400,12 +400,14 @@ def main():
         print("Client HUD matches fresh defaults.")
     if args.native_jei:
         print("WASM viewer parked. Use outlands-viewer.py --check for the native build receipt.")
-    else:
-        patch = read("pack/jei-batches.json")
-        if (args.profile / "horizon-mods" / patch["file"]).is_file():
-            print(f'JEI {patch["version"]} with recipe batching verified.')
-        else:
+    elif "jei_horizon" in pins:
+        viewer = runpy.run_path(str(ROOT / "tools/viewer-files.py"))
+        editions = viewer["wasm_pins"](pins["jei_horizon"])
+        active = viewer["active_pins"](args.profile / "horizon-mods", editions)
+        if active and active[0] == editions[0]:
             print("Original registry JEI verified. This version can time out on startup.")
+        elif active:
+            print(f'JEI {active[0]["version"]} with recipe batching verified.')
     packs = (args.profile if args.server else args.profile / "saves") / args.world / "datapacks"
     has_compression = (packs / COMPRESSION_FILE).is_file()
     zip_count = 8 + int(has_small_structures(args.profile, args.server, args.world)) + int(has_compression)
