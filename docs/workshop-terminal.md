@@ -1,0 +1,45 @@
+# ME crafting and recipe transfer
+
+[Workshop installation](setup.md#install-workshop-with-outlands) · [Mod checklist](workshop-coverage.md) · [Technical details](../integrations/terminal/README.md)
+
+## Update Workshop
+
+An older build can leave the ME crafting screen blank on first use. The player inventory may still be visible. If that happens, close the game before moving anything. Horizon stopped the AE2 module after a client update exceeded its time limit.
+
+The full Workshop installer now includes both fixes. If you already installed Workshop, **close the game and stop the server**. Back up your saves. In PowerShell, run these commands from the updated project folder.
+
+```powershell
+python tools/repair-workshop.py --trust-native-code
+python tools/install.py --check-workshop
+```
+
+Use this repair even if you already updated DimStorage. It checks the original packages, updates the same launcher profile and local server, and keeps your saves. Native code runs with your Windows account permissions. Update every guest and host together. When Horizon lists the two changed mods, check that they are `ae2_horizon` and `jei_hzn`, then choose **Back Up and Open**. If you skipped earlier repairs, check any additional changes before proceeding. The regular Outlands profile uses a different recipe viewer.
+
+## Send raw iron to a Foundry furnace
+
+1. Open an Iron Furnace. Keep raw iron and a fuel item in your inventory.
+2. Search JEI for **iron ingot**. Select the ingot, then choose the **Iron Furnaces Smelting** tab.
+3. Find the recipe showing raw iron. Click **+** once to move one item, or hold **Shift** and click **+** to fill the input.
+4. Close the recipe panel and add fuel separately. Check the furnace slots. The message *Transfer requested* only confirms that you clicked the button.
+
+The Windows solo test started with five raw iron and one coal. The dust recipe left all five pieces untouched. The raw iron recipe moved one and Shift-click moved the remaining four. One coal smelted the batch into five ingots.
+
+## Automate oak planks and chests
+
+Use one powered ME network. The tested line ran from a Creative Energy Cell through a Drive, Crafting Terminal, 1k Crafting Storage and Pattern Provider to a Molecular Assembler. Put the Pattern Encoding Terminal against another face of the Drive. Install a 1k item cell. Leave the assembler empty.
+
+1. **Try a manual craft.** Put four oak logs in ME storage. In the ME Crafting Terminal, search JEI for oak planks. Click **+** on the recipe with one log, then close the recipe panel. One log moves to the grid. Take the four planks into your inventory. The grid refills from storage. Use the small up arrow beside the grid to put that log back.
+2. **Encode the plank recipe.** Load two blank patterns into the Pattern Encoding Terminal. Use the same **+** button, then click the down arrow below the blank patterns. This makes a pattern without spending a log. Move the pattern into the provider.
+3. **Request eight planks.** Click the craftable plank entry in the ME Crafting Terminal. Enter **8**, choose **Next**, select the CPU and press **Start**. The cell should end up with one log and eight planks. With three logs, a request for 16 planks showed one missing log and left the cell unchanged.
+4. **Add the chest recipe.** Use the other blank pattern to encode a chest made from eight oak planks. Check the wood shown in the pattern, then put it in the same provider. Deposit nine more oak logs so the cell has ten logs and eight planks. Keep the four manually crafted planks in your inventory.
+5. **Request six chests.** Check the plan for eight stored planks and 40 more to craft. The order uses 208 bytes on the 1,024-byte CPU.
+
+![Six chests planned from ten logs and eight stored planks](images/workshop-terminal-plan.png)
+
+## Restart check
+
+We saved and closed the game during that order. The CPU held eight logs and 16 planks. The cell was empty. On reopening, the same order resumed, the assembler finished and the cell held **exactly six chests**. Both patterns remained in the provider. The four manually crafted planks stayed in the player's inventory.
+
+The Windows solo test used a Survival character with supplied items, equipment and power. We clicked the actual menus on the wired, standard-size terminals. The tests cover one CPU and one assembler. Wireless terminals, other terminal sizes, multiple simultaneous orders, multiplayer transfer and a full Survival build still need testing.
+
+[Recorded inventories](../tests/workshop-terminal.json) · [Save checks](../tests/test_workshop_terminal_save.py) · [Source and build details](../integrations/terminal/README.md)

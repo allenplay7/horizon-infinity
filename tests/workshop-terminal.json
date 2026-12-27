@@ -1,0 +1,611 @@
+{
+  "build": "native-0342a42-ce38971a6cdb",
+  "ae2": "0c6441a748df06f4a231c4ea6ab05af40c54eb95d83489a3c9fc3937b326ce6d",
+  "mode": "Windows solo with supplied materials, power and loaded chunk",
+  "pending": {
+    "84,-103": {
+      "AugmentEfficiency": "",
+      "AugmentMachine": "",
+      "AugmentRecipe": "",
+      "BurnTime": 0,
+      "BurnTotal": 1280,
+      "CookTime": 0,
+      "CookTotal": 160,
+      "Items": [
+        {
+          "Slot": 2,
+          "count": 5,
+          "id": "minecraft:iron_ingot"
+        }
+      ],
+      "LastComparator": 1,
+      "LastSignal": 0,
+      "Recipe": "",
+      "RecipeIdsVersion": 1,
+      "RecipesUsed": {
+        "minecraft:iron_ingot_from_smelting_raw_iron": 5
+      },
+      "Side0": 2,
+      "Side1": 1,
+      "Side2": 4,
+      "Side3": 4,
+      "Side4": 4,
+      "Side5": 4,
+      "Version": 2,
+      "id": "ironfurnaces:iron_furnace",
+      "x": 84,
+      "y": 220,
+      "z": -103
+    },
+    "85,-100": {
+      "id": "ae2:creative_energy_cell",
+      "x": 85,
+      "y": 220,
+      "z": -100
+    },
+    "86,-100": {
+      "Items": [
+        {
+          "Slot": 0,
+          "count": 1,
+          "id": "ae2:item_storage_cell_1k"
+        }
+      ],
+      "id": "ae2:drive",
+      "x": 86,
+      "y": 220,
+      "z": -100
+    },
+    "86,-101": {
+      "ae2_pattern_draft_crafting": {
+        "grid": [
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          },
+          {},
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          }
+        ],
+        "outputs": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "selected": "",
+        "substitutions": 0
+      },
+      "id": "ae2:pattern_encoding_terminal",
+      "x": 86,
+      "y": 220,
+      "z": -101
+    },
+    "87,-100": {
+      "id": "ae2:crafting_terminal",
+      "x": 87,
+      "y": 220,
+      "z": -100
+    },
+    "88,-100": {
+      "ae2_crafting_job": {
+        "inventory": [
+          {
+            "count": 8,
+            "key": "minecraft:oak_log|0|0|"
+          },
+          {
+            "count": 16,
+            "key": "minecraft:oak_planks|0|0|"
+          }
+        ],
+        "output": "minecraft:chest|0|0|",
+        "remaining": 6,
+        "sequence": 62140,
+        "tasks": [
+          {
+            "count": 8,
+            "key": "ae2:crafting_pattern|0|0|0a0a00156d696e6563726166743a637573746f6d5f646174610a000b6165325f7061747465726e090004677269640a00000009030005636f756e7400000001080002696400116d696e6563726166743a6f616b5f6c6f6700000000000000000008000672656369706500146d696e6563726166743a6f616b5f706c616e6b73000009000e6d696e6563726166743a6c6f72650a000000010800097472616e736c617465001e6775692e6165322e686f72697a6f6e2e7061747465726e5f726573756c74090004776974680a0000000203000000000004000800097472616e736c617465001a626c6f636b2e6d696e6563726166742e6f616b5f706c616e6b73000000"
+          },
+          {
+            "count": 6,
+            "key": "ae2:crafting_pattern|0|0|0a0a00156d696e6563726166743a637573746f6d5f646174610a000b6165325f7061747465726e090004677269640a00000009030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b7300030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b7300030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b7300030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b730000030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b7300030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b7300030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b7300030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b7300080006726563697065000f6d696e6563726166743a6368657374000009000e6d696e6563726166743a6c6f72650a000000010800097472616e736c617465001e6775692e6165322e686f72697a6f6e2e7061747465726e5f726573756c74090004776974680a0000000203000000000001000800097472616e736c6174650015626c6f636b2e6d696e6563726166742e6368657374000000"
+          }
+        ],
+        "work": [
+          {
+            "machine": [
+              90,
+              220,
+              -100
+            ],
+            "pattern": "ae2:crafting_pattern|0|0|0a0a00156d696e6563726166743a637573746f6d5f646174610a000b6165325f7061747465726e090004677269640a00000009030005636f756e7400000001080002696400116d696e6563726166743a6f616b5f6c6f6700000000000000000008000672656369706500146d696e6563726166743a6f616b5f706c616e6b73000009000e6d696e6563726166743a6c6f72650a000000010800097472616e736c617465001e6775692e6165322e686f72697a6f6e2e7061747465726e5f726573756c74090004776974680a0000000203000000000004000800097472616e736c617465001a626c6f636b2e6d696e6563726166742e6f616b5f706c616e6b73000000",
+            "until": 62209
+          }
+        ]
+      },
+      "ae2_sequence": 62140,
+      "id": "ae2:1k_crafting_storage",
+      "x": 88,
+      "y": 220,
+      "z": -100
+    },
+    "89,-100": {
+      "Items": [
+        {
+          "Slot": 0,
+          "components": {
+            "minecraft:custom_data": {
+              "ae2_pattern": {
+                "grid": [
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_log"
+                  },
+                  {},
+                  {},
+                  {},
+                  {},
+                  {},
+                  {},
+                  {},
+                  {}
+                ],
+                "recipe": "minecraft:oak_planks"
+              }
+            },
+            "minecraft:lore": [
+              {
+                "translate": "gui.ae2.horizon.pattern_result",
+                "with": [
+                  {
+                    "": 4
+                  },
+                  {
+                    "translate": "block.minecraft.oak_planks"
+                  }
+                ]
+              }
+            ]
+          },
+          "count": 1,
+          "id": "ae2:crafting_pattern"
+        },
+        {
+          "Slot": 1,
+          "components": {
+            "minecraft:custom_data": {
+              "ae2_pattern": {
+                "grid": [
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  },
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  },
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  },
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  },
+                  {},
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  },
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  },
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  },
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  }
+                ],
+                "recipe": "minecraft:chest"
+              }
+            },
+            "minecraft:lore": [
+              {
+                "translate": "gui.ae2.horizon.pattern_result",
+                "with": [
+                  {
+                    "": 1
+                  },
+                  {
+                    "translate": "block.minecraft.chest"
+                  }
+                ]
+              }
+            ]
+          },
+          "count": 1,
+          "id": "ae2:crafting_pattern"
+        }
+      ],
+      "id": "ae2:pattern_provider",
+      "x": 89,
+      "y": 220,
+      "z": -100
+    },
+    "90,-100": {
+      "ae2_crafting_cpu": [
+        88,
+        220,
+        -100
+      ],
+      "ae2_crafting_start": 62189,
+      "ae2_crafting_until": 62209,
+      "id": "ae2:molecular_assembler",
+      "x": 90,
+      "y": 220,
+      "z": -100
+    }
+  },
+  "finished": {
+    "83,-103": {
+      "AugmentEfficiency": "",
+      "AugmentMachine": "",
+      "AugmentRecipe": "",
+      "BurnTime": 0,
+      "BurnTotal": 1280,
+      "CookTime": 0,
+      "CookTotal": 160,
+      "Items": [
+        {
+          "Slot": 2,
+          "count": 5,
+          "id": "minecraft:iron_ingot"
+        }
+      ],
+      "LastComparator": 1,
+      "LastSignal": 0,
+      "Recipe": "",
+      "RecipeIdsVersion": 1,
+      "RecipesUsed": {
+        "minecraft:iron_ingot_from_smelting_raw_iron": 5
+      },
+      "Side0": 2,
+      "Side1": 1,
+      "Side2": 4,
+      "Side3": 4,
+      "Side4": 4,
+      "Side5": 4,
+      "Version": 2,
+      "id": "ironfurnaces:iron_furnace",
+      "x": 83,
+      "y": 220,
+      "z": -103
+    },
+    "84,-103": {
+      "AugmentEfficiency": "",
+      "AugmentMachine": "",
+      "AugmentRecipe": "",
+      "BurnTime": 0,
+      "BurnTotal": 1280,
+      "CookTime": 0,
+      "CookTotal": 160,
+      "Items": [
+        {
+          "Slot": 2,
+          "count": 5,
+          "id": "minecraft:iron_ingot"
+        }
+      ],
+      "LastComparator": 1,
+      "LastSignal": 0,
+      "Recipe": "",
+      "RecipeIdsVersion": 1,
+      "RecipesUsed": {
+        "minecraft:iron_ingot_from_smelting_raw_iron": 5
+      },
+      "Side0": 2,
+      "Side1": 1,
+      "Side2": 4,
+      "Side3": 4,
+      "Side4": 4,
+      "Side5": 4,
+      "Version": 2,
+      "id": "ironfurnaces:iron_furnace",
+      "x": 84,
+      "y": 220,
+      "z": -103
+    },
+    "85,-100": {
+      "id": "ae2:creative_energy_cell",
+      "x": 85,
+      "y": 220,
+      "z": -100
+    },
+    "86,-100": {
+      "Items": [
+        {
+          "Slot": 0,
+          "components": {
+            "minecraft:custom_data": {
+              "ae2:cell": {
+                "a": [
+                  6
+                ],
+                "k": [
+                  "minecraft:chest|0|0|"
+                ]
+              }
+            }
+          },
+          "count": 1,
+          "id": "ae2:item_storage_cell_1k"
+        }
+      ],
+      "id": "ae2:drive",
+      "x": 86,
+      "y": 220,
+      "z": -100
+    },
+    "86,-101": {
+      "ae2_pattern_draft_crafting": {
+        "grid": [
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          },
+          {},
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          },
+          {
+            "count": 1,
+            "id": "minecraft:oak_planks"
+          }
+        ],
+        "outputs": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "selected": "",
+        "substitutions": 0
+      },
+      "id": "ae2:pattern_encoding_terminal",
+      "x": 86,
+      "y": 220,
+      "z": -101
+    },
+    "87,-100": {
+      "id": "ae2:crafting_terminal",
+      "x": 87,
+      "y": 220,
+      "z": -100
+    },
+    "88,-100": {
+      "ae2_sequence": 62140,
+      "id": "ae2:1k_crafting_storage",
+      "x": 88,
+      "y": 220,
+      "z": -100
+    },
+    "89,-100": {
+      "Items": [
+        {
+          "Slot": 0,
+          "components": {
+            "minecraft:custom_data": {
+              "ae2_pattern": {
+                "grid": [
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_log"
+                  },
+                  {},
+                  {},
+                  {},
+                  {},
+                  {},
+                  {},
+                  {},
+                  {}
+                ],
+                "recipe": "minecraft:oak_planks"
+              }
+            },
+            "minecraft:lore": [
+              {
+                "translate": "gui.ae2.horizon.pattern_result",
+                "with": [
+                  {
+                    "": 4
+                  },
+                  {
+                    "translate": "block.minecraft.oak_planks"
+                  }
+                ]
+              }
+            ]
+          },
+          "count": 1,
+          "id": "ae2:crafting_pattern"
+        },
+        {
+          "Slot": 1,
+          "components": {
+            "minecraft:custom_data": {
+              "ae2_pattern": {
+                "grid": [
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  },
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  },
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  },
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  },
+                  {},
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  },
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  },
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  },
+                  {
+                    "count": 1,
+                    "id": "minecraft:oak_planks"
+                  }
+                ],
+                "recipe": "minecraft:chest"
+              }
+            },
+            "minecraft:lore": [
+              {
+                "translate": "gui.ae2.horizon.pattern_result",
+                "with": [
+                  {
+                    "": 1
+                  },
+                  {
+                    "translate": "block.minecraft.chest"
+                  }
+                ]
+              }
+            ]
+          },
+          "count": 1,
+          "id": "ae2:crafting_pattern"
+        }
+      ],
+      "id": "ae2:pattern_provider",
+      "x": 89,
+      "y": 220,
+      "z": -100
+    },
+    "90,-100": {
+      "ae2_crafting_cpu": [
+        88,
+        220,
+        -100
+      ],
+      "ae2_crafting_start": 62501,
+      "ae2_crafting_until": 62521,
+      "id": "ae2:molecular_assembler",
+      "x": 90,
+      "y": 220,
+      "z": -100
+    }
+  }
+}

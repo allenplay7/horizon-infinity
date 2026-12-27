@@ -1,0 +1,809 @@
+--- a/horizon-mod.toml
++++ b/horizon-mod.toml
+@@ -1,7 +1,7 @@
+ id = "ae2_horizon"
+ namespaces = ["ae2"]
+ name = "Applied Energistics 2 (Horizon preview)"
+-version = "0.8.7-preview.12.1"
++version = "0.8.7-preview.12.1+infinity.1"
+ description = "ME storage, automation, wireless terminals, portable cells, P2P tunnels and quantum network bridges."
+ authors = ["TeamAppliedEnergistics", "Joeypc6"]
+ api = "0.2"
+@@ -11,5 +11,5 @@
+ credits = "Unofficial Horizon port based on Applied Energistics 2 by TeamAppliedEnergistics and AlgorithmX2 et al. and the Rust port by Joeypc6. Textures and models by Ridanisaurus Rid and AlgorithmX2 et al., including the Inscriber model by Sea_Kerman. See NOTICE."
+ 
+ [wasm]
+-sha512 = "40344983424d1d4a37a209bd3c49beb9b43618929e777a51c514a0bed5a11c0a25cd87c7eb05e9d18760ee48fee3517a8bfbd6fc7969383db7c2ee06f8201b51"
++sha512 = "ac6caa4fd82a739f77f4439edc86b20111b4679259b289da4dcde658add2edf28544bc0dd6a26f5467b1a049a61607c4e5127ef446ad2d2b3951cc6cb758a71a"
+ toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -4,7 +4,7 @@
+ 
+ [[package]]
+ name = "ae2-horizon-drive"
+-version = "0.8.7-preview.12.1"
++version = "0.8.7-preview.12.1+infinity.1"
+ dependencies = [
+  "horizon-mod-api",
+ ]
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "ae2-horizon-drive"
+-version = "0.8.7-preview.12.1"
++version = "0.8.7-preview.12.1+infinity.1"
+ edition = "2024"
+ license = "LGPL-3.0-or-later"
+ publish = false
+--- a/NOTICE
++++ b/NOTICE
+@@ -30,3 +30,6 @@
+ 
+ The dust models use built-in item sprites by resource ID at runtime.
+ The replacement sky_dust_specks overlay is original to this port (CC BY-NC-SA 3.0).
++
++Horizon Infinity 2026 modification to AE2 Horizon 0.8.7-preview.12.1 by Joeypc6.
++Batch terminal item-name indexing on client ticks. Code remains LGPL-3.0-or-later.
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,6 +1,7 @@
+ #![allow(dead_code)]
+ 
+ pub mod api;
++mod transfer_index;
+ mod capabilities;
+ mod devices;
+ mod wireless;
+@@ -434,6 +435,8 @@
+ 
+     fn level_tick_post(&self, host: HostSide<'_>, event: &mut LevelTickPostEvent) {
+         if let HostSide::Server(host) = host {
++            #[cfg(target_arch = "wasm32")]
++            transfer_index::advance();
+             self.glass.tick(host, event.level);
+             self.compass.update_index(host, event.level);
+             self.power.tick(host, event.level);
+@@ -474,11 +477,15 @@
+     }
+ 
+     fn server_started(&self,host:&mut dyn ServerHost,_:&mut ServerStartedEvent){
++        #[cfg(target_arch = "wasm32")]
++        transfer_index::invalidate();
+         grid::load_channels(host);
+         ammo::load_weights(host);
+     }
+ 
+     fn datapack_sync(&self,h:&mut dyn ServerHost,e:&mut DatapackSyncEvent<'_>){
++        #[cfg(target_arch = "wasm32")]
++        transfer_index::invalidate();
+         ammo::load_weights(h);
+         for id in ["ae2:matter_cannon","ae2:transform"]{
+             if !e.recipe_types.iter().any(|t|t==id){e.recipe_types.push(id.into());}
+@@ -486,6 +493,8 @@
+     }
+ 
+     fn server_stopping(&self, _: &mut dyn ServerHost, _: &mut ServerStoppingEvent) {
++        #[cfg(target_arch = "wasm32")]
++        transfer_index::reset();
+         self.compass.reset();
+         autocrafting::reset_cpu_server();
+         self.power.reset();
+--- a/src/pattern_terminal.rs
++++ b/src/pattern_terminal.rs
+@@ -729,8 +729,8 @@
+     modes.rotate_left(session.mode as usize);
+     for mode in modes {
+         let Some(kind) = mode.recipe_type() else { continue; };
+-        let recipes = host.recipes_of_type(kind);
+-        let Some(recipe) = recipes.iter().find(|recipe| recipe.id == id) else { continue; };
++        let Some(found) = crate::transfer_index::find(host, kind, id) else { continue; };
++        let recipe = &found;
+         let inputs: Vec<(usize, &Ingredient)> = match recipe.rule.as_ref() {
+             Some(RecipeRule::SmithingTransform { template, base, addition, .. }) => {
+                 [(3, template.as_ref()), (4, Some(base)), (5, addition.as_ref())].into_iter().filter_map(|(slot, item)| Some((slot, item?))).collect()
+--- a/src/terminal_transfer.rs
++++ b/src/terminal_transfer.rs
+@@ -1,246 +1,245 @@
+-use crate::core::{Actionable, AeKey};
+-use crate::crafting_terminal::{self, BLOCK};
+-
+-use crate::storage::{Storage, key_for_stack, stack_for_key};
+-use crate::terminal::{in_reach, mark_changed, stack_limit};
+-use mod_api::*;
+-use std::collections::HashMap;
+-
+-struct Candidate {
+-    key: AeKey,
+-    stack: ItemStack,
+-    count: u32,
+-    limit: u32,
+-}
+-
+-pub(crate) fn fill(host: &mut dyn ServerHost, event: &MenuTransferEvent<'_>,remote:Option<[i32;3]>) -> RecipeTransferResult {
+-    fill_recipe(host, event,remote).map_or_else(|e| e, |()| RecipeTransferResult::Moves)
+-}
+-
+-fn fill_recipe(host: &mut dyn ServerHost, event: &MenuTransferEvent<'_>,remote:Option<[i32;3]>) -> Result<(), RecipeTransferResult> {
+-    use RecipeTransferResult::{Missing, NoRoom, NotIntoMenu};
+-    let level = host.player(event.player).and_then(|player| player.level(host)).ok_or(NotIntoMenu)?;
+-    let pos = remote.or_else(||event.pos.filter(|&pos| in_reach(host, event.player, level, pos, BLOCK))).ok_or(NotIntoMenu)?;
+-    let entity = host.block_entity(level, pos).ok_or(NotIntoMenu)?;
+-    let network = crate::cables::access(host, level, pos,BLOCK).ok_or(NotIntoMenu)?;
+-    let recipes = host.recipes_of_type("minecraft:crafting");
+-    let recipe = recipes.iter().find(|recipe| recipe.id == event.recipe).ok_or(NotIntoMenu)?;
+-    let slots = recipe_slots(recipe).ok_or(NotIntoMenu)?;
+-
+-    let base=crafting_terminal::offset(host,level,pos);let grid = crafting_terminal::grid(host, entity,base,event.player);
+-    // Exclude the handheld terminal from both ingredient selection and
+-    // the destination list for ingredients returned by a recipe transfer.
+-    let held = if remote.is_some() {
+-        Some(host.player(event.player).and_then(|p|p.selected_slot(host)).ok_or(NotIntoMenu)? as i32)
+-    } else { None };
+-    let places: Vec<_> = (0..36).filter(|&slot| Some(slot) != held)
+-        .map(|slot| ItemPlace::PlayerSlot { player: event.player, slot }).collect();
+-    let inventory: Vec<_> = places.iter().map(|place| place.stack(host)).collect();
+-    let mut storage = Storage::from_network(host, level, &network);
+-    let mut keys = HashMap::new();
+-    let mut candidates = Vec::new();
+-    for stack in grid.iter().flatten() {
+-        if let Some(key) = key_for_stack(host, stack) {
+-            count_candidate(host, &mut keys, &mut candidates, key, stack.clone(), stack.count());
+-        }
+-    }
+-    for (key, count) in storage.entries() {
+-        if slots.iter().any(|&(_, ingredient)| recipe.ingredients[ingredient].items.contains(key.id()))
+-            && let Some(stack) = stack_for_key(host, &key, 1)
+-        {
+-            count_candidate(host, &mut keys, &mut candidates, key, stack, count.min(i64::from(u32::MAX)) as u32);
+-        }
+-    }
+-    for stack in inventory.iter().flatten() {
+-        if let Some(key) = key_for_stack(host, stack) {
+-            count_candidate(host, &mut keys, &mut candidates, key, stack.clone(), stack.count());
+-        }
+-    }
+-    let choices: Vec<Vec<usize>> = slots.iter().map(|&(_, ingredient)| {
+-        let ingredient = &recipe.ingredients[ingredient];
+-        candidates.iter().enumerate().filter_map(|(index, candidate)| {
+-            ingredient.test(host, &candidate.stack).then_some(index)
+-        }).collect()
+-    }).collect();
+-    let mut batches = 1;
+-    let mut allocation = assign(&choices, &candidates, batches).ok_or(Missing)?;
+-    if event.max {
+-        let mut high = 99;
+-        while batches < high {
+-            let probe = (batches + high).div_ceil(2);
+-            if let Some(result) = assign(&choices, &candidates, probe) {
+-                batches = probe;
+-                allocation = result;
+-            } else {
+-                high = probe - 1;
+-            }
+-        }
+-    }
+-    let mut next_grid = vec![None; grid.len()];
+-    let mut costs = vec![0_u32; candidates.len()];
+-    for (&(slot, _), index) in slots.iter().zip(allocation) {
+-        let mut stack = candidates[index].stack.clone();
+-        stack.set_count(batches).map_err(|_| NotIntoMenu)?;
+-        next_grid[slot] = Some(stack);
+-        costs[index] += batches;
+-    }
+-    let result = crafting_terminal::recipe(host, level, &next_grid).ok_or(NotIntoMenu)?;
+-    if result.recipe.to_string() != recipe.id { return Err(NotIntoMenu) }
+-
+-    let mut grid_leftovers = grid.clone();
+-    for stack in &mut grid_leftovers {
+-        consume(host, stack, &keys, &mut costs);
+-    }
+-    let mut energy = network.item_limit(host, u32::MAX);
+-    let mut paid = 0;
+-    for (candidate, remaining) in candidates.iter().zip(&mut costs).filter(|(_, remaining)| **remaining > 0) {
+-        let count = storage.extract(&candidate.key, (*remaining).min(energy), Actionable::Modulate);
+-        *remaining -= count;
+-        energy -= count;
+-        paid += count;
+-    }
+-    let mut next_inventory = inventory.clone();
+-    for stack in &mut next_inventory {
+-        consume(host, stack, &keys, &mut costs);
+-    }
+-    if costs.iter().any(|&remaining| remaining > 0) { return Err(Missing) }
+-
+-    for mut stack in grid_leftovers.into_iter().flatten() {
+-        let mut count = stack.count();
+-        if let Some(key) = key_for_stack(host, &stack) {
+-            let stored = storage.insert(host, &key, count.min(energy));
+-            energy -= stored;
+-            paid += stored;
+-            count -= stored;
+-        }
+-        if count > 0 {
+-            stack.set_count(count).map_err(|_| NoRoom)?;
+-            if !put_back(host, &mut next_inventory, stack) { return Err(NoRoom) }
+-        }
+-    }
+-    if event.dry_run { return Ok(()) }
+-    let changed = host.transaction(|host, tx| {
+-        if paid > 0 && !network.pay(host, tx, paid) { return Err(()) }
+-        for ((place, before), after) in places.iter().zip(&inventory).zip(&next_inventory) {
+-            write_inventory_slot(host, tx, place, before.as_ref(), after.as_ref())?;
+-        }
+-        for (slot, (before, after)) in grid.iter().zip(next_grid).enumerate() {
+-            if *before != after && crafting_terminal::write_grid(host,tx,entity,base,event.player,slot,after).is_err() {
+-                return Err(());
+-            }
+-        }
+-        storage.write(host, tx)
+-    });
+-    if changed.is_err() { return Err(NoRoom) }
+-    mark_changed(host, changed);
+-    let _ = entity.set_changed(host);
+-    Ok(())
+-}
+-
+-pub(crate) fn recipe_slots(recipe: &Recipe) -> Option<Vec<(usize, usize)>> {
+-    let count = recipe.ingredients.len();
+-    if !(1..=9).contains(&count) { return None }
+-    if let Some(pattern) = recipe.json.get("pattern").and_then(|pattern| pattern.as_array()) {
+-        if pattern.len() > 3 { return None }
+-        let mut slots = Vec::new();
+-        for (row, line) in pattern.iter().enumerate() {
+-            let line = line.as_str()?;
+-            if line.chars().count() > 3 { return None }
+-            for (column, symbol) in line.chars().enumerate() {
+-                if symbol != ' ' { slots.push((row * 3 + column, slots.len())); }
+-            }
+-        }
+-        return (slots.len() == count).then_some(slots);
+-    }
+-    Some((0..count).map(|slot| (slot, slot)).collect())
+-}
+-
+-fn count_candidate(host: &dyn Host, keys: &mut HashMap<AeKey, usize>, candidates: &mut Vec<Candidate>,
+-    key: AeKey, stack: ItemStack, count: u32,
+-) {
+-    let index = *keys.entry(key.clone()).or_insert(candidates.len());
+-    if let Some(candidate) = candidates.get_mut(index) {
+-        candidate.count = candidate.count.saturating_add(count);
+-    } else {
+-        let limit = stack_limit(host, &stack);
+-        candidates.push(Candidate { key, stack, count, limit });
+-    }
+-}
+-
+-// Assign limited stacks to matching ingredient slots. Reassign an occupied candidate when
+-// a flexible tag used the only item that a more specific ingredient can accept.
+-fn assign(choices: &[Vec<usize>], candidates: &[Candidate], batches: u32) -> Option<Vec<usize>> {
+-    let limits: Vec<_> = candidates.iter().map(|candidate| {
+-        if batches > candidate.limit { 0 } else { (candidate.count / batches) as usize }
+-    }).collect();
+-    let mut owners = vec![Vec::new(); candidates.len()];
+-    for slot in 0..choices.len() {
+-        let mut seen = vec![false; candidates.len()];
+-        if !place_ingredient(slot, choices, &limits, &mut owners, &mut seen) { return None }
+-    }
+-    let mut assignment = vec![0; choices.len()];
+-    for (index, slots) in owners.iter().enumerate() {
+-        for &slot in slots { assignment[slot] = index; }
+-    }
+-    Some(assignment)
+-}
+-
+-fn place_ingredient(slot: usize, choices: &[Vec<usize>], limits: &[usize], owners: &mut [Vec<usize>], seen: &mut [bool]) -> bool {
+-    for &index in &choices[slot] {
+-        if limits[index] == 0 || std::mem::replace(&mut seen[index], true) { continue }
+-        if owners[index].len() < limits[index] {
+-            owners[index].push(slot);
+-            return true;
+-        }
+-        for occupant in 0..owners[index].len() {
+-            if place_ingredient(owners[index][occupant], choices, limits, owners, seen) {
+-                owners[index][occupant] = slot;
+-                return true;
+-            }
+-        }
+-    }
+-    false
+-}
+-
+-fn consume(host: &dyn Host, slot: &mut Option<ItemStack>, keys: &HashMap<AeKey, usize>, costs: &mut [u32]) {
+-    let Some(stack) = slot.as_ref() else { return };
+-    let Some(index) = key_for_stack(host, stack).and_then(|key| keys.get(&key)) else { return };
+-    let used = costs[*index].min(stack.count());
+-    costs[*index] -= used;
+-    *slot = slot.take().and_then(|stack| stack.shrink(used));
+-}
+-
+-fn put_back(host: &dyn Host, inventory: &mut [Option<ItemStack>], stack: ItemStack) -> bool {
+-    let limit = stack_limit(host, &stack);
+-    let resource = ItemResource::of(&stack);
+-    let mut count = stack.count();
+-    for existing in inventory.iter_mut().flatten().filter(|existing| resource.matches(existing)) {
+-        let amount = count.min(limit.saturating_sub(existing.count()));
+-        if existing.grow(amount).is_err() { return false }
+-        count -= amount;
+-    }
+-    for slot in inventory.iter_mut().filter(|slot| slot.is_none()) {
+-        if count == 0 { break }
+-        let mut part = stack.clone();
+-        let amount = count.min(limit);
+-        if part.set_count(amount).is_err() { return false }
+-        *slot = Some(part);
+-        count -= amount;
+-    }
+-    count == 0
+-}
+-
+-pub(crate) fn write_inventory_slot(host: &mut dyn ServerHost, tx: &Transaction, place: &ItemPlace,
+-    before: Option<&ItemStack>, after: Option<&ItemStack>,
+-) -> Result<(), ()> {
+-    let matches = before.zip(after).is_some_and(|(a, b)| ItemResource::of(a).matches(b));
+-    if let Some(stack) = before {
+-        let count = if matches { stack.count().saturating_sub(after.map_or(0, ItemStack::count)) } else { stack.count() };
+-        if count > 0 && place.extract(host, tx, &ItemResource::of(stack), count) != count { return Err(()) }
+-    }
+-    if let Some(stack) = after {
+-        let count = if matches { stack.count().saturating_sub(before.map_or(0, ItemStack::count)) } else { stack.count() };
+-        if count > 0 && place.insert(host, tx, &ItemResource::of(stack), count) != count { return Err(()) }
+-    }
+-    Ok(())
+-}
++use crate::core::{Actionable, AeKey};
++use crate::crafting_terminal::{self, BLOCK};
++
++use crate::storage::{Storage, key_for_stack, stack_for_key};
++use crate::terminal::{in_reach, mark_changed, stack_limit};
++use mod_api::*;
++use std::collections::HashMap;
++
++struct Candidate {
++    key: AeKey,
++    stack: ItemStack,
++    count: u32,
++    limit: u32,
++}
++
++pub(crate) fn fill(host: &mut dyn ServerHost, event: &MenuTransferEvent<'_>,remote:Option<[i32;3]>) -> RecipeTransferResult {
++    fill_recipe(host, event,remote).map_or_else(|e| e, |()| RecipeTransferResult::Moves)
++}
++
++fn fill_recipe(host: &mut dyn ServerHost, event: &MenuTransferEvent<'_>,remote:Option<[i32;3]>) -> Result<(), RecipeTransferResult> {
++    use RecipeTransferResult::{Missing, NoRoom, NotIntoMenu};
++    let level = host.player(event.player).and_then(|player| player.level(host)).ok_or(NotIntoMenu)?;
++    let pos = remote.or_else(||event.pos.filter(|&pos| in_reach(host, event.player, level, pos, BLOCK))).ok_or(NotIntoMenu)?;
++    let entity = host.block_entity(level, pos).ok_or(NotIntoMenu)?;
++    let network = crate::cables::access(host, level, pos,BLOCK).ok_or(NotIntoMenu)?;
++    let recipe = &crate::transfer_index::find(host, "minecraft:crafting", event.recipe).ok_or(NotIntoMenu)?;
++    let slots = recipe_slots(recipe).ok_or(NotIntoMenu)?;
++
++    let base=crafting_terminal::offset(host,level,pos);let grid = crafting_terminal::grid(host, entity,base,event.player);
++    // Exclude the handheld terminal from both ingredient selection and
++    // the destination list for ingredients returned by a recipe transfer.
++    let held = if remote.is_some() {
++        Some(host.player(event.player).and_then(|p|p.selected_slot(host)).ok_or(NotIntoMenu)? as i32)
++    } else { None };
++    let places: Vec<_> = (0..36).filter(|&slot| Some(slot) != held)
++        .map(|slot| ItemPlace::PlayerSlot { player: event.player, slot }).collect();
++    let inventory: Vec<_> = places.iter().map(|place| place.stack(host)).collect();
++    let mut storage = Storage::from_network(host, level, &network);
++    let mut keys = HashMap::new();
++    let mut candidates = Vec::new();
++    for stack in grid.iter().flatten() {
++        if let Some(key) = key_for_stack(host, stack) {
++            count_candidate(host, &mut keys, &mut candidates, key, stack.clone(), stack.count());
++        }
++    }
++    for (key, count) in storage.entries() {
++        if slots.iter().any(|&(_, ingredient)| recipe.ingredients[ingredient].items.contains(key.id()))
++            && let Some(stack) = stack_for_key(host, &key, 1)
++        {
++            count_candidate(host, &mut keys, &mut candidates, key, stack, count.min(i64::from(u32::MAX)) as u32);
++        }
++    }
++    for stack in inventory.iter().flatten() {
++        if let Some(key) = key_for_stack(host, stack) {
++            count_candidate(host, &mut keys, &mut candidates, key, stack.clone(), stack.count());
++        }
++    }
++    let choices: Vec<Vec<usize>> = slots.iter().map(|&(_, ingredient)| {
++        let ingredient = &recipe.ingredients[ingredient];
++        candidates.iter().enumerate().filter_map(|(index, candidate)| {
++            ingredient.test(host, &candidate.stack).then_some(index)
++        }).collect()
++    }).collect();
++    let mut batches = 1;
++    let mut allocation = assign(&choices, &candidates, batches).ok_or(Missing)?;
++    if event.max {
++        let mut high = 99;
++        while batches < high {
++            let probe = (batches + high).div_ceil(2);
++            if let Some(result) = assign(&choices, &candidates, probe) {
++                batches = probe;
++                allocation = result;
++            } else {
++                high = probe - 1;
++            }
++        }
++    }
++    let mut next_grid = vec![None; grid.len()];
++    let mut costs = vec![0_u32; candidates.len()];
++    for (&(slot, _), index) in slots.iter().zip(allocation) {
++        let mut stack = candidates[index].stack.clone();
++        stack.set_count(batches).map_err(|_| NotIntoMenu)?;
++        next_grid[slot] = Some(stack);
++        costs[index] += batches;
++    }
++    let result = crafting_terminal::recipe(host, level, &next_grid).ok_or(NotIntoMenu)?;
++    if result.recipe.to_string() != recipe.id { return Err(NotIntoMenu) }
++
++    let mut grid_leftovers = grid.clone();
++    for stack in &mut grid_leftovers {
++        consume(host, stack, &keys, &mut costs);
++    }
++    let mut energy = network.item_limit(host, u32::MAX);
++    let mut paid = 0;
++    for (candidate, remaining) in candidates.iter().zip(&mut costs).filter(|(_, remaining)| **remaining > 0) {
++        let count = storage.extract(&candidate.key, (*remaining).min(energy), Actionable::Modulate);
++        *remaining -= count;
++        energy -= count;
++        paid += count;
++    }
++    let mut next_inventory = inventory.clone();
++    for stack in &mut next_inventory {
++        consume(host, stack, &keys, &mut costs);
++    }
++    if costs.iter().any(|&remaining| remaining > 0) { return Err(Missing) }
++
++    for mut stack in grid_leftovers.into_iter().flatten() {
++        let mut count = stack.count();
++        if let Some(key) = key_for_stack(host, &stack) {
++            let stored = storage.insert(host, &key, count.min(energy));
++            energy -= stored;
++            paid += stored;
++            count -= stored;
++        }
++        if count > 0 {
++            stack.set_count(count).map_err(|_| NoRoom)?;
++            if !put_back(host, &mut next_inventory, stack) { return Err(NoRoom) }
++        }
++    }
++    if event.dry_run { return Ok(()) }
++    let changed = host.transaction(|host, tx| {
++        if paid > 0 && !network.pay(host, tx, paid) { return Err(()) }
++        for ((place, before), after) in places.iter().zip(&inventory).zip(&next_inventory) {
++            write_inventory_slot(host, tx, place, before.as_ref(), after.as_ref())?;
++        }
++        for (slot, (before, after)) in grid.iter().zip(next_grid).enumerate() {
++            if *before != after && crafting_terminal::write_grid(host,tx,entity,base,event.player,slot,after).is_err() {
++                return Err(());
++            }
++        }
++        storage.write(host, tx)
++    });
++    if changed.is_err() { return Err(NoRoom) }
++    mark_changed(host, changed);
++    let _ = entity.set_changed(host);
++    Ok(())
++}
++
++pub(crate) fn recipe_slots(recipe: &Recipe) -> Option<Vec<(usize, usize)>> {
++    let count = recipe.ingredients.len();
++    if !(1..=9).contains(&count) { return None }
++    if let Some(pattern) = recipe.json.get("pattern").and_then(|pattern| pattern.as_array()) {
++        if pattern.len() > 3 { return None }
++        let mut slots = Vec::new();
++        for (row, line) in pattern.iter().enumerate() {
++            let line = line.as_str()?;
++            if line.chars().count() > 3 { return None }
++            for (column, symbol) in line.chars().enumerate() {
++                if symbol != ' ' { slots.push((row * 3 + column, slots.len())); }
++            }
++        }
++        return (slots.len() == count).then_some(slots);
++    }
++    Some((0..count).map(|slot| (slot, slot)).collect())
++}
++
++fn count_candidate(host: &dyn Host, keys: &mut HashMap<AeKey, usize>, candidates: &mut Vec<Candidate>,
++    key: AeKey, stack: ItemStack, count: u32,
++) {
++    let index = *keys.entry(key.clone()).or_insert(candidates.len());
++    if let Some(candidate) = candidates.get_mut(index) {
++        candidate.count = candidate.count.saturating_add(count);
++    } else {
++        let limit = stack_limit(host, &stack);
++        candidates.push(Candidate { key, stack, count, limit });
++    }
++}
++
++// Assign limited stacks to matching ingredient slots. Reassign an occupied candidate when
++// a flexible tag used the only item that a more specific ingredient can accept.
++fn assign(choices: &[Vec<usize>], candidates: &[Candidate], batches: u32) -> Option<Vec<usize>> {
++    let limits: Vec<_> = candidates.iter().map(|candidate| {
++        if batches > candidate.limit { 0 } else { (candidate.count / batches) as usize }
++    }).collect();
++    let mut owners = vec![Vec::new(); candidates.len()];
++    for slot in 0..choices.len() {
++        let mut seen = vec![false; candidates.len()];
++        if !place_ingredient(slot, choices, &limits, &mut owners, &mut seen) { return None }
++    }
++    let mut assignment = vec![0; choices.len()];
++    for (index, slots) in owners.iter().enumerate() {
++        for &slot in slots { assignment[slot] = index; }
++    }
++    Some(assignment)
++}
++
++fn place_ingredient(slot: usize, choices: &[Vec<usize>], limits: &[usize], owners: &mut [Vec<usize>], seen: &mut [bool]) -> bool {
++    for &index in &choices[slot] {
++        if limits[index] == 0 || std::mem::replace(&mut seen[index], true) { continue }
++        if owners[index].len() < limits[index] {
++            owners[index].push(slot);
++            return true;
++        }
++        for occupant in 0..owners[index].len() {
++            if place_ingredient(owners[index][occupant], choices, limits, owners, seen) {
++                owners[index][occupant] = slot;
++                return true;
++            }
++        }
++    }
++    false
++}
++
++fn consume(host: &dyn Host, slot: &mut Option<ItemStack>, keys: &HashMap<AeKey, usize>, costs: &mut [u32]) {
++    let Some(stack) = slot.as_ref() else { return };
++    let Some(index) = key_for_stack(host, stack).and_then(|key| keys.get(&key)) else { return };
++    let used = costs[*index].min(stack.count());
++    costs[*index] -= used;
++    *slot = slot.take().and_then(|stack| stack.shrink(used));
++}
++
++fn put_back(host: &dyn Host, inventory: &mut [Option<ItemStack>], stack: ItemStack) -> bool {
++    let limit = stack_limit(host, &stack);
++    let resource = ItemResource::of(&stack);
++    let mut count = stack.count();
++    for existing in inventory.iter_mut().flatten().filter(|existing| resource.matches(existing)) {
++        let amount = count.min(limit.saturating_sub(existing.count()));
++        if existing.grow(amount).is_err() { return false }
++        count -= amount;
++    }
++    for slot in inventory.iter_mut().filter(|slot| slot.is_none()) {
++        if count == 0 { break }
++        let mut part = stack.clone();
++        let amount = count.min(limit);
++        if part.set_count(amount).is_err() { return false }
++        *slot = Some(part);
++        count -= amount;
++    }
++    count == 0
++}
++
++pub(crate) fn write_inventory_slot(host: &mut dyn ServerHost, tx: &Transaction, place: &ItemPlace,
++    before: Option<&ItemStack>, after: Option<&ItemStack>,
++) -> Result<(), ()> {
++    let matches = before.zip(after).is_some_and(|(a, b)| ItemResource::of(a).matches(b));
++    if let Some(stack) = before {
++        let count = if matches { stack.count().saturating_sub(after.map_or(0, ItemStack::count)) } else { stack.count() };
++        if count > 0 && place.extract(host, tx, &ItemResource::of(stack), count) != count { return Err(()) }
++    }
++    if let Some(stack) = after {
++        let count = if matches { stack.count().saturating_sub(before.map_or(0, ItemStack::count)) } else { stack.count() };
++        if count > 0 && place.insert(host, tx, &ItemResource::of(stack), count) != count { return Err(()) }
++    }
++    Ok(())
++}
+--- a/src/terminal_ui.rs
++++ b/src/terminal_ui.rs
+@@ -44,7 +44,7 @@
+     preferences: Preferences,
+     pane: Option<Pane>,
+     view: Option<View>,
+-    catalog: Option<Vec<CatalogEntry>>,
++    catalog: Catalog,
+     craft_open: Option<terminal_view::CraftOpen>,
+ }
+ 
+@@ -493,7 +493,7 @@
+     }
+ 
+     pub(crate) fn reload(&self) {
+-        self.0.lock().unwrap().catalog = None;
++        self.0.lock().unwrap().catalog = Catalog::default();
+     }
+ 
+     pub(crate) fn amount_open(&self) -> bool {
+@@ -503,6 +503,11 @@
+     pub(crate) fn tick(&self, host: &mut dyn ClientHost) {
+         let mut state = self.0.lock().unwrap();
+         let ClientState { pane: Some(pane), view: Some(view), catalog, .. } = &mut *state else { return };
++        // Let the terminal use the server's order and search while names load.
++        // Notify the current pane once, when the complete localized index is ready.
++        if catalog.advance(host) {
++            pane.sequence = pane.sequence.saturating_add(1);
++        }
+         let frozen = host.modifiers().shift() || pane.amount.is_some();
+         if pane.frozen != frozen {
+             pane.frozen = frozen;
+@@ -511,7 +516,7 @@
+         if pane.sequence == pane.sent || host.millis().saturating_sub(pane.edited_at) < SEARCH_DELAY {
+             return;
+         }
+-        let catalog = catalog.get_or_insert_with(|| catalog_entries(host));
++        let catalog = catalog.ready.as_deref().unwrap_or_default();
+         let search = pane.widgets.text_field(pane.search).map_or("", TextField::value).to_owned();
+         let folded = search.trim().to_lowercase();
+         let matching_ids = if folded.is_empty() || folded.starts_with('@') {
+@@ -1064,19 +1069,47 @@
+     }
+ }
+ 
+-fn catalog_entries(host: &dyn ClientHost) -> Vec<CatalogEntry> {
+-    let mut entries: Vec<_> = host.item_keys().into_iter().take(CATALOG_LIMIT.min(3000))
+-        .filter_map(|key| {
+-            let item = key.id(host);
+-            let id = terminal_view::item_registry_id(host, &item)?;
+-            let stack = ItemStack::new(key, 1)?;
+-            let name = terminal_view::display_component(host, &stack)
+-                .and_then(|text| host.text_string(&text).ok())
+-                .unwrap_or_else(|| terminal_view::default_name(&item, |key| host.translate(key)));
+-            Some(CatalogEntry { id, name: name.to_lowercase() })
+-        }).collect();
+-    entries.sort_unstable_by(|a, b| a.name.cmp(&b.name).then(a.id.cmp(&b.id)));
+-    entries
++// Horizon Infinity: keep the 3,000-entry upstream limit, but never translate
++// the entire registry in a single WASM hook. The cache is per client and is
++// discarded with its item keys on resource reload.
++#[derive(Default)]
++struct Catalog {
++    pending: Option<std::vec::IntoIter<ItemKey>>,
++    partial: Vec<CatalogEntry>,
++    ready: Option<Vec<CatalogEntry>>,
++}
++
++impl Catalog {
++    fn advance(&mut self, host: &dyn ClientHost) -> bool {
++        if self.ready.is_some() { return false; }
++        let start = host.millis();
++        let keys = self.pending.get_or_insert_with(|| {
++            host.item_keys().into_iter().take(CATALOG_LIMIT.min(3000)).collect::<Vec<_>>().into_iter()
++        });
++        for _ in 0..48 {
++            let Some(key) = keys.next() else { break };
++            if let Some(entry) = catalog_entry(host, key) {
++                self.partial.push(entry);
++            }
++            if host.millis().saturating_sub(start) >= 4 { break; }
++        }
++        if !keys.as_slice().is_empty() { return false; }
++        self.pending = None;
++        let mut entries = std::mem::take(&mut self.partial);
++        entries.sort_unstable_by(|a, b| a.name.cmp(&b.name).then(a.id.cmp(&b.id)));
++        self.ready = Some(entries);
++        true
++    }
++}
++
++fn catalog_entry(host: &dyn ClientHost, key: ItemKey) -> Option<CatalogEntry> {
++    let item = key.id(host);
++    let id = terminal_view::item_registry_id(host, &item)?;
++    let stack = ItemStack::new(key, 1)?;
++    let name = terminal_view::display_component(host, &stack)
++        .and_then(|text| host.text_string(&text).ok())
++        .unwrap_or_else(|| terminal_view::default_name(&item, |key| host.translate(key)));
++    Some(CatalogEntry { id, name: name.to_lowercase() })
+ }
+ 
+ fn is_portable(screen: &ScreenView<'_>) -> bool { screen.menu.is_some_and(crate::portable::is_menu) }
+--- /dev/null
++++ b/src/transfer_index.rs
+@@ -0,0 +1,105 @@
++// Horizon Infinity: index the server crafting list in bounded batches.
++// Lookups do not hold a lock while the terminal calls back into the game.
++use mod_api::{Host, Recipe};
++
++#[cfg(not(target_arch = "wasm32"))]
++pub(crate) fn find(host: &dyn Host, kind: &str, id: &str) -> Option<Recipe> {
++    host.recipes_of_type(kind).iter().find(|r| r.id == id).cloned()
++}
++
++#[cfg(target_arch = "wasm32")]
++pub(crate) use index::{advance, find, invalidate, reset};
++
++#[cfg(target_arch = "wasm32")]
++mod index {
++    use super::*;
++    use mod_api::wire::{guest, Reader, Wire, Writer, WireError};
++    use std::sync::{Arc, Mutex};
++
++    const CRAFTING: &str = "minecraft:crafting";
++    struct Encoded(Vec<u8>);
++    impl Wire for Encoded {
++        const MIN: usize = 4;
++        const LAYOUT_SEED: u64 = <Arc<[Recipe]> as Wire>::LAYOUT_SEED;
++        fn put(&self, out: &mut Writer) { out.put_bytes(&self.0); }
++        fn take(r: &mut Reader<'_>) -> Result<Self, WireError> {
++            Ok(Self(r.take_bytes(r.rest().len())?.to_vec()))
++        }
++    }
++
++    struct Index {
++        buf: Vec<u8>,
++        offset: usize,
++        count: usize,
++        // Keep only exact boundaries, not thousands of decoded ingredients.
++        entries: std::collections::HashMap<String, (usize, usize)>,
++    }
++
++    impl Index {
++        fn read() -> Result<Self, WireError> {
++            // Horizon 0342a42 SDK, same signature as Host::recipes_of_type.
++            #[link(wasm_import_module = "horizon")]
++            unsafe extern "C" {
++                #[link_name = "Host::recipes_of_type#06a126ed8dfbaa69"]
++                fn read_kind(input: *const u8, len: u32, out: *mut u8, cap: u32) -> u32;
++            }
++            let mut args = guest::begin();
++            args.put(CRAFTING);
++            // SAFETY: host_via owns both buffers and manages oversized replies.
++            // The synchronous SDK call retains neither pointer.
++            let reply = guest::host_via(|p, len, q, cap| unsafe { read_kind(p, len, q, cap) }, args);
++            let Encoded(buf) = reply.take()?;
++            let mut r = Reader::new(&buf);
++            let count = r.take_len(Recipe::MIN)?;
++            let offset = buf.len() - r.rest().len();
++            Ok(Self { buf, offset, count, entries: Default::default() })
++        }
++
++        fn step(&mut self) -> Result<(), WireError> {
++            let mut r = Reader::new(&self.buf[self.offset..]);
++            for _ in 0..self.count.min(96) {
++                let recipe = r.take::<Recipe>()?;
++                let end = self.buf.len() - r.rest().len();
++                self.entries.entry(recipe.id).or_insert((self.offset, end));
++                self.offset = end;
++                self.count -= 1;
++            }
++            if self.count == 0 && !r.rest().is_empty() { return Err(WireError::Trailing); }
++            Ok(())
++        }
++    }
++
++    static STATE: Mutex<(bool, Option<Index>)> = Mutex::new((false, None));
++
++    pub(crate) fn reset() { *STATE.lock().unwrap() = (false, None); }
++    pub(crate) fn invalidate() { STATE.lock().unwrap().0 = true; }
++
++    pub(crate) fn advance() {
++        let mut state = STATE.lock().unwrap();
++        if state.0 {
++            state.0 = false;
++            let Ok(new) = Index::read() else { state.1 = None; return };
++            if state.1.as_ref().is_none_or(|old| old.buf != new.buf) {
++                state.1 = Some(new);
++            }
++            return;
++        }
++        if let Some(index) = state.1.as_mut()
++            && index.count > 0 && index.step().is_err() {
++            state.1 = None;
++        }
++    }
++
++    pub(crate) fn find(host: &dyn Host, kind: &str, id: &str) -> Option<Recipe> {
++        if kind != CRAFTING {
++            return host.recipes_of_type(kind).iter().find(|r| r.id == id).cloned();
++        }
++        let state = STATE.lock().unwrap();
++        if state.0 { return None; }
++        let index = state.1.as_ref()?;
++        let &(start, end) = index.entries.get(id)?;
++        let mut reader = Reader::new(&index.buf[start..end]);
++        let recipe = reader.take::<Recipe>().ok()?;
++        (reader.rest().is_empty() && recipe.id == id).then_some(recipe)
++    }
++}

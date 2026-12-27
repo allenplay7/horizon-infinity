@@ -14,8 +14,15 @@ PIN = json.loads((ROOT / "pack/workshop-dimstorage.json").read_bytes())
 
 
 class DimStorageBuild(unittest.TestCase):
-    def test_engine_selection_only_changes_dimstorage(self):
+    def test_terminal_build_only_changes_the_jei_native_project(self):
+        previous = INSTALL["projects"](legacy="hoppers")
         current = INSTALL["projects"]()
+        pin = json.loads((ROOT / "pack/workshop-terminal.json").read_bytes())["jei"]
+        self.assertEqual(previous["jei_hzn"]["sha256"], pin["original"])
+        self.assertEqual(current, previous | {"jei_hzn": {"sha256": pin["source"], "version": pin["version"]}})
+
+    def test_hopper_build_only_changes_dimstorage(self):
+        current = INSTALL["projects"](legacy="hoppers")
         previous = INSTALL["projects"](legacy=True)
         menus = INSTALL["projects"](legacy="menus")
         self.assertEqual(menus["dimstorage"]["sha256"], PIN["menus"])

@@ -58,11 +58,17 @@ def projects(*, legacy=False):
         raise ValueError("Unexpected base DimStorage source")
     if legacy == "menus":
         sources["dimstorage"] = chest["menus"]
-    elif not legacy:
+    elif legacy in (False, "hoppers"):
         sources["dimstorage"] = chest["source"]
     _, pins = tool("check-trial")["native_pins"](foundry_jei=True)
     if len(sources) != 33 or sources.keys() != pins.keys():
         raise ValueError("Unexpected Workshop project list")
+    if not legacy:
+        viewer = PAIR["read"]("pack/workshop-terminal.json")["jei"]
+        if sources["jei_hzn"] != viewer["original"]:
+            raise ValueError("Unexpected original Workshop viewer")
+        sources["jei_hzn"] = viewer["source"]
+        pins["jei_hzn"] = pins["jei_hzn"] | {"version": viewer["version"]}
     return {k: {"version": pins[k]["version"], "sha256": v} for k, v in sources.items()}
 
 
@@ -122,7 +128,7 @@ def check_home(instance, versions, *, legacy=False):
     except ValueError as error:
         if legacy:
             raise
-        for previous in (True, "menus"):
+        for previous in (True, "menus", "hoppers"):
             try:
                 verify_engine(versions, instance["version"], projects(legacy=previous))
                 break
@@ -130,6 +136,9 @@ def check_home(instance, versions, *, legacy=False):
                 continue
         else:
             raise error from None
+        if previous == "hoppers":
+            raise ValueError("AE2 terminals can stop responding on this Workshop build. "
+                             "Stop both games and run python tools/repair-workshop.py --trust-native-code")
         raise ValueError("This Workshop build can lose or duplicate DimStorage items across dimensions. "
                          "Stop both games and run python tools/repair-workshop.py --trust-native-code") from error
     settings = tomllib.loads((extra / "server/server.toml").read_text("utf-8-sig"))

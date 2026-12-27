@@ -49,7 +49,7 @@ Two guests joined a dedicated server on the same Windows computer. The 32-projec
 
 The [Foundry companion release](https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17) provides the alternative `jei_hzn 0.10.12+foundry.17`. It is an unsigned source release outside the registry. The installer checks the exact publisher URL, archive digest, SDK and notices. It removes the WASM viewer from the new stage before publication.
 
-In the native trial, a guest searched for refined glowstone, opened the pickaxe recipe and followed the ingot ingredient to its crafting recipe. The **+** button transferred osmium and glowstone into the inventory crafting grid. The server confirmed the crafted ingot. The first opening took over six seconds to respond. Foundry and AE2 machine transfers remain unverified.
+In the native trial, a guest searched for refined glowstone, opened the pickaxe recipe and followed the ingot ingredient to its crafting recipe. The **+** button transferred osmium and glowstone into the inventory crafting grid. The server confirmed the crafted ingot. The first opening took over six seconds to respond. The [updated Workshop installation](workshop-terminal.md) later passed transfer checks with a Foundry furnace and both wired ME terminals.
 
 ### Multiplayer gameplay checks
 

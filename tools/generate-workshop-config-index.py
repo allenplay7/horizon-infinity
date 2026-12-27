@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import json
+from copy import deepcopy
 from pathlib import Path
 import runpy
 
@@ -272,6 +273,22 @@ def configuration_index():
                 }
             if mod in NON_READ_FIELDS and trial_record.get("version") == version:
                 record[version]["emitted_without_verified_reader"] = NON_READ_FIELDS[mod]
+        if mod in ("ae2_horizon", "jei_hzn"):
+            # Only the complete Workshop profile uses the reviewed terminal fixes.
+            terminal = load("pack/workshop-terminal.json")
+            key = "ae2" if mod == "ae2_horizon" else "jei"
+            pin = terminal[key]
+            prior, = record
+            variant = deepcopy(record[prior])
+            variant["layers"] = ["workshop-terminal"]
+            variant["local_variant"] = {
+                "generator": "tools/workshop-terminal.py", "replaces_version": prior,
+                "scope": "Full Workshop only", "pin": "pack/workshop-terminal.json",
+                "change": ("Batch localized names on client ticks and index crafting recipes on the server." if key == "ae2"
+                           else "Allow crafting recipe transfer to wired ME terminals."),
+            }
+            variant["migration"] = "Keep existing settings and bookmarks. Repair the client and server together."
+            record[pin["version"]] = variant
         rows[mod] = record
     totals = Counter(record["status"] for versions in rows.values() for record in versions.values())
     return {"schema": 1, "packages": rows,

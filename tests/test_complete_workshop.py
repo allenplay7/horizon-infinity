@@ -135,7 +135,7 @@ class CompleteWorkshopTests(unittest.TestCase):
             "native_check": lambda _: result["native"],
             "enhance": enhance,
             "inventory": lambda *_: {k: result[k] for k in ("client", "server", "resources")},
-            "read": lambda _: result,
+            "read": lambda name: TOOL["read"](name) if name == "pack/workshop-terminal.json" else result,
         }):
             self.assertEqual(TOOL["complete"](self.root, self.root.parent / "cache",
                                               reuse=self.root.parent / "converted"), result)
@@ -209,6 +209,48 @@ class CompleteWorkshopTests(unittest.TestCase):
             changed["native"][key] = "0" * 64
             with self.assertRaisesRegex(ValueError, key):
                 TOOL["verify_lock"](changed)
+
+    def test_terminal_fixes_require_matched_game_and_both_archives(self):
+        read = TOOL["read"]
+        current = read("pack/workshop-outlands.json")
+        layer = read("pack/workshop-layers.json")
+        crystal = read("pack/workshop-crystalite.json")
+        pair = read("pack/workshop-terminal.json")
+        current["native"].update(layer["native"])
+        current["native"]["lootr"] = read("pack/workshop-lootr.json")["source"]
+        current["native"]["dimstorage"] = read("pack/workshop-dimstorage.json")["source"]
+        current["resources"]["infinity-layers.zip"] = crystal["resource_sha256"]
+        for side in TOOL["SIDES"]:
+            current[side]["vaststar"] = layer["vaststar_sha256"]
+        TOOL["verify_lock"](current)
+        latest = deepcopy(current)
+        latest["native"]["jei_hzn"] = pair["jei"]["source"]
+        for side in TOOL["SIDES"]:
+            latest[side]["ae2_horizon"] = pair["ae2"]["sha256"]
+        TOOL["verify_lock"](latest)
+        for side, key in (("client", "ae2_horizon"), ("server", "ae2_horizon"), ("native", "jei_hzn")):
+            mixed = deepcopy(latest)
+            mixed[side][key] = current[side][key]
+            with self.subTest(side=side), self.assertRaises(ValueError):
+                TOOL["verify_lock"](mixed)
+        latest["native"]["dimstorage"] = read("pack/workshop-dimstorage.json")["menus"]
+        with self.assertRaisesRegex(ValueError, "terminal build"):
+            TOOL["verify_lock"](latest)
+
+    def test_patching_terminal_preserves_archive_cache(self):
+        cache = self.root / "cached.hmod"
+        cache.write_bytes(b"original")
+        paths = [self.root / side / "horizon-mods/ae2.hmod" for side in TOOL["SIDES"]]
+        for path in paths:
+            path.hardlink_to(cache)
+        pin = {"ae2": {"file": "ae2.hmod", "original_file": "ae2.hmod",
+                       "original": sha256(cache.read_bytes()).hexdigest()}}
+        with patch.dict(SCOPE, read=lambda _: pin,
+                        tool=lambda _: {"ae2_payload": lambda data, _: data + b" modified"}):
+            TOOL["patch_terminal"](self.root)
+        self.assertEqual(cache.read_bytes(), b"original")
+        self.assertTrue(paths[0].samefile(paths[1]))
+        self.assertEqual(paths[0].read_bytes(), b"original modified")
 
     def test_client_atlases_require_the_entire_reviewed_combination(self):
         stock = TOOL["read"]("pack/workshop-outlands.json")

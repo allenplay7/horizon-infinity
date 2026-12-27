@@ -1,4 +1,4 @@
-"""Repair DimStorage in an existing Horizon Infinity Workshop installation."""
+"""Update DimStorage and the AE2 terminal in an existing Workshop installation."""
 
 import argparse
 import json
@@ -16,6 +16,8 @@ CHECK = WORKSHOP["tool"]("check-trial")
 PAIR = WORKSHOP["PAIR"]
 FIX = WORKSHOP["tool"]("workshop-dimstorage")
 SUPPORT = Path("native-source/dimstorage/src/support.rs")
+JEI = Path("native-source/jei_hzn")
+JEI_FILES = tuple(JEI / name for name in ("src/render.rs", "horizon-mod.toml", "NOTICE"))
 
 
 def verify_sources(source, expected):
@@ -50,11 +52,16 @@ def replace_engine(content, executable):
     return updated
 
 
-def replace_receipt(content, field, old, new):
+def replace_receipt(content, updates):
     data = json.loads(content)
-    if data[field] != old:
-        raise ValueError(f"Unexpected Workshop receipt field {field}")
-    data[field] = new
+    for keys, old, new in updates:
+        section = data
+        for key in keys[:-1]:
+            section = section[key]
+        field = keys[-1]
+        if section[field] != old:
+            raise ValueError(f"Unexpected Workshop receipt field {'.'.join(keys)}")
+        section[field] = new
     return (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
 
 
@@ -88,19 +95,30 @@ def repair(launcher, versions):
             if not any(row["id"] == selected[0] and row["selected"] for row in instances()):
                 raise ValueError("Launcher did not restore the previously selected profile")
 
-    old = WORKSHOP["projects"](legacy=True)
     new = WORKSHOP["projects"]()
-    pin = PAIR["read"]("pack/workshop-dimstorage.json")
-    legacy_dimstorage = old["dimstorage"]
-    if (legacy_dimstorage["sha256"] != pin["original"]
-            or new != old | {"dimstorage": legacy_dimstorage | {"sha256": pin["source"]}}):
+    chest = PAIR["read"]("pack/workshop-dimstorage.json")
+    terminal = PAIR["read"]("pack/workshop-terminal.json")
+    jei, ae2 = terminal["jei"], terminal["ae2"]
+    previous = {revision: WORKSHOP["projects"](legacy=revision) for revision in (True, "menus", "hoppers")}
+    if (new["dimstorage"]["sha256"] != chest["source"]
+            or new["jei_hzn"] != {"sha256": jei["source"], "version": jei["version"]}):
         raise ValueError("Unexpected Workshop repair pins")
-    relative_files = (SUPPORT, Path("combined.json"), Path(PAIR["RECEIPT"]),
-                      Path("server/server.toml"), SUPPORT.with_name("lib.rs"))
-    for name in relative_files:
-        PAIR["ordinary"](root / name)
-    combined = json.loads((root / "combined.json").read_bytes())["native_sources"]
-    old_hashes = {key: value["sha256"] for key, value in old.items()}
+    for revision, digest in ((True, chest["original"]), ("menus", chest["menus"]), ("hoppers", chest["source"])):
+        old = previous[revision]
+        if (old["dimstorage"]["sha256"] != digest
+                or old["jei_hzn"]["sha256"] != jei["original"]
+                or new != old | {"dimstorage": new["dimstorage"], "jei_hzn": new["jei_hzn"]}):
+            raise ValueError("Unexpected Workshop repair pins")
+    archive = ae2["file"]
+    if archive != ae2["original_file"] or Path(archive).name != archive or not archive.endswith(".hmod"):
+        raise ValueError("Expected a same-name AE2 archive replacement")
+    combined_file = root / "combined.json"
+    receipt = root / PAIR["RECEIPT"]
+    config = root / "server/server.toml"
+    mod_paths = tuple(side / "horizon-mods" / archive for side in (home, root / "server"))
+    for path in (combined_file, receipt, config, *mod_paths):
+        PAIR["ordinary"](path)
+    combined = json.loads(combined_file.read_bytes())["native_sources"]
     new_hashes = {key: value["sha256"] for key, value in new.items()}
 
     scratch = root / ".repair-dimstorage"
@@ -111,12 +129,11 @@ def repair(launcher, versions):
         WORKSHOP["check_home"](original, versions)
         verify_sources(root / "native-source", new)
         return original, False
-    revision = True
-    if "menus" in pin and combined == old_hashes | {"dimstorage": pin["menus"]}:
-        revision = "menus"
-        old = old | {"dimstorage": legacy_dimstorage | {"sha256": pin["menus"]}}
-        old_hashes = old_hashes | {"dimstorage": pin["menus"]}
-    if combined != old_hashes:
+    for revision, old in previous.items():
+        old_hashes = {key: value["sha256"] for key, value in old.items()}
+        if combined == old_hashes:
+            break
+    else:
         raise ValueError("Unrecognized Workshop source receipt")
     WORKSHOP["check_home"](original, versions, legacy=revision)
     verify_sources(root / "native-source", old)
@@ -125,20 +142,44 @@ def repair(launcher, versions):
     changed = []
     launcher_changed = False
     try:
-        originals = [(root / name).read_bytes() for name in relative_files]
-        combined_receipt = replace_receipt(originals[1], "native_sources", old_hashes, new_hashes)
-        workshop_receipt = replace_receipt(originals[2], "native", old_hashes, new_hashes)
+        changed_projects = {"jei_hzn"}
+        source_files = JEI_FILES
+        if revision != "hoppers":
+            changed_projects.add("dimstorage")
+            source_files += (SUPPORT, SUPPORT.with_name("lib.rs"))
+        paths = (*(root / name for name in source_files), combined_file, receipt, *mod_paths, config)
+        originals = {}
+        for path in paths:
+            PAIR["ordinary"](path)
+            originals[path] = path.read_bytes()
+        receipt_updates = [(("native",), old_hashes, new_hashes)]
+        receipt_updates.extend(
+            ((side, "ae2_horizon"), ae2["original"], ae2["sha256"]) for side in ("client", "server")
+        )
+        updated = {
+            combined_file: replace_receipt(originals[combined_file], [(("native_sources",), old_hashes, new_hashes)]),
+            receipt: replace_receipt(originals[receipt], receipt_updates),
+        }
+        terminal_tool = WORKSHOP["tool"]("workshop-terminal")
+        if originals[mod_paths[0]] != originals[mod_paths[1]]:
+            raise ValueError("The client and server AE2 archives differ")
+        payload = terminal_tool["ae2_payload"](originals[mod_paths[0]], terminal)
+        updated.update(dict.fromkeys(mod_paths, payload))
         build = WORKSHOP["reuse_engine"](versions, new)
         stage = scratch / "native-source"
-        if build is None:
-            shutil.copytree(root / "native-source", stage, symlinks=True)
-            staged_old, staged_new = old, new
-        else:
-            shutil.copytree(root / "native-source/dimstorage", stage / "dimstorage", symlinks=True)
-            staged_old, staged_new = {"dimstorage": old["dimstorage"]}, {"dimstorage": new["dimstorage"]}
+        project_names = old.keys() if build is None else changed_projects
+        for name in project_names:
+            # Only the projects patched below need private source files.
+            copier = shutil.copy2 if name in changed_projects else os.link
+            shutil.copytree(root / "native-source" / name, stage / name, symlinks=True, copy_function=copier)
+        staged_old = {name: old[name] for name in project_names}
+        staged_new = {name: new[name] for name in project_names}
         verify_sources(stage, staged_old)
-        FIX["install"](stage / "dimstorage", pin)
+        if "dimstorage" in changed_projects:
+            FIX["install"](stage / "dimstorage", chest)
+        terminal_tool["install_jei"](stage / "jei_hzn", terminal)
         verify_sources(stage, staged_new)
+        updated.update({root / name: (scratch / name).read_bytes() for name in source_files})
         if current()["version"] != old_version:
             raise ValueError("Workshop launcher version changed during repair")
         launcher_changed = True
@@ -151,18 +192,12 @@ def repair(launcher, versions):
         if build.name == old_version or current()["version"] != build.name:
             raise ValueError("Launcher did not select the repaired Workshop version")
 
-        updated = (
-            (scratch / SUPPORT).read_bytes(),
-            combined_receipt,
-            workshop_receipt,
-            replace_engine(originals[3], build / "horizon-client.exe"),
-            (scratch / SUPPORT.with_name("lib.rs")).read_bytes(),
-        )
-        for index, (name, before, after) in enumerate(zip(relative_files, originals, updated, strict=True)):
-            path = root / name
+        updated[config] = replace_engine(originals[config], build / "horizon-client.exe")
+        for index, path in enumerate(paths):
+            before, after = originals[path], updated[path]
             PAIR["ordinary"](path)
             if path.read_bytes() != before:
-                raise ValueError(f"Workshop file changed during repair: {name}")
+                raise ValueError(f"Workshop file changed during repair: {path}")
             backup, pending = scratch / f"{index}.original", scratch / f"{index}.updated"
             backup.write_bytes(before)
             pending.write_bytes(after)

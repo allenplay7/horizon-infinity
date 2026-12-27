@@ -348,6 +348,9 @@ def prepare(root, sdk, cache, inputs, *, workshop=False, foundry_jei=False, outl
         chest = read("pack/workshop-dimstorage.json")
         tool("workshop-dimstorage")["install"](source / "dimstorage", chest)
         sources["dimstorage"] = chest["source"]
+        terminal = read("pack/workshop-terminal.json")
+        tool("workshop-terminal")["install_jei"](source / "jei_hzn", terminal)
+        sources["jei_hzn"] = terminal["jei"]["source"]
         additions = add_outlands(homes, source, inputs, cache)
         textures = runpy.run_path(str(ROOT / "integrations/textures/build-elevator-textures.py"))
         elevator = read("pack/workshop.json")["packages"]["elevatorid"]

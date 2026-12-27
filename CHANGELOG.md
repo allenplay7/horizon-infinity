@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Repair ME crafting and JEI transfer](docs/workshop-terminal.md). Fixed two AE2 timeouts in Workshop. A six-chest order resumed after a restart. Run the repair even if you already have the DimStorage update.
+
 - [Checked 11 kitchen recipes](docs/workshop-kitchen.md) across five food mods in the combined Workshop pack. Cooking resumed after a restart and unserved portions waited for bowls and bottles.
 
 - [Tested paired XNet lines across dimensions](docs/workshop-xnet.md). Four channels delivered 200 ingots through controllers and hoppers. In a separate full-barrel test all 94 waiting ingots arrived after we freed space. No new build is needed if you have the hopper repair.

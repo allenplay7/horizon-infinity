@@ -13,7 +13,7 @@ python tools/repair-workshop.py --trust-native-code
 python tools/install.py --check-workshop
 ```
 
-Run the repair again if you installed the earlier player-click fix. That version still allowed two hoppers in different dimensions to take the same last item.
+The same command includes the [ME terminal update](workshop-terminal.md). Run the repair again if you installed the earlier player-click fix. That version still allowed two hoppers in different dimensions to take the same last item.
 
 Use this for the **Horizon Infinity Workshop** profile created by the installer. The repair verifies your current build, reuses or compiles the revised engine, then updates the same launcher profile and its local server. Native code runs with your Windows account permissions. Keep the guest clients and server on the same build.
 

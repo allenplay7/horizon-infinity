@@ -81,6 +81,9 @@ def native_check(root):
     receipt = json.loads((root / "combined.json").read_bytes())
     if len(pins) != 33 or receipt["target"] != target or set(receipt["native_sources"]) != pins.keys():
         raise ValueError("Unexpected Workshop native project set")
+    viewer = read("pack/workshop-terminal.json")["jei"]
+    if receipt["native_sources"]["jei_hzn"] == viewer["source"]:
+        pins["jei_hzn"] = pins["jei_hzn"] | {"version": viewer["version"]}
     check["verify"](engine.parent, "client", target,
                     {key: (pin["version"], receipt["native_sources"][key]) for key, pin in pins.items()})
     return receipt["native_sources"]
@@ -151,6 +154,23 @@ def shared_patches(trial, cache):
                 raise ValueError(f"Unexpected Workshop input: {key}")
             (mods / archive.name).hardlink_to(archive)
             stock.unlink()
+
+
+def patch_terminal(trial):
+    pin = read("pack/workshop-terminal.json")
+    name = pin["ae2"]["file"]
+    if name != pin["ae2"]["original_file"] or Path(name).name != name:
+        raise ValueError("Unexpected Workshop terminal file")
+    client, server = (trial / side / "horizon-mods" / name for side in ("client", "server"))
+    if digest(server) != pin["ae2"]["original"]:
+        raise ValueError("Unexpected server AE2 package")
+    payload = tool("workshop-terminal")["ae2_payload"](client.read_bytes(), pin)
+    # Only detach the links in the private trial. Never edit the cached source.
+    client.unlink()
+    server.unlink()
+    with client.open("xb") as handle:
+        handle.write(payload)
+    server.hardlink_to(client)
 
 
 def enable_solo_pickup(client, server):
@@ -287,6 +307,8 @@ def complete(root, cache, *, reuse=None, apply=False):
         trial = Path(temporary)
         prepare(root, trial, files)
         packs = enhance(root, trial, cache, baseline, reuse)
+        if native["jei_hzn"] == read("pack/workshop-terminal.json")["jei"]["source"]:
+            patch_terminal(trial)
         record = inventory(trial, root) | {"native": native, "world": packs}
         verify_lock(record)
         if apply:
@@ -323,6 +345,17 @@ def verify_lock(record):
         pins["resources"]["infinity-layers.zip"] = layer["resource_sha256"]
         for side in SIDES:
             pins[side]["vaststar"] = layer["vaststar_sha256"]
+    terminal = read("pack/workshop-terminal.json")
+    if record["native"].get("jei_hzn") == terminal["jei"]["source"]:
+        if (pins["native"]["jei_hzn"] != terminal["jei"]["original"]
+                or pins["native"]["dimstorage"] != read("pack/workshop-dimstorage.json")["source"]
+                or pins["resources"].get("infinity-layers.zip") != read("pack/workshop-crystalite.json")["resource_sha256"]):
+            raise ValueError("Unexpected terminal build combination")
+        pins["native"]["jei_hzn"] = terminal["jei"]["source"]
+        for side in SIDES:
+            if pins[side]["ae2_horizon"] != terminal["ae2"]["original"]:
+                raise ValueError("Unexpected base AE2 archive")
+            pins[side]["ae2_horizon"] = terminal["ae2"]["sha256"]
     for group in ("client", "server", "resources", "native", "world"):
         if record[group] != pins[group]:
             changed = sorted(k for k in record[group].keys() | pins[group].keys()

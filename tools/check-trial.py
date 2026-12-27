@@ -81,6 +81,12 @@ def client_layers(source, pins):
     installed = source_hash(source / "dimstorage")
     if installed in (chest["menus"], chest["source"]):
         revised["dimstorage"] = pins["dimstorage"] | {"source_sha256": installed}
+    viewer = read(ROOT / "pack/workshop-terminal.json")["jei"]
+    if "jei_hzn" in revised and source_hash(source / "jei_hzn") == viewer["source"]:
+        if installed != chest["source"] or pins["jei_hzn"]["source_sha256"] != viewer["original"]:
+            raise ValueError("Unexpected Workshop viewer combination")
+        revised["jei_hzn"] = pins["jei_hzn"] | {
+            "version": viewer["version"], "source_sha256": viewer["source"]}
     return revised
 
 

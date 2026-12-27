@@ -46,6 +46,44 @@
           }
         ],
         "status": "reader-recorded"
+      },
+      "0.8.7-preview.12.1+infinity.1": {
+        "atm_comparison": {
+          "note": "Channel mode matches. The sampled power, tick rate and growth settings have no verified Horizon config fields.",
+          "status": "selected-values-compared"
+        },
+        "layers": [
+          "workshop-terminal"
+        ],
+        "local_variant": {
+          "change": "Batch localized names on client ticks and index crafting recipes on the server.",
+          "generator": "tools/workshop-terminal.py",
+          "pin": "pack/workshop-terminal.json",
+          "replaces_version": "0.8.7-preview.12.1",
+          "scope": "Full Workshop only"
+        },
+        "migration": "Keep existing settings and bookmarks. Repair the client and server together.",
+        "readers": [
+          {
+            "catalog_defaults": {
+              "channels": "DEFAULT"
+            },
+            "evidence": "configs/settings.json",
+            "file": "ae2_horizon/channels.txt",
+            "kind": "TXT file",
+            "scope": "common"
+          }
+        ],
+        "seeds": [
+          {
+            "file": "ae2_horizon/channels.txt",
+            "overrides": {},
+            "policy": "seed-if-missing",
+            "profile": "base",
+            "source": "configs/settings.json"
+          }
+        ],
+        "status": "reader-recorded"
       }
     },
     "appleskin_plus": {
@@ -1781,6 +1819,128 @@
         ],
         "seeds": [],
         "status": "reader-recorded"
+      },
+      "0.10.12+foundry.17.1": {
+        "atm_comparison": {
+          "note": "The native Foundry companion uses its own search and overlay settings. ATM item blacklist translation is unverified.",
+          "status": "selected-values-compared",
+          "verified_source_defaults": [
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "appearance.centerSearch",
+              "atm_value": false,
+              "comparable_atm_value": false,
+              "horizon_default": false,
+              "horizon_key": "center_search",
+              "matches": true,
+              "source": "jei_hzn/src/model.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "bookmarks.addBookmarksToFrontEnabled",
+              "atm_value": false,
+              "comparable_atm_value": false,
+              "horizon_default": false,
+              "horizon_key": "bookmarks_front",
+              "matches": true,
+              "source": "jei_hzn/src/model.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "search.modNameSearchMode",
+              "atm_value": "REQUIRE_PREFIX",
+              "comparable_atm_value": "REQUIRE_PREFIX",
+              "horizon_default": "REQUIRE_PREFIX",
+              "horizon_key": "search_mod_name",
+              "matches": true,
+              "source": "jei_hzn/src/model.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "search.tagSearchMode",
+              "atm_value": "REQUIRE_PREFIX",
+              "comparable_atm_value": "REQUIRE_PREFIX",
+              "horizon_default": "REQUIRE_PREFIX",
+              "horizon_key": "search_tag",
+              "matches": true,
+              "source": "jei_hzn/src/model.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "search.tooltipSearchMode",
+              "atm_value": "ENABLED",
+              "comparable_atm_value": "ENABLED",
+              "horizon_default": "ENABLED",
+              "horizon_key": "search_tooltip",
+              "matches": true,
+              "source": "jei_hzn/src/model.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "search.resourceLocationSearchMode",
+              "atm_value": "DISABLED",
+              "comparable_atm_value": "DISABLED",
+              "horizon_default": "DISABLED",
+              "horizon_key": "search_identifier",
+              "matches": true,
+              "source": "jei_hzn/src/model.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "search.creativeTabSearchMode",
+              "atm_value": "DISABLED",
+              "comparable_atm_value": "DISABLED",
+              "horizon_default": "DISABLED",
+              "horizon_key": "search_creative_tab",
+              "matches": true,
+              "source": "jei_hzn/src/model.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "ingredientList.drawBackground",
+              "atm_value": false,
+              "comparable_atm_value": false,
+              "horizon_default": false,
+              "horizon_key": "draw_list_background",
+              "matches": true,
+              "source": "jei_hzn/src/ui.rs"
+            },
+            {
+              "atm_file": "overrides/config/jei/jei-client.ini",
+              "atm_key": "bookmarkList.drawBackground",
+              "atm_value": false,
+              "comparable_atm_value": false,
+              "horizon_default": false,
+              "horizon_key": "draw_list_background",
+              "matches": true,
+              "source": "jei_hzn/src/ui.rs"
+            }
+          ]
+        },
+        "layers": [
+          "workshop-terminal"
+        ],
+        "local_variant": {
+          "change": "Allow crafting recipe transfer to wired ME terminals.",
+          "generator": "tools/workshop-terminal.py",
+          "pin": "pack/workshop-terminal.json",
+          "replaces_version": "0.10.12+foundry.17",
+          "scope": "Full Workshop only"
+        },
+        "migration": "Keep existing settings and bookmarks. Repair the client and server together.",
+        "readers": [
+          {
+            "evidence": "src/ui.rs and src/model.rs",
+            "file": null,
+            "kind": "client mod-data and in-game options",
+            "migration": "The client uses per-mod data file settings.txt. Keep settings and bookmarks.",
+            "mod_data_file": "settings.txt",
+            "reader_defaults": {},
+            "scope": "client"
+          }
+        ],
+        "seeds": [],
+        "status": "reader-recorded"
       }
     },
     "karak_house": {
@@ -3155,8 +3315,8 @@
     "statuses": {
       "data-defined": 68,
       "fixed-reviewed": 23,
-      "reader-recorded": 42
+      "reader-recorded": 44
     },
-    "version_rows": 133
+    "version_rows": 135
   }
 }

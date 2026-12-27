@@ -1,4 +1,5 @@
-"""Check eight native releases and the exact local DimStorage edit without executing mod code."""
+"""Verify Workshop source pins and terminal fixes without executing mod code."""
+from io import BytesIO
 import os
 from pathlib import Path
 import runpy
@@ -23,6 +24,21 @@ def verify():
         "dimstorage": original["dimstorage"], "jei_hzn": integrated["jei_hzn"]}
     with tempfile.TemporaryDirectory(dir=cache) as tmp:
         scratch = Path(tmp)
+        terminal = STAGE["read"]("pack/workshop-terminal.json")
+        tools = STAGE["tool"]("workshop-terminal")
+        ae2 = terminal["ae2"]
+        base = STAGE["read"]("pack/pack.lock.json")["ae2_horizon"]
+        if (base["sha256"] != ae2["original"] or not base["url"].endswith("/" + ae2["original_file"])):
+            raise ValueError("Unexpected Workshop AE2 input")
+        stock = HARVEST["obtain"](base | {"file": ae2["original_file"]}, scratch, cache, False)
+        fixed = tools["ae2_payload"](stock.read_bytes(), terminal)
+        with ZipFile(BytesIO(fixed)) as package:
+            HARVEST["TRIAL"]["check_paths"](package)
+            manifest = tomllib.loads(package.read("horizon-mod.toml").decode())
+            if (manifest["id"] != "ae2_horizon" or manifest["version"] != ae2["version"]
+                    or package.testzip() is not None):
+                raise ValueError("Unexpected Workshop AE2 replacement")
+        print("ae2_horizon", ae2["version"], "verified")
         for key, pin in pins.items():
             if (not HARVEST["reviewed_archive"](key, pin)
                     or HARVEST["TRIAL"]["released_filename"](pin["url"]) != pin["file"]):
@@ -46,6 +62,9 @@ def verify():
             if key == "dimstorage":
                 ROUTE["apply_local"](source)
                 CHECK["source_hash"](source, integrated[key])
+            if key == "jei_hzn":
+                tools["install_jei"](source, terminal)
+                print("Workshop JEI", terminal["jei"]["version"], "verified")
             print(key, pin["version"], "verified")
 
 
