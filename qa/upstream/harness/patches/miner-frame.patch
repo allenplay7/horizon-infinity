@@ -1,0 +1,299 @@
+--- a/infinity_nexus_miner/src/structure.rs
++++ b/infinity_nexus_miner/src/structure.rs
+@@ -2,7 +2,7 @@
+ 
+ use mod_api::{BlockUpdateFlags, Host, ItemStack, LevelRef, ServerHost};
+ 
+-use infinity_nexus_core::RestrictedItemStackHandler;
++use infinity_nexus_core::utils::effective_max_stack_size;
+ 
+ use crate::content;
+ use crate::keys;
+@@ -22,11 +22,50 @@
+     }
+ }
+ 
+-fn is_air_id(id: Option<&str>) -> bool {
++#[derive(Debug, PartialEq, Eq)]
++enum FrameCell {
++    Present,
++    Vacant,
++    Blocked,
++}
++
++/// Uma leitura desconhecida nunca autoriza substituir o bloco. Somente ar ou
++/// o placeholder da estrutura podem receber uma peca de outro estado.
++fn frame_cell(id: Option<&str>, required: &str) -> FrameCell {
+     match id {
+-        None => true,
+-        Some(id) => matches!(id, "minecraft:air" | "minecraft:cave_air" | "minecraft:void_air"),
+-    }
++        Some(id) if id == required => FrameCell::Present,
++        Some(id)
++            if matches!(id, "minecraft:air" | "minecraft:cave_air" | "minecraft:void_air")
++                || id == content::STRUCTURAL_BLOCK =>
++        {
++            FrameCell::Vacant
++        }
++        _ => FrameCell::Blocked,
++    }
++}
++
++/// O slot comporta uma pilha; estruturas maiores precisam de mais de uma
++/// operacao. Cada lote requer todas as pecas ate o limite do slot.
++fn assembly_batch(missing: usize, count: u32, slot_limit: u32) -> Option<usize> {
++    let batch = missing.min(slot_limit as usize);
++    (batch > 0 && count as usize >= batch).then_some(batch)
++}
++
++/// Prepara a nova pilha antes da escrita e so a troca se o mundo aceitou
++/// o bloco. Um erro conserva as pecas que ainda nao foram colocadas.
++fn place_and_consume<T>(
++    slot: &mut Option<T>,
++    prepare_remaining: impl FnOnce(&T) -> Option<Option<T>>,
++    place: impl FnOnce() -> bool,
++) -> bool {
++    let Some(next) = slot.as_ref().and_then(prepare_remaining) else {
++        return false;
++    };
++    if !place() {
++        return false;
++    }
++    *slot = next;
++    true
+ }
+ 
+ /// Id do bloco, sem as propriedades do estado.
+@@ -42,17 +81,6 @@
+         .iter()
+         .flatten()
+         .any(|key| *key == stack.item())
+-}
+-
+-/// `MinerTierStructure.isStructureBlock`: `structural_block` ou um dos 9 blocos.
+-fn is_structure_block(host: &dyn Host, state: mod_api::BlockState) -> bool {
+-    let Some(id) = state_block_id(host, state) else {
+-        return false;
+-    };
+-    if id == content::STRUCTURAL_BLOCK {
+-        return true;
+-    }
+-    (1..=9).any(|tier| content::structure_block_id(tier).as_deref() == Some(id.as_str()))
+ }
+ 
+ /// Posicoes da estrutura (sem repeticao, na ordem de geracao).
+@@ -210,25 +238,22 @@
+ 
+     let mut missing: Vec<[i32; 3]> = Vec::new();
+     for &p in &positions {
+-        let state = level.block_state(&*host, p);
+-        if let Some(state) = state {
+-            if state_block_id(&*host, state).as_deref() == Some(required_id.as_str()) {
+-                continue;
+-            }
+-            let id = state_block_id(&*host, state);
+-            if !is_air_id(id.as_deref()) && !is_structure_block(&*host, state) {
+-                return false;
+-            }
+-        }
+-        if !missing.contains(&p) {
+-            missing.push(p);
++        let id = level
++            .block_state(&*host, p)
++            .and_then(|state| state_block_id(&*host, state));
++        match frame_cell(id.as_deref(), &required_id) {
++            FrameCell::Present => {}
++            FrameCell::Vacant => missing.push(p),
++            FrameCell::Blocked => return false,
+         }
+     }
+ 
+     if missing.is_empty() {
+         if actualize {
+             apply_structure_metadata(host, level, pos, radius, &positions, &required_id);
+-        }
++            return frame_is_complete(&*host, level, &positions, &required_id);
++        }
++        // A leitura inicial ja verificou toda a estrutura, sem escritas.
+         return true;
+     }
+     if !actualize {
+@@ -243,37 +268,148 @@
+     let Some(required_item) = host.block_item(required_key) else {
+         return false;
+     };
+-    let handler = RestrictedItemStackHandler::new(items.len());
+-    let mut complete = true;
+-    for &p in &missing {
+-        let has_block = handler
+-            .get_item(items, STRUCTURE_SLOT)
+-            .is_some_and(|stack| stack.item() == required_item && stack.count() > 0);
+-        if !has_block {
+-            complete = false;
+-            break;
+-        }
++    let Some(slot) = items.get_mut(STRUCTURE_SLOT) else {
++        return false;
++    };
++    let Some(stack) = slot.as_ref().filter(|stack| stack.item() == required_item) else {
++        return false;
++    };
++    let limit = effective_max_stack_size(&*host, stack).clamp(1, 64);
++    let Some(batch) = assembly_batch(missing.len(), stack.count(), limit) else {
++        return false;
++    };
++
++    // Resolva os estados do lote inteiro antes de escrever o primeiro bloco.
++    let mut planned = Vec::with_capacity(batch);
++    for &p in missing.iter().take(batch) {
+         let (metadata, facing) = structure_state(pos, radius, p);
+         let Some(state) = state_for(&*host, &required_id, metadata, facing) else {
+-            complete = false;
+-            break;
++            return false;
+         };
+-        let placed = matches!(
+-            level.set_block(
+-                &mut *host,
+-                p,
+-                state,
+-                BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS,
+-            ),
+-            Ok(true)
+-        );
+-        if !placed {
+-            complete = false;
+-            break;
+-        }
+-        handler.remove_item(items, STRUCTURE_SLOT, 1);
+-    }
++        planned.push((p, state));
++    }
++
++    for (p, state) in planned {
++        // Atualizacoes de vizinhos podem alterar os proximos blocos do lote.
++        let id = level
++            .block_state(&*host, p)
++            .and_then(|state| state_block_id(&*host, state));
++        match frame_cell(id.as_deref(), &required_id) {
++            FrameCell::Present => continue,
++            FrameCell::Blocked => return false,
++            FrameCell::Vacant => {}
++        }
++        if !place_and_consume(
++            slot,
++            |stack| {
++                if stack.item() != required_item {
++                    return None;
++                }
++                if stack.count() == 1 {
++                    return Some(None);
++                }
++                let mut rest = stack.clone();
++                rest.set_count(stack.count() - 1).ok()?;
++                Some(Some(rest))
++            },
++            || {
++                matches!(
++                    level.set_block(
++                        &mut *host,
++                        p,
++                        state,
++                        BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS,
++                    ),
++                    Ok(true)
++                )
++            },
++        ) {
++            return false;
++        }
++    }
++
+     apply_structure_metadata(host, level, pos, radius, &positions, &required_id);
+-    infinity_nexus_core::release_handler(handler);
+-    complete
+-}
++    // Uma primeira pilha de uma estrutura grande nao significa que a maquina
++    // esteja pronta. Tambem confirma que nenhuma atualizacao invalidou o lote.
++    frame_is_complete(&*host, level, &positions, &required_id)
++}
++
++/// As escritas de metadados podem acionar atualizacoes de vizinhos.
++fn frame_is_complete(
++    host: &dyn Host,
++    level: LevelRef,
++    positions: &[[i32; 3]],
++    required_id: &str,
++) -> bool {
++    positions.iter().all(|&p| {
++        level
++            .block_state(host, p)
++            .and_then(|state| state_block_id(host, state))
++            .as_deref()
++            == Some(required_id)
++    })
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn frame_counts_and_legal_slot_batches() {
++        for (tier, expected) in (1..=9).zip([32, 32, 52, 52, 72, 72, 92, 92, 92]) {
++            let (r, h) = radius_and_height(tier);
++            let positions = structure_positions([0, 100, 0], r, h);
++            assert_eq!(positions.len(), expected);
++            let first = expected.min(64);
++            assert_eq!(assembly_batch(expected, first as u32, 64), Some(first));
++            assert_eq!(assembly_batch(expected, first as u32 - 1, 64), None);
++            if expected > first {
++                let left = expected - first;
++                assert_eq!(assembly_batch(left, left as u32, 64), Some(left));
++                assert_eq!(assembly_batch(left, left as u32 - 1, 64), None);
++            }
++        }
++        assert_eq!(assembly_batch(0, 64, 64), None);
++        assert_eq!(assembly_batch(2, 1, 1), Some(1));
++    }
++
++    #[test]
++    fn frame_never_replaces_wrong_tier_or_unknown_block() {
++        let required = "infinity_nexus_miner:stone_structure";
++        assert_eq!(frame_cell(Some(required), required), FrameCell::Present);
++        for id in ["minecraft:air", "minecraft:cave_air", "minecraft:void_air", content::STRUCTURAL_BLOCK] {
++            assert_eq!(frame_cell(Some(id), required), FrameCell::Vacant);
++        }
++        assert_eq!(frame_cell(Some("infinity_nexus_miner:wood_structure"), required), FrameCell::Blocked);
++        assert_eq!(frame_cell(Some("minecraft:chest"), required), FrameCell::Blocked);
++        assert_eq!(frame_cell(None, required), FrameCell::Blocked);
++    }
++
++    #[test]
++    fn placement_conserves_material_on_failure_and_retry() {
++        let mut items = Some((3_u32, "components"));
++        let mut writes = 0;
++        let decrement = |&(count, components): &(u32, &'static str)| {
++            Some((count > 1).then_some((count - 1, components)))
++        };
++        assert!(place_and_consume(&mut items, decrement, || {
++            writes += 1;
++            true
++        }));
++        assert_eq!(items, Some((2, "components")));
++        assert!(!place_and_consume(&mut items, decrement, || false));
++        assert_eq!(items, Some((2, "components")));
++        assert_eq!(writes, 1);
++        assert!(!place_and_consume(&mut items, |_| None, || panic!("must not write")));
++        assert_eq!(items, Some((2, "components")));
++        for _ in 0..2 {
++            assert!(place_and_consume(&mut items, decrement, || {
++                writes += 1;
++                true
++            }));
++        }
++        assert_eq!(items, None);
++        assert_eq!(writes, 3);
++        assert!(!place_and_consume(&mut items, decrement, || panic!("empty slot")));
++    }
++}
