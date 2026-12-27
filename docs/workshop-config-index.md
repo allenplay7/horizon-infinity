@@ -1,8 +1,8 @@
 # Workshop configuration index
 
-The index covers **131 package IDs** and **135 locked version rows** from the staged registry and native layers, client extras, local add-ons and world data. The index also includes reviewed supplement pins and generated variants. A row does not imply that every package loads together.
+The index covers **131 package IDs** and **136 locked version rows** from the staged registry and native layers, client extras, local add-ons and world data. The index also includes reviewed supplement pins and generated variants. A row does not imply that every package loads together.
 
-**44** rows have a cataloged reader or settings interface, **68** are data-defined, **23** have reviewed fixed behavior, and **0** still lack a verified configuration inventory.
+**44** rows have a cataloged reader or settings interface, **68** are data-defined, **24** have reviewed fixed behavior, and **0** still lack a verified configuration inventory.
 
 [Per-package JSON index](../database/workshop-config-index.json) · [Existing settings guide](settings.md) · [ATM10 comparison](atm-settings.md)
 

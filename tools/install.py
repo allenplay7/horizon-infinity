@@ -1,6 +1,6 @@
 """Install the preview in a new launcher instance, leaving the previous instance selected."""
 from pathlib import Path
-import os,subprocess,json,runpy,tomllib,zipfile,shutil
+import hashlib,os,subprocess,json,runpy,tomllib,zipfile,shutil
 import argparse
 root=Path(__file__).resolve().parents[1]
 tools=root/'tools'
@@ -86,6 +86,19 @@ def install_native_viewer(launcher, ident):
         ) from error
 
 
+def client_tool_wear(args, cache, pins):
+    key = OPTIONS["TOOL_WEAR"]
+    if not OPTIONS["full_outlands"](args) or key not in pins:
+        return None
+    pin = OPTIONS["tool_wear_pin"](root, pins[key])
+    worker = runpy.run_path(str(tools / "tool-wear.py"))
+    original = (cache / pin["source"]["file"]).read_bytes()
+    payload = worker["payload"](original)
+    if hashlib.sha256(payload).hexdigest() != pin["sha256"]:
+        raise ValueError("Durability Viewer patch differs from its reviewed pin")
+    return payload, pin["sha256"]
+
+
 def install(args):
     if getattr(args, "workshop", False) or getattr(args, "check_workshop", False):
         return runpy.run_path(str(tools / "install-workshop.py"))["main"](args)
@@ -133,6 +146,7 @@ def install(args):
     with zipfile.ZipFile(archive) as z:m=tomllib.loads(z.read('horizon-modpack.toml').decode())
     if {i['id']:i['sha256'] for i in m['mods']}!={k:v['sha256'] for k,v in pins.items()}:raise ValueError('Lock mismatch')
     patches = OPTIONS["stage_patches"](args, cache, pins)
+    wear = client_tool_wear(args, cache, pins)
     try:
         cli('create',name)
         instance=next(i for i in cli('list') if i['name']==name)
@@ -145,10 +159,15 @@ def install(args):
         for i,v in pins.items():
             src, expected = OPTIONS["select_archive"](cache, i, v, patches)
             dst=mods/src.name
-            try:
-                dst.hardlink_to(src)
-            except OSError:
-                shutil.copy(src,dst)
+            if wear is not None and i == OPTIONS["TOOL_WEAR"]:
+                payload, expected = wear
+                with dst.open("xb") as stream:
+                    stream.write(payload)
+            else:
+                try:
+                    dst.hardlink_to(src)
+                except OSError:
+                    shutil.copy(src,dst)
             if b['digest'](Path(dst).read_bytes())!=expected:raise ValueError(i)
         enabled = list(pins)
         enabled.extend(OPTIONS["stage_outlands_quests"](mods, quests))

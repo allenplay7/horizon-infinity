@@ -131,6 +131,7 @@ def repair(launcher, versions):
     chest = PAIR["read"]("pack/workshop-dimstorage.json")
     terminal = PAIR["read"]("pack/workshop-terminal.json")
     cinnamon = PAIR["read"]("pack/workshop-cinnamon.json")
+    wear = PAIR["read"]("pack/tool-wear.json")
     jei, ae2 = terminal["jei"], terminal["ae2"]
     previous = {revision: WORKSHOP["projects"](legacy=revision) for revision in (True, "menus", "hoppers")}
     if (new["dimstorage"]["sha256"] != chest["source"]
@@ -153,6 +154,7 @@ def repair(launcher, versions):
     receipt = root / PAIR["RECEIPT"]
     config = root / "server/server.toml"
     layers = home / "resourcepacks" / LAYERS
+    wear_path = PAIR["wear_path"](home, wear)
     mod_paths = tuple(side / "horizon-mods" / archive for side in (home, root / "server"))
     for path in (combined_file, receipt, config, *mod_paths):
         PAIR["ordinary"](path)
@@ -166,6 +168,7 @@ def repair(launcher, versions):
     recorded = json.loads(receipt.read_bytes())
     update_layers = (cinnamon["previous_sha256"] != cinnamon["resource_sha256"]
                      and recorded["resources"].get(LAYERS) == cinnamon["previous_sha256"])
+    update_wear = recorded["client"].get(wear["id"]) == wear["source"]["sha256"]
     update_native = combined != new_hashes
     if not update_native:
         archive_before = PAIR["repair_archive_digest"](recorded, ae2)
@@ -186,7 +189,7 @@ def repair(launcher, versions):
         WORKSHOP["check_home"](original, versions, legacy=revision)
         update_archive = True
     verify_sources(root / "native-source", old)
-    if not (update_archive or update_layers):
+    if not (update_archive or update_layers or update_wear):
         return original, False
     scratch.mkdir()
     keep_backups = False
@@ -201,6 +204,8 @@ def repair(launcher, versions):
             paths += mod_paths
         if update_layers:
             paths += (layers,)
+        if update_wear:
+            paths += (wear_path,)
         if update_native:
             paths += (*(root / name for name in source_files), combined_file, config)
         originals = {}
@@ -230,6 +235,9 @@ def repair(launcher, versions):
                 raise ValueError("The rendered layer resource pack differs from the Workshop pin")
             receipt_updates.append((("resources", LAYERS), cinnamon["previous_sha256"], cinnamon["resource_sha256"]))
             updated[layers] = layer_payload
+        if update_wear:
+            updated[wear_path] = PAIR["wear_payload"](originals[wear_path], wear)
+            receipt_updates.append((("client", wear["id"]), wear["source"]["sha256"], wear["sha256"]))
         updated[receipt] = replace_receipt(originals[receipt], receipt_updates)
         if update_native:
             updated[combined_file] = replace_receipt(

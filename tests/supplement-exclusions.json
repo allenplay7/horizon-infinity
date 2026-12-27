@@ -1,0 +1,207 @@
+{
+  "baseline": {
+    "client": {
+      "native": 33,
+      "resources": 3,
+      "wasm": 86
+    },
+    "minecraft": "26.4.1",
+    "scope": "Static paths and exact recipe inputs. Runtime registrations, asset redirects and tag equivalences are outside this audit.",
+    "workshop_world_zips": [
+      "explorify.zip",
+      "illager-warship-local.zip",
+      "infinity_powah_loot-0.1.0.zip",
+      "nether-trials-local.zip",
+      "nullscape.zip",
+      "structory-towers.zip",
+      "structory.zip",
+      "supplement-small-structures.zip",
+      "towns-and-towers.zip",
+      "zz_infinity_deserts.zip",
+      "zz_infinity_regions_recipes.zip",
+      "zzz_infinity_endgame.zip",
+      "zzz_infinity_features.zip"
+    ]
+  },
+  "supplements": {
+    "amplified-nether": {
+      "asset_files": 0,
+      "client": {
+        "changed_data_by_registry": {},
+        "changed_recipe_paths": [],
+        "same_input_different_output": [],
+        "shared_asset_paths": [],
+        "shared_data_paths": 0
+      },
+      "data_files": 103,
+      "examples": {
+        "supplement": {
+          "noise_height": 256,
+          "placement_attempts": {
+            "ore_debris_small": 2,
+            "ore_gold_nether": 20,
+            "ore_quartz_nether": 32
+          }
+        },
+        "vanilla": {
+          "noise_height": 128,
+          "placement_attempts": {
+            "ore_debris_small": 1,
+            "ore_gold_nether": 10,
+            "ore_quartz_nether": 16
+          }
+        }
+      },
+      "recipes": 0,
+      "sha256": "ad8dc3e8c4218111dd9b633d68d31097a673812959942bec0da84935936c0f46",
+      "vanilla": {
+        "changed_data_by_registry": {
+          "worldgen": 23
+        },
+        "changed_recipe_paths": [],
+        "same_input_different_output": [],
+        "shared_asset_paths": [],
+        "shared_data_paths": 23
+      },
+      "workshop_world_zips": {
+        "changed_data_by_registry": {},
+        "changed_recipe_paths": [],
+        "same_input_different_output": [],
+        "shared_asset_paths": [],
+        "shared_data_paths": 0
+      }
+    },
+    "better-bites": {
+      "asset_files": 17,
+      "client": {
+        "changed_data_by_registry": {},
+        "changed_recipe_paths": [],
+        "same_input_different_output": [],
+        "shared_asset_paths": [],
+        "shared_data_paths": 0
+      },
+      "data_files": 39,
+      "examples": {
+        "beetroot_soup_max_stack": 16,
+        "first_bite_drop_damage": 1,
+        "golden_beetroot": {
+          "effects": {
+            "minecraft:resistance": {
+              "level": 1,
+              "ticks": 1800
+            },
+            "minecraft:strength": {
+              "level": 1,
+              "ticks": 1800
+            }
+          },
+          "inputs": {
+            "minecraft:beetroot": 1,
+            "minecraft:gold_nugget": 8
+          }
+        },
+        "new_vanilla_namespace_recipes": [
+          "data/minecraft/recipe/beetroot_soup_stacking.json",
+          "data/minecraft/recipe/mushroom_stew_stacking.json",
+          "data/minecraft/recipe/rabbit_stew_stacking.json"
+        ],
+        "vanilla_cake_has_loot_pools": false,
+        "whole_cake_drop_max_stack": 16
+      },
+      "recipes": 15,
+      "sha256": "2a6819f8a6814f1aca9ea93097098e3c3fdfde39e0b3142640c8f4f199035360",
+      "vanilla": {
+        "changed_data_by_registry": {
+          "loot_table": 18,
+          "recipe": 4
+        },
+        "changed_recipe_paths": [
+          "data/minecraft/recipe/beetroot_soup.json",
+          "data/minecraft/recipe/mushroom_stew.json",
+          "data/minecraft/recipe/rabbit_stew_from_brown_mushroom.json",
+          "data/minecraft/recipe/rabbit_stew_from_red_mushroom.json"
+        ],
+        "same_input_different_output": [],
+        "shared_asset_paths": [],
+        "shared_data_paths": 22
+      },
+      "workshop_world_zips": {
+        "changed_data_by_registry": {},
+        "changed_recipe_paths": [],
+        "same_input_different_output": [],
+        "shared_asset_paths": [],
+        "shared_data_paths": 0
+      }
+    },
+    "silly-eatables": {
+      "asset_files": 0,
+      "client": {
+        "changed_data_by_registry": {},
+        "changed_recipe_paths": [],
+        "same_input_different_output": [],
+        "shared_asset_paths": [],
+        "shared_data_paths": 0
+      },
+      "data_files": 66,
+      "examples": {
+        "cotton_candy": {
+          "count": 1,
+          "inputs": {
+            "minecraft:string": 1,
+            "minecraft:sugar": 4
+          },
+          "output": "minecraft:cobweb"
+        },
+        "enchanted_golden_carrot": {
+          "minecraft:absorption": {
+            "level": 2,
+            "ticks": 1200
+          },
+          "minecraft:fire_resistance": {
+            "level": 1,
+            "ticks": 2400
+          },
+          "minecraft:regeneration": {
+            "level": 2,
+            "ticks": 800
+          },
+          "minecraft:resistance": {
+            "level": 1,
+            "ticks": 2400
+          },
+          "minecraft:slowness": {
+            "level": 5,
+            "ticks": 400
+          }
+        },
+        "super_sugar": {
+          "effects": {
+            "minecraft:speed": {
+              "level": 5,
+              "ticks": 300
+            }
+          },
+          "inputs": {
+            "minecraft:sugar": 4
+          }
+        }
+      },
+      "recipes": 33,
+      "sha256": "b46ed2bfdcbcdeee4e646ba764c7c442b52f49b6efe8d0b9fb73b5bae824bbe7",
+      "vanilla": {
+        "changed_data_by_registry": {},
+        "changed_recipe_paths": [],
+        "same_input_different_output": [],
+        "shared_asset_paths": [],
+        "shared_data_paths": 0
+      },
+      "workshop_world_zips": {
+        "changed_data_by_registry": {},
+        "changed_recipe_paths": [],
+        "same_input_different_output": [],
+        "shared_asset_paths": [],
+        "shared_data_paths": 0
+      }
+    }
+  }
+}

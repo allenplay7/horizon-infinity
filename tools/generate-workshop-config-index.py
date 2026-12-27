@@ -289,6 +289,18 @@ def configuration_index():
             }
             variant["migration"] = "Keep existing settings and bookmarks. Repair the client and server together."
             record[pin["version"]] = variant
+        if mod == "durabilityviewer":
+            pin = load("pack/tool-wear.json")
+            prior, = record
+            variant = deepcopy(record[prior])
+            variant["layers"] = ["tool-wear"]
+            variant["local_variant"] = {
+                "generator": "tools/tool-wear.py", "replaces_version": prior,
+                "scope": "Full Outlands and Workshop clients", "pin": "pack/tool-wear.json",
+                "change": "Use client equipment to warn at ten remaining uses or fewer.",
+            }
+            variant["migration"] = "The warning uses no profile settings. Inventory HUD Next stays independent."
+            record[pin["version"]] = variant
         rows[mod] = record
     totals = Counter(record["status"] for versions in rows.values() for record in versions.values())
     return {"schema": 1, "packages": rows,

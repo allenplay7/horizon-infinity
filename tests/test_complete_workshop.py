@@ -118,6 +118,7 @@ class CompleteWorkshopTests(unittest.TestCase):
     def test_dry_run_prepares_private_settings_and_does_not_publish(self):
         files = TOOL["snapshot"](self.root)
         staged = []
+        wear_patched = []
 
         def enhance(root, trial, cache, baseline, reuse):
             staged.append(trial)
@@ -134,12 +135,15 @@ class CompleteWorkshopTests(unittest.TestCase):
             "validate_start": lambda _: self.baseline,
             "native_check": lambda _: result["native"],
             "enhance": enhance,
+            "patch_wear": wear_patched.append,
             "inventory": lambda *_: {k: result[k] for k in ("client", "server", "resources")},
+            "verify_lock": lambda record: self.assertEqual(record, result),
             "read": lambda name: TOOL["read"](name) if name == "pack/workshop-terminal.json" else result,
         }):
             self.assertEqual(TOOL["complete"](self.root, self.root.parent / "cache",
                                               reuse=self.root.parent / "converted"), result)
         self.assertEqual(len(staged), 1)
+        self.assertEqual(staged, wear_patched)
         self.assertFalse(staged[0].exists())
         self.assertEqual(TOOL["snapshot"](self.root), files)
         self.assertFalse((self.root / RECEIPT).exists())
@@ -285,6 +289,35 @@ class CompleteWorkshopTests(unittest.TestCase):
         self.assertEqual(cache.read_bytes(), b"original")
         self.assertTrue(paths[0].samefile(paths[1]))
         self.assertEqual(paths[0].read_bytes(), b"original modified")
+
+    def test_patching_wear_preserves_original_hardlink_and_server(self):
+        cache = self.root / "stock-durabilityviewer.hmod"
+        cache.write_bytes(b"stock wear")
+        patched = b"patched wear"
+        client = self.root / "client/horizon-mods/durabilityviewer.hmod"
+        client.hardlink_to(cache)
+        pin = {"id": "durabilityviewer", "file": client.name, "sha256": sha256(patched).hexdigest(),
+               "source": {"file": client.name, "sha256": sha256(cache.read_bytes()).hexdigest()}}
+        with patch.dict(SCOPE, read=lambda _: pin, tool=lambda _: {"payload": lambda _: patched}):
+            TOOL["patch_wear"](self.root)
+        self.assertEqual(client.read_bytes(), patched)
+        self.assertEqual(cache.read_bytes(), b"stock wear")
+        self.assertFalse((self.root / "server/horizon-mods" / client.name).exists())
+
+    def test_wear_pin_is_client_only_and_rejects_unknown_packages(self):
+        pins = TOOL["read"]("pack/workshop-outlands.json")
+        wear = TOOL["read"]("pack/tool-wear.json")
+        key = wear["id"]
+        TOOL["verify_lock"](pins)
+        pins["client"][key] = wear["sha256"]
+        TOOL["verify_lock"](pins)
+        wrong = deepcopy(pins)
+        wrong["server"][key] = wear["sha256"]
+        with self.assertRaisesRegex(ValueError, "server.*durabilityviewer"):
+            TOOL["verify_lock"](wrong)
+        pins["client"][key] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "client.*durabilityviewer"):
+            TOOL["verify_lock"](pins)
 
     def test_client_atlases_require_the_entire_reviewed_combination(self):
         stock = TOOL["read"]("pack/workshop-outlands.json")

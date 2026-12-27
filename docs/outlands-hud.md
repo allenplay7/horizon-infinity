@@ -28,7 +28,23 @@ python tools/check-outlands.py PATH_TO_PROFILE --hud --files-only
 
 ## Tool wear and repair
 
-**Inventory HUD Next** supplies the remaining-use numbers beside the hotbar. Toggling its gear panel removed the numbers on both clients. The previous percentage readings were attributed to Durability Viewer in error. On this build, Durability Viewer 1.13.1 calls `PlayerRef::inventory_slots`, which returns no inventory on a remote client. Its separate readout was also absent in the solo check.
+**Inventory HUD Next** shows remaining uses beside the hotbar. Toggle it with **I**. The number is how many uses the tool has left, so a lower number means it is closer to breaking.
+
+**Durability Viewer** adds a separate warning at the upper left in updated full installations. Look for the item icon and an exclamation mark. Yellow means 3–10 uses left. Red means 2 or fewer. Repair the item or switch tools. The warning stays available when you turn the Inventory HUD gear panel off.
+
+Fresh full Outlands and Workshop clients include this change. [Repair an existing Workshop profile](workshop-terminal.md#update-workshop) to update it. The original 1.13.1 viewer read a server inventory that the client cannot access. Players on that build can still use Inventory HUD Next.
+
+### Two players with identical tools
+
+We compared the original and updated viewer side by side with two Survival guests on one local Windows dedicated server. Each had supplied tools. At 11 uses neither saw an alert. After mining one stone, only the updated client showed a yellow **! 10**. We switched to tools with two uses left. The alert turned red, cleared when the player held cobblestone, and returned when the player selected the pickaxe. Both pickaxes broke after the same two further blocks. Both guests picked up one cobblestone per block.
+
+![Six low durability alerts visible with the regular equipment panel hidden](images/tool-wear.png)
+
+The warning checks the main hand, offhand, helmet, chestplate, leggings and boots in that order. We checked the display at 960 × 600 with GUI scale 2. This was a multiplayer test. Other GUI scales and the updated solo display still need checking.
+
+[Recorded results](../tests/tool-wear.json) · [Checks](../tests/test_tool_wear.py) · [Source and verification](../integrations/wear/README.md)
+
+### Tool repairs
 
 The guest used supplied tools in Survival on a local server. The server and guest agreed on the results.
 

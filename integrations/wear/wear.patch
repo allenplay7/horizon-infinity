@@ -1,0 +1,322 @@
+--- a/horizon-mod.toml
++++ b/horizon-mod.toml
+@@ -1,7 +1,7 @@
+ id = "durabilityviewer"
+ name = "Durability Viewer"
+-version = "1.13.1"
+-description = "Shows durability of your armor and tools on the HUD."
++version = "1.13.1+infinity.1"
++description = "Warns when held tools or worn armor have ten or fewer uses left."
+ authors = ["Giselbaer", "fanta"]
+ license = "MIT"
+ # A wasm mod: Rust in src/, built to mod.wasm by `cargo horizon-mod build --wasm` against the SDK build Cargo.toml pins, beside data/ and assets/.
+@@ -10,5 +10,5 @@
+ capabilities = ["registries"]
+ 
+ [wasm]
+-sha512 = "3245835c4d32bb162bd6d7a733455282aa249be7ad60212cbf6d8123a010f994997b214deccb5f6c51107a0b3e97a8cd1a426aecff6778296814aab38fd802a5"
++sha512 = "16db6c33fb42e0dbc12405c964ab7ec04819760b82b12e8831199a9610b99872446d6349a2b7e823875b9b101906ea7a26ccc8cf5dff4b9ae4fd81e6f691a92b"
+ toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -3,6 +3,12 @@
+ version = 4
+ 
+ [[package]]
++name = "bitflags"
++version = "2.13.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
++
++[[package]]
+ name = "bytemuck"
+ version = "1.25.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -27,6 +33,16 @@
+ version = "1.0.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
++
++[[package]]
++name = "errno"
++version = "0.3.15"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
++dependencies = [
++ "libc",
++ "windows-sys 0.61.2",
++]
+ 
+ [[package]]
+ name = "getrandom"
+@@ -49,7 +65,10 @@
+ name = "horizon-core"
+ version = "0.1.0"
+ dependencies = [
++ "horizon-simd",
+  "libm",
++ "lz4_flex",
++ "rustix",
+  "serde",
+  "serde_json",
+  "unicode_names2",
+@@ -101,6 +120,10 @@
+ ]
+ 
+ [[package]]
++name = "horizon-simd"
++version = "0.1.0"
++
++[[package]]
+ name = "itoa"
+ version = "1.0.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -108,9 +131,9 @@
+ 
+ [[package]]
+ name = "libc"
+-version = "0.2.191"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
++version = "0.2.192"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+ 
+ [[package]]
+ name = "libm"
+@@ -119,10 +142,22 @@
+ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
+ 
+ [[package]]
++name = "linux-raw-sys"
++version = "0.12.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
++
++[[package]]
+ name = "log"
+ version = "0.4.35"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
++
++[[package]]
++name = "lz4_flex"
++version = "0.14.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f56455fff36934a9500d69062aec1c77037179b6f0669e4d5d6b72b84722d6a3"
+ 
+ [[package]]
+ name = "memchr"
+@@ -230,6 +265,19 @@
+ checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
+ dependencies = [
+  "getrandom",
++]
++
++[[package]]
++name = "rustix"
++version = "1.1.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
++dependencies = [
++ "bitflags",
++ "errno",
++ "libc",
++ "linux-raw-sys",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -336,6 +384,36 @@
+ checksum = "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
+ 
+ [[package]]
++name = "windows-link"
++version = "0.2.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
++
++[[package]]
++name = "windows-link"
++version = "0.101.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
++
++[[package]]
++name = "windows-sys"
++version = "0.61.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
++dependencies = [
++ "windows-link 0.2.1",
++]
++
++[[package]]
++name = "windows-sys"
++version = "0.101.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "eed2df9f5f458664c87437f6758f0d93085b06433bf66b2b84c23c19f3d2012c"
++dependencies = [
++ "windows-link 0.101.0",
++]
++
++[[package]]
+ name = "zerocopy"
+ version = "0.8.64"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -11,4 +11,4 @@
+ 
+ # The SDK build this mod is made for: `cargo horizon-mod update` moves it.
+ [package.metadata.horizon]
+-sdk = "f1bb66f353cf67f2aa4665293fc75c8d91186fc7"
++sdk = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+--- /dev/null
++++ b/LICENSE
+@@ -0,0 +1,21 @@
++MIT License
++
++Copyright (c) 2020 Guntram Blohm
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+--- /dev/null
++++ b/NOTICE
+@@ -0,0 +1,2 @@
++Durability Viewer by Giselbaer and fanta. MIT license.
++Horizon Infinity changes: client equipment and low durability warnings.
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,27 +1,12 @@
+ //! Durability Viewer for Horizon: renders equipped armor/tool icons and remaining durability on the HUD.
+ 
+-use mod_api::{self, ClientHost, Hooks, RenderGuiPostEvent};
++use mod_api::{self, ClientHost, EquipmentSlot, Hooks, RenderGuiPostEvent};
+ 
+-const GREEN: u32 = 0xFF55_FF55;
+-const WHITE: u32 = 0xFFFF_FFFF;
+-const YELLOW: u32 = 0xFFFF_FF55;
+-const RED: u32 = 0xFFFF_5555;
++const WARNING_LIMIT: u32 = 10;
+ 
+-/// Returns the HUD text color for a remaining/max durability ratio.
+-fn durability_color(remaining: u32, max_damage: u32) -> u32 {
+-    if max_damage == 0 {
+-        return WHITE;
+-    }
+-    let pct = (remaining * 100) / max_damage;
+-    if pct >= 80 {
+-        GREEN
+-    } else if pct >= 40 {
+-        WHITE
+-    } else if pct >= 20 {
+-        YELLOW
+-    } else {
+-        RED
+-    }
++fn uses_left_to_warn(max_damage: u32, damage: u32) -> Option<u32> {
++    let remaining = max_damage.saturating_sub(damage);
++    (max_damage > 0 && remaining <= WARNING_LIMIT).then_some(remaining)
+ }
+ 
+ #[derive(Default)]
+@@ -30,62 +15,40 @@
+ #[mod_api::horizon_mod]
+ impl Hooks for DurabilityViewerMod {
+     fn render_gui_post(&self, host: &dyn ClientHost, event: &mut RenderGuiPostEvent<'_>) {
+-        let Some(player) = host.local_player() else {
+-            return;
+-        };
+-        let Some(slots) = player.inventory_slots(host) else {
+-            return;
+-        };
+-        let selected = player.selected_slot(host).unwrap_or(0) as u32;
+-
+-        // Order: helmet (39), chest (38), legs (37), boots (36), main hand (selected), offhand (40).
+-        let target_slots = [39_u32, 38, 37, 36, selected, 40];
+-        let mut entries = Vec::new();
+-        for slot_idx in target_slots {
+-            let Some((_, stack)) = slots.iter().find(|(idx, _)| *idx == slot_idx) else {
++        // The integrated and remote clients can read equipment, not server inventory slots.
++        use EquipmentSlot::{Chest, Feet, Head, Legs, MainHand, OffHand};
++        // At the minimum GUI size keep all six warnings between Totem Counter and Inventory HUD.
++        let mut index = 0u32;
++        for slot in [MainHand, OffHand, Head, Chest, Legs, Feet] {
++            let Some(stack) = host.local_equipment(slot) else {
+                 continue;
+             };
+             let Some(max_damage) = host.max_damage(stack.item()) else {
+                 continue;
+             };
+-            if max_damage == 0 {
++            let Some(left) = uses_left_to_warn(max_damage, stack.damage()) else {
+                 continue;
+-            }
+-            let damage = stack.damage();
+-            let remaining = max_damage.saturating_sub(damage);
+-            let label = format!("{remaining}");
+-            let color = durability_color(remaining, max_damage);
+-            entries.push((stack, label, color));
+-        }
+-
+-        if entries.is_empty() {
+-            return;
+-        }
+-
+-        let [screen_w, screen_h] = event.draw.size();
+-        let row_h = 18.0_f32;
+-        let mut y = (screen_h - (entries.len() as f32) * row_h - 4.0).max(4.0);
+-
+-        for (stack, label, color) in entries {
+-            let text_w = event.draw.text_width(&label);
+-            let icon_x = (screen_w - 20.0).max(4.0);
+-            let text_x = (icon_x - text_w - 4.0).max(4.0);
+-            let _ = event.draw.item_stack(stack, [icon_x, y], 1.0);
+-            event.draw.text(&label, [text_x, y + 4.0], color, true);
+-            y += row_h;
++            };
++            let x = 6.0 + (index % 3) as f32 * 46.0;
++            let y = 52.0 + (index / 3) as f32 * 18.0;
++            let _ = event.draw.item_stack(&stack, [x, y], 16.0);
++            let color = if left <= 2 { 0xFFFF_5555 } else { 0xFFFF_FF55 };
++            event.draw.text(&format!("! {left}"), [x + 20.0, y + 4.0], color, true);
++            index += 1;
+         }
+     }
+ }
+ 
+ #[cfg(test)]
+ mod tests {
+-    use super::{GREEN, RED, WHITE, YELLOW, durability_color};
++    use super::uses_left_to_warn;
+ 
+     #[test]
+-    fn maps_durability_percentages_to_expected_colors() {
+-        assert_eq!(durability_color(90, 100), GREEN);
+-        assert_eq!(durability_color(60, 100), WHITE);
+-        assert_eq!(durability_color(25, 100), YELLOW);
+-        assert_eq!(durability_color(10, 100), RED);
++    fn only_warn_for_damageable_equipment_at_or_below_ten() {
++        assert_eq!(uses_left_to_warn(0, 0), None);
++        assert_eq!(uses_left_to_warn(1561, 1550), None);
++        assert_eq!(uses_left_to_warn(1561, 1551), Some(10));
++        assert_eq!(uses_left_to_warn(1561, 1560), Some(1));
++        assert_eq!(uses_left_to_warn(1561, 1562), Some(0));
+     }
+ }

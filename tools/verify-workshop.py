@@ -40,6 +40,10 @@ def verify():
                     or package.testzip() is not None):
                 raise ValueError("Unexpected Workshop AE2 replacement")
         print("ae2_horizon", ae2["version"], "verified")
+        viewer = STAGE["tool"]("tool-wear")
+        stock = HARVEST["obtain"](viewer["STOCK"], scratch, cache, False)
+        viewer["payload"](stock.read_bytes())
+        print("durabilityviewer", STAGE["read"]("pack/tool-wear.json")["version"], "verified")
         for key, pin in pins.items():
             if (not HARVEST["reviewed_archive"](key, pin)
                     or HARVEST["TRIAL"]["released_filename"](pin["url"]) != pin["file"]):

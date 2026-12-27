@@ -68,7 +68,7 @@ One guest joined a loopback server with the eight world ZIPs. The first sweep fo
 | Clumps | Two overlapping XP orbs valued 2 and 3 became one orb valued 5 with count 1. | [32,768 XP preserved](outlands-field.md). Check mixed larger groups. |
 | Crystalix | Server recognized all 4 recipe IDs. Crafted four bordered glass blocks using ordinary glass and iron. Placed a block beside an Xtones tile. | Transparency settings and other variants. |
 | Day Counter | Outlands dedicated: command reported 24,000 ticks per day. Advanced time to tick 23,980. The HUD rolled from Day 0 to [Day 1](images/outlands-door.png) when the timeline rolled over. Day 1 persisted after restarting. | Other dimensions and longer sessions. |
-| Durability Viewer | This viewer cannot read equipment on a remote guest. The earlier percentage display came from Inventory HUD Next. [Details](outlands-hud.md#tool-wear-and-repair) | Standalone rendering on this nightly. |
+| Durability Viewer | [Low durability warnings](outlands-hud.md#tool-wear-and-repair) use client equipment. Inventory HUD Next supplies the counts at the hotbar. | The unmodified viewer shows no warning on this nightly. |
 | Enchantment Descriptions | A Sharpness II book showed the damage explanation beneath its enchantment. | Multiple enchantments on one book. |
 | Factory Blocks | Server recognized the single recipe ID. Four iron ingots and four stone produced 32 Factory blocks. Placed one by the trapdoor. | Other finishes. |
 | Flesh to Leather | Server recognized the single recipe ID. Outlands dedicated: zombie-flesh recipe unlocked by command. The furnace consumed one rotten flesh and returned one leather. | [Hopper feeding and seven XP passed](outlands-field.md). Check output extraction. |

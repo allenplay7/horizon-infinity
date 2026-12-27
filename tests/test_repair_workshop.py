@@ -82,6 +82,10 @@ class TestWorkshopRepair(unittest.TestCase):
         self.layers = self.home / "resourcepacks" / GLOBALS["LAYERS"]
         self.layers.parent.mkdir()
         self.layers.write_bytes(b"cinnamon layers")
+        self.wear = self.home / "horizon-mods" / "durabilityviewer.hmod"
+        self.wear.write_bytes(b"fixed wear")
+        self.stock_wear_digest = sha256(b"stock wear").hexdigest()
+        self.wear_digest = sha256(b"fixed wear").hexdigest()
         self.crystalite_digest = sha256(b"crystalite layers").hexdigest()
         self.cinnamon_digest = sha256(b"cinnamon layers").hexdigest()
         self.old = {"dimstorage": {"version": "0.2.37", "sha256": "old"},
@@ -98,6 +102,10 @@ class TestWorkshopRepair(unittest.TestCase):
             False: self.new,
         }
         self.pins = {
+            "pack/tool-wear.json": {
+                "id": "durabilityviewer", "file": self.wear.name, "sha256": self.wear_digest,
+                "source": {"file": self.wear.name, "sha256": self.stock_wear_digest},
+            },
             "pack/workshop-cinnamon.json": {
                 "previous_sha256": self.crystalite_digest, "resource_sha256": self.cinnamon_digest,
                 "expandeddelight": "reviewed",
@@ -119,7 +127,8 @@ class TestWorkshopRepair(unittest.TestCase):
         self.receipt.write_text(json.dumps({
             "native": old_hashes, "world": {"pack": "hash"},
             "resources": {self.layers.name: self.cinnamon_digest},
-            "client": {"ae2_horizon": "old WASM"}, "server": {"ae2_horizon": "old WASM"},
+            "client": {"ae2_horizon": "old WASM", "durabilityviewer": self.wear_digest},
+            "server": {"ae2_horizon": "old WASM"},
         }))
         self.config = self.workshop / "server/server.toml"
         old_engine = json.dumps((self.versions / OLD / "horizon-client.exe").as_posix())
@@ -128,7 +137,7 @@ class TestWorkshopRepair(unittest.TestCase):
         self.save.parent.mkdir(parents=True)
         self.save.write_bytes(b"existing world")
         self.files = (self.support, self.combined, self.receipt, self.config, self.save, self.entry,
-                      self.layers, *self.jei_files, *self.archives)
+                      self.layers, self.wear, *self.jei_files, *self.archives)
         self.baseline = tuple(path.read_bytes() for path in self.files)
         self.launcher = Launcher(self.home)
 
@@ -137,6 +146,7 @@ class TestWorkshopRepair(unittest.TestCase):
         self.verify_engine = Mock(return_value=self.engine)
         self.patch_jei = Mock(side_effect=self.install_jei)
         self.render_layers = Mock(return_value=b"cinnamon layers")
+        self.patch_wear = Mock(return_value=b"fixed wear")
         self.upgrade_jei = Mock(side_effect=self.install_jei)
         self.patch_ae2 = Mock(side_effect=lambda original, _: {
             b"old WASM": b"new WASM"}[original])
@@ -153,6 +163,8 @@ class TestWorkshopRepair(unittest.TestCase):
                                          "install_jei": self.patch_jei, "upgrade_jei": self.upgrade_jei,
                                          "ae2_payload": self.patch_ae2}}[name]))
         self.enterContext(patch.dict(GLOBALS["PAIR"], read=self.pins.__getitem__))
+        self.enterContext(patch.dict(GLOBALS["PAIR"]["wear_payload"].__globals__,
+                                     tool=lambda name: {"tool-wear": {"payload": self.patch_wear}}[name]))
         self.enterContext(patch.dict(GLOBALS["CHECK"], native_pins=lambda **_: (None, {key: {} for key in self.old}),
                                      source_hash=self.source_hash))
         self.enterContext(patch.dict(GLOBALS["FIX"], install=self.fix_chest))
@@ -186,7 +198,8 @@ class TestWorkshopRepair(unittest.TestCase):
         self.assertEqual(json.loads(self.receipt.read_bytes()),
                          {"native": combined["native_sources"], "world": {"pack": "hash"},
                           "resources": {self.layers.name: self.cinnamon_digest},
-                          "client": {"ae2_horizon": "new WASM"}, "server": {"ae2_horizon": "new WASM"}})
+                          "client": {"ae2_horizon": "new WASM", "durabilityviewer": self.wear_digest},
+                          "server": {"ae2_horizon": "new WASM"}})
         self.assertEqual([path.read_bytes() for path in self.archives], [b"new WASM", b"new WASM"])
         self.assertEqual(tomllib.loads(self.config.read_text())["engine"],
                          {"path": (self.engine / "horizon-client.exe").as_posix(), "resources": "verified"})
@@ -326,7 +339,8 @@ class TestWorkshopRepair(unittest.TestCase):
         for path, previous_content in zip(self.files, before, strict=True):
             if path == self.receipt:
                 self.assertEqual(json.loads(path.read_bytes()), json.loads(previous_content) | {
-                    "client": {"ae2_horizon": "newer WASM"}, "server": {"ae2_horizon": "newer WASM"},
+                    "client": {"ae2_horizon": "newer WASM", "durabilityviewer": self.wear_digest},
+                    "server": {"ae2_horizon": "newer WASM"},
                 })
             elif path in self.archives:
                 self.assertEqual(path.read_bytes(), b"newer WASM")
@@ -424,8 +438,47 @@ class TestWorkshopRepair(unittest.TestCase):
                 self.assertEqual(tuple(path.read_bytes() for path in self.files), before)
                 self.assertEqual(self.launcher.builds, 0)
 
+    def set_stock_wear(self):
+        self.wear.write_bytes(b"stock wear")
+        receipt = json.loads(self.receipt.read_bytes())
+        receipt["client"]["durabilityviewer"] = self.stock_wear_digest
+        self.receipt.write_text(json.dumps(receipt))
+
+    def test_wear_only_upgrade_changes_only_client_mod_and_receipt(self):
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.set_stock_wear()
+        before = {path: path.read_bytes() for path in self.files}
+        self.reuse.reset_mock()
+        self.patch_ae2.reset_mock()
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.assertEqual(self.wear.read_bytes(), b"fixed wear")
+        expected = json.loads(before[self.receipt])
+        expected["client"]["durabilityviewer"] = self.wear_digest
+        self.assertEqual(json.loads(self.receipt.read_bytes()), expected)
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertTrue(self.launcher.rows[0]["selected"])
+        self.reuse.assert_not_called()
+        self.patch_ae2.assert_not_called()
+        self.patch_wear.assert_called_once_with(b"stock wear")
+        self.assertEqual({path: path.read_bytes() for path in self.files if path not in (self.wear, self.receipt)},
+                         {path: data for path, data in before.items() if path not in (self.wear, self.receipt)})
+        self.assertFalse(REPAIR(self.launcher, self.versions)[1])
+
+    def test_wear_only_repair_rolls_back_on_failed_final_check(self):
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.set_stock_wear()
+        before = tuple(path.read_bytes() for path in self.files)
+        self.check.side_effect = [None, ValueError("final check failed")]
+        with self.assertRaisesRegex(ValueError, "final check failed"):
+            REPAIR(self.launcher, self.versions)
+        self.assertEqual(tuple(path.read_bytes() for path in self.files), before)
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertFalse((self.workshop / ".repair-dimstorage").exists())
+
     def test_joint_upgrade_rolls_back_layers_and_native_changes(self):
-        before = self.set_crystalite_pack()
+        self.set_crystalite_pack()
+        self.set_stock_wear()
+        before = tuple(path.read_bytes() for path in self.files)
         self.check.side_effect = [None, ValueError("final check failed")]
         with self.assertRaisesRegex(ValueError, "final check failed"):
             REPAIR(self.launcher, self.versions)

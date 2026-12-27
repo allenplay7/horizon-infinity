@@ -134,7 +134,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Better Ping Display <br>`betterpingdisplay` | 1.0.2 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Block Meter <br>`blockmeter` | 0.1.0 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Boat Item View <br>`boatiview` | 1.0.3 | See individual result and limitations | [Outlands](outlands-checks.md) |
-| Durability Viewer <br>`durabilityviewer` | 1.13.1 | See individual result and limitations | [Outlands](outlands-checks.md) |
+| Durability Viewer <br>`durabilityviewer` | 1.13.1+infinity.1 | Low durability warnings | [Tool wear](outlands-hud.md#tool-wear-and-repair) |
 | Enchantment Descriptions <br>`ench_desc` | 1.0.5 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | FPS Counter <br>`fps_overlay` | 3.0.4 | FPS display | [Client trial](client-extras.md) |
 | Inventory HUD Next <br>`inventory_hud_next` | 1.0.0 | See individual result and limitations | [Outlands](outlands-checks.md) |

@@ -3,6 +3,7 @@ from contextlib import redirect_stderr, redirect_stdout
 import hashlib
 from pathlib import Path
 import io
+import json
 import runpy
 import subprocess
 import tempfile
@@ -55,6 +56,16 @@ class InstallNativeViewerTests(unittest.TestCase):
                 switch("launcher.exe", "new")
         self.assertEqual(Path(loader.call_args.args[0]).name, "outlands-viewer.py")
 
+    def test_tool_wear_preflight_skips_non_full_profiles(self):
+        prepare = TOOL["client_tool_wear"]
+        pins = {"durabilityviewer": {}}
+        worker = Mock()
+        with patch.dict(prepare.__globals__, {"runpy": SimpleNamespace(run_path=worker)}):
+            for args in ([], ["--outlands", "--bare"], ["--outlands", "--world-packs"]):
+                with self.subTest(args=args):
+                    self.assertIsNone(prepare(TOOL["parse_args"](args), Path("unused"), pins))
+        worker.assert_not_called()
+
     def test_install_orders_native_viewer_after_staging_and_always_restores_selection(self):
         for mode in ("stock", "native", "failed"):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temporary:
@@ -69,6 +80,21 @@ class InstallNativeViewerTests(unittest.TestCase):
         digest = lambda data: hashlib.sha256(data).hexdigest()
         paged = cache / "batched.hmod"
         paged.write_bytes(b"batched fixture")
+        wear_file = "durabilityviewer.hmod"
+        wear_stock, wear_patch = b"stock wear fixture", b"patched wear fixture"
+        (cache / wear_file).write_bytes(wear_stock)
+        wear_source = {"file": wear_file, "version": "1.13.1", "sha256": digest(wear_stock)}
+        pack = scratch / "pack"
+        pack.mkdir()
+        (pack / "tool-wear.json").write_text(json.dumps({
+            "id": "durabilityviewer", "version": "1.13.1+infinity.1", "file": wear_file,
+            "sha256": digest(wear_patch), "source": wear_source,
+        }), encoding="utf-8")
+
+        def patch_wear(original):
+            self.assertEqual(original, wear_stock)
+            events.append("verify wear")
+            return wear_patch
 
         def stage_patches(args, downloads, pins):
             self.assertEqual(downloads, cache)
@@ -76,11 +102,16 @@ class InstallNativeViewerTests(unittest.TestCase):
             events.append("verify viewer")
             return {"jei_horizon": (paged, digest(paged.read_bytes()))}
 
-        pin = {"jei_horizon": {"sha256": digest(stock_mod), "url": "https://example.test/fixture.hmod"}}
+        pin = {
+            "jei_horizon": {"sha256": digest(stock_mod), "url": "https://example.test/fixture.hmod"},
+            "durabilityviewer": dict(wear_source, url=f"https://example.test/{wear_file}"),
+        }
         dist = scratch / "dist"
         dist.mkdir()
         with ZipFile(dist / "horizon-infinity-0.1.0-experimental.4.hpack", "w") as archive:
-            archive.writestr("horizon-modpack.toml", f'[[mods]]\nid="jei_horizon"\nsha256="{digest(stock_mod)}"\n')
+            archive.writestr("horizon-modpack.toml", "".join(
+                f'[[mods]]\nid="{key}"\nsha256="{item["sha256"]}"\n' for key, item in pin.items()
+            ))
         home = scratch / "new-profile"
         existing = {"id": "existing", "name": "Existing", "home": str(scratch / "existing"), "selected": True}
         rows = [existing]
@@ -101,6 +132,9 @@ class InstallNativeViewerTests(unittest.TestCase):
             self.assertEqual(profile, home)
             self.assertEqual((home / "horizon-mods/batched.hmod").read_bytes(), b"batched fixture")
             self.assertFalse((home / "horizon-mods/fixture.hmod").exists())
+            installed_wear = home / "horizon-mods" / wear_file
+            self.assertEqual(installed_wear.read_bytes(), wear_patch)
+            self.assertFalse(installed_wear.samefile(cache / wear_file))
 
         def extra_stage(profile, **_kwargs):
             self.assertEqual(profile, home)
@@ -124,6 +158,7 @@ class InstallNativeViewerTests(unittest.TestCase):
             "build-frontier.py": {"build": Mock(return_value=pin)},
             "generate-configs.py": {"seed_outlands": Mock(), "apply": Mock()},
             "stage-client-extras.py": {"read_lock": Mock(return_value={}), "verify_additions": Mock(), "stage": extras},
+            "tool-wear.py": {"payload": patch_wear},
         }
         install = TOOL["install"]
         args = TOOL["parse_args"](["unused-launcher", "--outlands", *(FLAGS if mode != "stock" else ())])
@@ -142,6 +177,8 @@ class InstallNativeViewerTests(unittest.TestCase):
                 else:
                     install(args)
         self.assertLess(events.index("verify viewer"), events.index("create"))
+        self.assertLess(events.index("verify wear"), events.index("create"))
+        self.assertEqual((cache / wear_file).read_bytes(), wear_stock)
         self.assertTrue(existing["selected"])
         self.assertEqual(events[-1], "select")
         self.assertEqual(switcher.call_count, int(mode != "stock"))

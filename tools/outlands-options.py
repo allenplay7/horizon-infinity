@@ -3,6 +3,7 @@
 
 import hashlib
 import json
+import re
 import runpy
 from pathlib import Path
 
@@ -11,6 +12,7 @@ EXPEDITION_ID = "infinity_expedition"
 EXPEDITION_FILE = "infinity_expedition-0.1.0.hmod"
 EXPEDITION_SHA256 = "00697f6bada3bd4e5893d43c210e5ccddb362a462fd69c1ff1b1ef6495fd9b8e"
 CORE_DIRECTORIES = {"infinity_core": "dist", "infinity_expedition_core": "progression/build"}
+TOOL_WEAR = "durabilityviewer"
 
 
 def full_outlands(args):
@@ -63,6 +65,19 @@ def stage_patches(args, cache, pins):
         worker = runpy.run_path(str(Path(__file__).with_name("miner-inventory.py")))
         patches.update(worker["verify"](cache, pins))
     return patches
+
+
+def tool_wear_pin(root, stock):
+    original = {"file": stock["url"].rsplit("/", 1)[-1], "version": stock["version"],
+                "sha256": stock["sha256"]}
+    pin = json.loads((root / "pack/tool-wear.json").read_bytes())
+    if (pin["id"] != TOOL_WEAR or pin["source"] != original
+            or pin["file"] != original["file"] or pin["file"] != "durabilityviewer.hmod"
+            or pin["version"] != "1.13.1+infinity.1"
+            or not re.fullmatch(r"[a-f0-9]{64}", pin["sha256"])
+            or pin["sha256"] == original["sha256"]):
+        raise ValueError("Unexpected reviewed Durability Viewer pin")
+    return pin
 
 
 def select_archive(cache, key, pin, patches):

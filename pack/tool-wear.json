@@ -1,0 +1,14 @@
+{
+  "id": "durabilityviewer",
+  "version": "1.13.1+infinity.1",
+  "file": "durabilityviewer.hmod",
+  "sha256": "efddb586b56877ac1bdf8d6aaf2ee0599878d492328c79bcf2e43ef11f5a9efb",
+  "source": {
+    "file": "durabilityviewer.hmod",
+    "version": "1.13.1",
+    "sha256": "aaa616735757b90a6f87621571c44b2bafa43264682422b5ca19662ec1181c9e"
+  },
+  "delta_sha256": "3fb40c2ef4b4742403ec8d44b4688c7ad60c1580b47bc7dd8fb92f59781c995d",
+  "patch_sha256": "f9e3f01a5b1291fcf3001f68d6007e856885eca040e5bc0888f5770c7545c0fb",
+  "lib_sha256": "1b2ffd6a665138ce896d562ad084d48dc83cfc52bff3fc0a269e7965ebfb13c6"
+}

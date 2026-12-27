@@ -1,0 +1,354 @@
+{
+  "clients": [
+    "1.13.1",
+    "1.13.1+infinity.1"
+  ],
+  "first_warning_pixels": [
+    {
+      "view": 0,
+      "stage": "healthy",
+      "red": 0,
+      "yellow": 0
+    },
+    {
+      "view": 1,
+      "stage": "healthy",
+      "red": 0,
+      "yellow": 0
+    },
+    {
+      "view": 0,
+      "stage": "yellow",
+      "red": 0,
+      "yellow": 0
+    },
+    {
+      "view": 1,
+      "stage": "yellow",
+      "red": 0,
+      "yellow": 148
+    },
+    {
+      "view": 0,
+      "stage": "red",
+      "red": 0,
+      "yellow": 0
+    },
+    {
+      "view": 1,
+      "stage": "red",
+      "red": 88,
+      "yellow": 0
+    },
+    {
+      "view": 0,
+      "stage": "clear",
+      "red": 0,
+      "yellow": 0
+    },
+    {
+      "view": 1,
+      "stage": "clear",
+      "red": 0,
+      "yellow": 0
+    },
+    {
+      "view": 0,
+      "stage": "custom",
+      "red": 0,
+      "yellow": 0
+    },
+    {
+      "view": 1,
+      "stage": "custom",
+      "red": 0,
+      "yellow": 148
+    },
+    {
+      "view": 0,
+      "stage": "sixslots",
+      "red": 0,
+      "yellow": 0
+    },
+    {
+      "view": 1,
+      "stage": "sixslots",
+      "red": 0,
+      "yellow": 148
+    },
+    {
+      "view": 0,
+      "stage": "lasttwo",
+      "red": 0,
+      "yellow": 0
+    },
+    {
+      "view": 1,
+      "stage": "lasttwo",
+      "red": 88,
+      "yellow": 0
+    },
+    {
+      "view": 0,
+      "stage": "left1",
+      "red": 0,
+      "yellow": 0
+    },
+    {
+      "view": 1,
+      "stage": "left1",
+      "red": 72,
+      "yellow": 0
+    },
+    {
+      "view": 0,
+      "stage": "left0",
+      "red": 0,
+      "yellow": 0
+    },
+    {
+      "view": 1,
+      "stage": "left0",
+      "red": 0,
+      "yellow": 0
+    }
+  ],
+  "server": {
+    "healthy": [
+      {
+        "damage": 1550,
+        "cobble": 1
+      },
+      {
+        "damage": 1550,
+        "cobble": 1
+      }
+    ],
+    "yellow": [
+      {
+        "damage": 1551,
+        "cobble": 2
+      },
+      {
+        "damage": 1551,
+        "cobble": 2
+      }
+    ],
+    "red": [
+      {
+        "damage": 1559,
+        "cobble": 2
+      },
+      {
+        "damage": 1559,
+        "cobble": 2
+      }
+    ],
+    "clear": [
+      {
+        "damage": 1559,
+        "cobble": 2
+      },
+      {
+        "damage": 1559,
+        "cobble": 2
+      }
+    ],
+    "custom": [
+      {
+        "damage": 1551,
+        "cobble": 2
+      },
+      {
+        "damage": 1551,
+        "cobble": 2
+      }
+    ],
+    "sixslots": [
+      {
+        "damage": 1551,
+        "cobble": 2
+      },
+      {
+        "damage": 1551,
+        "cobble": 2
+      }
+    ],
+    "lasttwo": [
+      {
+        "damage": 1559,
+        "cobble": 2
+      },
+      {
+        "damage": 1559,
+        "cobble": 2
+      }
+    ],
+    "left1": [
+      {
+        "damage": 1560,
+        "cobble": 3
+      },
+      {
+        "damage": 1560,
+        "cobble": 3
+      }
+    ],
+    "left0": [
+      {
+        "damage": null,
+        "cobble": 4
+      },
+      {
+        "damage": null,
+        "cobble": 4
+      }
+    ]
+  },
+  "mining": {
+    "break": [
+      {
+        "block": "minecraft:air",
+        "block_before": "minecraft:stone",
+        "drops": {},
+        "held": {
+          "components": "{\"minecraft:damage\":1551}",
+          "count": 1,
+          "damage": 1551,
+          "durability_left": 10,
+          "item": "minecraft:diamond_pickaxe",
+          "max_damage": 1561
+        },
+        "items_left_on_ground": 0,
+        "ok": true,
+        "on_ground": [],
+        "picked_up": {
+          "minecraft:cobblestone": 1
+        },
+        "pos": [
+          417,
+          221,
+          300
+        ],
+        "ticks": 11
+      },
+      {
+        "block": "minecraft:air",
+        "block_before": "minecraft:stone",
+        "drops": {},
+        "held": {
+          "components": "{\"minecraft:damage\":1551}",
+          "count": 1,
+          "damage": 1551,
+          "durability_left": 10,
+          "item": "minecraft:diamond_pickaxe",
+          "max_damage": 1561
+        },
+        "items_left_on_ground": 0,
+        "ok": true,
+        "on_ground": [],
+        "picked_up": {
+          "minecraft:cobblestone": 1
+        },
+        "pos": [
+          423,
+          221,
+          300
+        ],
+        "ticks": 6
+      }
+    ],
+    "mine1": [
+      {
+        "block": "minecraft:air",
+        "block_before": "minecraft:stone",
+        "drops": {},
+        "held": {
+          "components": "{\"minecraft:damage\":1560}",
+          "count": 1,
+          "damage": 1560,
+          "durability_left": 1,
+          "item": "minecraft:diamond_pickaxe",
+          "max_damage": 1561
+        },
+        "items_left_on_ground": 0,
+        "ok": true,
+        "on_ground": [],
+        "picked_up": {
+          "minecraft:cobblestone": 1
+        },
+        "pos": [
+          417,
+          221,
+          300
+        ],
+        "ticks": 11
+      },
+      {
+        "block": "minecraft:air",
+        "block_before": "minecraft:stone",
+        "drops": {},
+        "held": {
+          "components": "{\"minecraft:damage\":1560}",
+          "count": 1,
+          "damage": 1560,
+          "durability_left": 1,
+          "item": "minecraft:diamond_pickaxe",
+          "max_damage": 1561
+        },
+        "items_left_on_ground": 0,
+        "ok": true,
+        "on_ground": [],
+        "picked_up": {
+          "minecraft:cobblestone": 1
+        },
+        "pos": [
+          423,
+          221,
+          300
+        ],
+        "ticks": 11
+      }
+    ],
+    "mine0": [
+      {
+        "block": "minecraft:air",
+        "block_before": "minecraft:stone",
+        "drops": {},
+        "held": null,
+        "items_left_on_ground": 0,
+        "ok": true,
+        "on_ground": [],
+        "picked_up": {
+          "minecraft:cobblestone": 1,
+          "minecraft:diamond_pickaxe": -1
+        },
+        "pos": [
+          417,
+          221,
+          300
+        ],
+        "ticks": 11
+      },
+      {
+        "block": "minecraft:air",
+        "block_before": "minecraft:stone",
+        "drops": {},
+        "held": null,
+        "items_left_on_ground": 0,
+        "ok": true,
+        "on_ground": [],
+        "picked_up": {
+          "minecraft:cobblestone": 1,
+          "minecraft:diamond_pickaxe": -1
+        },
+        "pos": [
+          423,
+          221,
+          300
+        ],
+        "ticks": 11
+      }
+    ]
+  }
+}

@@ -808,6 +808,29 @@
           "observation": "The HUD port does not register a profile configuration reader."
         },
         "status": "fixed-reviewed"
+      },
+      "1.13.1+infinity.1": {
+        "atm_comparison": {
+          "status": "no-mapped-atm-project"
+        },
+        "layers": [
+          "tool-wear"
+        ],
+        "local_variant": {
+          "change": "Use client equipment to warn at ten remaining uses or fewer.",
+          "generator": "tools/tool-wear.py",
+          "pin": "pack/tool-wear.json",
+          "replaces_version": "1.13.1",
+          "scope": "Full Outlands and Workshop clients"
+        },
+        "migration": "The warning uses no profile settings. Inventory HUD Next stays independent.",
+        "readers": [],
+        "seeds": [],
+        "source_review": {
+          "evidence": "src/lib.rs",
+          "observation": "The HUD port does not register a profile configuration reader."
+        },
+        "status": "fixed-reviewed"
       }
     },
     "easymagic": {
@@ -3314,9 +3337,9 @@
     "package_ids": 131,
     "statuses": {
       "data-defined": 68,
-      "fixed-reviewed": 23,
+      "fixed-reviewed": 24,
       "reader-recorded": 44
     },
-    "version_rows": 135
+    "version_rows": 136
   }
 }

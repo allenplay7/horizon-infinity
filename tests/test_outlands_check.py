@@ -78,6 +78,33 @@ class InstalledOutlandsTests(unittest.TestCase):
             self.assertEqual(len(names), len(pins))
         self.assertEqual(len(TOOL["read"]("tests/structures.json")["outlands"]["world_zips"]), 8)
 
+    def test_tool_wear_accepts_the_two_pinned_editions_at_the_same_path(self):
+        filename = "durabilityviewer.hmod"
+        stock, patched = b"stock fixture", b"patch fixture"
+        source = {"file": filename, "version": "1.13.1", "sha256": hashlib.sha256(stock).hexdigest()}
+        pin = {"id": "durabilityviewer", "file": filename, "version": "1.13.1+infinity.1",
+               "sha256": hashlib.sha256(patched).hexdigest(), "source": source}
+        pins = {"durabilityviewer": dict(source, url=f"https://example.test/{filename}")}
+        select = TOOL["select_tool_wear_pin"]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "pack").mkdir()
+            (root / "pack/tool-wear.json").write_text(json.dumps(pin), encoding="utf-8")
+            mods = root / "horizon-mods"
+            mods.mkdir()
+            with patch.dict(select.__globals__, {"ROOT": root}):
+                for body in (stock, patched, b"unexpected fixture"):
+                    with self.subTest(body=body):
+                        (mods / filename).write_bytes(body)
+                        wanted = {filename: source["sha256"]}
+                        select(mods, pins, wanted)
+                        errors = TOOL["audit_files"](mods, wanted, ".hmod")
+                        self.assertEqual(errors, [f"Different SHA-256 for {filename}"]
+                                         if body not in (stock, patched) else [])
+                wanted = {}
+                select(mods, {}, wanted)
+                self.assertEqual(TOOL["audit_files"](mods, wanted, ".hmod"), [f"Extra package {filename}"])
+
     def test_combined_playtest_still_matches_installer(self):
         data = TOOL["read"]("tests/outlands-extras.json")
         world = TOOL["world_pins"]()

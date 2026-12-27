@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Tool wear warnings](docs/outlands-hud.md#tool-wear-and-repair) appear at ten uses or fewer on updated full clients. Inventory HUD Next still shows the regular counts beside the hotbar.
+
 - [Update Workshop](docs/workshop-terminal.md#update-workshop) to fix false offline messages and repeated clicks on a shared AE2 crafting CPU. [Two players finished the same paused order](docs/workshop-terminal.md#keep-the-cpu-display-in-sync) after updating the server and both clients.
 
 - [Update Workshop](docs/workshop-terminal.md#update-workshop) to fix [cinnamon saplings](docs/workshop-checks.md#cinnamon-saplings-and-xnet-blocks). We also checked all five XNet replacement models and [two players sharing one crafting CPU](docs/workshop-terminal.md#two-players-using-one-crafting-cpu).

@@ -15,11 +15,11 @@ Fresh full installs include [block drop and Miner fixes](outlands-drops.md). Use
 
 **Use InfinityOutlandsPlus.** Creating a different world through the menu skips the prepared world ZIPs. Keep the registration companion and ZIPs enabled for the life of this save. Removing Nullscape can prevent it from opening.
 
-The installer checks 62 registry packages, three client extras, the registration companion, Infinity Core, [Expedition quests](outlands.md#expedition-quests), Compact Blocks and ten world ZIPs. It patches [WAILA multiplayer replies](outlands-multiplayer.md#block-details-after-a-disconnect), [Chunk Map loading](map-recovery.md), [JEI recipe loading](outlands-viewer.md), [Refined Storage](outlands-power.md) and [Miner inventories](outlands-drops.md). These fixes run without a native build. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
+The installer checks 62 registry packages, three client extras, the registration companion, Infinity Core, [Expedition quests](outlands.md#expedition-quests), Compact Blocks and ten world ZIPs. It patches [WAILA multiplayer replies](outlands-multiplayer.md#block-details-after-a-disconnect), [Chunk Map loading](map-recovery.md), [JEI recipe loading](outlands-viewer.md), [Refined Storage](outlands-power.md), [Miner inventories](outlands-drops.md) and [tool wear](outlands-hud.md#tool-wear-and-repair). These fixes run without a native build. It restores the previous launcher selection. If you already have a profile with this name, the installer stops to protect it. Use a fresh, separate launcher environment for testing. Keep existing worlds on their original setup. The [original release](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.4) and its registry-only `.hpack` predate this installer.
 
 ## Install Workshop with Outlands
 
-**Existing Workshop players** can [repair the installed profile](workshop-terminal.md#update-workshop) without creating a new world. This updates ME terminals and JEI and includes the [DimStorage fix](workshop-dimensional.md).
+**Existing Workshop players** can [repair the installed profile](workshop-terminal.md#update-workshop) without creating a new world. This updates ME terminals and JEI and includes the [DimStorage fix](workshop-dimensional.md) and [low durability warnings](outlands-hud.md#tool-wear-and-repair).
 
 After steps 1 and 2 above, choose this command for [Workshop, Harvest, Automation and Outlands together](workshop-full.md). You only need one install. Keep the project and game on the same drive. **Native mods run with your Windows account permissions.** The launcher remembers this permission.
 
@@ -63,11 +63,13 @@ Existing saves keep their original world packs. To change only the extras on a s
 
 | Option | Why it stays separate |
 | --- | --- |
-| Amplified Nether | Replaces Nether terrain settings, sets the noise height to 256 and adds more gold, quartz and ancient debris. Existing worlds could have abrupt terrain changes. |
-| Better Bites | Replaces stew recipes and cake loot, gives early access to Strength and Resistance, and needs additional client assets. |
-| Silly Eatables | Adds inexpensive cobwebs and repeatable high-tier food effects that change Workshop progression. |
+| Amplified Nether | Changes 23 vanilla world generation files. It doubles Nether noise height from 128 to 256 and doubles placement attempts for gold, quartz and small debris veins. Existing worlds could have abrupt terrain changes. |
+| Better Bites | Changes four vanilla recipes and 18 loot tables. One beetroot and eight gold nuggets give Strength I and Resistance I for 90 seconds. It also includes 17 client assets. |
+| Silly Eatables | Four sugar make a food that grants Speed V for 15 seconds. Four sugar and one string make a cobweb. Both change early progression. |
 
-[Review the three exclusions](../pack/supplements.json) · [See the structures included by default](structures.md)
+We checked all three against Minecraft 26.4.1, 13 Workshop world ZIPs, 119 client packages and three resource packs. We found no shared resource paths or conflicting exact recipe inputs with the Workshop files. The vanilla changes above are why they stay separate. The check reads files only. It cannot predict in-game balance, tag matches or recipes generated at runtime.
+
+[Audit results](../tests/supplement-exclusions.json) · [Repeat the check](../tools/audit-exclusions.py) · [Review the three exclusions](../pack/supplements.json) · [See the structures included by default](structures.md)
 
 <a id="add-world-packs"></a>
 

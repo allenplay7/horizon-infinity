@@ -117,6 +117,16 @@ def audit_files(folder, wanted, suffix):
     return errors
 
 
+def select_tool_wear_pin(mods, pins, archives):
+    stock = pins.get(OPTIONS["TOOL_WEAR"])
+    if stock is None:
+        return
+    pin = OPTIONS["tool_wear_pin"](ROOT, stock)
+    path = mods / pin["file"]
+    if not path.is_symlink() and path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == pin["sha256"]:
+        archives[pin["file"]] = pin["sha256"]
+
+
 def audit_flags(lines, ids):
     flags = {}
     errors = []
@@ -293,6 +303,7 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
     extras_pins = read("pack/client-extras.json")["packages"]
     extras = tracked_extras(profile, server, extras_pins)
     archives = {pin["url"].split("/")[-1]: pin["sha256"] for pin in pins.values()}
+    select_tool_wear_pin(mods, pins, archives)
     select_miner_pair(mods, pins, archives, require_defaults)
     original_storage, active_storage = storage_pins(mods, pins)
     if active_storage != original_storage:

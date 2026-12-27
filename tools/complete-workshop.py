@@ -174,6 +174,34 @@ def patch_terminal(trial):
     server.hardlink_to(client)
 
 
+def wear_path(client, pin):
+    if (pin["id"] != "durabilityviewer" or pin["file"] != "durabilityviewer.hmod"
+            or pin["source"]["file"] != pin["file"]):
+        raise ValueError("Unexpected Workshop Durability Viewer filename")
+    return client / "horizon-mods" / pin["file"]
+
+
+def wear_payload(original, pin):
+    if hashlib.sha256(original).hexdigest() != pin["source"]["sha256"]:
+        raise ValueError("Unexpected stock Workshop Durability Viewer archive")
+    patched = tool("tool-wear")["payload"](original)
+    if hashlib.sha256(patched).hexdigest() != pin["sha256"]:
+        raise ValueError("Unexpected patched Workshop Durability Viewer archive")
+    return patched
+
+
+def patch_wear(trial):
+    pin = read("pack/tool-wear.json")
+    client = wear_path(trial / "client", pin)
+    ordinary(client)
+    payload = wear_payload(client.read_bytes(), pin)
+    pending = trial / ".tool-wear.hmod"
+    with pending.open("xb") as output:
+        output.write(payload)
+    # The private trial can share the original file with the source and cache.
+    pending.replace(client)
+
+
 def enable_solo_pickup(client, server):
     """Workshop excludes server-only archives from its client. Solo uses an integrated server."""
     key = "autopickup"
@@ -310,6 +338,7 @@ def complete(root, cache, *, reuse=None, apply=False):
         packs = enhance(root, trial, cache, baseline, reuse)
         if native["jei_hzn"] == read("pack/workshop-terminal.json")["jei"]["source"]:
             patch_terminal(trial)
+        patch_wear(trial)
         record = inventory(trial, root) | {"native": native, "world": packs}
         verify_lock(record)
         if apply:
@@ -331,6 +360,12 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
     if previous_ae2 and prior_archive:
         raise ValueError("Ambiguous AE2 repair")
     pins = read("pack/workshop-outlands.json")
+    wear = read("pack/tool-wear.json")
+    key = wear["id"]
+    if key != "durabilityviewer" or pins["client"][key] != wear["source"]["sha256"] or key in pins["server"]:
+        raise ValueError("Unexpected Workshop Durability Viewer pin")
+    if record["client"].get(key) == wear["sha256"]:
+        pins["client"][key] = wear["sha256"]
     # Preserve check support for existing installs of the original 33-project build.
     if record["native"].get("lootr") != pins["native"].get("lootr"):
         upgrade = read("pack/workshop-lootr.json")
