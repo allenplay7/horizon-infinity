@@ -2,7 +2,7 @@
 
 An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage network, explore new structures or start a factory.
 
-**[Registry candidate 0.1.0-rc.2](registry/README.md)** brings 54 mods for exploration and building to a fresh profile. [Release files](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-rc.2) · [Included mods](registry/README.md#included-mods). For machines, quests and custom world packs, use the Windows installer below.
+**[Install the Outlands RC2 preview](registry/README.md#install-the-preview-on-windows)** for 54 mods focused on exploration and building. [Included mods](registry/README.md#included-mods) · [Release files](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-rc.2). For machines, quests and custom world packs, use the full installer below.
 
 **[Download Horizon Infinity](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip)** · [Install on Windows](docs/setup.md) · [Browse the mod list](https://allenplay7.github.io/horizon-infinity/)
 

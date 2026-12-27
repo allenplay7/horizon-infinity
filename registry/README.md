@@ -4,7 +4,28 @@
 
 This is the standalone exploration and building edition. Start a new world. Look for a village, collect metals from Vast Ores and bring your materials home in compressed blocks. The launcher downloads 54 pinned registry packages. You don’t need a native compiler.
 
-**Installation.** Once Horizon lists the pack, open the launcher’s mod browser, choose the Horizon source and Modpacks, then install **Horizon Infinity: Outlands**. A registry submission needs approval before it appears in search. The release archive is for the registry. The Java pack import command does not install it.
+## Install the preview on Windows
+
+Use Minecraft **26.4.1**, Horizon Nightly **2026-12-25** (`0342a42`) and Python **3.11 or later**. Prepare the game and sign in to Horizon Launcher with your Minecraft account first.
+
+1. [Download the current installer ZIP](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip) and extract it. Use the current project ZIP for this command. The original RC2 tag predates the installer.
+2. Open PowerShell in the extracted folder containing `tools` and run the following.
+
+```powershell
+python tools/install-registry.py
+```
+
+3. After verification, run the Play command printed by the installer. With the usual launcher location, it looks like this.
+
+```powershell
+& "$env:LOCALAPPDATA/Programs/Horizon Launcher/horizon-launcher.exe" modpack play horizon_infinity --version nightly-2026-12-25-0342a42
+```
+
+Create a **new world**. To check the installed files later, run `python tools/install-registry.py --check`. This works offline and leaves your settings alone. If you installed the launcher elsewhere, add `--launcher "D:\path\to\horizon-launcher.exe"` to the Python command.
+
+**How the preview works.** Before listing, the installer supplies a temporary index to one launcher command. It checks the pack against the tested SHA-256 and keeps the official download links, pins and revocations for all 54 dependencies. Horizon downloads about 103 MiB and creates a separate `horizon_infinity` profile. The installer refuses an existing profile with that ID. Keep older worlds on their original setup.
+
+**After listing**, choose Horizon as the mod source, select Modpacks and install **Horizon Infinity: Outlands**. The preview installer defers to the official listing once available. The Java import command does not install this archive.
 
 **Already using Workshop or Experimental 4?** Keep those worlds on their original profiles. This candidate has its own ID and omits the full installer’s machines, quest lines, world packs and private compatibility changes. Use [the full installer](../docs/setup.md) for those features.
 
@@ -22,6 +43,8 @@ In Survival with supplied ingredients we made lamps, bordered glass, acacia door
 
 On a separate loopback server we installed the 40 shared and server packages. One allowlisted local guest crafted four lamps and a compressed block. After restarting both game and server, the guest kept the items and unpacked all nine cobblestone. We supplied the materials. This test used local authentication only.
 
+We also ran the [preview installer](../tools/install-registry.py) in an empty Windows profile using the public download links. All 54 packages and six initial settings matched. Repeating the install stopped before overwriting the profile. The offline check kept the edited totem position and a save marker intact. The isolated launcher reached the Microsoft sign-in requirement. The gameplay tests used the prepared game client directly.
+
 ## Known limits
 
 - Horizon skipped ten Repurposed Structures mineshaft pools and one Better Desert Temples doorway pool. Layouts can be incomplete.
@@ -36,6 +59,8 @@ Run `python tools/build-registry.py --check` from the project root with Python 3
 The [MIT license](LICENSE) applies to the original registry pack manifest, settings and original project icon in this directory. The manifest carries the full notice. Other project code and all third-party mods retain their own terms.
 
 The registry checker at `ee172b7b26ebc080a62d0914363e5e3c4de68c84` passed archive, registry review and registry check.
+
+From a Git checkout, run `python tools/verify-registry-release.py` to compare the source build, committed archives, public release and live pins. The command reports listing status. Add `--require-listed` to fail when this version is absent from the index.
 
 ## Included mods
 

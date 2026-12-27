@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Install Outlands RC2 on Windows](registry/README.md#install-the-preview-on-windows) before registry listing. The new installer uses Horizon Launcher for the downloads and checks the installed files.
+
 - [Outlands 0.1.0-rc.2](registry/README.md) removes JEI after a guest join timeout in RC1. The 54-mod release passed solo and dedicated save and reconnect tests.
 
 - [Outlands 0.1.0-rc.1](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-rc.1) was a standalone registry candidate with 55 pinned packages, eight settings and a separate profile. The full Workshop and Outlands installers remain available.
