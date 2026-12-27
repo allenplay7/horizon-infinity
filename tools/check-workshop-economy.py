@@ -3,6 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 from contextlib import redirect_stdout
 from functools import cache
+from hashlib import sha256
 import json
 from pathlib import Path
 import runpy
@@ -136,7 +137,51 @@ def shared_inputs(recipes, tags):
     return pairs
 
 
-def analyze(documents, server_mods, defaults):
+def probe_plan(rows, layers, recipes):
+    """Get candidates, including optional entries. Membership still needs a server test."""
+    possible = defaultdict(set)
+    for (registry, name), groups in layers.items():
+        if registry == "item":
+            for _, _, values in groups:
+                possible[name].update(values)
+    for _, key, row in rows:
+        match = E["TAG"].fullmatch(key)
+        if match and match[2] == "item":
+            for value in row["values"]:
+                if isinstance(value, dict) and value.get("required") is False:
+                    possible[match[1] + ":" + match[3]].add(E["ROUTES"]["identifier"](value["id"]))
+    expanded = CONVERSIONS["witnessed_items"](possible, ())
+    terms = {term for recipe in recipes for slot in recipe.slots for term in slot}
+    ids = {r.output for r in recipes} | {t for t in terms if not t.startswith("#")}
+    tags = {t[1:]: sorted(expanded.get(t[1:], ())) for t in sorted(terms) if t.startswith("#")}
+    return {"items": sorted(ids), "tags": tags}
+
+
+def digest(data):
+    return sha256(json.dumps(data, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def probe_record(plan, context, observations=None):
+    items, tags = plan["items"], plan["tags"]
+    if not all(tags.values()):
+        raise ValueError("Missing tag candidates")
+    if observations is not None:
+        ids, matches = observations
+        expected = set(items) | {"#" + name for name in tags}
+        if set(ids) != expected or not all(v is True for v in ids.values()):
+            raise ValueError("Missing or unrecognized item or tag ID")
+        expected_pairs = {(item, name) for name, values in tags.items() for item in values}
+        actual = {(item, name) for item, group in matches.items() if group for name in group}
+        if (expected_pairs != actual or not all(matches.values()) or
+                not all(matches[item][name] is True for item, name in expected_pairs)):
+            raise ValueError("Missing or failed ingredient tag test")
+    return {"profile_sha256": digest(context), "plan_sha256": digest(plan),
+            "item_ids": len(items), "tag_ids": len(tags),
+            "tagged_items": len({i for v in tags.values() for i in v}),
+            "memberships": sum(map(len, tags.values()))}
+
+
+def analyze(documents, server_mods, defaults, *, evidence=None, plan_out=None):
     active, inactive = [], Counter()
     for record in documents:
         _, path, row = record
@@ -158,7 +203,21 @@ def analyze(documents, server_mods, defaults):
     unresolved = uncertain.get("item", set())
     known = CONVERSIONS["witnessed_items"](items, unresolved)
     report = E["material_review"](layers, additive, recipes)
+    proof = None
+    if evidence is not None:
+        context, record = evidence
+        plan = probe_plan(filtered, layers, recipes)
+        if plan_out is not None:
+            plan_out.update(plan)
+        if record and record == probe_record(plan, context):
+            verified = {key: set(values) for key, values in plan["tags"].items()}
+            proof = {
+                **record,
+                "shared_inputs": shared_inputs(recipes, verified),
+                "conversion_check": CONVERSIONS["check"](recipes, verified),
+            }
     return {
+        "recorded_server_checks": proof,
         "filters": summary,
         "inactive_resources": dict(inactive),
         "recipes_checked": len(recipes),
@@ -178,7 +237,7 @@ def analyze(documents, server_mods, defaults):
     }
 
 
-def audit(client, vanilla, horizon_tags):
+def audit(client, vanilla, horizon_tags, *, plan_out=None):
     root = client / "Workshop"
     pair = load("tools/complete-workshop.py")
     with redirect_stdout(sys.stderr):
@@ -198,7 +257,12 @@ def audit(client, vanilla, horizon_tags):
     if server_mods != set(receipt["server"]) | set(receipt["native"]):
         raise ValueError("Server package set differs from the client data selection")
     rows, overrides = layer_world(docs, paths)
-    result = analyze(rows, server_mods, E["static_convention_tags"](horizon_tags))
+    context = {"profile": receipt, "world_order": [p.name for p in paths],
+               "horizon_tags": E["ARCHIVE"]["file_digest"](horizon_tags), "version": "26.4.1"}
+    record = ROOT / "tests/workshop-ingredients.json"
+    evidence = context, json.loads(record.read_bytes()) if record.is_file() else None
+    result = analyze(rows, server_mods, E["static_convention_tags"](horizon_tags),
+                     evidence=evidence, plan_out=plan_out)
     return {
         "client_packages": len(packages),
         "server_packages": len(server_mods),
@@ -210,6 +274,7 @@ def audit(client, vanilla, horizon_tags):
         "scope": [
             "Saved client pack order and matching files on the server. An unstarted server has no saved order.",
             "Static crafting and cooking candidates use concrete members of known additive tags. Optional references and incomplete tags can hide overlaps.",
+            "Recorded checks reuse dedicated server observations only for the exact profile, pack order and ingredient plan.",
             "A shared input is a review candidate. Only live tests establish which result players receive.",
             "The conversion model also includes stonecutting. It excludes runtime registrations and custom processing.",
         ],
@@ -221,8 +286,11 @@ if __name__ == "__main__":
     parser.add_argument("client", type=Path, help="Workshop profile with a saved InfinityHarvest world")
     parser.add_argument("--vanilla", required=True, type=Path, help="Local Minecraft 26.4.1 JAR")
     parser.add_argument("--horizon-tags", required=True, type=Path, help="Horizon 0342a42 convention_tags.rs")
+    parser.add_argument("--ingredient-plan", action="store_true", help="Print all item and tag candidates instead")
     args = parser.parse_args()
     try:
-        print(json.dumps(audit(args.client, args.vanilla, args.horizon_tags), indent=2))
+        plan = {}
+        result = audit(args.client, args.vanilla, args.horizon_tags, plan_out=plan)
+        print(json.dumps(plan if args.ingredient_plan else result, indent=2))
     except (OSError, KeyError, ValueError) as error:
         parser.exit(1, f"{error}\n")

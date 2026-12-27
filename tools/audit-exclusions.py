@@ -187,8 +187,9 @@ def audit(cache, vanilla_jar, workshop_datapacks, workshop_client=None):
     world = json.loads((ROOT / "pack/workshop-outlands.json").read_bytes())["world"]
     silver = json.loads((ROOT / "pack/workshop-silver.json").read_bytes())
     recipe_file = workshop_datapacks / silver["file"]
-    if hashlib.sha256(recipe_file.read_bytes()).hexdigest() == silver["sha256"]:
-        world[silver["file"]] = silver["sha256"]
+    installed = hashlib.sha256(recipe_file.read_bytes()).hexdigest()
+    if installed in (silver["sha256"], silver["silver_only"]):
+        world[silver["file"]] = installed
     for name, digest in world.items():
         path = workshop_datapacks / name
         verify(path, digest)

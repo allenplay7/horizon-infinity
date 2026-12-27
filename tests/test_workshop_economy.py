@@ -43,6 +43,35 @@ class WorkshopEconomyTests(unittest.TestCase):
         self.assertEqual(pairs[0]["items"], {"m:a": 1, "m:b": 1})
         self.assertFalse(TOOL["shared_inputs"]([mixed, same], {}))
 
+    def test_record_requires_positive_answers_for_every_id_and_membership(self):
+        plan = {"items": ["m:output"], "tags": {"c:metal": ["m:a", "m:b"]}}
+        ids = {"m:output": True, "#c:metal": True}
+        matches = {"m:a": {"c:metal": True}, "m:b": {"c:metal": True}}
+        record = TOOL["probe_record"](plan, {}, (ids, matches))
+        self.assertEqual(record["memberships"], 2)
+        self.assertNotEqual(record, TOOL["probe_record"](plan, {"world": "different"}))
+        for bad_ids, bad_matches in [
+            ({}, matches), (dict(ids, **{"#c:metal": False}), matches),
+            (ids, {"m:a": {"c:metal": True}}),
+            (ids, {**matches, "m:b": {"c:metal": "absent"}}),
+            (ids, {**matches, "m:a": {"c:metal": False}}),
+        ]:
+            with self.assertRaises(ValueError):
+                TOOL["probe_record"](plan, {}, (bad_ids, bad_matches))
+
+    def test_confirmed_optional_tag_exposes_conflict_only_in_matching_profile(self):
+        rows = [("test", "data/c/tags/item/metal.json", {"values": [{"id": "m:a", "required": False}]})]
+        for name, term in (("one", "m:a"), ("two", "#c:metal")):
+            rows.append(("test", f"data/m/recipe/{name}.json",
+                         {"type": "crafting_shapeless", "ingredients": [term], "result": "m:" + name}))
+        plan = {}
+        TOOL["analyze"](rows, {"m"}, {}, evidence=({}, None), plan_out=plan)
+        self.assertEqual(plan["tags"], {"c:metal": ["m:a"]})
+        record = TOOL["probe_record"](plan, {})
+        found = TOOL["analyze"](rows, {"m"}, {}, evidence=({}, record))
+        self.assertEqual(len(found["recorded_server_checks"]["shared_inputs"]), 1)
+        self.assertIsNone(TOOL["analyze"](rows, {"m"}, {}, evidence=({"profile": 1}, record))["recorded_server_checks"])
+
     def test_saved_order_wins_before_conditions(self):
         path = "data/m/recipe/part.json"
         with tempfile.TemporaryDirectory() as tmp:
@@ -79,7 +108,7 @@ class WorkshopEconomyTests(unittest.TestCase):
             TOOL["layer_world"]([("a", path, {}), ("b", path, {"result": "other"})], [])
 
     @unittest.skipUnless(REGIONS.is_file() and ORES.is_file(), "needs the two pinned archive inputs")
-    def test_seven_changes_preserve_all_other_recipe_properties(self):
+    def test_stock_and_silver_upgrade_preserve_regions_recipes(self):
         generate = runpy.run_path(str(ROOT / "integrations/recipes/resolve-regions.py"))
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / PIN["file"]
@@ -87,9 +116,17 @@ class WorkshopEconomyTests(unittest.TestCase):
             before = path.read_bytes()
         SILVER["verify_inputs"](ORES.read_bytes())
         after = SILVER["payload"](before)
+        middle = SILVER["build"](before, anchors=False)
+        self.assertEqual(hashlib.sha256(middle).hexdigest(), PIN["silver_only"])
+        self.assertEqual(after, SILVER["payload"](middle))
         self.assertEqual(hashlib.sha256(after).hexdigest(), PIN["sha256"])
         with ZipFile(BytesIO(before)) as old, ZipFile(BytesIO(after)) as new:
-            self.assertEqual(set(new.namelist()) - set(old.namelist()), set(SILVER["recipes"]()))
+            self.assertEqual(set(new.namelist()) - set(old.namelist()), set(SILVER["recipes"]() | SILVER["anchor_changes"]()))
+            anchor = json.loads(new.read(SILVER["ANCHOR_RECIPE"]))
+            self.assertEqual(anchor["ingredients"][0], "#ae2:knife")
+            self.assertEqual(len(anchor["ingredients"][1]), 6)
+            self.assertNotIn("minecraft:iron_ingot", anchor["ingredients"][1])
+            self.assertEqual(anchor["result"]["count"], 4)
             for path in generate["CHANGES"]:
                 self.assertEqual(new.read(path), old.read(path))
         with self.assertRaises(ValueError):
@@ -102,6 +139,26 @@ class WorkshopEconomyTests(unittest.TestCase):
             "INFINITY_WORKSHOP_INSTANCE", "INFINITY_ECONOMY_JAR", "INFINITY_ECONOMY_TAGS"))
         self.assertEqual(TOOL["audit"](client, vanilla, tags), REPORT)
 
+    def test_every_knife_and_ingot_combination_returned_the_tool(self):
+        evidence = json.loads((ROOT / "tests/workshop-anchors.json").read_bytes())
+        self.assertEqual(evidence["before_zip"], PIN["silver_only"])
+        self.assertEqual(evidence["after_zip"], PIN["sha256"])
+        knives = {"ae2:certus_quartz_cutting_knife", "ae2:nether_quartz_cutting_knife"}
+        iron = "minecraft:iron_ingot"
+        non_iron = set(evidence["previous_metal_tag"]) - {iron}
+        self.assertEqual(non_iron, set(SILVER["ANCHOR_ITEMS"]))
+        for stage, metals in [("before", {iron, "minecraft:copper_ingot"}), ("after", non_iron | {iron})]:
+            rows = evidence[stage]
+            self.assertCountEqual([(r["knife"], r["ingredient"]) for r in rows],
+                                  [(knife, metal) for knife in knives for metal in metals])
+            for row in rows:
+                metal = row["ingredient"]
+                press = stage == "after" and metal == iron
+                expected = ["ae2:name_press", 1] if press else ["ae2:cable_anchor", 4]
+                self.assertEqual(row["result"], expected)
+                self.assertEqual(row["inventory_change"], {metal: -1, expected[0]: expected[1]})
+                self.assertEqual(row["remainder"], [row["knife"], 1])
+
     def test_report_matches_world_revision(self):
         self.assertEqual(REPORT["world_packs"][PIN["file"]], PIN["sha256"])
         self.assertEqual(REPORT["filters"]["swap_rules"], 260)
@@ -109,3 +166,7 @@ class WorkshopEconomyTests(unittest.TestCase):
         self.assertFalse(REPORT["conversion_check"]["positive_gain_circuits"])
         self.assertFalse(REPORT["exact_input_conflicts"])
         self.assertEqual(len(REPORT["shared_inputs"]), 14)
+        proof = REPORT["recorded_server_checks"]
+        self.assertEqual(proof["shared_inputs"], REPORT["shared_inputs"])
+        self.assertFalse(proof["conversion_check"]["positive_gain_circuits"])
+        self.assertEqual(proof["memberships"], 2716)

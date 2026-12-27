@@ -1,0 +1,315 @@
+{
+  "world": "InfinityHarvest",
+  "mode": "Solo survival, supplied ingredients, actual crafting table",
+  "before_zip": "bc377946205ceb3f6687c68d1b0e3760d16e679fe2e0aec6951912a86c107d8c",
+  "before": [
+    {
+      "knife": "ae2:certus_quartz_cutting_knife",
+      "ingredient": "minecraft:iron_ingot",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:certus_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "minecraft:iron_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:nether_quartz_cutting_knife",
+      "ingredient": "minecraft:iron_ingot",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:nether_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "minecraft:iron_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:certus_quartz_cutting_knife",
+      "ingredient": "minecraft:copper_ingot",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:certus_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "minecraft:copper_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:nether_quartz_cutting_knife",
+      "ingredient": "minecraft:copper_ingot",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:nether_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "minecraft:copper_ingot": -1
+      }
+    }
+  ],
+  "after_zip": "91c80323a5105588895682e0b29fce6481dc84334355d44855ee2c5ca13ee323",
+  "after": [
+    {
+      "knife": "ae2:certus_quartz_cutting_knife",
+      "ingredient": "minecraft:iron_ingot",
+      "result": [
+        "ae2:name_press",
+        1
+      ],
+      "remainder": [
+        "ae2:certus_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:name_press": 1,
+        "minecraft:iron_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:nether_quartz_cutting_knife",
+      "ingredient": "minecraft:iron_ingot",
+      "result": [
+        "ae2:name_press",
+        1
+      ],
+      "remainder": [
+        "ae2:nether_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:name_press": 1,
+        "minecraft:iron_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:certus_quartz_cutting_knife",
+      "ingredient": "minecraft:copper_ingot",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:certus_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "minecraft:copper_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:nether_quartz_cutting_knife",
+      "ingredient": "minecraft:copper_ingot",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:nether_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "minecraft:copper_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:certus_quartz_cutting_knife",
+      "ingredient": "minecraft:gold_ingot",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:certus_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "minecraft:gold_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:nether_quartz_cutting_knife",
+      "ingredient": "minecraft:gold_ingot",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:nether_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "minecraft:gold_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:certus_quartz_cutting_knife",
+      "ingredient": "vastores:tin_ingot",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:certus_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "vastores:tin_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:nether_quartz_cutting_knife",
+      "ingredient": "vastores:tin_ingot",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:nether_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "vastores:tin_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:certus_quartz_cutting_knife",
+      "ingredient": "vastores:nickel_ingot",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:certus_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "vastores:nickel_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:nether_quartz_cutting_knife",
+      "ingredient": "vastores:nickel_ingot",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:nether_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "vastores:nickel_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:certus_quartz_cutting_knife",
+      "ingredient": "vastores:brass_ingot",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:certus_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "vastores:brass_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:nether_quartz_cutting_knife",
+      "ingredient": "vastores:brass_ingot",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:nether_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "vastores:brass_ingot": -1
+      }
+    },
+    {
+      "knife": "ae2:certus_quartz_cutting_knife",
+      "ingredient": "mekanism:ingot_tin",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:certus_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "mekanism:ingot_tin": -1
+      }
+    },
+    {
+      "knife": "ae2:nether_quartz_cutting_knife",
+      "ingredient": "mekanism:ingot_tin",
+      "result": [
+        "ae2:cable_anchor",
+        4
+      ],
+      "remainder": [
+        "ae2:nether_quartz_cutting_knife",
+        1
+      ],
+      "inventory_change": {
+        "ae2:cable_anchor": 4,
+        "mekanism:ingot_tin": -1
+      }
+    }
+  ],
+  "previous_checks": {
+    "profile_sha256": "669a738b6c69101e8d05dce08e55db7ec3f10721746f7445681f308bd1c3bb09",
+    "plan_sha256": "b15bbb2d08a40b572a8a0498f3036ad51f1cff496453bfcdf40874b75475ec65",
+    "item_ids": 7044,
+    "tag_ids": 360,
+    "tagged_items": 2292,
+    "memberships": 2721
+  },
+  "previous_metal_tag": [
+    "mekanism:ingot_tin",
+    "minecraft:copper_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:iron_ingot",
+    "vastores:brass_ingot",
+    "vastores:nickel_ingot",
+    "vastores:tin_ingot"
+  ]
+}

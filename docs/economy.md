@@ -4,22 +4,46 @@
 
 ## Full Workshop
 
+**[Getting cable anchors instead of a Name Press?](workshop-anchors.md)** Use the updated Workshop recipes to make a press with either knife and iron.
+
 **[Silver stopped working after you unpacked it?](workshop-silver.md)** The current repair accepts silver from all three ingot providers in the affected recipes.
 
-The [full scan](../tests/workshop-economy.json) covers the 119-package client, 104-package server and 13 enabled world ZIPs with Minecraft 26.4.1. It checks the installed files against their receipt and reads world packs in the order recorded in the solo save. It checks the dedicated save order when that world has started. The 28 world replacements take priority before testing load conditions. Vast Unify applied 260 rules and changed 33 recipe documents in the updated data.
+The [full scan](../tests/workshop-economy.json) covers the 119-package client, 104-package server and 13 enabled world ZIPs with Minecraft 26.4.1. It checks the installed files against their receipt and reads world packs in the order recorded in the solo save. It checks the dedicated save order when that world has started. The 29 world replacements take priority before testing load conditions. Vast Unify applied 260 rules and changed 34 recipe documents in the updated data.
 
 | Check | Result |
 | --- | --- |
 | Supported recipes | 9,129 |
 | Different outputs for identical normalized inputs | 0 |
 | Different outputs possible through overlapping inputs | 14 pairs |
-| Single-item conversions checked, including cooking | 9,160 distinct directed edges |
+| Single-item conversions checked, including cooking | 9,160 offline and 9,174 with server-confirmed tags |
 | Positive quantity cycles detected | 0 |
 | Not modeled | 1,136 recipes with unsupported types and 8 unsupported shapes |
 
 **[All 14 pairs received a gameplay check](workshop-silver.md#how-we-tested).** Eight involve silver smelting or blasting, five involve silver storage, and one involves blackstone. We observed the actual output for each pair in either a dedicated or solo world. A different load order or version may select a different recipe.
 
-The scan uses concrete items from known additive tags. It found 128 ingredient slots without a resolved candidate. Optional references, dynamically registered recipes, recipes outside the supported types and missing tag members can hide other conflicts. The conversion check uses exact quantity ratios across cycles of any length where one ingredient can fill every input slot. It excludes mixed inputs, changing components, remainders and fuel costs. It does not prove the absence of duplication bugs.
+## What the dedicated server confirmed
+
+The offline scan couldn't resolve 127 ingredient slots in 77 recipes from required entries alone. We collected optional entries separately and checked each proposed member on the server. The server recognized **7,044 distinct item IDs and 360 tag IDs**. It confirmed all **2,716 proposed memberships** across 2,290 different items. Each supported ingredient slot now has at least one candidate. Mods may register additional members at runtime.
+
+Using these checks on the earlier silver update exposed two extra overlaps. An iron ingot and either quartz knife matched both the Name Press and cable anchor recipes. We got anchors with both knives. [After the repair](workshop-anchors.md), both knives made a press with iron and anchors with the other six ingots. The 14 remaining pairs are the same with or without the recorded checks.
+
+[Server record](../tests/workshop-ingredients.json) · [Before and after](../tests/workshop-anchors.json)
+
+### Repeat the checks
+
+Run the command below with `--ingredient-plan` to print the item IDs and the candidates for each tag. The normal report only reuses recorded checks when both the profile and the plan match, including the world pack order and Horizon convention tags. A mismatch leaves `recorded_server_checks` empty.
+
+For the live run we used an isolated local server with the same mod and world ZIP hashes. We put one item per slot in a temporary barrel and checked the stored ID and each proposed tag. These commands illustrate the test with a tomato at our test coordinates.
+
+```text
+execute if items block 446 229 302 container.0 farmersdelight:tomato
+execute if items block 446 229 302 container.0 #c:crops/tomato
+execute if items block 446 229 302 container.0 #c:crops/onion
+```
+
+The first two passed and the third failed. Unknown identifiers produced separate errors. We tested deliberately missing IDs as controls and cleared the barrel before removing it. The record contains counts and SHA-256 digests for the full set of checks. A working ingredient test alone cannot tell you which recipe wins at the crafting table.
+
+The conversion check uses exact quantity ratios across cycles of any length where one ingredient can fill every input slot. It excludes mixed inputs, changing components, remainders and fuel costs. It does not prove the absence of duplication bugs.
 
 ### Recheck a stopped Workshop profile
 

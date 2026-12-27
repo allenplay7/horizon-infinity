@@ -88,6 +88,7 @@ class TestWorkshopRepair(unittest.TestCase):
         self.wear_digest = sha256(b"fixed wear").hexdigest()
         self.silver_name = "zz_infinity_regions_recipes.zip"
         self.stock_silver_digest = sha256(b"stock silver").hexdigest()
+        self.previous_silver_digest = sha256(b"silver only").hexdigest()
         self.silver_digest = sha256(b"fixed silver").hexdigest()
         world_name = GLOBALS["PAIR"]["WORLD"]
         self.silver = tuple(
@@ -114,7 +115,8 @@ class TestWorkshopRepair(unittest.TestCase):
         }
         self.pins = {
             "pack/workshop-silver.json": {
-                "file": self.silver_name, "original": self.stock_silver_digest, "sha256": self.silver_digest,
+                "file": self.silver_name, "original": self.stock_silver_digest,
+                "silver_only": self.previous_silver_digest, "sha256": self.silver_digest,
             },
             "pack/tool-wear.json": {
                 "id": "durabilityviewer", "file": self.wear.name, "sha256": self.wear_digest,
@@ -492,16 +494,16 @@ class TestWorkshopRepair(unittest.TestCase):
         self.assertEqual(self.launcher.rows[1]["version"], NEW)
         self.assertFalse((self.workshop / ".repair-dimstorage").exists())
 
-    def set_stock_silver(self):
+    def set_silver_revision(self, data=b"stock silver"):
         for path in self.silver:
-            path.write_bytes(b"stock silver")
+            path.write_bytes(data)
         receipt = json.loads(self.receipt.read_bytes())
-        receipt["world"][self.silver_name] = self.stock_silver_digest
+        receipt["world"][self.silver_name] = sha256(data).hexdigest()
         self.receipt.write_text(json.dumps(receipt))
 
     def test_silver_only_upgrade_needs_no_native_build(self):
         self.assertTrue(REPAIR(self.launcher, self.versions)[1])
-        self.set_stock_silver()
+        self.set_silver_revision()
         self.reuse.reset_mock()
         self.assertTrue(REPAIR(self.launcher, self.versions)[1])
         self.reuse.assert_not_called()
@@ -514,8 +516,8 @@ class TestWorkshopRepair(unittest.TestCase):
         self.assertFalse(REPAIR(self.launcher, self.versions)[1])
 
     def test_silver_mixed_versions_refuse_to_write(self):
-        self.set_stock_silver()
-        self.silver[0].write_bytes(b"fixed silver")
+        self.set_silver_revision(b"silver only")
+        self.silver[0].write_bytes(b"stock silver")
         before = tuple(path.read_bytes() for path in self.files)
         with self.assertRaisesRegex(ValueError, "Unexpected original Workshop silver datapack"):
             REPAIR(self.launcher, self.versions)
@@ -523,10 +525,22 @@ class TestWorkshopRepair(unittest.TestCase):
         self.patch_silver.assert_not_called()
         self.assertEqual(self.launcher.builds, 0)
 
+    def test_previous_silver_only_upgrade_needs_no_native_build(self):
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.set_silver_revision(b"silver only")
+        self.reuse.reset_mock()
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.reuse.assert_not_called()
+        self.patch_silver.assert_called_once_with(b"silver only")
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertEqual(self.launcher.builds, 1)
+        self.assertEqual([path.read_bytes() for path in self.silver], [b"fixed silver"] * 2)
+        self.assertEqual(json.loads(self.receipt.read_bytes())["world"][self.silver_name], self.silver_digest)
+
     def test_joint_upgrade_rolls_back_layers_and_native_changes(self):
         self.set_crystalite_pack()
         self.set_stock_wear()
-        self.set_stock_silver()
+        self.set_silver_revision(b"silver only")
         before = tuple(path.read_bytes() for path in self.files)
         self.check.side_effect = [None, ValueError("final check failed")]
         with self.assertRaisesRegex(ValueError, "final check failed"):

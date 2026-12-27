@@ -209,8 +209,9 @@ def silver_paths(root, client, pin):
     return tuple(world / "datapacks" / pin["file"] for world in worlds)
 
 
-def silver_payload(originals, pin):
-    if any(hashlib.sha256(original).hexdigest() != pin["original"] for original in originals):
+def silver_payload(originals, pin, *, expected):
+    if (expected not in (pin["original"], pin.get("silver_only"))
+            or any(hashlib.sha256(original).hexdigest() != expected for original in originals)):
         raise ValueError("Unexpected original Workshop silver datapack")
     patched = tool("workshop-silver")["payload"](originals[0])
     if hashlib.sha256(patched).hexdigest() != pin["sha256"]:
@@ -223,7 +224,7 @@ def patch_silver(trial):
     server, client = silver_paths(trial, trial / "client", pin)
     for path in (server, client):
         ordinary(path)
-    payload = silver_payload((server.read_bytes(), client.read_bytes()), pin)
+    payload = silver_payload((server.read_bytes(), client.read_bytes()), pin, expected=pin["original"])
     pending = trial / ".workshop-silver.zip"
     link = trial / ".workshop-silver-client.zip"
     with pending.open("xb") as output:
@@ -397,8 +398,9 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
     name = silver["file"]
     if name != "zz_infinity_regions_recipes.zip" or pins["world"][name] != silver["original"]:
         raise ValueError("Unexpected Workshop silver datapack pin")
-    if record["world"].get(name) == silver["sha256"]:
-        pins["world"][name] = silver["sha256"]
+    silver_digest = record["world"].get(name)
+    if silver_digest and silver_digest in (silver["sha256"], silver.get("silver_only")):
+        pins["world"][name] = silver_digest
     wear = read("pack/tool-wear.json")
     key = wear["id"]
     if key != "durabilityviewer" or pins["client"][key] != wear["source"]["sha256"] or key in pins["server"]:

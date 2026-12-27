@@ -48,7 +48,8 @@ def verify():
         ores = STAGE["read"]("database/content-catalog.json")["packages"]["vastores"]
         stock = HARVEST["obtain"](ores, scratch, cache, False)
         silver["verify_inputs"](stock.read_bytes())
-        print("Vast Ores silver recipes verified")
+        silver["verify_anchor"](fixed)
+        print("Vast Ores silver and AE2 anchor recipes verified")
         for key, pin in pins.items():
             if (not HARVEST["reviewed_archive"](key, pin)
                     or HARVEST["TRIAL"]["released_filename"](pin["url"]) != pin["file"]):

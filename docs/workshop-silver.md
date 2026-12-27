@@ -4,7 +4,7 @@
 
 ## My silver stopped working after I unpacked it
 
-**Update Workshop on the host and every client.** The repair adds seven recipes to the existing world compatibility ZIP. It keeps the two Regions Unexplored fixes. You can use your existing silver. Leave the ZIP enabled in the same world.
+**Update Workshop on the host and every client.** The repair updates seven silver recipes and the [AE2 cable anchor recipe](workshop-anchors.md) in the existing world compatibility ZIP. It keeps the two Regions Unexplored fixes. You can use your existing silver. Leave the ZIP enabled in the same world.
 
 Nine Vast Ores silver ingots made an Occultism block in our crafting table. Unpacking returned nine Occultism ingots. Before the repair, the new ingots could no longer make Vast Ores rods. The same problem affected raw silver and dust from Occultism.
 
@@ -26,7 +26,7 @@ Use ingots from **Vast Ores, Occultism or Infinity Materials**. Raw silver and s
 | 4 lumium dust | Three Vast Ores tin dust, one silver dust and two glowstone dust |
 | 4 signalum dust | Three Vast Ores copper dust, one silver dust and four redstone dust |
 
-The hammer stays in the crafting grid after the tested crafts. The repair changes only the silver ingredient. Other metals, machines and processing costs are unchanged.
+The hammer stays in the crafting grid after the tested crafts. In these seven recipes, the repair changes only the silver ingredient. Other metals, machines and processing costs are unchanged.
 
 ## What comes out of storage
 

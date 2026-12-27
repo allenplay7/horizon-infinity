@@ -4,6 +4,8 @@
 
 ## Update Workshop
 
+**Getting cable anchors instead of a Name Press?** The same repair updates the [quartz knife recipes](workshop-anchors.md), even if you already installed the silver fix.
+
 An older build can leave the ME crafting screen blank on first use. The player inventory may still be visible. If that happens, close the game before moving anything. Horizon stopped the AE2 module after a client update exceeded its time limit.
 
 **Update to AE2 `+infinity.4` on the server and each client.** This fixes the [false offline message and missed pause clicks](#keep-the-cpu-display-in-sync) when two players watch the same crafting job. It includes the earlier fixes for world startup and blank CPU screens.

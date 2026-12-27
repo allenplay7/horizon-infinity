@@ -341,8 +341,9 @@ class CompleteWorkshopTests(unittest.TestCase):
         record = TOOL["read"]("pack/workshop-outlands.json")
         pin = TOOL["read"]("pack/workshop-silver.json")
         TOOL["verify_lock"](record)
-        record["world"][pin["file"]] = pin["sha256"]
-        TOOL["verify_lock"](record)
+        for revision in ("silver_only", "sha256"):
+            record["world"][pin["file"]] = pin[revision]
+            TOOL["verify_lock"](record)
         record["world"][pin["file"]] = "0" * 64
         with self.assertRaisesRegex(ValueError, "world.*zz_infinity_regions_recipes"):
             TOOL["verify_lock"](record)

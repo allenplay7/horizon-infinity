@@ -4,6 +4,10 @@
 
 These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with one mod or build may have a different outcome on another version.
 
+## Workshop crafting
+
+- **Iron gives cable anchors instead of a Name Press on older installs.** [Update the world recipes](workshop-anchors.md) on both sides. [Silver storage and blackstone](workshop-silver.md) can still yield a different mod’s item than expected.
+
 ## Outlands
 
 - [Two-player checks](outlands-multiplayer.md) confirmed that visitors could open chests and change blocks in a claimed chunk. A charged iron axe also hit a nearby guest for nine health points when aimed at a zombie. Play with a trusted group. [Turning off PvP or team friendly fire](outlands-multiplayer.md#protect-teammates) prevented the axe damage.

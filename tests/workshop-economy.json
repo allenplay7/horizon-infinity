@@ -14,19 +14,267 @@
     "supplement-small-structures.zip": "2d25383c4e2007471a40658bae51053d3ca2841fbf21fb2a2cb06bbc3d31ce4f",
     "towns-and-towers.zip": "84d50197a60bd3c286eba7f15c753d85a3fea57794a4b7eb4005578092079088",
     "zz_infinity_deserts.zip": "ba48df6246254dc0f8398508da58ac9cbfec7cc9d876f2cfcd9d5651e7707bab",
-    "zz_infinity_regions_recipes.zip": "bc377946205ceb3f6687c68d1b0e3760d16e679fe2e0aec6951912a86c107d8c",
+    "zz_infinity_regions_recipes.zip": "91c80323a5105588895682e0b29fce6481dc84334355d44855ee2c5ca13ee323",
     "zzz_infinity_endgame.zip": "535392a7fa9a5a2bb31b653d1b2d358cbb174094bc7dabd5489f58e5e29a221e",
     "zzz_infinity_features.zip": "5e1d48feec269a66c35df3c5abe1a1835abc82d11bb4d5ed0bfedc4823b25f69"
   },
   "world_replacements": {
-    "zz_infinity_regions_recipes.zip": 9,
+    "zz_infinity_regions_recipes.zip": 10,
     "zzz_infinity_endgame.zip": 18,
     "zzz_infinity_features.zip": 1
+  },
+  "recorded_server_checks": {
+    "profile_sha256": "af3e53993040ed964ec3e0513b78628de6c0c1e2e6fa2fbe7409afb262975312",
+    "plan_sha256": "d7fe723476105e2ff4c4ca2565839ec614a1037d1055be04f4c966110429a863",
+    "item_ids": 7044,
+    "tag_ids": 360,
+    "tagged_items": 2290,
+    "memberships": 2716,
+    "shared_inputs": [
+      {
+        "station": "crafting",
+        "items": {
+          "minecraft:blackstone": 8
+        },
+        "recipes": {
+          "minecraft:furnace": {
+            "item": "minecraft:furnace",
+            "count": 1
+          },
+          "nethersdelight:blackstone_furnace": {
+            "item": "nethersdelight:blackstone_furnace",
+            "count": 1
+          }
+        }
+      },
+      {
+        "station": "blasting",
+        "items": {
+          "vastores:deepslate_silver_ore": 1
+        },
+        "recipes": {
+          "occultism:blasting_silver_ingot_from_ore": {
+            "item": "occultism:silver_ingot",
+            "count": 1
+          },
+          "vastores:blasting/silver_ingot_from_deepslate_silver_ore": {
+            "item": "vastores:silver_ingot",
+            "count": 1
+          }
+        }
+      },
+      {
+        "station": "blasting",
+        "items": {
+          "vastores:silver_dust": 1
+        },
+        "recipes": {
+          "occultism:blasting_silver_ingot_from_dust": {
+            "item": "occultism:silver_ingot",
+            "count": 1
+          },
+          "vastores:blasting/silver_ingot_from_dust": {
+            "item": "vastores:silver_ingot",
+            "count": 1
+          }
+        }
+      },
+      {
+        "station": "blasting",
+        "items": {
+          "vastores:raw_silver": 1
+        },
+        "recipes": {
+          "occultism:blasting_silver_ingot_from_raw": {
+            "item": "occultism:silver_ingot",
+            "count": 1
+          },
+          "vastores:blasting/silver_ingot_from_raw_silver": {
+            "item": "vastores:silver_ingot",
+            "count": 1
+          }
+        }
+      },
+      {
+        "station": "blasting",
+        "items": {
+          "vastores:silver_ore": 1
+        },
+        "recipes": {
+          "occultism:blasting_silver_ingot_from_ore": {
+            "item": "occultism:silver_ingot",
+            "count": 1
+          },
+          "vastores:blasting/silver_ingot_from_silver_ore": {
+            "item": "vastores:silver_ingot",
+            "count": 1
+          }
+        }
+      },
+      {
+        "station": "smelting",
+        "items": {
+          "vastores:deepslate_silver_ore": 1
+        },
+        "recipes": {
+          "occultism:smelting_silver_ingot_from_ore": {
+            "item": "occultism:silver_ingot",
+            "count": 1
+          },
+          "vastores:smelting/silver_ingot_from_deepslate_silver_ore": {
+            "item": "vastores:silver_ingot",
+            "count": 1
+          }
+        }
+      },
+      {
+        "station": "smelting",
+        "items": {
+          "vastores:silver_dust": 1
+        },
+        "recipes": {
+          "occultism:smelting_silver_ingot_from_dust": {
+            "item": "occultism:silver_ingot",
+            "count": 1
+          },
+          "vastores:smelting/silver_ingot_from_dust": {
+            "item": "vastores:silver_ingot",
+            "count": 1
+          }
+        }
+      },
+      {
+        "station": "smelting",
+        "items": {
+          "vastores:raw_silver": 1
+        },
+        "recipes": {
+          "occultism:smelting_silver_ingot_from_raw": {
+            "item": "occultism:silver_ingot",
+            "count": 1
+          },
+          "vastores:smelting/silver_ingot_from_raw_silver": {
+            "item": "vastores:silver_ingot",
+            "count": 1
+          }
+        }
+      },
+      {
+        "station": "smelting",
+        "items": {
+          "vastores:silver_ore": 1
+        },
+        "recipes": {
+          "occultism:smelting_silver_ingot_from_ore": {
+            "item": "occultism:silver_ingot",
+            "count": 1
+          },
+          "vastores:smelting/silver_ingot_from_silver_ore": {
+            "item": "vastores:silver_ingot",
+            "count": 1
+          }
+        }
+      },
+      {
+        "station": "crafting",
+        "items": {
+          "vastores:raw_silver": 9
+        },
+        "recipes": {
+          "occultism:crafting_raw_silver_block": {
+            "item": "occultism:raw_silver_block",
+            "count": 1
+          },
+          "vastores:storage/raw_silver_block_from_small": {
+            "item": "vastores:raw_silver_block",
+            "count": 1
+          }
+        }
+      },
+      {
+        "station": "crafting",
+        "items": {
+          "vastores:silver_ingot": 9
+        },
+        "recipes": {
+          "occultism:crafting_silver_block": {
+            "item": "occultism:silver_block",
+            "count": 1
+          },
+          "vastores:storage/silver_block_ingot_from_small": {
+            "item": "vastores:silver_block",
+            "count": 1
+          }
+        }
+      },
+      {
+        "station": "crafting",
+        "items": {
+          "vastores:silver_block": 1
+        },
+        "recipes": {
+          "occultism:crafting_silver_ingot_from_block": {
+            "item": "occultism:silver_ingot",
+            "count": 9
+          },
+          "vastores:storage/silver_block_ingot_to_small": {
+            "item": "vastores:silver_ingot",
+            "count": 9
+          }
+        }
+      },
+      {
+        "station": "crafting",
+        "items": {
+          "vastores:silver_nugget": 9
+        },
+        "recipes": {
+          "occultism:crafting_silver_ingot_from_nuggets": {
+            "item": "occultism:silver_ingot",
+            "count": 1
+          },
+          "vastores:storage/silver_ingot_nugget_from_small": {
+            "item": "vastores:silver_ingot",
+            "count": 1
+          }
+        }
+      },
+      {
+        "station": "crafting",
+        "items": {
+          "vastores:silver_ingot": 1
+        },
+        "recipes": {
+          "occultism:crafting_silver_nugget": {
+            "item": "occultism:silver_nugget",
+            "count": 9
+          },
+          "vastores:storage/silver_ingot_nugget_to_small": {
+            "item": "vastores:silver_nugget",
+            "count": 9
+          }
+        }
+      }
+    ],
+    "conversion_check": {
+      "conversion_edges": 9174,
+      "unfueled_edges": 8769,
+      "cyclic_components": 334,
+      "unfueled_cyclic_components": 333,
+      "positive_gain_circuits": [],
+      "scope": [
+        "Checks exact output-to-input quantity ratios with no circuit length limit.",
+        "Each recipe step must accept the same concrete item in every consumed slot.",
+        "Only supplied item-tag members are used. Uncertain tags and component-changing outputs are excluded.",
+        "Reports one witness per positive strongly connected component in each of the full and unfueled graphs.",
+        "Cooking witnesses require a powered or lit station. Fuel cost, mixed inputs, remainders and runtime recipes are outside this model."
+      ]
+    }
   },
   "filters": {
     "filter_files": 1,
     "swap_rules": 260,
-    "changed_recipes": 33,
+    "changed_recipes": 34,
     "deleted_recipes": 0,
     "skipped_rules": []
   },
@@ -485,10 +733,11 @@
       ]
     }
   },
-  "unresolved_ingredient_slots": 128,
+  "unresolved_ingredient_slots": 127,
   "scope": [
     "Saved client pack order and matching files on the server. An unstarted server has no saved order.",
     "Static crafting and cooking candidates use concrete members of known additive tags. Optional references and incomplete tags can hide overlaps.",
+    "Recorded checks reuse dedicated server observations only for the exact profile, pack order and ingredient plan.",
     "A shared input is a review candidate. Only live tests establish which result players receive.",
     "The conversion model also includes stonecutting. It excludes runtime registrations and custom processing."
   ]

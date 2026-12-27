@@ -171,7 +171,9 @@ def repair(launcher, versions):
     update_layers = (cinnamon["previous_sha256"] != cinnamon["resource_sha256"]
                      and recorded["resources"].get(LAYERS) == cinnamon["previous_sha256"])
     update_wear = recorded["client"].get(wear["id"]) == wear["source"]["sha256"]
-    update_silver = recorded["world"].get(silver["file"]) == silver["original"]
+    silver_before = recorded["world"].get(silver["file"])
+    update_silver = bool(silver_before and silver_before != silver["sha256"]
+                         and silver_before in (silver["original"], silver.get("silver_only")))
     update_native = combined != new_hashes
     if not update_native:
         archive_before = PAIR["repair_archive_digest"](recorded, ae2)
@@ -245,8 +247,9 @@ def repair(launcher, versions):
             receipt_updates.append((("client", wear["id"]), wear["source"]["sha256"], wear["sha256"]))
         if update_silver:
             material = tuple(originals[path] for path in silver_files)
-            updated.update(dict.fromkeys(silver_files, PAIR["silver_payload"](material, silver)))
-            receipt_updates.append((("world", silver["file"]), silver["original"], silver["sha256"]))
+            patched = PAIR["silver_payload"](material, silver, expected=silver_before)
+            updated.update(dict.fromkeys(silver_files, patched))
+            receipt_updates.append((("world", silver["file"]), silver_before, silver["sha256"]))
         updated[receipt] = replace_receipt(originals[receipt], receipt_updates)
         if update_native:
             updated[combined_file] = replace_receipt(

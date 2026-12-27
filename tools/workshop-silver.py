@@ -1,4 +1,4 @@
-"""Keep the seven Workshop silver recipes usable after storage conversions."""
+"""Repair Workshop silver conversions and separate AE2 cable anchors from name presses."""
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -50,21 +50,62 @@ def verify_inputs(archive):
                 raise ValueError(f"Unexpected Vast Ores recipe at {path}")
 
 
-def build(original):
-    if sha256(original).hexdigest() != BASE["world"][NAME]:
+ANCHOR_RECIPE = "data/ae2/recipe/network/parts/cable_anchor.json"
+ANCHOR_METALS = ("copper", "gold", "tin", "brass", "nickel", "aluminium")
+# The client parses recipes before it can see new world item tags. Use the
+# six confirmed non-iron members of this locked installation directly.
+ANCHOR_ITEMS = ("mekanism:ingot_tin", "minecraft:copper_ingot", "minecraft:gold_ingot",
+                "vastores:brass_ingot", "vastores:nickel_ingot", "vastores:tin_ingot")
+
+
+def anchor_changes():
+    return {
+        ANCHOR_RECIPE: {
+            "type": "minecraft:crafting_shapeless", "category": "misc",
+            "ingredients": ["#ae2:knife", list(ANCHOR_ITEMS)],
+            "result": {"count": 4, "id": "ae2:cable_anchor"},
+        },
+    }
+
+
+def verify_anchor(archive):
+    pin = json.loads((ROOT / "pack/workshop-terminal.json").read_bytes())["ae2"]
+    if sha256(archive).hexdigest() != pin["sha256"]:
+        raise ValueError("Unrecognized Workshop AE2 package")
+    with ZipFile(BytesIO(archive)) as stock:
+        recipe = anchor_changes()[ANCHOR_RECIPE]
+        recipe["ingredients"][1] = "#ae2:metal_ingots"
+        if recipe != json.loads(stock.read(ANCHOR_RECIPE)):
+            raise ValueError("Unexpected AE2 cable anchor recipe")
+        metals = json.loads(stock.read("data/ae2/tags/item/metal_ingots.json"))["values"]
+        metals.remove({"id": "#c:ingots/iron", "required": False})
+        if metals != [{"id": "#c:ingots/" + name, "required": False} for name in ANCHOR_METALS]:
+            raise ValueError("The non-iron metals differ from AE2")
+
+
+def build(original, *, anchors=True):
+    pin = json.loads((ROOT / "pack/workshop-silver.json").read_bytes())
+    source = sha256(original).hexdigest()
+    if source != BASE["world"][NAME] and not (anchors and source == pin.get("silver_only")):
         raise ValueError("Unexpected Workshop Regions recipe ZIP")
     output = BytesIO()
     with ZipFile(BytesIO(original)) as base, ZipFile(output, "w") as updated:
         for name in base.namelist():
+            if name.startswith("data/vastores/recipe/"):
+                continue
             data = base.read(name)
             if name == "pack.mcmeta":
                 meta = json.loads(data)
-                meta["pack"]["description"] = "Infinity Regions and silver recipes"
+                meta["pack"]["description"] = ("Infinity Regions, silver and AE2 recipes" if anchors
+                                                else "Infinity Regions and silver recipes")
                 data = json.dumps(meta, sort_keys=True).encode()
             info = ZipInfo(name)
             info.create_system = 0
             updated.writestr(info, data)
-        for name, recipe in sorted(recipes().items()):
+        changes = recipes()
+        if anchors:
+            changes.update(anchor_changes())
+        for name, recipe in sorted(changes.items()):
             info = ZipInfo(name)
             info.create_system = 0
             updated.writestr(info, json.dumps(recipe, sort_keys=True).encode())

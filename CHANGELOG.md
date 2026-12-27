@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Both AE2 knives now make a Name Press with iron](docs/workshop-anchors.md). Six other ingots still make four cable anchors. The Workshop repair upgrades both earlier recipe packs.
+
 - [Repair Workshop](docs/workshop-terminal.md#update-workshop) to keep [seven silver recipes](docs/workshop-silver.md) working after storage conversions. The [full recipe audit](docs/economy.md#full-workshop) now checks the installed ZIPs, recipe filters, overlapping inputs and longer conversion cycles.
 
 - [Tool wear warnings](docs/outlands-hud.md#tool-wear-and-repair) appear at ten uses or fewer on updated full clients. Inventory HUD Next still shows the regular counts beside the hotbar.
