@@ -26,6 +26,48 @@ jobs:
           export GIT_CONFIG_GLOBAL="$root/empty.gitconfig"
           touch "$GIT_CONFIG_GLOBAL"
           python3 -I qa/upstream/harness/preflight.py --root "$root" --manifest qa/upstream/harness/candidates.json
+  hosted_loot_and_gearbox:
+    if: github.repository == 'allenplay7/horizon-infinity' && github.ref == 'refs/heads/qa/upstream-preflight'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Enumerate loot and run standalone GearBox regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$(mktemp -d "${RUNNER_TEMP}/infinity-qa.XXXXXXXX")"
+          trap 'rm -rf -- "$root"' EXIT
+          export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_NOSYSTEM=1
+          export GIT_CONFIG_GLOBAL="$root/empty.gitconfig"
+          touch "$GIT_CONFIG_GLOBAL"
+          python3 -I qa/upstream/harness/preflight.py --root "$root" --manifest qa/upstream/harness/candidates.json
+          mkdir -p qa-results
+          result=0
+          for target in ae2 rs miner; do
+            if ! python3 -I qa/upstream/harness/migrate.py "$target" "$root/loot-$target-sample" "qa-results/$target"; then
+              result=1
+            fi
+          done
+          rustc --version
+          for pair in chunkmap:run_scan_regression.py waila:run_waila_regression.py; do
+            mod="${pair%%:*}"; script="${pair#*:}"
+            if ! (cd "$root/$mod" && python3 "tests/$script") > "qa-results/$mod-regression.log" 2>&1; then
+              result=1
+            fi
+            cat "qa-results/$mod-regression.log"
+          done
+          exit "$result"
+      - name: Preserve source-level reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: upstream-source-results
+          path: qa-results/
+          if-no-files-found: error
   source_preflight:
     if: github.repository == 'allenplay7/horizon-infinity' && github.ref == 'refs/heads/main'
     runs-on: [self-hosted, windows, flowberry-windows]
