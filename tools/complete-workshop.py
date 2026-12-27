@@ -273,6 +273,12 @@ def complete(root, cache, *, reuse=None, apply=False):
 
 def verify_lock(record):
     pins = read("pack/workshop-outlands.json")
+    # Preserve check support for existing installs of the original 33-project build.
+    if record["native"].get("lootr") != pins["native"].get("lootr"):
+        upgrade = read("pack/workshop-lootr.json")
+        if pins["native"].get("lootr") != upgrade["original"]:
+            raise ValueError("Unexpected base Lootr revision")
+        pins["native"]["lootr"] = upgrade["source"]
     for group in ("client", "server", "resources", "native", "world"):
         if record[group] != pins[group]:
             changed = sorted(k for k in record[group].keys() | pins[group].keys()

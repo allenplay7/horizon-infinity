@@ -1,6 +1,10 @@
-# Lootr advancements on the native preview
+# Lootr personal advancements
 
-Lootr `0.4.7+hz.0342a42` ships nine advancement definitions. Horizon `0342a42bd8279d6d5ba4b06ef6f3271b797f5667` skips all nine on the dedicated server because the advancement validator cannot resolve Lootr's custom triggers. Mark Lootr advancement progression as blocked on this pin. Personal containers and claim persistence passed the [two-client test](../../docs/results.md). The custom statistic still needs a separate check.
+**Fresh Workshop + Outlands builds** use [the verified port fix](https://github.com/allenplay7/lootr-horizon/blob/4b6f937/docs/QA-ADVANCEMENT-ADMISSION-0342A42.md). The server awards only the exact bundled definitions. An edited file opts its ID out of the fallback. The Frontier ladder remains independent. [Test results](../../docs/workshop-full.md#personal-loot) · [Source hashes](../../pack/workshop-lootr.json)
+
+## Original archive
+
+Lootr `0.4.7+hz.0342a42` ships nine advancement definitions. Horizon `0342a42bd8279d6d5ba4b06ef6f3271b797f5667` skips all nine on the dedicated server because the advancement validator cannot resolve Lootr's custom triggers. The original archive is affected. Personal containers and claim persistence passed the [two-client test](../../docs/results.md). Later [Workshop checks](../../docs/workshop-checks.md) verified the custom statistic.
 
 ## Cause
 
@@ -8,7 +12,7 @@ Lootr's `src/lib.rs` registers the `lootr:looted` statistic and calls `advanceme
 
 Horizon supports custom trigger dispatch in `crates/horizon-client/src/game/modding/native_criteria.rs`. Its SDK describes the ordinary advancement JSON format under **Advancement triggers** in `crates/horizon-mod-vocab/src/hooks/notes.rs`. The loader takes a different path. `Fields::advancement` in `crates/horizon-client/src/game/administration/functions/registry_graph/fields.rs` requires each trigger to be present in the `minecraft:trigger_type` registry. That registry comes from Horizon's exported built-in IDs, and this pin exposes no data directory or mod registrar API for adding criterion trigger IDs. `Graph::skip_mod_files` in `registry_graph.rs` then drops the affected mod files.
 
-An offline check matched the nine files skipped in the dedicated server log to the nine files in the native archive and the extracted source. All five trigger IDs matched Lootr's dispatch code. A data-only replacement cannot observe the successful personal-menu event or reproduce the complete set of original criteria. Leave the original definitions and loader diagnostics in place.
+An offline check matched the nine files skipped in the dedicated server log to the nine files in the native archive and the extracted source. All five trigger IDs matched Lootr's dispatch code. A data-only replacement cannot observe the successful personal-menu event or reproduce the complete set of original criteria. The port fix changes the definitions and server event handling together.
 
 ## Pack milestones
 

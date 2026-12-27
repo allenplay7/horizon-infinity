@@ -8,7 +8,7 @@ Use a new **InfinityHarvest** world. Never point this installer at an existing s
 
 ## Install before the first launch
 
-1. [Stage Workshop with Outlands](combined.md#prepare-the-files) using `--outlands`. Build and [bind the verified engine](combined.md#build-and-verify). The existing matching 33-project build can be reused.
+1. [Stage Workshop with Outlands](combined.md#prepare-the-files) using `--outlands`. Build and [bind the verified engine](combined.md#build-and-verify). Fresh stages include the [Lootr fix](#personal-loot). Rebuild if your engine predates it. An engine is reusable only when all 33 project hashes match.
 2. With both programs closed, run the command below from the project directory. Use the original stage, before any optional steps. Keep the project cache and stage on the same drive.
 
 ```powershell
@@ -45,9 +45,24 @@ The guest stored 11 AE2 Certus Quartz Crystals and the Compact Miner in a 64k di
 
 Storage Delight reported 169 catalog entries through `/storagedelight client` while connected to the server. The guest placed 13 flint in an oak drawer, rejoined six times and withdrew all 13. WAILA read the drawer after each rejoin.
 
+## Personal loot
+
+New `--outlands` stages fetch [the tested Lootr source](https://github.com/allenplay7/lootr-horizon/commit/c5036f92debfb4975c3abc904b18ec9b5633e6c5) and check the [source hashes](../pack/workshop-lootr.json) before the native build. Existing stages retain the version they were built with. The original and revised builds use the same mod version string, so the installer checks the source as well.
+
+On a fresh Windows server with all 13 world packs enabled, one Survival guest claimed 100 containers. After a data reload, another guest opened the same chest, trapped chest, barrel and shulker box. After a restart, all 104 saved claims matched and the two counters were still 100 and 4.
+
+| Guest | Lootr advancements | Frontier milestones |
+| --- | --- | --- |
+| First | Root, all four container types and 10, 25, 50, 100 | 1, 10, 25, 50, 100 |
+| Second | Root and all four container types | 1 |
+
+A third guest tested an override. The replacement advancement stayed locked until we disabled the test pack. Reopening the chest then awarded the original badge without incrementing the count. [Test procedure](https://github.com/allenplay7/lootr-horizon/blob/4b6f937/docs/QA-ADVANCEMENT-ADMISSION-0342A42.md) · [Recorded results](../tests/workshop-lootr.json)
+
+These guests joined one at a time over loopback. We supplied the containers and used vanilla dungeon loot tables. We verified saved progress. On-screen toasts remain untested. Previously earned counts do not grant missed Lootr milestones retroactively.
+
 ## Known issues
 
 - Opening the first inventory after joining took about eight seconds in this test. On a 1152 × 720 window, **GUI Scale 2** separated the status icon from the minimap. Automatic scale put them against each other.
-- Each server start reported six unsupported atlas sources, nine unsupported Lootr advancement triggers and one invalid upstream Valor Core recipe. The later recipe overlay worked. The client still warned about the Storage Delight command registration.
+- The new server build logged seven errors at startup, down from 16. Six unsupported atlas entries and one invalid upstream Valor Core recipe remain. The later recipe overlay worked. The client still warned about the Storage Delight command registration.
 - Horizon flagged 142 biome differences at connection. Some [world data](limitations.md) is skipped. A late local leave notification appeared after the map finished saving. No WASM groups stopped during this trial.
-- This is a single-guest local test. It does not establish long-session performance, internet play or a complete Survival route through all of Workshop. The [two-guest results](outlands-multiplayer.md) cover regular Outlands.
+- The storage test used one local guest. It does not establish long-session performance, internet play or a complete Survival route through all of Workshop. The [two-guest results](outlands-multiplayer.md) cover regular Outlands.

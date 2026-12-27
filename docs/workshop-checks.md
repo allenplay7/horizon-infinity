@@ -21,7 +21,7 @@ Frontier 0.1.1 checks the player's saved claim count. It awards no XP. Existing 
 
 On the updated server we checked the next goals at 24 and 25, 49 and 50, then 99 and 100. Each stayed locked until its exact threshold. At 100 the player had zero levels and zero XP. The two saved advancement files contained five and one completed claim milestones respectively. No operator awarded advancements.
 
-Horizon still rejects nine [original Lootr advancements](../integrations/lootr/README.md). The Expedition milestones cannot tell which kind of container a player opened. Shared Survey stays a manual multiplayer check.
+This earlier run used the original archive. Fresh Workshop + Outlands builds [restore all nine Lootr advancements](workshop-full.md#personal-loot). The Expedition milestones cannot tell which kind of container a player opened. Shared Survey stays a manual multiplayer check.
 
 [Check your saved progress](../progression/README.md#check-a-saved-player) · [Test record](../tests/expedition-gameplay.json)
 

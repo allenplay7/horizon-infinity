@@ -1,0 +1,87 @@
+{
+  "platform": "Windows local dedicated server, Minecraft 26.4.1, Horizon 0342a42",
+  "base_sha256": "8979bdd47f658b7a414e36965512ecbea0e811c6415fa66c28c60f5ceee6337f",
+  "upgrade": {
+    "commit": "c5036f92debfb4975c3abc904b18ec9b5633e6c5",
+    "original": "6485a5bec36c077e0c08cbe118526eaecc5216a30ad297f850cafa96ec27f69f",
+    "source": "ad3911037e08ef26125e53f55f799d70ea36a72514328da6db370ff0870a25c9"
+  },
+  "native_projects": 33,
+  "verified_libraries": 35,
+  "client_packages": 119,
+  "server_packages": 104,
+  "world_packs": 13,
+  "startup_errors": {
+    "previous": {
+      "all": 16,
+      "lootr": 9
+    },
+    "first": {
+      "all": 7,
+      "lootr": 0
+    },
+    "restart": {
+      "all": 7,
+      "lootr": 0
+    }
+  },
+  "guests": {
+    "west": {
+      "claims_verified_after_restart": 100,
+      "reopens": 4,
+      "completed": [
+        "infinity_expedition_frontier:lootr_claim_1",
+        "infinity_expedition_frontier:lootr_claim_10",
+        "infinity_expedition_frontier:lootr_claim_100",
+        "infinity_expedition_frontier:lootr_claim_25",
+        "infinity_expedition_frontier:lootr_claim_50",
+        "lootr:100loot",
+        "lootr:10loot",
+        "lootr:1barrel",
+        "lootr:1chest",
+        "lootr:1shulker",
+        "lootr:25loot",
+        "lootr:50loot",
+        "lootr:root",
+        "lootr:trapped_chest"
+      ]
+    },
+    "east": {
+      "claims_verified_after_restart": 4,
+      "reopens": 4,
+      "completed": [
+        "infinity_expedition_frontier:lootr_claim_1",
+        "lootr:1barrel",
+        "lootr:1chest",
+        "lootr:1shulker",
+        "lootr:root",
+        "lootr:trapped_chest"
+      ]
+    }
+  },
+  "reopened_types": [
+    "chest",
+    "trapped_chest",
+    "barrel",
+    "shulker_box"
+  ],
+  "boundary_checks": [
+    9,
+    10,
+    24,
+    25,
+    49,
+    50,
+    99,
+    100
+  ],
+  "override_test": {
+    "custom_chest_unlocked": false,
+    "original_after_disable": true,
+    "claims_before_and_after_reopen": [
+      1,
+      1
+    ]
+  },
+  "scope": "Three consecutive offline guests in Survival on loopback with supplied containers. No simultaneous connections or toast rendering check."
+}

@@ -169,6 +169,28 @@ class CompleteWorkshopTests(unittest.TestCase):
         self.assertEqual(pins["server"]["infinity_materials"], TOOL["ORE"]["MATERIALS_SHA"])
         self.assertEqual(pins["server"]["infinity_workshop_capstone"], TOOL["ORE"]["CAPSTONE_SHA"])
 
+    def test_only_reviewed_lootr_sources_are_accepted(self):
+        original = TOOL["read"]("pack/workshop-outlands.json")
+        upgrade = TOOL["read"]("pack/workshop-lootr.json")
+        self.assertRegex(upgrade["commit"], r"^[0-9a-f]{40}$")
+        proof = TOOL["read"]("tests/workshop-lootr.json")
+        self.assertEqual(proof["upgrade"], upgrade)
+        self.assertEqual(proof["base_sha256"], sha256((ROOT / "pack/workshop-outlands.json").read_bytes()).hexdigest())
+        for side, score, done in (("west", 100, 14), ("east", 4, 6)):
+            self.assertEqual(proof["guests"][side]["claims_verified_after_restart"], score)
+            self.assertEqual(len(proof["guests"][side]["completed"]), done)
+        self.assertEqual(original["native"]["lootr"], upgrade["original"])
+        self.assertNotEqual(upgrade["original"], upgrade["source"])
+        updated = deepcopy(original)
+        updated["native"]["lootr"] = upgrade["source"]
+        TOOL["verify_lock"](original)
+        TOOL["verify_lock"](updated)
+        for key in ("lootr", "jei_hzn"):
+            changed = deepcopy(updated)
+            changed["native"][key] = "0" * 64
+            with self.assertRaisesRegex(ValueError, key):
+                TOOL["verify_lock"](changed)
+
     def test_lock_requires_shared_autopickup_native_jei_and_reviewed_counts(self):
         pins = TOOL["read"]("pack/workshop-outlands.json")
         self.assertEqual({name: len(pins[name]) for name in ("client", "server", "native", "world")},

@@ -339,6 +339,12 @@ def prepare(root, sdk, cache, inputs, *, workshop=False, foundry_jei=False, outl
             or {p.name for p in source.iterdir() if p.is_dir()} != set(expected)):
         raise ValueError("Native projects differ from the Automation build")
     if outlands:
+        # Only change the temporary, unpublished Workshop + Outlands stage.
+        upgrade = read("pack/workshop-lootr.json")
+        tool("workshop-lootr")["install"](source / "lootr", cache, upgrade)
+        sources["lootr"] = check["source_hash"](source / "lootr", pins["lootr"])
+        if sources["lootr"] != upgrade["source"]:
+            raise ValueError("Unexpected Lootr revision after staging")
         additions = add_outlands(homes, source, inputs, cache)
         textures = runpy.run_path(str(ROOT / "integrations/textures/build-elevator-textures.py"))
         elevator = read("pack/workshop.json")["packages"]["elevatorid"]
