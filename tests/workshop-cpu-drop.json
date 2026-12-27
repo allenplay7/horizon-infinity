@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-28",
+  "setup": "Workshop Core Pair, Windows, Horizon 0342a42, Minecraft 26.4.1, repaired Core, AE2 +infinity.4. Dedicated loopback host and a two-block crafting CPU.",
+  "method": "One Survival guest for the paused order and two for the running order. The host supplied logs, positioned the players and filled the miner's 33 spare slots with blue wool for each break. Only the wool was cleared. The miner held the original chests until the final order finished.",
+  "start": {"chest": 61},
+  "supplied_logs": 16,
+  "miner_slots_occupied": 36,
+  "paused": {
+    "sequence": 155824,
+    "drop": [406, 220, 298],
+    "held": {"oak_log": 15, "oak_planks": 4},
+    "pickup": "The dropped 1k Crafting Storage survived a host restart. The miner made one free slot and collected it. The CPU kept the wood during a 200-tick sprint without the cell. Reinserting the cell returned the wood once."
+  },
+  "running": {
+    "sequence": 159720,
+    "drop": [406, 220, 299],
+    "held": {"oak_log": 14, "oak_planks": 8},
+    "pickup": "Both players saw the same drop. The second guest collected it and put it into a locked hopper. The host removed a redstone block to release the item into a barrel, then restored the lock. The miner retrieved and replaced the block.",
+    "hopper": [408, 221, 301],
+    "barrel": [408, 220, 301]
+  },
+  "finish": {
+    "sequence": 161316,
+    "crafted": {"chest": 8},
+    "closed_drive": {"chest": 69},
+    "tick_targets": [3, 20, 6, 20, 60, 20]
+  }
+}

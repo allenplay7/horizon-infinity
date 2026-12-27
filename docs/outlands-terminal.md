@@ -18,6 +18,14 @@ python -B tools/check-ae2-job.py .\Server\InfinityOutlandsPlus 162 29 174
 | 1 | A job is present. It can be active, paused or waiting to return items. |
 | 2 | The checker could not verify the block, item or job. Check the coordinates, dimension, slot and save version. |
 
+If your inventory was full, look on the ground. In a stopped world, add `--loose-item` and give the coordinates of a block in the chunk where the drop landed. This example checks the Workshop test site.
+
+```powershell
+python -B tools/check-ae2-job.py .\Server\InfinityHarvest 406 220 298 --loose-item
+```
+
+The checker scans the entire 16 by 16 chunk at any height and prints the dropped item's block coordinates. It needs one loose Crafting Storage item in that chunk. No matching item, multiple matches, a stack of two or more, or unreadable data give exit code 2. Check neighboring chunks if the item bounced across a boundary. A drop can despawn or be collected when the world runs. Make room before returning to the site.
+
 If you mined the CPU and stored the block, check the **container coordinates** and add `--container-slot N`. The top left slot is 0. Count from left to right, starting again on the next row with slot 9 in a barrel or single chest. For a double chest, use the coordinates and local slots of the half holding the item. This example reads the first slot of the Workshop handoff barrel.
 
 ```powershell

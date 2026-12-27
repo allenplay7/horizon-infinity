@@ -1,22 +1,25 @@
-"""Report the AE2 job saved at a CPU block or in a stored CPU item in a stopped Horizon world."""
+"""Report the AE2 job saved at a CPU block or on a stored or dropped CPU item in a stopped Horizon world."""
 
 import argparse
 from collections import Counter
+from math import floor, isfinite
 from pathlib import Path
 import re
+import struct
 import sys
 from typing import NamedTuple
 import zlib
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "integrations/materials"))
-from horizon_chunks import _NBT, chunk_at, decode
+from horizon_chunks import _NBT, _read_region, _region_folder, chunk_at, decode
 
 
 STORAGE = {f"ae2:{size}k_crafting_storage" for size in (1, 4, 16, 64, 256)}
 CPU_BLOCKS = STORAGE | {"ae2:crafting_unit", "ae2:crafting_accelerator", "ae2:crafting_monitor"}
 CONTAINERS = {"minecraft:barrel": 27, "minecraft:chest": 27, "minecraft:hopper": 5}
 JOB = "ae2_crafting_job"
+ENTITY_DATA_VERSION = 5141
 RESOURCE_ID = re.compile(r"(?:[a-z0-9_.-]+:)?[a-z0-9_./-]+")
 ANCHOR_HINT = ("For a multiblock CPU, start with the member that sorts first by X, then Y, then Z. "
                "If the shape changed, check the original anchor.")
@@ -24,13 +27,13 @@ ANCHOR_HINT = ("For a multiblock CPU, start with the member that sorts first by 
 
 class _Tagged(NamedTuple):
     tag: int
-    value: int | tuple
+    value: int | float | tuple
 
 
 class _CpuNBT(_NBT):
     def value(self, tag, depth=0):
         value = super().value(tag, depth)
-        return _Tagged(tag, value) if tag in (1, 3, 4, 11) else value
+        return _Tagged(tag, value) if tag in (1, 3, 4, 6, 11) else value
 
 
 def typed(value, tag):
@@ -77,7 +80,10 @@ def stored_cpu(block, entity, slot):
         if index in slots or not 0 <= index < CONTAINERS[block]:
             raise ValueError("Invalid container slot")
         slots[index] = entry
-    item = slots[slot]
+    return cpu_item(slots[slot])
+
+
+def cpu_item(item):
     if item["id"] not in STORAGE or typed(item["count"], 3) != 1:
         raise ValueError("Expected one crafting storage item")
     components = item.get("components", {})
@@ -89,6 +95,45 @@ def stored_cpu(block, entity, slot):
     if JOB not in data and (data or components):
         raise ValueError("Unrecognized crafting storage data")
     return item["id"], data
+
+
+def loose_cpus(world, dimension, position):
+    """Find top-level Crafting Storage drops in one saved entity column."""
+    x, _, z = position
+    point = x // 16, z // 16
+    rx, rz = (coordinate // 32 for coordinate in point)
+    folder = _region_folder(world, dimension).with_name("entities")
+    records = list(_read_region(folder / f"r.{rx}.{rz}.mca", rx, rz, only=point))
+    if not records:
+        return []
+    root = _CpuNBT(records[0][1]).root()
+    if typed(root["DataVersion"], 3) != ENTITY_DATA_VERSION or typed(root["Position"], 11) != point:
+        raise ValueError("Unexpected entity chunk version or position")
+    entities = root["Entities"]
+    if not isinstance(entities, list):
+        raise ValueError("Missing saved entity list")
+
+    found = []
+    for entity in entities:
+        kind = entity["id"]
+        if not isinstance(kind, str) or not RESOURCE_ID.fullmatch(kind):
+            raise ValueError("Invalid saved entity ID")
+        if kind not in ("minecraft:item", "item"):
+            continue
+        item = entity["Item"]
+        item_id = item["id"]
+        if not isinstance(item_id, str) or not RESOURCE_ID.fullmatch(item_id):
+            raise ValueError("Invalid saved item ID")
+        if item_id not in STORAGE:
+            continue
+        coords = entity["Pos"]
+        if not isinstance(coords, list) or len(coords) != 3:
+            raise ValueError("Invalid dropped item's position")
+        px, py, pz = (typed(coord, 6) for coord in coords)
+        if not all(isfinite(coord) for coord in (px, py, pz)) or (floor(px) // 16, floor(pz) // 16) != point:
+            raise ValueError("Dropped item is outside the saved entity chunk")
+        found.append((item, (floor(px), floor(py), floor(pz))))
+    return found
 
 
 def key(value):
@@ -193,10 +238,37 @@ def check_job(world, dimension, position, slot=None):
         if block not in STORAGE:
             return 2, ("This CPU member has no saved job. Use the job anchor or a crafting storage block.",)
         return 0, ("No saved AE2 job at this crafting storage block.", ANCHOR_HINT)
+    return job_status(cpu)
+
+
+def job_status(cpu):
     try:
         return 1, job_details(cpu[JOB])
     except (ValueError, KeyError, TypeError):
         return 2, ("Cannot verify a saved AE2 job. The job data is invalid or unsupported.",)
+
+
+def check_loose_job(world, dimension, position):
+    try:
+        items = loose_cpus(world, dimension, position)
+    except FileNotFoundError:
+        return 2, ("Cannot verify loose items. The world or entity region is missing.",)
+    except (OSError, ValueError, KeyError, TypeError, struct.error, zlib.error):
+        return 2, ("Cannot verify loose items. Check the dimension, coordinates and entity chunk data.",)
+    if not items:
+        return 2, ("No dropped Crafting Storage item found in this saved entity chunk.",)
+    if len(items) != 1:
+        return 2, ("Multiple dropped Crafting Storage items found in this saved entity chunk.",)
+    try:
+        item, (x, y, z) = items[0]
+        _, cpu = cpu_item(item)
+    except (ValueError, KeyError, TypeError):
+        return 2, ("Cannot verify a single loose Crafting Storage item.",)
+    location = f"Dropped Crafting Storage at block ({x}, {y}, {z})."
+    if JOB not in cpu:
+        return 0, ("No saved AE2 job on the dropped Crafting Storage item in this entity chunk.", location)
+    status, lines = job_status(cpu)
+    return status, (*lines, location)
 
 
 def main(argv=None):
@@ -209,10 +281,17 @@ def main(argv=None):
     for axis in "xyz":
         parser.add_argument(axis, type=int, help=f"block {axis.upper()} coordinate")
     parser.add_argument("--dimension", default="minecraft:overworld", help="dimension resource ID")
-    parser.add_argument("--container-slot", type=int, metavar="N",
-                        help="read a single Crafting Storage item in a barrel, chest or hopper, starting at slot 0")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--container-slot", type=int, metavar="N",
+                      help="read a single Crafting Storage item in a barrel, chest or hopper, starting at slot 0")
+    mode.add_argument("--loose-item", action="store_true",
+                      help="read one dropped Crafting Storage in the X/Z chunk, at any Y")
     args = parser.parse_args(argv)
-    status, lines = check_job(args.world, args.dimension, (args.x, args.y, args.z), args.container_slot)
+    point = args.x, args.y, args.z
+    if args.loose_item:
+        status, lines = check_loose_job(args.world, args.dimension, point)
+    else:
+        status, lines = check_job(args.world, args.dimension, point, args.container_slot)
     print("\n".join(lines))
     return status
 

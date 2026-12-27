@@ -51,6 +51,24 @@ def job(remaining, held, *, tasks=0, fields=()):
     )
 
 
+def item(*jobs, item_id=CPU, count=1, entity=CPU, extra=()):
+    fields = [(8, "id", text(item_id)), number(3, "count", count), *extra]
+    if jobs:
+        data = compound((8, "id", text(entity)), *jobs)
+        fields.append((10, "components", compound((10, "minecraft:block_entity_data", data))))
+    return compound(*fields)
+
+
+def drop(stack, *, pos=(-8.5, 128.25, 537.75), kind="minecraft:item"):
+    return compound(
+        (8, "id", text(kind)),
+        (9, "Pos", nbt_list(6, *(struct.pack(">d", axis) for axis in pos))),
+        (11, "UUID", struct.pack(">iiiii", 4, 123456, 234567, 345678, 456789)),
+        (11, "Owner", struct.pack(">iiiii", 4, 789012, 890123, 901234, 123456)),
+        (10, "Item", stack),
+    )
+
+
 class SavedCpuTests(unittest.TestCase):
     def setUp(self):
         self.world = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -78,12 +96,78 @@ class SavedCpuTests(unittest.TestCase):
         return output.getvalue()
 
     def store(self, *jobs, slot=0, count=1, duplicate=False, container="minecraft:barrel", entity=CPU):
-        fields = [(8, "id", text(CPU)), number(3, "count", count), number(1, "Slot", slot)]
-        if jobs:
-            data = compound((8, "id", text(entity)), *jobs)
-            fields.append((10, "components", compound((10, "minecraft:block_entity_data", data))))
-        entries = [compound(*fields)] * (2 if duplicate else 1)
+        stack = item(*jobs, count=count, entity=entity, extra=(number(1, "Slot", slot),))
+        entries = [stack] * (2 if duplicate else 1)
         return self.save((9, "Items", nbt_list(10, *entries)), block=container, entity=container)
+
+    def save_loose(self, *entities, dimension="overworld", position=(-1, 33), version=5141, external=False):
+        raw = b"\x0a\0\0" + compound(
+            number(3, "DataVersion", version),
+            (11, "Position", struct.pack(">iii", 2, *position)),
+            (9, "Entities", nbt_list(10, *entities)),
+        )
+        folder = self.world / "dimensions" / "minecraft" / dimension / "entities"
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / "r.-1.1.mca"
+        region_record(path, 2, zlib.compress(raw), external=external)
+        return path
+
+    def test_loose_item_checks_saved_chunk_even_at_a_different_y(self):
+        paused = job(32, ((LOG, 8),), tasks=8,
+                     fields=(number(1, "paused", 1), number(4, "sequence", 42)))
+        region = self.save_loose(drop(item(paused)), drop(item(item_id="minecraft:stone")),
+                                 drop(item(paused), kind="minecraft:item_display"),
+                                 dimension="the_nether", external=True)
+        external = region.with_name("c.-1.33.mcc")
+        snapshot = [(path.read_bytes(), path.stat().st_mtime_ns) for path in (region, external)]
+        output = self.check(1, "Saved AE2 job is paused.", ("--loose-item", "--dimension", "the_nether"))
+        self.assertIn("Job sequence 42.", output)
+        self.assertIn("Held stock 8 raw units across 1 resource types.", output)
+        self.assertIn("Dropped Crafting Storage at block (-9, 128, 537).", output)
+        self.assertNotIn("123456", output)
+        self.assertNotIn("789012", output)
+        self.assertEqual([(path.read_bytes(), path.stat().st_mtime_ns) for path in (region, external)], snapshot)
+
+    def test_loose_item_idle_missing_and_ambiguous(self):
+        mode = ("--loose-item",)
+        self.check(2, "The world or entity region is missing.", mode)
+        region = self.save_loose(drop(item()))
+        region.write_bytes(bytes(8192))
+        self.check(2, "No dropped Crafting Storage item found", mode)
+        self.save_loose(drop(item(item_id="minecraft:stone")))
+        self.check(2, "No dropped Crafting Storage item found", mode)
+        self.save_loose(drop(item()))
+        self.check(0, "No saved AE2 job on the dropped Crafting Storage item", mode)
+        self.save_loose(drop(item()), drop(item(item_id="ae2:16k_crafting_storage")))
+        self.check(2, "Multiple dropped Crafting Storage items", mode)
+        self.save_loose(drop(item(count=2)))
+        self.check(2, "Cannot verify a single loose Crafting Storage item", mode)
+
+    def test_loose_item_rejects_wrong_chunk_version_position_and_bad_data(self):
+        mode = ("--loose-item",)
+        for options in ({"version": 5140}, {"position": (-1, 32)}):
+            self.save_loose(drop(item()), **options)
+            self.check(2, "Check the dimension, coordinates and entity chunk data.", mode)
+        self.check(2, "Check the dimension, coordinates and entity chunk data.",
+                   (*mode, "--dimension", "minecraft:../overworld"))
+        for pos in ((-16.01, 40, 530), (-3, float("nan"), 530), (-3, 530)):
+            self.save_loose(drop(item(), pos=pos))
+            self.check(2, "Check the dimension, coordinates and entity chunk data.", mode)
+        path = self.save_loose(drop(item()))
+        path.write_bytes(struct.pack(">I", 513) + bytes(8188))  # points beyond the header-only file
+        self.check(2, "Check the dimension, coordinates and entity chunk data.", mode)
+        path.write_bytes(bytes(41))
+        self.check(2, "Check the dimension, coordinates and entity chunk data.", mode)
+        self.save_loose(drop(item(job(0, ((LOG, 1),)), entity="ae2:16k_crafting_storage")))
+        self.check(2, "Cannot verify a single loose Crafting Storage item", mode)
+        self.save_loose(drop(item((8, TOOL["JOB"], text("private malformed data")))))
+        output = self.check(2, "Cannot verify a saved AE2 job.", mode)
+        self.assertNotIn("private malformed data", output)
+
+    def test_loose_item_and_container_slot_are_exclusive(self):
+        with patch("sys.stderr", new_callable=StringIO), self.assertRaises(SystemExit) as error:
+            TOOL["main"]([str(self.world), *map(str, POS), "--loose-item", "--container-slot", "0"])
+        self.assertEqual(error.exception.code, 2)
 
     def test_cpu_item_waiting_to_return_materials(self):
         held = ((LOG, 15), (OUTPUT, 4))

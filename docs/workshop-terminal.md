@@ -125,6 +125,17 @@ We ordered eight chests again and mined the base while the assembler was running
 
 The host supplied 16 logs, a barrel and player positioning. We reused the powered setup above, raised the tick target to 60 for the last order and restored 20 before saving. Both miners had inventory room. This test covered a single storage block with a single Crafting Unit above it.
 
+### If your inventory is full
+
+**Free a slot before mining the CPU.** With all 36 slots occupied, the loaded block landed on the ground. A second guest could pick it up with the unfinished materials inside. If it goes missing, ask nearby players to check their inventories before ordering again.
+
+- **After a restart**, the miner freed one slot and recovered the dropped block. It held 15 logs and four planks. Placing it without the drive cell kept those materials in the CPU through 200 accelerated ticks. Reinserting the cell returned them once.
+- **During a running order**, the other guest collected the block with 14 logs and eight planks. A hopper transferred it intact into a barrel. The miner retrieved it and put it back on the network. A fresh order made exactly eight chests from the returned wood.
+
+For a stopped world, [locate a dropped CPU](outlands-terminal.md#check-a-saved-crafting-job) with `--loose-item`. The drop in the restart test landed one block north of the base. A result of *return waiting* means the block still holds materials.
+
+This [dedicated server run](../tests/workshop-cpu-drop.json) used the same 1k CPU, supplied wood and temporary inventory filler. We changed the tick rate to time the breaks and finish crafting, then restored 20 ticks per second. The [save checks](../tests/test_workshop_cpu_drop.py) accounted for all 69 chests including the original 61. This covers one short restart. Drops can still despawn.
+
 ### When cancelled items stay in the CPU
 
 **Restore a writable cell and check the CPU.** On `+infinity.4`, if you know a teammate already cancelled this order and the CPU says *Crafting job paused*, press **Resume** once. Verify the materials in the terminal before ordering again. Resume on an unfinished order continues crafting.
