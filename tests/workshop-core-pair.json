@@ -1,0 +1,46 @@
+{
+  "game": "26.4.1",
+  "nightly": "0342a42",
+  "ae2": "0.8.7-preview.12.1+infinity.4",
+  "jei": "0.10.12+foundry.17.2",
+  "method": "Two non-operator Survival guests on a disposable Windows loopback host. Commands supplied tools, test materials and blocks. Guests used normal mining and CPU controls.",
+  "repair": {
+    "core_sha256": "474eedeae9fed0114cc3ec7bef07c603955d999df34df669848124f30cab405d",
+    "changed_on_each_run": [true, false],
+    "unchanged_source_files": 16636,
+    "client_packages": 119,
+    "server_packages": 104,
+    "world_zips": 13
+  },
+  "charger": {
+    "tool": "minecraft:stone_pickaxe",
+    "loaded": {"ae2:certus_quartz_crystal": 1},
+    "returned": {"ae2:charger": 1, "ae2:certus_quartz_crystal": 1},
+    "wear_by_guest": [0, 1],
+    "air_views": 2,
+    "ground_stacks": 0
+  },
+  "cpu": {
+    "storage_before": {"chest": 45, "oak_log": 16},
+    "order_chests": 8,
+    "retained_after_top_removed": {"oak_log": 15, "oak_planks": 4},
+    "storage_after_cancel": {"chest": 45, "oak_log": 15, "oak_planks": 4},
+    "invalid_shape": {
+      "remaining_chests": 8,
+      "held": {"oak_log": 14, "oak_planks": 8},
+      "queued_crafts": {"oak_planks": 14, "chest": 8},
+      "in_flight": 1,
+      "paused": false,
+      "formed": false
+    },
+    "recovery": {
+      "held_after_side_removed": {"oak_log": 12, "oak_planks": 16},
+      "side_pickup": {"ae2:crafting_unit": 1},
+      "mining_pick_damage_before_after": [1, 2],
+      "automatic_resume": true,
+      "target_tps_until_done": 60,
+      "target_tps_after_done": 20,
+      "storage_after_finish": {"chest": 53}
+    }
+  }
+}

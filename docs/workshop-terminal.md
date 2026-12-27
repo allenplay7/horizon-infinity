@@ -100,6 +100,17 @@ We sampled the two screens in sequence. This covers two local Survival guests us
 
 [Screen readings and inventories](../tests/workshop-cpu-display.json) · [Save checks](../tests/test_workshop_cpu_display.py) · [Repeat the screen check](../integrations/terminal/README.md#sample-two-cpu-windows)
 
+### When the CPU shape changes
+
+If a running CPU says **CPU offline or incomplete**, check its shape before submitting the order again. A single extra block can interrupt an active job. Restore the CPU to a solid rectangular shape with its crafting storage still in place, then check the terminal.
+
+Two Survival guests tried this on a [repaired Workshop copy](../tests/workshop-core-pair.json) with AE2 `+infinity.4`. A 1k Crafting Storage block formed the base with one Crafting Unit above it.
+
+- **Paused order.** One guest mined the top unit while the other watched the CPU. The base kept the paused job with 15 logs and four planks. Both guests pressed Cancel together. The drive received those materials once and kept its original 45 chests.
+- **Running order.** The first guest replaced the top unit and ordered eight chests. Adding another unit beside the top one made an L. The job stopped with 14 logs and eight planks. Both guests rejoined after a host restart. The CPU and assembler still held the same job. Mining the side unit restarted crafting automatically. The final save held 53 chests and two encoded patterns, with no unfinished job.
+
+The same guests broke a loaded Charger simultaneously with stone picks. They recovered exactly one Charger and one Certus crystal. Only one pick wore down. This Windows loopback test used supplied tools and blocks, a Creative Energy Cell and the earlier XNet resources. We raised the tick target to 60 after repairing the CPU and restored 20 before saving. These results cover removing a Crafting Unit while leaving the storage block intact.
+
 ### When cancelled items stay in the CPU
 
 **Restore a writable cell and check the CPU.** On `+infinity.4`, if you know a teammate already cancelled this order and the CPU says *Crafting job paused*, press **Resume** once. Verify the materials in the terminal before ordering again. Resume on an unfinished order continues crafting.

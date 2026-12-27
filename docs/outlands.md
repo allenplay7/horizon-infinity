@@ -78,7 +78,7 @@ We used coordinates, teleports, protective effects, Strength, a Looting III swor
 
 ### What worked in Survival
 
-A [fresh Windows playthrough on seed 1](../tests/outlands-survival.json) reached five goals from an empty inventory. A [copy of that save](../tests/outlands-enchanting.json) reached **6 of 15** on the original JEI .3 and stock AE2. Horizon’s control tool handled movement, nearby block searches and normal Survival actions. The test used no operator commands, spawned items or teleports.
+A [fresh Windows playthrough on seed 1](../tests/outlands-survival.json) reached five goals from an empty inventory. A [copy of that save](../tests/outlands-enchanting.json) added Enchanter’s bench. The [Storage kit run](../tests/outlands-kit.json) brought the same player to **7 of 15** with the Infinity Core pickaxe repair, JEI .3 and stock AE2. We used block coordinates from saved terrain and Horizon’s control tool for normal Survival actions. The test used no operator commands, spawned items or teleports.
 
 | Goal | Last step | Total XP before → after |
 | --- | --- | --- |
@@ -147,6 +147,20 @@ Allow fuel for smelting the glass and ingots, plus one coal for six silicon in a
 6. Craft the 1k cell directly around the component. Make a batch of three Semi-Dark Monitors. Combine one monitor, one of each core and the remaining Logic Processor for the Terminal. Hold the finished Drive, cell and Terminal together for Storage kit.
 
 You should have two spare cables, two Quartz Fiber, two Quartz Glass, two monitors, one of each core and one Fluix crystal.
+
+**Using earlier supplies.** On the [command-free route](../tests/outlands-logic.json) the player already had two Engineering Processors, four printed Logic circuits and spare Quartz Fiber. That cut the remaining Certus cost to **16**. Nine went into dust for silicon and Quartz Glass, two went through the Charger, and five went directly into the 1k component and Formation Core. Four finished Logic Processors covered the component, both core recipes and the future Terminal. The chest held 24 spare Certus. At this point the player still needed seven iron ingots, two more redstone dust and two glowstone dust.
+
+Close off cave entrances before leaving a machine screen open. During this visit the player died near the camp stairs. All nine observed stacks returned, including a Sharpness I sword and diamond pickaxe. XP fell from 52 to 28 after recovery. The cause of death was unclear.
+
+**Finishing the kit on seed 1.** Hold the Vein Miner key (grave accent by default) while mining connected ore. Starting at (166, 31, 180) yielded 13 raw iron. Starting at (160, 12, 171) yielded 28 redstone. The diamond pick lost one durability point per ore block. The player smelted eight iron with one coal and crafted the Drive and 1k cell.
+
+For glowstone, we used a protected shaft beside the Nether portal and dug at Y 111. Press Ctrl and the vein key to cycle to **Small tunnel 1×2**. Aim at the upper block. Check the preview and take spare picks. The first two cuts each mined 64 netherrack. The next pick had 24 uses left and broke after 24 blocks. The player reached glowstone at (−24, 106, 2) and collected four dust. Keep a return stairway. Dropping down the last seven blocks of our shaft cost four health.
+
+Two glowstone dust went into three Semi-Dark Monitors. The Terminal completed the kit and earned 15 XP (54 → 69). The three items and XP survived a restart.
+
+**Try the network before filling it.** Put the ME Drive beside a charged Energy Cell. Open the Drive and insert the 1k cell in its first slot. Sneak and click the top face of the Drive with the Terminal. Check for power and an available channel before inserting items.
+
+In the [Survival storage test](../tests/outlands-kit-storage.json), the player shift-clicked 185 items into the Terminal. The 1k cell held 153 netherrack, 26 redstone, two glowstone dust, two monitors, the Sharpness I sword and a diamond pickaxe. All 185 returned after a restart. Both tools kept their damage and the sword kept its enchantment and repair cost. The closed save showed the empty 1k cell still in the Drive.
 
 ### Grow more Certus
 

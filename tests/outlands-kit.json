@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-28",
+  "timezone": "Australia/Brisbane",
+  "pack": "Full Outlands on Windows",
+  "minecraft": "26.4.1",
+  "nightly": "0342a42",
+  "versions": {"ae2": "0.8.7-preview.12.1", "jei": "0.5.0+infinity.3", "infinity_core": "0.1.0+infinity.1"},
+  "method": "Continued the command-free solo Survival route. Mining, travel, smelting, and crafting used ordinary player controls.",
+  "milestone": {
+    "id": "infinity_expedition:storage_kit",
+    "criterion": "collected_kit",
+    "completed": [6, 7],
+    "total": 15,
+    "xp": [54, 69],
+    "reward_xp": 15,
+    "required_items": ["ae2:drive", "ae2:item_storage_cell_1k", "ae2:terminal"]
+  },
+  "overworld": {
+    "vein_miner": {
+      "iron": {"start": [166, 31, 180], "item": "minecraft:raw_iron", "picked_up": 13, "pick_wear": 13},
+      "redstone": {"start": [160, 12, 171], "item": "minecraft:redstone", "picked_up": 28, "pick_wear": 6}
+    },
+    "furnace_iron_output": 8
+  },
+  "nether": {
+    "tunnel_mode": "Small Tunnel 1×2",
+    "stone_pick_tunnel": [
+      {"direction": "north", "start": [26, 112, 22], "netherrack": 64, "durability": [131, 67]},
+      {"direction": "west", "start": [25, 112, 2], "netherrack": 64, "durability": [67, 3]},
+      {"direction": "west", "start": [-7, 112, 2], "netherrack": 24, "durability": [24, 0]}
+    ],
+    "glowstone": {"position": [-24, 106, 2], "hand_mined_dust": 4},
+    "shaft_exit": {"tool": "bare hand", "cause": "minecraft:fall", "damage": 4, "remaining_health": 16}
+  },
+  "carried_spares": {
+    "ae2:annihilation_core": 1,
+    "ae2:formation_core": 1,
+    "ae2:quartz_glass": 2,
+    "ae2:semi_dark_monitor": 2,
+    "minecraft:glowstone_dust": 2,
+    "minecraft:iron_ingot": 1,
+    "minecraft:redstone": 26
+  }
+}

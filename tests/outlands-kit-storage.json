@@ -1,0 +1,24 @@
+{
+  "method": "Solo Survival with the crafted Storage kit and camp power. Normal clicks on the ME Drive and ME Terminal. No supplied items or power.",
+  "stored": {
+    "minecraft:netherrack": 153,
+    "minecraft:redstone": 26,
+    "minecraft:glowstone_dust": 2,
+    "ae2:semi_dark_monitor": 2,
+    "minecraft:stone_sword": 1,
+    "minecraft:diamond_pickaxe": 1
+  },
+  "items": 185,
+  "tools": {
+    "minecraft:diamond_pickaxe": {"minecraft:damage": 48},
+    "minecraft:stone_sword": {"minecraft:damage": 1, "minecraft:enchantments": {"minecraft:sharpness": 1}, "minecraft:repair_cost": 1}
+  },
+  "total_xp": 69,
+  "cell": "ae2:item_storage_cell_1k",
+  "drive": [163, 29, 174],
+  "terminal": [163, 30, 174],
+  "energy_cell": [163, 29, 173],
+  "saved_milli_ae": [4365159, 3803284],
+  "returned": 185,
+  "remaining": 0
+}

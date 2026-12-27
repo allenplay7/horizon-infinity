@@ -1,0 +1,59 @@
+{
+  "pack": "Full Outlands on Windows",
+  "minecraft": "26.4.1",
+  "nightly": "0342a42",
+  "versions": {"ae2": "0.8.7-preview.12.1", "jei": "0.5.0+infinity.3", "infinity_core": "0.1.0+infinity.1"},
+  "method": "Continued the command-free solo Survival route. Inventory and workstation captures record the observed outputs and material changes.",
+  "death_and_recovery": {
+    "cause": "Unknown",
+    "positions": {"death": [164, 28, 166], "recovery": [160, 27, 166]},
+    "total_xp": {"open": 45, "death": 52, "recovery": 28, "finish": 30},
+    "ground_stacks_recovered": 9,
+    "items_recovered": 81,
+    "evidence": "The ground capture covers item stacks. The amount of XP dropped is unavailable."
+  },
+  "certus": {"opening": 40, "cut_to_dust": 9, "charged": 2, "used_in_1k_component": 4, "used_in_formation_core": 1, "stored": 24},
+  "outputs": {
+    "glass": 4,
+    "quartz_glass": 4,
+    "water_batches": 2,
+    "fluix_crystals": 4,
+    "fluix_dust": 2,
+    "fluix_glass_cables": 4,
+    "silicon": 4,
+    "printed_silicon": 4,
+    "logic_processors": 4,
+    "cell_components_1k": 1,
+    "annihilation_cores": 2,
+    "formation_cores": 2
+  },
+  "chest": {
+    "position": [166, 28, 171],
+    "tracked_stock": {
+      "ae2:annihilation_core": 2,
+      "ae2:cell_component_1k": 1,
+      "ae2:certus_quartz_crystal": 24,
+      "ae2:engineering_processor": 2,
+      "ae2:fluix_crystal": 1,
+      "ae2:fluix_glass_cable": 4,
+      "ae2:formation_core": 2,
+      "ae2:growth_accelerator": 1,
+      "ae2:logic_processor": 1,
+      "ae2:quartz_fiber": 1,
+      "ae2:quartz_glass": 7,
+      "minecraft:copper_ingot": 1,
+      "minecraft:quartz": 4,
+      "minecraft:redstone": 2
+    }
+  },
+  "storage_kit": {
+    "state": "Pending",
+    "shortfall": {"minecraft:iron_ingot": 7, "minecraft:redstone": 2, "minecraft:glowstone_dust": 2},
+    "remaining_recipes": [
+      {"id": "ae2:network/blocks/storage_drive", "product": "ae2:drive", "count": 1, "ingredients": {"minecraft:iron_ingot": 4, "ae2:engineering_processor": 2, "ae2:fluix_glass_cable": 2}},
+      {"id": "ae2:network/cells/item_storage_cell_1k", "product": "ae2:item_storage_cell_1k", "count": 1, "ingredients": {"ae2:quartz_glass": 2, "minecraft:redstone": 3, "ae2:cell_component_1k": 1, "minecraft:iron_ingot": 2, "minecraft:copper_ingot": 1}},
+      {"id": "ae2:network/parts/panels_semi_dark_monitor", "product": "ae2:semi_dark_monitor", "count": 3, "ingredients": {"minecraft:glowstone_dust": 2, "ae2:quartz_glass": 3, "minecraft:iron_ingot": 1, "minecraft:redstone": 1}},
+      {"id": "ae2:network/parts/terminals", "product": "ae2:terminal", "count": 1, "ingredients": {"ae2:formation_core": 1, "ae2:semi_dark_monitor": 1, "ae2:logic_processor": 1, "ae2:annihilation_core": 1}}
+    ]
+  }
+}
