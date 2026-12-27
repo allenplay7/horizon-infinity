@@ -47,7 +47,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Tom's Simple Storage <br>`toms_storage` | 0.4.1 | Extracted three ingots | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | Trinkets <br>`trinkets` | 0.4.4 | Glove stayed equipped | [Field trial](trial-results.md) |
 | universalbonemeal <br>`universalbonemeal` | 0.4.2 | Cactus grew and persisted | [Field trial](trial-results.md) |
-| XNet <br>`xnet` | 0.2.51 | Three filtered item channels and a power channel ran together | [Workshop solo](workshop-smelter.md) |
+| XNet <br>`xnet` | 0.2.51 | [Three item channels and a power channel](workshop-smelter.md) ran together. Paired controllers handled full barrels across dimensions | [Dedicated server](workshop-xnet.md#what-passed) |
 | YUNG's Bridges <br>`yungsbridges` | 0.4.2 | River crossing persisted | [Field trial](trial-results.md) |
 
 ## Shared archives

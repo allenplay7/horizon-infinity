@@ -1,0 +1,170 @@
+{
+  "profile": "Workshop + Outlands, Windows dedicated, Horizon 0342a42, loaded chunks, operator-supplied inventory, routes and FE",
+  "build": "native-0342a42-27f524e6034b",
+  "initial_copper_per_channel": [
+    1,
+    6,
+    1,
+    10,
+    1,
+    31
+  ],
+  "last_item_staggered": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "last_item_aligned": [
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "earlier_columns": [
+    "Overworld XNet",
+    "Nether XNet",
+    "Overworld hopper",
+    "Nether hopper"
+  ],
+  "capacity_columns": [
+    "Overworld",
+    "Nether"
+  ],
+  "channels": [
+    {
+      "channel": 4310,
+      "earlier": [
+        24,
+        9,
+        0,
+        17
+      ],
+      "prefilled": [
+        63,
+        64
+      ],
+      "input": 24,
+      "waiting": 23,
+      "blocked": [
+        64,
+        64
+      ],
+      "released": [
+        64,
+        87
+      ]
+    },
+    {
+      "channel": 4311,
+      "earlier": [
+        10,
+        23,
+        17,
+        0
+      ],
+      "prefilled": [
+        64,
+        64
+      ],
+      "input": 24,
+      "waiting": 24,
+      "blocked": [
+        64,
+        64
+      ],
+      "released": [
+        88,
+        64
+      ]
+    },
+    {
+      "channel": 4312,
+      "earlier": [
+        17,
+        14,
+        10,
+        9
+      ],
+      "prefilled": [
+        64,
+        63
+      ],
+      "input": 24,
+      "waiting": 23,
+      "blocked": [
+        64,
+        64
+      ],
+      "released": [
+        87,
+        64
+      ]
+    },
+    {
+      "channel": 4313,
+      "earlier": [
+        17,
+        16,
+        9,
+        8
+      ],
+      "prefilled": [
+        64,
+        64
+      ],
+      "input": 24,
+      "waiting": 24,
+      "blocked": [
+        64,
+        64
+      ],
+      "released": [
+        64,
+        88
+      ]
+    }
+  ],
+  "checked_server_sessions": [
+    {
+      "errors": 0,
+      "warnings": 58
+    },
+    {
+      "errors": 0,
+      "warnings": 58
+    },
+    {
+      "errors": 0,
+      "warnings": 58
+    },
+    {
+      "errors": 0,
+      "warnings": 58
+    }
+  ]
+}

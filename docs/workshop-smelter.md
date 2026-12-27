@@ -43,4 +43,4 @@ Put eight raw iron in the first barrel and one coal in the second. In our test, 
 
 The Starter cell stored **48,000 FE** from one coal. We confirmed the two cells' final balances and both batches in the closed world. [The save checker](../integrations/automation/check_smelter.py) expects our exact fixture positions, test items and frequency.
 
-This was one Windows solo test on the combined 119-package client. We supplied blocks and materials, held daylight at noon and used commands for setup. Player clicks handled the remote inventory and controller toggle. The test covers nearby loaded chests in the Overworld. Cross-dimension transfers, concurrent operators and an unassisted Survival build remain untested.
+This was one Windows solo test on the combined 119-package client. We supplied blocks and materials, held daylight at noon and used commands for setup. Player clicks handled the remote inventory and controller toggle. The test covers nearby loaded chests in the Overworld. See the [dedicated test with XNet in both dimensions](workshop-xnet.md) for cross-dimension transfers. Concurrent operators and an unassisted Survival build remain untested.

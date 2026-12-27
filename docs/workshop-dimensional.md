@@ -83,7 +83,7 @@ python integrations/automation/check_hoppers.py PATH_TO_TEST_WORLD
 
 ## Limits and repeat checks
 
-These runs used loaded chunks on a local server. **Use one extractor for XNet or other modded pipes** until their simultaneous transfers have been tested. Those systems can bypass the vanilla hopper check. Drag operations, tablets, tanks, unloading during a move and internet latency remain unverified. The two original player test logs recorded 62 and 61 warnings, including skipped world generation data. Neither logged an error.
+These runs used loaded chunks on a local server. [Two XNet controllers passed a separate transfer and capacity test](workshop-xnet.md#what-passed). Use one extractor for other modded pipes until their simultaneous transfers have been tested. They can bypass the vanilla hopper check. Drag operations, tablets, tanks, unloading during a move and internet latency remain unverified. The two original player test logs recorded 62 and 61 warnings, including skipped world generation data. Neither logged an error.
 
 [Recorded inputs, commands and saved slots](../tests/workshop-dimensional.json) · [Closed-save checker](../integrations/automation/check_dimensional.py)
 
