@@ -23,6 +23,18 @@ The stonecutter exchanges work across the first three tiers. Each holds 9, 81 or
 
 The full installer keeps Compact Blocks 0.1.0 and VastCompressed 0.1.1. [Compact Blocks 0.1.1](../database/candidates.json) reproduced both the Outlands and Workshop recipe ZIPs with the same 102 exchanges. A [fresh dedicated test](../tests/compression-update.json) passed all 51 round trips with a Survival guest and supplied materials. One third-tier Compact tuff block stayed in a chest through a server restart and unpacked into 729 ordinary tuff. The server confirmed all 729. Testing upgrades from 0.1.0 and the combined Workshop install remains open.
 
+### Rehearse an upgrade on disposable copies
+
+1. In a disposable Outlands world running Compact Blocks 0.1.0, place examples of all three tiers in the Overworld. Also store all three tiers in a chest or barrel and carry all three in the test player's inventory. Record the chunk coordinates and player UUID, then shut down cleanly.
+2. Preserve that baseline. Run the command below without `--after AFTER_WORLD` to check the fixtures. Substitute the actual chunk coordinates for `0 0` and repeat `--chunk X Z` or `--player UUID` as needed.
+3. Open a separate copy with the reviewed 0.1.1 archive on the test host and guest. Load the same chunks and rejoin with the same player. Stop, reopen, then stop again. Leave the samples untouched until the comparison finishes.
+
+```powershell
+python tools/check-compression-migration.py CANDIDATE.hmod BEFORE_WORLD --chunk 0 0 --player UUID --after AFTER_WORLD
+```
+
+The [read-only checker](../tools/check-compression-migration.py) uses the cached 0.1.0 and VastCompressed archives and the supplied candidate. It checks hashes, compares all 51 IDs and rebuilds the Outlands recipe ZIP. It compares saved placements and direct item slots, including counts and components. It cannot confirm which version ran, check other dimensions or inspect nested storage. Confirm versions in the launch logs and test unpacking separately.
+
 ## Setup options
 
 Add `--no-compression` to both the [client and server commands](setup.md) to skip Compact Blocks and its recipe ZIP. VastCompressed stays available. Use the same choice for all players. The [Workshop edition](late-crafts.md) uses a different ZIP that also has a late-game recipe. Do not mix the two ZIPs.
