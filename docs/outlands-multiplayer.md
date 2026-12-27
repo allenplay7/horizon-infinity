@@ -4,6 +4,10 @@
 
 **Play with people you trust.** A map claim did not stop a visitor from taking items or changing blocks. An axe aimed at a zombie also hit a nearby player. For co-op play, [disable player damage](#protect-teammates) or leave room around nearby players.
 
+## Shared crafting
+
+[Two guests paused and resumed an AE2 order across restart](outlands-terminal.md#shared-crafting-and-blocked-returns). Use the same AE2 build on both clients and the host. If the CPU still shows items after cancellation, restore a writable cell and wait for the returns.
+
 ## Before disconnecting
 
 **Close the crafting screen and check that everything returned to your inventory.** Leave room for the ingredients and any stack on the cursor. Disconnecting with the menu open can drop items at your feet. Anyone nearby can pick them up. After a connection failure, have a teammate check the floor where you left.

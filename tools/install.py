@@ -36,7 +36,7 @@ def parse_args(argv=None):
         if args.reuse_structures and args.atm_structures:
             parser.error("supply either the two converted ZIPs or a Nether Trials jar")
         if any((args.expanded, args.frontier, args.bare, args.world_packs, args.native_jei,
-                args.stock_jei, args.stock_storage, args.stock_waila, args.stock_map)) or any(
+                args.ae2_terminal, args.stock_jei, args.stock_storage, args.stock_waila, args.stock_map)) or any(
                 getattr(args, key) is not None for key in
                 ("small_structures", "compression", "expedition", "client_extras")):
             parser.error("Workshop uses the full tested combination. Omit individual Outlands switches")

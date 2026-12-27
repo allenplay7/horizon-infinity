@@ -361,7 +361,9 @@ class InstalledOutlandsTests(unittest.TestCase):
             with ZipFile(folder / "infinity_nexus_miner.hmod", "w") as z:
                 z.writestr(key, json.dumps(source))
             entries = {}
-            with patch.dict(worker["FEATURES"], {"HELPER_CHECK": lambda *args: None}):
+            with patch.dict(worker["FEATURES"], {"HELPER_CHECK": lambda *args: None}), (
+                patch.object(runpy, "run_path", return_value={"check": lambda *args: None})
+            ):
                 worker["patch_certus"](entries, folder)
                 with self.assertRaises(ValueError):
                     worker["patch_certus"](entries, folder)

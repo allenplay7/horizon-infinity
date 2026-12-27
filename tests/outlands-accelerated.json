@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-28",
+  "pack": "Full Outlands on Windows",
+  "minecraft": "26.4.1",
+  "nightly": "0342a42",
+  "ae2": "0.8.7-preview.12.1",
+  "world_zips": 10,
+  "seed": 1,
+  "survival_checkpoint": {
+    "method": "Continued the original Survival run with ordinary controls for navigation, portal travel and mining.",
+    "nether_quartz": [0, 3],
+    "xp": [151, 157],
+    "milestones_complete": 5
+  },
+  "assisted_storage": {
+    "method": "Survival mode in an isolated copy of the stopped checkpoint save. This trial used operator assistance.",
+    "assistance": {
+      "teleport": true,
+      "water_breathing": true,
+      "ticks_per_second": [50, 60, 20],
+      "random_tick_speed_increased_and_restored": true,
+      "items_supplied": {
+        "minecraft:coal": 2,
+        "minecraft:glowstone_dust": 2
+      }
+    },
+    "copied_checkpoint_xp": 157,
+    "certus_harvest": {
+      "mature_cluster_drops": [4, 4, 4, 4],
+      "certus_crystals": 16,
+      "certus_block_path": [
+        "ae2:chipped_budding_quartz",
+        "ae2:damaged_budding_quartz",
+        "ae2:quartz_block"
+      ],
+      "certus_blocks_kept": 1
+    },
+    "rewards": {
+      "infinity_expedition:storage_kit": {
+        "xp": [159, 174],
+        "required_items_before": {
+          "ae2:drive": 1,
+          "ae2:item_storage_cell_1k": 1
+        },
+        "required_items_after": {
+          "ae2:drive": 1,
+          "ae2:item_storage_cell_1k": 1,
+          "ae2:terminal": 1
+        }
+      }
+    },
+    "milestones_complete": 6,
+    "observed_recipe_spares": {
+      "ae2:annihilation_core": 1,
+      "ae2:fluix_crystal": 1,
+      "ae2:fluix_glass_cable": 2,
+      "ae2:formation_core": 1,
+      "ae2:quartz_fiber": 2,
+      "ae2:quartz_glass": 2,
+      "ae2:semi_dark_monitor": 2
+    },
+    "extra_items_after_kit": {
+      "ae2:quartz_block": 1,
+      "minecraft:coal": 1,
+      "minecraft:redstone": 3
+    },
+    "storage_round_trip": {
+      "cell": "ae2:item_storage_cell_1k",
+      "removed_from_player_by_deposit": {
+        "ae2:fluix_glass_cable": 2,
+        "ae2:quartz_fiber": 2,
+        "ae2:semi_dark_monitor": 2
+      },
+      "saved_in_cell": {
+        "ae2:fluix_glass_cable": 2,
+        "ae2:quartz_fiber": 2,
+        "ae2:semi_dark_monitor": 2
+      },
+      "returned_to_player_after_reopen": {
+        "ae2:fluix_glass_cable": 2,
+        "ae2:quartz_fiber": 2,
+        "ae2:semi_dark_monitor": 2
+      },
+      "xp_before_save_and_after_retrieval": [174, 174]
+    }
+  },
+  "assisted_pattern_and_bulk": {
+    "method": "Reopened the isolated copy in Survival mode. Supplied earlier components and consumables, including thirteen 1k cell components, silicon, Logic Processors and redstone. The player made the Calculation Processors and crafted the target hardware.",
+    "calculation_processors": {
+      "printed": 9,
+      "assembled": 9,
+      "used_in_two_crafting_units": 4,
+      "used_in_four_4k_components": 4,
+      "used_in_one_16k_component": 1
+    },
+    "1k_components_supplied": 13,
+    "1k_components_left_after_pattern_and_bulk": [12, 0],
+    "rewards": {
+      "infinity_expedition:pattern_workshop": {
+        "xp": [174, 192],
+        "required_items_before": {
+          "ae2:molecular_assembler": 1,
+          "ae2:pattern_provider": 1
+        },
+        "required_items_after": {
+          "ae2:1k_crafting_storage": 1,
+          "ae2:molecular_assembler": 1,
+          "ae2:pattern_provider": 1
+        }
+      },
+      "infinity_expedition:bulk_grid": {
+        "xp": [192, 217],
+        "required_items_before": {
+          "ae2:4k_crafting_storage": 1
+        },
+        "required_items_after": {
+          "ae2:4k_crafting_storage": 1,
+          "ae2:item_storage_cell_16k": 1
+        }
+      }
+    },
+    "saved_cells": {
+      "ae2:item_storage_cell_1k": {
+        "types": 9,
+        "items": 107
+      },
+      "ae2:item_storage_cell_16k": {
+        "types": 0,
+        "items": 0
+      }
+    },
+    "saved_xp": 217,
+    "milestones_complete": 8,
+    "saved_new_criteria": {
+      "infinity_expedition:storage_kit": ["collected_kit"],
+      "infinity_expedition:pattern_workshop": ["collected_kit"],
+      "infinity_expedition:bulk_grid": ["collected_kit"]
+    },
+    "stock_ae2_failure": {
+      "operation": "Open the busy 4k Crafting Storage screen after completing Bulk grid.",
+      "hook_budget_ms": 100,
+      "wasm_stopped": true
+    }
+  }
+}

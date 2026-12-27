@@ -82,7 +82,10 @@ def patch_certus(entries, mods):
         if name == "infinity_nexus_miner" and not path.exists():
             pin = json.loads((ROOT / "pack/miner-inventory.json").read_bytes())[name]
             path = mods / pin["file"]
-        FEATURES["HELPER_CHECK"](path, name, pin)
+        if name == "ae2_horizon":
+            runpy.run_path(str(ROOT / "tools/outlands-ae2.py"))["check"](path, pin)
+        else:
+            FEATURES["HELPER_CHECK"](path, name, pin)
         paths[name] = path
     with ZipFile(paths["infinity_nexus_miner"]) as miner:
         recipe = json.loads(miner.read(CERTUS))

@@ -1,5 +1,7 @@
 # Unreleased
 
+- Full Outlands can use the [AE2 terminal patch](docs/outlands-terminal.md) with `--ae2-terminal`. Two copies recovered a 64-plank order after registry AE2 stopped. An [assisted solo run](docs/outlands.md#assisted-playthrough) reached all 15 milestones and kept the Infinity Core through a restart.
+
 - [Two Workshop guests cancelled the same AE2 job](docs/workshop-terminal.md#when-both-players-press-cancel) while paused and again during assembly. All materials were accounted for across restart and a new order.
 
 - Daily AE2 candidate checks compare 26 recipe, tag and loot files with the tested archive. The [Storage kit shopping list](docs/outlands.md#storage-kit-shopping-list) counts shared batches and leftovers. Check the staged recipes with `outlands-survival.py --storage-kit`.

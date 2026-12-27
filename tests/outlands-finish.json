@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-28",
+  "method": "Assisted Survival continuation in the isolated Outlands copy from the eight-milestone checkpoint. Raw crafting inputs and exploration loot were supplied. The Enchanting Table, Engineering Processors, Nexus components, Resonance Relays and Infinity Core were made in-game.",
+  "minecraft": "26.4.1",
+  "nightly": "0342a42",
+  "seed": 1,
+  "ae2": {
+    "version": "0.8.7-preview.12.1+infinity.4",
+    "sha256": "9caea204352f4ae17a6251004f6a2f7d7490dc198c4949b59f15564652ec64c4"
+  },
+  "jei": {
+    "version": "0.5.0+infinity.5",
+    "sha256": "1182e43cb01f5b85d0589c141277bdaaa9542f3d310e737b8c6b8e41a12ca17b"
+  },
+  "recipe_sources": {
+    "infinity_core": "4d649eba99eb5d3a62c9f5ebcb9844892bacd41552a5eaacc47f67a7fdb4105d",
+    "infinity_nexus_core": "5111a9829e34a5834c96c7cadea50d73cb892ecc5faea9297a7fcbdd048bab00"
+  },
+  "starting_xp": 217,
+  "starting_milestones": 8,
+  "rewards": {
+    "infinity_expedition:enchanting_basics": {
+      "xp": [
+        217,
+        229
+      ],
+      "required_items_before": {
+        "minecraft:lapis_lazuli": 1,
+        "minecraft:book": 2
+      },
+      "required_items_after": {
+        "minecraft:enchanting_table": 1,
+        "minecraft:lapis_lazuli": 1,
+        "minecraft:book": 1
+      }
+    },
+    "infinity_expedition:nether_samples": {
+      "xp": [
+        229,
+        244
+      ],
+      "required_items_before": {},
+      "required_items_after": {
+        "minecraft:quartz": 1,
+        "minecraft:blaze_rod": 1
+      }
+    },
+    "infinity_expedition:end_expedition": {
+      "xp": [
+        244,
+        269
+      ],
+      "required_items_before": {},
+      "required_items_after": {
+        "minecraft:dragon_breath": 1,
+        "minecraft:shulker_shell": 1
+      }
+    },
+    "infinity_expedition:dark_archive": {
+      "xp": [
+        269,
+        284
+      ],
+      "required_items_before": {},
+      "required_items_after": {
+        "minecraft:echo_shard": 4
+      }
+    },
+    "infinity_expedition:engineering_stock": {
+      "xp": [
+        284,
+        314
+      ],
+      "required_items_before": {
+        "ae2:engineering_processor": 2,
+        "minecraft:echo_shard": 4
+      },
+      "required_items_after": {
+        "ae2:engineering_processor": 2,
+        "minecraft:echo_shard": 4,
+        "minecraft:nether_star": 1
+      }
+    },
+    "infinity_expedition_core:resonance_relay": {
+      "xp": [
+        314,
+        329
+      ],
+      "required_items_before": {},
+      "required_items_after": {
+        "infinity_core:relay": 2
+      }
+    },
+    "infinity_expedition_core:infinity_core": {
+      "xp": [
+        329,
+        379
+      ],
+      "required_items_before": {},
+      "required_items_after": {
+        "infinity_core:infinity_core": 1
+      }
+    }
+  },
+  "enchanting_table": {
+    "books_crafted": 2,
+    "books_left": 1
+  },
+  "inscriber": {
+    "ticks_per_second": [
+      60,
+      20
+    ],
+    "outputs": {
+      "ae2:printed_engineering_processor": 2,
+      "ae2:printed_silicon": 2,
+      "ae2:engineering_processor": 2
+    }
+  },
+  "nexus_crafting": {
+    "materials": {
+      "minecraft:iron_ingot": 68,
+      "minecraft:copper_ingot": 16,
+      "minecraft:redstone": 8
+    },
+    "steps": [
+      {
+        "output": "minecraft:heavy_weighted_pressure_plate",
+        "crafted": 2,
+        "ingredients_per_craft": {
+          "minecraft:iron_ingot": 2
+        }
+      },
+      {
+        "output": "infinity_nexus_core:redstone_component",
+        "crafted": 2,
+        "ingredients_per_craft": {
+          "minecraft:copper_ingot": 2,
+          "minecraft:heavy_weighted_pressure_plate": 1,
+          "minecraft:iron_ingot": 4,
+          "minecraft:redstone": 2
+        },
+        "carried_after": {
+          "infinity_nexus_core:redstone_component": 2,
+          "minecraft:copper_ingot": 12,
+          "minecraft:iron_ingot": 56,
+          "minecraft:redstone": 4
+        }
+      },
+      {
+        "output": "infinity_nexus_core:basic_component",
+        "crafted": 2,
+        "ingredients_per_craft": {
+          "infinity_nexus_core:redstone_component": 1,
+          "minecraft:copper_ingot": 4,
+          "minecraft:iron_ingot": 4
+        },
+        "carried_after": {
+          "infinity_nexus_core:basic_component": 2,
+          "minecraft:copper_ingot": 4,
+          "minecraft:iron_ingot": 48,
+          "minecraft:redstone": 4
+        }
+      },
+      {
+        "output": "infinity_nexus_core:reinforced_component",
+        "crafted": 2,
+        "ingredients_per_craft": {
+          "infinity_nexus_core:basic_component": 1,
+          "minecraft:iron_ingot": 8
+        },
+        "carried_after": {
+          "infinity_nexus_core:reinforced_component": 2,
+          "minecraft:copper_ingot": 4,
+          "minecraft:iron_ingot": 32,
+          "minecraft:redstone": 4
+        }
+      },
+      {
+        "output": "infinity_nexus_core:logic_component",
+        "crafted": 2,
+        "ingredients_per_craft": {
+          "infinity_nexus_core:reinforced_component": 1,
+          "minecraft:iron_ingot": 8
+        },
+        "carried_after": {
+          "infinity_nexus_core:logic_component": 2,
+          "minecraft:copper_ingot": 4,
+          "minecraft:iron_ingot": 16,
+          "minecraft:redstone": 4
+        }
+      },
+      {
+        "output": "infinity_nexus_core:advanced_component",
+        "crafted": 2,
+        "ingredients_per_craft": {
+          "infinity_nexus_core:logic_component": 1,
+          "minecraft:iron_ingot": 8
+        },
+        "carried_after": {
+          "infinity_nexus_core:advanced_component": 2,
+          "minecraft:copper_ingot": 4,
+          "minecraft:redstone": 4
+        }
+      },
+      {
+        "output": "infinity_core:relay",
+        "crafted": 2,
+        "ingredients_per_craft": {
+          "infinity_nexus_core:advanced_component": 1,
+          "minecraft:copper_ingot": 2,
+          "minecraft:redstone": 2
+        },
+        "carried_after": {
+          "infinity_core:relay": 2
+        }
+      }
+    ],
+    "relay_xp_after_each": [
+      329,
+      329
+    ]
+  },
+  "core_craft": {
+    "ingredients_before": {
+      "ae2:engineering_processor": 2,
+      "infinity_core:relay": 2,
+      "minecraft:echo_shard": 4,
+      "minecraft:nether_star": 1
+    },
+    "ingredient_remainders": {},
+    "core_count": [
+      1,
+      1
+    ]
+  },
+  "restart": {
+    "xp": [
+      379,
+      379
+    ],
+    "inventory_slots_matched": true,
+    "saved_milestones": 15,
+    "saved_criteria": {
+      "infinity_expedition:bulk_grid": [
+        "collected_kit"
+      ],
+      "infinity_expedition:camp_kit": [
+        "collected_kit"
+      ],
+      "infinity_expedition:conductors": [
+        "collected_kit"
+      ],
+      "infinity_expedition:dark_archive": [
+        "collected_kit"
+      ],
+      "infinity_expedition:enchanting_basics": [
+        "collected_kit"
+      ],
+      "infinity_expedition:end_expedition": [
+        "collected_kit"
+      ],
+      "infinity_expedition:engineering_stock": [
+        "collected_kit"
+      ],
+      "infinity_expedition:field_trial": [
+        "collected_kit"
+      ],
+      "infinity_expedition:local_power": [
+        "collected_kit"
+      ],
+      "infinity_expedition:nether_samples": [
+        "collected_kit"
+      ],
+      "infinity_expedition:pattern_workshop": [
+        "collected_kit"
+      ],
+      "infinity_expedition:storage_kit": [
+        "collected_kit"
+      ],
+      "infinity_expedition:workshop": [
+        "collected_kit"
+      ],
+      "infinity_expedition_core:infinity_core": [
+        "collected_kit"
+      ],
+      "infinity_expedition_core:resonance_relay": [
+        "collected_kit"
+      ]
+    }
+  }
+}

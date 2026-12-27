@@ -1,0 +1,123 @@
+{
+  "game": "26.4.1",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "cancel_without_cells": {
+    "requested_planks": 128,
+    "logs_supplied": 32,
+    "plan_bytes": 208,
+    "player_planks": 316,
+    "paused_at": 4,
+    "removed_cells": ["ae2:item_storage_cell_1k", "ae2:item_storage_cell_16k"],
+    "held_after_cancel": {"minecraft:oak_log": 31, "minecraft:oak_planks": 4},
+    "remaining_work": 0,
+    "restored_first": "ae2:item_storage_cell_1k",
+    "stored_after_restart": {"minecraft:oak_log": 31, "minecraft:oak_planks": 4},
+    "job_after_return": null
+  },
+  "order": {
+    "output": "minecraft:oak_planks",
+    "count": 64,
+    "input_logs": 16
+  },
+  "interrupted": {
+    "ae2": "0.8.7-preview.12.1",
+    "jei": "0.5.0+infinity.3",
+    "job": {
+      "held_logs": 11,
+      "held_planks": 20,
+      "queued_crafts": 11,
+      "in_flight": 1,
+      "paused": false
+    },
+    "stored_planks": 0,
+    "player_planks": 2,
+    "player_tables": 0,
+    "log": {
+      "ae2_group_stops": 1,
+      "ae2_hook_budget_ms": 100,
+      "ae2_busy_calls": 1,
+      "jei_group_stops": 0,
+      "jei_recipes_ready": 5588
+    }
+  },
+  "recovered": {
+    "ae2": "0.8.7-preview.12.1+infinity.4",
+    "jei": "0.5.0+infinity.3",
+    "job": null,
+    "original_job_sequence_preserved": true,
+    "stored_planks": 64,
+    "player_planks": 2,
+    "player_tables": 0,
+    "log": {
+      "ae2_group_stops": 0,
+      "ae2_hook_budget_ms": null,
+      "ae2_busy_calls": 0,
+      "jei_group_stops": 0,
+      "jei_recipes_ready": 5588
+    }
+  },
+  "repeat": {
+    "ae2": "0.8.7-preview.12.1+infinity.4",
+    "jei": "0.5.0+infinity.5",
+    "job": null,
+    "original_job_sequence_preserved": true,
+    "stored_planks": 60,
+    "player_planks": 2,
+    "player_tables": 1,
+    "observed_actions": ["transfer_crafting_table_recipe", "take_one_crafting_table", "clear_crafting_grid"],
+    "log": {
+      "ae2_group_stops": 0,
+      "ae2_hook_budget_ms": null,
+      "ae2_busy_calls": 1,
+      "jei_group_stops": 0,
+      "jei_recipes_ready": 5588
+    }
+  },
+  "paired_restart": {
+    "server_packages": 55,
+    "client_packages": {
+      "west": 70,
+      "east": 70
+    },
+    "granted_logs": 64,
+    "existing_planks_withdrawn_by_west": 60,
+    "order": {
+      "cpu": "ae2:4k_crafting_storage",
+      "plan_bytes": 400,
+      "requested_planks": 256
+    },
+    "paused_by": "east",
+    "paused_save": {
+      "held_logs": 58,
+      "held_planks": 24,
+      "queued_crafts": 58,
+      "in_flight": 1,
+      "stored_planks": 0
+    },
+    "observed_cpu_views": {
+      "before_stop": {
+        "west": {"paused": true, "crafted_planks": 24},
+        "east": {"paused": true, "crafted_planks": 24}
+      },
+      "after_restart": {
+        "west": {"paused": true, "crafted_planks": 24},
+        "east": {"paused": true, "crafted_planks": 24}
+      }
+    },
+    "resumed_by": "west",
+    "ticks_per_second": [20, 60, 20],
+    "completed_save": {
+      "original_job_sequence_preserved": true,
+      "job": null,
+      "stored_planks": 256
+    },
+    "observed_terminal_planks": {
+      "west": 256,
+      "east": 256
+    },
+    "player_planks": {
+      "before_stop": {"west": 60, "east": 0},
+      "after_resume": {"west": 60, "east": 0}
+    }
+  }
+}

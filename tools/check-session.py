@@ -70,7 +70,7 @@ KNOWN = {
     ),
     "ae2-epoch-budget": (
         r"wasm mod libae2_horizon\.so stopped its group: .*epoch deadline:",
-        "trap", "Stop moving ME items and restart the affected session. For Workshop, see docs/workshop-terminal.md.",
+        "trap", "Stop moving ME items and restart the affected session. See docs/outlands-terminal.md or docs/workshop-terminal.md.",
     ),
     "ae2-wasm-busy": (
         r"wasm mod libae2_horizon\.so export \d+: its wasm group is busy"

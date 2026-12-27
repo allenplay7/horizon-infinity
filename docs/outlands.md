@@ -47,6 +47,19 @@ Keep each milestone’s required items together until its advancement appears. S
 | End expedition, Dark archive | Use Eyes of Ender to reach the End. Bottle the dragon’s breath during the fight and visit an End city for a shulker shell. Loot Ancient City chests for at least four echo shards. |
 | Engineering stock, Resonance relay, The Infinity Core | Summon and defeat a Wither with four soul sand and three Wither skeleton skulls. Use the Engineering Press on diamonds and finish two processors in the Inscriber. Craft two Infinity Nexus Advanced Components for two Relays. Follow the [final crafting grids](outlands-core.md), using both Relays, both processors, four echo shards and the Nether Star. |
 
+### Assisted playthrough
+
+A copy of the five-goal Survival world reached **15 of 15 milestones**. The player returned from another Nether trip with three quartz before the copy was made. The test then used supplied materials, teleports, faster ticks and a cleared work area. It checks the crafting sequence and rewards. Gathering every ingredient, beating the bosses and exploring the End and Ancient City in this run remain untested.
+
+| Stage | What happened | XP from milestones |
+| --- | --- | --- |
+| [Storage kit](../tests/outlands-accelerated.json) | Four mature clusters yielded 16 Certus. The player made the kit, stored two each of cable, fiber and monitor, then recovered all six after restart. | 15 |
+| Pattern workshop and Bulk grid | Printed and assembled nine Calculation Processors. Used supplied 1k components to craft the two CPU sizes and a 16k cell. [The 64-plank order](outlands-terminal.md#recovery-test) needed an AE2 repair. | 18 + 25 |
+| Enchanter’s bench and exploration | Made paper, two books and an enchanting table. Supplied the Nether, End and Deep Dark samples. | 12 + 15 + 25 + 15 |
+| [Engineering stock through the Core](../tests/outlands-finish.json) | Pressed two Engineering Processors, supplied the star, crafted both Nexus component chains, two Relays and one Core. Only the first Relay awarded XP. | 30 + 15 + 50 |
+
+The player finished with 379 total XP, including XP earned outside the quest line. All inventory slots matched after restart. Storing the Core in a chest and taking it back left XP at 379.
+
 ### What worked in Survival
 
 A [fresh Windows playthrough on seed 1](../tests/outlands-survival.json) reached **5 of 15 goals** from an empty inventory. Horizon’s control tool handled movement, nearby block searches and normal Survival actions. The test used no operator commands, spawned items or teleports.

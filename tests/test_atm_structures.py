@@ -240,6 +240,16 @@ class ATMStructureTests(unittest.TestCase):
                 self.check_forwarding(Path(temporary), module, entry, ("--stock-jei",), True, module is CLIENT,
                                       storage_error=ValueError("storage patch pin mismatch"))
 
+    def test_terminal_patch_is_opt_in_for_both_sides_of_full_outlands(self):
+        for module, entry in ((CLIENT, "install"), (SERVER, "stage")):
+            with self.subTest(entry=entry), tempfile.TemporaryDirectory() as temporary:
+                self.check_forwarding(Path(temporary), module, entry, ("--ae2-terminal",), True, module is CLIENT)
+                for flags in ([], ["--outlands", "--bare"], ["--outlands", "--world-packs"]):
+                    with self.assertRaises(SystemExit):
+                        module["parse_args"](["profile", "--ae2-terminal", *flags])
+        with self.assertRaises(SystemExit):
+            CLIENT["parse_args"](["--workshop", "--trust-native-code", "--ae2-terminal"])
+
     def check_forwarding(self, root, module, entry, switches, small_structures, client_extras, *, storage_error=None):
         cache = root / "cache"
         cache.mkdir()
@@ -272,7 +282,15 @@ class ATMStructureTests(unittest.TestCase):
         waila_verify = Mock(return_value=(patched_waila, digest(patched_waila.read_bytes())))
         verifiers = {"jei-batches.py": viewer_verify, "miner-power.py": storage_verify, "map-scan.py": map_verify,
                      "waila-replies.py": waila_verify}
-        patch_loader = Mock(side_effect=lambda path: {"verify": verifiers[Path(path).name]})
+        stock_ae2 = cache / "ae2_horizon-test.hmod"
+        stock_ae2.write_bytes(b"stock AE2")
+        new_ae2 = cache / "patched" / stock_ae2.name
+        new_ae2.parent.mkdir()
+        new_ae2.write_bytes(b"patched AE2")
+        pins["ae2_horizon"] = {"sha256": digest(stock_ae2.read_bytes()), "url": f"https://example.org/{stock_ae2.name}"}
+        ae2_resolve = Mock(return_value=(new_ae2, digest(new_ae2.read_bytes())))
+        patch_loader = Mock(side_effect=lambda path: {"resolve": ae2_resolve} if Path(path).name == "outlands-ae2.py"
+                            else {"verify": verifiers[Path(path).name]})
         output = root / "instance"
         dist = root / "dist"
         dist.mkdir()
@@ -343,6 +361,16 @@ class ATMStructureTests(unittest.TestCase):
         expedition = output / "horizon-mods/infinity_expedition-0.1.0.hmod"
         flags = (output / "horizon-mods.txt").read_text(encoding="utf-8").splitlines()
         used_patches = []
+        if "--ae2-terminal" in switches:
+            ae2_resolve.assert_called_once_with(cache, pins["ae2_horizon"])
+            used_patches.append("outlands-ae2.py")
+            expected_ae2 = new_ae2
+        else:
+            ae2_resolve.assert_not_called()
+            expected_ae2 = stock_ae2
+        self.assertEqual((output / "horizon-mods" / stock_ae2.name).read_bytes(), expected_ae2.read_bytes())
+        self.assertEqual(stock_ae2.read_bytes(), b"stock AE2")
+        self.assertEqual(flags.count("mod.ae2_horizon:true"), 1)
         for opt_out, key, script, verifier, original, patched in (
             ("--stock-jei", "jei_horizon", "jei-batches.py", viewer_verify, archive, paged),
             ("--stock-storage", storage_id, "miner-power.py", storage_verify, storage, powered),

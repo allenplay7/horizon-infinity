@@ -1,0 +1,55 @@
+# ME crafting in full Outlands
+
+**A blank CPU screen can mean AE2 has stopped.** Close the screen, stop moving items and exit cleanly. On a server, have everyone exit and stop the host. Back up the world and the profiles before changing any files. After restarting, check the CPU, storage and player inventory before requesting the same craft again.
+
+On Horizon `0342a42`, opening a busy 4k CPU at normal speed stopped registry AE2 in a solo test. [Check the session log](outlands-smoke.md) for `trap/ae2-epoch-budget`. A single `ae2-wasm-busy` notice means a call was refused while another call was running. Reopen the menu and confirm the counts if the display lags.
+
+## Choose a build
+
+Full Outlands offers the [Workshop AE2 fixes](workshop-terminal.md) as an option. Use **the same AE2 build on the host and every client**. Pause and Resume use different button IDs between builds. The filename stays the same, so check the version with the tool below. This change keeps the existing viewer and world packs. Workshop has its [own repair command](workshop-terminal.md#update-workshop). Registry RC2 does not include this setup.
+
+For a **new** full Outlands install, add `--ae2-terminal` to the [normal commands](setup.md). Only run the second command when preparing a dedicated server.
+
+```powershell
+python tools/install.py --outlands --ae2-terminal
+python tools/stage-server.py .\Server --outlands --ae2-terminal
+```
+
+For **existing full Outlands profiles**, test with copies first. Stop all processes using them. Use the folder containing `horizon-mods` for each path. Replace the examples with your paths. For solo play, omit the server steps. Repeat `--client` for other local guests, or update each computer separately before anyone joins.
+
+```powershell
+python tools/outlands-ae2.py --client "C:\Games\Outlands" --server .\Server --apply
+python tools/check-outlands.py "C:\Games\Outlands" --ae2-terminal --files-only
+python tools/check-outlands.py .\Server --server --ae2-terminal --files-only
+```
+
+Both sides should report **AE2 +infinity.4 verified**. The repair keeps the verified original as `.infinity-ae2-stock.hmod` in each upgraded profile. Horizon may warn that the saved version changed. Check the list and choose **Back Up and Open** only if the changes are expected.
+
+To undo an existing-profile upgrade, stop everyone again and repeat the repair command with `--restore` in place of `--apply`. Restore your pre-upgrade world backup separately. The tool restores AE2 only. Fresh installs made with the switch have no previous archive to restore.
+
+## Request a stack of planks
+
+1. Connect an ME Drive with an item cell, an ME Crafting Terminal, a Pattern Encoding Terminal, a Pattern Provider and a 4k Crafting Storage block to the powered network. Put the Molecular Assembler beside the provider.
+2. Insert a blank pattern in the encoder. Set one oak log as the input and check that the recipe produces four oak planks. Encode and move the pattern to the provider.
+3. Store 16 oak logs. With no oak planks stored, click the craftable planks, request 64 and select the 4k CPU. The tested plan needed 112 bytes.
+4. Start the order. On the registry build, leave the CPU screen closed while the order runs. Wait for 64 planks in the terminal before taking any out.
+
+## Recovery test
+
+A [saved 64-plank order](../tests/outlands-cpu.json) stopped with 11 logs and 20 planks in the CPU after AE2 exceeded Horizon’s 100 ms limit. Both copies started from that same interrupted job. The player had two separate planks throughout.
+
+| Copy | Observed result |
+| --- | --- |
+| AE2 +infinity.4 with the original test’s JEI +infinity.3 | The job finished. The saved drive held all 64 planks and the CPU had no remaining order. |
+| AE2 +infinity.4 with JEI +infinity.5 | The busy menu showed 36, then 52 of 64, then Ready. JEI transferred a crafting table recipe. Taking one table refilled the grid. Returning the grid to storage left 60 planks in the saved drive. |
+
+The second copy logged one refused AE2 call. Neither copy logged a stopped group. This test covers the specific order above. Large networks, full cells and other interruptions still need testing.
+
+## Shared crafting and blocked returns
+
+Two allowlisted Survival guests on one Windows machine shared a full Outlands server. Both clients and the server used AE2 `+infinity.4` and JEI `+infinity.5`. The players used supplied logs and coal, teleports and a copy of the solo network.
+
+- One player requested 256 planks. The other paused at 24. Both saw 24 of 256 before and after a server restart. The first player resumed the job, then the server ran at 60 ticks per second until completion and returned to 20. Both terminals and the stopped save showed 256 planks. The original 60 planks stayed with the first player.
+- For a second order, one player paused at four of 128 planks. The other took both cells out of the drive. **Cancel left the CPU busy** with 31 logs and four planks. The stopped save showed zero remaining work. After restart, putting the 1k cell back released the CPU automatically. All 31 logs and four planks returned to storage. The player’s 316 earlier planks stayed separate.
+
+If a cancelled order still shows items in the CPU, keep the network powered and make sure a writable cell has room for every item type. Wait for the items to return before placing a new order. The [saved counts](../tests/outlands-cpu.json) cover a drive with no cells. A completely full cell and a filter rejecting just one item type need separate checks.

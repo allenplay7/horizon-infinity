@@ -76,6 +76,7 @@ class CheckSessionTest(unittest.TestCase):
         result = self.run_tool(log, "--kind", "trap")
         self.assertEqual(result.returncode, 1)
         self.assertIn("trap/ae2-epoch-budget", result.stdout)
+        self.assertIn("docs/outlands-terminal.md", result.stdout)
         self.assertIn("docs/workshop-terminal.md", result.stdout)
 
     def test_ae2_busy_calls_group_together_and_leave_exit_status_clear(self):

@@ -54,6 +54,7 @@ Use these switches on the original install command. You can combine the first th
 | `--stock-waila` | Use the registry tooltip on both sides. A [disconnect can stop block details](outlands-multiplayer.md#block-details-after-a-disconnect) and prevent rejoining. |
 | `--stock-map` | Use registry Chunk Map on both sides. It scans every saved map folder in one tick. |
 | `--stock-storage` | Use the original Refined Storage on both sides. This removes the Miner power connection and [Importer overflow fix](outlands-power.md#importer-checks). The block-drop and Miner inventory fixes still apply. |
+| `--ae2-terminal` | Apply the [AE2 terminal and CPU patch](outlands-terminal.md) to full Outlands. Use it on every client and the server. |
 | `--stock-jei` | Use the original registry viewer on both client and server. It can time out on reopen. |
 | `--native-jei --trust-native-code` | Choose the [native recipe viewer](outlands-viewer.md#fresh-install) on the full solo setup. Native code runs with your account permissions. |
 | `--world-packs` | Use the earlier six ZIPs without the two ATM10 structures, Small Structures, compression, Expedition or the three client extras. |

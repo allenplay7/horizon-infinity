@@ -52,6 +52,9 @@ def stage_patches(args, cache, pins):
     if not full_outlands(args):
         return {}
     patches = {}
+    if getattr(args, "ae2_terminal", False):
+        worker = runpy.run_path(str(Path(__file__).with_name("outlands-ae2.py")))
+        patches["ae2_horizon"] = worker["resolve"](cache, pins["ae2_horizon"])
     for stock, key, script in (
         (args.stock_jei, "jei_horizon", "jei-batches.py"),
         (args.stock_storage, "refined_storage_horizon", "miner-power.py"),
@@ -87,6 +90,8 @@ def select_archive(cache, key, pin, patches):
 
 
 def add_options(parser, *, client):
+    parser.add_argument("--ae2-terminal", action="store_true",
+                        help="Use the reviewed AE2 CPU and terminal patch on every full Outlands host and client")
     parser.add_argument("--stock-jei", action="store_true",
                         help="Use registry JEI instead of the full Outlands recipe batching fix")
     parser.add_argument("--stock-storage", action="store_true",
@@ -120,7 +125,7 @@ def resolve(parser, args):
     if args.bare and args.atm_structures:
         parser.error("--bare cannot be combined with --atm-structures")
     full = full_outlands(args)
-    for flag in ("stock_jei", "stock_storage", "stock_map", "stock_waila"):
+    for flag in ("ae2_terminal", "stock_jei", "stock_storage", "stock_map", "stock_waila"):
         if getattr(args, flag) and not full:
             parser.error(f"--{flag.replace('_', '-')} requires the full --outlands setup")
     for name in ("small_structures", "compression", "expedition", "client_extras"):
