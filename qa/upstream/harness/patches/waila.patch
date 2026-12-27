@@ -1,0 +1,504 @@
+diff --git a/src/client.rs b/src/client.rs
+index 5e1ece9..f7abe78 100644
+--- a/src/client.rs
++++ b/src/client.rs
+@@ -115,6 +115,8 @@ struct State {
+     enabled: Option<bool>,
+     cfg_version: u32,
+     target: Target,
++    dimension: String,
++    visit: i32,
+     /// Shift held (with the setting on): the panel shows more.
+     shift: bool,
+     since_request: u64,
+@@ -142,6 +144,8 @@ impl Default for State {
+             enabled: None,
+             cfg_version: 0,
+             target: Target::None,
++            dimension: String::new(),
++            visit: 0,
+             shift: false,
+             since_request: 0,
+             requests_unanswered: 0,
+@@ -191,6 +195,9 @@ pub fn write_log(host: &dyn ClientHost) {
+ pub fn on_reply(reply: InfoReply) {
+     let mut g = STATE.lock().unwrap();
+     let Some(s) = g.as_mut() else { return };
++    if !matches_visit(&reply, &s.dimension, s.visit) {
++        return;
++    }
+     if !s.server_has_mod {
+         log::info!("waila: the server answers (it has the mod)");
+     }
+@@ -419,9 +426,29 @@ pub fn tick(host: &mut dyn ClientHost) {
+         g = STATE.lock().unwrap();
+     }
+     let Some(s) = g.as_mut() else { return };
+-    if !s.enabled.unwrap_or(true) || host.local_player().is_none() {
++    // Read the authoritative client player dimension, not just the crosshair.
++    let dimension = host.local_player().and_then(|player| player.dimension(&*host)).map(|dim| dim.to_string());
++    let Some(dimension) = dimension else {
++        s.panel = None;
++        s.target = Target::None;
++        s.reply = None;
++        if !s.dimension.is_empty() {
++            s.dimension.clear();
++            s.visit = s.visit.wrapping_add(1);
++        }
++        return;
++    };
++    if dimension != s.dimension {
++        s.dimension = dimension;
++        s.visit = s.visit.wrapping_add(1);
++        s.target = Target::None;
++        s.reply = None;
++        s.since_request = u64::MAX / 2;
++    }
++    if !s.enabled.unwrap_or(true) {
+         s.panel = None;
+         s.target = Target::None;
++        s.reply = None;
+         return;
+     }
+ 
+@@ -475,6 +502,8 @@ pub fn tick(host: &mut dyn ClientHost) {
+         s.since_request = 0;
+         let req = match target {
+             Target::Block { pos, .. } => InfoRequest {
++                dimension: s.dimension.clone(),
++                visit: s.visit,
+                 kind: TARGET_BLOCK,
+                 x: pos[0],
+                 y: pos[1],
+@@ -484,6 +513,8 @@ pub fn tick(host: &mut dyn ClientHost) {
+                 contents: cfg.show_block_entity,
+             },
+             Target::Entity { id } => InfoRequest {
++                dimension: s.dimension.clone(),
++                visit: s.visit,
+                 kind: TARGET_ENTITY,
+                 entity: id as i32,
+                 max_stacks: 1,
+diff --git a/src/lib.rs b/src/lib.rs
+index ae4e679..086f900 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -68,6 +68,36 @@ impl Hooks for Waila {
+         client::key_event(&*host, event.key, event.action);
+     }
+ 
++    fn player_tick_post(&self, host: HostSide<'_>, event: &mut PlayerTickPostEvent) {
++        if let HostSide::Server(host) = host {
++            net::answer_pending(host, event.player);
++        }
++    }
++
++    fn player_logged_in(&self, _host: &mut dyn ServerHost, event: &mut PlayerLoggedInEvent<'_>) {
++        net::forget(event.player);
++    }
++
++    fn player_logged_out(&self, _host: &mut dyn ServerHost, event: &mut PlayerLoggedOutEvent<'_>) {
++        net::forget(event.player);
++    }
++
++    fn server_stopped(&self, _host: &mut dyn ServerHost, _event: &mut ServerStoppedEvent) {
++        net::clear();
++    }
++
++    fn server_tick(&self, _host: &mut dyn ServerHost, _event: &mut ServerTickEvent<'_>) {
++        net::expire();
++    }
++
++    fn player_respawned(&self, _host: &mut dyn ServerHost, event: &mut PlayerRespawnedEvent<'_>) {
++        net::forget(event.player);
++    }
++
++    fn player_changed_dimension(&self, _host: &mut dyn ServerHost, event: &mut PlayerChangedDimensionEvent<'_>) {
++        net::forget(event.player);
++    }
++
+     fn client_player_logging_in(&self, _host: &mut dyn ClientHost, _event: &mut ClientPlayerLoggingInEvent) {
+         client::logging_in();
+     }
+diff --git a/src/net.rs b/src/net.rs
+index 4ac969f..dacbc0d 100644
+--- a/src/net.rs
++++ b/src/net.rs
+@@ -11,6 +11,9 @@ pub const TARGET_ENTITY: u8 = 2;
+ /// Client → server: tell me about this block (`x`, `y`, `z`) or entity (`entity`, its network id).
+ #[derive(PayloadCodec, Clone, Default, Debug)]
+ pub struct InfoRequest {
++    /// The dimension the client was looking in, and its local visit generation.
++    pub dimension: String,
++    pub visit: i32,
+     pub kind: u8,
+     pub x: i32,
+     pub y: i32,
+@@ -43,6 +46,9 @@ pub const ROLE_BOTTLE: u8 = 4;
+ /// Server → client: what the server knows about the target the request named.
+ #[derive(PayloadCodec, Clone, Default, Debug)]
+ pub struct InfoReply {
++    /// Echoed so delayed answers cannot be applied after changing dimension.
++    pub dimension: String,
++    pub visit: i32,
+     pub kind: u8,
+     pub x: i32,
+     pub y: i32,
+@@ -81,20 +87,22 @@ pub struct InfoReply {
+     pub effect_ticks: Vec<i32>,
+ }
+ 
++/// Match the dimension visit as well as the crosshair target at the client.
++pub fn matches_visit(reply: &InfoReply, dimension: &str, visit: i32) -> bool {
++    reply.dimension == dimension && reply.visit == visit
++}
++
+ pub static REQUEST: OnceLock<ToServer<InfoRequest>> = OnceLock::new();
+ pub static REPLY: OnceLock<ToClient<InfoReply>> = OnceLock::new();
+ 
+ pub fn register(r: &mut dyn Registrar) {
+     let mut payloads = r.payload_handlers();
+-    let mut reg = payloads.registrar("1");
++    let mut reg = payloads.registrar("2");
+     let request = reg.play_to_server_typed::<InfoRequest>(PayloadId("gearbox_waila:request".into()), |req, cx| {
+-        let player = cx.player().map_err(|e| format!("{e:?}"))?;
+-        let host = cx.server_host().map_err(|e| format!("{e:?}"))?;
+-        let reply = crate::server::answer(host, player, &req);
+-        if let (Some(reply), Some(token)) = (reply, REPLY.get()) {
+-            if let Err(e) = token.send(host, player, &reply) {
+-                log::warn!("waila: reply not sent: {e:?}");
+-            }
++        match cx.player() {
++            Ok(player) => enqueue(player, req),
++            Err(PayloadContextError::Disconnected | PayloadContextError::NoPlayer) => {}
++            Err(e) => return Err(format!("{e:?}")),
+         }
+         Ok(())
+     });
+@@ -105,3 +113,51 @@ pub fn register(r: &mut dyn Registrar) {
+     let _ = REQUEST.set(request);
+     let _ = REPLY.set(reply);
+ }
++
++/// Only the newest crosshair target per player matters.
++/// Payload callbacks capture identity and plain request data, never a host.
++static PENDING: std::sync::Mutex<Vec<(PlayerRef, InfoRequest, u8)>> = std::sync::Mutex::new(Vec::new());
++
++fn enqueue(player: PlayerRef, req: InfoRequest) {
++    let mut pending = PENDING.lock().unwrap_or_else(|e| e.into_inner());
++    // Key by the entire handle, not UUID alone: a delayed old-session packet
++    // must never replace a newer session's queued request.
++    if let Some(slot) = pending.iter_mut().find(|slot| slot.0 == player) {
++        *slot = (player, req, 4);
++    } else if pending.len() < 256 {
++        pending.push((player, req, 4));
++    }
++}
++
++fn take(player: PlayerRef) -> Option<InfoRequest> {
++    let mut pending = PENDING.lock().unwrap_or_else(|e| e.into_inner());
++    let index = pending.iter().position(|slot| slot.0 == player)?;
++    Some(pending.swap_remove(index).1)
++}
++
++pub fn forget(uuid: u128) {
++    PENDING.lock().unwrap_or_else(|e| e.into_inner()).retain(|slot| slot.0.uuid() != uuid);
++}
++
++/// The server calls this at the start and end of each tick, including frozen steps.
++pub fn expire() {
++    PENDING.lock().unwrap_or_else(|e| e.into_inner()).retain_mut(|slot| {
++        slot.2 = slot.2.saturating_sub(1);
++        slot.2 != 0
++    });
++}
++
++pub fn clear() {
++    PENDING.lock().unwrap_or_else(|e| e.into_inner()).clear();
++}
++
++pub fn answer_pending(host: &mut dyn ServerHost, player: PlayerRef) {
++    let Some(req) = take(player) else { return };
++    // The lock is released before any host call. The original responder checks
++    // current level, distance, permissions, rate and container locks here.
++    if let (Some(reply), Some(token)) = (crate::server::answer(host, player, &req), REPLY.get()) {
++        if let Err(e) = token.send(host, player, &reply) {
++            log::warn!("waila: reply not sent: {e:?}");
++        }
++    }
++}
+diff --git a/src/server.rs b/src/server.rs
+index 09a8338..a16f635 100644
+--- a/src/server.rs
++++ b/src/server.rs
+@@ -32,12 +32,19 @@ fn within_budget(player: u128, second: i64) -> bool {
+ }
+ 
+ pub fn answer(host: &mut dyn ServerHost, player: PlayerRef, req: &InfoRequest) -> Option<InfoReply> {
++    // The request may have been queued on a different level. Do not read
++    // a same-coordinate block (or reused entity id) in the current level.
++    if player.dimension(&*host)?.to_string() != req.dimension {
++        return None;
++    }
+     let me = player.entity().position(&*host)?;
+     let level = player.level(&*host)?;
+     if !within_budget(player.uuid(), level.game_time(&*host)?.div_euclid(20)) {
+         return None;
+     }
+     let mut reply = InfoReply {
++        dimension: req.dimension.clone(),
++        visit: req.visit,
+         kind: req.kind,
+         x: req.x,
+         y: req.y,
+diff --git a/tests/dimension_standalone.rs b/tests/dimension_standalone.rs
+new file mode 100644
+index 0000000..7268c2d
+--- /dev/null
++++ b/tests/dimension_standalone.rs
+@@ -0,0 +1,51 @@
++// Real answer and visit-matching functions, fake host. This does not prove SDK/network behavior.
++const TARGET_BLOCK:u8=1;const TARGET_ENTITY:u8=2;const MAX_DISTANCE:f64=24.0;
++#[derive(Default)] struct InfoRequest {dimension:String,visit:i32,kind:u8,x:i32,y:i32,z:i32,entity:i32}
++#[derive(Default)] struct InfoReply {dimension:String,visit:i32,kind:u8,x:i32,y:i32,z:i32,entity:i32}
++#[derive(Clone,Copy)] struct PlayerRef;
++#[derive(Clone,Copy,PartialEq)] struct Level(u32);
++struct Entity;
++trait ServerHost {
++    fn dimension(&self)->String;
++    fn entity(&self,_:u32)->Option<Entity>;
++    fn record_read(&mut self);
++}
++impl PlayerRef{
++    fn dimension(self,host:&dyn ServerHost)->Option<String>{Some(host.dimension())}
++    fn entity(self)->Entity{Entity}
++    fn level(self,_:&dyn ServerHost)->Option<Level>{Some(Level(1))}
++    fn uuid(self)->u128{1}
++}
++impl Entity {
++    fn position(&self,_:&dyn ServerHost)->Option<[f64;3]>{Some([0.,0.,0.])}
++    fn level(&self,_:&dyn ServerHost)->Option<Level>{Some(Level(1))}
++}
++impl Level{
++    fn game_time(self,_:&dyn ServerHost)->Option<i64>{Some(20)}
++    fn is_loaded(self,_:&dyn ServerHost,_:[i32;3])->bool{true}
++}
++fn within_budget(_:u128,_:i64)->bool{true}
++fn block(host:&mut dyn ServerHost,_:PlayerRef,_:&InfoRequest,_:&mut InfoReply){host.record_read();}
++fn entity(host:&mut dyn ServerHost,_:Entity,_:&InfoRequest,_:&mut InfoReply){host.record_read();}
++struct Host {dim:String,reads:usize}
++impl ServerHost for Host{
++    fn dimension(&self)->String{self.dim.clone()}
++    fn entity(&self,_:u32)->Option<Entity>{Some(Entity)}
++    fn record_read(&mut self){self.reads+=1}
++}
++include!("dimension.rs");
++fn main(){
++    let mut host=Host{dim:"minecraft:the_nether".into(),reads:0};
++    for kind in [TARGET_BLOCK,TARGET_ENTITY]{
++        let old=InfoRequest{dimension:"minecraft:overworld".into(),visit:1,kind,..Default::default()};
++        assert!(answer(&mut host,PlayerRef,&old).is_none());
++        assert_eq!(host.reads,0);
++    }
++    let req=InfoRequest{dimension:host.dim.clone(),visit:2,kind:TARGET_BLOCK,..Default::default()};
++    let reply=answer(&mut host,PlayerRef,&req).unwrap();assert_eq!(host.reads,1);
++    assert!(matches_visit(&reply,&host.dim,2));
++    assert!(!matches_visit(&reply,"minecraft:overworld",3));
++    assert!(!matches_visit(&reply,&host.dim,4),"roundtrip with identical coordinates must not show old reply");
++    let far=InfoRequest{dimension:host.dim.clone(),visit:2,kind:TARGET_BLOCK,x:1000,..Default::default()};
++    assert!(answer(&mut host,PlayerRef,&far).is_none());assert_eq!(host.reads,1);
++}
+diff --git a/tests/queue_standalone.rs b/tests/queue_standalone.rs
+new file mode 100644
+index 0000000..e647a8c
+--- /dev/null
++++ b/tests/queue_standalone.rs
+@@ -0,0 +1,163 @@
++//! Exercise the shipped deferred reply queue without Horizon or the SDK.
++use std::sync::OnceLock;
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct PlayerRef { uuid: u128, handle: u32 }
++
++impl PlayerRef {
++    fn uuid(self) -> u128 { self.uuid }
++}
++
++#[derive(Debug, PartialEq, Eq)]
++pub struct InfoRequest { target: i32 }
++
++pub struct InfoReply { target: i32 }
++
++pub trait ServerHost {
++    fn answer(&mut self, player: PlayerRef, request: &InfoRequest) -> Option<InfoReply>;
++    fn send(&mut self, player: PlayerRef, reply: &InfoReply);
++}
++
++#[derive(Default)]
++struct Host {
++    queries: Vec<(PlayerRef, i32)>,
++    replies: Vec<(PlayerRef, i32)>,
++}
++
++impl ServerHost for Host {
++    fn answer(&mut self, player: PlayerRef, request: &InfoRequest) -> Option<InfoReply> {
++        assert!(PENDING.try_lock().is_ok(), "queue must be unlocked before reading the world");
++        self.queries.push((player, request.target));
++        (request.target >= 0).then_some(InfoReply { target: request.target })
++    }
++
++    fn send(&mut self, player: PlayerRef, reply: &InfoReply) {
++        assert!(PENDING.try_lock().is_ok(), "queue must be unlocked before sending");
++        self.replies.push((player, reply.target));
++    }
++}
++
++struct ReplyToken;
++impl ReplyToken {
++    fn send(&self, host: &mut dyn ServerHost, player: PlayerRef, reply: &InfoReply) -> Result<(), ()> {
++        host.send(player, reply);
++        Ok(())
++    }
++}
++
++static REPLY: OnceLock<ReplyToken> = OnceLock::new();
++
++mod server {
++    use super::{InfoReply, InfoRequest, PlayerRef, ServerHost};
++
++    pub(super) fn answer(host: &mut dyn ServerHost, player: PlayerRef, request: &InfoRequest)
++        -> Option<InfoReply>
++    {
++        host.answer(player, request)
++    }
++}
++
++#[macro_export]
++macro_rules! note {
++    ($($t:tt)*) => {{ let _ = format_args!($($t)*); }}
++}
++
++mod log {
++    pub use crate::note as warn;
++}
++
++include!("replies.rs");
++
++fn player(uuid: u128, handle: u32) -> PlayerRef {
++    PlayerRef { uuid, handle }
++}
++
++fn request(player: PlayerRef, target: i32) {
++    enqueue(player, InfoRequest { target });
++}
++
++fn latest_for_exact_handle() {
++    clear();
++    let first = player(1, 10);
++    let second = player(2, 20);
++    let rejoined = player(1, 30);
++    request(first, 111);
++    request(second, 222);
++    request(first, 112);
++    // Real login/logout forget the old session. Then simulate a late request
++    // from the old exact handle after the new session has queued its own.
++    forget(first.uuid());
++    request(rejoined, 333);
++    request(first, 114);
++
++    let mut host = Host::default();
++    answer_pending(&mut host, second);
++    answer_pending(&mut host, rejoined);
++    answer_pending(&mut host, second);
++    answer_pending(&mut host, rejoined);
++    assert_eq!(host.queries, [(second, 222), (rejoined, 333)]);
++    assert_eq!(host.replies, host.queries);
++    assert_eq!(take(first), Some(InfoRequest { target: 114 }), "the old handle never replaces the new handle");
++
++    request(rejoined, -1);
++    answer_pending(&mut host, rejoined);
++    answer_pending(&mut host, rejoined);
++    assert_eq!(host.queries.last(), Some(&(rejoined, -1)));
++    assert_eq!(host.queries.len(), 3);
++    assert_eq!(host.replies.len(), 2, "a rejected request must not bypass the original answer checks");
++}
++
++fn cleanup_and_expiry() {
++    clear();
++    let first = player(1, 1);
++    let second = player(2, 2);
++    request(first, 11);
++    request(second, 22);
++    forget(first.uuid());
++    assert!(take(first).is_none());
++    assert_eq!(take(second), Some(InfoRequest { target: 22 }));
++
++    request(first, 10);
++    request(second, 20);
++    for _ in 0..3 { expire(); }
++    request(first, 11);
++    expire();
++    assert!(take(second).is_none(), "four expiry calls retire an unprocessed request");
++    assert_eq!(take(first), Some(InfoRequest { target: 11 }), "replacement resets TTL");
++
++    request(first, 30);
++    request(second, 40);
++    clear();
++    assert!(take(first).is_none() && take(second).is_none());
++}
++
++fn bounded_queue_still_replaces_existing_requests() {
++    clear();
++    for uuid in 1..=256 {
++        request(player(uuid, 1), uuid as i32);
++    }
++    let rejected = player(257, 1);
++    request(rejected, 257);
++    assert!(take(rejected).is_none());
++    let rejoined = player(256, 2);
++    // Same exact handle can update while full, a different incarnation
++    // cannot displace it. Lifecycle forget clears the old player's entries.
++    request(player(256, 1), 258);
++    request(rejoined, 260);
++    assert!(take(rejoined).is_none());
++    assert_eq!(take(player(256, 1)), Some(InfoRequest { target: 258 }));
++    request(rejoined, 258);
++    assert_eq!(take(rejoined), Some(InfoRequest { target: 258 }));
++    request(rejected, 259);
++    assert_eq!(take(rejected), Some(InfoRequest { target: 259 }));
++    for uuid in 1..256 {
++        assert_eq!(take(player(uuid, 1)), Some(InfoRequest { target: uuid as i32 }));
++    }
++}
++
++fn main() {
++    assert!(REPLY.set(ReplyToken).is_ok());
++    latest_for_exact_handle();
++    cleanup_and_expiry();
++    bounded_queue_still_replaces_existing_requests();
++}
+diff --git a/tests/run_waila_regression.py b/tests/run_waila_regression.py
+new file mode 100644
+index 0000000..b1259fa
+--- /dev/null
++++ b/tests/run_waila_regression.py
+@@ -0,0 +1,19 @@
++"""Run real queue and dimension checks from production source against stub host."""
++import os, pathlib, tempfile, shutil, subprocess
++root = pathlib.Path(__file__).resolve().parents[1]
++net=(root/"src/net.rs").read_text(encoding="utf-8")
++server=(root/"src/server.rs").read_text(encoding="utf-8")
++with tempfile.TemporaryDirectory() as tmp:
++    tmp=pathlib.Path(tmp)
++    start=net.index("/// Only the newest crosshair")
++    (tmp/"replies.rs").write_text(net[start:],encoding="utf-8")
++    start=net.index("pub fn matches_visit(")
++    end=net.index("pub static REQUEST:",start)
++    start_answer=server.index("pub fn answer(")
++    end_answer=server.index("// ---- blocks ----",start_answer)
++    (tmp/"dimension.rs").write_text(net[start:end]+"\n"+server[start_answer:end_answer],encoding="utf-8")
++    for name in ("queue_standalone.rs","dimension_standalone.rs"):
++        shutil.copyfile(root/"tests"/name,tmp/name)
++        binary=tmp / ("test.exe" if os.name=="nt" else "test")
++        subprocess.run(["rustc","--edition=2024",str(tmp/name),"-o",str(binary)],check=True)
++        subprocess.run([str(binary)],check=True,timeout=20)
