@@ -14,7 +14,7 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 - **Keep Refined Storage `2.1.9+infinity.3` in full Outlands.** In [two dedicated server tests](outlands-power.md#why-full-outlands-keeps-its-patched-build), upstream 2.4.0 left a Controller unpowered above a Miner and moved blocked output into an upgrade slot. Installing 2.4.0 over an existing world is untested.
 
-- [Full Outlands Survival](outlands.md#what-worked-in-survival) reached Camp kit, Workshop fittings, Conductors and Field trial. The tester used nearby block searches and seed calculations, recovered all four AE2 presses and charged one Certus crystal. The other 11 goals still need a playthrough with gathered items. Solo shutdowns can log a dropped leave notification even when the player inventory reloads correctly.
+- [Full Outlands Survival](outlands.md#what-worked-in-survival) reached Camp kit, Workshop fittings, Conductors and Field trial. The tester used nearby block searches and seed calculations, recovered all four AE2 presses, returned from the Nether with quartz and made six Fluix crystals. The other 11 goals still need a playthrough with gathered items. Solo shutdowns can log a dropped leave notification even when the player inventory reloads correctly.
 
 - **[Registry RC2](../registry/README.md#what-passed)** needs a prepared Horizon build. A launcher home with no installed engine refused ClickThrough. Two Survival shutdowns logged a dropped leave notification, though reopening preserved the inventory. The two-player restart and short performance sample used local guests. Authenticated joins over the internet remain unverified.
 

@@ -110,6 +110,47 @@ class ExpeditionSaveTests(unittest.TestCase):
                          items | presses | {"ae2:certus_quartz_crystal": 3,
                                             "ae2:charged_certus_quartz_crystal": 1})
 
+    def test_nether_trip_preserved_mined_materials(self):
+        evidence = json.loads(Path(__file__).with_name("outlands-survival.json").read_bytes())
+        mined, trip = evidence["portal_materials"], evidence["nether"]
+        diamonds = sum(mined["ore"].values())
+        self.assertEqual(mined["diamonds"]["items"]["minecraft:diamond"], diamonds)
+        self.assertEqual(mined["crafted_pick"]["items"],
+                         {"minecraft:diamond": diamonds - 3, "minecraft:diamond_pickaxe": 1})
+        self.assertEqual(mined["camp"], mined["after_restart"])
+        self.assertEqual(mined["obsidian_mined"], mined["obsidian_received"])
+        self.assertEqual(mined["camp"]["items"]["minecraft:obsidian"], mined["obsidian_received"])
+        self.assertEqual(trip["portal"], {"minecraft:obsidian": 10, "minecraft:nether_portal": 6})
+        self.assertTrue(trip["portal_equal_after_restart"])
+        self.assertEqual(trip["matched_chest_slots_after_restart"], 54)
+        self.assertEqual(trip["dimensions"], ["minecraft:overworld", "minecraft:the_nether",
+                                              "minecraft:the_nether", "minecraft:overworld"])
+        ore = trip["quartz_ore_mined"]
+        self.assertEqual(trip["quartz_carried"], [0, 0, ore, ore])
+        start, arrival, mined_xp, back = trip["xp"]
+        self.assertEqual(start, arrival)
+        self.assertEqual(mined_xp, back)
+        self.assertGreater(back, start)
+
+    def test_fluix_inputs_outputs_and_recovered_quartz(self):
+        evidence = json.loads(Path(__file__).with_name("outlands-survival.json").read_bytes())
+        trial = evidence["ae2"]["fluix"]
+        self.assertEqual(trial["before"]["items"]["minecraft:quartz"], evidence["nether"]["quartz_carried"][-1])
+        self.assertEqual(trial["after"], trial["after_restart"])
+        recovered = trial["before_recovery"]["items"] | {"minecraft:quartz": trial["quartz_at_second_arrival"]}
+        self.assertEqual(trial["before_last_recipe"]["items"], recovered)
+        for before, after in [(trial["before"], trial["after"]),
+                              (trial["two_more_charged"], trial["before_last_recipe"]),
+                              (trial["before_last_recipe"], trial["after_last_recipe"])]:
+            expected = before["items"].copy()
+            for item in ("minecraft:quartz", "minecraft:redstone", "ae2:charged_certus_quartz_crystal"):
+                expected[item] -= 1
+                if expected[item] == 0:
+                    del expected[item]
+            expected["ae2:fluix_crystal"] = expected.get("ae2:fluix_crystal", 0) + 2
+            self.assertEqual(after, {"items": expected, "xp": before["xp"]})
+        self.assertEqual(trial["after_last_recipe"]["items"], trial["after_chest_restart"])
+
     def test_checklist_shows_partial_progress_and_remaining_items(self):
         for name in ("root", "camp_kit", "workshop"):
             self.record("infinity_expedition:" + name)

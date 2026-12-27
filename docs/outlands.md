@@ -66,7 +66,13 @@ An **iron pickaxe** worked on Sky Stone and the cube. Without Silk Touch, one cu
 
 **Charge one crystal at a time.** Back at camp, all four presses and all four crystals survived a restart. The hand-cranked Charger turned one crystal into Charged Certus Quartz. After another restart all 27 chest slots matched, including the four presses, one charged and three ordinary crystals.
 
-**Viewer warning.** [Patched JEI](outlands-viewer.md) stopped on the fifth launch before reporting a crafting list. The player continued with manual crafting. The next two launches both loaded 5,588 recipes. Six of seven sessions logged a dropped connection on exit. All five recorded comparisons of inventory and XP across restarts matched.
+**Keep a dry ledge when mining obsidian.** An iron pick yielded five diamonds. Three went into a pickaxe. Water cooled a lava pool, but the current pushed the player toward exposed lava and cost nine health points. From a stable ledge, leave water above the block you mine to cool any lava underneath. The run yielded 14 obsidian. Ten made a portal without corners, leaving four for an enchanting table.
+
+**Bring quartz home.** Light the frame with flint and steel. Store spare tools and valuables before leaving. The same portal brought the player back with four Nether quartz and 16 more XP. The six active portal blocks and both camp chests survived a restart. Keep one quartz to carry alongside a blaze rod for Nether samples.
+
+**Make Fluix away from the portal.** Dig a one-block basin, fill it with water and step back far enough to avoid picking up the ingredients. Face the water before dropping one Charged Certus Quartz, one redstone dust and one Nether quartz together. Each set made two Fluix crystals. Two missed throws sent quartz through the portal. The player recovered both pieces on the next Nether trip. All six Fluix crystals survived a chest restart.
+
+**Viewer warning.** This save still uses [JEI .3](outlands-viewer.md). It stopped on the fifth launch before reporting a crafting list. The player continued with manual crafting. The next six launches each loaded 5,588 recipes. Nine of eleven sessions logged a dropped leave notification on exit. All nine recorded comparisons of inventory and XP across restarts matched.
 
 To see the next goals, close the world and run the [saved player check](../progression/README.md#check-a-saved-player) with `--checklist`.
 

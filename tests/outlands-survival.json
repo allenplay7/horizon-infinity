@@ -129,6 +129,22 @@
     {
       "xp": 35,
       "inventory_equal": true
+    },
+    {
+      "xp": 35,
+      "inventory_equal": true
+    },
+    {
+      "xp": 62,
+      "inventory_equal": true
+    },
+    {
+      "xp": 78,
+      "inventory_equal": true
+    },
+    {
+      "xp": 78,
+      "inventory_equal": true
     }
   ],
   "conductors_repeat": {
@@ -261,6 +277,78 @@
         "ae2:meteorite_compass": 1,
         "ae2:sky_stone_block": 1
       }
+    },
+    "fluix": {
+      "before": {
+        "xp": 78,
+        "items": {
+          "ae2:charged_certus_quartz_crystal": 1,
+          "minecraft:quartz": 4,
+          "minecraft:redstone": 7
+        }
+      },
+      "after": {
+        "xp": 78,
+        "items": {
+          "ae2:fluix_crystal": 2,
+          "minecraft:quartz": 3,
+          "minecraft:redstone": 6
+        }
+      },
+      "after_restart": {
+        "xp": 78,
+        "items": {
+          "ae2:fluix_crystal": 2,
+          "minecraft:quartz": 3,
+          "minecraft:redstone": 6
+        }
+      },
+      "two_more_charged": {
+        "xp": 78,
+        "items": {
+          "ae2:certus_quartz_crystal": 1,
+          "ae2:charged_certus_quartz_crystal": 2,
+          "ae2:fluix_crystal": 2,
+          "minecraft:quartz": 3,
+          "minecraft:redstone": 6
+        }
+      },
+      "before_recovery": {
+        "xp": 78,
+        "items": {
+          "ae2:certus_quartz_crystal": 1,
+          "ae2:charged_certus_quartz_crystal": 1,
+          "ae2:fluix_crystal": 4,
+          "minecraft:redstone": 5
+        }
+      },
+      "note": "Two throws missed the water beside the active portal. Collected two quartz on the next Nether arrival. Returned, waited for the turn toward the basin to finish, then completed the third recipe.",
+      "quartz_at_second_arrival": 2,
+      "before_last_recipe": {
+        "xp": 78,
+        "items": {
+          "ae2:certus_quartz_crystal": 1,
+          "ae2:charged_certus_quartz_crystal": 1,
+          "ae2:fluix_crystal": 4,
+          "minecraft:quartz": 2,
+          "minecraft:redstone": 5
+        }
+      },
+      "after_last_recipe": {
+        "xp": 78,
+        "items": {
+          "ae2:certus_quartz_crystal": 1,
+          "ae2:fluix_crystal": 6,
+          "minecraft:quartz": 1,
+          "minecraft:redstone": 4
+        }
+      },
+      "after_chest_restart": {
+        "ae2:certus_quartz_crystal": 1,
+        "ae2:fluix_crystal": 6,
+        "minecraft:quartz": 1,
+        "minecraft:redstone": 4
+      }
     }
   },
   "sessions": [
@@ -326,8 +414,126 @@
       "dropped_leave": true,
       "jei_crafting_reads": 2,
       "ae2_busy": 0
+    },
+    {
+      "chunks": 117,
+      "wasm": 31,
+      "jei_recipes": 5588,
+      "slices": 23,
+      "longest_ms": 4,
+      "dropped_leave": false,
+      "jei_crafting_reads": 2,
+      "ae2_busy": 0,
+      "map_journal_pending": 2
+    },
+    {
+      "chunks": 117,
+      "wasm": 31,
+      "jei_recipes": 5588,
+      "slices": 23,
+      "longest_ms": 4,
+      "dropped_leave": true,
+      "jei_crafting_reads": 2,
+      "ae2_busy": 0
+    },
+    {
+      "chunks": 117,
+      "wasm": 31,
+      "jei_recipes": 5588,
+      "slices": 23,
+      "longest_ms": 4,
+      "dropped_leave": true,
+      "jei_crafting_reads": 2,
+      "ae2_busy": 0
+    },
+    {
+      "chunks": 117,
+      "wasm": 31,
+      "jei_recipes": 5588,
+      "slices": 23,
+      "longest_ms": 4,
+      "dropped_leave": true,
+      "jei_crafting_reads": 1,
+      "ae2_busy": 0
     }
   ],
-  "limits": "Four of fifteen milestones. Seed-assisted navigation, no independent visual compass check. No complete AE2 network, dimension travel or endgame in this trial. Survival replay with other players remains open.",
-  "field_route": "Unpacked two hay bales and made five bread. Harvested carrots, replanted one and collected a potato. Replanted and harvested the potato again, then left it planted."
+  "limits": "Four of fifteen milestones. Seed-assisted navigation, no independent visual compass check. No complete AE2 network, End travel or endgame in this trial. Survival replay with other players remains open.",
+  "field_route": "Unpacked two hay bales and made five bread. Harvested carrots, replanted one and collected a potato. Replanted and harvested the potato again, then left it planted.",
+  "portal_materials": {
+    "date": "2026-12-28",
+    "viewer": "0.5.0+infinity.3",
+    "method": "Continued the same seed 1 Survival profile. Horizon control searched nearby blocks and checked adjacent terrain for the stairs. Used an iron pick on diamond ore, a crafted bucket to cool lava and an unenchanted diamond pick to mine obsidian. Repeatedly placed and broke one gravel block for flint. No item grants, teleportation or rollbacks.",
+    "ore": {
+      "minecraft:diamond_ore": 3,
+      "minecraft:deepslate_diamond_ore": 2
+    },
+    "diamonds": {
+      "xp": 62,
+      "items": {
+        "minecraft:diamond": 5
+      }
+    },
+    "crafted_pick": {
+      "xp": 62,
+      "items": {
+        "minecraft:diamond": 2,
+        "minecraft:diamond_pickaxe": 1
+      }
+    },
+    "obsidian_mined": 14,
+    "obsidian_received": 14,
+    "mining_ticks_per_block": 193,
+    "hazard": "The water pushed the player toward uncovered lava. Health fell from 20 to 11 on retreat. Returned to a stable ledge, ate and recovered.",
+    "camp": {
+      "xp": 62,
+      "items": {
+        "minecraft:diamond": 2,
+        "minecraft:diamond_pickaxe": 1,
+        "minecraft:flint_and_steel": 1,
+        "minecraft:obsidian": 14,
+        "minecraft:water_bucket": 1
+      }
+    },
+    "after_restart": {
+      "xp": 62,
+      "items": {
+        "minecraft:diamond": 2,
+        "minecraft:diamond_pickaxe": 1,
+        "minecraft:flint_and_steel": 1,
+        "minecraft:obsidian": 14,
+        "minecraft:water_bucket": 1
+      }
+    },
+    "recovered_map_regions": 2,
+    "journal_segments_read": 11
+  },
+  "nether": {
+    "date": "2026-12-28",
+    "portal": {
+      "minecraft:obsidian": 10,
+      "minecraft:nether_portal": 6
+    },
+    "dimensions": [
+      "minecraft:overworld",
+      "minecraft:the_nether",
+      "minecraft:the_nether",
+      "minecraft:overworld"
+    ],
+    "quartz_ore_mined": 4,
+    "quartz_carried": [
+      0,
+      0,
+      4,
+      4
+    ],
+    "xp": [
+      62,
+      62,
+      78,
+      78
+    ],
+    "same_stored_stacks_after_trip": 19,
+    "portal_equal_after_restart": true,
+    "matched_chest_slots_after_restart": 54
+  }
 }
