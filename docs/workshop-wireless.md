@@ -53,6 +53,17 @@ Both assemblers worked during the same 16 game ticks. We saved and closed the ga
 
 Both CPUs returned to idle. The eight spare logs, 256 planks and 12 chests account for all 96 original logs. The assembler and CPU records are checked in the [save tests](../tests/test_workshop_wireless.py).
 
+## Share a wireless network with a friend
+
+We connected two Survival guests to a local Windows dedicated server. Each had a separate charged Wireless Crafting Terminal paired to the same access point. They clicked the JEI transfer button at nearly the same time.
+
+- **One log available.** Only one player received a log in the grid. They made four planks.
+- **Two logs available.** Each player received one and made four more planks. Together with the four planks one guest brought along, they had 16.
+- **Two chest recipes.** Each terminal took eight planks. One guest finished a chest. The other left all eight planks in the grid. Both closed their menus, disconnected and rejoined.
+- **After reconnect.** The first guest still had a chest and the second still had a full recipe. After the second craft they deposited both chests. We found exactly two chests in the stopped server save.
+
+Give the inventory a moment to load after opening a handheld. During reconnect one terminal first showed the grid before the hotbar appeared. Both menus then matched the server. [Guest menus and server counts](../tests/workshop-wireless-pair.json)
+
 ## What we tested
 
-This was a Windows solo Survival character with supplied equipment, patterns, power and materials. The chunk stayed loaded. We tested standard handheld terminals, one network, one dimension and two crafting CPUs. The restart test used AE2 `+infinity.2` with the earlier Foundry JEI `.17.1`. We verified recipe transfer and the completed inventory again on JEI `.17.2`. The compact and tall handheld layouts, unloaded chunks and wireless multiplayer still need testing.
+This was a Windows solo Survival character with supplied equipment, patterns, power and materials. The chunk stayed loaded. We tested standard handheld terminals, one network, one dimension and two crafting CPUs. The restart test used AE2 `+infinity.2` with the earlier Foundry JEI `.17.1`. We verified recipe transfer and the completed inventory again on JEI `.17.2`. The two-guest trial also used `.17.2`, supplied items and local test identities. The compact and tall handheld layouts, unloaded chunks and Internet multiplayer still need testing.

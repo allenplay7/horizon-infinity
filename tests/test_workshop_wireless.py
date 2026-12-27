@@ -89,3 +89,67 @@ class WirelessTests(unittest.TestCase):
                 self.check_result({f"{x},{z}": v for (x, y, z), v in entities.items() if y == 220})
                 return
         self.fail("Missing wireless test chunk")
+
+
+PAIR = json.loads((ROOT / "tests/workshop-wireless-pair.json").read_bytes())
+PAIR_WORLD = os.getenv("INFINITY_WIRELESS_PAIR_WORLD")
+
+
+class WirelessPairTests(unittest.TestCase):
+    def test_server_material_balance(self):
+        worth = {"oak_log": 4, "oak_planks": 1, "chest": 8}
+        for name, state in PAIR.items():
+            with self.subTest(name=name):
+                value = sum(worth[k] * n for k, n in state["storage"].items())
+                for player in state["players"]:
+                    value += sum(worth[k] * n for k, n in player["inventory"].values())
+                    value += sum(worth[k] for k in player["grid"].values())
+                    self.assertGreater(player["battery"], 0)
+                # Four existing planks and one log initially, then two additional logs.
+                expected = 8 if name in ("open", "loaded", "one", "first-request", "first-output") else 16
+                self.assertEqual(value, expected)
+
+    def test_synced_menus(self):
+        for name, state in PAIR.items():
+            if name in ("open", "rejoined"):
+                continue  # initial menu and inventory packets arrived separately
+            for i, guest in enumerate(state["players"]):
+                with self.subTest(stage=name, guest=i):
+                    menu = guest["inventory"] | {"2": ["ae2:wireless_crafting_terminal", 1]}
+                    if state["storage"]:
+                        menu["300"] = [next(iter(state["storage"])), 1]
+                    grid = guest["grid"]
+                    for slot, item in grid.items():
+                        menu[str(336 + int(slot))] = [item, 1]
+                    if grid:
+                        menu["345"] = ["oak_planks", 4] if grid == {"0": "oak_log"} else ["chest", 1]
+                    self.assertEqual(guest["menu"], menu)
+
+    def test_transfer_and_reconnection(self):
+        def grids(key):
+            return [p["grid"] for p in PAIR[key]["players"]]
+
+        log = {"0": "oak_log"}
+        chest = {str(i): "oak_planks" for i in range(9) if i != 4}
+        self.assertEqual(grids("first-request"), [{}, log])
+        self.assertEqual(grids("second-request"), [log, log])
+        self.assertEqual(PAIR["sixteen"]["storage"], {"oak_planks": 16})
+        self.assertEqual(grids("chest-grid"), [chest, chest])
+        for key in ("separate", "rejoined", "restored"):
+            self.assertEqual(grids(key), [{}, chest])
+            self.assertEqual(PAIR[key]["players"][0]["inventory"], {"0": ["chest", 1]})
+        self.assertEqual(PAIR["stored"]["storage"], {"chest": 2})
+        self.assertEqual(grids("stored"), [{}, {}])
+
+    @unittest.skipUnless(PAIR_WORLD, "needs the stopped wireless multiplayer test world")
+    def test_persisted_chests(self):
+        for key, raw in chunks(Path(PAIR_WORLD), "minecraft:overworld"):
+            if key == (23, 18):
+                entities = block_entities(raw)
+                self.assertEqual(entities[372, 220, 299]["id"], "ae2:wireless_access_point")
+                stack, = entities[371, 220, 299]["Items"]
+                cell_data = stack["components"]["minecraft:custom_data"]["ae2:cell"]
+                self.assertEqual(list(cell_data["a"]), [2])
+                self.assertEqual(cell_data["k"], [CHEST])
+                return
+        self.fail("Missing wireless multiplayer test chunk")

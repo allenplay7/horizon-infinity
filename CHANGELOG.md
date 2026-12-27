@@ -1,6 +1,6 @@
 # Unreleased
 
-- [Update Workshop](docs/workshop-terminal.md#update-workshop) to keep AE2 recipe loading out of world startup and enable JEI transfer on wireless crafting terminals. [Two wireless orders](docs/workshop-wireless.md) finished after a restart.
+- [Update Workshop](docs/workshop-terminal.md#update-workshop) to keep AE2 recipe loading out of world startup and enable JEI transfer on wireless crafting terminals. [Two wireless orders](docs/workshop-wireless.md) finished after a restart. [Two guests](docs/workshop-wireless.md#share-a-wireless-network-with-a-friend) kept separate wireless crafting grids through reconnect.
 
 - [Tested two guests sharing an ME cell](docs/workshop-terminal.md#two-players-sharing-one-cell). Three logs made one chest and four spare planks. Both guests rejoined with every item accounted for. Clarified [which extras ship by default](docs/setup.md#excluded-packs).
 
