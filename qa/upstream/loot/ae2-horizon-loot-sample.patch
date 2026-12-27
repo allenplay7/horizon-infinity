@@ -1,0 +1,17 @@
+--- a/data/ae2/loot_table/blocks/storage_bus.json
++++ b/data/ae2/loot_table/blocks/storage_bus.json
+@@ -9,11 +9,9 @@
+           "name": "ae2:storage_bus"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
