@@ -1,5 +1,7 @@
 # Unreleased
 
+- Fresh Workshop installs filter [five incompatible XNet blockstates](docs/workshop-checks.md#cinnamon-saplings-and-xnet-blocks). All five replacement models rendered without the original warnings. Existing Workshop receipts remain valid.
+
 - New full Outlands installs use [JEI .5](docs/outlands-smoke.md#current-full-outlands-viewer). Seven solo launches, six dedicated connections and two reloads each loaded the full list once. The installer leaves existing profiles alone.
 
 - [Compact Blocks 0.1.1](docs/compression.md#tested-versions) passed 51 round trips and a chest restart on a fresh Outlands server. A stopped Outlands save retained all 51 placements across the upgrade. A [Workshop guest](docs/late-crafts.md#compact-blocks) passed 102 stonecutter exchanges and a Valor Core craft. Daily checks match the corresponding archives and recipe ZIPs before crediting those runs.

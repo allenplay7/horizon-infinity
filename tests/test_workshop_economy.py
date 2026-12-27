@@ -59,6 +59,24 @@ class WorkshopEconomyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 TOOL["probe_record"](plan, {}, (bad_ids, bad_matches))
 
+    def test_only_the_reviewed_client_model_filter_can_reuse_server_probes(self):
+        pin = json.loads((ROOT / "pack/workshop-xnet-models.json").read_bytes())
+        original = {"native": {"xnet": pin["xnet"]}, "resources": {pin["file"]: pin["original"]}}
+        filtered = {"native": original["native"], "resources": {pin["file"]: pin["sha256"]}}
+        plan = {}
+        TOOL["analyze"]([], set(), {}, evidence=({}, None), plan_out=plan)
+        record = TOOL["probe_record"](plan, {"profile": original})
+
+        def check(profile):
+            return TOOL["analyze"]([], set(), {}, evidence=({"profile": profile}, record))["recorded_server_checks"]
+
+        self.assertNotIn("client_resource_difference", check(original))
+        self.assertEqual(check(filtered)["client_resource_difference"], "XNet blockstate filters only")
+        self.assertEqual(filtered["resources"][pin["file"]], pin["sha256"])
+        self.assertIsNone(check(filtered | {"native": {"xnet": "other"}}))
+        self.assertIsNone(check(filtered | {"server": {"extra": "other"}}))
+        self.assertIsNone(check(filtered | {"resources": {pin["file"]: "unreviewed"}}))
+
     def test_confirmed_optional_tag_exposes_conflict_only_in_matching_profile(self):
         rows = [("test", "data/c/tags/item/metal.json", {"values": [{"id": "m:a", "required": False}]})]
         for name, term in (("one", "m:a"), ("two", "#c:metal")):

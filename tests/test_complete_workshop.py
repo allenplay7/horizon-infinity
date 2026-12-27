@@ -397,6 +397,18 @@ class CompleteWorkshopTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             TOOL["verify_lock"](active)
 
+    def test_xnet_filter_preserves_original_receipt_and_rejects_other_models(self):
+        record = TOOL["read"]("pack/workshop-outlands.json")
+        pin = TOOL["read"]("pack/workshop-xnet-models.json")
+        name = pin["file"]
+        self.assertEqual(record["resources"][name], pin["original"])
+        TOOL["verify_lock"](record)
+        record["resources"][name] = pin["sha256"]
+        TOOL["verify_lock"](record)
+        record["resources"][name] = "unexpected"
+        with self.assertRaisesRegex(ValueError, "infinity-xnet"):
+            TOOL["verify_lock"](record)
+
     def test_lock_requires_shared_autopickup_native_jei_and_reviewed_counts(self):
         pins = TOOL["read"]("pack/workshop-outlands.json")
         self.assertEqual({name: len(pins[name]) for name in ("client", "server", "native", "world")},

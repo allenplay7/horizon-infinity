@@ -64,8 +64,14 @@ If a **Cinnamon Sapling** looks like a black-and-magenta cube, [update Workshop]
 
 A Survival guest tried both versions on the same local server. The first sapling grew into a cinnamon tree after the guest applied bone meal. The guest also planted a second sapling on dirt. The original client logged a missing `minecraft:builtin/generated` block model. That warning disappeared with the updated pack.
 
-**Keep infinity-xnet.zip enabled.** Horizon still warns about five original XNet block definitions. We placed all five in the same world and saw their replacement models. From left to right, the image shows the upgraded redstone proxy, redstone proxy, antenna dish, antenna and antenna base. This checks their appearance only.
+**Keep infinity-xnet.zip enabled.** Fresh installs filter the five incompatible XNet blockstates before loading their replacement models. Existing installs can keep the original pack. It shows the same models and may still log five warnings.
 
-![Five placed XNet blocks with their replacement models](images/workshop-xnet-models.png)
+We restarted both sides of the [Workshop recipe trial](late-crafts.md#compact-blocks) after changing only the client resource ZIP. The first connection reached the host before it finished starting. Rejoining from the title screen restored the Valor Core and empty bottle after both processes restarted. This was an offline loopback test with Compact Blocks 0.1.1, 13 world ZIPs and the 119-package client. The XNet warning count dropped from five to zero. Both runs loaded 6,524 block sprite layers. The Storage Delight command and world generation warnings remained.
 
-These graphics checks used the combined 119-package client and 104-package server with 13 world packs. The installer can update the client ZIP in place without recompiling an up-to-date Workshop build.
+We placed all five blocks with server commands on a test platform. From left to right, the image shows the upgraded redstone proxy, redstone proxy, antenna dish, antenna and antenna base. This checks their appearance only.
+
+![Five XNet models after filtering the original blockstates](images/workshop-xnet-filtered.png)
+
+[Earlier model check](images/workshop-xnet-models.png)
+
+These graphics checks used the combined 119-package client and 104-package server with 13 world packs. The cinnamon repair can update the layers ZIP without recompiling an up-to-date Workshop build. Keep the XNet ZIP that matches the installation receipt.

@@ -181,6 +181,21 @@ def probe_record(plan, context, observations=None):
             "memberships": sum(map(len, tags.values()))}
 
 
+def original_xnet_context(context):
+    """The five client model filters cannot change server ingredient membership."""
+    profile = context.get("profile")
+    if not isinstance(profile, dict):
+        return None
+    models = json.loads((ROOT / "pack/workshop-xnet-models.json").read_bytes())
+    resources = profile.get("resources", {})
+    name = models["file"]
+    if (resources.get(name) != models["sha256"]
+            or profile.get("native", {}).get("xnet") != models["xnet"]):
+        return None
+    previous = profile | {"resources": resources | {name: models["original"]}}
+    return context | {"profile": previous}
+
+
 def analyze(documents, server_mods, defaults, *, evidence=None, plan_out=None):
     active, inactive = [], Counter()
     for record in documents:
@@ -209,13 +224,17 @@ def analyze(documents, server_mods, defaults, *, evidence=None, plan_out=None):
         plan = probe_plan(filtered, layers, recipes)
         if plan_out is not None:
             plan_out.update(plan)
-        if record and record == probe_record(plan, context):
+        matched = record and record == probe_record(plan, context)
+        previous = original_xnet_context(context) if record and not matched else None
+        if matched or (previous and record == probe_record(plan, previous)):
             verified = {key: set(values) for key, values in plan["tags"].items()}
             proof = {
                 **record,
                 "shared_inputs": shared_inputs(recipes, verified),
                 "conversion_check": CONVERSIONS["check"](recipes, verified),
             }
+            if previous:
+                proof["client_resource_difference"] = "XNet blockstate filters only"
     return {
         "recorded_server_checks": proof,
         "filters": summary,
@@ -274,7 +293,9 @@ def audit(client, vanilla, horizon_tags, *, plan_out=None):
         "scope": [
             "Saved client pack order and matching files on the server. An unstarted server has no saved order.",
             "Static crafting and cooking candidates use concrete members of known additive tags. Optional references and incomplete tags can hide overlaps.",
-            "Recorded checks reuse dedicated server observations only for the exact profile, pack order and ingredient plan.",
+            ("Recorded checks match the original profile except for the five XNet client blockstate filters."
+             if (result["recorded_server_checks"] or {}).get("client_resource_difference")
+             else "Recorded checks reuse dedicated server observations only for the exact profile, pack order and ingredient plan."),
             "A shared input is a review candidate. Only live tests establish which result players receive.",
             "The conversion model also includes stonecutting. It excludes runtime registrations and custom processing.",
         ],

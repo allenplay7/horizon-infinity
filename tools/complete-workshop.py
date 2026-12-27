@@ -394,6 +394,13 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
     if previous_ae2 and prior_archive:
         raise ValueError("Ambiguous AE2 repair")
     pins = read("pack/workshop-outlands.json")
+    models = read("pack/workshop-xnet-models.json")
+    name = models["file"]
+    if (name != "infinity-xnet.zip" or pins["resources"][name] != models["original"]
+            or pins["native"]["xnet"] != models["xnet"]):
+        raise ValueError("Unexpected Workshop XNet model pin")
+    if record["resources"].get(name) == models["sha256"]:
+        pins["resources"][name] = models["sha256"]
     silver = read("pack/workshop-silver.json")
     name = silver["file"]
     if name != "zz_infinity_regions_recipes.zip" or pins["world"][name] != silver["original"]:

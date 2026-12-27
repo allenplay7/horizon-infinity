@@ -47,6 +47,12 @@ def shapes(name):
 def files():
     result = {"pack.mcmeta": {"pack": {"description": "Infinity | XNet block models",
                                        "min_format": [104, 0], "max_format": [104, 0]}}}
+    # Blockstates stack across resource packs. Discard only the incompatible
+    # lower definitions, before the renderer binds our unconditional variants.
+    # Use individual anchored literals within Horizon's supported pattern subset.
+    result["pack.mcmeta"]["filter"] = {"block": [
+        {"namespace": "^xnet$", "path": rf"^blockstates/{name}\.json$"} for name in NAMES
+    ]}
     for name in NAMES:
         model = "infinity_" + name
         result[f"assets/xnet/items/{name}.json"] = {

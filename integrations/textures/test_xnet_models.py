@@ -1,4 +1,6 @@
+from hashlib import sha256
 import io
+import re
 import json
 from pathlib import Path
 import runpy
@@ -36,6 +38,22 @@ class TestModels(unittest.TestCase):
                     for lo, hi in zip(cube["from"], cube["to"], strict=True):
                         self.assertTrue(0 <= lo < hi <= 16)
             self.assertEqual(len(rendered), 5)
+
+    def test_filter_is_limited_to_the_exact_lower_blockstates(self):
+        root = Path(__file__).resolve().parents[2]
+        lock = json.loads((root / "pack/workshop-xnet-models.json").read_bytes())
+        payload = TOOL["prepare"]()
+        self.assertEqual(sha256(payload).hexdigest(), lock["sha256"])
+        with ZipFile(io.BytesIO(payload)) as archive:
+            filters = json.loads(archive.read("pack.mcmeta"))["filter"]["block"]
+            self.assertEqual(len(filters), 5)
+            for name, rule in zip(TOOL["NAMES"], filters):
+                path = f"blockstates/{name}.json"
+                self.assertEqual(rule, {"namespace": "^xnet$", "path": "^" + re.escape(path) + "$"})
+                self.assertIn("assets/xnet/" + path, archive.namelist())
+                self.assertIsNone(re.search(rule["path"], path + ".bak"))
+                self.assertIsNone(re.search(rule["path"], path.replace(".json", "_json")))
+                self.assertIsNone(re.search(rule["namespace"], "otherxnet"))
 
     def test_only_the_five_affected_blocks(self):
         self.assertEqual(set(TOOL["NAMES"]), {"redstone_proxy", "redstone_proxy_upd",

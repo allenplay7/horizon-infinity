@@ -31,7 +31,7 @@ Using these checks on the earlier silver update exposed two extra overlaps. An i
 
 ### Repeat the checks
 
-Run the command below with `--ingredient-plan` to print the item IDs and the candidates for each tag. The normal report only reuses recorded checks when both the profile and the plan match, including the world pack order and Horizon convention tags. A mismatch leaves `recorded_server_checks` empty.
+Run the command below with `--ingredient-plan` to print the item IDs and the candidates for each tag. The normal report only reuses recorded checks when both the profile and the plan match, including the world pack order and Horizon convention tags. When only the five [XNet client model filters](workshop-checks.md#cinnamon-saplings-and-xnet-blocks) differ, the report identifies that exception under `client_resource_difference` and keeps the original server evidence. Other mismatches leave `recorded_server_checks` empty.
 
 For the live run we used an isolated local server with the same mod and world ZIP hashes. We put one item per slot in a temporary barrel and checked the stored ID and each proposed tag. These commands illustrate the test with a tomato at our test coordinates.
 

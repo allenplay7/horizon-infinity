@@ -4,13 +4,13 @@ These fixes target Horizon Nightly `0342a42`. The Workshop client needs the reso
 
 ## XNet antenna and redstone proxies
 
-The five original XNet 0.2.51 block definitions reference connection properties that these blocks lack. The current Workshop installer with `--outlands` generates `infinity-xnet.zip` alongside the ElevatorID texture fix. Its models use existing XNet and Minecraft textures. They replace the visuals for the antenna base, mast, dish and two redstone proxies. Network logic, recipes and collision boxes are unchanged. The original lower-priority definitions still log five warnings.
+The five original XNet 0.2.51 block definitions reference connection properties that these blocks lack. The current Workshop installer with `--outlands` generates `infinity-xnet.zip` alongside the ElevatorID texture fix. Its models use existing XNet and Minecraft textures. They replace the visuals for the antenna base, mast, dish and two redstone proxies. Network logic, recipes and collision boxes are unchanged. Five exact filters in `pack.mcmeta` remove the lower-priority blockstates before the renderer binds their invalid properties. All 20 asset files are identical to the original pack. The [placement test](../../docs/workshop-checks.md#cinnamon-saplings-and-xnet-blocks) found zero XNet property warnings after restart. [Reviewed resource hashes](../../pack/workshop-xnet-models.json)
 
 ![XNet blocks and the adjacent Storage Delight drawer](../../docs/images/workshop-xnet.png)
 
 A Windows test placed all five blocks in the 115-package Workshop profile with 13 world ZIPs. After reopening the same world, the new models appeared in the world, hotbar and antenna tooltip. The adjacent Storage Delight oak drawer preserved seven iron ingots. The command registration warning remained, although `/storagedelight client` returned a catalog count of 169 in solo play. This test used commands. It did not check signal routing or wireless range.
 
-For an existing Workshop client, close the game, run this from the repository root and enable the new ZIP in Resource Packs. Keep the existing ElevatorID pack enabled.
+For a full Workshop profile with a stage receipt, keep its original ZIP in place. Replacing the ZIP manually would invalidate the receipt. Fresh full installs include the revised pack. For a standalone client without a managed pack, close the game, run this from the repository root and enable the new ZIP in Resource Packs. Keep the existing ElevatorID pack enabled.
 
 ```powershell
 python integrations/textures/build-xnet-models.py --output PATH_TO_CLIENT/resourcepacks/infinity-xnet.zip
