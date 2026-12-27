@@ -1,8 +1,8 @@
 # Horizon Infinity: Outlands
 
-**Registry release candidate 0.1.0-rc.1** · Minecraft 26.4.1 · [Download the .hpack](https://github.com/allenplay7/horizon-infinity/releases/download/v0.1.0-rc.1/horizon_infinity-0.1.0-rc.1.hpack) · [SHA-256](../dist/horizon_infinity-0.1.0-rc.1.hpack.sha256)
+**Registry release candidate 0.1.0-rc.2** · Minecraft 26.4.1 · [Download the .hpack](https://github.com/allenplay7/horizon-infinity/releases/download/v0.1.0-rc.2/horizon_infinity-0.1.0-rc.2.hpack) · [SHA-256](../dist/horizon_infinity-0.1.0-rc.2.hpack.sha256)
 
-This is the standalone exploration and building edition. Start a new world. Look for a village, collect metals from Vast Ores and bring your materials home in compressed blocks. The launcher downloads 55 pinned registry packages. You don’t need a native compiler.
+This is the standalone exploration and building edition. Start a new world. Look for a village, collect metals from Vast Ores and bring your materials home in compressed blocks. The launcher downloads 54 pinned registry packages. You don’t need a native compiler.
 
 **Installation.** Once Horizon lists the pack, open the launcher’s mod browser, choose the Horizon source and Modpacks, then install **Horizon Infinity: Outlands**. A registry submission needs approval before it appears in search. The release archive is for the registry. The Java pack import command does not install it.
 
@@ -12,32 +12,34 @@ This is the standalone exploration and building edition. Start a new world. Look
 
 - Put glowstone above blackstone at a crafting table to make four lamps.
 - Pack nine cobblestone into a VastCompressed block. Put it back in the grid to recover all nine.
-- Press **Ctrl+O** to toggle JEI. Inventory HUD shows equipment wear. The totem count sits near the upper left.
+- Press **I** to toggle equipment details. Inventory HUD shows equipment wear. The totem count sits near the upper left.
 
 ## What passed
 
-Horizon Launcher 0.2.136 installed the archive using a local test index with the public versions and verified file hashes. We checked the exact 55 installed archives and eight settings, then used the stock Windows client on Horizon Nightly `0342a42`. The client created a fresh solo world and reopened it. Both runs loaded 117 chunks. The logs showed no errors, WASM traps or stopped groups.
+Horizon Launcher 0.2.136 installed the archive using a local test index with the public versions and verified file hashes. We checked the exact 54 installed archives and six settings, then used the stock Windows client on Horizon Nightly `0342a42`. The client created a fresh solo world and reopened it. Both runs loaded 117 chunks. The logs showed no errors, WASM traps or stopped groups.
 
 In Survival with supplied ingredients we made lamps, bordered glass, acacia doors and tin rods, then compressed and unpacked cobblestone. A furnace turned rotten flesh into leather. We checked the inventory and furnace again after restarting. We used spectator travel to visit a Badlands village and desert temple. [Test details](../tests/registry-outlands.json)
+
+On a separate loopback server we installed the 40 shared and server packages. One allowlisted local guest crafted four lamps and a compressed block. After restarting both game and server, the guest kept the items and unpacked all nine cobblestone. We supplied the materials. This test used local authentication only.
 
 ## Known limits
 
 - Horizon skipped ten Repurposed Structures mineshaft pools and one Better Desert Temples doorway pool. Layouts can be incomplete.
-- The stock recipe viewer worked here. On the larger Experimental 4 setup it previously timed out on reopening. [Viewer tests](../docs/outlands-smoke.md)
+- RC1’s JEI viewer hit the 100 ms limit during a multiplayer join. RC2 leaves it out. Use the crafting table’s recipe book. [Full installer viewer fixes](../docs/outlands-smoke.md)
 - The full installer supplies fixes for machine drops, transfers, storage and map loading that a registry pack cannot install as world overrides. This candidate leaves those affected machines and map out. Horizon also skipped the Silent’s Gems ore files in an earlier trial, so that package is absent.
-- This candidate has only had a solo gameplay test. Check server rules for inventory helpers, vein mining and zoom. Long sessions, multiplayer, complete progression and other platforms need further testing.
+- Check server rules for inventory helpers, vein mining and zoom. Multiple concurrent players, online authentication, long sessions, full progression and other platforms need further testing.
 
 ## Reproduce the archive
 
-Run `python tools/build-registry.py --check` from the project root with Python 3.11 or later. Add `--index PATH_TO_INDEX_JSON` to verify pins against a downloaded [Horizon index](https://horizon-rust.github.io/horizon-mods/index.json). Omit `--check` to build. The archive contains [the manifest](horizon-modpack.toml) and eight individual values from [settings.json](settings.json). It contains no mod packages or game files.
+Run `python tools/build-registry.py --check` from the project root with Python 3.11 or later. Add `--index PATH_TO_INDEX_JSON` to verify pins against a downloaded [Horizon index](https://horizon-rust.github.io/horizon-mods/index.json). Omit `--check` to build. The archive contains [the manifest](horizon-modpack.toml) and six individual values from [settings.json](settings.json). It contains no mod packages or game files.
 
 The [MIT license](LICENSE) applies to the original registry pack manifest, settings and original project icon in this directory. The manifest carries the full notice. Other project code and all third-party mods retain their own terms.
 
-The registry checker at `ee172b7b26ebc080a62d0914363e5e3c4de68c84` passed the archive check, registry review and registry check. Registry-wide staging and publication are handled by Horizon.
+The registry checker at `ee172b7b26ebc080a62d0914363e5e3c4de68c84` passed archive, registry review and registry check.
 
 ## Included mods
 
-### Shared (39)
+### Shared (38)
 
 | Mod | Version |
 | --- | --- |
@@ -55,7 +57,6 @@ The registry checker at `ee172b7b26ebc080a62d0914363e5e3c4de68c84` passed the ar
 | [Factory Blocks](https://github.com/horizon-rust/horizon-mods/blob/main/mods/factory_blocks.toml) | 1.4.2 |
 | [Flesh to Leather](https://github.com/horizon-rust/horizon-mods/blob/main/mods/flesh_to_leather.toml) | 1.0.0 |
 | [Vein Miner](https://github.com/horizon-rust/horizon-mods/blob/main/mods/gearbox_veinminer.toml) | 0.1.3 |
-| [Jei](https://github.com/horizon-rust/horizon-mods/blob/main/mods/jei_horizon.toml) | 0.5.0 |
 | [Karak Tea](https://github.com/horizon-rust/horizon-mods/blob/main/mods/karak_house.toml) | 0.2.0 |
 | [Kotost Mage Items](https://github.com/horizon-rust/horizon-mods/blob/main/mods/kotost_mage_items.toml) | 0.6.2 |
 | [Macaw's Doors](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mcwdoors.toml) | 0.1.0 |

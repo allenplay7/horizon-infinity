@@ -1,30 +1,29 @@
 {
   "id": "horizon_infinity",
-  "version": "0.1.0-rc.1",
-  "sha256": "c5b9ffa83660e0b63cc6e47e94aaaf14d1a3185297e071a37a198db96fa61f73",
+  "version": "0.1.0-rc.2",
+  "sha256": "dae4abb7c8f38b0662e6e76816f865e2119dffdca8a5d24f29937d386d1ba61e",
   "launcher": "0.2.136",
   "index_generated": "2026-12-27T06:09:11Z",
   "os": "Windows",
   "build": "0342a42",
-  "setup": "Horizon mods install via local test registry. Switched the 56-mod trial to 55 after removing Silent's Gems, then started a new world on the stock client.",
-  "packages": 55,
-  "settings": 8,
+  "setup": "Horizon mods install via local test registry. Installed all 54 from the RC2 manifest, then started a new world on the stock client.",
+  "packages": 54,
+  "settings": 6,
   "seed": 4242,
   "initial": {
     "chunks": 117,
-    "elapsed_seconds": 27.1002278,
+    "elapsed_seconds": 27.2534841,
     "error": null,
-    "frames": 2288,
+    "frames": 2527,
     "generated": 117,
-    "meshed_sections": 2573,
+    "meshed_sections": 2665,
     "player": [
       10.5,
       191.0,
       12.5
     ],
-    "wasm_loaded": 24,
+    "wasm_loaded": 23,
     "skipped_pools": [
-      "betterdeserttemples:hall_doorway",
       "repurposed_structures:mineshafts/birch/main_start",
       "repurposed_structures:mineshafts/dark_forest/main_start",
       "repurposed_structures:mineshafts/desert/main_start",
@@ -39,17 +38,17 @@
   },
   "reopened": {
     "chunks": 117,
-    "elapsed_seconds": 82.7400482,
+    "elapsed_seconds": 29.775073,
     "error": null,
-    "frames": 8983,
-    "generated": 593,
-    "meshed_sections": 11569,
+    "frames": 2699,
+    "generated": 468,
+    "meshed_sections": 7878,
     "player": [
       10.5,
       191.0,
       12.5
     ],
-    "wasm_loaded": 24,
+    "wasm_loaded": 23,
     "skipped_pools": [
       "betterdeserttemples:hall_doorway",
       "repurposed_structures:mineshafts/birch/main_start",
@@ -223,7 +222,7 @@
     "furnace": {
       "minecraft:leather": 1
     },
-    "viewer_visible": true
+    "jei_installed": false
   },
   "spectator_visits": {
     "repurposed_structures:village_badlands": [
@@ -234,5 +233,89 @@
       2992,
       -400
     ]
+  },
+  "dedicated": {
+    "host_packages": 40,
+    "client_packages": 54,
+    "access": "loopback, local allowlisted non-op guest, supplied ingredients",
+    "prior_to_restart": [
+      {
+        "input": [
+          "minecraft:glowstone",
+          null,
+          null,
+          "minecraft:blackstone",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "result": [
+          "additional_lights:al_lamp_blackstone",
+          4
+        ],
+        "inventory": {
+          "minecraft:cobblestone": 9,
+          "additional_lights:al_lamp_blackstone": 4
+        }
+      },
+      {
+        "input": [
+          "minecraft:cobblestone",
+          "minecraft:cobblestone",
+          "minecraft:cobblestone",
+          "minecraft:cobblestone",
+          "minecraft:cobblestone",
+          "minecraft:cobblestone",
+          "minecraft:cobblestone",
+          "minecraft:cobblestone",
+          "minecraft:cobblestone"
+        ],
+        "result": [
+          "vastcompressed:cobblestone_1",
+          1
+        ],
+        "inventory": {
+          "vastcompressed:cobblestone_1": 1,
+          "additional_lights:al_lamp_blackstone": 4
+        }
+      }
+    ],
+    "reconnected_inventory": {
+      "additional_lights:al_lamp_blackstone": 4,
+      "vastcompressed:cobblestone_1": 1
+    },
+    "after_restart": {
+      "input": [
+        "vastcompressed:cobblestone_1",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "result": [
+        "minecraft:cobblestone",
+        9
+      ],
+      "inventory": {
+        "minecraft:cobblestone": 9,
+        "additional_lights:al_lamp_blackstone": 4
+      }
+    },
+    "server_final_inventory": {
+      "minecraft:cobblestone": 9,
+      "additional_lights:al_lamp_blackstone": 4
+    },
+    "log_checks": {
+      "runs": 2,
+      "errors": 0,
+      "stopped_groups": 0,
+      "wasm_traps": 0
+    }
   }
 }

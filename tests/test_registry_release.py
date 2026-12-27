@@ -54,6 +54,16 @@ class RegistryPackTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify(pack, broken)
 
+    def test_multiplayer_reconnect_and_no_jei(self):
+        pack, _ = BUILD["archive"]()
+        self.assertNotIn("jei_horizon", {m["id"] for m in pack["mods"]})
+        mp = PROOF["dedicated"]
+        self.assertEqual(mp["prior_to_restart"][-1]["inventory"], mp["reconnected_inventory"])
+        self.assertEqual(mp["after_restart"]["inventory"], mp["server_final_inventory"])
+        self.assertEqual(mp["server_final_inventory"], {"additional_lights:al_lamp_blackstone": 4,
+                                                       "minecraft:cobblestone": 9})
+        self.assertEqual(mp["log_checks"]["stopped_groups"], 0)
+
     def test_duplicate_pins_rejected(self):
         text = (ROOT / "registry/horizon-modpack.toml").read_text()
         with self.assertRaises(ValueError):

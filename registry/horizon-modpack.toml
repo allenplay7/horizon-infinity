@@ -23,7 +23,7 @@
 format = 1
 id = "horizon_infinity"
 name = "Horizon Infinity: Outlands"
-version = "0.1.0-rc.1"
+version = "0.1.0-rc.2"
 game = "26.4.1"
 authors = ["allenplay7"]
 description = "Explore ruined villages, hunt for gems and build with carved stone and new lights. Start a fresh world."
@@ -142,11 +142,6 @@ sha256 = "95298252aa63fb76dbae4b7b31e692d2bb1533125756651eaab399468d5a52a2"
 id = "item_scroller"
 version = "0.5.1"
 sha256 = "997fbf4f3165ff218d791ff7f6fa9821e51d7aa98e668c2e54b28cb89908facb"
-
-[[mods]]
-id = "jei_horizon"
-version = "0.5.0"
-sha256 = "588612bdddc31559874a7185d1e8307321382437adbe104dd18fa4c557dd306b"
 
 [[mods]]
 id = "karak_house"

@@ -1,6 +1,8 @@
 # Unreleased
 
-- [Outlands 0.1.0-rc.1](registry/README.md) is a standalone registry candidate with 55 pinned packages, eight settings and a separate profile. The full Workshop and Outlands installers remain available.
+- [Outlands 0.1.0-rc.2](registry/README.md) removes JEI after a guest join timeout in RC1. The 54-mod release passed solo and dedicated save and reconnect tests.
+
+- [Outlands 0.1.0-rc.1](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-rc.1) was a standalone registry candidate with 55 pinned packages, eight settings and a separate profile. The full Workshop and Outlands installers remain available.
 
 - [Both AE2 knives now make a Name Press with iron](docs/workshop-anchors.md). Six other ingots still make four cable anchors. The Workshop repair upgrades both earlier recipe packs.
 
