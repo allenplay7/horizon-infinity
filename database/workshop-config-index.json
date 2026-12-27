@@ -518,7 +518,7 @@
       "0.1.0": {
         "atm_comparison": {
           "note": "Workshop uses a world data pack to replace 17 competing grids with stonecutter conversions. No equivalent Java config import.",
-          "status": "no-mapped-atm-project"
+          "status": "no-pack-override-observed"
         },
         "layers": [
           "late-crafts"
@@ -551,7 +551,7 @@
     "craftingpad": {
       "0.4.1": {
         "atm_comparison": {
-          "status": "no-mapped-atm-project"
+          "status": "no-pack-override-observed"
         },
         "layers": [
           "harvest"
