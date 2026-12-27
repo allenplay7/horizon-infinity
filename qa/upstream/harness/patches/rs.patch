@@ -1,0 +1,158 @@
+diff --git a/src/almacen.rs b/src/almacen.rs
+index 55b8ee8..5fd4fa2 100644
+--- a/src/almacen.rs
++++ b/src/almacen.rs
+@@ -1771,6 +1771,46 @@ pub(crate) fn insert(host: &mut dyn ServerHost, level: LevelRef, sources: &[Sour
+     }
+ }
+ 
++/// Extract and store in the same journal. If the destination accepts only part,
++/// abort both writes before retrying the accepted count once. Output-only
++/// slots cannot necessarily accept a rejected stack back, so committing
++/// extraction first risks losing or spilling items even with a correct filter.
++pub(crate) fn import_slot<H: ResourceHandler<ItemResource> + ?Sized>(
++    host: &mut dyn ServerHost, level: LevelRef, sources: &[Source],
++    from: &H, index: usize, resource: &ItemResource, limit: u32,
++) -> u32 {
++    let Some(proto) = resource.to_stack(1) else { return 0 };
++    retry_import(limit, |want| host.transaction(|h, tx| {
++        let got = from.extract(h, tx, index, resource, want);
++        if got == 0 || got > want {
++            return Err(0);
++        }
++        let stack = keep_count(proto.clone(), got).ok_or(0u32)?;
++        // Drive writes and external capability writes use nested transactions
++        // inside this transaction. Explicit excess voiding is still honoured.
++        match insert(h, level, sources, stack) {
++            None => Ok(got),
++            Some(rest) => Err(got.checked_sub(rest.count()).unwrap_or(0)),
++        }
++    }))
++}
++
++// Each failed attempt MUST already have rolled back source and sink. A
++// changing sink may refuse the retry too; leave all items in place in that case.
++fn retry_import(mut want: u32, mut attempt: impl FnMut(u32) -> Result<u32, u32>) -> u32 {
++    for _ in 0..2 {
++        if want == 0 {
++            return 0;
++        }
++        match attempt(want) {
++            Ok(moved) => return moved,
++            Err(fit) if fit < want => want = fit,
++            Err(_) => return 0,
++        }
++    }
++    0
++}
++
+ pub(crate) fn keep_count(stack: ItemStack, keep: u32) -> Option<ItemStack> {
+     if keep == 0 {
+         return None;
+@@ -3523,17 +3563,8 @@ fn interface(host: &mut dyn ServerHost, level: LevelRef, pos: [i32; 3], nbt: &Co
+                 if !filter.imports_key(&iid, key.as_deref(), export) {
+                     continue;
+                 }
+-                let Some(proto) = r.to_stack(1) else { continue };
+-                let got = host.transaction(|h, tx| Ok::<u32, ()>(cap.extract(h, tx, i, &r, n))).unwrap_or(0).min(n);
+-                let Some(stack) = keep_count(proto, got) else { continue };
+-                if let Some(rest) = insert(host, level, sources, stack) {
+-                    // No room: put it back where it was.
+-                    let res = ItemResource::of(&rest);
+-                    let c = rest.count();
+-                    let _ = host.transaction(|h, tx| Ok::<u32, ()>(cap.insert(h, tx, i, &res, c)));
+-                    if c == got {
+-                        continue;
+-                    }
++                if import_slot(host, level, sources, &*cap, i, &r, n) == 0 {
++                    continue;
+                 }
+                 moves -= 1;
+             }
+@@ -5626,6 +5657,54 @@ mod tests {
+         assert!(!ids.contains(&"a:3".to_string()));
+     }
+ 
++    /// Transaction model: the first write stages a removal from an output-only
++    /// slot, and sink writes are nested. Abort restores both; explicit void
++    /// consumes the otherwise rejected amount. The source never accepts inserts.
++    /// Real capability/journal behaviour is covered separately in game.
++    #[test]
++    fn import_retry_preserves_output_only_slot() {
++        for (room, void, expected) in [(0, false, 0), (1, false, 1), (21, false, 21),
++                                        (37, false, 37), (0, true, 37), (21, true, 37)] {
++            let mut source = 37u32;
++            let mut disk = 0u32;
++            let mut voided = 0u32;
++            let moved = retry_import(37, |want| {
++                let got = source.min(want);
++                let put = got.min(room - disk);
++                if !void && put < got {
++                    // Abort staged source and nested disk writes.
++                    return Err(put);
++                }
++                source -= got;
++                disk += put;
++                voided += got - put;
++                Ok(got)
++            });
++            assert_eq!(moved, expected);
++            assert_eq!(source + disk + voided, 37);
++            assert_eq!(source, 37 - expected);
++            assert_eq!(disk, expected.min(room));
++            assert_eq!(voided, if void { expected - disk } else { 0 });
++        }
++    }
++
++    #[test]
++    fn import_retry_is_bounded_and_reports_only_committed_items() {
++        let mut requests = Vec::new();
++        assert_eq!(retry_import(37, |want| { requests.push(want); Err(want - 1) }), 0);
++        assert_eq!(requests, vec![37, 36]);
++        let mut requests = Vec::new();
++        assert_eq!(retry_import(37, |want| {
++            requests.push(want);
++            if want == 37 { Err(1) } else { Ok(1) }
++        }), 1);
++        assert_eq!(requests, vec![37, 1]);
++        let mut calls = 0;
++        assert_eq!(retry_import(0, |_| { calls += 1; Ok(0) }), 0);
++        assert_eq!(calls, 0);
++        assert_eq!(retry_import(1, |want| Err(want)), 0);
++    }
++
+     #[test]
+     fn filter_exact_mode() {
+         // An entry with its stack on file and one saved before 2.3.1 (no stack).
+diff --git a/src/red.rs b/src/red.rs
+index 3316a18..7cb3649 100644
+--- a/src/red.rs
++++ b/src/red.rs
+@@ -855,26 +855,7 @@ fn import_where(host: &mut dyn ServerHost, level: LevelRef, sources: &[Source],
+         if !take(&r.item().id(&*host), key.as_deref()) {
+             continue;
+         }
+-        let Some(proto) = r.to_stack(1) else { continue };
+-        let got = host.transaction(|h, tx| Ok::<u32, ()>(view.extract(h, tx, n))).unwrap_or(0).min(n);
+-        let Some(stack) = almacen::keep_count(proto, got) else { continue };
+-        let mut put = got;
+-        if let Some(rest) = almacen::insert(host, level, sources, stack) {
+-            let res = ItemResource::of(&rest);
+-            let c = rest.count();
+-            // What the discs can't take goes back where it was (or anywhere in the target).
+-            let mut back = host.transaction(|h, tx| Ok::<u32, ()>(cap.insert(h, tx, i, &res, c))).unwrap_or(0).min(c);
+-            if back < c {
+-                back += host.transaction(|h, tx| Ok::<u32, ()>(cap.insert_any(h, tx, &res, c - back))).unwrap_or(0).min(c - back);
+-            }
+-            if back < c
+-                && let Some(lost) = almacen::keep_count(rest, c - back)
+-            {
+-                // 2.2.0: never destroyed: dropped by the port if the target refuses it back.
+-                let _ = level.pop_resource(host, target, lost);
+-            }
+-            put -= c.min(put);
+-        }
++        let put = almacen::import_slot(host, level, sources, &from, i, &r, n);
+         left -= put.min(left);
+         if put == 0 {
+             // The discs are full.
