@@ -1,4 +1,5 @@
 import gzip
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -7,7 +8,10 @@ from pathlib import Path
 
 
 TOOL = Path(__file__).resolve().parents[1] / "tools" / "check-session.py"
-TRAP = "wasm mod libjei_horizon.so stopped its group: Hook, epoch deadline: budget"
+TRAP = ("wasm mod libjei_horizon.so stopped its group: Hook, depth 1, active epoch budget 100: "
+        "epoch deadline: the call ran past its budget of 100 ms of thread CPU time")
+BUSY = "wasm mod libae2_horizon.so export 810015986: its wasm group is busy"
+HELD = ": held by mod libae2_horizon.so export 446778711 on thread 'Server thread' for 0 ms; this call waited 0 ms"
 ATLAS = "a pack's atlas file skipped: sources[0]: unknown sprite source type things:layers"
 
 
@@ -53,18 +57,50 @@ class CheckSessionTest(unittest.TestCase):
         self.assertIn("latest.log:2", result.stdout)
         self.assertIn("trap/jei-epoch-budget, 2 occurrence(s)", result.stdout)
         self.assertNotIn("wasm trap: interrupt", result.stdout)
+        self.assertIn("Restart the client or use the built-in recipe book", result.stdout)
         self.assertEqual(self.run_tool(log, "--allow", "jei-epoch-budget").returncode, 0)
 
     def test_ae2_timeout_on_reopen_fails_and_points_to_repair(self):
         log = self.root / "latest.log"
-        busy = "wasm mod libae2_horizon.so export 810456058: its wasm group is busy"
-        log.write_text(busy)
-        self.assertEqual(self.run_tool(log).returncode, 0)
         log.write_text("[14:34:30] [Server thread/ERROR]: " + TRAP.replace("jei_horizon", "ae2_horizon"))
         result = self.run_tool(log, "--kind", "trap")
         self.assertEqual(result.returncode, 1)
         self.assertIn("trap/ae2-epoch-budget", result.stdout)
         self.assertIn("docs/workshop-terminal.md", result.stdout)
+
+    def test_ae2_busy_calls_group_together_and_leave_exit_status_clear(self):
+        log = self.root / "latest.log"
+        log.write_text(
+            f"{BUSY}\n"
+            f"[14:34:30] [Render thread/WARN]: Horizon: {BUSY}{HELD}\n"
+            f"{BUSY}: held outside a guest call; this call waited 1 ms\n"
+            f"{BUSY.replace('ae2_horizon', 'other')}{HELD}\n"
+            f"{BUSY} after a busy day\n"
+            f"chat: quoting {BUSY}\n"
+        )
+        result = self.run_tool(log)
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("latest.log:1", result.stdout)
+        self.assertIn("[notice ae2-wasm-busy, 3 occurrence(s)]", result.stdout)
+        self.assertIn("check item counts or job status before retrying", result.stdout)
+        self.assertIn("0 unacknowledged, 0 acknowledged, 3 informational", result.stdout)
+        trap = self.run_tool(log, "--kind", "trap")
+        self.assertEqual(trap.returncode, 0)
+        self.assertIn("No matching diagnostics", trap.stdout)
+
+        scanner = runpy.run_path(str(TOOL))
+        self.assertIsNone(scanner["classify"](BUSY + HELD))
+        self.assertEqual(scanner["scan"](log, None, None), {})
+        self.assertEqual(list(scanner["scan"](log, ["notice"], None)), [("notice", "ae2-wasm-busy", None)])
+
+    def test_ae2_busy_at_error_level_stays_a_failure(self):
+        log = self.root / "latest.log"
+        log.write_text(f"[14:34:30] [Server thread/ERROR]: {BUSY}{HELD}\n")
+        result = self.run_tool(log, "--kind", "error", "--kind", "notice")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("[check error/ae2-wasm-busy, 1 occurrence(s)]", result.stdout)
+        self.assertIn("1 unacknowledged", result.stdout)
+        self.assertNotIn("[notice", result.stdout)
 
     def test_waila_rejoin_failure_on_client(self):
         log = self.root / "latest.log"

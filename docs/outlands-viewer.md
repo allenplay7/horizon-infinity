@@ -2,7 +2,11 @@
 
 [Install Outlands](setup.md) · [Per-mod results](outlands-checks.md) · [Known issues](limitations.md)
 
-**Use the default installer for the recipe fix.** A fresh full Outlands install uses JEI `0.5.0+infinity.3`. It decodes the crafting list in small batches and passed the Windows startup and reopen checks without a native build. Horizon still sends the whole list in one host call, so the hook can still time out on slower systems or larger packs. The client and server reconstruct the same [reviewed archive](../pack/jei-batches.json) from the pinned registry download. [Test results](outlands-smoke.md) · [Patch source and rebuild](../integrations/jei/README.md)
+**The default viewer can still time out.** A fresh full Outlands install uses JEI `0.5.0+infinity.3`. It decodes the crafting list in small batches and passed the Windows startup and reopen checks without a native build. Horizon still sends the whole list in one host call, so the hook can still time out on slower systems or larger packs. The client and server reconstruct the same [reviewed archive](../pack/jei-batches.json) from the pinned registry download. [Test results](outlands-smoke.md) · [Patch source and rebuild](../integrations/jei/README.md)
+
+In the [seed 1 Survival run](outlands.md#what-worked-in-survival), the first four launches loaded 5,588 recipes each. On launch five the client tick hook exceeded its 100 ms budget before the first crafting read was logged. This leaves the exact cost of the failed call unknown. The client still entered the world. Launches six and seven loaded the full list again, though both logged two separate reads of the 8.7 MB reply.
+
+If the list is missing, save and restart the client. Use the built-in recipe book or craft manually until JEI returns. Check the stopped profile with `python tools/check-outlands.py PROFILE --defaults --last-session` before taking a clean startup as evidence that JEI loaded. If this keeps happening, keep a copy of the failed session log. The optional native viewer below requires separate trust.
 
 **Existing worlds** keep their current viewer. The registry `.hpack`, `--bare` and six-ZIP install use original JEI 0.5.0. To reproduce that viewer on a new full install, add `--stock-jei` to both install and server commands. The original viewer sometimes disappears on startup. If this happens, restart the game or use the built-in recipe book. Keep the client and host on the same version.
 

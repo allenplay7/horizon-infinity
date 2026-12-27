@@ -1,4 +1,5 @@
 import hashlib
+from io import StringIO
 import json
 import statistics
 import tomllib
@@ -68,6 +69,30 @@ class InstalledOutlandsTests(unittest.TestCase):
             self.assertEqual(TOOL["check_latest"](profile), 1)
             log.write_text("Horizon: disconnected: a mod's payload handler failed (chunkmap)")
             self.assertEqual(TOOL["check_latest"](profile), 1)
+
+    def test_latest_session_reports_busy_ae2_separately_from_jei_timeout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            profile = Path(tmp)
+            log = profile / "logs/latest.log"
+            log.parent.mkdir()
+            log.write_text(
+                "wasm mod libae2_horizon.so export 810015986: its wasm group is busy: held by mod "
+                "libae2_horizon.so export 446778711 on thread 'Server thread' for 0 ms; this call waited 0 ms\n"
+            )
+            with patch("sys.stdout", new_callable=StringIO) as output:
+                self.assertEqual(TOOL["check_latest"](profile, required=True), 0)
+            self.assertIn("[notice ae2-wasm-busy, 1 occurrence(s)]", output.getvalue())
+            self.assertIn("check item counts or job status", output.getvalue())
+            with log.open("a") as stream:
+                stream.write(
+                    "wasm mod libjei_horizon.so stopped its group: Hook, depth 1, active epoch budget 100: "
+                    "epoch deadline: the call ran past its budget of 100 ms of thread CPU time\n"
+                )
+            with patch("sys.stdout", new_callable=StringIO) as output:
+                self.assertEqual(TOOL["check_latest"](profile, required=True), 1)
+            self.assertIn("[check trap/jei-epoch-budget, 1 occurrence(s)]", output.getvalue())
+            self.assertIn("[notice ae2-wasm-busy, 1 occurrence(s)]", output.getvalue())
+            self.assertIn("1 unacknowledged, 0 acknowledged, 1 informational", output.getvalue())
 
     def test_target_sets(self):
         guest, host = TOOL["expected"](), TOOL["expected"](True)

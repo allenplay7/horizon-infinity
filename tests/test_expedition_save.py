@@ -86,6 +86,29 @@ class ExpeditionSaveTests(unittest.TestCase):
                 self.assertFalse(all(before["items"].get(item, 0) > 0 for item in goal["items"]))
                 self.assertTrue(all(after["items"].get(item, 0) > 0 for item in goal["items"]))
                 self.assertEqual(after["xp"] - before["xp"], goal["xp"])
+                if "repeat" in transition:
+                    self.assertEqual(transition["repeat"], after)
+
+    def test_natural_meteorite_drops_and_compass_target(self):
+        evidence = json.loads(Path(__file__).with_name("outlands-survival.json").read_bytes())
+        trial = evidence["ae2"]["meteorite"]
+        self.assertIsNone(trial["target_before_exploration"])
+        self.assertEqual(trial["tracker_target"], trial["mysterious_cube"])
+        self.assertIsNone(trial["target_after_break"])
+        self.assertEqual(trial["tool"], "minecraft:iron_pickaxe")
+        items = trial["before_cube"]["items"]
+        presses = {"ae2:" + name + "_press": 1 for name in
+                   ("calculation_processor", "engineering_processor", "logic_processor", "silicon")}
+        self.assertFalse(presses.keys() & items.keys())
+        self.assertEqual(trial["after_cube"]["items"], items | presses)
+        self.assertEqual(trial["at_surface_after_cluster"]["items"],
+                         items | presses | {"ae2:certus_quartz_crystal": 4})
+
+        stored = evidence["ae2"]["charged_crystal"]
+        self.assertEqual(stored["matched_chest_slots"], 27)
+        self.assertEqual(stored["ae2_items_in_chest_after_restart"],
+                         items | presses | {"ae2:certus_quartz_crystal": 3,
+                                            "ae2:charged_certus_quartz_crystal": 1})
 
     def test_checklist_shows_partial_progress_and_remaining_items(self):
         for name in ("root", "camp_kit", "workshop"):

@@ -44,7 +44,8 @@ STRUCTURE_ROUTES = {
     "minecraft:stronghold": ("minecraft:strongholds", "@world/end", "minecraft:ender_eye", "@world/nether"),
     "minecraft:end_city": ("minecraft:end_cities", "@world/end_city", "@world/end"),
     "minecraft:ancient_city": ("minecraft:ancient_cities", "@world/ancient_city"),
-    "ae2:meteorite": ("ae2:meteorite", "@world/meteorite", "ae2:meteorite_compass", "minecraft:diamond_pickaxe"),
+    "ae2:meteorite": ("ae2:meteorite", "@world/meteorite", "ae2:meteorite_compass",
+                       ("minecraft:iron_pickaxe", "minecraft:diamond_pickaxe")),
 }
 CORE_GRIDS = {
     "infinity_core:relay": [
@@ -113,7 +114,7 @@ def loot_items(row):
 
 def natural_rules(loot, worldgen):
     def rule(source, output, *inputs):
-        return ROUTES["Recipe"](source, output, tuple((item,) for item in inputs))
+        return ROUTES["Recipe"](source, output, tuple((item,) if isinstance(item, str) else item for item in inputs))
 
     rules = [
         rule("Mine obsidian", "minecraft:obsidian", "minecraft:diamond_pickaxe"),

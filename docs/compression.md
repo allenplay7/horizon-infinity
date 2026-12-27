@@ -41,7 +41,7 @@ Add `--no-compression` to both the [client and server commands](setup.md) to ski
 
 ## Recipe viewer
 
-In an earlier [fresh install test](outlands-smoke.md), original registry JEI stopped on reopen after exceeding its 100 ms limit. The same issue occurred before compression was included. The current default uses the batching fix. It passed the ten-ZIP startup and reopen checks, and a dedicated guest transferred and crafted compressed tuff. The optional native viewer passed both launches and requires explicit trust.
+In an earlier [fresh install test](outlands-smoke.md), original registry JEI stopped on reopen after exceeding its 100 ms limit. The same issue occurred before compression was included. The current default uses the batching fix. It passed the ten-ZIP startup and reopen checks, and a dedicated guest transferred and crafted compressed tuff. A [later Survival session](outlands-viewer.md) hit the hook limit even with batching. The optional native viewer passed both launches and requires explicit trust.
 
 ## What passed
 

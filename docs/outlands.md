@@ -49,15 +49,24 @@ Keep each milestone’s required items together until its advancement appears. S
 
 ### What worked in Survival
 
-A [fresh Windows playthrough on seed 1](../tests/outlands-survival.json) reached **3 of 15 goals** from an empty inventory. Horizon’s control tool handled movement, nearby ore searches and normal Survival actions. The test used no operator commands, spawned items or teleports.
+A [fresh Windows playthrough on seed 1](../tests/outlands-survival.json) reached **4 of 15 goals** from an empty inventory. Horizon’s control tool handled movement, nearby block searches and normal Survival actions. The test used no operator commands, spawned items or teleports.
 
 | Goal | Last step | Total XP before → after |
 | --- | --- | --- |
 | Camp kit | Pick up the table after crafting a stone pickaxe and torches. Placing and picking it up again after restart gave no extra reward. | 2 → 7 |
 | Workshop fittings | Keep a spare furnace and craft two chests. Use one chest and five iron ingots for a hopper. | 12 → 20 |
 | Conductors | Retrieve the copper from a chest after collecting redstone and smelting iron. | 42 → 50 |
+| Field trial | Keep wheat from a hay bale and a harvested carrot, then collect a potato. Replanting and harvesting it again gave no extra XP. | 56 → 64 |
 
-**Make a Meteorite Compass.** Save nine iron ingots, three copper ingots, four sticks and one redstone dust for the Charger, Crank and regular compass. Place the Crank on top of the Charger. Use the compass on the Charger, then turn the Crank with an empty hand. Wait for each turn to finish. Rapid clicks can leave the compass uncharged. Use the Charger with an empty hand to retrieve the result. If it still gives a regular compass, put it back and keep turning. The Meteorite Compass survived a restart. Finding a meteorite and recovering the presses remain open.
+**Make a Meteorite Compass.** Save nine iron ingots, three copper ingots, four sticks and one redstone dust for the Charger, Crank and regular compass. Place the Crank on top of the Charger. Use the compass on the Charger, then turn the Crank with an empty hand. Wait for each turn to finish. Rapid clicks can leave the compass uncharged. Use the Charger with an empty hand to retrieve the result. If it still gives a regular compass, put it back and keep turning. The Meteorite Compass survived a restart.
+
+**Find the presses.** Explore new chunks if the compass has no target. It tracks cubes in generated terrain. For this test we used seed math to choose a direction, then confirmed the compass target in the inventory data. The target matched a natural Mysterious Cube under the seabed at X 173, Y 36, Z −186. We did not check the needle visually.
+
+An **iron pickaxe** worked on Sky Stone and the cube. Without Silk Touch, one cube gave all four presses and cleared the compass target. A mature cluster one block east yielded four Certus Quartz Crystals. The first dive cost 29 XP after recovering the dropped items. On the return trip, birch doors placed on solid blocks provided air pockets. Check that your air refills before mining.
+
+**Charge one crystal at a time.** Back at camp, all four presses and all four crystals survived a restart. The hand-cranked Charger turned one crystal into Charged Certus Quartz. After another restart all 27 chest slots matched, including the four presses, one charged and three ordinary crystals.
+
+**Viewer warning.** [Patched JEI](outlands-viewer.md) stopped on the fifth launch before reporting a crafting list. The player continued with manual crafting. The next two launches both loaded 5,588 recipes. Six of seven sessions logged a dropped connection on exit. All five recorded comparisons of inventory and XP across restarts matched.
 
 To see the next goals, close the world and run the [saved player check](../progression/README.md#check-a-saved-player) with `--checklist`.
 

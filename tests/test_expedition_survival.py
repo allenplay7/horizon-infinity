@@ -38,7 +38,11 @@ class ExpeditionSurvivalTests(unittest.TestCase):
             "ae2:meteorite_compass", "minecraft:diamond_pickaxe", "ae2:certus_quartz_crystal",
             "ae2:printed_silicon", "minecraft:redstone", "ae2:inscriber", "ae2:crank",
         }
+        untooled = materials - {"minecraft:diamond_pickaxe"}
         for worldgen, tables, starting_items, expected in (
+            (structures, loot, untooled | {"minecraft:iron_pickaxe"}, True),
+            (structures, loot, untooled | {"minecraft:stone_pickaxe"}, False),
+            (structures, loot, materials - {"ae2:meteorite_compass"}, False),
             (structures, loot, materials, True),
             (structures, {}, materials, False),
             ({}, loot, materials, False),

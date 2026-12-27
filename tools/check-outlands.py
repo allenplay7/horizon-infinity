@@ -367,7 +367,7 @@ def check_latest(profile, required=False):
         return 2
     print("Checking the last recorded session. It may predate installation changes.")
     scan_log = runpy.run_path(str(ROOT / "tools/check-session.py"))["main"]
-    return scan_log([str(log), "--kind", "trap", "--kind", "mod-load", "--kind", "error"])
+    return scan_log([str(log), "--kind", "trap", "--kind", "mod-load", "--kind", "error", "--kind", "notice"])
 
 
 def main():

@@ -10,10 +10,11 @@ ACTIONS = {
     "trap": "Retest the named hook and record the action that triggers it.",
     "error": "Inspect the surrounding log and compare with the previous session.",
     "data": "Inspect the named resource and verify the intended world overlay.",
+    "notice": "Check whether the affected feature recovers when retried.",
 }
 
 # Match the original diagnostic and resource together. Known findings remain
-# visible and require explicit acknowledgement, except intentional tag replacement.
+# visible. Findings other than notices and intentional tag replacement require acknowledgement.
 KNOWN = {
     "intentional-biome-tags": (
         r"mod (?:betterdeserttemples replaces data/minecraft/tags/worldgen/biome/has_structure/desert_pyramid\.json|betteroceanmonuments replaces data/minecraft/tags/worldgen/biome/required_ocean_monument_surrounding\.json): vanilla's entries are left out",
@@ -69,11 +70,18 @@ KNOWN = {
     ),
     "ae2-epoch-budget": (
         r"wasm mod libae2_horizon\.so stopped its group: .*epoch deadline:",
-        "trap", "Stop moving ME items and close the game. Update Workshop on both sides using docs/workshop-terminal.md.",
+        "trap", "Stop moving ME items and restart the affected session. For Workshop, see docs/workshop-terminal.md.",
+    ),
+    "ae2-wasm-busy": (
+        r"wasm mod libae2_horizon\.so export \d+: its wasm group is busy"
+        r"(?:: held (?:by mod \S+ export \d+ on thread .+ for \d+ ms|outside a guest call); this call waited \d+ ms)?$",
+        "notice", "Horizon refused an AE2 call while its WASM group was occupied. If an ME screen stalls, reopen it and "
+        "check item counts or job status before retrying. Save and restart the session if the screen stays stuck.",
     ),
     "jei-epoch-budget": (
         r"wasm mod libjei_horizon\.so stopped its group: .*epoch deadline:",
-        "trap", "The recipe list stopped. Restart the client. If the problem returns, see docs/outlands-viewer.md.",
+        "trap", "Horizon stopped JEI after a WASM call timed out. Restart the client or use the built-in recipe book. "
+        "For recurring timeouts, see docs/outlands-viewer.md.",
     ),
     "waila-disconnect": (
         r"disconnected: a mod's payload handler failed \(gearbox_waila\)",
@@ -105,7 +113,7 @@ RULES = {
 KNOWN_RULES = [(name, re.compile(rule), kind) for name, (rule, kind, _) in KNOWN.items()]
 
 
-def classify(line):
+def classify(line, *, notices=False):
     prefix = PREFIX.match(line)
     level = (prefix.group(1) or prefix.group(2)) if prefix else None
     message = line[prefix.end():] if prefix else line
@@ -114,6 +122,11 @@ def classify(line):
     detail = message.removeprefix("Horizon: ")
     for name, pattern, kind in KNOWN_RULES:
         if pattern.match(detail):
+            if kind == "notice":
+                if level in {"ERROR", "FATAL"}:
+                    return "error", name, message
+                if not notices:
+                    return None
             return kind, name, message
     for kind, pattern in RULES.items():
         if pattern.search(message):
@@ -126,9 +139,11 @@ def classify(line):
 def scan(path, kinds, contains):
     groups = {}
     opener = gzip.open if path.suffix.lower() == ".gz" else open
+    # Runtime smoke checks use the default scan without informational notices.
+    notices = kinds is not None and "notice" in kinds
     with opener(path, "rt", encoding="utf-8-sig", errors="replace") as log:
         for number, line in enumerate(log, 1):
-            finding = classify(line.rstrip())
+            finding = classify(line.rstrip(), notices=notices)
             if finding is None:
                 continue
             kind, name, message = finding
@@ -142,7 +157,7 @@ def scan(path, kinds, contains):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Scan Horizon logs offline. All unacknowledged findings in the selected filters fail the check."
+        description="Scan Horizon logs offline. Unacknowledged findings other than notices fail the check."
     )
     parser.add_argument("logs", nargs="*", type=Path, help="Plain or gzip-compressed log files")
     parser.add_argument("--kind", action="append", choices=ACTIONS, help="Restrict to this kind (repeatable)")
@@ -157,11 +172,11 @@ def main(argv=None):
     if not args.logs:
         parser.error("supply at least one log file or use --list-known")
     allowed = {*args.allow, "intentional-biome-tags"}
-    failures = acknowledged = 0
+    failures = acknowledged = notice_count = 0
     unreadable = False
     for path in args.logs:
         try:
-            findings = scan(path, args.kind, args.contains.casefold() if args.contains else None)
+            findings = scan(path, args.kind or ACTIONS, args.contains.casefold() if args.contains else None)
         except (OSError, EOFError) as error:
             print(f"{path}  Could not read log: {error}", file=sys.stderr)
             unreadable = True
@@ -169,17 +184,21 @@ def main(argv=None):
         if not findings:
             print(f"{path}  No matching diagnostics")
         for (kind, name, _), (line, count, message) in findings.items():
-            accepted = name in allowed
-            if accepted:
+            label = f"{kind}/{name}" if name else kind
+            if kind == "notice":
+                notice_count += count
+                status, label = "notice", name or kind
+            elif name in allowed:
                 acknowledged += count
+                status = "acknowledged"
             else:
                 failures += count
-            status = "acknowledged" if accepted else "check"
-            label = f"{kind}/{name}" if name else kind
+                status = "check"
             action = KNOWN[name][2] if name else ACTIONS[kind]
             print(f"{path}:{line}  [{status} {label}, {count} occurrence(s)] {message}")
             print(f"  {action}")
-    print(f"{failures} unacknowledged, {acknowledged} acknowledged across {len(args.logs)} input(s).")
+    notices = f", {notice_count} informational" if notice_count else ""
+    print(f"{failures} unacknowledged, {acknowledged} acknowledged{notices} across {len(args.logs)} input(s).")
     return 2 if unreadable else int(failures > 0)
 
 

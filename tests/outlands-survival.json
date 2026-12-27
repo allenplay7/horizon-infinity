@@ -7,7 +7,7 @@
   "client_archives": 70,
   "world_zips": 10,
   "seed": 1,
-  "method": "One new solo Survival world. Horizon control handled walking, looking up nearby blocks and ores, mining, collection, placement and inventory clicks. No operator commands, supplied items, save rewinds or teleports. Item lists here show selected counts only.",
+  "method": "One new solo Survival world. Horizon control handled walking, looking up nearby blocks and ores, mining, collection, placement and inventory clicks. No operator commands, supplied items, save rewinds or teleports. Item lists here show selected counts only. Later travel also used seed 1 generation math to pick a search direction and the compass tracking component to check the target.",
   "start": {
     "xp": 0,
     "items": {}
@@ -65,6 +65,31 @@
           "minecraft:redstone": 8
         }
       }
+    },
+    "infinity_expedition:field_trial": {
+      "before": {
+        "xp": 56,
+        "items": {
+          "minecraft:carrot": 1,
+          "minecraft:wheat": 3
+        }
+      },
+      "after": {
+        "xp": 64,
+        "items": {
+          "minecraft:carrot": 1,
+          "minecraft:potato": 1,
+          "minecraft:wheat": 3
+        }
+      },
+      "repeat": {
+        "xp": 64,
+        "items": {
+          "minecraft:carrot": 1,
+          "minecraft:potato": 1,
+          "minecraft:wheat": 3
+        }
+      }
     }
   },
   "saved_criteria": {
@@ -79,6 +104,9 @@
     ],
     "infinity_expedition:workshop": [
       "collected_kit"
+    ],
+    "infinity_expedition:field_trial": [
+      "collected_kit"
     ]
   },
   "restart_checks": [
@@ -92,6 +120,14 @@
     },
     {
       "xp": 55,
+      "inventory_equal": true
+    },
+    {
+      "xp": 35,
+      "inventory_equal": true
+    },
+    {
+      "xp": 35,
       "inventory_equal": true
     }
   ],
@@ -154,6 +190,77 @@
         "minecraft:iron_ingot": 7,
         "minecraft:redstone": 7
       }
+    },
+    "meteorite": {
+      "dimension": "minecraft:overworld",
+      "target_before_exploration": null,
+      "player_at_tracking_check": [
+        233,
+        62,
+        -82
+      ],
+      "tracker_target": [
+        173,
+        36,
+        -186
+      ],
+      "mysterious_cube": [
+        173,
+        36,
+        -186
+      ],
+      "cluster": [
+        174,
+        36,
+        -186
+      ],
+      "tool": "minecraft:iron_pickaxe",
+      "recovery": "Drowned on the first dive after placing five blocks. Recovered all dropped items and 35 of 64 XP by swimming back. Used birch doors as underwater air pockets.",
+      "before_cube": {
+        "xp": 35,
+        "items": {
+          "ae2:meteorite_compass": 1,
+          "ae2:sky_stone_block": 1
+        }
+      },
+      "after_cube": {
+        "xp": 35,
+        "items": {
+          "ae2:calculation_processor_press": 1,
+          "ae2:engineering_processor_press": 1,
+          "ae2:logic_processor_press": 1,
+          "ae2:meteorite_compass": 1,
+          "ae2:silicon_press": 1,
+          "ae2:sky_stone_block": 1
+        }
+      },
+      "target_after_break": null,
+      "at_surface_after_cluster": {
+        "xp": 35,
+        "items": {
+          "ae2:calculation_processor_press": 1,
+          "ae2:certus_quartz_crystal": 4,
+          "ae2:engineering_processor_press": 1,
+          "ae2:logic_processor_press": 1,
+          "ae2:meteorite_compass": 1,
+          "ae2:silicon_press": 1,
+          "ae2:sky_stone_block": 1
+        }
+      }
+    },
+    "charged_crystal": {
+      "method": "Inserted one of the four recovered crystals into the same Charger after reopening, turned the Crank by hand and retrieved one charged crystal. Stored the AE2 items and reopened again.",
+      "matched_chest_slots": 27,
+      "ae2_items_in_chest_after_restart": {
+        "ae2:calculation_processor_press": 1,
+        "ae2:engineering_processor_press": 1,
+        "ae2:logic_processor_press": 1,
+        "ae2:silicon_press": 1,
+        "ae2:charged_certus_quartz_crystal": 1,
+        "ae2:certus_quartz_crystal": 3,
+        "ae2:meteorite_compass": 1,
+        "ae2:sky_stone_block": 1
+      }
     }
   },
   "sessions": [
@@ -188,7 +295,39 @@
       "slices": 23,
       "longest_ms": 4,
       "dropped_leave": true
+    },
+    {
+      "chunks": 117,
+      "wasm": 31,
+      "jei_recipes": null,
+      "slices": null,
+      "longest_ms": null,
+      "dropped_leave": true,
+      "jei_crafting_reads": 0,
+      "ae2_busy": 14,
+      "failure": "JEI 0.5.0+infinity.3 client_tick_post exceeded the 100 ms hook budget before any crafting read was logged. Continued with manual crafting."
+    },
+    {
+      "chunks": 117,
+      "wasm": 31,
+      "jei_recipes": 5588,
+      "slices": 23,
+      "longest_ms": 4,
+      "dropped_leave": true,
+      "jei_crafting_reads": 2,
+      "ae2_busy": 0
+    },
+    {
+      "chunks": 117,
+      "wasm": 31,
+      "jei_recipes": 5588,
+      "slices": 23,
+      "longest_ms": 4,
+      "dropped_leave": true,
+      "jei_crafting_reads": 2,
+      "ae2_busy": 0
     }
   ],
-  "limits": "Three of fifteen milestones. No meteorite navigation, presses, complete AE2 network, dimension travel or endgame in this trial. Some sessions logged a dropped leave on shutdown. Survival replay with other players remains open."
+  "limits": "Four of fifteen milestones. Seed-assisted navigation, no independent visual compass check. No complete AE2 network, dimension travel or endgame in this trial. Survival replay with other players remains open.",
+  "field_route": "Unpacked two hay bales and made five bread. Harvested carrots, replanted one and collected a potato. Replanted and harvested the potato again, then left it planted."
 }
