@@ -4,6 +4,7 @@ import copy
 import difflib
 import hashlib
 import json
+import re
 import subprocess
 from pathlib import Path, PurePosixPath
 
@@ -72,7 +73,7 @@ def inspect(repo, commit, prefix, namespace):
         path = path_b.decode("utf-8")
         if not path.startswith(prefix) or not path.endswith(".json"): continue
         rel = path[len(prefix):-5]
-        if mode != "100644" or kind != "blob" or not rel or any(c in path for c in "\r\n\t\\") or any(p in (".","..") for p in PurePosixPath(rel).parts):
+        if mode != "100644" or kind != "blob" or not re.fullmatch(r"[a-z0-9_./-]+", rel) or any(p in ("", ".", "..") for p in rel.split("/")):
             issues.append({"path":path,"error":"unexpected Git tree entry"})
             continue
         old = git(repo,"cat-file","blob",blob)
