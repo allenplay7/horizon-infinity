@@ -1,0 +1,18 @@
+--- a/data/refined_storage_horizon/loot_table/blocks/bloque_almacen_1k.json
++++ b/data/refined_storage_horizon/loot_table/blocks/bloque_almacen_1k.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:bloque_almacen_1k"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
