@@ -34,6 +34,8 @@ To undo an existing-profile upgrade, stop everyone again and repeat the repair c
 3. Store 16 oak logs. With no oak planks stored, click the craftable planks, request 64 and select the 4k CPU. The tested plan needed 112 bytes.
 4. Start the order. On the registry build, leave the CPU screen closed while the order runs. Wait for 64 planks in the terminal before taking any out.
 
+**If JEI leaves the grid empty**, check the output and ingredients before trying the transfer again. With the terminal open while a second guest joined, the first attempt left the grid empty. The retry moved four planks, and clearing the grid returned all four. The same transfer worked after a server reload. That reload put the host 10.5 seconds behind. Both clients finished loading all 5,588 JEI recipes again. [Test details](../tests/outlands-filters.json)
+
 ## Recovery test
 
 A [saved 64-plank order](../tests/outlands-cpu.json) stopped with 11 logs and 20 planks in the CPU after AE2 exceeded Horizon’s 100 ms limit. Both copies started from that same interrupted job. The player had two separate planks throughout.
@@ -43,7 +45,7 @@ A [saved 64-plank order](../tests/outlands-cpu.json) stopped with 11 logs and 20
 | AE2 +infinity.4 with the original test’s JEI +infinity.3 | The job finished. The saved drive held all 64 planks and the CPU had no remaining order. |
 | AE2 +infinity.4 with JEI +infinity.5 | The busy menu showed 36, then 52 of 64, then Ready. JEI transferred a crafting table recipe. Taking one table refilled the grid. Returning the grid to storage left 60 planks in the saved drive. |
 
-The second copy logged one refused AE2 call. Neither copy logged a stopped group. This test covers the specific order above. Large networks, full cells and other interruptions still need testing.
+The second copy logged one refused AE2 call. Neither copy logged a stopped group. This test covers the specific order above. See the shared tests below for full cells. Larger networks still need testing.
 
 ## Shared crafting and blocked returns
 
@@ -80,3 +82,16 @@ A new type costs eight bytes in this cell. Each byte of item space holds eight i
 | 192 | 4 | 29 | Empty |
 
 All four stopped saves balanced. The guest kept the original 324 planks. The final cell held 4,128 items across 63 types and the job cleared. When making space, allow for each new type as well as the items themselves.
+
+### When a filter blocks the return
+
+**Check what the cells accept, even if the CPU says 8/8.** A cell may have free space and still reject finished items. Add a cell that accepts the items shown on the CPU or change the filter in a Cell Workbench. Wait for the CPU to clear before you request more.
+
+Two guests tried both cases on the [same network](../tests/outlands-filters.json).
+
+| What stayed in the CPU | What released it after restart |
+| --- | --- |
+| 29 oak logs from a cancelled order for 116 planks | The only cell accepted black concrete. Adding oak logs to its filter let all 29 return. The guest kept the sample log used to set the filter. |
+| Eight finished planks made from two of those logs | The cell accepted logs but excluded planks. Restoring an unfiltered 1k cell released the eight planks without another order. |
+
+The saved network held 27 logs and eight planks. The other 61 stored item types matched their starting counts. One guest had already withdrawn the four original planks. A rejected cobblestone deposit left all 192 blocks with that guest.

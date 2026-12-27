@@ -1,0 +1,138 @@
+{
+  "game": "26.4.1",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "ae2": "0.8.7-preview.12.1+infinity.4",
+  "jei": "0.5.0+infinity.5",
+  "guests": 2,
+  "method": "Two guests reused the Outlands server. One exercised the crafting terminal and CPU. The other swapped the storage cells and supplied one oak log as a filter sample.",
+  "observations": {
+    "crafting_table_transfer": {
+      "checkpoints": [
+        "first_attempt",
+        "retry",
+        "clear",
+        "transfer_after_reload",
+        "clear_after_reload"
+      ],
+      "grid_planks": [0, 4, 0, 4, 0],
+      "table_preview": [0, 1, 0, 1, 0],
+      "player_planks": [324, 324, 324, 324, 324]
+    },
+    "cancelled_order": {
+      "requested_planks": 116,
+      "paused_before_first_log_was_consumed": true,
+      "blocked_save": {
+        "cells_and_filters": {
+          "ae2:item_storage_cell_16k": [
+            "minecraft:black_concrete"
+          ]
+        },
+        "stored_logs": 0,
+        "stored_planks": 0,
+        "cpu_job": {
+          "remaining": 0,
+          "queued_tasks": 0,
+          "active_work": 0,
+          "held_items": {
+            "minecraft:oak_log": 29
+          }
+        }
+      },
+      "cell_after_reload": {
+        "filters": [
+          "minecraft:black_concrete"
+        ],
+        "stored_logs": 0
+      },
+      "rejected_cobblestone_shift_click": {
+        "guest_counts": [192, 192]
+      },
+      "after_adding_oak_log_filter": {
+        "filters": [
+          "minecraft:black_concrete",
+          "minecraft:oak_log"
+        ],
+        "stored_logs": 29
+      }
+    },
+    "completed_order": {
+      "requested_planks": 8,
+      "blocked_output_save": {
+        "cells_and_filters": {
+          "ae2:item_storage_cell_16k": [
+            "minecraft:black_concrete",
+            "minecraft:oak_log"
+          ]
+        },
+        "stored_logs": 27,
+        "stored_planks": 0,
+        "cpu_job": {
+          "remaining": 8,
+          "queued_tasks": 0,
+          "active_work": 0,
+          "held_items": {
+            "minecraft:oak_planks": 8
+          }
+        }
+      },
+      "cell_after_reload": {
+        "filters": [
+          "minecraft:black_concrete",
+          "minecraft:oak_log"
+        ],
+        "stored_logs": 27
+      },
+      "released_save": {
+        "cells_and_filters": {
+          "ae2:item_storage_cell_16k": [
+            "minecraft:black_concrete",
+            "minecraft:oak_log"
+          ],
+          "ae2:item_storage_cell_1k": []
+        },
+        "stored_logs": 27,
+        "stored_planks": 8,
+        "cpu_job": null
+      },
+      "original_order_sequence_preserved": true
+    },
+    "conservation": {
+      "network_before": {
+        "types": 63,
+        "items": 4128,
+        "tracked": {
+          "minecraft:oak_log": 29,
+          "minecraft:oak_planks": 4,
+          "minecraft:cobblestone": 4031
+        },
+        "other_types": 61,
+        "other_items": 4095,
+        "other_storage_keys_sha256": "a0828510132c4e666f0ff88b7867906458802857364d37f63174c111d9c326cf"
+      },
+      "network_after": {
+        "types": 63,
+        "items": 4130,
+        "tracked": {
+          "minecraft:oak_log": 27,
+          "minecraft:oak_planks": 8,
+          "minecraft:cobblestone": 4031
+        },
+        "other_types": 61,
+        "other_items": 4095,
+        "other_storage_keys_sha256": "a0828510132c4e666f0ff88b7867906458802857364d37f63174c111d9c326cf"
+      },
+      "crafting_guest_planks": [324, 328, 328],
+      "crafting_guest_cobblestone": [192, 192],
+      "supplied_filter_sample_oak_logs": [0, 1, 1]
+    },
+    "diagnostics": {
+      "host_reload_warning": {
+        "ms_behind": 10534,
+        "ticks_behind": 210
+      },
+      "mod_group_stops": 0,
+      "wasm_traps": 0,
+      "complete_guest_jei_loads": [4, 4]
+    }
+  }
+}
