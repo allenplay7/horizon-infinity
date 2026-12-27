@@ -1,0 +1,96 @@
+name: Horizon worldgen candidate regression
+on:
+  push:
+    branches: [qa/worldgen-29712-29713]
+permissions:
+  contents: read
+jobs:
+  regressions:
+    name: Issue #${{ matrix.issue }} isolated Linux Rust regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - issue: 29712
+            sha: f6bb4a11f9abfa054a957ed39ebfc5afc98f74ca
+          - issue: 29713
+            sha: f0da9c83c684d2b69c600c44d5532082fd302a70
+    env:
+      CARGO_INCREMENTAL: '0'
+      RUSTUP_TOOLCHAIN: stable
+      HORIZON_NO_SCCACHE: '1'
+      HORIZON_TELEMETRY_URL: 'off'
+      HORIZON_TEST_LOOPBACK: '1'
+      HORIZON_NO_AUDIO: '1'
+      HORIZON_LAUNCHER_NO_SELF_UPDATE: '1'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_TARGET_DIR: ${{ runner.temp }}/horizon-target
+      CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS: '-C linker-features=-lld -C link-arg=-fuse-ld=mold -Zthreads=4'
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: allenplay7/horizon
+          ref: ${{ matrix.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Assert revision and prepare isolated test home
+        env:
+          HEAD_SHA: ${{ matrix.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          test "$(git rev-parse HEAD^1)" = dc8643a492c0580531acdc96b45fb7088b3210be
+          git diff --check HEAD^1 HEAD
+          for var in HORIZON_HOME HORIZON_LAUNCHER_HOME XDG_DATA_HOME XDG_CONFIG_HOME; do
+            printf '%s=%s\n' "$var" "$(mktemp -d "$RUNNER_TEMP/$var.XXXXXXXX")" >> "$GITHUB_ENV"
+          done
+          df -h .
+      - name: Install upstream CI toolchain and headers
+        id: toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          HOSTED=true HORIZON_NO_SCCACHE=1 tools/ci/install_rust.sh libasound2-dev libudev-dev mold
+          rustc +stable -Vv
+          cargo +stable -V
+      - name: Scope gate (no runtime data; exact tests only)
+        shell: bash
+        env:
+          ISSUE: ${{ matrix.issue }}
+        run: |
+          set -euo pipefail
+          run_tests() {
+            local crate="$1" filter="$2"
+            local listing
+            listing="$(cargo +stable test --locked -p "$crate" --lib "$filter" -- --exact --list)"
+            printf '%s\n' "$listing"
+            grep -Eq ': test$' <<< "$listing"
+            cargo +stable test --locked -p "$crate" --lib "$filter" -- --exact --nocapture
+          }
+          if [[ "$ISSUE" == 29712 ]]; then
+            run_tests horizon-client game::functions::tests::structure_tag_suggestions_bind_nested_tags_and_skip_invalid_definitions
+            run_tests horizon-client game::functions::tests::structure_tag_suggestions_follow_pack_order_and_replace_on_reload
+          else
+            run_tests horizon-client game::functions::tests::loot_worldgen_tags_follow_selected_pack_definitions
+            run_tests horizon-client game::functions::tests::loot_worldgen_tags_distinguish_empty_and_unavailable_registries
+            run_tests horizon-world loot::location_check_biome_tests::a_pack_biome_tag_counts
+          fi
+      - name: Format workspace
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        run: python3 tools/ci/format_scan.py
+      - name: Scoped lints
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        shell: bash
+        env:
+          ISSUE: ${{ matrix.issue }}
+        run: |
+          set -euo pipefail
+          if [[ "$ISSUE" == 29712 ]]; then
+            cargo +stable clippy --locked -p horizon-client -p horizon-client-core -p horizon-world --lib -- -D warnings
+          else
+            cargo +stable clippy --locked -p horizon-client -p horizon-client-render -p horizon-world --lib -- -D warnings
+          fi
