@@ -525,6 +525,9 @@ class InstalledOutlandsTests(unittest.TestCase):
         key = "refined_storage_horizon"
         stock = {**TOOL["expected"]()[key], "sha256": hashlib.sha256(b"original fixture").hexdigest()}
         patched = {
+            "id": key,
+            "source": {"file": stock["url"].rsplit("/", 1)[-1], "version": stock["version"],
+                       "sha256": stock["sha256"]},
             "file": "refined_storage_horizon-2.1.9+test.hmod",
             "version": "2.1.9+test",
             "sha256": hashlib.sha256(b"patched fixture").hexdigest(),
@@ -549,14 +552,25 @@ class InstalledOutlandsTests(unittest.TestCase):
             self.assertEqual(original, active)
             stock_file.write_bytes(b"original fixture")
             self.assertFalse(any(key in error for error in TOOL["check"](home)))
+            for server in (False, True):
+                with self.subTest(server=server):
+                    errors = TOOL["check"](home, server=server, require_defaults=True)
+                    self.assertIn(f"Missing {patch_file.name}", errors)
+                    self.assertIn(f"Extra package {stock_file.name}", errors)
             patch_file.write_bytes(b"patched fixture")
             with self.assertRaisesRegex(ValueError, "Two Refined Storage archives"):
                 TOOL["check"](home)
             stock_file.unlink()
-            self.assertFalse(any(key in error for error in TOOL["check"](home)))
-            self.assertEqual(TOOL["storage_pins"](mods, {key: stock})[1], patched)
+            for server in (False, True):
+                with self.subTest(server=server):
+                    self.assertFalse(any(key in error for error in TOOL["check"](
+                        home, server=server, require_defaults=True
+                    )))
+            self.assertEqual(TOOL["storage_pins"](mods, {key: stock})[1],
+                             {field: patched[field] for field in ("file", "version", "sha256")})
             patch_file.write_bytes(b"tampered")
-            self.assertIn(f"Different SHA-256 for {patch_file.name}", TOOL["check"](home))
+            self.assertIn(f"Different SHA-256 for {patch_file.name}",
+                          TOOL["check"](home, require_defaults=True))
             patch_file.unlink()
             unknown = mods / "refined_storage_horizon-unreviewed.hmod"
             unknown.write_bytes(b"unknown fixture")
@@ -583,6 +597,8 @@ class InstalledOutlandsTests(unittest.TestCase):
                 original, active = TOOL["storage_pins"](Path(temporary), {"refined_storage_horizon": stock})
                 self.assertEqual(original, active)
                 self.assertEqual(active["sha256"], stock["sha256"])
+                with self.assertRaisesRegex(ValueError, "Missing the reviewed Outlands Refined Storage patch pin"):
+                    TOOL["storage_pins"](Path(temporary), {TOOL["STORAGE"]: stock}, require_defaults=True)
 
     def test_tracks_exact_client_extras_alongside_native_viewer(self):
         globals_ = TOOL["check"].__globals__

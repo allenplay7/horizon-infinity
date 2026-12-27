@@ -32,7 +32,7 @@ The mining frame fits below this layout. With the Importer attached, the network
 
 ## Which installations work?
 
-Use the same build on the host and every client. The full installer uses Refined Storage `2.1.9+infinity.3`. Run `python tools/check-outlands.py PATH_TO_PROFILE --files-only` to see the installed version. Add `--server` when checking a server folder.
+Use the same build on the host and every client. The full installer uses Refined Storage `2.1.9+infinity.3`. Run `python tools/check-outlands.py PATH_TO_PROFILE --files-only` to see the installed version. Add `--server` when checking a server folder. Use `--defaults` to require the Importer-safe archive on either side.
 
 The original `.hpack`, bare install and six-ZIP option use the original storage port. Earlier full installs may have the original or `2.1.9+infinity.2`. Only the current full build includes both the power connection and the Importer fix. Adding `--stock-storage` to both installation commands also selects the original. It can receive power from another source but cannot draw from the Miner by itself. Keep existing saves on their current setup.
 

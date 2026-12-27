@@ -90,7 +90,7 @@ def add_options(parser, *, client):
     parser.add_argument("--stock-jei", action="store_true",
                         help="Use registry JEI instead of the full Outlands recipe batching fix")
     parser.add_argument("--stock-storage", action="store_true",
-                        help="Use registry Refined Storage instead of the full Outlands Miner energy integration")
+                        help="Use registry Refined Storage, which can lose Importer items when a disk refuses them")
     parser.add_argument("--stock-map", action="store_true",
                         help="Use registry Chunk Map instead of the full Outlands scan fix")
     parser.add_argument("--stock-waila", action="store_true",

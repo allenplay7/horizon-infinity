@@ -78,7 +78,8 @@ class ViewerFilesTests(unittest.TestCase):
 
     def test_roundtrip_preserves_unrelated_bytes_and_hardlinks(self):
         unrelated = self.mods / "other.hmod"
-        unrelated.write_bytes(package(mod_id="other"))
+        original = package(mod_id="other")
+        unrelated.write_bytes(original)
         link = self.home / "stock-cache"
         link.hardlink_to(self.stock)
         check(self.home, False)
@@ -90,7 +91,7 @@ class ViewerFilesTests(unittest.TestCase):
         switch(self.home, False)
         self.assert_stock()
         self.assertTrue(self.stock.samefile(link))
-        self.assertEqual(unrelated.read_bytes(), package(mod_id="other"))
+        self.assertEqual(unrelated.read_bytes(), original)
 
     def test_duplicate_and_native_archive_by_identity(self):
         extra = self.mods / "renamed.HMOD"

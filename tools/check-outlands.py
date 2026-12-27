@@ -36,42 +36,22 @@ def expected(server=False):
     return {key: pin for key, pin in pins.items() if not server or sides[key]["side"] != "client"}
 
 
-def storage_pins(mods, pins):
+def storage_pins(mods, pins, *, require_defaults=False):
     """Return the original pin and the edition to verify for this profile."""
     stock = pins.get(STORAGE)
     if stock is None:
         return None, None
-    original = {
-        "file": stock["url"].rsplit("/", 1)[-1],
-        "version": stock["version"],
-        "sha256": stock["sha256"],
-    }
-    try:
-        reviewed = read("pack/miner-power.json")
-    except FileNotFoundError:
-        return original, original
-    patched = {field: reviewed[field] for field in ("file", "version", "sha256")}
-    if (not re.fullmatch(r"refined_storage_horizon-[A-Za-z0-9+._-]+\.hmod", patched["file"])
-            or patched["file"].casefold() == original["file"].casefold()
-            or not patched["version"] or patched["version"] == original["version"]
-            or not re.fullmatch(r"[a-f0-9]{64}", patched["sha256"])):
-        raise ValueError("Unexpected reviewed Refined Storage pin")
     previous = mods / "refined_storage_horizon-2.1.9+infinity.2.hmod"
-    if previous.name != patched["file"] and previous.is_file():
+    if previous.exists() or previous.is_symlink():
         raise ValueError("Found Refined Storage 2.1.9+infinity.2. Importers can lose items when a drive "
                          "rejects a transfer. Disconnect the Importer and see docs/outlands-power.md. "
                          "Keep this save separate from a fresh full install.")
-    patched_file = mods / patched["file"]
-    if not patched_file.exists() and not patched_file.is_symlink():
-        return original, original
-    stock_file = mods / original["file"]
-    if stock_file.exists() or stock_file.is_symlink():
-        raise ValueError("Two Refined Storage archives found. Keep only the original or reviewed patched edition.")
-    return original, patched
+    return shared_patch_pins(mods, pins, STORAGE, require_defaults)
 
 
 def shared_patch_pins(mods, pins, key, require_defaults=False):
-    label, lock = SHARED_PATCHES[key]
+    label, lock = (("Refined Storage", "pack/miner-power.json")
+                   if key == STORAGE else SHARED_PATCHES[key])
     stock = pins.get(key)
     if stock is None:
         return None, None
@@ -305,7 +285,7 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
     archives = {pin["url"].split("/")[-1]: pin["sha256"] for pin in pins.values()}
     select_tool_wear_pin(mods, pins, archives)
     select_miner_pair(mods, pins, archives, require_defaults)
-    original_storage, active_storage = storage_pins(mods, pins)
+    original_storage, active_storage = storage_pins(mods, pins, require_defaults=require_defaults)
     if active_storage != original_storage:
         del archives[original_storage["file"]]
         archives[active_storage["file"]] = active_storage["sha256"]
@@ -397,7 +377,8 @@ def main():
     parser.add_argument("--world", default="InfinityOutlandsPlus")
     parser.add_argument("--native-jei", action="store_true", help="Expect the reversible native viewer layout")
     parser.add_argument("--small-structures", action="store_true", help="Require Small Structures in the world ZIPs")
-    parser.add_argument("--defaults", action="store_true", help="Require the Chunk Map and GearBox WAILA patches, ten world ZIPs, Expedition with the Core pair, Compact Blocks and all three extras on clients")
+    parser.add_argument("--defaults", action="store_true", help="Require the Refined Storage, Chunk Map and GearBox WAILA patches, ten world ZIPs, "
+                             "Expedition with the Core pair, Compact Blocks and all three extras on clients")
     parser.add_argument("--hud", action="store_true",
                         help="Compare client HUD choices with fresh defaults, including intentional customizations")
     logs = parser.add_mutually_exclusive_group()
@@ -408,7 +389,9 @@ def main():
         errors = check(args.profile, args.server, args.world, args.native_jei, args.small_structures,
                        require_defaults=args.defaults, hud=args.hud)
         pins = expected(args.server)
-        original_storage, active_storage = storage_pins(args.profile / "horizon-mods", pins)
+        original_storage, active_storage = storage_pins(
+            args.profile / "horizon-mods", pins, require_defaults=args.defaults
+        )
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(2, str(exc) + "\n")
     if errors:
