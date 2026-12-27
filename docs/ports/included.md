@@ -1,10 +1,20 @@
 # What’s installed
 
-[Data packages](../content.md) · [Install on Windows](../setup.md) · [All ATM10 matches](available.md) · [Missing ports](missing.md)
+[Data packages](../content.md) · [All ATM10 matches](available.md) · [Missing ports](missing.md)
 
-## Experimental 4 · Outlands
+## Tested install profiles
 
-The public download pins 62 registry packages for Minecraft 26.4.1. A dedicated server uses the shared and server rows. AutoPickup is optional for guests.
+| Profile | Client archives | Server archives | Setup | Test record |
+| --- | --- | --- | --- | --- |
+| [Outlands RC2](<../../registry/README.md#install-rc2-on-windows>) | 54 | 40 | Listed in the Horizon registry, fresh world | [Recorded checks](<../../tests/registry-listed.json>) |
+| [Full Outlands](<../../docs/setup.md#install-on-windows>) | 70 | 55 | 10 world ZIPs | [Recorded checks](<../../tests/outlands-core.json>) |
+| [Workshop with Outlands](<../../docs/workshop-full.md>) | 119 | 104 | 13 world ZIPs, trusted native build | [Recorded checks](<../../tests/workshop-full.json>) |
+
+Keep saves on their original profiles. [RC2 package list](../../registry/README.md#included-mods) · [Workshop package list](../workshop-coverage.md)
+
+## Experimental 4 · Outlands archive
+
+This experimental archive pins 62 registry packages for Minecraft 26.4.1. A dedicated server uses the shared and server rows. AutoPickup is optional for guests.
 
 | Package | Version | Where it runs |
 | --- | --- | --- |
@@ -75,7 +85,7 @@ The public download pins 62 registry packages for Minecraft 26.4.1. A dedicated 
 
 The default installer sets up ten world ZIPs, a local registration companion, Compact Blocks and 15 Infinity Expedition goals on both sides. Clients also get three extras. [Default setup](../setup.md) · [World packs](../outlands-checks.md#default-world-packs) · [Compact Blocks](../compression.md) · [Expedition goals](../outlands.md#expedition-quests) · [Client extras](../client-extras.md)
 
-It also applies fixes for JEI recipe loading, Refined Storage and Miner power, WAILA multiplayer replies, Chunk Map loading, and Miner inventories. [JEI](../outlands-viewer.md) · [Refined Storage](../outlands-power.md) · [WAILA](../outlands-multiplayer.md#block-details-after-a-disconnect) · [Chunk Map](../map-recovery.md) · [Miner inventories](../outlands-drops.md)
+It also applies fixes for JEI recipe loading, Refined Storage and Miner power, WAILA multiplayer replies, Chunk Map loading, Miner inventories and client durability icons. [JEI](../outlands-viewer.md) · [Refined Storage](../outlands-power.md) · [WAILA](../outlands-multiplayer.md#block-details-after-a-disconnect) · [Chunk Map](../map-recovery.md) · [Miner inventories](../outlands-drops.md) · [Durability Viewer](../outlands-hud.md)
 
 | Client extra | Version |
 | --- | --- |
@@ -111,8 +121,8 @@ It also applies fixes for JEI recipe loading, Refined Storage and Miner power, W
 
 [Gameplay results](../trial-results.md#field-trial) · [Checksums](../../pack/field-trial.json)
 
-- [right\_click\_crops](<https://github.com/AyanoKaito/horizon-right-click-crops>) 2.0.1 (targets 26.3) · also in this registry edition
-- [mostructures](<https://github.com/AdLf0208/mostructures>) 0.1.1 (targets 26.3) · also in this registry edition
+- [right\_click\_crops](<https://github.com/AyanoKaito/horizon-right-click-crops>) 2.0.1 (targets 26.3) · also in this archive
+- [mostructures](<https://github.com/AdLf0208/mostructures>) 0.1.1 (targets 26.3) · also in this archive
 - [trinketlantern](<https://github.com/lavoide/horizon-ports/tree/main/trinketlantern>) 1.0.1-horizon.3 (targets 26.4.1)
 
 ## Optional Harvest trial
@@ -159,7 +169,7 @@ Automation extends Harvest. Workshop adds seven more native ports. Choose only o
 | Workshop | [Tom's Simple Storage](<https://github.com/lavoide/horizon-ports/tree/main/toms_storage>) | 0.4.1 |
 | Native viewer | [Hippeds JEI with Foundry Item Guide](<https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17>) | 0.10.12+foundry.17 |
 
-The combined trial includes Harvest Quartermaster. Workshop also adds Infinity Workshop for refined glowstone crafting. [Workshop with Outlands](../combined.md#workshop-with-outlands) includes eight more WASM packages and the [Frontier Beacon Core](../../progression/endgame/README.md). The full Workshop installer includes Compact Blocks, Vast Star, the ATM10 ore bands and 13 world ZIPs. It stages 119 client and 104 server packages. [Full Workshop setup](../workshop-full.md) · [Late-game recipes](../late-crafts.md)
+The combined trial includes Harvest Quartermaster. Workshop also adds Infinity Workshop for refined glowstone crafting. The full Workshop installer adds Compact Blocks, Vast Star and the ATM10 ore bands. [Full Workshop setup](../workshop-full.md) · [Late-game recipes](../late-crafts.md)
 
 ## Original content
 

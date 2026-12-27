@@ -1,7 +1,10 @@
 import argparse
 import json,html
 from pathlib import Path
-from public_release import world_candidates, harvest_packages, select, verified_windows
+from public_release import (
+    LATER_PROFILE_EVIDENCE, harvest_packages, select, tested_profiles, verified_windows,
+    world_candidates,
+)
 
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description='Render the Horizon Infinity compatibility dashboard')
@@ -21,8 +24,9 @@ native=read('pack/native.lock.json')
 native.update({k:v for k,v in read('pack/next-trials.json')['candidates'].items() if v['kind']=='native'})
 tested=verified_windows(release)
 total=len(rows)
-metrics={'Identified':sum(bool(r['ports'] or r.get('local_adapter')) for r in rows),'ATM10 matches in this edition':sum(bool(set(r['ports'])&pins.keys()) for r in rows),'Gameplay evidence across profiles':sum(r['status'] in ('Partial','Verified') for r in rows),'Parity verified':sum(r['status']=='Verified' for r in rows),'Missing':sum(r['status']=='Missing' for r in rows)}
+metrics={'Identified':sum(bool(r['ports'] or r.get('local_adapter')) for r in rows),'ATM10 matches in this archive':sum(bool(set(r['ports'])&pins.keys()) for r in rows),'Tracker records with gameplay evidence':sum(r['status'] in ('Partial','Verified') for r in rows),'Parity verified':sum(r['status']=='Verified' for r in rows),'Missing':sum(r['status']=='Missing' for r in rows)}
 e=lambda s:html.escape(str(s),quote=True)
+repository = "https://github.com/allenplay7/horizon-infinity/blob/main/"
 page="""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
 <title>Horizon Infinity · Compatibility</title>
 <style>
@@ -30,32 +34,41 @@ page="""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport con
 </style><header>INFINITY / FIELD GUIDE <a href="https://github.com/allenplay7/horizon-infinity">GITHUB ↗</a></header>
 <h1>Horizon Infinity</h1>"""
 if not release["preview"]:
-    page += ('<p><strong>Outlands RC2 is in the Horizon registry.</strong> '
-             '<a href="https://github.com/allenplay7/horizon-infinity/tree/main/registry#install-rc2-on-windows">'
-             'Install the 54-mod edition</a> · '
-             '<a href="https://github.com/allenplay7/horizon-infinity/tree/main/registry#what-passed">'
-             'Survival and multiplayer checks</a></p>'
-             '<h2>Full installer and port tracker</h2>')
+    page += '<h2>Install a tested profile</h2><ul>'
+    for name, client, server, setup, guide, receipt in tested_profiles():
+        page += (f'<li><a href="{e(repository + guide)}">{e(name)}</a> · '
+                 f'{client} client / {server} server archives · {e(setup)} · '
+                 f'<a href="{e(repository + receipt)}">Test record</a></li>')
+    page += '</ul><h2>ATM10 port tracker</h2>'
 page+=f'<p><a href="quests.html">Expedition log</a> · Unofficial · <a href="{e(original["source"])}">ATM10 {e(original["version"])}</a> · {total} projects · {len(ports)-len(world_candidates())} registry mods · {len(world_candidates())} world packs · Minecraft {e(release["game"])}</p><nav><a href="https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip">Download Outlands</a> · <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/setup.md">Install</a> · <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/outlands-multiplayer.md">Two-player results</a> · <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/ports/included.md">Included</a> · <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/ports/available.md">Available ports</a> · <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/ports/missing.md">Missing ports</a> · <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/limitations.md">Limitations</a> · <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/content.md">Data packs</a></nav><section>'
 for title,n in metrics.items():page+=f'<article><small>{title}</small><b>{n}</b>{100*n/total:.1f}%</article>'
-profile_label = 'Preview' if release['preview'] else 'Public release'
+profile_label = 'Preview archive' if release['preview'] else 'Experimental archive'
 page+=f'</section><strong>{profile_label} · {e(release["name"])} · {len(pins)} mods</strong><p>'
 page+=('Windows smoke-test evidence matches this archive.' if tested else 'Windows smoke-test evidence for this archive is pending.')
 if release['version']=='0.1.0-experimental.4':page+=' JEI timed out on one launch. Recipe lookup worked in a second fresh world and on a server.'
-page+=' Full gameplay compatibility is unmeasured. A candidate may cover only part of a Java mod. Highlighted ports are bundled.</p>'
-page+='<details><summary>Pack contents and release blockers</summary><ul>'
+page += ' Highlighted ports are pinned in this archive. A candidate may cover only part of a Java mod.'
+if not release["preview"]:
+    page += ' The install profiles above use their own pins.'
+page += '</p>'
+page+='<details><summary>Experimental archive contents</summary><ul>'
 for i,v in pins.items():page+=f'<li>{e(ports[i]["name"])} · {e(v["version"])} · {e(sides[i]["side"])}</li>'
 page+='</ul></details><details><summary>Optional Harvest trial packages</summary><p>These experimental packages are listed separately from this edition. <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/harvest.md">Harvest setup and trial status</a></p><ul>'
 for i,v in sorted(harvest_packages().items()):
     name=ports.get(i,{}).get('name') or i
     page+=f'<li><a href="{e(v["source"])}">{e(name)}</a> · {e(v["version"])} · {e(v["kind"])} · {e(v["side"])}</li>'
-page+='</ul></details><details><summary>Other trial results and blockers</summary><a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/combined.md">Workshop with Outlands</a> runs 113 guest packages and 102 server packages. The Frontier Beacon Core and its three advancements survived restart. The <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/late-crafts.md">optional 115-package trial</a> also verified Vast Star crafting and Compact Blocks conversions. Cables failed three crafting checks. The separate native build adds Mekanism, Foundry and Lootr. Personal loot works. Nine Lootr achievements failed validation. Two local clients rejoined a Windows dedicated server. AE2 power and hopper smelting passed with console fixtures. Survival automation remains open.</details><nav><input id=q placeholder="Find a mod or port" aria-label="Find a mod or port"><select id=s aria-label="Filter"><option value="">All statuses</option><option>Included</option>'
+page+='</ul></details><nav><input id=q placeholder="Find a mod or port" aria-label="Find a mod or port"><select id=s aria-label="Filter"><option value="">All statuses</option><option>Included in archive</option>'
 for status in sorted({r['status'] for r in rows}):page+='<option>'+e(status)+'</option>'
 page+=f'</select><span id=count>{total} results</span></nav><div><table><thead><tr><th>Original project</th><th>Assessment</th><th>Horizon candidates</th></tr></thead><tbody>'
 urls={r['projectID']:r['url'] for r in original['files']}
 for r in rows:
     included=bool(set(r['ports'])&pins.keys())
-    page+=f'<tr data-status="{e(r["status"])}" data-included="{int(included)}"><td><a href="{e(urls[r["projectID"]])}">{e(r["name"])}</a><small>#{r["projectID"]}</small></td><td>{e(r["status"])}<small>{e(r["note"])}</small></td><td>'
+    later = LATER_PROFILE_EVIDENCE.get(r["slug"])
+    note = f'Earlier build check. {r["note"]}' if later and r["note"] else r["note"]
+    page+=f'<tr data-status="{e(r["status"])}" data-included="{int(included)}"><td><a href="{e(urls[r["projectID"]])}">{e(r["name"])}</a><small>#{r["projectID"]}</small></td><td>{e(r["status"])}<small>{e(note)}</small>'
+    if later:
+        result, guide = later
+        page += f'<small>{e(result)} <a href="{e(repository + guide)}">Later test</a></small>'
+    page += '</td><td>'
     for i in r['ports']:
         v=pins[i] if i in pins else ports[i]['versions'][0]
         tag='strong' if i in pins else 'span'
@@ -72,7 +85,7 @@ for r in rows:
 page+="""</tbody></table></div><script>
 const q=document.querySelector('#q'),s=document.querySelector('#s');
 function filter(){let n=0;for(let row of document.querySelectorAll('tbody tr')){
-row.hidden=!(row.textContent.toLowerCase().includes(q.value.toLowerCase())&&(!s.value||(s.value==='Included'?row.dataset.included==='1':row.dataset.status===s.value)));if(!row.hidden)n++}
+row.hidden=!(row.textContent.toLowerCase().includes(q.value.toLowerCase())&&(!s.value||(s.value==='Included in archive'?row.dataset.included==='1':row.dataset.status===s.value)));if(!row.hidden)n++}
 document.querySelector('#count').textContent=n+' results'}q.oninput=s.onchange=filter;
 </script></html>"""
 args.output.parent.mkdir(parents=True, exist_ok=True)

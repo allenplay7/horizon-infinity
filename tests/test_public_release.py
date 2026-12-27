@@ -48,13 +48,43 @@ class PublicReleaseTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             table = (folder / "included.md").read_text(encoding="utf8")
             html = dashboard.read_text(encoding="utf8")
-            self.assertIn(f"The public download pins {len(release['pins'])} registry packages", table)
-            self.assertIn(f"Public release · {release['name']} · {len(release['pins'])} mods", html)
+            self.assertIn(f"This experimental archive pins {len(release['pins'])} registry packages", table)
+            self.assertIn(f"Experimental archive · {release['name']} · {len(release['pins'])} mods", html)
             for mod_id, pin in harvest.items():
                 with self.subTest(package=mod_id):
                     self.assertIn(f"<{pin['source']}>", table.split("## Optional Harvest trial")[1])
                     self.assertIn(f'href="{pin["source"]}"', html.split("Optional Harvest trial packages")[1])
         self.assertEqual((ROOT / "README.md").read_bytes(), readme)
+
+    def test_current_install_profiles_and_older_evidence_are_scoped_in_both_views(self):
+        profiles = (
+            ("Outlands RC2", "tests/registry-listed.json", 54, 40),
+            ("Full Outlands", "tests/outlands-core.json", 70, 55),
+            ("Workshop with Outlands", "tests/workshop-full.json", 119, 104),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            dashboard = folder / "index.html"
+            for tool, option, path in (("generate-lists.py", "--output-dir", folder),
+                                       ("generate-dashboard.py", "--output", dashboard)):
+                result = generate(tool, option, str(path))
+                self.assertEqual(result.returncode, 0, result.stderr)
+            table = (folder / "included.md").read_text(encoding="utf8")
+            available = (folder / "available.md").read_text(encoding="utf8")
+            html = dashboard.read_text(encoding="utf8")
+        for name, receipt, client, server in profiles:
+            with self.subTest(profile=name):
+                self.assertRegex(table, rf"\[{name}\]\(.*?\) \| {client} \| {server} \|")
+                self.assertRegex(html, rf"{name}</a> · {client} client / {server} server archives")
+                self.assertIn(receipt, table)
+                self.assertIn(receipt, html)
+        for text in (available, html):
+            self.assertIn("Earlier build check.", text)
+            self.assertIn("Workshop checked recipe transfer to an AE2 crafting terminal.", text)
+            self.assertIn("Patched Workshop checked personal milestones", text)
+            self.assertIn("Full Outlands checked disk storage, full-disk Importer handling and restart", text)
+        self.assertNotIn("113 guest packages", html)
+        self.assertNotIn("Nine Lootr achievements failed validation", html)
 
     def test_inactive_edition_can_only_write_to_separate_outputs(self):
         metadata = load("pack/public-release.json")

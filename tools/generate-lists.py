@@ -8,7 +8,9 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from public_release import world_candidates, harvest_packages, select
+from public_release import (
+    LATER_PROFILE_EVIDENCE, harvest_packages, select, tested_profiles, world_candidates,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 DESTINATION = ROOT / "docs" / "ports"
@@ -72,7 +74,7 @@ def candidate_link(mod_id, registry, base, native, *, alternative=False):
     annotations = []
     if mod_id in base:
         version = base[mod_id]
-        annotations.append("registry edition pin")
+        annotations.append("experimental archive pin")
     elif mod_id in native:
         version = native[mod_id]
         annotations.append("native trial" if version.get("kind")=="native" else "native preview")
@@ -142,7 +144,11 @@ def make_lists(groups, original, registry, release, native):
             candidates = candidate_cell(row, registry, base, native)
             result = f"| {mod_link(row)} | {candidates} |"
             if notes:
-                result += f" {text(row['note'])} |"
+                evidence = text(row["note"])
+                if row["slug"] in LATER_PROFILE_EVIDENCE:
+                    later, guide = LATER_PROFILE_EVIDENCE[row["slug"]]
+                    evidence = f"Earlier build check. {evidence}<br>{text(later)} {link('Later test', '../../' + guide)}"
+                result += f" {evidence} |"
             yield result
 
     available = [
@@ -155,8 +161,10 @@ def make_lists(groups, original, registry, release, native):
         f"- **{counts['candidate']} candidate matches**. These need gameplay tests.",
         f"- **{counts['alternative']} alternative-only matches**. These projects still lack a tracked direct port.",
         "",
-        f"Candidate links show the declared game target. Registry edition pins are in {release['name']}. "
-        "Native previews require the separate opt-in profile and a matching Horizon build. Other listings are unverified in this pack.",
+        f"Candidate links show the declared game target. Archive pins refer to {release['name']}. "
+        "The evidence column identifies the profile used in each test."
+        + ("" if release["preview"] else
+           " [Current install profiles](included.md#tested-install-profiles) use their own pins."),
         "",
         "## Partially tested",
         "",
@@ -213,13 +221,22 @@ def make_lists(groups, original, registry, release, native):
 
 def pack_contents(registry, release, native):
     base, sides = release["pins"], release["sides"]
-    visibility = "The opt-in preview" if release["preview"] else "The public download"
     lines = ["# What’s installed", "",
-             "[Data packages](../content.md) · [Install on Windows](../setup.md) · [All ATM10 matches](available.md) · [Missing ports](missing.md)", "",
-             f"## {release['name']}", "",
-             f"{visibility} pins {len(base)} registry packages for Minecraft {release['game']}. "
-             "A dedicated server uses the shared and server rows. AutoPickup is optional for guests.", "",
-             "| Package | Version | Where it runs |", "| --- | --- | --- |"]
+             "[Data packages](../content.md) · [All ATM10 matches](available.md) · [Missing ports](missing.md)", ""]
+    if not release["preview"]:
+        lines.extend(["## Tested install profiles", "",
+                      "| Profile | Client archives | Server archives | Setup | Test record |",
+                      "| --- | --- | --- | --- | --- |"])
+        for name, client, server, setup, guide, receipt in tested_profiles():
+            lines.append(f"| {link(name, '../../' + guide)} | {client} | {server} | {setup} | "
+                         f"{link('Recorded checks', '../../' + receipt)} |")
+        lines.extend(["", "Keep saves on their original profiles. "
+                      "[RC2 package list](../../registry/README.md#included-mods) · "
+                      "[Workshop package list](../workshop-coverage.md)", ""])
+    lines.extend([f"## {release['name']} archive", "",
+                  f"This experimental archive pins {len(base)} registry packages for Minecraft {release['game']}. "
+                  "A dedicated server uses the shared and server rows. AutoPickup is optional for guests.", "",
+                  "| Package | Version | Where it runs |", "| --- | --- | --- |"])
     for key, pin in sorted(base.items(), key=lambda pair: registry[pair[0]]["name"].lower()):
         name = registry[key]["name"]
         side = {"both":"Shared", "client":"Client", "server":"Server"}[sides[key]["side"]]
@@ -227,7 +244,7 @@ def pack_contents(registry, release, native):
     if "Outlands" in release["name"]:
         lines.extend(["", "## Included by the Outlands installer", "",
                       "The default installer sets up ten world ZIPs, a local registration companion, Compact Blocks and 15 Infinity Expedition goals on both sides. Clients also get three extras. [Default setup](../setup.md) · [World packs](../outlands-checks.md#default-world-packs) · [Compact Blocks](../compression.md) · [Expedition goals](../outlands.md#expedition-quests) · [Client extras](../client-extras.md)", "",
-                      "It also applies fixes for JEI recipe loading, Refined Storage and Miner power, WAILA multiplayer replies, Chunk Map loading, and Miner inventories. [JEI](../outlands-viewer.md) · [Refined Storage](../outlands-power.md) · [WAILA](../outlands-multiplayer.md#block-details-after-a-disconnect) · [Chunk Map](../map-recovery.md) · [Miner inventories](../outlands-drops.md)", "",
+                      "It also applies fixes for JEI recipe loading, Refined Storage and Miner power, WAILA multiplayer replies, Chunk Map loading, Miner inventories and client durability icons. [JEI](../outlands-viewer.md) · [Refined Storage](../outlands-power.md) · [WAILA](../outlands-multiplayer.md#block-details-after-a-disconnect) · [Chunk Map](../map-recovery.md) · [Miner inventories](../outlands-drops.md) · [Durability Viewer](../outlands-hud.md)", "",
                       "| Client extra | Version |", "| --- | --- |"])
         extras = json.loads((ROOT / "pack/client-extras.json").read_bytes())["packages"]
         for key, pin in extras.items():
@@ -243,7 +260,7 @@ def pack_contents(registry, release, native):
                 lines.append(f"| {link(key, pin['release'])} | {pin['version']} |")
     lines.extend(["", "## Optional field trial", "", "[Gameplay results](../trial-results.md#field-trial) · [Checksums](../../pack/field-trial.json)", ""])
     for key,pin in load("pack/field-trial.json").items():
-        usage = " · also in this registry edition" if key in base else ""
+        usage = " · also in this archive" if key in base else ""
         lines.append(f"- {link(key,pin['source'])} {pin['version']} (targets {pin['game']}){usage}")
     lines.extend([
         "", "## Optional Harvest trial", "",
@@ -268,9 +285,8 @@ def pack_contents(registry, release, native):
                 name = "Hippeds JEI with Foundry Item Guide"
             lines.append(f"| {label} | {link(name, pin.get('release') or pin['source'])} | {pin['version']} |")
     lines.extend(["", "The combined trial includes Harvest Quartermaster. Workshop also adds Infinity Workshop "
-                  "for refined glowstone crafting. [Workshop with Outlands](../combined.md#workshop-with-outlands) "
-                  "includes eight more WASM packages and the [Frontier Beacon Core](../../progression/endgame/README.md). "
-                  "The full Workshop installer includes Compact Blocks, Vast Star, the ATM10 ore bands and 13 world ZIPs. It stages 119 client and 104 server packages. [Full Workshop setup](../workshop-full.md) · [Late-game recipes](../late-crafts.md)", "", "## Original content", "",
+                  "for refined glowstone crafting. The full Workshop installer adds Compact Blocks, Vast Star and "
+                  "the ATM10 ore bands. [Full Workshop setup](../workshop-full.md) · [Late-game recipes](../late-crafts.md)", "", "## Original content", "",
                   "The optional native preview also loads six data packages. [Quest guide](../../progression/README.md) · [Exact hashes](../../pack/content.lock.json)", ""])
     lines.extend(f"- {pin['file']}" for pin in load("pack/content.lock.json").values())
     return chr(10).join(lines) + chr(10)

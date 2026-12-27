@@ -71,3 +71,42 @@ def world_candidates():
         "versions": [dict(pin, api="data format 129", release=pin["source"],
                           game="26.4.1" if pin["target"] == "exact" else "format only")]
     } for slug, pin in load("pack/world-packs.json").items()}
+
+
+def tested_profiles():
+    registry = load("tests/registry-listed.json")
+    workshop = load("tests/workshop-full.json")
+    outlands = load("tests/outlands-core.json")["archives"]
+    return (
+        ("Outlands RC2", registry["client_packages"], registry["server_packages"],
+         "Listed in the Horizon registry, fresh world", "registry/README.md#install-rc2-on-windows",
+         "tests/registry-listed.json"),
+        ("Full Outlands", outlands["client"], outlands["server"],
+         f"{outlands['world_zips']} world ZIPs", "docs/setup.md#install-on-windows",
+         "tests/outlands-core.json"),
+        ("Workshop with Outlands", workshop["client_packages"], workshop["server_packages"],
+         f"{workshop['world_zips_each']} world ZIPs, trusted native build",
+         "docs/workshop-full.md", "tests/workshop-full.json"),
+    )
+
+
+# The tracker records evidence for its exact older pins. Link later profile-specific tests
+# without applying their results to the registry candidates or the experimental archive.
+LATER_PROFILE_EVIDENCE = {
+    "applied-energistics-2": (
+        "Workshop checked two-pattern autocrafting and resuming a shared CPU job after restart.",
+        "docs/workshop-terminal.md",
+    ),
+    "jei": (
+        "Workshop checked recipe transfer to an AE2 crafting terminal.",
+        "docs/workshop-terminal.md",
+    ),
+    "lootr": (
+        "Patched Workshop checked personal milestones with two guests, including after restart.",
+        "docs/workshop-full.md#personal-loot",
+    ),
+    "refined-storage": (
+        "Full Outlands checked disk storage, full-disk Importer handling and restart with the pack patch.",
+        "docs/outlands-power.md#importer-checks",
+    ),
+}

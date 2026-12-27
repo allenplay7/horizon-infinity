@@ -7,44 +7,44 @@ Inventory from the [ATM10 8.8 manifest](<https://www.curseforge.com/minecraft/mo
 - **163 candidate matches**. These need gameplay tests.
 - **17 alternative-only matches**. These projects still lack a tracked direct port.
 
-Candidate links show the declared game target. Registry edition pins are in Experimental 4 · Outlands. Native previews require the separate opt-in profile and a matching Horizon build. Other listings are unverified in this pack.
+Candidate links show the declared game target. Archive pins refer to Experimental 4 · Outlands. The evidence column identifies the profile used in each test. [Current install profiles](included.md#tested-install-profiles) use their own pins.
 
 ## Partially tested
 
 | ATM10 project | Horizon candidates | Evidence |
 | --- | --- | --- |
-| [Applied Energistics 2](<https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2>) | [ae2\_horizon 0.8.7-preview.12.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/ae2_horizon-0.8.7-preview.12.1>) (26.4.1, registry edition pin) | AE2 Horizon. A powered network imported two Foundry ingots, retained both through restart and exported both into a barrel. Autocrafting pending. |
+| [Applied Energistics 2](<https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2>) | [ae2\_horizon 0.8.7-preview.12.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/ae2_horizon-0.8.7-preview.12.1>) (26.4.1, experimental archive pin) | Earlier build check. AE2 Horizon. A powered network imported two Foundry ingots, retained both through restart and exported both into a barrel. Autocrafting pending.<br>Workshop checked two-pattern autocrafting and resuming a shared CPU job after restart. [Later test](<../../docs/workshop-terminal.md>) |
 | [Illager Warship](<https://www.curseforge.com/minecraft/mc-mods/illager-warship>) | [Illager Warship local data adapter](<../../docs/warship.md>) (1.0.1, 26.4.1, local only) | Natural ship generation, crew and saved container samples passed. Combat, loot balance and full parity remain unverified. Create the datapack locally from the pinned Java archive. |
 | [Iron Furnaces](<https://www.curseforge.com/minecraft/mc-mods/iron-furnaces>) | [ironfurnaces\_foundry 0.3.5-dev.17](<https://github.com/allenplay7/iron-furnaces-horizon/releases/tag/foundry-v0.3.5-dev.17>) (26.4.1, native preview)<br>[ironfurnaces 0.2.30](<https://github.com/horizon-rust/horizon-mods/releases/tag/ironfurnaces-0.2.30>) (26.3) | Foundry native preview. Automatic input, copper smelting, output and silver furnace crafting passed. |
-| [Just Enough Items (JEI)](<https://www.curseforge.com/minecraft/mc-mods/jei>) | [jei\_horizon 0.5.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/jei_horizon-0.5.0>) (26.4.1, registry edition pin)<br>[jei\_hzn 0.10.12](<https://github.com/horizon-rust/horizon-mods/releases/tag/jei_hzn-0.10.12>) (26.3) | JEI Horizon. Searched and opened recipes for the Silver Furnace, Enrichment Chamber, ME Controller and Infinity Core. Transfer pending. |
-| [Lootr (Forge & NeoForge)](<https://www.curseforge.com/minecraft/mc-mods/lootr>) | [lootr 0.4.7+hz.0342a42](<https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.7%2Bhz.0342a42>) (26.4.1, native preview) | Native preview. Independent player inventories and two saved claims after restart. Nine upstream advancements failed. |
-| [Mekanism](<https://www.curseforge.com/minecraft/mc-mods/mekanism>) | [mekanism 0.4.0+hz.0342a42](<https://github.com/allenplay7/horizon-infinity/releases/tag/native-input-0342a42>) (26.4.1, native preview)<br>[mekanism\_horizon 0.6.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mekanism_horizon-0.6.0>) (26.4.1) | Native preview. Heat generation, enrichment, cable power, smelting and five natural ore types passed with the materials add-on. |
-| [Mo' Structures (NeoForge/Fabric)](<https://www.curseforge.com/minecraft/mc-mods/mo-structures>) | [mostructures 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/mostructures-0.1.1>) (26.3, registry edition pin) | Optional trial of the 26.3 data package on 26.4.1. Located a new balloon and surveyed its wool and furnace. Other structures and loot untested. |
+| [Just Enough Items (JEI)](<https://www.curseforge.com/minecraft/mc-mods/jei>) | [jei\_horizon 0.5.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/jei_horizon-0.5.0>) (26.4.1, experimental archive pin)<br>[jei\_hzn 0.10.12](<https://github.com/horizon-rust/horizon-mods/releases/tag/jei_hzn-0.10.12>) (26.3) | Earlier build check. JEI Horizon. Searched and opened recipes for the Silver Furnace, Enrichment Chamber, ME Controller and Infinity Core. Transfer pending.<br>Workshop checked recipe transfer to an AE2 crafting terminal. [Later test](<../../docs/workshop-terminal.md>) |
+| [Lootr (Forge & NeoForge)](<https://www.curseforge.com/minecraft/mc-mods/lootr>) | [lootr 0.4.7+hz.0342a42](<https://github.com/allenplay7/lootr-horizon/releases/tag/v0.4.7%2Bhz.0342a42>) (26.4.1, native preview) | Earlier build check. Native preview. Independent player inventories and two saved claims after restart. Nine upstream advancements failed.<br>Patched Workshop checked personal milestones with two guests, including after restart. [Later test](<../../docs/workshop-full.md#personal-loot>) |
+| [Mekanism](<https://www.curseforge.com/minecraft/mc-mods/mekanism>) | [mekanism 0.4.0+hz.0342a42](<https://github.com/allenplay7/horizon-infinity/releases/tag/native-input-0342a42>) (26.4.1, native preview)<br>[mekanism\_horizon 0.6.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/mekanism_horizon-0.6.1>) (26.4.1) | Native preview. Heat generation, enrichment, cable power, smelting and five natural ore types passed with the materials add-on. |
+| [Mo' Structures (NeoForge/Fabric)](<https://www.curseforge.com/minecraft/mc-mods/mo-structures>) | [mostructures 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/mostructures-0.1.1>) (26.3, experimental archive pin) | Optional trial of the 26.3 data package on 26.4.1. Located a new balloon and surveyed its wool and furnace. Other structures and loot untested. |
 | [Nether Trials & Chambers](<https://www.curseforge.com/minecraft/mc-mods/hellish-trials>) | [Nether Trials local data adapter](<../../docs/nether-trials.md>) (1.0.5, 26.4.1, local only) | Generated on solo and dedicated. Both spawner and vault types passed controlled checks. Combat balance and full parity remain unverified. |
 | [Occultism](<https://www.curseforge.com/minecraft/mc-mods/occultism>) | [occultism\_horizon 0.14.0-alpha.1](<https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.14.0-alpha.1>) (26.4.1, native trial)<br>[occultism 0.2.28](<https://github.com/horizon-rust/horizon-mods/releases/tag/occultism-0.2.28>) (26.3) | Optional ten-mod native trial. Spirit Fire converted a diamond into a Spirit Attuned Gem and the Dictionary opened. Ritual progression untested. |
-| [Refined Storage](<https://www.curseforge.com/minecraft/mc-mods/refined-storage>) | [refined\_storage\_horizon 2.1.9](<https://github.com/horizon-rust/horizon-mods/releases/tag/refined_storage_horizon-2.1.9>) (26.4.1, registry edition pin)<br>[refinedstorage 0.2.50](<https://github.com/horizon-rust/horizon-mods/releases/tag/refinedstorage-0.2.50>) (26.3) | Creative Controller placed and reopened after dedicated restart. Disk storage and autocrafting untested. |
-| [YUNG's Better Strongholds (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-strongholds-neoforge>) | [betterstrongholds 0.2.6](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterstrongholds-0.2.6>) (26.4.1, registry edition pin) | Fresh server located a custom stronghold. Interior and loot untested. |
+| [Refined Storage](<https://www.curseforge.com/minecraft/mc-mods/refined-storage>) | [refined\_storage\_horizon 2.1.9](<https://github.com/horizon-rust/horizon-mods/releases/tag/refined_storage_horizon-2.1.9>) (26.4.1, experimental archive pin)<br>[refinedstorage 0.2.50](<https://github.com/horizon-rust/horizon-mods/releases/tag/refinedstorage-0.2.50>) (26.3) | Earlier build check. Creative Controller placed and reopened after dedicated restart. Disk storage and autocrafting untested.<br>Full Outlands checked disk storage, full-disk Importer handling and restart with the pack patch. [Later test](<../../docs/outlands-power.md#importer-checks>) |
+| [YUNG's Better Strongholds (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-strongholds-neoforge>) | [betterstrongholds 0.2.6](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterstrongholds-0.2.6>) (26.4.1, experimental archive pin) | Fresh server located a custom stronghold. Interior and loot untested. |
 
 ## Functional alternatives only
 
 | ATM10 project | Horizon candidates | Evidence |
 | --- | --- | --- |
-| [AllTheCompressed](<https://www.curseforge.com/minecraft/mc-mods/allthecompressed>) | [vastcompressed 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/vastcompressed-0.1.1>) (26.3, registry edition pin, alternative) | Vast Compressed offers reversible block compression with its own block list, item IDs and recipes. |
-| [Almost Unified](<https://www.curseforge.com/minecraft/mc-mods/almostunified>) | [vastunify 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/vastunify-0.1.0>) (26.3, registry edition pin, alternative) | Vast Unify supplies specific recipe and tag overrides for Vast Ores and selected mods. General recipe unification still needs a port. |
-| [ATO - All the Ores](<https://www.curseforge.com/minecraft/mc-mods/ato>) | [vastores 0.4.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/vastores-0.4.1>) (26.3, registry edition pin, alternative) | Vast Ores supplies shared ores and components with its own generation rules, item IDs and material list. |
-| [Colorful Hearts](<https://www.curseforge.com/minecraft/mc-mods/colorful-hearts>) | [colored\_bars 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/colored_bars-0.1.0>) (26.3, alternative) | Colored Bars represents extra hearts by recoloring one row and also modifies the armor HUD. |
+| [AllTheCompressed](<https://www.curseforge.com/minecraft/mc-mods/allthecompressed>) | [vastcompressed 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/vastcompressed-0.1.1>) (26.3, experimental archive pin, alternative) | Vast Compressed offers reversible block compression with its own block list, item IDs and recipes. |
+| [Almost Unified](<https://www.curseforge.com/minecraft/mc-mods/almostunified>) | [vastunify 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/vastunify-0.1.0>) (26.3, experimental archive pin, alternative) | Vast Unify supplies specific recipe and tag overrides for Vast Ores and selected mods. General recipe unification still needs a port. |
+| [ATO - All the Ores](<https://www.curseforge.com/minecraft/mc-mods/ato>) | [vastores 0.4.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/vastores-0.4.1>) (26.3, experimental archive pin, alternative) | Vast Ores supplies shared ores and components with its own generation rules, item IDs and material list. |
+| [Colorful Hearts](<https://www.curseforge.com/minecraft/mc-mods/colorful-hearts>) | [colored\_bars 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/colored_bars-0.1.1>) (26.4.1, alternative) | Colored Bars represents extra hearts by recoloring one row and also modifies the armor HUD. |
 | [Corail Tombstone](<https://www.curseforge.com/minecraft/mc-mods/corail-tombstone>) | [universalgraves 0.4.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/universalgraves-0.4.4>) (26.4.1, alternative) | Universal Graves covers grave-based item recovery. Corail's other survival, progression and magic features are outside this scope. |
-| [Crafting on a stick](<https://www.curseforge.com/minecraft/mc-mods/crafting-on-a-stick>) | [portable\_crafting 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/portable_crafting-0.1.0>) (26.3, alternative) | Portable Crafting opens a 3×3 crafting grid via an item. Other portable station types and Curios keybind integration are outside this scope. |
-| [Easy Villagers](<https://www.curseforge.com/minecraft/mc-mods/easy-villagers>) | [villagers\_in\_a\_box 0.20.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/villagers_in_a_box-0.20.3>) (26.4.1, alternative) | Villager pickup, trading and compact farms. Version 0.20.3 targets SDK ee172b7, outside the 0342a42 installer compatibility list. No gameplay test. |
-| [Explorer's Compass](<https://www.curseforge.com/minecraft/mc-mods/explorers-compass>) | [papillon\_compass 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_compass-1.0.0>) (26.4.1, registry edition pin, alternative) | Papillon Compass searches the current dimension for a selected structure through a different item and UI. |
-| [FTB Chunks (NeoForge)](<https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge>) | [chunkmap 0.3.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/chunkmap-0.3.0>) (26.4.1, registry edition pin, alternative) | Alternative claim and map system |
-| [FTB Ultimine (NeoForge)](<https://www.curseforge.com/minecraft/mc-mods/ftb-ultimine-forge>) | [gearbox\_veinminer 0.1.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/gearbox_veinminer-0.1.3>) (26.4.1, registry edition pin, alternative)<br>[horizon\_ultimine 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/horizon_ultimine-1.0.0>) (26.3, alternative)<br>[veinsweep 0.6.8](<https://github.com/horizon-rust/horizon-mods/releases/tag/veinsweep-0.6.8>) (26.3, alternative) | Horizon Ultimine is an independent FTB Ultimine-inspired mining tool with six documented mining modes. |
-| [JourneyMap](<https://www.curseforge.com/minecraft/mc-mods/journeymap>) | [chunkmap 0.3.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/chunkmap-0.3.0>) (26.4.1, registry edition pin, alternative)<br>[world\_map\_waypoints 0.2.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/world_map_waypoints-0.2.1>) (26.3, alternative) | Candidate or functional alternative. Requires feature comparison. |
+| [Crafting on a stick](<https://www.curseforge.com/minecraft/mc-mods/crafting-on-a-stick>) | [portable\_crafting 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/portable_crafting-0.1.1>) (26.4.1, alternative) | Portable Crafting opens a 3×3 crafting grid via an item. Other portable station types and Curios keybind integration are outside this scope. |
+| [Easy Villagers](<https://www.curseforge.com/minecraft/mc-mods/easy-villagers>) | [villagers\_in\_a\_box 0.20.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/villagers_in_a_box-0.20.4>) (26.4.1, alternative) | Villager pickup, trading and compact farms. Version 0.20.3 targets SDK ee172b7, outside the 0342a42 installer compatibility list. No gameplay test. |
+| [Explorer's Compass](<https://www.curseforge.com/minecraft/mc-mods/explorers-compass>) | [papillon\_compass 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_compass-1.0.0>) (26.4.1, experimental archive pin, alternative) | Papillon Compass searches the current dimension for a selected structure through a different item and UI. |
+| [FTB Chunks (NeoForge)](<https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge>) | [chunkmap 0.3.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/chunkmap-0.3.0>) (26.4.1, experimental archive pin, alternative) | Alternative claim and map system |
+| [FTB Ultimine (NeoForge)](<https://www.curseforge.com/minecraft/mc-mods/ftb-ultimine-forge>) | [gearbox\_veinminer 0.1.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/gearbox_veinminer-0.1.3>) (26.4.1, experimental archive pin, alternative)<br>[horizon\_ultimine 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/horizon_ultimine-1.0.0>) (26.3, alternative)<br>[veinsweep 0.6.9](<https://github.com/horizon-rust/horizon-mods/releases/tag/veinsweep-0.6.9>) (26.4.1, alternative) | Horizon Ultimine is an independent FTB Ultimine-inspired mining tool with six documented mining modes. |
+| [JourneyMap](<https://www.curseforge.com/minecraft/mc-mods/journeymap>) | [chunkmap 0.3.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/chunkmap-0.3.0>) (26.4.1, experimental archive pin, alternative)<br>[world\_map\_waypoints 0.3.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/world_map_waypoints-0.3.0>) (26.4.1, alternative) | Candidate or functional alternative. Requires feature comparison. |
 | [Just Zoom](<https://www.curseforge.com/minecraft/mc-mods/just-zoom>) | [zoomify\_port 2.17.2-horizon.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/zoomify_port-2.17.2-horizon.2>) (26.4.1, alternative) | The Horizon port of Zoomify covers adjustable scroll zoom, a core use of Just Zoom. Spyglass behavior and other options differ. |
-| [Nature's Compass](<https://www.curseforge.com/minecraft/mc-mods/natures-compass>) | [papillon\_compass 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_compass-1.0.0>) (26.4.1, registry edition pin, alternative) | Papillon Compass searches the current dimension for a selected biome through a different item and UI. |
-| [Pipez](<https://www.curseforge.com/minecraft/mc-mods/pipez>) | [infinity\_nexus\_cables 1.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_cables-1.0.1>) (26.4.1, alternative)<br>[pipes 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/pipes-1.0.0>) (26.3, alternative) | Classic Pipes offers item and fluid routing through PlutoLib. Pipez energy and other routing features are outside this match. |
-| [Simple Magnets](<https://www.curseforge.com/minecraft/mc-mods/simple-magnets>) | [magnet\_inventory 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/magnet_inventory-0.1.0>) (26.3, alternative) | Inventory Magnet pulls nearby drops while held. Simple Magnets' filter and coil controls are outside this match. |
-| [TrashSlot](<https://www.curseforge.com/minecraft/mc-mods/trashslot>) | [inventory\_trash 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/inventory_trash-0.1.0>) (26.3, alternative) | Inventory Trash adds a persistent one-stack trash slot with recovery before it is overwritten. Its controls and screen integration differ. |
+| [Nature's Compass](<https://www.curseforge.com/minecraft/mc-mods/natures-compass>) | [papillon\_compass 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_compass-1.0.0>) (26.4.1, experimental archive pin, alternative) | Papillon Compass searches the current dimension for a selected biome through a different item and UI. |
+| [Pipez](<https://www.curseforge.com/minecraft/mc-mods/pipez>) | [infinity\_nexus\_cables 1.0.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_cables-1.0.2>) (26.4.1, alternative)<br>[pipes 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/pipes-1.0.0>) (26.3, alternative) | Classic Pipes offers item and fluid routing through PlutoLib. Pipez energy and other routing features are outside this match. |
+| [Simple Magnets](<https://www.curseforge.com/minecraft/mc-mods/simple-magnets>) | [magnet\_inventory 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/magnet_inventory-0.1.1>) (26.4.1, alternative) | Inventory Magnet pulls nearby drops while held. Simple Magnets' filter and coil controls are outside this match. |
+| [TrashSlot](<https://www.curseforge.com/minecraft/mc-mods/trashslot>) | [inventory\_trash 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/inventory_trash-0.1.1>) (26.4.1, alternative) | Inventory Trash adds a persistent one-stack trash slot with recovery before it is overwritten. Its controls and screen integration differ. |
 | [Waystones](<https://www.curseforge.com/minecraft/mc-mods/waystones>) | [wayfarer\_stones 0.6.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/wayfarer_stones-0.6.1>) (26.3, alternative)<br>[wayfarer\_stones\_native 0.8.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/wayfarer_stones_native-0.8.1>) (26.3, alternative) | Alternative travel system |
 
 ## Other registry candidates
@@ -56,14 +56,14 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 | ATM10 project | Horizon candidates |
 | --- | --- |
 | [Accelerated Decay](<https://www.curseforge.com/minecraft/mc-mods/accelerated-decay>) | [accelerateddecay 0.2.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/accelerateddecay-0.2.5>) (26.4.1) |
-| [Actually Additions](<https://www.curseforge.com/minecraft/mc-mods/actually-additions>) | [actuallyadditions 0.2.73](<https://github.com/horizon-rust/horizon-mods/releases/tag/actuallyadditions-0.2.73>) (26.3) |
+| [Actually Additions](<https://www.curseforge.com/minecraft/mc-mods/actually-additions>) | [actuallyadditions 0.2.76](<https://github.com/horizon-rust/horizon-mods/releases/tag/actuallyadditions-0.2.76>) (26.4.1) |
 | [Additional Enchanted Miner](<https://www.curseforge.com/minecraft/mc-mods/additional-enchanted-miner>) | [quarryplus 0.2.41](<https://github.com/horizon-rust/horizon-mods/releases/tag/quarryplus-0.2.41>) (26.3) |
-| [Additional Lights](<https://www.curseforge.com/minecraft/mc-mods/additional-lights>) | [additional\_lights 3.1.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/additional_lights-3.1.5>) (26.3, registry edition pin) |
+| [Additional Lights](<https://www.curseforge.com/minecraft/mc-mods/additional-lights>) | [additional\_lights 3.1.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/additional_lights-3.1.5>) (26.3, experimental archive pin) |
 | [All The Arcanist Gear](<https://www.curseforge.com/minecraft/mc-mods/all-the-arcanist-gear>) | [allthearcanistgear 0.1.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/allthearcanistgear-0.1.5>) (26.4.1) |
 | [Apothic Enchanting](<https://www.curseforge.com/minecraft/mc-mods/apothic-enchanting>) | [apothic\_enchanting 0.1.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/apothic_enchanting-0.1.2>) (26.4.1) |
 | [Apothic Spawners](<https://www.curseforge.com/minecraft/mc-mods/apothic-spawners>) | [apothic\_spawners 0.2.18](<https://github.com/horizon-rust/horizon-mods/releases/tag/apothic_spawners-0.2.18>) (26.4.1) |
-| [AppleSkin](<https://www.curseforge.com/minecraft/mc-mods/appleskin>) | [appleskin\_plus 2.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/appleskin_plus-2.0.1>) (26.4.1, registry edition pin)<br>[appleskin\_hzn 0.2.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/appleskin_hzn-0.2.1>) (26.3) |
-| [Artifacts](<https://www.curseforge.com/minecraft/mc-mods/artifacts>) | [artifacts 0.2.60](<https://github.com/horizon-rust/horizon-mods/releases/tag/artifacts-0.2.60>) (26.4.1) |
+| [AppleSkin](<https://www.curseforge.com/minecraft/mc-mods/appleskin>) | [appleskin\_plus 2.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/appleskin_plus-2.0.1>) (26.4.1, experimental archive pin)<br>[appleskin\_hzn 0.2.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/appleskin_hzn-0.2.1>) (26.3) |
+| [Artifacts](<https://www.curseforge.com/minecraft/mc-mods/artifacts>) | [artifacts 0.2.62](<https://github.com/horizon-rust/horizon-mods/releases/tag/artifacts-0.2.62>) (26.4.1) |
 
 ### B
 
@@ -83,9 +83,9 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 | --- | --- |
 | [CC: Tweaked](<https://www.curseforge.com/minecraft/mc-mods/cc-tweaked>) | [computercraft 0.2.88](<https://github.com/horizon-rust/horizon-mods/releases/tag/computercraft-0.2.88>) (26.4.1) |
 | [Charging Gadgets](<https://www.curseforge.com/minecraft/mc-mods/charging-gadgets>) | [charginggadgets 0.2.15](<https://github.com/horizon-rust/horizon-mods/releases/tag/charginggadgets-0.2.15>) (26.3) |
-| [Chisel Reborn \[Forge/Fabric/NeoForge\]](<https://www.curseforge.com/minecraft/mc-mods/chisel-reborn>) | [chisel 0.2.74](<https://github.com/horizon-rust/horizon-mods/releases/tag/chisel-0.2.74>) (26.4.1) |
+| [Chisel Reborn \[Forge/Fabric/NeoForge\]](<https://www.curseforge.com/minecraft/mc-mods/chisel-reborn>) | [chisel 0.2.76](<https://github.com/horizon-rust/horizon-mods/releases/tag/chisel-0.2.76>) (26.4.1) |
 | [Cloud Glass](<https://www.curseforge.com/minecraft/mc-mods/cloud-glass>) | [cloudglass 0.2.6](<https://github.com/horizon-rust/horizon-mods/releases/tag/cloudglass-0.2.6>) (26.4.1) |
-| [Clumps](<https://www.curseforge.com/minecraft/mc-mods/clumps>) | [clumps 26.3.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/clumps-26.3.2>) (26.3, registry edition pin) |
+| [Clumps](<https://www.curseforge.com/minecraft/mc-mods/clumps>) | [clumps 26.3.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/clumps-26.3.2>) (26.3, experimental archive pin) |
 | [Comforts](<https://www.curseforge.com/minecraft/mc-mods/comforts>) | [comforts 0.2.15](<https://github.com/horizon-rust/horizon-mods/releases/tag/comforts-0.2.15>) (26.4.1) |
 | [Compact Machines](<https://www.curseforge.com/minecraft/mc-mods/compact-machines>) | [compactmachines 0.2.34](<https://github.com/horizon-rust/horizon-mods/releases/tag/compactmachines-0.2.34>) (26.4.1) |
 | [Construction Sticks](<https://www.curseforge.com/minecraft/mc-mods/construction-sticks>) | [constructionstick 0.2.34](<https://github.com/horizon-rust/horizon-mods/releases/tag/constructionstick-0.2.34>) (26.4.1) |
@@ -96,13 +96,13 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 | [Create: Bells & Whistles](<https://www.curseforge.com/minecraft/mc-mods/bellsandwhistles>) | [bellsandwhistles 0.3.15](<https://github.com/horizon-rust/horizon-mods/releases/tag/bellsandwhistles-0.3.15>) (26.3) |
 | [Create: Enchantment Industry](<https://www.curseforge.com/minecraft/mc-mods/create-enchantment-industry>) | [createenchantmentindustry 0.1.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/createenchantmentindustry-0.1.4>) (26.3) |
 | [Create: Hypertubes](<https://www.curseforge.com/minecraft/mc-mods/hypertubes>) | [create\_hypertube 0.2.20](<https://github.com/horizon-rust/horizon-mods/releases/tag/create_hypertube-0.2.20>) (26.4.1) |
-| [Crystalix](<https://www.curseforge.com/minecraft/mc-mods/crystalix>) | [crystalix 0.2.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/crystalix-0.2.3>) (26.3, registry edition pin) |
+| [Crystalix](<https://www.curseforge.com/minecraft/mc-mods/crystalix>) | [crystalix 0.2.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/crystalix-0.2.3>) (26.3, experimental archive pin) |
 
 ### D
 
 | ATM10 project | Horizon candidates |
 | --- | --- |
-| [Dark Mode Everywhere](<https://www.curseforge.com/minecraft/mc-mods/dark-mode-everywhere>) | [darkmodeeverywhere 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/darkmodeeverywhere-0.1.0>) (26.4.1) |
+| [Dark Mode Everywhere](<https://www.curseforge.com/minecraft/mc-mods/dark-mode-everywhere>) | [darkmodeeverywhere 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/darkmodeeverywhere-0.1.1>) (26.4.1) |
 | [Deeper and Darker](<https://www.curseforge.com/minecraft/mc-mods/deeperdarker>) | [deeperdarker 0.1.33](<https://github.com/horizon-rust/horizon-mods/releases/tag/deeperdarker-0.1.33>) (26.4.1) |
 | [DimStorage](<https://www.curseforge.com/minecraft/mc-mods/dimstorage>) | [dimstorage 0.2.37](<https://github.com/horizon-rust/horizon-mods/releases/tag/dimstorage-0.2.37>) (26.4.1) |
 | [Dis-Enchanting Table](<https://www.curseforge.com/minecraft/mc-mods/dis-enchanting-table>) | [disenchanting\_table 0.2.12](<https://github.com/horizon-rust/horizon-mods/releases/tag/disenchanting_table-0.2.12>) (26.3) |
@@ -112,7 +112,7 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 
 | ATM10 project | Horizon candidates |
 | --- | --- |
-| [Enchantment Descriptions](<https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions>) | [ench\_desc 1.0.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/ench_desc-1.0.5>) (26.4.1, registry edition pin) |
+| [Enchantment Descriptions](<https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions>) | [ench\_desc 1.0.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/ench_desc-1.0.5>) (26.4.1, experimental archive pin) |
 | [Ender IO](<https://www.curseforge.com/minecraft/mc-mods/ender-io>) | [enderio 0.2.42](<https://github.com/horizon-rust/horizon-mods/releases/tag/enderio-0.2.42>) (26.4.1) |
 | [Ender Storage 1.8.+](<https://www.curseforge.com/minecraft/mc-mods/ender-storage-1-8>) | [enderstorage 0.2.26](<https://github.com/horizon-rust/horizon-mods/releases/tag/enderstorage-0.2.26>) (26.4.1) |
 | [Eternal Starlight](<https://www.curseforge.com/minecraft/mc-mods/eternal-starlight>) | [eternal\_starlight 0.2.27](<https://github.com/horizon-rust/horizon-mods/releases/tag/eternal_starlight-0.2.27>) (26.3) |
@@ -127,7 +127,7 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 
 | ATM10 project | Horizon candidates |
 | --- | --- |
-| [Factory Blocks \[Forge/Fabric/NeoForge\]](<https://www.curseforge.com/minecraft/mc-mods/factory-blocks>) | [factory\_blocks 1.4.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/factory_blocks-1.4.2>) (26.3, registry edition pin) |
+| [Factory Blocks \[Forge/Fabric/NeoForge\]](<https://www.curseforge.com/minecraft/mc-mods/factory-blocks>) | [factory\_blocks 1.4.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/factory_blocks-1.4.2>) (26.3, experimental archive pin) |
 | [Farmer's Delight](<https://www.curseforge.com/minecraft/mc-mods/farmers-delight>) | [farmersdelight 0.5.6](<https://github.com/horizon-rust/horizon-mods/releases/tag/farmersdelight-0.5.6>) (26.4.1) |
 | [Flux Networks](<https://www.curseforge.com/minecraft/mc-mods/flux-networks>) | [fluxnetworks 0.2.40](<https://github.com/horizon-rust/horizon-mods/releases/tag/fluxnetworks-0.2.40>) (26.4.1) |
 | [FramedBlocks](<https://www.curseforge.com/minecraft/mc-mods/framedblocks>) | [framedblocks 0.2.46](<https://github.com/horizon-rust/horizon-mods/releases/tag/framedblocks-0.2.46>) (26.4.1) |
@@ -168,7 +168,7 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 
 | ATM10 project | Horizon candidates |
 | --- | --- |
-| [Jade 🔍](<https://www.curseforge.com/minecraft/mc-mods/jade>) | [gearbox\_waila 0.1.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/gearbox_waila-0.1.2>) (26.4.1, registry edition pin, alternative)<br>[jade\_horizon 0.1.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/jade_horizon-0.1.4>) (26.3)<br>[jade\_port 26.3.5-h2](<https://github.com/horizon-rust/horizon-mods/releases/tag/jade_port-26.3.5-h2>) (26.4.1) |
+| [Jade 🔍](<https://www.curseforge.com/minecraft/mc-mods/jade>) | [gearbox\_waila 0.1.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/gearbox_waila-0.1.2>) (26.4.1, experimental archive pin, alternative)<br>[jade\_horizon 0.1.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/jade_horizon-0.1.4>) (26.3)<br>[jade\_port 26.3.5-h2](<https://github.com/horizon-rust/horizon-mods/releases/tag/jade_port-26.3.5-h2>) (26.4.1) |
 | [Just Dire Things](<https://www.curseforge.com/minecraft/mc-mods/just-dire-things>) | [justdirethings 0.2.27](<https://github.com/horizon-rust/horizon-mods/releases/tag/justdirethings-0.2.27>) (26.3) |
 
 ### K
@@ -190,10 +190,10 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 
 | ATM10 project | Horizon candidates |
 | --- | --- |
-| [Macaw's Doors](<https://www.curseforge.com/minecraft/mc-mods/macaws-doors>) | [mcwdoors 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mcwdoors-0.1.0>) (26.3, registry edition pin) |
-| [Macaw's Fences and Walls](<https://www.curseforge.com/minecraft/mc-mods/macaws-fences-and-walls>) | [mcwfences 1.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/mcwfences-1.0.1>) (26.3, registry edition pin) |
-| [Macaw's Paths and Pavings](<https://www.curseforge.com/minecraft/mc-mods/macaws-paths-and-pavings>) | [mcwpaths 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mcwpaths-0.1.0>) (26.3, registry edition pin) |
-| [Macaw's Trapdoors](<https://www.curseforge.com/minecraft/mc-mods/macaws-trapdoors>) | [mcwtrpdoors 1.1.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/mcwtrpdoors-1.1.5>) (26.3, registry edition pin) |
+| [Macaw's Doors](<https://www.curseforge.com/minecraft/mc-mods/macaws-doors>) | [mcwdoors 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mcwdoors-0.1.0>) (26.3, experimental archive pin) |
+| [Macaw's Fences and Walls](<https://www.curseforge.com/minecraft/mc-mods/macaws-fences-and-walls>) | [mcwfences 1.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/mcwfences-1.0.1>) (26.3, experimental archive pin) |
+| [Macaw's Paths and Pavings](<https://www.curseforge.com/minecraft/mc-mods/macaws-paths-and-pavings>) | [mcwpaths 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mcwpaths-0.1.0>) (26.3, experimental archive pin) |
+| [Macaw's Trapdoors](<https://www.curseforge.com/minecraft/mc-mods/macaws-trapdoors>) | [mcwtrpdoors 1.1.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/mcwtrpdoors-1.1.5>) (26.3, experimental archive pin) |
 | [Measurements](<https://www.curseforge.com/minecraft/mc-mods/measurements>) | [measurements 0.2.9](<https://github.com/horizon-rust/horizon-mods/releases/tag/measurements-0.2.9>) (26.3) |
 | [Mekanism Covers](<https://www.curseforge.com/minecraft/mc-mods/mekanism-covers>) | [mekanismcovers 0.2.7](<https://github.com/horizon-rust/horizon-mods/releases/tag/mekanismcovers-0.2.7>) (26.3) |
 | [Mekanism Generators](<https://www.curseforge.com/minecraft/mc-mods/mekanism-generators>) | [mekanismgenerators 0.2.29](<https://github.com/horizon-rust/horizon-mods/releases/tag/mekanismgenerators-0.2.29>) (26.4.1) |
@@ -212,7 +212,7 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 | [More Red](<https://www.curseforge.com/minecraft/mc-mods/more-red>) | [morered 0.2.15](<https://github.com/horizon-rust/horizon-mods/releases/tag/morered-0.2.15>) (26.4.1) |
 | [Mouse Tweaks](<https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks>) | [mouse\_tweaks 2.31.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/mouse_tweaks-2.31.1>) (26.3)<br>[mousewheelie 0.5.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mousewheelie-0.5.0>) (26.4.1, alternative) |
 | [MSS - Moog's Soaring Structures](<https://www.curseforge.com/minecraft/mc-mods/mss-moogs-soaring-structures>) | [mss 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mss-0.1.0>) (26.3) |
-| [MVS - Moog's Voyager Structures](<https://www.curseforge.com/minecraft/mc-mods/moogs-voyager-structures>) | [mvs 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mvs-0.1.0>) (26.3, registry edition pin) |
+| [MVS - Moog's Voyager Structures](<https://www.curseforge.com/minecraft/mc-mods/moogs-voyager-structures>) | [mvs 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/mvs-0.1.0>) (26.3, experimental archive pin) |
 | [Mystical Agradditions](<https://www.curseforge.com/minecraft/mc-mods/mystical-agradditions>) | [mysticalagradditions 0.2.13](<https://github.com/horizon-rust/horizon-mods/releases/tag/mysticalagradditions-0.2.13>) (26.3) |
 | [Mystical Agriculture](<https://www.curseforge.com/minecraft/mc-mods/mystical-agriculture>) | [mysticalagriculture 0.2.46](<https://github.com/horizon-rust/horizon-mods/releases/tag/mysticalagriculture-0.2.46>) (26.4.1) |
 
@@ -250,7 +250,7 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 | [Refined Types](<https://www.curseforge.com/minecraft/mc-mods/refined-types>) | [refinedtypes 0.1.11](<https://github.com/horizon-rust/horizon-mods/releases/tag/refinedtypes-0.1.11>) (26.3) |
 | [Regions Unexplored](<https://www.curseforge.com/minecraft/mc-mods/regions-unexplored>) | [regions\_unexplored 0.5.12](<https://github.com/horizon-rust/horizon-mods/releases/tag/regions_unexplored-0.5.12>) (26.3) |
 | [Repeatable Trial Vaults](<https://www.curseforge.com/minecraft/mc-mods/repeatable-trial-vaults>) | [repeatable\_trial\_vaults 0.2.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/repeatable_trial_vaults-0.2.5>) (26.3) |
-| [Repurposed Structures (Neoforge/Forge)](<https://www.curseforge.com/minecraft/mc-mods/repurposed-structures>) | [repurposed\_structures 0.1.11](<https://github.com/horizon-rust/horizon-mods/releases/tag/repurposed_structures-0.1.11>) (26.3, registry edition pin) |
+| [Repurposed Structures (Neoforge/Forge)](<https://www.curseforge.com/minecraft/mc-mods/repurposed-structures>) | [repurposed\_structures 0.1.11](<https://github.com/horizon-rust/horizon-mods/releases/tag/repurposed_structures-0.1.11>) (26.3, experimental archive pin) |
 | [Restrictions](<https://www.curseforge.com/minecraft/mc-mods/restrictions>) | [restrictions 0.2.7](<https://github.com/horizon-rust/horizon-mods/releases/tag/restrictions-0.2.7>) (26.3) |
 | [RFTools Base](<https://www.curseforge.com/minecraft/mc-mods/rftools-base>) | [rftoolsbase 0.2.34](<https://github.com/horizon-rust/horizon-mods/releases/tag/rftoolsbase-0.2.34>) (26.4.1) |
 | [RFTools Builder](<https://www.curseforge.com/minecraft/mc-mods/rftools-builder>) | [rftoolsbuilder 0.2.39](<https://github.com/horizon-rust/horizon-mods/releases/tag/rftoolsbuilder-0.2.39>) (26.4.1) |
@@ -265,9 +265,9 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 | --- | --- |
 | [Security Craft](<https://www.curseforge.com/minecraft/mc-mods/security-craft>) | [securitycraft 0.3.43](<https://github.com/horizon-rust/horizon-mods/releases/tag/securitycraft-0.3.43>) (26.3) |
 | [Silent Gear](<https://www.curseforge.com/minecraft/mc-mods/silent-gear>) | [silentgear 0.2.48](<https://github.com/horizon-rust/horizon-mods/releases/tag/silentgear-0.2.48>) (26.4.1) |
-| [Silent's Gems](<https://www.curseforge.com/minecraft/mc-mods/silents-gems>) | [silentgems 5.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/silentgems-5.2.0>) (26.3, registry edition pin) |
+| [Silent's Gems](<https://www.curseforge.com/minecraft/mc-mods/silents-gems>) | [silentgems 5.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/silentgems-5.2.0>) (26.3, experimental archive pin) |
 | [Simple Backups](<https://www.curseforge.com/minecraft/mc-mods/simple-backups>) | [simplebackups 0.2.13](<https://github.com/horizon-rust/horizon-mods/releases/tag/simplebackups-0.2.13>) (26.3) |
-| [Simply Light](<https://www.curseforge.com/minecraft/mc-mods/simply-light>) | [simplylight 0.2.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/simplylight-0.2.3>) (26.3, registry edition pin) |
+| [Simply Light](<https://www.curseforge.com/minecraft/mc-mods/simply-light>) | [simplylight 0.2.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/simplylight-0.2.3>) (26.3, experimental archive pin) |
 | [Smithing Template Viewer for JEI/EMI](<https://www.curseforge.com/minecraft/mc-mods/smithing-template-viewer>) | [smithingtemplateviewer 0.1.8](<https://github.com/horizon-rust/horizon-mods/releases/tag/smithingtemplateviewer-0.1.8>) (26.3) |
 | [Sophisticated Backpacks](<https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks>) | [sophisticatedcore 0.5.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/sophisticatedcore-0.5.2>) (26.4.1) |
 | [Sophisticated Core](<https://www.curseforge.com/minecraft/mc-mods/sophisticated-core>) | [sophisticatedcore 0.5.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/sophisticatedcore-0.5.2>) (26.4.1) |
@@ -284,7 +284,7 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 
 | ATM10 project | Horizon candidates |
 | --- | --- |
-| [The Bumblezone (NeoForge/Forge)](<https://www.curseforge.com/minecraft/mc-mods/the-bumblezone-forge>) | [the\_bumblezone 0.1.19](<https://github.com/horizon-rust/horizon-mods/releases/tag/the_bumblezone-0.1.19>) (26.4.1) |
+| [The Bumblezone (NeoForge/Forge)](<https://www.curseforge.com/minecraft/mc-mods/the-bumblezone-forge>) | [the\_bumblezone 0.1.21](<https://github.com/horizon-rust/horizon-mods/releases/tag/the_bumblezone-0.1.21>) (26.4.1) |
 | [The Undergarden](<https://www.curseforge.com/minecraft/mc-mods/the-undergarden>) | [undergarden 0.2.26](<https://github.com/horizon-rust/horizon-mods/releases/tag/undergarden-0.2.26>) (26.3) |
 | [Theurgy](<https://www.curseforge.com/minecraft/mc-mods/theurgy>) | [theurgy 0.2.35](<https://github.com/horizon-rust/horizon-mods/releases/tag/theurgy-0.2.35>) (26.3) |
 | [Time in a Bottle](<https://www.curseforge.com/minecraft/mc-mods/time-in-a-bottle>) | [tiab 0.2.18](<https://github.com/horizon-rust/horizon-mods/releases/tag/tiab-0.2.18>) (26.3) |
@@ -298,7 +298,7 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 
 | ATM10 project | Horizon candidates |
 | --- | --- |
-| [Underground Villages](<https://www.curseforge.com/minecraft/mc-mods/underground-villages>) | [underground\_villages 0.1.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/underground_villages-0.1.2>) (26.3, registry edition pin) |
+| [Underground Villages](<https://www.curseforge.com/minecraft/mc-mods/underground-villages>) | [underground\_villages 0.1.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/underground_villages-0.1.2>) (26.3, experimental archive pin) |
 | [Universal Grid](<https://www.curseforge.com/minecraft/mc-mods/universal-grid>) | [universalgrid 0.2.7](<https://github.com/horizon-rust/horizon-mods/releases/tag/universalgrid-0.2.7>) (26.3) |
 | [Utility Vest](<https://www.curseforge.com/minecraft/mc-mods/utility-vest>) | [utilityvest 0.1.18](<https://github.com/horizon-rust/horizon-mods/releases/tag/utilityvest-0.1.18>) (26.3) |
 
@@ -313,58 +313,58 @@ Candidate links show the declared game target. Registry edition pins are in Expe
 | ATM10 project | Horizon candidates |
 | --- | --- |
 | [XNet](<https://www.curseforge.com/minecraft/mc-mods/xnet>) | [xnet 0.2.51](<https://github.com/horizon-rust/horizon-mods/releases/tag/xnet-0.2.51>) (26.4.1) |
-| [Xtones Reworked](<https://www.curseforge.com/minecraft/mc-mods/xtones-reworked>) | [xtonesreworked 1.1.1-1.21.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/xtonesreworked-1.1.1-1.21.1>) (26.3, registry edition pin) |
+| [Xtones Reworked](<https://www.curseforge.com/minecraft/mc-mods/xtones-reworked>) | [xtonesreworked 1.1.1-1.21.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/xtonesreworked-1.1.1-1.21.1>) (26.3, experimental archive pin) |
 
 ### Y
 
 | ATM10 project | Horizon candidates |
 | --- | --- |
-| [YUNG's Better Desert Temples (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-desert-temples-neoforge>) | [betterdeserttemples 0.2.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterdeserttemples-0.2.4>) (26.3, registry edition pin) |
+| [YUNG's Better Desert Temples (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-desert-temples-neoforge>) | [betterdeserttemples 0.2.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterdeserttemples-0.2.4>) (26.3, experimental archive pin) |
 | [YUNG's Better Dungeons (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-dungeons-neoforge>) | [betterdungeons 0.2.11](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterdungeons-0.2.11>) (26.4.1) |
 | [YUNG's Better End Island (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-end-island-neoforge>) | [betterendisland 0.2.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterendisland-0.2.2>) (26.3) |
-| [YUNG's Better Jungle Temples (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-jungle-temples-neoforge>) | [betterjungletemples 0.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterjungletemples-0.2.0>) (26.3, registry edition pin) |
+| [YUNG's Better Jungle Temples (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-jungle-temples-neoforge>) | [betterjungletemples 0.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterjungletemples-0.2.0>) (26.3, experimental archive pin) |
 | [YUNG's Better Mineshafts (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-mineshafts-neoforge>) | [bettermineshafts 0.2.18](<https://github.com/horizon-rust/horizon-mods/releases/tag/bettermineshafts-0.2.18>) (26.3) |
-| [YUNG's Better Nether Fortresses (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-nether-fortresses-neoforge>) | [betterfortresses 0.2.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterfortresses-0.2.4>) (26.3, registry edition pin) |
-| [YUNG's Better Ocean Monuments (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-ocean-monuments-neoforge>) | [betteroceanmonuments 0.2.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/betteroceanmonuments-0.2.2>) (26.3, registry edition pin) |
-| [YUNG's Better Witch Huts (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-witch-huts-neoforge>) | [betterwitchhuts 0.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterwitchhuts-0.2.0>) (26.3, registry edition pin) |
+| [YUNG's Better Nether Fortresses (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-nether-fortresses-neoforge>) | [betterfortresses 0.2.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterfortresses-0.2.4>) (26.3, experimental archive pin) |
+| [YUNG's Better Ocean Monuments (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-ocean-monuments-neoforge>) | [betteroceanmonuments 0.2.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/betteroceanmonuments-0.2.2>) (26.3, experimental archive pin) |
+| [YUNG's Better Witch Huts (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-better-witch-huts-neoforge>) | [betterwitchhuts 0.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterwitchhuts-0.2.0>) (26.3, experimental archive pin) |
 | [YUNG's Extras (NeoForge) \[1.20.4 - 1.21.1 ONLY\]](<https://www.curseforge.com/minecraft/mc-mods/yungs-extras-neoforge>) | [yungsextras 0.2.10](<https://github.com/horizon-rust/horizon-mods/releases/tag/yungsextras-0.2.10>) (26.3) |
 
 ## Other packages in the Infinity profiles (35)
 
 These package pins have no ATM10 project match in the current snapshot.
 
-- [autopickup 1.4.21](<https://github.com/horizon-rust/horizon-mods/releases/tag/autopickup-1.4.21>) (26.4.1, registry edition pin)
-- [betterpingdisplay 1.0.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterpingdisplay-1.0.2>) (26.4.1, registry edition pin)
-- [blockmeter 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/blockmeter-0.1.0>) (26.3, registry edition pin)
-- [boatiview 1.0.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/boatiview-1.0.3>) (26.4.1, registry edition pin)
-- [clickthrough 0.3.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/clickthrough-0.3.1>) (26.3, registry edition pin)
-- [day\_counter 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/day_counter-1.0.0>) (26.3, registry edition pin)
-- [durabilityviewer 1.13.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/durabilityviewer-1.13.1>) (26.3, registry edition pin)
+- [autopickup 1.4.21](<https://github.com/horizon-rust/horizon-mods/releases/tag/autopickup-1.4.21>) (26.4.1, experimental archive pin)
+- [betterpingdisplay 1.0.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/betterpingdisplay-1.0.2>) (26.4.1, experimental archive pin)
+- [blockmeter 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/blockmeter-0.1.0>) (26.3, experimental archive pin)
+- [boatiview 1.0.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/boatiview-1.0.3>) (26.4.1, experimental archive pin)
+- [clickthrough 0.3.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/clickthrough-0.3.1>) (26.3, experimental archive pin)
+- [day\_counter 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/day_counter-1.0.0>) (26.3, experimental archive pin)
+- [durabilityviewer 1.13.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/durabilityviewer-1.13.1>) (26.3, experimental archive pin)
 - [easymagic 0.4.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/easymagic-0.4.3>) (26.4.1, native trial)
-- [flesh\_to\_leather 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/flesh_to_leather-1.0.0>) (26.3, registry edition pin)
+- [flesh\_to\_leather 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/flesh_to_leather-1.0.0>) (26.3, experimental archive pin)
 - [grindenchantments 0.4.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/grindenchantments-0.4.2>) (26.4.1, native trial)
-- [infinity\_nexus\_core 1.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_core-1.0.1>) (26.4.1, registry edition pin)
-- [infinity\_nexus\_miner 1.0.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_miner-1.0.2>) (26.4.1, registry edition pin)
-- [inventory\_hud\_next 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/inventory_hud_next-1.0.0>) (26.4.1, registry edition pin)
-- [item\_scroller 0.5.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/item_scroller-0.5.1>) (26.3, registry edition pin)
-- [karak\_house 0.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/karak_house-0.2.0>) (26.3, registry edition pin)
-- [kotost\_gems 0.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/kotost_gems-0.2.0>) (26.3, registry edition pin)
-- [kotost\_mage\_items 0.6.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/kotost_mage_items-0.6.2>) (26.3, registry edition pin)
-- [librarian\_filter 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/librarian_filter-0.1.0>) (26.3, registry edition pin)
-- [nismos\_better\_double\_doors 1.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/nismos_better_double_doors-1.0.1>) (26.3, registry edition pin)
-- [papillon\_combat 1.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_combat-1.1.0>) (26.4.1, registry edition pin)
-- [right\_click\_crops 2.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/right_click_crops-2.0.1>) (26.3, registry edition pin)
-- [salvage 1.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/salvage-1.2.0>) (26.3, registry edition pin)
-- [shulkerboxtooltip\_hzn 1.0.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/shulkerboxtooltip_hzn-1.0.3>) (26.4.1, registry edition pin)
-- [silk\_spawners 1.3.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/silk_spawners-1.3.0>) (26.3, registry edition pin)
-- [snaplook 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/snaplook-0.1.1>) (26.4.1, registry edition pin)
+- [infinity\_nexus\_core 1.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_core-1.0.1>) (26.4.1, experimental archive pin)
+- [infinity\_nexus\_miner 1.0.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/infinity_nexus_miner-1.0.2>) (26.4.1, experimental archive pin)
+- [inventory\_hud\_next 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/inventory_hud_next-1.0.0>) (26.4.1, experimental archive pin)
+- [item\_scroller 0.5.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/item_scroller-0.5.1>) (26.3, experimental archive pin)
+- [karak\_house 0.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/karak_house-0.2.0>) (26.3, experimental archive pin)
+- [kotost\_gems 0.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/kotost_gems-0.2.0>) (26.3, experimental archive pin)
+- [kotost\_mage\_items 0.6.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/kotost_mage_items-0.6.2>) (26.3, experimental archive pin)
+- [librarian\_filter 0.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/librarian_filter-0.1.0>) (26.3, experimental archive pin)
+- [nismos\_better\_double\_doors 1.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/nismos_better_double_doors-1.0.1>) (26.3, experimental archive pin)
+- [papillon\_combat 1.1.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/papillon_combat-1.1.0>) (26.4.1, experimental archive pin)
+- [right\_click\_crops 2.0.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/right_click_crops-2.0.1>) (26.3, experimental archive pin)
+- [salvage 1.2.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/salvage-1.2.0>) (26.3, experimental archive pin)
+- [shulkerboxtooltip\_hzn 1.0.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/shulkerboxtooltip_hzn-1.0.3>) (26.4.1, experimental archive pin)
+- [silk\_spawners 1.3.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/silk_spawners-1.3.0>) (26.3, experimental archive pin)
+- [snaplook 0.1.1](<https://github.com/horizon-rust/horizon-mods/releases/tag/snaplook-0.1.1>) (26.4.1, experimental archive pin)
 - [things 0.4.3](<https://github.com/horizon-rust/horizon-mods/releases/tag/things-0.4.3>) (26.4.1, native trial)
-- [totemcounter 1.1.8](<https://github.com/horizon-rust/horizon-mods/releases/tag/totemcounter-1.1.8>) (26.4.1, registry edition pin)
+- [totemcounter 1.1.8](<https://github.com/horizon-rust/horizon-mods/releases/tag/totemcounter-1.1.8>) (26.4.1, experimental archive pin)
 - [trinkets 0.4.4](<https://github.com/horizon-rust/horizon-mods/releases/tag/trinkets-0.4.4>) (26.4.1, native trial)
 - [universalbonemeal 0.4.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/universalbonemeal-0.4.2>) (26.4.1, native trial)
-- [useful\_armory 0.1.6](<https://github.com/horizon-rust/horizon-mods/releases/tag/useful_armory-0.1.6>) (26.3, registry edition pin)
-- [vastdepths 0.4.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/vastdepths-0.4.2>) (26.3, registry edition pin)
-- [villages 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/villages-1.0.0>) (26.3, registry edition pin)
-- [wildruins 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/wildruins-1.0.0>) (26.3, registry edition pin)
+- [useful\_armory 0.1.6](<https://github.com/horizon-rust/horizon-mods/releases/tag/useful_armory-0.1.6>) (26.3, experimental archive pin)
+- [vastdepths 0.4.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/vastdepths-0.4.2>) (26.3, experimental archive pin)
+- [villages 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/villages-1.0.0>) (26.3, experimental archive pin)
+- [wildruins 1.0.0](<https://github.com/horizon-rust/horizon-mods/releases/tag/wildruins-1.0.0>) (26.3, experimental archive pin)
 - [yungsbridges 0.4.2](<https://github.com/horizon-rust/horizon-mods/releases/tag/yungsbridges-0.4.2>) (26.4.1, native trial)
-- [zoom 3.0.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/zoom-3.0.5>) (26.3, registry edition pin)
+- [zoom 3.0.5](<https://github.com/horizon-rust/horizon-mods/releases/tag/zoom-3.0.5>) (26.3, experimental archive pin)
