@@ -37,6 +37,8 @@ python tools/check-compression-migration.py CANDIDATE.hmod BEFORE_WORLD --chunk 
 
 The [read-only checker](../tools/check-compression-migration.py) uses the cached 0.1.0 and VastCompressed archives and the supplied candidate. It checks hashes, compares all 51 IDs and rebuilds the Outlands recipe ZIP. It compares saved placements and direct item slots, including counts and components. It cannot confirm which version ran, check other dimensions or inspect nested storage. Confirm versions in the launch logs and test unpacking separately.
 
+By default the checker takes exact versions and hashes from the [0.1.0 to 0.1.1 test record](../tests/compression-update.json). This keeps the rehearsal reproducible when the installer changes. To compare another pair of data-only releases with the same content, add `--comparison-lock PATH`. Use the same JSON fields as the test record. Supply a version and SHA-256 for `compared_with`, `compact_blocks` and `vastcompressed`. Include cache filenames for `compared_with` and `vastcompressed`, plus the expected filename and SHA-256 for `overlay`. The candidate comes from the command line. The checker reads local files and leaves the installed versions alone.
+
 ## Setup options
 
 Add `--no-compression` to both the [client and server commands](setup.md) to skip Compact Blocks and its recipe ZIP. VastCompressed stays available. Use the same choice for all players. The [Workshop edition](late-crafts.md) uses a different ZIP that also has a late-game recipe. Do not mix the two ZIPs.

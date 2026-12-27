@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 from uuid import UUID
 import zlib
+from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +28,7 @@ ALL_IDS = tuple(TOOL["ITEM_TIERS"])
 OVERLAY = TOOL["OVERLAY"]
 CACHE = Path(os.environ.get("INFINITY_CACHE", ROOT / ".cache"))
 CANDIDATE = Path(os.environ.get("INFINITY_COMPACT_CANDIDATE", CACHE / "compact_blocks-0.1.1.hmod"))
+REVIEW = TOOL["read_comparison"](TOOL["DEFAULT_COMPARISON"])
 
 
 def root(*fields):
@@ -110,10 +112,9 @@ class SaveFixtureTests(unittest.TestCase):
         self.before = self.folder / "before"
         self.after = self.folder / "after"
         self.overlay = b"pinned test compression overlay"
-        self.enterContext(patch.dict(TOOL["LOCK"]["overlay"], {"sha256": sha256(self.overlay).hexdigest()}))
 
     def read(self, world):
-        return TOOL["snapshot"](world, [CHUNK], [PLAYER])
+        return TOOL["snapshot"](world, [CHUNK], [PLAYER], {"sha256": sha256(self.overlay).hexdigest()})
 
     def test_stable_positions_inventory_counts_and_components(self):
         files = fixture(self.before, self.overlay) + fixture(self.after, self.overlay, reverse=True)
@@ -177,13 +178,83 @@ class UpgradeEvidenceTests(unittest.TestCase):
             self.assertEqual([s["count"] for s in slots], counts)
 
 
+def package_fixture(path, key, version, *, changed=False):
+    with ZipFile(path, "w") as archive:
+        archive.writestr("horizon-mod.toml", f'id = "{key}"\nversion = "{version}"\napi = "0.2"\nside = "both"\n')
+        for material in TOOL["RECIPES"]["MATERIALS"]:
+            previous = f"minecraft:{material}"
+            for tier, prefix in enumerate(TOOL["TIERS"], 1):
+                recipes = f"data/{key}/recipe/"
+                if key == TOOL["MOD"]:
+                    block = prefix + material
+                    target = f"{key}:{block}"
+                    forward, reverse = recipes + block, recipes + block + "_unpack"
+                    archive.writestr(f"data/{key}/horizon/block/{block}.json",
+                                     json.dumps({"changed": True} if changed else {}))
+                    archive.writestr(f"assets/{key}/items/{block}.json", "{}")
+                else:
+                    target = f"{key}:{material}_{tier}"
+                    forward = recipes + f"compress/{material}_{tier}"
+                    reverse = recipes + f"decompress/{material}_{tier}"
+                archive.writestr(forward + ".json", json.dumps({
+                    "type": "minecraft:crafting_shaped", "key": {"#": previous},
+                    "pattern": ["###"] * 3, "result": {"id": target},
+                }))
+                archive.writestr(reverse + ".json", json.dumps({
+                    "type": "minecraft:crafting_shapeless", "ingredients": [target],
+                    "result": {"id": previous, "count": 9},
+                }))
+                previous = target
+    return {"file": path.name, "version": version, "sha256": sha256(path.read_bytes()).hexdigest()}
+
+
+class ComparisonLockTests(unittest.TestCase):
+    def test_explicit_versions_work_without_active_pins_and_still_reject_changed_data(self):
+        mod, vast = TOOL["MOD"], TOOL["VAST"]
+        recipes = TOOL["RECIPES"]
+        with TemporaryDirectory() as temporary:
+            cache = Path(temporary)
+            baseline = cache / "baseline.hmod"
+            candidate = cache / "candidate.hmod"
+            companion = cache / "companion.hmod"
+            pins = {
+                "compared_with": package_fixture(baseline, mod, "9.0.1"),
+                mod: package_fixture(candidate, mod, "9.0.2"),
+                vast: package_fixture(companion, vast, "8.0.0"),
+            }
+            inspected = recipes["EXPAND"]["inspect"](baseline)
+            overlay, _ = recipes["assemble"](baseline, companion, inspected, with_valor=False)
+            pins["overlay"] = {"file": OVERLAY, "sha256": sha256(overlay).hexdigest()}
+            lock = cache / "comparison.json"
+            lock.write_text(json.dumps(pins))
+            before, after = cache / "before", cache / "after"
+            fixture(before, overlay)
+            fixture(after, overlay, reverse=True)
+            args = [
+                str(candidate), str(before), "--after", str(after), "--chunk", "-1", "33",
+                "--player", str(PLAYER), "--cache", str(cache), "--comparison-lock", str(lock),
+            ]
+            with patch.dict(recipes["CATALOG"], clear=True), patch("sys.stdout", new_callable=StringIO) as output:
+                TOOL["main"](args)
+            self.assertIn("Compared Compact Blocks 9.0.1 and 9.0.2.", output.getvalue())
+            self.assertIn("slots match across the supplied fixture saves", output.getvalue())
+
+            with self.assertRaisesRegex(ValueError, "Manifest does not match"):
+                TOOL["verify_archives"](cache, candidate, pins | {mod: pins[mod] | {"version": "9.0.3"}})
+            pins[mod] = package_fixture(candidate, mod, "9.0.2", changed=True)
+            with self.assertRaisesRegex(ValueError, "Compact Blocks data or asset changed"):
+                TOOL["verify_archives"](cache, candidate, pins)
+
+
 class CachedArchiveTests(unittest.TestCase):
     @unittest.skipUnless(CANDIDATE.is_file(), "Set INFINITY_COMPACT_CANDIDATE to the reviewed 0.1.1 archive")
     def test_exact_cached_archives_with_disposable_save_copies(self):
-        old, vast = (CACHE / TOOL["LOCK"]["inputs"][key]["file"] for key in ("compact_blocks", "vastcompressed"))
+        old, vast = (CACHE / REVIEW[key]["file"] for key in ("compared_with", "vastcompressed"))
         if not old.is_file() or not vast.is_file():
             self.skipTest("Set INFINITY_CACHE to the cache with the pinned 0.1.0 and VastCompressed archives")
-        payload, _ = TOOL["RECIPES"]["prepare"](old, vast, with_valor=False)
+        recipes = TOOL["RECIPES"]
+        inspected = recipes["EXPAND"]["inspect"](old)
+        payload, _ = recipes["assemble"](old, vast, inspected, with_valor=False)
         with TemporaryDirectory() as temporary:
             folder = Path(temporary)
             before, after = folder / "before", folder / "after"
@@ -193,12 +264,16 @@ class CachedArchiveTests(unittest.TestCase):
                 str(CANDIDATE), str(before), "--after", str(after), "--chunk", "-1", "33",
                 "--player", str(PLAYER), "--cache", str(CACHE),
             ]
-            with patch("sys.stdout", new_callable=StringIO) as output:
+            with patch.dict(recipes["CATALOG"], clear=True), patch("sys.stdout", new_callable=StringIO) as output:
                 TOOL["main"](args)
             self.assertIn("Verified 51 Compact Blocks IDs", output.getvalue())
+            # Earlier local rehearsal scripts import the two helpers directly.
+            TOOL["verify_archives"](CACHE, CANDIDATE)
+            TOOL["compare_worlds"](TOOL["snapshot"](before, [CHUNK], [PLAYER]),
+                                   TOOL["snapshot"](after, [CHUNK], [PLAYER]))
             self.assertIn("slots match across the supplied fixture saves", output.getvalue())
-            with self.assertRaisesRegex(ValueError, "Archive checksum differs"):
-                TOOL["verify_archives"](CACHE, old)
+            with self.assertRaisesRegex(ValueError, "Archive checksum or size differs"):
+                TOOL["verify_archives"](CACHE, old, REVIEW)
 
 
 if __name__ == "__main__":

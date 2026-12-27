@@ -1,0 +1,65 @@
+{
+  "pack": "Full Outlands on Windows",
+  "minecraft": "26.4.1",
+  "nightly": "0342a42",
+  "ae2": "0.8.7-preview.12.1",
+  "jei": "0.5.0+infinity.3",
+  "infinity_core": "0.1.0+infinity.1",
+  "seed": 1,
+  "method": "Solo Survival continuation with ordinary movement, mining, crafting and respawn controls. The saved profile received the reviewed Infinity Core pickaxe repair between sessions. No operator commands, supplied items, teleports, save rewinds or tick changes.",
+  "reopen": {"block_position": [161, 28, 173], "total_xp": 42, "level": 4},
+  "nether": {"deaths": 2, "first_quartz_lost": 3, "some_supplies_lost": true, "new_quartz_mined": 8, "quartz_returned": 8, "xp_on_return": 45},
+  "replacement": {
+    "prepared_certus": {"carried": 3, "from_one_damaged_budding_block": 4, "charged": 2, "cut_to_dust": 5},
+    "quartz_glass_before_after": [1, 5],
+    "quartz_glass_inputs": {"ae2:certus_quartz_dust": 5, "minecraft:glass": 4},
+    "water_batches": 2,
+    "per_water_batch": {"ae2:charged_certus_quartz_crystal": 1, "minecraft:quartz": 1, "minecraft:redstone": 1},
+    "fluix_produced": 4,
+    "ingredients": {"ae2:fluix_crystal": 4, "ae2:fluix_glass_cable": 2, "ae2:quartz_glass": 2, "minecraft:iron_ingot": 4},
+    "nether_quartz_remaining": 7
+  },
+  "camp": {
+    "position": [162, 29, 173],
+    "facing": "west",
+    "powered": true,
+    "source": "The camp budding source wore out before the first mature cluster.",
+    "returned": {"ae2:growth_accelerator": 1}
+  },
+  "meteorite": {
+    "source_position": [174, 35, -185],
+    "accelerator_position": [174, 35, -186],
+    "cell_position": [174, 34, -186],
+    "carried_cell_ae": 36440,
+    "first_clusters": [
+      {"position": [174, 36, -185], "face": "up", "crystals": 4},
+      {"position": [174, 35, -184], "face": "south", "crystals": 4}
+    ],
+    "first_harvest_total": 8,
+    "pickaxe": "minecraft:stone_pickaxe",
+    "harvest": {
+      "clusters": 10,
+      "crystals": 40,
+      "clusters_by_face": {"up": 3, "south": 3, "north": 2, "west": 2},
+      "clusters_by_source": {"flawless": 7, "damaged_at_start": 3},
+      "damaged_source": {
+        "position": [173, 35, -186],
+        "before": "ae2:damaged_budding_quartz",
+        "after": "ae2:quartz_block",
+        "first_seen_as_quartz_at_harvest": 6
+      },
+      "stone_pick_damage_before_after": [89, 99]
+    },
+    "shutdown": {
+      "energy_spent_ae": 36400,
+      "packed_cell_ae": 40,
+      "ae_per_activation": 80,
+      "activations": 455,
+      "mature_cluster_left": [174, 35, -184],
+      "machine_pickups": {"ae2:growth_accelerator": 1, "ae2:energy_cell": 1},
+      "stone_pick_damage_after_each": [100, 101]
+    },
+    "return_to_camp": {"position": [164, 28, 170], "sand_collected": 5, "total_xp": 45, "level": 4,
+                       "restart_preserved_inventory_position_and_xp": true}
+  }
+}
