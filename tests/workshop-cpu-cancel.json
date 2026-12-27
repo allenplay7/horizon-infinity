@@ -1,0 +1,174 @@
+{
+  "calls_ms": {
+    "pause": [
+      [
+        0.069,
+        51.947
+      ],
+      [
+        0.0,
+        37.03
+      ]
+    ],
+    "cancel-paused": [
+      [
+        0.099,
+        43.399
+      ],
+      [
+        0.0,
+        27.73
+      ]
+    ],
+    "cancel-running": [
+      [
+        0.074,
+        43.952
+      ],
+      [
+        0.0,
+        28.216
+      ]
+    ]
+  },
+  "states": {
+    "loaded": {
+      "tick": 105632,
+      "sequence": 67440,
+      "paused": false,
+      "remaining": null,
+      "held": {},
+      "cell": {
+        "chest": 32,
+        "oak_log": 42
+      }
+    },
+    "paused": {
+      "tick": 105851,
+      "sequence": 105736,
+      "paused": true,
+      "remaining": 21,
+      "held": {
+        "oak_log": 39,
+        "oak_planks": 12
+      },
+      "cell": {
+        "chest": 32
+      }
+    },
+    "still": {
+      "tick": 105985,
+      "sequence": 105736,
+      "paused": true,
+      "remaining": 21,
+      "held": {
+        "oak_log": 39,
+        "oak_planks": 12
+      },
+      "cell": {
+        "chest": 32
+      }
+    },
+    "returned": {
+      "tick": 106004,
+      "sequence": 105736,
+      "paused": false,
+      "remaining": null,
+      "held": {},
+      "cell": {
+        "chest": 32,
+        "oak_log": 39,
+        "oak_planks": 12
+      }
+    },
+    "working": {
+      "tick": 106330,
+      "sequence": 106304,
+      "paused": false,
+      "remaining": 11,
+      "held": {
+        "oak_log": 18,
+        "oak_planks": 16
+      },
+      "cell": {
+        "chest": 32,
+        "oak_log": 20
+      }
+    },
+    "assembling": {
+      "tick": 106804,
+      "sequence": 106304,
+      "paused": false,
+      "remaining": 11,
+      "held": {
+        "oak_planks": 80,
+        "chest": 1
+      },
+      "cell": {
+        "chest": 32,
+        "oak_log": 20
+      }
+    },
+    "stopped": {
+      "tick": 106823,
+      "sequence": 106304,
+      "paused": false,
+      "remaining": null,
+      "held": {},
+      "cell": {
+        "chest": 34,
+        "oak_log": 20,
+        "oak_planks": 72
+      }
+    },
+    "settled": {
+      "tick": 106971,
+      "sequence": 106304,
+      "paused": false,
+      "remaining": null,
+      "held": {},
+      "cell": {
+        "chest": 34,
+        "oak_log": 20,
+        "oak_planks": 72
+      }
+    },
+    "rejoined": {
+      "tick": 107442,
+      "sequence": 106304,
+      "paused": false,
+      "remaining": null,
+      "held": {},
+      "cell": {
+        "chest": 34,
+        "oak_log": 20,
+        "oak_planks": 72
+      }
+    },
+    "resupplied": {
+      "tick": 107982,
+      "sequence": 107956,
+      "paused": false,
+      "remaining": 11,
+      "held": {
+        "oak_planks": 76,
+        "oak_log": 3
+      },
+      "cell": {
+        "chest": 34,
+        "oak_log": 16
+      }
+    },
+    "done": {
+      "tick": 108330,
+      "sequence": 107956,
+      "paused": false,
+      "remaining": null,
+      "held": {},
+      "cell": {
+        "chest": 45,
+        "oak_log": 16
+      }
+    }
+  }
+}

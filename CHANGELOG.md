@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Two Workshop guests cancelled the same AE2 job](docs/workshop-terminal.md#when-both-players-press-cancel) while paused and again during assembly. All materials were accounted for across restart and a new order.
+
 - Daily AE2 candidate checks compare 26 recipe, tag and loot files with the tested archive. The [Storage kit shopping list](docs/outlands.md#storage-kit-shopping-list) counts shared batches and leftovers. Check the staged recipes with `outlands-survival.py --storage-kit`.
 
 - [Two guests](docs/outlands-smoke.md#two-simultaneous-guests) loaded 25 recipe indexes. [Disconnecting with a crafting screen open](docs/outlands-multiplayer.md#before-disconnecting) exposed ingredients to other players. The reconnect test checks menus, cursors and each guest’s item counts.

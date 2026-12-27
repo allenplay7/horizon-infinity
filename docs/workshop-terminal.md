@@ -100,6 +100,25 @@ We sampled the two screens in sequence. This covers two local Survival guests us
 
 [Screen readings and inventories](../tests/workshop-cpu-display.json) · [Save checks](../tests/test_workshop_cpu_display.py) · [Repeat the screen check](../integrations/terminal/README.md#sample-two-cpu-windows)
 
+### When both players press Cancel
+
+**Wait for Ready before placing another order.** If two people are watching, agree who will control the job. In AE2 `+infinity.4`, Cancel sends a button number without the job identifier. A delayed click could reach a replacement order on the same CPU. We have not reproduced that delay in play.
+
+Two local guests pressed Cancel together on the same 1k CPU. The drive began with 32 chests and 42 oak logs. The cell had room for everything the CPU returned. Neither player took any items.
+
+| Order | Result in the shared cell |
+| --- | --- |
+| Pause a 21-chest order, then both cancel | 32 chests, 39 logs and 12 planks. The CPU returned the paused stock once. |
+| Request 11 chests, then both cancel during assembly | 34 chests, 20 logs and 72 planks. One chest was ready at the last reading and a second finished before cancellation took effect. |
+| Stop the server and reconnect both guests | The same 34 chests, 20 logs and 72 planks. No job remained. |
+| Request 11 more chests and let the order finish | 45 chests and 16 logs. Both patterns remained in the provider. The stopped save matched. |
+
+Each row accounts for **424 planks** when a log counts as four and a chest as eight. Finished crafts stayed crafted. Both guest inventories and cursors were empty at the checkpoints.
+
+This test used two offline Survival guests on a Windows loopback server, a copied test network, Creative Energy Cell, forced chunk loading during the trials, supplied logs and server teleports. The two control calls overlapped on each attempt. We did not measure packet arrival order or test a full cell.
+
+[Counts and call timings](../tests/workshop-cpu-cancel.json) · [Saved network checks](../tests/test_workshop_cpu_cancel.py)
+
 ## Scope
 
 The Windows solo test used a Survival character with supplied items, equipment and power. We clicked the actual menus on the wired, standard-size terminals. A separate [wireless test](workshop-wireless.md) used two CPUs and two assemblers. Other terminal sizes and a full Survival build still need testing.
