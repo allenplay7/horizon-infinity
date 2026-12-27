@@ -1,5 +1,8 @@
 # Unreleased
 
+- [Gather food for a longer trip](docs/outlands.md#what-worked-in-survival). The Survival player harvested 21 mature crops, made nine bread and cooked seven portions with five planks. The field and supplies survived a restart before the butcher visit.
+- [Check global PvP in a stopped world](docs/outlands-multiplayer.md#check-the-saved-pvp-rule). The read-only check recognized both settings on a dedicated Outlands server.
+
 - [Recover an interrupted Workshop order](docs/workshop-terminal.md#moving-the-storage-block-during-an-order) by placing the original 1k Crafting Storage block back on the network. Two guests passed it through a barrel and recovered the materials after two restarts.
 - [Check existing Outlands and Workshop installations](docs/compression.md#check-an-existing-installation) on either reviewed Compact Blocks version. The Outlands viewer now compares shared archives and world ZIPs. Native JEI users can add `--native-jei` to the pair checker. Core repair now checks the native viewer on the host too.
 

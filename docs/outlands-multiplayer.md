@@ -169,6 +169,24 @@ If the original value was true, restore it with `/gamerule minecraft:pvp true`. 
 
 Use `/team remove Friends` to remove the example team. Restore any previous memberships separately.
 
+### Check the saved PvP rule
+
+Stop the host cleanly first. From the pack source directory, run the [read-only checker](../tools/check-pvp.py) on the world directory that contains `level.dat`. For example, use this for a full Outlands server.
+
+```powershell
+python tools/check-pvp.py .\Server\InfinityOutlandsPlus
+```
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | The save explicitly disables global PvP. |
+| 1 | The save explicitly enables global PvP. |
+| 2 | The checker could not verify the rule. Check it in game before inviting players. The pinned build defaults to PvP on. |
+
+On a private Outlands server the checker reported enabled, then disabled after we changed the rule and stopped the server. The server still reported disabled on restart. After we restored the original value and stopped again, the checker reported enabled. Both checks left the file hash and modification time unchanged.
+
+This reads only the global rule in Horizon `0342a42` saves. It cannot verify a running server, team settings, container permissions or protection from explosives. Chunk Map claims do not secure shared storage.
+
 ### Seven axe swings
 
 On two non-operator guests, we tested a new iron axe for each swing. We reset both players to 20 health, disabled natural regeneration and checked health on the server. The crosshair pointed at a stationary zombie 2.1 blocks ahead. The other guest stood 1.3 blocks to the side and 1.8 blocks ahead. For direct hits, the guest took the zombie's place.

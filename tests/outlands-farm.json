@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-28",
+  "setup": "Full Outlands, Horizon 0342a42 on Windows, Minecraft 26.4.1, seed 1. Same Survival player as the Storage kit run. Stock AE2, JEI +infinity.3 and repaired Core. Terrain coordinates and normal control actions. No item grants, teleports or operator commands.",
+  "coal": {"position": [151, 28, 177], "yield": 13, "chamber": 5, "furnace": 1, "stored": 7, "ingots": 5},
+  "oak": {"position": [237, 67, 194], "yield": 6, "used_for_table": 1},
+  "farm": {
+    "right_click_crops": "2.0.1",
+    "harvested": {"wheat": 20, "carrots": 1},
+    "items": {"wheat": 20, "wheat_seeds": 39, "carrot": 3},
+    "immature_clicks": 3,
+    "extra_carrots_planted": 2,
+    "hay_bale": [242, 66, 196],
+    "bread": 9
+  },
+  "recovery": {
+    "trigger": "A zombie killed the player just after mining iron. The first recovery attempt ended in a second zombie death. Approaching from below recovered the last stacks. One bread was eaten before counting.",
+    "vein": [169, 22, 173],
+    "raw_iron": 8,
+    "first_death_stacks": 11,
+    "first_death_items": 102,
+    "xp_before_mining": 90,
+    "xp_after_recovery": 43,
+    "xp_after_smelting": 49
+  },
+  "smoker": {
+    "position": [218, 64, 138],
+    "oak_planks": 5,
+    "cooked_mutton": 5,
+    "cooked_porkchop": 2,
+    "xp_after": 86
+  },
+  "reopen": {
+    "plants": {"wheat": 26, "carrots": 3},
+    "food": 20,
+    "health": 20,
+    "bread": 8,
+    "wheat": 2,
+    "oak_log": 5,
+    "xp": 83,
+    "expedition": 7
+  }
+}
