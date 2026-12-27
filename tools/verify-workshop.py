@@ -1,5 +1,6 @@
 """Verify Workshop source pins and terminal fixes without executing mod code."""
 from io import BytesIO
+import json
 import os
 from pathlib import Path
 import runpy
@@ -64,6 +65,16 @@ def verify():
                 CHECK["source_hash"](source, integrated[key])
             if key == "jei_hzn":
                 tools["install_jei"](source, terminal)
+                # Also exercise the published .17.1 upgrade with real source bytes.
+                entries = json.loads((tools["TERMINAL"] / "jei.json").read_bytes())
+                for entry in entries:
+                    target = source / entry["path"]
+                    data = target.read_bytes()
+                    after = entry["after"].encode()
+                    if data.count(after) != 1:
+                        raise ValueError("Unrecognized Workshop JEI upgrade fragment")
+                    target.write_bytes(data.replace(after, entry["previous"].encode(), 1))
+                tools["upgrade_jei"](source, terminal)
                 print("Workshop JEI", terminal["jei"]["version"], "verified")
             print(key, pin["version"], "verified")
 

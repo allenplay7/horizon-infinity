@@ -1,5 +1,6 @@
 """Exercise the existing-profile repair with a launcher that never starts the game."""
 
+from hashlib import sha256
 import json
 from pathlib import Path
 import runpy
@@ -82,18 +83,26 @@ class TestWorkshopRepair(unittest.TestCase):
                     "jei_hzn": {"version": "0.10.12+foundry.17", "sha256": "old renderer"},
                     "other": {"version": "1", "sha256": "Reviewed code"}}
         self.new = self.old | {"dimstorage": self.old["dimstorage"] | {"sha256": "new"},
-                               "jei_hzn": {"version": "0.10.12+foundry.17.1", "sha256": "new renderer"}}
+                               "jei_hzn": {"version": "0.10.12+foundry.17.2", "sha256": "new renderer"}}
+        previous_jei = {"version": "0.10.12+foundry.17.1", "sha256": "previous renderer"}
         self.revisions = {
             True: self.old,
             "menus": self.old | {"dimstorage": self.old["dimstorage"] | {"sha256": "menus"}},
             "hoppers": self.old | {"dimstorage": self.new["dimstorage"]},
+            "terminal": self.new | {"jei_hzn": previous_jei},
             False: self.new,
         }
         self.pins = {
             "pack/workshop-dimstorage.json": {"original": "old", "menus": "menus", "source": "new"},
             "pack/workshop-terminal.json": {
-                "jei": {"original": "old renderer", "source": "new renderer", "version": self.new["jei_hzn"]["version"]},
-                "ae2": {"original": "old WASM", "sha256": "new WASM", "original_file": archive, "file": archive},
+                "jei": {
+                    "original": "old renderer", "source": "new renderer", "version": self.new["jei_hzn"]["version"],
+                    "previous_source": previous_jei["sha256"], "previous_version": previous_jei["version"],
+                },
+                "ae2": {
+                    "original": "old WASM", "sha256": "new WASM", "original_file": archive, "file": archive,
+                    "previous_sha256": sha256(b"previous WASM").hexdigest(),
+                },
             },
         }
         old_hashes = {name: row["sha256"] for name, row in self.old.items()}
@@ -117,8 +126,11 @@ class TestWorkshopRepair(unittest.TestCase):
         self.reuse = Mock(return_value=None)
         self.verify_engine = Mock(return_value=self.engine)
         self.patch_jei = Mock(side_effect=self.install_jei)
+        self.upgrade_jei = Mock(side_effect=self.install_jei)
         self.patch_ae2 = Mock(side_effect=lambda original, _: {
             b"old WASM": b"new WASM"}[original])
+        self.stock_ae2 = Mock(return_value=b"old WASM")
+        self.enterContext(patch.dict(GLOBALS, stock_ae2=self.stock_ae2))
         self.fix_chest = Mock(side_effect=lambda project, _: (
             (project / "src/support.rs").write_bytes(b"new"),
             (project / "src/lib.rs").write_bytes(b"hook")))
@@ -126,7 +138,8 @@ class TestWorkshopRepair(unittest.TestCase):
                                      verify_engine=self.verify_engine,
                                      projects=lambda legacy=False: self.revisions[legacy],
                                      tool=lambda name: {"workshop-terminal": {
-                                         "install_jei": self.patch_jei, "ae2_payload": self.patch_ae2}}[name]))
+                                         "install_jei": self.patch_jei, "upgrade_jei": self.upgrade_jei,
+                                         "ae2_payload": self.patch_ae2}}[name]))
         self.enterContext(patch.dict(GLOBALS["PAIR"], read=self.pins.__getitem__))
         self.enterContext(patch.dict(GLOBALS["CHECK"], native_pins=lambda **_: (None, {key: {} for key in self.old}),
                                      source_hash=self.source_hash))
@@ -195,6 +208,73 @@ class TestWorkshopRepair(unittest.TestCase):
         self.patch_ae2.assert_called_once()
         self.assertEqual(self.launcher.builds, 1)
         self.assertEqual(self.save.read_bytes(), b"existing world")
+
+    def set_previous_terminal_revision(self):
+        self.set_chest_revision("terminal")
+        previous = self.revisions["terminal"]["jei_hzn"]["sha256"]
+        for path in self.jei_files:
+            path.write_bytes(previous.encode())
+        for path in self.archives:
+            path.write_bytes(b"previous WASM")
+        for path, field in ((self.combined, "native_sources"), (self.receipt, "native")):
+            data = json.loads(path.read_bytes())
+            data[field]["jei_hzn"] = previous
+            if path == self.receipt:
+                for side in ("client", "server"):
+                    data[side]["ae2_horizon"] = self.pins["pack/workshop-terminal.json"]["ae2"]["previous_sha256"]
+            path.write_text(json.dumps(data))
+        return tuple(path.read_bytes() for path in self.files)
+
+    def test_upgrade_previous_viewer_and_ae2(self):
+        self.set_previous_terminal_revision()
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.assertEqual(self.check.call_args_list[0].kwargs, {"legacy": "terminal"})
+        self.assertEqual(self.check.call_args_list[1].kwargs, {})
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertTrue(self.launcher.rows[0]["selected"])
+        self.assertEqual(self.launcher.builds, 1)
+        self.reuse.assert_called_once_with(self.versions, self.new)
+        self.patch_jei.assert_not_called()
+        self.fix_chest.assert_not_called()
+        self.upgrade_jei.assert_called_once()
+        self.patch_ae2.assert_called_once_with(b"old WASM", self.pins["pack/workshop-terminal.json"])
+        self.stock_ae2.assert_called_once()
+        for path in self.jei_files:
+            self.assertEqual(path.read_bytes(), b"new renderer")
+        for path in self.archives:
+            self.assertEqual(path.read_bytes(), b"new WASM")
+        receipt = json.loads(self.receipt.read_bytes())
+        self.assertEqual(receipt["native"]["jei_hzn"], "new renderer")
+        for side in ("client", "server"):
+            self.assertEqual(receipt[side]["ae2_horizon"], "new WASM")
+        self.assertEqual(self.save.read_bytes(), b"existing world")
+        self.assertFalse(REPAIR(self.launcher, self.versions)[1])
+
+    def test_previous_terminal_precheck_failure_keeps_previous_install(self):
+        before = self.set_previous_terminal_revision()
+        self.check.side_effect = ValueError("precheck failed")
+        with self.assertRaisesRegex(ValueError, "precheck failed"):
+            REPAIR(self.launcher, self.versions)
+        self.patch_ae2.assert_not_called()
+        self.assertEqual(tuple(path.read_bytes() for path in self.files), before)
+
+    def test_previous_terminal_reuses_verified_engine(self):
+        self.set_previous_terminal_revision()
+        self.reuse.return_value = self.engine
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertEqual(self.launcher.builds, 0)
+        self.upgrade_jei.assert_called_once()
+
+    def test_previous_terminal_failed_final_check_rolls_back(self):
+        before = self.set_previous_terminal_revision()
+        self.check.side_effect = [None, ValueError("final check failed")]
+        with self.assertRaisesRegex(ValueError, "final check failed"):
+            REPAIR(self.launcher, self.versions)
+        self.assertEqual(tuple(path.read_bytes() for path in self.files), before)
+        self.assertEqual(self.launcher.rows[1]["version"], OLD)
+        self.assertTrue(self.launcher.rows[0]["selected"])
+        self.assertFalse((self.workshop / ".repair-dimstorage").exists())
 
     def test_mismatched_ae2_archives_never_build(self):
         self.archives[1].write_bytes(b"unexpected")

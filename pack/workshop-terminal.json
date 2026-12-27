@@ -1,17 +1,20 @@
 {
   "jei": {
     "original": "853a78f6a0a40592b14289f747305db5d6b3645aa844adee18d2daa473e537a7",
-    "source": "bdd707c474e99ef0eb7ab6f41ebaa94d8a845bb1bbfca8940e2fc9b7dd4d88f9",
-    "version": "0.10.12+foundry.17.1",
-    "commit": "a11a04d95a5de855abbd1ab2345c0a79b04df820",
-    "archive_sha256": "94719c66f29ed5f73ef9e16ce52717d5097f841d02189692806eb1522ec3efd0"
+    "source": "873a1505789c463d83b7fcc3918a6a30066dab63debbc8cf18eaab89b2419f85",
+    "version": "0.10.12+foundry.17.2",
+    "commit": "ffb64b0eb97d6df365501d387eaa6bff9b5b77c4",
+    "archive_sha256": "f8546700a4234b76bc60679e52ee0f7ce2b20bde6729e96fb0b498413a98a109",
+    "previous_version": "0.10.12+foundry.17.1",
+    "previous_source": "bdd707c474e99ef0eb7ab6f41ebaa94d8a845bb1bbfca8940e2fc9b7dd4d88f9"
   },
   "ae2": {
     "original": "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952",
     "file": "ae2_horizon-0.8.7-preview.12.1.hmod",
     "original_file": "ae2_horizon-0.8.7-preview.12.1.hmod",
-    "version": "0.8.7-preview.12.1+infinity.1",
-    "sha256": "0c6441a748df06f4a231c4ea6ab05af40c54eb95d83489a3c9fc3937b326ce6d",
-    "delta_sha256": "e7fe63917b0fcd172cc0a7767d5538483ee6990b0743a971da3e70036022eeec"
+    "version": "0.8.7-preview.12.1+infinity.2",
+    "sha256": "ecf347e3f4e3fd07659821fb15271316ecdefcf0896e8e1b44e0234693d850e9",
+    "delta_sha256": "7dfb421183877e3c40347efd4d4402e39cb1865621c2063c23fb0e8ae40fba0b",
+    "previous_sha256": "0c6441a748df06f4a231c4ea6ab05af40c54eb95d83489a3c9fc3937b326ce6d"
   }
 }

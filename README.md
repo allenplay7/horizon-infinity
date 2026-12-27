@@ -25,7 +25,7 @@ Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Open **InfinityOutla
 
 ## Compatibility
 
-[Included extras and exclusions](docs/setup.md#add-the-tested-extras) · [Sharing an ME terminal network](docs/workshop-terminal.md#two-players-sharing-one-cell)
+[Included extras and exclusions](docs/setup.md#add-the-tested-extras) · [Sharing an ME terminal network](docs/workshop-terminal.md#two-players-sharing-one-cell) · [Wireless terminals and parallel crafting](docs/workshop-wireless.md)
 
 - [Outlands checks](docs/outlands-checks.md) · [All 119 Workshop packages](docs/workshop-coverage.md) · [World and portal checks](docs/world-checks.md) · [Installed mods](docs/ports/included.md) · [Available ports and alternatives](docs/ports/available.md) · [Still to port](docs/ports/missing.md) · [Data packs](docs/content.md)
 - [Settings by mod](docs/workshop-config-index.md) · [ATM10 setting differences](docs/atm-settings.md) · [Known issues](docs/limitations.md) · [Horizon limits](docs/limitations.md#horizon-and-launcher) · [Mod API limits](docs/limitations.md#mod-api-and-integrations)

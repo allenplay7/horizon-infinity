@@ -1,19 +1,23 @@
 # ME crafting and recipe transfer
 
-[Workshop installation](setup.md#install-workshop-with-outlands) · [Mod checklist](workshop-coverage.md) · [Technical details](../integrations/terminal/README.md)
+[Workshop installation](setup.md#install-workshop-with-outlands) · [Mod checklist](workshop-coverage.md) · [Wireless crafting](workshop-wireless.md) · [Technical details](../integrations/terminal/README.md)
 
 ## Update Workshop
 
 An older build can leave the ME crafting screen blank on first use. The player inventory may still be visible. If that happens, close the game before moving anything. Horizon stopped the AE2 module after a client update exceeded its time limit.
 
-The full Workshop installer now includes both fixes. If you already installed Workshop, **close the game and stop the server**. Back up your saves. In PowerShell, run these commands from the updated project folder.
+Update even if you already installed the first ME fix. AE2 `+infinity.1` could time out while opening the world. The current `+infinity.2` waits until you use a terminal to load the recipe list. If you already installed Workshop, **close the game and stop the server**. Back up your saves. In PowerShell, run these commands from the updated project folder.
 
 ```powershell
 python tools/repair-workshop.py --trust-native-code
 python tools/install.py --check-workshop
 ```
 
-Use this repair even if you already updated DimStorage. It checks the original packages, updates the same launcher profile and local server, and keeps your saves. Native code runs with your Windows account permissions. Update every guest and host together. When Horizon lists the two changed mods, check that they are `ae2_horizon` and `jei_hzn`, then choose **Back Up and Open**. If you skipped earlier repairs, check any additional changes before proceeding. The regular Outlands profile uses a different recipe viewer.
+The repair checks the original packages and updates the same profile and local server. It keeps your saves. Native code runs with your Windows account permissions. Update every guest and host together.
+
+Expect changes to `ae2_horizon` and `jei_hzn`, even if you installed the first ME fix. The repair reuses a matching native build or compiles one for the updated JEI companion. It also includes earlier DimStorage fixes.
+
+Review the changes and choose **Back Up and Open**. If a recipe does not transfer immediately after opening the first terminal, wait a few seconds and try again. The regular Outlands profile uses a different recipe viewer.
 
 ## Send raw iron to a Foundry furnace
 
@@ -59,6 +63,6 @@ The stopped server save also held one chest in the cell. The guests used local t
 
 ## Scope
 
-The Windows solo test used a Survival character with supplied items, equipment and power. We clicked the actual menus on the wired, standard-size terminals. The tests cover one CPU and one assembler. Wireless terminals, other terminal sizes, multiple simultaneous CPU orders and a full Survival build still need testing.
+The Windows solo test used a Survival character with supplied items, equipment and power. We clicked the actual menus on the wired, standard-size terminals. A separate [wireless test](workshop-wireless.md) used two CPUs and two assemblers. Other terminal sizes and a full Survival build still need testing.
 
 [Recorded inventories](../tests/workshop-terminal.json) · [Save checks](../tests/test_workshop_terminal_save.py) · [Source and build details](../integrations/terminal/README.md)

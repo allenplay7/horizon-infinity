@@ -37,7 +37,7 @@ class WorkshopTerminalTests(unittest.TestCase):
         fixture = patch.dict(INSTALL_JEI.__globals__, TERMINAL=self.integration)
         fixture.start()
         self.addCleanup(fixture.stop)
-        version = "0.10.12+foundry.17.1"
+        version = "0.10.12+foundry.17.2"
         self.entries = [
             {"path": "src/render.rs", "before": "before", "after": "after"},
             {"path": "horizon-mod.toml", "before": 'version = "stock"', "after": f'version = "{version}"'},
@@ -73,6 +73,22 @@ class WorkshopTerminalTests(unittest.TestCase):
         for name, original in self.stock.items():
             self.assertEqual((self.project / name).read_bytes(), original)
             self.assertTrue((self.project / name).samefile(self.links / name))
+
+    def test_upgrade_uses_the_prior_jei_fragments_and_only_their_source(self):
+        for entry in self.entries:
+            entry["previous"] = entry["before"]
+            entry["before"] = "earlier release"
+        self.write_jei_patch()
+        self.pin["jei"]["previous_source"] = self.pin["jei"]["original"]
+        self.pin["jei"]["original"] = "not the previous source"
+        with self.assertRaisesRegex(ValueError, "JEI source"):
+            INSTALL_JEI(self.project, self.pin)
+        TOOL["upgrade_jei"](self.project, self.pin)
+        self.assertEqual(SOURCE_HASH(self.project), self.pin["jei"]["source"])
+        for name, original in self.stock.items():
+            self.assertEqual((self.links / name).read_bytes(), original)
+        with self.assertRaisesRegex(ValueError, "JEI source"):
+            TOOL["upgrade_jei"](self.project, self.pin)
 
     def test_replaces_only_reviewed_files_and_preserves_links(self):
         INSTALL_JEI(self.project, self.pin)

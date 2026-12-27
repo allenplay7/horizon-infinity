@@ -58,17 +58,18 @@ def projects(*, legacy=False):
         raise ValueError("Unexpected base DimStorage source")
     if legacy == "menus":
         sources["dimstorage"] = chest["menus"]
-    elif legacy in (False, "hoppers"):
+    elif legacy in (False, "hoppers", "terminal"):
         sources["dimstorage"] = chest["source"]
     _, pins = tool("check-trial")["native_pins"](foundry_jei=True)
     if len(sources) != 33 or sources.keys() != pins.keys():
         raise ValueError("Unexpected Workshop project list")
-    if not legacy:
+    if legacy in (False, "terminal"):
         viewer = PAIR["read"]("pack/workshop-terminal.json")["jei"]
         if sources["jei_hzn"] != viewer["original"]:
             raise ValueError("Unexpected original Workshop viewer")
-        sources["jei_hzn"] = viewer["source"]
-        pins["jei_hzn"] = pins["jei_hzn"] | {"version": viewer["version"]}
+        prefix = "previous_" if legacy == "terminal" else ""
+        sources["jei_hzn"] = viewer[prefix + "source"]
+        pins["jei_hzn"] = pins["jei_hzn"] | {"version": viewer[prefix + "version"]}
     return {k: {"version": pins[k]["version"], "sha256": v} for k, v in sources.items()}
 
 
@@ -128,7 +129,7 @@ def check_home(instance, versions, *, legacy=False):
     except ValueError as error:
         if legacy:
             raise
-        for previous in (True, "menus", "hoppers"):
+        for previous in (True, "menus", "hoppers", "terminal"):
             try:
                 verify_engine(versions, instance["version"], projects(legacy=previous))
                 break
@@ -136,7 +137,7 @@ def check_home(instance, versions, *, legacy=False):
                 continue
         else:
             raise error from None
-        if previous == "hoppers":
+        if previous in ("hoppers", "terminal"):
             raise ValueError("AE2 terminals can stop responding on this Workshop build. "
                              "Stop both games and run python tools/repair-workshop.py --trust-native-code")
         raise ValueError("This Workshop build can lose or duplicate DimStorage items across dimensions. "
@@ -148,7 +149,10 @@ def check_home(instance, versions, *, legacy=False):
         raise ValueError("Workshop server resources differ from the prepared nightly")
     if settings["server"].get("online_mode") is not True:
         raise ValueError("Workshop server authentication is disabled")
-    PAIR["check"](extra, client=home)
+    if legacy == "terminal":
+        PAIR["check"](extra, client=home, previous_ae2=True)
+    else:
+        PAIR["check"](extra, client=home)
 
 
 def fresh_home(instance, before, *, pending=False):

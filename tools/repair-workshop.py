@@ -1,6 +1,7 @@
 """Update DimStorage and the AE2 terminal in an existing Workshop installation."""
 
 import argparse
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -65,6 +66,36 @@ def replace_receipt(content, updates):
     return (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
 
 
+def stage_sources(root, scratch, old, new, project_names, chest, terminal, terminal_tool):
+    changed_projects = {"jei_hzn"}
+    if old["dimstorage"] != new["dimstorage"]:
+        changed_projects.add("dimstorage")
+    stage = scratch / "native-source"
+    project_names = project_names or changed_projects
+    for name in project_names:
+        # Only the projects patched below need private source files.
+        copier = shutil.copy2 if name in changed_projects else os.link
+        shutil.copytree(root / "native-source" / name, stage / name, symlinks=True, copy_function=copier)
+    verify_sources(stage, {name: old[name] for name in project_names})
+    if "dimstorage" in changed_projects:
+        FIX["install"](stage / "dimstorage", chest)
+    upgrade = old["jei_hzn"]["sha256"] == terminal["jei"]["previous_source"]
+    terminal_tool["upgrade_jei" if upgrade else "install_jei"](stage / "jei_hzn", terminal)
+    verify_sources(stage, {name: new[name] for name in project_names})
+    return stage
+
+
+def stock_ae2(ae2):
+    pin = PAIR["read"]("pack/pack.lock.json")["ae2_horizon"]
+    if pin["sha256"] != ae2["original"] or not pin["url"].endswith("/" + ae2["original_file"]):
+        raise ValueError("Unexpected Workshop AE2 input")
+    cache = Path(os.getenv("INFINITY_CACHE", TOOLS.parent / ".cache")).resolve()
+    hashed = cache / "combined" / (pin["sha256"] + ".hmod")
+    if hashed.is_file() and not hashed.is_symlink() and PAIR["digest"](hashed) == pin["sha256"]:
+        return hashed.read_bytes()
+    return WORKSHOP["tool"]("build-pack")["registry_file"]("ae2_horizon", pin, cache).read_bytes()
+
+
 def repair(launcher, versions):
     query = launcher.query
 
@@ -109,6 +140,10 @@ def repair(launcher, versions):
                 or old["jei_hzn"]["sha256"] != jei["original"]
                 or new != old | {"dimstorage": new["dimstorage"], "jei_hzn": new["jei_hzn"]}):
             raise ValueError("Unexpected Workshop repair pins")
+    previous_jei = {"sha256": jei["previous_source"], "version": jei["previous_version"]}
+    previous["terminal"] = WORKSHOP["projects"](legacy="terminal")
+    if previous["terminal"] != new | {"jei_hzn": previous_jei}:
+        raise ValueError("Unexpected previous Workshop terminal pins")
     archive = ae2["file"]
     if archive != ae2["original_file"] or Path(archive).name != archive or not archive.endswith(".hmod"):
         raise ValueError("Expected a same-name AE2 archive replacement")
@@ -135,6 +170,8 @@ def repair(launcher, versions):
             break
     else:
         raise ValueError("Unrecognized Workshop source receipt")
+    upgrading_terminal = revision == "terminal"
+    archive_before = ae2["previous_sha256"] if upgrading_terminal else ae2["original"]
     WORKSHOP["check_home"](original, versions, legacy=revision)
     verify_sources(root / "native-source", old)
     scratch.mkdir()
@@ -142,10 +179,8 @@ def repair(launcher, versions):
     changed = []
     launcher_changed = False
     try:
-        changed_projects = {"jei_hzn"}
         source_files = JEI_FILES
-        if revision != "hoppers":
-            changed_projects.add("dimstorage")
+        if old["dimstorage"] != new["dimstorage"]:
             source_files += (SUPPORT, SUPPORT.with_name("lib.rs"))
         paths = (*(root / name for name in source_files), combined_file, receipt, *mod_paths, config)
         originals = {}
@@ -154,31 +189,22 @@ def repair(launcher, versions):
             originals[path] = path.read_bytes()
         receipt_updates = [(("native",), old_hashes, new_hashes)]
         receipt_updates.extend(
-            ((side, "ae2_horizon"), ae2["original"], ae2["sha256"]) for side in ("client", "server")
+            ((side, "ae2_horizon"), archive_before, ae2["sha256"]) for side in ("client", "server")
         )
-        updated = {
-            combined_file: replace_receipt(originals[combined_file], [(("native_sources",), old_hashes, new_hashes)]),
-            receipt: replace_receipt(originals[receipt], receipt_updates),
-        }
+        updated = {receipt: replace_receipt(originals[receipt], receipt_updates)}
         terminal_tool = WORKSHOP["tool"]("workshop-terminal")
         if originals[mod_paths[0]] != originals[mod_paths[1]]:
             raise ValueError("The client and server AE2 archives differ")
-        payload = terminal_tool["ae2_payload"](originals[mod_paths[0]], terminal)
+        if upgrading_terminal and sha256(originals[mod_paths[0]]).hexdigest() != archive_before:
+            raise ValueError("The installed AE2 archive differs from the previous Workshop pin")
+        base_ae2 = stock_ae2(ae2) if upgrading_terminal else originals[mod_paths[0]]
+        payload = terminal_tool["ae2_payload"](base_ae2, terminal)
         updated.update(dict.fromkeys(mod_paths, payload))
+        updated[combined_file] = replace_receipt(
+            originals[combined_file], [(("native_sources",), old_hashes, new_hashes)])
         build = WORKSHOP["reuse_engine"](versions, new)
-        stage = scratch / "native-source"
-        project_names = old.keys() if build is None else changed_projects
-        for name in project_names:
-            # Only the projects patched below need private source files.
-            copier = shutil.copy2 if name in changed_projects else os.link
-            shutil.copytree(root / "native-source" / name, stage / name, symlinks=True, copy_function=copier)
-        staged_old = {name: old[name] for name in project_names}
-        staged_new = {name: new[name] for name in project_names}
-        verify_sources(stage, staged_old)
-        if "dimstorage" in changed_projects:
-            FIX["install"](stage / "dimstorage", chest)
-        terminal_tool["install_jei"](stage / "jei_hzn", terminal)
-        verify_sources(stage, staged_new)
+        stage = stage_sources(root, scratch, old, new, old.keys() if build is None else (),
+                              chest, terminal, terminal_tool)
         updated.update({root / name: (scratch / name).read_bytes() for name in source_files})
         if current()["version"] != old_version:
             raise ValueError("Workshop launcher version changed during repair")
@@ -191,8 +217,8 @@ def repair(launcher, versions):
             query("instance", "version", ident, build.name)
         if build.name == old_version or current()["version"] != build.name:
             raise ValueError("Launcher did not select the repaired Workshop version")
-
         updated[config] = replace_engine(originals[config], build / "horizon-client.exe")
+
         for index, path in enumerate(paths):
             before, after = originals[path], updated[path]
             PAIR["ordinary"](path)

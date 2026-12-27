@@ -1,0 +1,346 @@
+{
+  "version": "0.8.7-preview.12.1+infinity.2",
+  "charger_samples": [
+    2400,
+    20800
+  ],
+  "stored_logs": [
+    96,
+    96,
+    32,
+    96,
+    96,
+    8
+  ],
+  "parallel": {
+    "104,-101": {
+      "cpu": "103,-100",
+      "start": 70418,
+      "end": 70438
+    },
+    "105,-100": {
+      "cpu": "102,-101",
+      "start": 70414,
+      "end": 70434
+    }
+  },
+  "pending": {
+    "101,-99": {
+      "Items": [
+        {
+          "Slot": 0,
+          "count": 4,
+          "id": "ae2:wireless_booster"
+        }
+      ],
+      "id": "ae2:wireless_access_point",
+      "x": 101,
+      "y": 220,
+      "z": -99
+    },
+    "101,-100": {
+      "Items": [
+        {
+          "Slot": 0,
+          "components": {
+            "minecraft:custom_data": {
+              "ae2:cell": {
+                "a": [
+                  8
+                ],
+                "k": [
+                  "minecraft:oak_log|0|0|"
+                ]
+              }
+            }
+          },
+          "count": 1,
+          "id": "ae2:item_storage_cell_1k"
+        }
+      ],
+      "ae2_wireless_instance": 68200,
+      "id": "ae2:drive",
+      "x": 101,
+      "y": 220,
+      "z": -100
+    },
+    "102,-101": {
+      "ae2_crafting_job": {
+        "inventory": [
+          {
+            "count": 32,
+            "key": "minecraft:oak_planks|0|0|"
+          },
+          {
+            "count": 56,
+            "key": "minecraft:oak_log|0|0|"
+          }
+        ],
+        "output": "minecraft:oak_planks|0|0|",
+        "remaining": 256,
+        "sequence": 70264,
+        "tasks": [
+          {
+            "count": 56,
+            "key": "ae2:crafting_pattern|0|0|0a0a00156d696e6563726166743a637573746f6d5f646174610a000b6165325f7061747465726e090004677269640a00000009030005636f756e7400000001080002696400116d696e6563726166743a6f616b5f6c6f6700000000000000000008000672656369706500146d696e6563726166743a6f616b5f706c616e6b73000009000e6d696e6563726166743a6c6f72650a000000010800097472616e736c617465001e6775692e6165322e686f72697a6f6e2e7061747465726e5f726573756c74090004776974680a0000000203000000000004000800097472616e736c617465001a626c6f636b2e6d696e6563726166742e6f616b5f706c616e6b73000000"
+          }
+        ],
+        "work": [
+          {
+            "machine": [
+              105,
+              220,
+              -100
+            ],
+            "until": 70458
+          }
+        ]
+      },
+      "ae2_sequence": 70264,
+      "ae2_wireless_instance": 68200,
+      "id": "ae2:1k_crafting_storage",
+      "x": 102,
+      "y": 220,
+      "z": -101
+    },
+    "103,-100": {
+      "ae2_crafting_job": {
+        "inventory": [
+          {
+            "count": 23,
+            "key": "minecraft:oak_log|0|0|"
+          },
+          {
+            "count": 4,
+            "key": "minecraft:oak_planks|0|0|"
+          }
+        ],
+        "output": "minecraft:chest|0|0|",
+        "remaining": 12,
+        "sequence": 70412,
+        "tasks": [
+          {
+            "count": 23,
+            "key": "ae2:crafting_pattern|0|0|0a0a00156d696e6563726166743a637573746f6d5f646174610a000b6165325f7061747465726e090004677269640a00000009030005636f756e7400000001080002696400116d696e6563726166743a6f616b5f6c6f6700000000000000000008000672656369706500146d696e6563726166743a6f616b5f706c616e6b73000009000e6d696e6563726166743a6c6f72650a000000010800097472616e736c617465001e6775692e6165322e686f72697a6f6e2e7061747465726e5f726573756c74090004776974680a0000000203000000000004000800097472616e736c617465001a626c6f636b2e6d696e6563726166742e6f616b5f706c616e6b73000000"
+          },
+          {
+            "count": 12,
+            "key": "ae2:crafting_pattern|0|0|0a0a00156d696e6563726166743a637573746f6d5f646174610a000b6165325f7061747465726e090004677269640a00000009030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b7300030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b7300030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b7300030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b730000030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b7300030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b7300030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b7300030005636f756e7400000001080002696400146d696e6563726166743a6f616b5f706c616e6b7300080006726563697065000f6d696e6563726166743a6368657374000009000e6d696e6563726166743a6c6f72650a000000010800097472616e736c617465001e6775692e6165322e686f72697a6f6e2e7061747465726e5f726573756c74090004776974680a0000000203000000000001000800097472616e736c6174650015626c6f636b2e6d696e6563726166742e6368657374000000"
+          }
+        ],
+        "work": []
+      },
+      "ae2_sequence": 70412,
+      "ae2_wireless_instance": 68200,
+      "id": "ae2:1k_crafting_storage",
+      "x": 103,
+      "y": 220,
+      "z": -100
+    },
+    "104,-101": {
+      "ae2_crafting_cpu": [
+        103,
+        220,
+        -100
+      ],
+      "ae2_crafting_start": 70418,
+      "ae2_crafting_until": 70438,
+      "id": "ae2:molecular_assembler",
+      "x": 104,
+      "y": 220,
+      "z": -101
+    },
+    "105,-100": {
+      "ae2_crafting_cpu": [
+        102,
+        220,
+        -101
+      ],
+      "ae2_crafting_start": 70438,
+      "ae2_crafting_until": 70458,
+      "id": "ae2:molecular_assembler",
+      "x": 105,
+      "y": 220,
+      "z": -100
+    }
+  },
+  "finished": {
+    "101,-99": {
+      "Items": [
+        {
+          "Slot": 0,
+          "count": 4,
+          "id": "ae2:wireless_booster"
+        }
+      ],
+      "id": "ae2:wireless_access_point",
+      "x": 101,
+      "y": 220,
+      "z": -99
+    },
+    "101,-100": {
+      "Items": [
+        {
+          "Slot": 0,
+          "components": {
+            "minecraft:custom_data": {
+              "ae2:cell": {
+                "a": [
+                  12,
+                  8,
+                  256
+                ],
+                "k": [
+                  "minecraft:chest|0|0|",
+                  "minecraft:oak_log|0|0|",
+                  "minecraft:oak_planks|0|0|"
+                ]
+              }
+            }
+          },
+          "count": 1,
+          "id": "ae2:item_storage_cell_1k"
+        }
+      ],
+      "ae2_wireless_instance": 68200,
+      "id": "ae2:drive",
+      "x": 101,
+      "y": 220,
+      "z": -100
+    },
+    "102,-101": {
+      "ae2_sequence": 70264,
+      "ae2_wireless_instance": 68200,
+      "id": "ae2:1k_crafting_storage",
+      "x": 102,
+      "y": 220,
+      "z": -101
+    },
+    "103,-100": {
+      "ae2_sequence": 70412,
+      "ae2_wireless_instance": 68200,
+      "id": "ae2:1k_crafting_storage",
+      "x": 103,
+      "y": 220,
+      "z": -100
+    },
+    "104,-101": {
+      "ae2_crafting_cpu": [
+        102,
+        220,
+        -101
+      ],
+      "ae2_crafting_start": 71677,
+      "ae2_crafting_until": 71697,
+      "id": "ae2:molecular_assembler",
+      "x": 104,
+      "y": 220,
+      "z": -101
+    },
+    "105,-100": {
+      "ae2_crafting_cpu": [
+        102,
+        220,
+        -101
+      ],
+      "ae2_crafting_start": 71698,
+      "ae2_crafting_until": 71718,
+      "id": "ae2:molecular_assembler",
+      "x": 105,
+      "y": 220,
+      "z": -100
+    }
+  },
+  "transfer": {
+    "viewer": "0.10.12+foundry.17.2",
+    "menus": {
+      "wire-ok": [
+        [
+          0,
+          "ae2:wireless_crafting_terminal",
+          1
+        ],
+        [
+          336,
+          "minecraft:oak_log",
+          1
+        ],
+        [
+          345,
+          "minecraft:oak_planks",
+          4
+        ]
+      ],
+      "denied": [
+        [
+          0,
+          "ae2:wireless_crafting_terminal",
+          1
+        ]
+      ],
+      "boostrecipe": [
+        [
+          0,
+          "ae2:wireless_crafting_terminal",
+          1
+        ],
+        [
+          336,
+          "minecraft:oak_log",
+          8
+        ],
+        [
+          345,
+          "minecraft:oak_planks",
+          4
+        ]
+      ]
+    },
+    "cell": [
+      {
+        "chest": 12,
+        "oak_log": 8,
+        "oak_planks": 256
+      },
+      {
+        "chest": 12,
+        "oak_log": 8,
+        "oak_planks": 256
+      },
+      {
+        "chest": 12,
+        "oak_log": 7,
+        "oak_planks": 256
+      },
+      {
+        "chest": 12,
+        "oak_log": 8,
+        "oak_planks": 256
+      },
+      {
+        "chest": 12,
+        "oak_log": 8,
+        "oak_planks": 256
+      },
+      {
+        "chest": 12,
+        "oak_planks": 256
+      },
+      {
+        "chest": 12,
+        "oak_log": 8,
+        "oak_planks": 256
+      },
+      {
+        "chest": 12,
+        "oak_log": 8,
+        "oak_planks": 256
+      },
+      {
+        "chest": 12,
+        "oak_log": 8,
+        "oak_planks": 256
+      }
+    ]
+  }
+}

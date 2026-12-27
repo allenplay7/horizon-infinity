@@ -5,7 +5,7 @@
  namespaces = ["ae2"]
  name = "Applied Energistics 2 (Horizon preview)"
 -version = "0.8.7-preview.12.1"
-+version = "0.8.7-preview.12.1+infinity.1"
++version = "0.8.7-preview.12.1+infinity.2"
  description = "ME storage, automation, wireless terminals, portable cells, P2P tunnels and quantum network bridges."
  authors = ["TeamAppliedEnergistics", "Joeypc6"]
  api = "0.2"
@@ -14,7 +14,7 @@
  
  [wasm]
 -sha512 = "40344983424d1d4a37a209bd3c49beb9b43618929e777a51c514a0bed5a11c0a25cd87c7eb05e9d18760ee48fee3517a8bfbd6fc7969383db7c2ee06f8201b51"
-+sha512 = "ac6caa4fd82a739f77f4439edc86b20111b4679259b289da4dcde658add2edf28544bc0dd6a26f5467b1a049a61607c4e5127ef446ad2d2b3951cc6cb758a71a"
++sha512 = "89ed45f13b54e22c5db8f90d816384c81d6025f9abc19a79e8b1d542a4e9364d3ebfa19652fda7c0d3d374b523a60d0652182f9b54af826e118f3b325d56d2e4"
  toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
 --- a/Cargo.lock
 +++ b/Cargo.lock
@@ -23,7 +23,7 @@
  [[package]]
  name = "ae2-horizon-drive"
 -version = "0.8.7-preview.12.1"
-+version = "0.8.7-preview.12.1+infinity.1"
++version = "0.8.7-preview.12.1+infinity.2"
  dependencies = [
   "horizon-mod-api",
  ]
@@ -33,19 +33,20 @@
  [package]
  name = "ae2-horizon-drive"
 -version = "0.8.7-preview.12.1"
-+version = "0.8.7-preview.12.1+infinity.1"
++version = "0.8.7-preview.12.1+infinity.2"
  edition = "2024"
  license = "LGPL-3.0-or-later"
  publish = false
 --- a/NOTICE
 +++ b/NOTICE
-@@ -30,3 +30,6 @@
+@@ -30,3 +30,7 @@
  
  The dust models use built-in item sprites by resource ID at runtime.
  The replacement sky_dust_specks overlay is original to this port (CC BY-NC-SA 3.0).
 +
 +Horizon Infinity 2026 modification to AE2 Horizon 0.8.7-preview.12.1 by Joeypc6.
-+Batch terminal item-name indexing on client ticks. Code remains LGPL-3.0-or-later.
++Batch terminal item-name indexing on client ticks. Start recipe indexing on terminal use,
++separate from level startup, and decode server recipes in batches. Code remains LGPL-3.0-or-later.
 --- a/src/lib.rs
 +++ b/src/lib.rs
 @@ -1,6 +1,7 @@
@@ -56,16 +57,23 @@
  mod capabilities;
  mod devices;
  mod wireless;
-@@ -434,6 +435,8 @@
+@@ -432,6 +433,15 @@
+         Flow::Continue
+     }
  
++    fn server_tick(&self, host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>) {
++        #[cfg(target_arch = "wasm32")]
++        if matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
++            transfer_index::advance(host);
++        }
++        #[cfg(not(target_arch = "wasm32"))]
++        let _ = (host, event);
++    }
++
      fn level_tick_post(&self, host: HostSide<'_>, event: &mut LevelTickPostEvent) {
          if let HostSide::Server(host) = host {
-+            #[cfg(target_arch = "wasm32")]
-+            transfer_index::advance();
              self.glass.tick(host, event.level);
-             self.compass.update_index(host, event.level);
-             self.power.tick(host, event.level);
-@@ -474,11 +477,15 @@
+@@ -474,11 +484,15 @@
      }
  
      fn server_started(&self,host:&mut dyn ServerHost,_:&mut ServerStartedEvent){
@@ -81,7 +89,7 @@
          ammo::load_weights(h);
          for id in ["ae2:matter_cannon","ae2:transform"]{
              if !e.recipe_types.iter().any(|t|t==id){e.recipe_types.push(id.into());}
-@@ -486,6 +493,8 @@
+@@ -486,6 +500,8 @@
      }
  
      fn server_stopping(&self, _: &mut dyn ServerHost, _: &mut ServerStoppingEvent) {
@@ -92,7 +100,16 @@
          self.power.reset();
 --- a/src/pattern_terminal.rs
 +++ b/src/pattern_terminal.rs
-@@ -729,8 +729,8 @@
+@@ -107,6 +107,8 @@
+             .and_then(|stack| patterns::layout(host, &stack)).map_or(Mode::Crafting, |pattern| pattern.mode);
+         let session = Session { level, pos: click.pos, window, mode, query: Arc::new(Query { pattern_rows: rows, ..Query::default() }),
+             view: View { window, ..View::default() }, displayed: Vec::new(), items: Arc::default(), input_page: 0 };
++        #[cfg(target_arch = "wasm32")]
++        crate::transfer_index::request();
+         self.sessions.lock().unwrap().insert(click.player, session.clone());
+         self.sync(host, click.player, session, true);
+         Some(crate::swing_and_consume(host, click.player, click.hand))
+@@ -729,8 +731,8 @@
      modes.rotate_left(session.mode as usize);
      for mode in modes {
          let Some(kind) = mode.recipe_type() else { continue; };
@@ -103,6 +120,17 @@
          let inputs: Vec<(usize, &Ingredient)> = match recipe.rule.as_ref() {
              Some(RecipeRule::SmithingTransform { template, base, addition, .. }) => {
                  [(3, template.as_ref()), (4, Some(base)), (5, addition.as_ref())].into_iter().filter_map(|(slot, item)| Some((slot, item?))).collect()
+--- a/src/terminal.rs
++++ b/src/terminal.rs
+@@ -103,6 +103,8 @@
+         session.view.window = session.window;
+         terminal_view::send_view(host, uuid, &session.view);
+         self.sessions.lock().unwrap().insert(uuid, session);
++        #[cfg(target_arch = "wasm32")]
++        if crafting { crate::transfer_index::request(); }
+         Some(crate::swing_and_consume(host, uuid, hand))
+     }
+ 
 --- a/src/terminal_transfer.rs
 +++ b/src/terminal_transfer.rs
 @@ -1,246 +1,245 @@
@@ -701,7 +729,7 @@
  fn is_portable(screen: &ScreenView<'_>) -> bool { screen.menu.is_some_and(crate::portable::is_menu) }
 --- /dev/null
 +++ b/src/transfer_index.rs
-@@ -0,0 +1,105 @@
+@@ -0,0 +1,127 @@
 +// Horizon Infinity: index the server crafting list in bounded batches.
 +// Lookups do not hold a lock while the terminal calls back into the game.
 +use mod_api::{Host, Recipe};
@@ -712,7 +740,7 @@
 +}
 +
 +#[cfg(target_arch = "wasm32")]
-+pub(crate) use index::{advance, find, invalidate, reset};
++pub(crate) use index::{advance, find, invalidate, request, reset};
 +
 +#[cfg(target_arch = "wasm32")]
 +mod index {
@@ -759,9 +787,10 @@
 +            Ok(Self { buf, offset, count, entries: Default::default() })
 +        }
 +
-+        fn step(&mut self) -> Result<(), WireError> {
++        fn step(&mut self, host: &dyn mod_api::ServerHost) -> Result<(), WireError> {
 +            let mut r = Reader::new(&self.buf[self.offset..]);
-+            for _ in 0..self.count.min(96) {
++            for n in 0..self.count.min(128) {
++                if n > 0 && n % 32 == 0 && !host.server_has_time() { break; }
 +                let recipe = r.take::<Recipe>()?;
 +                let end = self.buf.len() - r.rest().len();
 +                self.entries.entry(recipe.id).or_insert((self.offset, end));
@@ -773,24 +802,42 @@
 +        }
 +    }
 +
-+    static STATE: Mutex<(bool, Option<Index>)> = Mutex::new((false, None));
++    struct State {
++        requested: bool,
++        dirty: bool,
++        deferred: u8,
++        index: Option<Index>,
++    }
 +
-+    pub(crate) fn reset() { *STATE.lock().unwrap() = (false, None); }
-+    pub(crate) fn invalidate() { STATE.lock().unwrap().0 = true; }
++    const EMPTY: State = State { requested: false, dirty: true, deferred: 0, index: None };
++    static STATE: Mutex<State> = Mutex::new(EMPTY);
 +
-+    pub(crate) fn advance() {
++    pub(crate) fn reset() { *STATE.lock().unwrap() = EMPTY; }
++    pub(crate) fn invalidate() { STATE.lock().unwrap().dirty = true; }
++    pub(crate) fn request() { STATE.lock().unwrap().requested = true; }
++
++    pub(crate) fn advance(host: &dyn mod_api::ServerHost) {
 +        let mut state = STATE.lock().unwrap();
-+        if state.0 {
-+            state.0 = false;
-+            let Ok(new) = Index::read() else { state.1 = None; return };
-+            if state.1.as_ref().is_none_or(|old| old.buf != new.buf) {
-+                state.1 = Some(new);
++        // The host serializes the entire list in one synchronous call. Never
++        // start that work just because a world loaded or a player joined.
++        if !state.requested { return; }
++        if state.dirty {
++            // Give a busy server a few ticks to catch up without starving transfers.
++            if state.deferred < 12 && !host.server_has_time() {
++                state.deferred += 1;
++                return;
 +            }
++            state.deferred = 0;
++            let Ok(new) = Index::read() else { *state = EMPTY; return };
++            if state.index.as_ref().is_none_or(|old| old.buf != new.buf) {
++                state.index = Some(new);
++            }
++            state.dirty = false;
 +            return;
 +        }
-+        if let Some(index) = state.1.as_mut()
-+            && index.count > 0 && index.step().is_err() {
-+            state.1 = None;
++        if let Some(index) = state.index.as_mut() {
++            if index.step(host).is_err() { *state = EMPTY; return; }
++            if index.count == 0 { state.requested = false; }
 +        }
 +    }
 +
@@ -798,9 +845,12 @@
 +        if kind != CRAFTING {
 +            return host.recipes_of_type(kind).iter().find(|r| r.id == id).cloned();
 +        }
-+        let state = STATE.lock().unwrap();
-+        if state.0 { return None; }
-+        let index = state.1.as_ref()?;
++        let mut state = STATE.lock().unwrap();
++        if state.dirty {
++            state.requested = true;
++            return None;
++        }
++        let index = state.index.as_ref()?;
 +        let &(start, end) = index.entries.get(id)?;
 +        let mut reader = Reader::new(&index.buf[start..end]);
 +        let recipe = reader.take::<Recipe>().ok()?;

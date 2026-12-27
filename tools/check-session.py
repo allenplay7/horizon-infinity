@@ -67,6 +67,10 @@ KNOWN = {
         r"disconnected: a mod's payload handler failed \(chunkmap\)",
         "error", "Look for an earlier Chunk Map timeout. Check docs/map-recovery.md before changing files.",
     ),
+    "ae2-epoch-budget": (
+        r"wasm mod libae2_horizon\.so stopped its group: .*epoch deadline:",
+        "trap", "Stop moving ME items and close the game. Update Workshop on both sides using docs/workshop-terminal.md.",
+    ),
     "jei-epoch-budget": (
         r"wasm mod libjei_horizon\.so stopped its group: .*epoch deadline:",
         "trap", "The recipe list stopped. Restart the client. If the problem returns, see docs/outlands-viewer.md.",

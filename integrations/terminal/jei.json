@@ -2,16 +2,19 @@
   {
     "path": "src/render.rs",
     "before": "        Crafting => matches!(\n            view.menu,\n            None | Some(\"minecraft:crafting\" | \"minecraft:crafter_3x3\")\n        ),",
-    "after": "        Crafting => matches!(\n            view.menu,\n            None | Some(\n                \"minecraft:crafting\"\n                    | \"minecraft:crafter_3x3\"\n                    | \"ae2:crafting_terminal\"\n                    | \"ae2:crafting_terminal_compact\"\n                    | \"ae2:crafting_terminal_tall\"\n                    | \"ae2:pattern_encoding_terminal\"\n                    | \"ae2:pattern_encoding_terminal_compact\"\n                    | \"ae2:pattern_encoding_terminal_tall\"\n            )\n        ),"
+    "after": "        Crafting => matches!(\n            view.menu,\n            None | Some(\n                \"minecraft:crafting\"\n                    | \"minecraft:crafter_3x3\"\n                    | \"ae2:crafting_terminal\"\n                    | \"ae2:crafting_terminal_compact\"\n                    | \"ae2:crafting_terminal_tall\"\n                    | \"ae2:wireless_crafting_terminal\"\n                    | \"ae2:wireless_crafting_terminal_compact\"\n                    | \"ae2:wireless_crafting_terminal_tall\"\n                    | \"ae2:pattern_encoding_terminal\"\n                    | \"ae2:pattern_encoding_terminal_compact\"\n                    | \"ae2:pattern_encoding_terminal_tall\"\n            )\n        ),",
+    "previous": "        Crafting => matches!(\n            view.menu,\n            None | Some(\n                \"minecraft:crafting\"\n                    | \"minecraft:crafter_3x3\"\n                    | \"ae2:crafting_terminal\"\n                    | \"ae2:crafting_terminal_compact\"\n                    | \"ae2:crafting_terminal_tall\"\n                    | \"ae2:pattern_encoding_terminal\"\n                    | \"ae2:pattern_encoding_terminal_compact\"\n                    | \"ae2:pattern_encoding_terminal_tall\"\n            )\n        ),"
   },
   {
     "path": "horizon-mod.toml",
     "before": "version = \"0.10.12+foundry.17\"",
-    "after": "version = \"0.10.12+foundry.17.1\""
+    "after": "version = \"0.10.12+foundry.17.2\"",
+    "previous": "version = \"0.10.12+foundry.17.1\""
   },
   {
     "path": "NOTICE",
     "before": " 15.1 uses catalog furnace names in the three optional upgrade pages.\n",
-    "after": " 15.1 uses catalog furnace names in the three optional upgrade pages.\nFoundry preview 17.1, under the same MIT terms. Enable crafting recipe transfer into AE2 crafting and pattern encoding terminals.\n"
+    "after": " 15.1 uses catalog furnace names in the three optional upgrade pages.\nFoundry preview 17.1, under the same MIT terms. Enable crafting recipe transfer into AE2 crafting and pattern encoding terminals.\nFoundry preview 17.2. Enable crafting recipe transfer into AE2 wireless crafting terminals.\n",
+    "previous": " 15.1 uses catalog furnace names in the three optional upgrade pages.\nFoundry preview 17.1, under the same MIT terms. Enable crafting recipe transfer into AE2 crafting and pattern encoding terminals.\n"
   }
 ]

@@ -228,6 +228,16 @@ class CompleteWorkshopTests(unittest.TestCase):
         for side in TOOL["SIDES"]:
             latest[side]["ae2_horizon"] = pair["ae2"]["sha256"]
         TOOL["verify_lock"](latest)
+        previous = deepcopy(latest)
+        previous["native"]["jei_hzn"] = pair["jei"]["previous_source"]
+        for side in TOOL["SIDES"]:
+            previous[side]["ae2_horizon"] = pair["ae2"]["previous_sha256"]
+        TOOL["verify_lock"](previous, previous_ae2=True)
+        with self.assertRaises(ValueError):
+            TOOL["verify_lock"](previous)
+        for wrong in (current, latest, previous | {"server": latest["server"]}):
+            with self.assertRaises(ValueError):
+                TOOL["verify_lock"](wrong, previous_ae2=True)
         for side, key in (("client", "ae2_horizon"), ("server", "ae2_horizon"), ("native", "jei_hzn")):
             mixed = deepcopy(latest)
             mixed[side][key] = current[side][key]

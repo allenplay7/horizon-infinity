@@ -6,7 +6,7 @@
 
 **Existing worlds** keep their current viewer. The registry `.hpack`, `--bare` and six-ZIP install use original JEI 0.5.0. To reproduce that viewer on a new full install, add `--stock-jei` to both install and server commands. The original viewer sometimes disappears on startup. If this happens, restart the game or use the built-in recipe book. Keep the client and host on the same version.
 
-**Native JEI** is optional for Outlands. These steps install the Foundry companion `.17`. [Workshop](workshop-terminal.md) includes `.17.1` with ME terminal transfer support.
+**Native JEI** is optional for Outlands. These steps install the Foundry companion `.17`. [Workshop](workshop-terminal.md) includes `.17.2` with ME terminal transfer support.
 
 ## Fresh install
 

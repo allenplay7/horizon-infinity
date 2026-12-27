@@ -16,8 +16,16 @@ APPLY_DELTA = runpy.run_path(str(ROOT / "integrations" / "wasm" / "delta.py"))["
 
 
 def install_jei(project: Path, pin) -> None:
+    _patch_jei(project, pin, "original", "before")
+
+
+def upgrade_jei(project: Path, pin) -> None:
+    _patch_jei(project, pin, "previous_source", "previous")
+
+
+def _patch_jei(project: Path, pin, digest: str, fragment: str) -> None:
     expected = pin["jei"]
-    if SOURCE_HASH(project) != expected["original"]:
+    if SOURCE_HASH(project) != expected[digest]:
         raise ValueError(f"Unexpected original JEI source in {project}")
 
     entries = json.loads((TERMINAL / "jei.json").read_bytes())
@@ -29,7 +37,7 @@ def install_jei(project: Path, pin) -> None:
         shutil.copytree(project, stage)
         for entry in entries:
             path = stage / entry["path"]
-            before = entry["before"].encode("utf-8")
+            before = entry[fragment].encode("utf-8")
             after = entry["after"].encode("utf-8")
             data = path.read_bytes()
             if not before or data.count(before) != 1:

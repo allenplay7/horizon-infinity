@@ -69,7 +69,7 @@ def validate_start(root):
     return baseline
 
 
-def native_check(root):
+def native_check(root, *, previous_ae2=False):
     settings = tomllib.loads((root / "server/server.toml").read_text("utf-8-sig"))
     if settings["world"]["name"] != WORLD or settings["server"]["bind"] != "127.0.0.1":
         raise ValueError("Expected the local Workshop server configuration")
@@ -82,8 +82,9 @@ def native_check(root):
     if len(pins) != 33 or receipt["target"] != target or set(receipt["native_sources"]) != pins.keys():
         raise ValueError("Unexpected Workshop native project set")
     viewer = read("pack/workshop-terminal.json")["jei"]
-    if receipt["native_sources"]["jei_hzn"] == viewer["source"]:
-        pins["jei_hzn"] = pins["jei_hzn"] | {"version": viewer["version"]}
+    prefix = "previous_" if previous_ae2 else ""
+    if receipt["native_sources"]["jei_hzn"] == viewer[prefix + "source"]:
+        pins["jei_hzn"] = pins["jei_hzn"] | {"version": viewer[prefix + "version"]}
     check["verify"](engine.parent, "client", target,
                     {key: (pin["version"], receipt["native_sources"][key]) for key, pin in pins.items()})
     return receipt["native_sources"]
@@ -316,7 +317,7 @@ def complete(root, cache, *, reuse=None, apply=False):
     return record
 
 
-def verify_lock(record):
+def verify_lock(record, *, previous_ae2=False):
     pins = read("pack/workshop-outlands.json")
     # Preserve check support for existing installs of the original 33-project build.
     if record["native"].get("lootr") != pins["native"].get("lootr"):
@@ -346,16 +347,19 @@ def verify_lock(record):
         for side in SIDES:
             pins[side]["vaststar"] = layer["vaststar_sha256"]
     terminal = read("pack/workshop-terminal.json")
-    if record["native"].get("jei_hzn") == terminal["jei"]["source"]:
+    viewer = terminal["jei"]["previous_source" if previous_ae2 else "source"]
+    if previous_ae2 and record["native"].get("jei_hzn") != viewer:
+        raise ValueError("Previous AE2 repair requires the matching JEI build")
+    if record["native"].get("jei_hzn") == viewer:
         if (pins["native"]["jei_hzn"] != terminal["jei"]["original"]
                 or pins["native"]["dimstorage"] != read("pack/workshop-dimstorage.json")["source"]
                 or pins["resources"].get("infinity-layers.zip") != read("pack/workshop-crystalite.json")["resource_sha256"]):
             raise ValueError("Unexpected terminal build combination")
-        pins["native"]["jei_hzn"] = terminal["jei"]["source"]
+        pins["native"]["jei_hzn"] = viewer
         for side in SIDES:
             if pins[side]["ae2_horizon"] != terminal["ae2"]["original"]:
                 raise ValueError("Unexpected base AE2 archive")
-            pins[side]["ae2_horizon"] = terminal["ae2"]["sha256"]
+            pins[side]["ae2_horizon"] = terminal["ae2"]["previous_sha256" if previous_ae2 else "sha256"]
     for group in ("client", "server", "resources", "native", "world"):
         if record[group] != pins[group]:
             changed = sorted(k for k in record[group].keys() | pins[group].keys()
@@ -363,10 +367,10 @@ def verify_lock(record):
             raise ValueError(f"Unexpected {group} inputs: {changed}")
 
 
-def check(root, *, client=None):
+def check(root, *, client=None, previous_ae2=False):
     root = Path(os.path.abspath(root))
     client = client or root / "client"
-    record = inventory(root, root, client=client) | {"native": native_check(root)}
+    record = inventory(root, root, client=client) | {"native": native_check(root, previous_ae2=previous_ae2)}
     for world in (root / "server" / WORLD, client / "saves" / WORLD):
         packs = world / "datapacks"
         ordinary(packs)
@@ -377,7 +381,7 @@ def check(root, *, client=None):
                 raise ValueError(f"Unexpected world pack {path}")
             found[path.name] = digest(path)
         record["world"] = found
-        verify_lock(record)
+        verify_lock(record, previous_ae2=previous_ae2)
     if record != json.loads((root / RECEIPT).read_bytes()):
         raise ValueError("Installed files differ from stage receipt")
 

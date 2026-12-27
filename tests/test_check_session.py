@@ -55,6 +55,17 @@ class CheckSessionTest(unittest.TestCase):
         self.assertNotIn("wasm trap: interrupt", result.stdout)
         self.assertEqual(self.run_tool(log, "--allow", "jei-epoch-budget").returncode, 0)
 
+    def test_ae2_timeout_on_reopen_fails_and_points_to_repair(self):
+        log = self.root / "latest.log"
+        busy = "wasm mod libae2_horizon.so export 810456058: its wasm group is busy"
+        log.write_text(busy)
+        self.assertEqual(self.run_tool(log).returncode, 0)
+        log.write_text("[14:34:30] [Server thread/ERROR]: " + TRAP.replace("jei_horizon", "ae2_horizon"))
+        result = self.run_tool(log, "--kind", "trap")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("trap/ae2-epoch-budget", result.stdout)
+        self.assertIn("docs/workshop-terminal.md", result.stdout)
+
     def test_waila_rejoin_failure_on_client(self):
         log = self.root / "latest.log"
         log.write_text("Horizon: disconnected: a mod's payload handler failed (gearbox_waila)\n")

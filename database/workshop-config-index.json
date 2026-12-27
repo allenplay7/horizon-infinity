@@ -47,7 +47,7 @@
         ],
         "status": "reader-recorded"
       },
-      "0.8.7-preview.12.1+infinity.1": {
+      "0.8.7-preview.12.1+infinity.2": {
         "atm_comparison": {
           "note": "Channel mode matches. The sampled power, tick rate and growth settings have no verified Horizon config fields.",
           "status": "selected-values-compared"
@@ -56,7 +56,7 @@
           "workshop-terminal"
         ],
         "local_variant": {
-          "change": "Batch localized names on client ticks and index crafting recipes on the server.",
+          "change": "Batch localized names and start the recipe index on first terminal use, outside level ticks.",
           "generator": "tools/workshop-terminal.py",
           "pin": "pack/workshop-terminal.json",
           "replaces_version": "0.8.7-preview.12.1",
@@ -1820,7 +1820,7 @@
         "seeds": [],
         "status": "reader-recorded"
       },
-      "0.10.12+foundry.17.1": {
+      "0.10.12+foundry.17.2": {
         "atm_comparison": {
           "note": "The native Foundry companion uses its own search and overlay settings. ATM item blacklist translation is unverified.",
           "status": "selected-values-compared",
@@ -1921,7 +1921,7 @@
           "workshop-terminal"
         ],
         "local_variant": {
-          "change": "Allow crafting recipe transfer to wired ME terminals.",
+          "change": "Allow recipe transfer to wired and wireless crafting terminals and wired pattern terminals.",
           "generator": "tools/workshop-terminal.py",
           "pin": "pack/workshop-terminal.json",
           "replaces_version": "0.10.12+foundry.17",

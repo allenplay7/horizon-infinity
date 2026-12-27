@@ -284,8 +284,8 @@ def configuration_index():
             variant["local_variant"] = {
                 "generator": "tools/workshop-terminal.py", "replaces_version": prior,
                 "scope": "Full Workshop only", "pin": "pack/workshop-terminal.json",
-                "change": ("Batch localized names on client ticks and index crafting recipes on the server." if key == "ae2"
-                           else "Allow crafting recipe transfer to wired ME terminals."),
+                "change": ("Batch localized names and start the recipe index on first terminal use, outside level ticks." if key == "ae2"
+                           else "Allow recipe transfer to wired and wireless crafting terminals and wired pattern terminals."),
             }
             variant["migration"] = "Keep existing settings and bookmarks. Repair the client and server together."
             record[pin["version"]] = variant
