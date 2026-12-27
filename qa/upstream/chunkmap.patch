@@ -1,0 +1,348 @@
+diff --git a/src/client.rs b/src/client.rs
+index 0924d7f..4480ad3 100644
+--- a/src/client.rs
++++ b/src/client.rs
+@@ -312,6 +312,12 @@ struct State {
+     /// Region files of their own still on disk, in any world, to move into containers, and how
+     /// many files and folders there were in all; looked for once a session.
+     scanned: bool,
++    scan_pages: Vec<(String, Option<String>)>,
++    scan_calls: usize,
++    scan_deletes: Vec<String>,
++    scan_retries: usize,
++    scan_missed: usize,
++    scan_peak_ms: u64,
+     loose: Vec<String>,
+     entries: usize,
+     /// No map file is written before this tick (the last write failed).
+@@ -728,29 +734,36 @@ fn queue_dirty(s: &mut State, max: usize) {
+ /// Saves the map during play. While the player moves about, only one journal segment a minute is
+ /// written; the map files wait for a moment a hitch can't be seen (`quiet`).
+ fn save_some(host: &dyn ClientHost, s: &mut State, quiet: bool) {
+-    if !s.scanned {
+-        s.scanned = true;
+-        let mut found = Vec::new();
+-        s.entries = find_loose(host, "worlds", &mut found);
+-        if !found.is_empty() {
+-            log::info!("chunkmap: {} map region files to move into containers ({} files in all)", found.len(), s.entries);
+-        }
+-        s.loose = found;
+-        return;
+-    }
+-    if !quiet && s.entries >= NEARLY_FULL && s.tick % ROOM_EVERY == 0 {
++    if !quiet && s.scanned && s.entries >= NEARLY_FULL && s.tick % ROOM_EVERY == 0 {
+         move_loose(host, s);
+         return;
+     }
+     if s.tick % PACK_EVERY == 0 {
+         queue_dirty(s, 1);
+     }
++    // Keep ordinary journal deadlines, alternating scan and normal saves
++    // during quiet periods. Do not combine a scan step with a container
++    // write or journal write in the ordinary tick.
++    if s.unjournaled.is_empty() {
++        s.journal_tick = s.tick;
++    }
++    let journal_due = !s.unjournaled.is_empty() && s.tick - s.journal_tick >= JOURNAL_EVERY;
++    let quiet_save_tick = quiet && s.tick >= s.blocked_until
++        && (host.is_paused() || s.tick % SCREEN_SAVE_EVERY == 0);
++    if !s.scanned && !journal_due && (!quiet_save_tick || s.tick % 2 != 0) {
++        scan_page(host, s);
++        return;
++    }
+     if quiet && s.tick >= s.blocked_until {
+         if host.is_paused() || s.tick % SCREEN_SAVE_EVERY == 0 {
+             // The region files of older versions first: that makes room when the limit is reached.
+-            let wrote = match move_loose(host, s) {
+-                Wrote::Nothing => write_pending(host, s),
+-                wrote => wrote,
++            let wrote = if s.scanned {
++                match move_loose(host, s) {
++                    Wrote::Nothing => write_pending(host, s),
++                    wrote => wrote,
++                }
++            } else {
++                write_pending(host, s)
+             };
+             if wrote == Wrote::Failed {
+                 s.blocked_until = s.tick + RETRY_AFTER;
+@@ -802,7 +815,7 @@ fn move_loose(host: &dyn ClientHost, s: &mut State) -> Wrote {
+         let before = s.loose.len();
+         s.loose.retain(|p| container::container_path(p).as_ref() != Some(&target));
+         s.entries = s.entries.saturating_sub(before - s.loose.len());
+-        if s.loose.is_empty() {
++        if s.scanned && s.loose.is_empty() {
+             log::info!("chunkmap: the map region files are moved into containers");
+         }
+     } else {
+@@ -812,32 +825,101 @@ fn move_loose(host: &dyn ClientHost, s: &mut State) -> Wrote {
+     wrote
+ }
+ 
+-/// Collects the region files under `folder`, and deletes the first format's emptied files.
+-/// Returns how many files and folders there are.
+-fn find_loose(host: &dyn ClientHost, folder: &str, found: &mut Vec<String>) -> usize {
+-    let Ok(path) = ConfigPath::new(folder) else { return 0 };
+-    let mut entries = 0;
+-    let mut after: Option<String> = None;
+-    while let Ok(page) = host.data_files().list(&path, after.as_deref(), 256) {
+-        let Some(last) = page.last() else { break };
+-        after = Some(last.name.clone());
+-        entries += page.len();
+-        for e in &page {
+-            let path = format!("{folder}/{}", e.name);
+-            if e.stat.kind == ConfigEntryKind::Folder {
+-                entries += find_loose(host, &path, found);
+-            } else if container::parse("t", &e.name).is_some() {
+-                found.push(path);
+-            } else if container::parse("r", &e.name).is_some() && e.stat.len <= 6 {
+-                if let Ok(path) = ConfigPath::new(&path) {
+-                    if host.data_files().delete(&path).is_ok() {
+-                        entries -= 1;
++/// One discovery page, or one legacy empty-file retirement, per scan step.
++/// Returns whether the step freed a file (used for quota recovery).
++fn scan_page(host: &dyn ClientHost, s: &mut State) -> bool {
++    const PAGE: usize = 16;
++    if s.scanned {
++        return false;
++    }
++    if s.scan_calls == 0 {
++        s.scan_pages.push(("worlds".into(), None));
++    }
++    let start = host.millis();
++    let mut freed = false;
++    if let Some(path) = s.scan_deletes.pop() {
++        // A file's metadata may have changed since listing. Do not remove
++        // anything that is no longer an empty old-format region.
++        if let Ok(path) = ConfigPath::new(&path) {
++            let files = host.data_files();
++            if let Ok(Some(stat)) = files.stat(&path) {
++                if stat.kind == ConfigEntryKind::File && stat.len <= 6 {
++                    freed = files.delete(&path).is_ok();
++                    if freed {
++                        s.entries = s.entries.saturating_sub(1);
+                     }
+                 }
+             }
+         }
++    } else if let Some((folder, after)) = s.scan_pages.pop() {
++        s.scan_calls += 1;
++        match ConfigPath::new(&folder).and_then(|path| host.data_files().list(&path, after.as_deref(), PAGE as _)) {
++            Err(ConfigFileError::NotFound) => { s.scan_retries = 0; }
++            Err(err) => {
++                if s.scan_retries < 2 {
++                    s.scan_retries += 1;
++                    s.scan_pages.push((folder, after));
++                } else {
++                    s.scan_missed += 1;
++                    s.scan_retries = 0;
++                    log::warn!("chunkmap: incomplete folder scan after retries: {err:?}");
++                }
++            }
++            Ok(page) => {
++                s.scan_retries = 0;
++                if let Some(last) = page.last() {
++                    // An API page can be short. An empty page means the directory is done.
++                    s.scan_pages.push((folder.clone(), Some(last.name.clone())));
++                }
++                s.entries += page.len();
++                for e in &page {
++                    let path = format!("{folder}/{}", e.name);
++                    if e.stat.kind == ConfigEntryKind::Folder {
++                        s.scan_pages.push((path, None));
++                    } else if container::parse("t", &e.name).is_some() {
++                        s.loose.push(path);
++                    } else if container::parse("r", &e.name).is_some() && e.stat.len <= 6 {
++                        s.scan_deletes.push(path);
++                    }
++                }
++            }
++        }
++    }
++    s.scan_peak_ms = s.scan_peak_ms.max(host.millis().saturating_sub(start) as u64);
++    if s.scan_pages.is_empty() && s.scan_deletes.is_empty() {
++        s.scanned = true;
++        if s.scan_missed > 0 {
++            log::warn!("chunkmap: folder scan incomplete: {} pages skipped", s.scan_missed);
++        } else {
++            log::info!("chunkmap: folder scan ready: {} entries, {} pages, longest {} ms, {} loose files left",
++                s.entries, s.scan_calls, s.scan_peak_ms, s.loose.len());
++        }
+     }
+-    entries
++    freed
++}
++
++/// Journal writes at the file quota can compact a *known* loose region even
++/// while discovery is incomplete. If there is no known candidate, make a few
++/// bounded discovery steps under the same leave budget, never a full scan.
++fn recover_journal_room(host: &dyn ClientHost, s: &mut State, started: u64) -> bool {
++    for _ in 0..4 {
++        if host.millis().saturating_sub(started) >= LEAVE_BUDGET_MS {
++            return false;
++        }
++        if !s.loose.is_empty() {
++            return move_loose(host, s) == Wrote::Yes;
++        }
++        if s.scanned {
++            return false;
++        }
++        if scan_page(host, s) {
++            return true;
++        }
++    }
++    // The last bounded scan step may have discovered our recovery candidate.
++    host.millis().saturating_sub(started) < LEAVE_BUDGET_MS
++        && !s.loose.is_empty()
++        && move_loose(host, s) == Wrote::Yes
+ }
+ 
+ /// Writes a container file: what it holds, the region files of older versions that belong in it
+@@ -967,8 +1049,7 @@ fn write_journal(host: &dyn ClientHost, s: &mut State) -> bool {
+     let mut wrote = write();
+     // At the game's limit of files: moving older region files into a container makes room.
+     while matches!(wrote, Err(ConfigFileError::TooLarge))
+-        && host.millis() - t0 < LEAVE_BUDGET_MS
+-        && move_loose(host, s) == Wrote::Yes
++        && recover_journal_room(host, s, t0)
+     {
+         wrote = write();
+     }
+diff --git a/tests/run_scan_regression.py b/tests/run_scan_regression.py
+new file mode 100644
+index 0000000..0b00192
+--- /dev/null
++++ b/tests/run_scan_regression.py
+@@ -0,0 +1,18 @@
++"""Run exact production functions with a fake, deterministic file service."""
++import os, pathlib, subprocess, tempfile, shutil
++root = pathlib.Path(__file__).resolve().parents[1]
++text = (root / "src/client.rs").read_text(encoding="utf-8")
++def take(a, b):
++    return text[text.index(a):text.index(b,text.index(a))]
++parts = [
++    take("fn move_loose(", "/// One discovery page"),
++    take("fn scan_page(", "/// Writes a container file"),
++    take("fn write_journal(", "/// Reads back what the last visit"),
++]
++with tempfile.TemporaryDirectory() as tmp:
++    tmp = pathlib.Path(tmp)
++    (tmp / "production_scan.rs").write_text("\n".join(parts), encoding="utf-8")
++    shutil.copyfile(root / "tests/scan_regression_standalone.rs", tmp / "test.rs")
++    binary = tmp / ("test.exe" if os.name == "nt" else "test")
++    subprocess.run(["rustc", "--edition=2024", str(tmp / "test.rs"), "-o", str(binary)],check=True)
++    subprocess.run([str(binary)],check=True,timeout=20)
+diff --git a/tests/scan_regression_standalone.rs b/tests/scan_regression_standalone.rs
+new file mode 100644
+index 0000000..0123a03
+--- /dev/null
++++ b/tests/scan_regression_standalone.rs
+@@ -0,0 +1,108 @@
++// Compile via tests/run_scan_regression.py: functions extracted from production source.
++use std::cell::{Cell, RefCell};
++use std::collections::{HashMap, HashSet};
++#[macro_export] macro_rules! note { ($($t:tt)*) => {{ let _ = format_args!($($t)*); }} }
++mod log { pub use crate::note as info; pub use crate::note as warn; }
++const LEAVE_BUDGET_MS: u64 = 40;
++#[derive(Default)]
++struct State {
++    scanned: bool, scan_pages: Vec<(String, Option<String>)>, scan_retries: usize,
++    scan_missed: usize, scan_calls: usize, scan_peak_ms: u64,
++    scan_deletes: Vec<String>, loose: Vec<String>, entries: usize,
++    journal_tick: u64, tick: u64, world_key: Option<String>,
++    pending_files: HashMap<String, Vec<u8>>, unjournaled: HashSet<String>, segments: Vec<u32>,
++}
++#[derive(Clone, Debug)] enum ConfigFileError { NotFound, Busy, TooLarge }
++struct ConfigPath(String);
++impl ConfigPath { fn new(s: &str) -> Result<Self, ConfigFileError> { Ok(Self(s.into())) } }
++#[derive(Clone, Copy, PartialEq)] enum ConfigEntryKind { Folder, File }
++struct Stat { kind: ConfigEntryKind, len: u64 }
++struct Entry { name: String, stat: Stat }
++mod container {
++    pub fn parse(kind: &str, name: &str) -> Option<()> { name.starts_with(&format!("{kind}.")).then_some(()) }
++    pub fn container_path(name: &str) -> Option<String> { name.contains("/t.").then(|| name.split("/t.").next().unwrap().to_owned()) }
++}
++mod journal {
++    pub fn encode<'a>(entries: impl Iterator<Item=(&'a str, &'a [u8])>) -> Vec<u8> {
++        entries.flat_map(|(_,b)| b.iter().copied()).collect()
++    }
++    pub fn segment_name(n: u32) -> String { format!("j.{n}.bin") }
++}
++#[derive(PartialEq)] enum Wrote { Yes, Nothing, Failed }
++#[derive(Default)] struct Files {
++    lists: Cell<usize>, stats: Cell<usize>, deletes: Cell<usize>, clock: Cell<u64>,
++    failures: Cell<usize>, changed: Cell<bool>, no_room: Cell<bool>, fail_compaction: Cell<bool>,
++    compacted: Cell<usize>, writes: RefCell<Vec<Vec<u8>>>,
++}
++impl Files {
++    fn step(&self, ms: u64) { self.clock.set(self.clock.get() + ms); }
++    fn list(&self, p: &ConfigPath, after: Option<&str>, limit: u32) -> Result<Vec<Entry>, ConfigFileError> {
++        use ConfigEntryKind::{File, Folder};
++        self.lists.set(self.lists.get()+1); self.step(1); assert_eq!(limit,16);
++        let mut names = Vec::new();
++        match p.0.as_str() {
++            "worlds" => names.extend(["a","b","c"].map(|x|(x.to_owned(),Folder,0))),
++            "worlds/a" => names.extend((0..65).map(|x|(format!("t.{x:03}.0.bin"),File,2048))),
++            "worlds/b" => {
++                if self.failures.get()>0 { self.failures.set(self.failures.get()-1); return Err(ConfigFileError::Busy); }
++                names.extend((0..16).map(|i|(format!("r.{i:03}.0.bin"),File,6)));
++            }
++            _ => return Err(ConfigFileError::NotFound),
++        }
++        Ok(names.into_iter().filter(|(name,_,_)| after.is_none_or(|a|name.as_str()>a)).take(limit as usize)
++          .map(|(name,kind,len)| Entry{name,stat:Stat{kind,len}}).collect())
++    }
++    fn stat(&self, p: &ConfigPath) -> Result<Option<Stat>, ConfigFileError> {
++        self.stats.set(self.stats.get()+1); self.step(1);
++        Ok(Some(Stat{kind:ConfigEntryKind::File, len:if self.changed.get() && p.0.ends_with("015.0.bin"){7}else{6}}))
++    }
++    fn delete(&self,_: &ConfigPath) -> Result<(),ConfigFileError> { self.deletes.set(self.deletes.get()+1); self.step(18); self.no_room.set(false); Ok(()) }
++    fn write(&self,_: &ConfigPath,bytes:&[u8])->Result<(),ConfigFileError>{
++        self.step(1); if self.no_room.get(){return Err(ConfigFileError::TooLarge);}
++        self.writes.borrow_mut().push(bytes.to_owned()); Ok(())
++    }
++}
++trait ClientHost { fn millis(&self)->u64; fn data_files(&self)->&Files; }
++impl ClientHost for Files { fn millis(&self)->u64{self.clock.get()} fn data_files(&self)->&Files{self} }
++fn write_container(host:&dyn ClientHost,_s:&mut State,_target:&str)->Wrote{
++    let f=host.data_files(); f.step(2); f.compacted.set(f.compacted.get()+1);
++    if f.fail_compaction.get(){Wrote::Failed}else{f.no_room.set(false);Wrote::Yes}
++}
++include!("production_scan.rs");
++fn main(){
++    // A slow physical delete is isolated from other deletes and directory calls.
++    for faults in [0,1,2,3,100] {
++        let host=Files::default();host.failures.set(faults);host.changed.set(true);
++        let mut state=State::default(); let mut steps=0;
++        while !state.scanned{
++            steps+=1;assert!(steps<60);
++            let (l,t,d)=(host.lists.get(),host.stats.get(),host.deletes.get());
++            scan_page(&host,&mut state);
++            assert!(host.lists.get()-l<=1 && host.stats.get()-t<=1 && host.deletes.get()-d<=1);
++            assert!(!(host.lists.get()>l && host.stats.get()>t));
++        }
++        assert_eq!(state.scan_missed,usize::from(faults>=3));
++        assert_eq!(state.loose.len(),65);
++        assert_eq!(host.deletes.get(),if faults>=3 {0}else{15});
++        assert_eq!(state.scan_peak_ms,if faults>=3 {1}else{19});
++    }
++    // File quota: quitting before discovery ends must still journal if a known
++    // compactable region can make room. Use production write_journal/recovery.
++    for fail in [false,true] {
++        let host=Files::default(); host.no_room.set(true);host.fail_compaction.set(fail);
++        let mut state=State{world_key:Some("active".into()),loose:vec!["worlds/a/t.001.0.bin".into()],
++             scan_pages:vec![("worlds/a".into(),None)],scan_calls:1,..Default::default()};
++        state.unjournaled.insert("new".into());state.pending_files.insert("new".into(),vec![1,2,3]);
++        assert_eq!(write_journal(&host,&mut state),!fail);
++        assert_eq!(host.compacted.get(),1);assert!(!state.scanned);
++        if fail { assert!(state.unjournaled.contains("new"));assert!(state.segments.is_empty()); }
++        else { assert!(state.unjournaled.is_empty());assert_eq!(state.segments,vec![0]);assert_eq!(&*host.writes.borrow(),&[vec![1,2,3]]); }
++    }
++    // If no candidate is yet known, bounded discovery may find a legacy
++    // empty file. It must not scan forever after the allotted budget.
++    let host=Files::default();host.no_room.set(true);
++    let mut state=State::default();
++    assert!(recover_journal_room(&host,&mut state,0));assert!(!state.scanned);
++    let host=Files::default();host.clock.set(40);let mut state=State::default();
++    assert!(!recover_journal_room(&host,&mut state,0));assert_eq!(host.lists.get(),0);
++}
