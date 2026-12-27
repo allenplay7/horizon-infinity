@@ -1,0 +1,6707 @@
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_azul_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_azul_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_azul_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/almacenamiento_externo_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:almacenamiento_externo_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/autocrafteador_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/autocrafteador_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:autocrafteador_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/bloque_almacen_16k.json
++++ b/data/refined_storage_horizon/loot_table/blocks/bloque_almacen_16k.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:bloque_almacen_16k"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/bloque_almacen_1k.json
++++ b/data/refined_storage_horizon/loot_table/blocks/bloque_almacen_1k.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:bloque_almacen_1k"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/bloque_almacen_4k.json
++++ b/data/refined_storage_horizon/loot_table/blocks/bloque_almacen_4k.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:bloque_almacen_4k"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/bloque_almacen_64k.json
++++ b/data/refined_storage_horizon/loot_table/blocks/bloque_almacen_64k.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:bloque_almacen_64k"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/bloque_almacen_creativo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/bloque_almacen_creativo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:bloque_almacen_creativo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/bloque_fluido_1024k.json
++++ b/data/refined_storage_horizon/loot_table/blocks/bloque_fluido_1024k.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:bloque_fluido_1024k"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/bloque_fluido_256k.json
++++ b/data/refined_storage_horizon/loot_table/blocks/bloque_fluido_256k.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:bloque_fluido_256k"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/bloque_fluido_4096k.json
++++ b/data/refined_storage_horizon/loot_table/blocks/bloque_fluido_4096k.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:bloque_fluido_4096k"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/bloque_fluido_64k.json
++++ b/data/refined_storage_horizon/loot_table/blocks/bloque_fluido_64k.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:bloque_fluido_64k"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/bloque_fluido_creativo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/bloque_fluido_creativo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:bloque_fluido_creativo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/bloque_hierro_enriquecido.json
++++ b/data/refined_storage_horizon/loot_table/blocks/bloque_hierro_enriquecido.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:bloque_hierro_enriquecido"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_azul_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_azul_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_azul_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/cable_red_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/cable_red_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:cable_red_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/carcasa_maquina.json
++++ b/data/refined_storage_horizon/loot_table/blocks/carcasa_maquina.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:carcasa_maquina"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_azul_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_azul_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_azul_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/constructor_red_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/constructor_red_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:constructor_red_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_creativo_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:controlador_creativo_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_amarillo.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_amarillo"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_amarillo"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_azul.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_azul"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_azul"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_blanco.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_blanco"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_blanco"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_cian.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_cian"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_cian"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_gris.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_gris"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_gris"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_gris_claro.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_gris_claro"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_gris_claro"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_lima.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_lima"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_lima"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_magenta.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_magenta"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_magenta"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_marron.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_marron"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_marron"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_morado.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_morado"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_morado"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_naranja.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_naranja"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_naranja"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_negro.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_negro"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_negro"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_rojo.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_rojo"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_rojo"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_rosa.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_rosa"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_rosa"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/controlador_red_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/controlador_red_verde.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:controlador_red_verde"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:controlador_red_verde"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_azul_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_azul_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_azul_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/destructor_red_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/destructor_red_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:destructor_red_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/detector_red_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/detector_red_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:detector_red_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/drive_almacen.json
++++ b/data/refined_storage_horizon/loot_table/blocks/drive_almacen.json
+@@ -1,8 +1,17 @@
+ {
+   "type": "minecraft:block",
+-  "pools": [{
+-    "rolls": 1,
+-    "entries": [{"type": "minecraft:item", "name": "refined_storage_horizon:drive_almacen"}],
+-    "conditions": [{"condition": "minecraft:survives_explosion"}]
+-  }]
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "refined_storage_horizon:drive_almacen"
++        }
++      ],
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
++    }
++  ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/emisor_red_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/emisor_red_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:emisor_red_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_azul_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_azul_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_azul_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/exportador_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/exportador_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:exportador_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_autocrafteo_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_autocrafteo_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/gestor_seguridad_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:gestor_seguridad_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_azul_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_azul_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_azul_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/importador_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/importador_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:importador_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_discos_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_discos_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_fluidos.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_fluidos.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_fluidos"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/interfaz_red.json
++++ b/data/refined_storage_horizon/loot_table/blocks/interfaz_red.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:interfaz_red"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_almacen.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_almacen.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_almacen"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/monitor_crafteo_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:monitor_crafteo_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_almacen_1_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_almacen_1_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_crafteo_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_crafteo_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_fluidos_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_fluidos_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_patrones_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_patrones_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_patrones_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_portatil.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_portatil.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_portatil"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/panel_portatil_creativo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/panel_portatil_creativo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:panel_portatil_creativo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/receptor_red_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/receptor_red_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:receptor_red_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/relay_red_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/relay_red_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:relay_red_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_amarillo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_amarillo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_amarillo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_azul.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_azul.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_azul"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_blanco.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_blanco.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_blanco"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_cian.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_cian.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_cian"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_gris.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_gris.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_gris"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_gris_claro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_gris_claro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_gris_claro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_lima.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_lima.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_lima"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_magenta.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_magenta.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_magenta"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_marron.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_marron.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_marron"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_morado.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_morado.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_morado"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_naranja.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_naranja.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_naranja"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_negro.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_negro.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_negro"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_rojo.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_rojo.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_rojo"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_rosa.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_rosa.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_rosa"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/refined_storage_horizon/loot_table/blocks/transmisor_red_verde.json
++++ b/data/refined_storage_horizon/loot_table/blocks/transmisor_red_verde.json
+@@ -9,11 +9,9 @@
+           "name": "refined_storage_horizon:transmisor_red_verde"
+         }
+       ],
+-      "conditions": [
+-        {
+-          "condition": "minecraft:survives_explosion"
+-        }
+-      ]
++      "condition": {
++        "type": "minecraft:survives_explosion"
++      }
+     }
+   ]
+ }
+\ No newline at end of file
