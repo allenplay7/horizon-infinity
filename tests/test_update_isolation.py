@@ -4,7 +4,8 @@ from pathlib import Path
 import runpy
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from zipfile import ZipFile
 
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 env = runpy.run_path(str(TOOLS / "check-updates.py"))
@@ -17,6 +18,48 @@ def pin(data):
 
 
 class IsolationTests(unittest.TestCase):
+    def test_ae2_definitions_preserve_values_and_ignore_formatting(self):
+        check = env["compare_ae2_progression"]
+        paths = env["ae2_progression_paths"]()
+        self.assertEqual(len(paths), 26)
+        for suffix in ("recipe/network/blocks/energy_vibration_chamber", "recipe/network/blocks/storage_drive",
+                       "tags/item/all_certus_quartz", "loot_table/blocks/mysterious_cube"):
+            self.assertIn("data/ae2/" + suffix + ".json", paths)
+
+        def write(path, value):
+            with ZipFile(path, "w") as archive:
+                for name in paths:
+                    if name != paths[0]:
+                        archive.writestr(name, "{}")
+                    elif value is not None:
+                        archive.writestr(name, value)
+
+        with tempfile.TemporaryDirectory() as temp:
+            baseline, candidate = (Path(temp) / name for name in ("baseline.hmod", "candidate.hmod"))
+            write(baseline, '{"a":1,"b":2}')
+            write(candidate, '{ "b": 2, "a": 1 }')
+            self.assertEqual(check(baseline, candidate), len(paths))
+            for value in (None, "invalid", '{"a":1,"b":2,"b":2}', '{"a":true,"b":2}', '{"a":1,"b":1}'):
+                with self.subTest(value=value), self.assertRaisesRegex(ValueError, "AE2"):
+                    write(candidate, value)
+                    check(baseline, candidate)
+
+    def test_ae2_candidate_must_pass_progression_check_before_build(self):
+        review = env["review"]
+        key = "ae2_horizon"
+        archive = pin(b"new")
+        manifest = {"id": key, "version": archive["version"], "dependencies": {}, "incompatible": {}}
+        archive["game"] = env["audit"]["TARGET"]["game"]
+        compare = Mock(side_effect=ValueError("AE2 progression changed"))
+        with tempfile.TemporaryDirectory() as temp, patch.dict(review.__globals__, {
+            "compare_ae2_progression": compare, "build_review": Mock(side_effect=AssertionError),
+        }), patch.dict(env["builder"], registry_file=Mock(side_effect=["new", "old"])), patch.dict(
+            env["audit"], inspect=lambda *_: (manifest, [], None, None)
+        ):
+            with self.assertRaisesRegex(ValueError, "progression changed"):
+                review(key, archive, {key: pin(b"old")}, {}, Path(temp))
+        compare.assert_called_once_with("old", "new")
+
     def test_same_filename_preserves_linked_stage(self):
         with tempfile.TemporaryDirectory() as temp:
             cache = Path(temp)

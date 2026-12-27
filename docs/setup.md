@@ -134,6 +134,10 @@ python -m unittest discover -s tests -v
 
 The [release watcher](../tools/watch.py) reads the edition locks and the listed pack manifest. The [candidate checker](../tools/check-updates.py) compares each distinct pin with the latest active registry file and inspects changed archives in temporary storage. It skips blocked catalog entries unless another profile uses them.
 
-The original 20-package build gets a test rebuild for each change. When connected dependencies change together, the report keeps the single-package results and adds a `together` result for the group. Other profiles get manifest and dependency checks. Changes to Compact Blocks or VastCompressed also have to reproduce the Outlands and Workshop recipe ZIPs. A passing rebuild still needs gameplay tests on a disposable world. The job leaves installed mods, release archives and lock files alone.
+The original 20-package build gets a test rebuild for each change. When connected dependencies change together, the report keeps the single-package results and adds a `together` result for the group. Other profiles get manifest and dependency checks.
+
+For an AE2 candidate the checker compares 26 Survival definitions with the pinned archive. They cover selected block drops, the Certus tag and recipes used for Workshop power and the [Storage kit](outlands.md#storage-kit-shopping-list). A mismatch stops the candidate rebuild for review. Machine code and world pack overrides need separate checks.
+
+Changes to Compact Blocks or VastCompressed also have to reproduce the Outlands and Workshop recipe ZIPs. A passing rebuild still needs gameplay tests on a disposable world. The job leaves installed mods, release archives and lock files alone.
 
 Check the [Windows evidence](../tests/windows-outlands.json), [known limitations](limitations.md), and [candidate report](../database/candidates.json). A registry entry or verified archive establishes availability. Gameplay promotion requires its own test.

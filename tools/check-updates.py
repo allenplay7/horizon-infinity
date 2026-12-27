@@ -1,4 +1,5 @@
 """Test registry changes without replacing installed mods, locks or published artifacts."""
+from collections import Counter
 import contextlib
 import hashlib
 import io
@@ -8,7 +9,7 @@ from pathlib import Path
 import runpy
 import subprocess
 import tempfile
-from zipfile import BadZipFile
+from zipfile import BadZipFile, ZipFile
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
@@ -47,6 +48,59 @@ def check_manifest(key, release, pins, scratch):
             issues.append("conflict " + other)
     if issues:
         raise ValueError(", ".join(issues))
+    if key == "ae2_horizon":
+        stock = load("pack/pack.lock.json")[key]
+        cache = Path(os.environ.get("INFINITY_CACHE", ROOT / ".cache"))
+        baseline = builder["registry_file"](key, stock, cache)
+        compare_ae2_progression(baseline, path)
+
+
+def ae2_progression_paths():
+    route = runpy.run_path(str(ROOT / "progression/outlands-survival.py"))
+    paths = {f"recipe/{source[4:]}" for source in route["KIT_STEPS"].values()
+             if source and source.startswith("ae2:")}
+    paths.update({
+        "recipe/network/blocks/crank",
+        "recipe/network/blocks/crystal_processing_charger",
+        "recipe/network/blocks/energy_energy_acceptor",
+        "recipe/network/blocks/energy_energy_cell",
+        "recipe/network/blocks/energy_vibration_chamber",
+        "recipe/misc/deconstruction_certus_quartz_block",
+        "tags/item/all_certus_quartz",
+        "loot_table/blocks/quartz_cluster",
+        "loot_table/blocks/quartz_block",
+        "loot_table/blocks/damaged_budding_quartz",
+        "loot_table/blocks/mysterious_cube",
+    })
+    return sorted(f"data/ae2/{path}.json" for path in paths)
+
+
+def compare_ae2_progression(baseline, candidate):
+    """Compare only staged recipe, loot and tag inputs. No mod code is executed."""
+    def unique(pairs):
+        row = dict(pairs)
+        if len(row) != len(pairs):
+            raise ValueError("Duplicate AE2 JSON key")
+        return row
+
+    def read(archive, name):
+        if archive.getinfo(name).file_size > 1024 * 1024:
+            raise ValueError(f"Oversized AE2 definition: {name}")
+        try:
+            value = json.loads(archive.read(name), object_pairs_hook=unique)
+            return json.dumps(value, sort_keys=True, allow_nan=False)
+        except (ValueError, RecursionError) as error:
+            raise ValueError(f"Invalid AE2 definition: {name}") from error
+
+    paths = ae2_progression_paths()
+    with ZipFile(baseline) as old, ZipFile(candidate) as new:
+        old_names, new_names = Counter(old.namelist()), Counter(new.namelist())
+        for name in paths:
+            if old_names[name] != 1 or new_names[name] != 1:
+                raise ValueError(f"Missing or duplicate AE2 definition: {name}")
+            if read(old, name) != read(new, name):
+                raise ValueError(f"AE2 progression changed: {name}. Recheck the staged Survival route.")
+    return len(paths)
 
 
 def review(key, release, registry, trial, scratch):
@@ -58,7 +112,10 @@ def review(key, release, registry, trial, scratch):
             return "Manifest and dependencies checked. Both Outlands and Workshop compression ZIPs reproduced."
     if key not in registry:
         return "Trial manifest and dependencies checked. Rebuild both sides before gameplay review."
-    return build_review(pins, {key}, scratch)
+    result = build_review(pins, {key}, scratch)
+    if key == "ae2_horizon":
+        result += " AE2 Survival recipe, tag and drop definitions matched. Retest machine behavior."
+    return result
 
 
 def check_compression(key, release, scratch):
