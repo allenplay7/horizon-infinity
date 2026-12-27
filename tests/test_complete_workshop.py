@@ -210,6 +210,37 @@ class CompleteWorkshopTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, key):
                 TOOL["verify_lock"](changed)
 
+    def test_client_atlases_require_the_entire_reviewed_combination(self):
+        stock = TOOL["read"]("pack/workshop-outlands.json")
+        change = TOOL["read"]("pack/workshop-layers.json")
+        active = deepcopy(stock)
+        active["native"]["lootr"] = TOOL["read"]("pack/workshop-lootr.json")["source"]
+        active["native"].update(change["native"])
+        active["resources"]["infinity-layers.zip"] = change["resource_sha256"]
+        for side in TOOL["SIDES"]:
+            active[side]["vaststar"] = change["vaststar_sha256"]
+        TOOL["verify_lock"](active)
+        proof = TOOL["read"]("tests/workshop-startup.json")
+        self.assertEqual(set(proof["input_sha256"]), {"workshop-outlands", "workshop-lootr", "workshop-layers"})
+        for name, expected in proof["input_sha256"].items():
+            self.assertEqual(sha256((ROOT / "pack" / f"{name}.json").read_bytes()).hexdigest(), expected)
+        self.assertCountEqual(proof["client_resources"], active["resources"])
+        self.assertEqual([boot["errors"] for boot in proof["dedicated"]], [0, 0])
+        self.assertTrue((ROOT / proof["client"]["sample"]).is_file())
+        for target in ["lootr", *change["native"]]:
+            reverted = deepcopy(active)
+            reverted["native"][target] = stock["native"][target]
+            with self.assertRaisesRegex(ValueError, target):
+                TOOL["verify_lock"](reverted)
+        for side in TOOL["SIDES"]:
+            reverted = deepcopy(active)
+            reverted[side]["vaststar"] = stock[side]["vaststar"]
+            with self.assertRaisesRegex(ValueError, "vaststar"):
+                TOOL["verify_lock"](reverted)
+        del active["resources"]["infinity-layers.zip"]
+        with self.assertRaises(ValueError):
+            TOOL["verify_lock"](active)
+
     def test_lock_requires_shared_autopickup_native_jei_and_reviewed_counts(self):
         pins = TOOL["read"]("pack/workshop-outlands.json")
         self.assertEqual({name: len(pins[name]) for name in ("client", "server", "native", "world")},
@@ -250,6 +281,14 @@ class CompleteWorkshopTests(unittest.TestCase):
         result = TOOL["inventory"](self.root, self.root)
         self.assertEqual(result["client"]["autopickup"], result["server"]["autopickup"])
         client = self.root / "client"
+        (packs / "infinity-layers.zip").write_bytes(b"layers")
+        options = client / "options.txt"
+        for doc in [[], ["file/infinity-layers.zip"], ["file/" + p.name for p in packs.iterdir()] * 2]:
+            options.write_text("resourcePacks:" + json.dumps(doc))
+            with self.assertRaisesRegex(ValueError, "Enable all three"):
+                TOOL["inventory"](self.root, self.root)
+        options.write_text("resourcePacks:" + json.dumps(["file/" + p.name for p in packs.iterdir()]))
+        self.assertEqual(len(TOOL["inventory"](self.root, self.root)["resources"]), 3)
         archive = client / "horizon-mods/mod_84.hmod"
         archive.unlink()
         with self.assertRaisesRegex(ValueError, "Unexpected client archive count"):

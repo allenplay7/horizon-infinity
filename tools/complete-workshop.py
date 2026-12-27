@@ -169,6 +169,10 @@ def enable_solo_pickup(client, server):
 def enhance(root, trial, cache, baseline, reuse):
     COMPACT["install"](trial, cache, apply=True)
     ORE["align"](trial, apply=True, source_root=root)
+    if (trial / "client/resourcepacks/infinity-layers.zip").is_file():
+        # The private trial now has the matching Capstone dependency.
+        if tool("workshop-valor")["materialize"](trial) != read("pack/workshop-layers.json")["vaststar_sha256"]:
+            raise ValueError("Unexpected Workshop Valor Core archive")
     expected = baseline | {COMPACT["NAME"]: read("tests/late-crafts.json")["world_overlay_sha256"]}
     validate_worlds(trial, expected)
     expected.update(add_structures(root, trial, cache, reuse))
@@ -225,6 +229,18 @@ def inventory(root, source):
         raise ValueError("Shared packages differ across sides")
     result["resources"] = {name: digest(root / "client/resourcepacks" / name)
                            for name in ("elevator-chunkmap.zip", "infinity-xnet.zip")}
+    layer = root / "client/resourcepacks/infinity-layers.zip"
+    if layer.exists() or layer.is_symlink():
+        ordinary(layer)
+        ordinary(layer.parent)
+        options = root / "client/options.txt"
+        ordinary(options)
+        entries = [json.loads(line.partition(":")[2]) for line in options.read_text("utf-8-sig").splitlines()
+                   if line.startswith("resourcePacks:")]
+        if (len(entries) != 1 or not isinstance(entries[0], list)
+                or any(entries[0].count("file/" + pack) != 1 for pack in (*result["resources"], layer.name))):
+            raise ValueError("Enable all three Workshop resource packs in the client options")
+        result["resources"][layer.name] = digest(layer)
     return result
 
 
@@ -279,6 +295,13 @@ def verify_lock(record):
         if pins["native"].get("lootr") != upgrade["original"]:
             raise ValueError("Unexpected base Lootr revision")
         pins["native"]["lootr"] = upgrade["source"]
+    if "infinity-layers.zip" in record["resources"]:
+        layer = read("pack/workshop-layers.json")
+        pins["native"].update(layer["native"])
+        pins["native"]["lootr"] = read("pack/workshop-lootr.json")["source"]
+        pins["resources"]["infinity-layers.zip"] = layer["resource_sha256"]
+        for side in SIDES:
+            pins[side]["vaststar"] = layer["vaststar_sha256"]
     for group in ("client", "server", "resources", "native", "world"):
         if record[group] != pins[group]:
             changed = sorted(k for k in record[group].keys() | pins[group].keys()

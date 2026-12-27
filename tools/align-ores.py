@@ -73,6 +73,7 @@ def verify_inputs(stage, *, source_root=None):
     source_root = stage if source_root is None else source_root
     native = source_root / "native-source"
     target, pins = TRIAL["native_pins"](foundry_jei=True)
+    pins = TRIAL["client_layers"](native, pins)
     receipt = json.loads((source_root / "combined.json").read_bytes())
     if (native.is_symlink() or {p.name for p in native.iterdir() if p.is_dir()} != pins.keys()
             or len(pins) != trial["native_projects"] or receipt["target"] != target):

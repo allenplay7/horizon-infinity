@@ -39,6 +39,8 @@ The original Valor Core requires nine items from Vast Adventures. This optional 
 | Heart of the Sea | Frontier Beacon Core | Heart of the Sea |
 | Netherite Ingot | Totem of Undying | Netherite Ingot |
 
-Horizon reports the missing item `vastadventures:gem_solar` while reading the mod. The world data pack loads later and supplies the replacement. A connected guest [crafted the Valor Core](images/valor-core.png) and used it in the original Vast Star recipe. The server and client confirmed one star and nine andesite after restart. The test used supplied inputs. Gathering and crafting the entire chain in survival remains unverified.
+The full installer checks the original archive and both world overlays. It copies the reviewed Valor Core recipe into a local Vast Star archive for both sides. The other 75 entries, including the MIT license, keep their original contents. The registry download and the world ZIPs stay intact. On the [revised build](workshop-full.md#startup-and-graphics), a guest used the Crafting Pad, got one core and an empty glass bottle, then kept both across restart.
+
+With the standalone commands above, Horizon reports the missing item `vastadventures:gem_solar` while reading the mod. The world data pack loads later and supplies the replacement. A connected guest [crafted the Valor Core](images/valor-core.png) and used it in the original Vast Star recipe. The server and client confirmed one star and nine andesite after restart. The test used supplied inputs. Gathering and crafting the entire chain in survival remains unverified.
 
 ![Vast Star in the crafting table output on a dedicated server](images/vast-star.png)

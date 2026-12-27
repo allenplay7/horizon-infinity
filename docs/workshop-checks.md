@@ -27,7 +27,11 @@ This earlier run used the original archive. Fresh Workshop + Outlands builds [re
 
 ## Textures
 
-The dedicated server logs six skipped layer sources because it skips client sprite registration. The client log showed no skipped atlases. All 56 masked PNGs matched their declared checksums. We sampled each atlas in the game. Individual models outside this sample still need review.
+Fresh Workshop + Outlands stages move the six texture declarations from shared resources to **infinity-layers.zip** on the client. They keep the original sprite hooks and 56 masks so the client can combine game textures with mod artwork. Leave all three client resource packs enabled. Both recent dedicated starts and the matching client loaded without an atlas error.
+
+![A guest sees salt ore, two gleaming ores, a crate, cinnamon log, stove and bamboo cabinet. Food and tool icons appear in the hotbar.](images/workshop-client-layers.png)
+
+The original build logged six skipped layer sources on the dedicated server because it skips client sprite registration. The client log showed no skipped atlases. All 56 masked PNGs matched their declared checksums. We sampled each atlas in the game. Individual models outside this sample still need review.
 
 ![Two gleaming ores, an open crate, a cinnamon log and a stove. The hotbar shows cooked rice, mortar and pestle, cinnamon apples and apple pie.](images/workshop-layers.png)
 
@@ -38,7 +42,13 @@ The dedicated server logs six skipped layer sources because it skips client spri
 | Tom's Simple Storage | Blocks | 2 | Open crate side |
 | Things | Blocks | 2 | Gleaming ore in stone and deepslate |
 
-For a local check, use the extracted Workshop native source folder and logs from one startup. The checker flags unexpected skips, changed files and missing sprite diagnostics. It does not inspect gameplay images.
+For a fresh full install, use the staged files and one dedicated log that includes a guest login. Change the paths to match your installation. The session check requires a complete startup, active world recipes, a guest login and no server error lines.
+
+```powershell
+python tools/check-workshop-atlases.py .\trial\native-source --client-pack .\trial\client\resourcepacks\infinity-layers.zip --client-log .\trial\client\logs\latest.log --server-log .\trial\server\logs\latest.log --session
+```
+
+For an older stage with embedded atlas sources, use the command below. The checker flags unexpected skips, changed files and missing sprite diagnostics. It does not inspect gameplay images.
 
 ```powershell
 python tools/check-workshop-atlases.py PATH_TO_NATIVE_SOURCE --client-log CLIENT_LOG --server-log SERVER_LOG

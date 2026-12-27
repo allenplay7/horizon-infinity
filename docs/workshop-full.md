@@ -62,9 +62,17 @@ A third guest tested an override. The replacement advancement stayed locked unti
 
 These guests joined one at a time over loopback. We supplied the containers and used vanilla dungeon loot tables. We verified saved progress. On-screen toasts remain untested. Previously earned counts do not grant missed Lootr milestones retroactively.
 
+## Startup and graphics
+
+Two [dedicated sessions](../tests/workshop-startup.json) logged **zero errors** on Windows. The earlier builds logged 16, then seven after the Lootr fix. The client now loads the six layered texture sources through **infinity-layers.zip**. Keep it enabled with the ElevatorID and XNet resource packs. The new build needs the [four revised native source hashes](../pack/workshop-layers.json). Use the engine built from the same stage as your client and server.
+
+The installer also puts the [tested Valor Core recipe](late-crafts.md#vast-star) into the local Vast Star archive on both sides. A guest crafted one core and kept it through restart. We rechecked all 104 Lootr claims. The solo world reopened with the Compact Miner, 13 flint and four amethyst shards in the player's inventory, 12 emeralds in a chest and 200 energy in the Controller.
+
+[Texture sample and log check](workshop-checks.md#textures) · [Per-mod results](workshop-coverage.md)
+
 ## Known issues
 
 - Opening the first inventory after joining took about eight seconds in this test. On a 1152 × 720 window, **GUI Scale 2** separated the status icon from the minimap. Automatic scale put them against each other.
-- The new server build logged seven errors at startup, down from 16. Six unsupported atlas entries and one invalid upstream Valor Core recipe remain. The later recipe overlay worked. The client still warned about the Storage Delight command registration.
+- The two dedicated logs contained 55 and 53 warnings, including unsupported world-generation data and messages from the isolated offline test. The earlier client also warned about Storage Delight command registration.
 - Horizon flagged 142 biome differences at connection. Some [world data](limitations.md) is skipped. A late local leave notification appeared after the map finished saving. No WASM groups stopped during this trial.
 - The storage test used one local guest. It does not establish long-session performance, internet play or a complete Survival route through all of Workshop. The [two-guest results](outlands-multiplayer.md) cover regular Outlands.

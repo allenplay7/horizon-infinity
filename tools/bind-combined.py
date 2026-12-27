@@ -47,6 +47,8 @@ def bind(root, build, resources, *, workshop=False, foundry_jei=False, outlands=
     target, pins = CHECK["native_pins"](automation=True, workshop=workshop, foundry_jei=foundry_jei)
     if {p.name for p in source.iterdir() if p.is_dir()} != set(pins):
         raise ValueError("Select the same Workshop option used when staging")
+    if outlands:
+        pins = CHECK["client_layers"](source, pins)
     expected = {k: (v["version"], CHECK["source_hash"](source / k, v)) for k, v in pins.items()}
     CHECK["verify"](build, "client", target, expected)
     fragment = f'path = "{PLACEHOLDER}"'

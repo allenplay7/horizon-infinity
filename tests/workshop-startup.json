@@ -1,0 +1,54 @@
+{
+  "platform": "Windows, Minecraft 26.4.1, Horizon 0342a42",
+  "scenario": "Single non-operator guest at a time over loopback with supplied test materials. Existing disposable worlds. Dedicated restart, guest reconnect, solo reopen.",
+  "input_sha256": {
+    "workshop-outlands": "8979bdd47f658b7a414e36965512ecbea0e811c6415fa66c28c60f5ceee6337f",
+    "workshop-lootr": "025f9a19ddb0f1632e097f84e6f57be4e6e872f30b6cda2b29b79959865e45ea",
+    "workshop-layers": "035b48ebef9b7b4bcde938f48a1b80266c41499b449d6f17b7c4ccd0a327a411"
+  },
+  "client_packages": 119,
+  "server_packages": 104,
+  "world_zips": 13,
+  "client_resources": [
+    "elevator-chunkmap.zip",
+    "infinity-layers.zip",
+    "infinity-xnet.zip"
+  ],
+  "dedicated": [
+    {
+      "errors": 0,
+      "warnings": 55,
+      "guest_logins": 1,
+      "active_pack_files": 17871
+    },
+    {
+      "errors": 0,
+      "warnings": 53,
+      "guest_logins": 3,
+      "active_pack_files": 17871
+    }
+  ],
+  "client": {
+    "wasm_modules": 30,
+    "joined_biome_differences": 142,
+    "layered_declarations": 6,
+    "source_mask_crcs": 56,
+    "sample": "docs/images/workshop-client-layers.png",
+    "solo_reopen": {
+      "controller_energy": 200,
+      "chest_emeralds": 12,
+      "compact_miner": 1,
+      "flint": 13,
+      "amethyst_shards": 4
+    }
+  },
+  "guest": {
+    "crafted_valor_cores": 1,
+    "glass_bottles": 1,
+    "valor_cores_after_restart": 1,
+    "lootr_claims_rechecked": [
+      100,
+      4
+    ]
+  }
+}

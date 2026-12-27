@@ -358,8 +358,11 @@ def prepare(root, sdk, cache, inputs, *, workshop=False, foundry_jei=False, outl
         render = runpy.run_path(str(ROOT / "integrations/textures/build-xnet-models.py"))
         with (folder / "infinity-xnet.zip").open("xb") as output:
             output.write(render["prepare"]())
+        tool("workshop-layers")["relocate"](source, folder, sources, check["source_hash"],
+                                           read("pack/workshop-outlands.json")["native"],
+                                           read("pack/workshop-layers.json"))
         with (client / "options.txt").open("x", encoding="utf8") as options:
-            options.write('resourcePacks:["file/elevator-chunkmap.zip","file/infinity-xnet.zip"]\n')
+            options.write('resourcePacks:["file/elevator-chunkmap.zip","file/infinity-xnet.zip","file/infinity-layers.zip"]\n')
         profiles = verify_profiles(root, reference, workshop=workshop, foundry_jei=foundry_jei, outlands=additions)
     return {"target": target, "native_sources": sources, "profiles": profiles, "world": world_files,
             "excluded": sorted(report["rejected"])}

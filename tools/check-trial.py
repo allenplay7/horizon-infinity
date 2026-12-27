@@ -1,6 +1,7 @@
 """Check native client and server build receipts against one reviewed source tree."""
 import argparse
 import hashlib
+import os
 import json
 from pathlib import Path
 
@@ -60,6 +61,21 @@ def verify(folder, side, target, expected):
     print(f"{side}: {len(built)} mods, {len(receipt['libraries'])} verified libraries")
 
 
+def client_layers(source, pins):
+    """Select the exact four revised source hashes only with the paired resource pack."""
+    client = Path(os.path.abspath(source)).parent / "client"
+    path = client / "resourcepacks/infinity-layers.zip"
+    if not path.exists() and not path.is_symlink():
+        return pins
+    layer = read(ROOT / "pack/workshop-layers.json")
+    if (path.resolve() != path.absolute() or not path.is_file()
+            or hashlib.sha256(path.read_bytes()).hexdigest() != layer["resource_sha256"]):
+        raise ValueError("Unexpected Workshop client atlas pack")
+    if set(layer["native"]) != {"expandeddelight", "farmersdelight", "toms_storage", "things"}:
+        raise ValueError("Unexpected Workshop atlas projects")
+    return pins | {k: pins[k] | {"source_sha256": sha} for k, sha in layer["native"].items()}
+
+
 def native_pins(*, harvest=False, automation=False, workshop=False, foundry_jei=False):
     trial = read(ROOT / "pack/next-trials.json")
     pins = read(ROOT / "pack/native.lock.json")
@@ -90,6 +106,8 @@ if __name__ == "__main__":
     parser.add_argument("--foundry-jei", action="store_true", help="check Workshop with the native JEI companion")
     args = parser.parse_args()
     target, pins = native_pins(harvest=args.harvest, automation=args.automation, workshop=args.workshop, foundry_jei=args.foundry_jei)
+    if args.foundry_jei:
+        pins = client_layers(args.sources, pins)
     expected = {k: (p["version"], source_hash(args.sources / k, p)) for k, p in pins.items()}
     verify(args.client, "client", target, expected)
     if args.server:
