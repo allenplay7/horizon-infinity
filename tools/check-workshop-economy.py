@@ -189,7 +189,7 @@ def original_xnet_context(context):
     models = json.loads((ROOT / "pack/workshop-xnet-models.json").read_bytes())
     resources = profile.get("resources", {})
     name = models["file"]
-    if (resources.get(name) != models["sha256"]
+    if (resources.get(name) not in (models["sha256"], models["tested_deflate"])
             or profile.get("native", {}).get("xnet") != models["xnet"]):
         return None
     previous = profile | {"resources": resources | {name: models["original"]}}

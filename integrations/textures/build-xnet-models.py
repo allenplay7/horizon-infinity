@@ -3,7 +3,7 @@ import argparse
 import io
 import json
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 NAMES = ("antenna_base", "antenna", "antenna_dish", "redstone_proxy", "redstone_proxy_upd")
 TEXTURES = {
@@ -65,12 +65,13 @@ def files():
 
 
 def prepare():
+    # Keep this small client-only ZIP byte-stable across zlib and zlib-ng.
     stream = io.BytesIO()
     with ZipFile(stream, "w") as archive:
         for key, value in sorted(files().items()):
             info = ZipInfo(key)
             info.create_system = 3
-            archive.writestr(info, json.dumps(value, sort_keys=True).encode(), compress_type=ZIP_DEFLATED)
+            archive.writestr(info, json.dumps(value, sort_keys=True).encode(), compress_type=ZIP_STORED)
     return stream.getvalue()
 
 

@@ -403,8 +403,9 @@ class CompleteWorkshopTests(unittest.TestCase):
         name = pin["file"]
         self.assertEqual(record["resources"][name], pin["original"])
         TOOL["verify_lock"](record)
-        record["resources"][name] = pin["sha256"]
-        TOOL["verify_lock"](record)
+        for edition in ("sha256", "tested_deflate"):
+            record["resources"][name] = pin[edition]
+            TOOL["verify_lock"](record)
         record["resources"][name] = "unexpected"
         with self.assertRaisesRegex(ValueError, "infinity-xnet"):
             TOOL["verify_lock"](record)

@@ -45,6 +45,7 @@ class TestModels(unittest.TestCase):
         payload = TOOL["prepare"]()
         self.assertEqual(sha256(payload).hexdigest(), lock["sha256"])
         with ZipFile(io.BytesIO(payload)) as archive:
+            self.assertTrue(all(entry.compress_type == 0 for entry in archive.infolist()))
             filters = json.loads(archive.read("pack.mcmeta"))["filter"]["block"]
             self.assertEqual(len(filters), 5)
             for name, rule in zip(TOOL["NAMES"], filters):

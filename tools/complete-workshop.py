@@ -399,8 +399,9 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
     if (name != "infinity-xnet.zip" or pins["resources"][name] != models["original"]
             or pins["native"]["xnet"] != models["xnet"]):
         raise ValueError("Unexpected Workshop XNet model pin")
-    if record["resources"].get(name) == models["sha256"]:
-        pins["resources"][name] = models["sha256"]
+    model_digest = record["resources"].get(name)
+    if model_digest in (models["sha256"], models["tested_deflate"]):
+        pins["resources"][name] = model_digest
     silver = read("pack/workshop-silver.json")
     name = silver["file"]
     if name != "zz_infinity_regions_recipes.zip" or pins["world"][name] != silver["original"]:
