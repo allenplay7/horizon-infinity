@@ -49,7 +49,7 @@ Keep each milestone’s required items together until its advancement appears. S
 
 ### What worked in Survival
 
-A [fresh Windows playthrough on seed 1](../tests/outlands-survival.json) reached **4 of 15 goals** from an empty inventory. Horizon’s control tool handled movement, nearby block searches and normal Survival actions. The test used no operator commands, spawned items or teleports.
+A [fresh Windows playthrough on seed 1](../tests/outlands-survival.json) reached **5 of 15 goals** from an empty inventory. Horizon’s control tool handled movement, nearby block searches and normal Survival actions. The test used no operator commands, spawned items or teleports.
 
 | Goal | Last step | Total XP before → after |
 | --- | --- | --- |
@@ -72,7 +72,15 @@ An **iron pickaxe** worked on Sky Stone and the cube. Without Silk Touch, one cu
 
 **Make Fluix away from the portal.** Dig a one-block basin, fill it with water and step back far enough to avoid picking up the ingredients. Face the water before dropping one Charged Certus Quartz, one redstone dust and one Nether quartz together. Each set made two Fluix crystals. Two missed throws sent quartz through the portal. The player recovered both pieces on the next Nether trip. All six Fluix crystals survived a chest restart.
 
-**Viewer warning.** This save still uses [JEI .3](outlands-viewer.md). It stopped on the fifth launch before reporting a crafting list. The player continued with manual crafting. The next six launches each loaded 5,588 recipes. Nine of eleven sessions logged a dropped leave notification on exit. All nine recorded comparisons of inventory and XP across restarts matched.
+**Use the meteorite floor for Workshop power.** On a second visit an iron pick recovered four Certus Quartz Blocks from one ordinary and three damaged budding blocks. Each unpacked into four crystals. We also collected two dust and left the flawless budding block intact. Leave yourself a way out, especially underwater.
+
+1. Gather five Fluix crystals, eight iron ingots, three copper ingots, eight glass and a furnace. A stonecutter costs another iron ingot and three stone.
+2. Reserve four ordinary Certus crystals. Stonecut enough of the others to reach ten Certus dust. The test needed eight cuts because two dust came from the meteorite. Stonecut four Fluix into four Fluix dust.
+3. Craft Quartz Glass twice for eight blocks. Use one in the Energy Cell and four in the Energy Acceptor. Combine the Acceptor, furnace, last required Fluix crystal and remaining metals to make the Vibration Chamber.
+4. Carry the Cell and Chamber together before placing either. The reward took the player from 94 to 106 XP. Storing and retrieving the Cell left XP at 106.
+5. Place the Cell directly above the Chamber and add coal. The Cell can look empty below 50,000 AE. Nine coal powered this test. The first save held 33,680 AE with four coal still in the slot. After reopening, the Chamber finished burning and the Cell showed one bar at 70,120 AE. [Check the saved charge](../progression/README.md#check-a-saved-player).
+
+**Viewer warning.** This save still uses [JEI .3](outlands-viewer.md). It stopped on the fifth launch before reporting a crafting list. The player continued with manual crafting. The next eight launches each loaded 5,588 recipes. Eleven of thirteen sessions logged a dropped leave notification on exit. All eleven recorded comparisons of inventory and XP across restarts matched.
 
 To see the next goals, close the world and run the [saved player check](../progression/README.md#check-a-saved-player) with `--checklist`.
 

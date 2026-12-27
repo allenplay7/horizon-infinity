@@ -85,8 +85,34 @@ def lootr_claims(advancements):
     return claims
 
 
+def saved_cell_energy(advancements, position):
+    """Read a standard AE2 Energy Cell in the same save's Overworld, in milli-AE."""
+    folder = advancements.parent
+    if folder.name != "advancements" or folder.parent.name != "players":
+        raise AuditError("Cell audit requires a file inside players/advancements.")
+    world = folder.parent.parent
+    x, y, z = position
+    point = x // 16, z // 16
+    try:
+        reader = runpy.run_path(str(QUEST_TOOL.parents[1] / "integrations/materials/horizon_chunks.py"))
+        raw = reader["chunk_at"](world, "overworld", point)
+        column = reader["decode"](raw)
+        if column is None or column[:2] != point:
+            raise ValueError("Invalid chunk")
+        block = column[2][y // 16]["block_states"][(y % 16) * 256 + (z % 16) * 16 + x % 16]
+        entity = reader["block_entities"](raw).get(tuple(position), {})
+    except (OSError, ValueError, RecursionError, OverflowError, KeyError, IndexError, TypeError, AttributeError):
+        raise AuditError("Cannot read the saved Overworld chunk at the requested position.") from None
+    if block != "ae2:energy_cell" or entity.get("id") != block:
+        raise AuditError("Expected a standard AE2 Energy Cell at the requested position.")
+    amount = entity.get("energy")
+    if type(amount) is not int or not 0 <= amount <= 200_000_000:
+        raise AuditError("Missing or invalid Energy Cell charge.")
+    return amount
+
+
 def audit(path, *, base_complete=False, lootr=False, core_complete=False, outlands_complete=False,
-          checklist=False):
+          checklist=False, energy_cell=None):
     if path.suffix.lower() != ".json":
         raise AuditError("Expected a player advancement JSON file.")
     quests = runpy.run_path(str(QUEST_TOOL))
@@ -129,6 +155,10 @@ def audit(path, *, base_complete=False, lootr=False, core_complete=False, outlan
             lines.append(f"Lootr {threshold}: {'complete' if actual else 'incomplete'}"
                          f"{'' if expected == actual else ' (mismatch)'}.")
             valid = valid and expected == actual
+    if energy_cell is not None:
+        amount = saved_cell_energy(path, energy_cell)
+        lines.append(f"Overworld Energy Cell: {amount // 1000:,}.{amount % 1000:03d} / 200,000 AE.")
+        valid = valid and amount > 0
     return valid, lines
 
 
@@ -141,11 +171,13 @@ def main(argv=None):
     parser.add_argument("--checklist", action="store_true",
                         help="Show all 15 Outlands goals and item IDs for unfinished goals")
     parser.add_argument("--lootr", action="store_true", help="Compare Lootr milestones with the same player's saved claims")
+    parser.add_argument("--energy-cell", nargs=3, type=int, metavar=("X", "Y", "Z"),
+                        help="Require a charged standard AE2 Energy Cell at these Overworld coordinates")
     options = parser.parse_args(argv)
     try:
         valid, lines = audit(options.advancement_file, base_complete=options.base_complete, lootr=options.lootr,
                              core_complete=options.core_complete, outlands_complete=options.outlands_complete,
-                             checklist=options.checklist)
+                             checklist=options.checklist, energy_cell=options.energy_cell)
     except AuditError as error:
         parser.exit(2, f"Error: {error}\n")
     print("\n".join(lines))

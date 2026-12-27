@@ -168,6 +168,41 @@ class ExpeditionSaveTests(unittest.TestCase):
         self.assertIn("[Open] The Infinity Core (50 XP) - infinity_core:infinity_core", output)
         self.assertEqual(self.advancements.read_bytes(), before)
 
+    def test_workshop_power_from_recovered_crystals_through_restart(self):
+        record = json.loads(Path(__file__).with_name("outlands-survival.json").read_bytes())
+        dive, power = (record["ae2"][key] for key in ("second_dive", "workshop_power"))
+        self.assertEqual(dive["unpacked"]["items"]["ae2:certus_quartz_crystal"], 4)
+        self.assertEqual(dive["at_surface"]["items"]["ae2:certus_quartz_crystal"],
+                         4 * sum(dive["observed"].values()))
+        before = power["before_stonecutting"]["items"]
+        after = power["after_stonecutting"]["items"]
+        for name, count in [("certus_quartz", 8), ("fluix", 4)]:
+            crystal, dust = ("ae2:" + name + suffix for suffix in ("_crystal", "_dust"))
+            self.assertEqual(before[crystal] - after[crystal], count)
+            self.assertEqual(after[dust] - before.get(dust, 0), count)
+        first, restored, end = (power[key] for key in ("before_restart", "after_restart", "after_burn"))
+        self.assertTrue(first["chamber_active"])
+        self.assertGreater(first["coal_in_slot"], 0)
+        self.assertEqual(restored, {key: first[key] for key in restored})
+        self.assertLess(0, first["cell_milli_ae"])
+        self.assertLess(first["cell_milli_ae"], 50_000_000)
+        self.assertEqual(first["indicator"], 0)
+        self.assertEqual(end["indicator"], 1)
+        self.assertTrue(50_000_000 <= end["cell_milli_ae"] < 100_000_000)
+        self.assertFalse(end["chamber_active"])
+        self.assertEqual((end["coal_in_slot"], end["remaining_fuel_milli_ae"]), (0, 0))
+
+    def test_cell_check_reports_missing_or_corrupt_region_without_player_names(self):
+        self.write(self.advancements, self.saved)
+        args = ("--energy-cell", "163", "29", "173")
+        self.assertEqual(self.cli(*args)[0], 2)
+        path = self.players.parent / "dimensions/minecraft/overworld/region/r.0.0.mca"
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"truncated")
+        self.assertEqual(self.cli(*args)[0], 2)
+        self.assertEqual(self.cli("--energy-cell", "163", "29", "private-player")[0], 2)
+        self.assertEqual(self.cli("--checklist")[0], 0)
+
     def test_checklist_preserves_strict_completion_checks(self):
         self.write(self.advancements, self.saved)
         for flag in ("--base-complete", "--core-complete", "--outlands-complete"):

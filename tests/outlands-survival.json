@@ -90,6 +90,43 @@
           "minecraft:wheat": 3
         }
       }
+    },
+    "infinity_expedition:local_power": {
+      "before": {
+        "xp": 94,
+        "items": {
+          "ae2:certus_quartz_crystal": 4,
+          "ae2:energy_acceptor": 1,
+          "ae2:energy_cell": 1,
+          "ae2:fluix_crystal": 2,
+          "ae2:quartz_glass": 3,
+          "minecraft:copper_ingot": 4,
+          "minecraft:furnace": 1,
+          "minecraft:iron_ingot": 4
+        }
+      },
+      "after": {
+        "xp": 106,
+        "items": {
+          "ae2:certus_quartz_crystal": 4,
+          "ae2:energy_cell": 1,
+          "ae2:fluix_crystal": 1,
+          "ae2:quartz_glass": 3,
+          "ae2:vibration_chamber": 1,
+          "minecraft:copper_ingot": 2
+        }
+      },
+      "repeat": {
+        "xp": 106,
+        "items": {
+          "ae2:certus_quartz_crystal": 4,
+          "ae2:energy_cell": 1,
+          "ae2:fluix_crystal": 1,
+          "ae2:quartz_glass": 3,
+          "ae2:vibration_chamber": 1,
+          "minecraft:copper_ingot": 2
+        }
+      }
     }
   },
   "saved_criteria": {
@@ -106,6 +143,9 @@
       "collected_kit"
     ],
     "infinity_expedition:field_trial": [
+      "collected_kit"
+    ],
+    "infinity_expedition:local_power": [
       "collected_kit"
     ]
   },
@@ -144,6 +184,14 @@
     },
     {
       "xp": 78,
+      "inventory_equal": true
+    },
+    {
+      "xp": 78,
+      "inventory_equal": true
+    },
+    {
+      "xp": 106,
       "inventory_equal": true
     }
   ],
@@ -349,6 +397,105 @@
         "minecraft:quartz": 1,
         "minecraft:redstone": 4
       }
+    },
+    "second_dive": {
+      "date": "2026-12-28",
+      "source": "78ae02b050ff76837e1981caafab3347e9e5ab17",
+      "observed": {
+        "ae2:damaged_budding_quartz": 3,
+        "ae2:quartz_block": 1
+      },
+      "first_block": {
+        "xp": 78,
+        "items": {
+          "ae2:quartz_block": 1
+        }
+      },
+      "unpacked": {
+        "xp": 78,
+        "items": {
+          "ae2:certus_quartz_crystal": 4
+        }
+      },
+      "after_mining": {
+        "xp": 78,
+        "items": {
+          "ae2:certus_quartz_crystal": 4,
+          "ae2:certus_quartz_dust": 2,
+          "ae2:quartz_block": 3
+        }
+      },
+      "at_surface": {
+        "xp": 78,
+        "items": {
+          "ae2:certus_quartz_crystal": 16,
+          "ae2:certus_quartz_dust": 2
+        }
+      }
+    },
+    "workshop_power": {
+      "method": "Stonecut eight Certus and four Fluix. Crafted Quartz Glass twice, one Energy Cell, one Energy Acceptor and one Vibration Chamber. Moved the cell to a chest and back to test repeat XP. Placed the cell above the chamber next to the Charger. Counted player coal before fueling, checked both saved block entities while stopped and compared after restart.",
+      "before_stonecutting": {
+        "xp": 80,
+        "items": {
+          "ae2:certus_quartz_crystal": 16,
+          "ae2:certus_quartz_dust": 2,
+          "ae2:fluix_crystal": 6,
+          "minecraft:copper_ingot": 5,
+          "minecraft:furnace": 1,
+          "minecraft:glass": 4,
+          "minecraft:iron_ingot": 2
+        }
+      },
+      "after_stonecutting": {
+        "xp": 80,
+        "items": {
+          "ae2:certus_quartz_crystal": 8,
+          "ae2:certus_quartz_dust": 10,
+          "ae2:fluix_crystal": 2,
+          "ae2:fluix_dust": 4,
+          "minecraft:copper_ingot": 5,
+          "minecraft:furnace": 1,
+          "minecraft:glass": 4,
+          "minecraft:iron_ingot": 2
+        }
+      },
+      "before_acceptor": {
+        "xp": 94,
+        "items": {
+          "ae2:certus_quartz_crystal": 4,
+          "ae2:energy_cell": 1,
+          "ae2:fluix_crystal": 2,
+          "ae2:quartz_glass": 7,
+          "minecraft:copper_ingot": 5,
+          "minecraft:furnace": 1,
+          "minecraft:iron_ingot": 8
+        }
+      },
+      "idle": {
+        "chamber_active": false,
+        "indicator": 0
+      },
+      "coal_loaded": 9,
+      "before_restart": {
+        "chamber_active": true,
+        "indicator": 0,
+        "cell_milli_ae": 33680000,
+        "coal_in_slot": 4,
+        "remaining_fuel_milli_ae": 4440000
+      },
+      "after_restart": {
+        "chamber_active": true,
+        "indicator": 0,
+        "coal_in_slot": 4
+      },
+      "after_burn": {
+        "chamber_active": false,
+        "indicator": 1,
+        "cell_milli_ae": 70120000,
+        "coal_in_slot": 0,
+        "remaining_fuel_milli_ae": 0
+      }
     }
   },
   "sessions": [
@@ -455,9 +602,29 @@
       "dropped_leave": true,
       "jei_crafting_reads": 1,
       "ae2_busy": 0
+    },
+    {
+      "chunks": 117,
+      "wasm": 31,
+      "jei_recipes": 5588,
+      "slices": 23,
+      "longest_ms": 4,
+      "dropped_leave": true,
+      "jei_crafting_reads": 1,
+      "ae2_busy": 0
+    },
+    {
+      "chunks": 117,
+      "wasm": 31,
+      "jei_recipes": 5588,
+      "slices": 23,
+      "longest_ms": 4,
+      "dropped_leave": true,
+      "jei_crafting_reads": 2,
+      "ae2_busy": 0
     }
   ],
-  "limits": "Four of fifteen milestones. Seed-assisted navigation, no independent visual compass check. No complete AE2 network, End travel or endgame in this trial. Survival replay with other players remains open.",
+  "limits": "Five of fifteen milestones. Seed-assisted navigation, no independent visual compass check. No complete AE2 network, End travel or endgame in this trial. Survival replay with other players remains open.",
   "field_route": "Unpacked two hay bales and made five bread. Harvested carrots, replanted one and collected a potato. Replanted and harvested the potato again, then left it planted.",
   "portal_materials": {
     "date": "2026-12-28",

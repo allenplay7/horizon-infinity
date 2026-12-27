@@ -127,7 +127,7 @@ def world_seed(world: Path) -> int:
     return seed
 
 
-def _read_region(path, rx, rz):
+def _read_region(path, rx, rz, *, only=None):
     with path.open("rb") as handle:
         header = handle.read(2 * _SECTOR)
         if len(header) != 2 * _SECTOR:
@@ -144,6 +144,8 @@ def _read_region(path, rx, rz):
                 raise ValueError(f"invalid or overlapping allocation at slot {slot}")
             used.update(allocation)
             point = rx * 32 + slot % 32, rz * 32 + slot // 32
+            if only is not None and point != only:
+                continue
             handle.seek(offset * _SECTOR)
             length, codec = struct.unpack(">IB", handle.read(5))
             if not 1 <= length <= sectors * _SECTOR - 4:
@@ -159,6 +161,29 @@ def _read_region(path, rx, rz):
             yield point, _inflate(blob, codec & 127)
 
 
+def _region_folder(world, dimension):
+    namespace, sep, name = dimension.partition(":")
+    if not sep:
+        namespace, name = "minecraft", namespace
+    components = [namespace, *name.split("/")]
+    if any(not _DIMENSION.fullmatch(part) or part in (".", "..") for part in components):
+        raise ValueError("invalid dimension resource ID")
+    return world.joinpath("dimensions", *components, "region")
+
+
+def chunk_at(world: Path, dimension: str, point: tuple[int, int]) -> bytes:
+    """Validate allocations in just the relevant region and inflate one chunk."""
+    rx, rz = (coordinate // 32 for coordinate in point)
+    path = _region_folder(world, dimension) / f"r.{rx}.{rz}.mca"
+    try:
+        records = list(_read_region(path, rx, rz, only=point))
+    except struct.error as exc:
+        raise ValueError("truncated chunk") from exc
+    if not records:
+        raise ValueError("missing chunk")
+    return records[0][1]
+
+
 def chunks(world: Path, dimension: str):
     """Yield ((chunk_x, chunk_z), decompressed NBT bytes) for saved Anvil slots.
 
@@ -166,13 +191,7 @@ def chunks(world: Path, dimension: str):
     use the minecraft namespace. Supports gzip, zlib and raw Anvil streams,
     including external .mcc files. Codec 4 (lz4-java) raises ValueError.
     """
-    namespace, sep, name = dimension.partition(":")
-    if not sep:
-        namespace, name = "minecraft", namespace
-    components = [namespace, *name.split("/")]
-    if any(not _DIMENSION.fullmatch(part) or part in (".", "..") for part in components):
-        raise ValueError("invalid dimension resource ID")
-    region = world.joinpath("dimensions", *components, "region")
+    region = _region_folder(world, dimension)
     seen = set()
     for path in sorted(region.glob("r.*.*.mca")):
         match = _REGION.fullmatch(path.name)

@@ -1,12 +1,13 @@
 """Synthetic current-format Horizon chunk and region fixtures."""
 from pathlib import Path
 import gzip
+import runpy
 import struct
 import tempfile
 import unittest
 import zlib
 
-from horizon_chunks import chunks, decode, world_seed
+from horizon_chunks import chunk_at, chunks, decode, world_seed
 
 
 def text(value):
@@ -61,6 +62,68 @@ def region_record(path, codec, payload, *, external=False):
 
 
 class HorizonChunkTests(unittest.TestCase):
+    def test_single_chunk_read_skips_unrelated_payloads_and_checks_allocations(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            region = root / "dimensions/minecraft/overworld/region"
+            region.mkdir(parents=True)
+            path = region / "r.-1.1.mca"
+            region_record(path, 2, zlib.compress(b"test"), external=True)
+            data = bytearray(path.read_bytes() + bytes(4096))
+            struct.pack_into(">I", data, 0, (3 << 8) + 1)
+            path.write_bytes(data)
+            self.assertEqual(chunk_at(root, "overworld", (-1, 33)), b"test")
+            with self.assertRaisesRegex(ValueError, "missing chunk"):
+                chunk_at(root, "overworld", (-2, 33))
+            struct.pack_into(">I", data, 64 * 4, (2 << 8) + 1)
+            path.write_bytes(data)
+            with self.assertRaisesRegex(ValueError, "overlapping"):
+                chunk_at(root, "overworld", (-1, 33))
+
+    def test_saved_expedition_cell_charge(self):
+        audit = runpy.run_path(str(Path(__file__).resolve().parents[2] / "tools/check-expedition.py"))["audit"]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            region = root / "dimensions/minecraft/overworld/region"
+            region.mkdir(parents=True)
+            path = region / "r.-1.1.mca"
+            player = root / "players/advancements/player.json"
+            player.parent.mkdir(parents=True)
+            player.write_text('{"DataVersion":5141}')
+            pos = (-3, -17, 530)
+            index = (-17 % 16) * 256 + 2 * 16 + 13
+            bits = [int(i == index) for i in range(4096)]
+            blocks = palette([text("air"), text("ae2:energy_cell")], 4, bits)
+            base = chunk(section(-2, blocks, palette([text("plains")])))[:-1]
+
+            def save(amount, name="ae2:energy_cell", x=-3):
+                record = compound((8, "id", text(name)), (3, "x", struct.pack(">i", x)),
+                                  (3, "y", struct.pack(">i", -17)), (3, "z", struct.pack(">i", 530)),
+                                  (4, "energy", struct.pack(">q", amount)))
+                raw = base + compound((9, "block_entities", nbt_list(10, record)))
+                region_record(path, 2, zlib.compress(raw))
+
+            save(33_680_125)
+            original = path.read_bytes()
+            valid, lines = audit(player, energy_cell=pos)
+            self.assertTrue(valid)
+            self.assertIn("33,680.125 / 200,000 AE", lines[-1])
+            self.assertEqual(path.read_bytes(), original)
+            save(0)
+            self.assertFalse(audit(player, energy_cell=pos)[0])
+            save(200_000_000)
+            self.assertTrue(audit(player, energy_cell=pos)[0])
+            for amount in (-1, 200_000_001):
+                save(amount)
+                with self.assertRaisesRegex(ValueError, "charge"):
+                    audit(player, energy_cell=pos)
+            save(1, name="ae2:dense_energy_cell")
+            with self.assertRaisesRegex(ValueError, "standard"):
+                audit(player, energy_cell=pos)
+            save(1, x=-2)
+            with self.assertRaisesRegex(ValueError, "standard"):
+                audit(player, energy_cell=(-2, -17, 530))
+
     def test_non_crossing_block_words_and_per_block_biomes(self):
         blocks = [0] * 4096
         biomes = [0] * 4096

@@ -37,6 +37,14 @@ After saving and closing the game, choose the player's JSON file in the world's 
 python tools/check-expedition.py "WORLD/players/advancements/PLAYER.json"
 ```
 
+To check Workshop power, close the world or stop the server. Give the Overworld coordinates of a standard AE2 Energy Cell. Replace the example coordinates with your own.
+
+```powershell
+python tools/check-expedition.py "WORLD/players/advancements/PLAYER.json" --checklist --energy-cell 163 29 173
+```
+
+The optional check reads the cell in the same world and reports stored AE even before the first visible bar. A charged cell passes this check. Zero charge returns exit code 1. Missing data, the wrong block or an unreadable chunk returns 2. This shared block check is independent of the player's advancement, which requires holding the Chamber and Cell together. The tool does not change the save.
+
 For full Outlands, add `--checklist` to see the 13 base and two Infinity Core goals, their XP rewards and the item IDs for each unfinished goal. Progress comes from saved advancements. The list shows all the items the goal requires, including any you already own. A partial playthrough passes this check. Add `--outlands-complete` to require all 15 goals.
 
 Add `--base-complete` to list missing base goals. Add `--lootr` on Workshop Frontier 0.1.1 to compare the five milestones against the same player's saved Lootr statistic in `players/stats`. Join and save once after upgrading before checking older claims. This tool reads locally and leaves the files untouched. It reports completed goals without showing the player's ID.
