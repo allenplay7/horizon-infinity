@@ -1,4 +1,4 @@
-"""Compare Compact Blocks releases on stopped, disposable Outlands world copies."""
+"""Compare Compact Blocks releases on stopped, disposable Outlands or Workshop worlds."""
 import argparse
 from hashlib import sha256
 import json
@@ -19,10 +19,12 @@ from horizon_chunks import _NBT, _inflate, _read_bounded, block_entities, chunks
 
 RECIPES = runpy.run_path(str(ROOT / "integrations/recipes/compact.py"))
 DEFAULT_COMPARISON = ROOT / "tests/compression-update.json"
+WORKSHOP_COMPARISON = ROOT / "tests/compression-workshop.json"
 MOD = RECIPES["MOD"]
 VAST = "vastcompressed"
 PREFIX = MOD + ":"
 OVERLAY = "zzz_infinity_compression.zip"
+WORKSHOP_OVERLAY = RECIPES["NAME"]
 TIERS = ("compact_", "double_compact_", "triple_compact_")
 ITEM_TIERS = {
     PREFIX + prefix + material: tier
@@ -70,9 +72,14 @@ def compare_packages(old, candidate, versions):
                 raise ValueError(f"Compact Blocks data or asset changed: {name}")
 
 
-def read_comparison(path):
+def read_comparison(path=None, *, workshop=False):
     """Read exact comparison inputs independently of active install pins."""
-    review = json.loads(path.read_bytes())
+    review = json.loads((path or DEFAULT_COMPARISON).read_bytes())
+    if workshop and path is None:
+        workshop_review = json.loads(WORKSHOP_COMPARISON.read_bytes())
+        if any(workshop_review[key] != review[key] for key in (MOD, VAST)):
+            raise ValueError("Historical Workshop and Outlands archive pins differ")
+        review["overlay"] = workshop_review["overlay"]
     for key in ("compared_with", MOD, VAST, "overlay"):
         pin = review[key]
         if not re.fullmatch("[0-9a-f]{64}", pin["sha256"]):
@@ -82,15 +89,25 @@ def read_comparison(path):
     for key in ("compared_with", VAST):
         if not re.fullmatch(r"[^/\\:]+[.]hmod", review[key]["file"]):
             raise ValueError(f"Expected a local archive filename for comparison input {key}")
-    if review["overlay"]["file"] != OVERLAY:
-        raise ValueError(f"Expected Outlands compression overlay {OVERLAY}")
+    expected = WORKSHOP_OVERLAY if workshop else OVERLAY
+    if review["overlay"]["file"] != expected:
+        edition = "Workshop" if workshop else "Outlands"
+        raise ValueError(f"Expected {edition} compression overlay {expected}")
     return review
 
 
+def overlay_file(overlay):
+    name = overlay.get("file", OVERLAY)
+    if name not in (OVERLAY, WORKSHOP_OVERLAY):
+        raise ValueError(f"Unexpected compression ZIP filename {name}")
+    return name
+
+
 def verify_archives(cache, candidate, review=None):
-    """Check local input archives and reproduce the expected Outlands recipe ZIP in memory."""
+    """Check local input archives and reproduce the selected recipe ZIP in memory."""
     if review is None:
-        review = read_comparison(DEFAULT_COMPARISON)
+        review = read_comparison()
+    with_valor = overlay_file(review["overlay"]) == WORKSHOP_OVERLAY
     stock, vast = review["compared_with"], review[VAST]
     old, unchanged = cache / stock["file"], cache / vast["file"]
     inspect = RECIPES["EXPAND"]["inspect"]
@@ -99,10 +116,11 @@ def verify_archives(cache, candidate, review=None):
         pin = expected | {"size": path.stat().st_size, "kind": "data", "api": "0.2", "side": "both"}
         packages.append(inspect(path, key, pin))
     compare_packages(old, candidate, (stock["version"], review[MOD]["version"]))
-    baseline, _ = RECIPES["assemble"](old, unchanged, packages[0], with_valor=False)
-    proposed, _ = RECIPES["assemble"](candidate, unchanged, packages[1], with_valor=False)
+    baseline, _ = RECIPES["assemble"](old, unchanged, packages[0], with_valor=with_valor)
+    proposed, _ = RECIPES["assemble"](candidate, unchanged, packages[1], with_valor=with_valor)
     if proposed != baseline or sha256(baseline).hexdigest() != review["overlay"]["sha256"]:
-        raise ValueError("Rebuilt Outlands compression ZIP differs from comparison lock")
+        edition = "Workshop" if with_valor else "Outlands"
+        raise ValueError(f"Rebuilt {edition} compression ZIP differs from comparison lock")
 
 
 def item_slots(stacks, label):
@@ -128,10 +146,11 @@ def item_slots(stacks, label):
 def snapshot(world, points, players, overlay=None):
     """Snapshot Compact Blocks in selected Overworld chunks and player inventories."""
     if overlay is None:
-        overlay = read_comparison(DEFAULT_COMPARISON)["overlay"]
-    if digest(world / "datapacks" / OVERLAY) != overlay["sha256"]:
+        overlay = read_comparison()["overlay"]
+    name = overlay_file(overlay)
+    if digest(world / "datapacks" / name) != overlay["sha256"]:
         raise ValueError(f"Unexpected compression ZIP in {world}")
-    if "file/" + OVERLAY not in world_packs(world):
+    if "file/" + name not in world_packs(world):
         raise ValueError(f"Compression ZIP is disabled in {world}")
 
     placed = {}
@@ -206,9 +225,11 @@ def main(argv=None):
     parser.add_argument("candidate", type=Path, help="local candidate Compact Blocks .hmod")
     parser.add_argument("before", type=Path, help="stopped baseline disposable world directory")
     parser.add_argument("--after", type=Path, help="separate stopped candidate disposable world directory")
-    parser.add_argument("--comparison-lock", type=Path, default=DEFAULT_COMPARISON,
+    parser.add_argument("--workshop", action="store_true",
+                        help=f"verify {WORKSHOP_OVERLAY} with its Valor Core recipe")
+    parser.add_argument("--comparison-lock", type=Path,
                         help="JSON pins for compared_with, compact_blocks, vastcompressed and overlay. "
-                             "Default: tests/compression-update.json (0.1.0 to 0.1.1)")
+                             "Default: the historical Outlands or Workshop comparison (0.1.0 to 0.1.1).")
     parser.add_argument("--chunk", type=int, nargs=2, required=True, action="append", metavar=("X", "Z"),
                         help="Overworld fixture chunk coordinates, repeatable")
     parser.add_argument("--player", type=UUID, required=True, action="append", help="guest UUID, repeatable")
@@ -218,7 +239,7 @@ def main(argv=None):
     try:
         if args.after is not None and args.before.resolve() == args.after.resolve():
             raise ValueError("Use separate before and after world directories")
-        review = read_comparison(args.comparison_lock)
+        review = read_comparison(args.comparison_lock, workshop=args.workshop)
         verify_archives(args.cache, args.candidate, review)
         baseline = snapshot(args.before, args.chunk, args.player, review["overlay"])
         verify_coverage(baseline)
@@ -226,7 +247,8 @@ def main(argv=None):
             compare_worlds(baseline, snapshot(args.after, args.chunk, args.player, review["overlay"]))
     except (OSError, ValueError, KeyError, TypeError, BadZipFile) as error:
         parser.exit(1, f"{error}\n")
-    print(f"Verified {len(ITEM_TIERS)} Compact Blocks IDs and the pinned Outlands compression ZIP.")
+    edition = "Workshop" if args.workshop else "Outlands"
+    print(f"Verified {len(ITEM_TIERS)} Compact Blocks IDs and the pinned {edition} compression ZIP.")
     print(f"Compared Compact Blocks {review['compared_with']['version']} and {review[MOD]['version']}.")
     if args.after is None:
         print("All three tiers are present in the baseline blocks, containers and player inventory. Rehearsal pending.")

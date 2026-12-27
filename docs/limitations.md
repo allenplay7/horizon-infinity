@@ -4,6 +4,8 @@
 
 These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with one mod or build may have a different outcome on another version.
 
+- **[Match Compact Blocks versions](compression.md#match-compact-blocks-on-every-computer) in Outlands and Workshop.** A guest running 0.1.0 cannot join a 0.1.1 host or vice versa. Both installers still use 0.1.0.
+
 ## Workshop crafting
 
 - **Iron gives cable anchors instead of a Name Press on older installs.** [Update the world recipes](workshop-anchors.md) on both sides. [Silver storage and blackstone](workshop-silver.md) can still yield a different mod’s item than expected.
@@ -16,7 +18,7 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 - **Keep Refined Storage `2.1.9+infinity.3` in full Outlands.** In [two dedicated server tests](outlands-power.md#why-full-outlands-keeps-its-patched-build), upstream 2.4.0 left a Controller unpowered above a Miner and moved blocked output into an upgrade slot. Installing 2.4.0 over an existing world is untested.
 
-- [Full Outlands Survival](outlands.md#what-worked-in-survival) reached Camp kit, Workshop fittings, Conductors, Field trial and Workshop power. The tester used nearby block searches and seed calculations, recovered all four AE2 presses, returned from the Nether with quartz and made six Fluix crystals. The other ten goals still need a playthrough with gathered items. Solo shutdowns can log a dropped leave notification even when the player inventory reloads correctly.
+- [Full Outlands Survival](outlands.md#what-worked-in-survival) reached seven of 15 goals through Enchanter’s bench and Storage kit. The tester used terrain coordinates and seed calculations. Eight goals still need a playthrough with gathered items. Solo shutdowns can log a dropped leave notification even when the player inventory reloads correctly.
 
 - **[Registry RC2](../registry/README.md#what-passed)** needs a prepared Horizon build. A launcher home with no installed engine refused ClickThrough. Two Survival shutdowns logged a dropped leave notification, though reopening preserved the inventory. The two-player restart and short performance sample used local guests. Authenticated joins over the internet remain unverified.
 

@@ -2,7 +2,7 @@
 import gzip
 import json
 from hashlib import sha256
-from io import StringIO
+from io import BytesIO, StringIO
 import os
 from pathlib import Path
 import runpy
@@ -26,6 +26,7 @@ PLAYER = UUID("02d42dc6-811a-42c7-bda9-32b2d4e74183")
 SAMPLE = tuple(f"compact_blocks:{prefix}tuff" for prefix in TOOL["TIERS"])
 ALL_IDS = tuple(TOOL["ITEM_TIERS"])
 OVERLAY = TOOL["OVERLAY"]
+WORKSHOP_OVERLAY = TOOL["WORKSHOP_OVERLAY"]
 CACHE = Path(os.environ.get("INFINITY_CACHE", ROOT / ".cache"))
 CANDIDATE = Path(os.environ.get("INFINITY_COMPACT_CANDIDATE", CACHE / "compact_blocks-0.1.1.hmod"))
 REVIEW = TOOL["read_comparison"](TOOL["DEFAULT_COMPARISON"])
@@ -50,11 +51,11 @@ def stack(slot, name, count, *, marked=False):
     return compound(*fields)
 
 
-def fixture(world, overlay, *, changed=None, reverse=False):
+def fixture(world, overlay, *, overlay_file=OVERLAY, changed=None, reverse=False):
     packs = world / "datapacks"
     packs.mkdir(parents=True, exist_ok=True)
-    (packs / OVERLAY).write_bytes(overlay)
-    enabled = [] if changed == "disabled overlay" else [text("file/" + OVERLAY)]
+    (packs / overlay_file).write_bytes(overlay)
+    enabled = [] if changed == "disabled overlay" else [text("file/" + overlay_file)]
     (world / "level.dat").write_bytes(gzip.compress(root(
         (10, "Data", compound((10, "DataPacks", compound((9, "Enabled", nbt_list(8, *enabled)))))),
     )))
@@ -177,6 +178,16 @@ class UpgradeEvidenceTests(unittest.TestCase):
             self.assertEqual(tuple(s["item"] for s in slots), SAMPLE)
             self.assertEqual([s["count"] for s in slots], counts)
 
+    def test_workshop_default_combines_historical_pins(self):
+        workshop = json.loads(TOOL["WORKSHOP_COMPARISON"].read_bytes())
+        comparison = TOOL["read_comparison"](workshop=True)
+        self.assertEqual(comparison["compared_with"], REVIEW["compared_with"])
+        for key in ("compact_blocks", "vastcompressed"):
+            self.assertEqual(comparison[key], workshop[key])
+            self.assertEqual(comparison[key], REVIEW[key])
+        self.assertEqual(comparison["overlay"], workshop["overlay"])
+        self.assertEqual(comparison["overlay"]["file"], WORKSHOP_OVERLAY)
+
 
 def package_fixture(path, key, version, *, changed=False):
     with ZipFile(path, "w") as archive:
@@ -223,21 +234,33 @@ class ComparisonLockTests(unittest.TestCase):
                 vast: package_fixture(companion, vast, "8.0.0"),
             }
             inspected = recipes["EXPAND"]["inspect"](baseline)
-            overlay, _ = recipes["assemble"](baseline, companion, inspected, with_valor=False)
-            pins["overlay"] = {"file": OVERLAY, "sha256": sha256(overlay).hexdigest()}
-            lock = cache / "comparison.json"
-            lock.write_text(json.dumps(pins))
-            before, after = cache / "before", cache / "after"
-            fixture(before, overlay)
-            fixture(after, overlay, reverse=True)
-            args = [
-                str(candidate), str(before), "--after", str(after), "--chunk", "-1", "33",
-                "--player", str(PLAYER), "--cache", str(cache), "--comparison-lock", str(lock),
-            ]
-            with patch.dict(recipes["CATALOG"], clear=True), patch("sys.stdout", new_callable=StringIO) as output:
-                TOOL["main"](args)
-            self.assertIn("Compared Compact Blocks 9.0.1 and 9.0.2.", output.getvalue())
-            self.assertIn("slots match across the supplied fixture saves", output.getvalue())
+            for edition, flag, name in (("Outlands", [], OVERLAY), ("Workshop", ["--workshop"], WORKSHOP_OVERLAY)):
+                with self.subTest(edition=edition):
+                    overlay, _ = recipes["assemble"](baseline, companion, inspected, with_valor=bool(flag))
+                    pins["overlay"] = {"file": name, "sha256": sha256(overlay).hexdigest()}
+                    lock = cache / f"{edition}.json"
+                    lock.write_text(json.dumps(pins))
+                    before, after = cache / edition / "before", cache / edition / "after"
+                    fixture(before, overlay, overlay_file=name)
+                    fixture(after, overlay, overlay_file=name, reverse=True)
+                    args = [
+                        str(candidate), str(before), "--after", str(after), "--chunk", "-1", "33",
+                        "--player", str(PLAYER), "--cache", str(cache), "--comparison-lock", str(lock),
+                    ]
+                    with patch.dict(recipes["CATALOG"], clear=True), patch("sys.stdout", new_callable=StringIO) as output:
+                        TOOL["main"](args + flag)
+                    self.assertIn(f"pinned {edition} compression ZIP", output.getvalue())
+                    self.assertIn("Compared Compact Blocks 9.0.1 and 9.0.2.", output.getvalue())
+                    self.assertIn("slots match across the supplied fixture saves", output.getvalue())
+                    mismatch = [] if flag else ["--workshop"]
+                    wrong_edition = "Outlands" if flag else "Workshop"
+                    with patch("sys.stderr", new_callable=StringIO) as error, self.assertRaises(SystemExit):
+                        TOOL["main"](args + mismatch)
+                    self.assertIn(f"Expected {wrong_edition} compression overlay", error.getvalue())
+
+                    fixture(after, overlay, overlay_file=name, changed="disabled overlay")
+                    with self.assertRaisesRegex(ValueError, "Compression ZIP is disabled"):
+                        TOOL["snapshot"](after, [CHUNK], [PLAYER], pins["overlay"])
 
             with self.assertRaisesRegex(ValueError, "Manifest does not match"):
                 TOOL["verify_archives"](cache, candidate, pins | {mod: pins[mod] | {"version": "9.0.3"}})
@@ -254,26 +277,39 @@ class CachedArchiveTests(unittest.TestCase):
             self.skipTest("Set INFINITY_CACHE to the cache with the pinned 0.1.0 and VastCompressed archives")
         recipes = TOOL["RECIPES"]
         inspected = recipes["EXPAND"]["inspect"](old)
-        payload, _ = recipes["assemble"](old, vast, inspected, with_valor=False)
+        source_files = (old, CANDIDATE, vast)
+        original = [(path.stat().st_mtime_ns, TOOL["digest"](path)) for path in source_files]
         with TemporaryDirectory() as temporary:
             folder = Path(temporary)
-            before, after = folder / "before", folder / "after"
-            fixture(before, payload)
-            fixture(after, payload, reverse=True)
-            args = [
-                str(CANDIDATE), str(before), "--after", str(after), "--chunk", "-1", "33",
-                "--player", str(PLAYER), "--cache", str(CACHE),
-            ]
-            with patch.dict(recipes["CATALOG"], clear=True), patch("sys.stdout", new_callable=StringIO) as output:
-                TOOL["main"](args)
-            self.assertIn("Verified 51 Compact Blocks IDs", output.getvalue())
-            # Earlier local rehearsal scripts import the two helpers directly.
-            TOOL["verify_archives"](CACHE, CANDIDATE)
-            TOOL["compare_worlds"](TOOL["snapshot"](before, [CHUNK], [PLAYER]),
-                                   TOOL["snapshot"](after, [CHUNK], [PLAYER]))
-            self.assertIn("slots match across the supplied fixture saves", output.getvalue())
+            for edition, flag in (("Outlands", []), ("Workshop", ["--workshop"])):
+                with self.subTest(edition=edition):
+                    comparison = TOOL["read_comparison"](workshop=bool(flag))
+                    overlay = comparison["overlay"]
+                    payload, _ = recipes["assemble"](old, vast, inspected, with_valor=bool(flag))
+                    self.assertEqual(sha256(payload).hexdigest(), overlay["sha256"])
+                    with ZipFile(BytesIO(payload)) as archive:
+                        self.assertEqual(recipes["VALOR_PATH"] in archive.namelist(), bool(flag))
+                        if flag:
+                            self.assertEqual(json.loads(archive.read(recipes["VALOR_PATH"])), recipes["VALOR"])
+                    before, after = folder / edition / "before", folder / edition / "after"
+                    fixture(before, payload, overlay_file=overlay["file"])
+                    fixture(after, payload, overlay_file=overlay["file"], reverse=True)
+                    args = [
+                        str(CANDIDATE), str(before), "--after", str(after), "--chunk", "-1", "33",
+                        "--player", str(PLAYER), "--cache", str(CACHE),
+                    ]
+                    with patch.dict(recipes["CATALOG"], clear=True), patch("sys.stdout", new_callable=StringIO) as output:
+                        TOOL["main"](args + flag)
+                    self.assertIn(f"Verified 51 Compact Blocks IDs and the pinned {edition}", output.getvalue())
+                    self.assertIn("slots match across the supplied fixture saves", output.getvalue())
+                    # Earlier local rehearsal scripts import the two helpers without an edition argument.
+                    TOOL["verify_archives"](CACHE, CANDIDATE, comparison if flag else None)
+                    selected = overlay if flag else None
+                    TOOL["compare_worlds"](TOOL["snapshot"](before, [CHUNK], [PLAYER], selected),
+                                           TOOL["snapshot"](after, [CHUNK], [PLAYER], selected))
             with self.assertRaisesRegex(ValueError, "Archive checksum or size differs"):
                 TOOL["verify_archives"](CACHE, old, REVIEW)
+        self.assertEqual([(path.stat().st_mtime_ns, TOOL["digest"](path)) for path in source_files], original)
 
 
 if __name__ == "__main__":

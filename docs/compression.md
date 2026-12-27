@@ -1,4 +1,4 @@
-# Block compression in Outlands
+# Block compression in Outlands and Workshop
 
 [Fresh install](setup.md) · [Mod list](ports/included.md) · [Workshop recipes](late-crafts.md)
 
@@ -23,11 +23,23 @@ The stonecutter exchanges work across the first three tiers. Each holds 9, 81 or
 
 The full installer keeps Compact Blocks 0.1.0 and VastCompressed 0.1.1. [Compact Blocks 0.1.1](../database/candidates.json) reproduced both the Outlands and Workshop recipe ZIPs with the same 102 exchanges. A [fresh dedicated test](../tests/compression-update.json) passed all 51 round trips with a Survival guest and supplied materials. One third-tier Compact tuff block stayed in a chest through a server restart and unpacked into 729 ordinary tuff. The server confirmed all 729. A separate [upgrade rehearsal](../tests/compression-migration.json) passed on a disposable copy of a flat 0.1.0 world. The client and server agreed on all 51 placed blocks before the change, after upgrading and after restarting the server. Each tier of tuff kept its slot and count in the chest (11, 12, 13) and guest hotbar (3, 5, 7). The stopped saves matched too.
 
-A [Workshop guest](../tests/compression-workshop.json) completed the same 102 stonecutter exchanges with the separate endgame ZIP and crafted Valor Core. That test used a fresh world. The upgrade rehearsal above applies to Outlands only. The two Compact Blocks archives have the same block IDs, parsed data and textures. Keep both sides on the same version.
+A [Workshop guest](../tests/compression-workshop.json) completed the same 102 stonecutter exchanges with the separate endgame ZIP and crafted Valor Core. That test used a fresh world. The chest and hotbar rehearsal above used Outlands.
+
+### Match Compact Blocks on every computer
+
+**Use 0.1.0 on the host and every client with the current installers.** If Horizon names Compact Blocks in a join error, compare both version numbers before changing anything. The two archives share block IDs, parsed data and textures, but Horizon refused both mixed pairs in [full Outlands and Workshop](../tests/compression-pair.json).
+
+| Host | Guest on 0.1.0 | Guest on 0.1.1 |
+| --- | --- | --- |
+| 0.1.0 | Joined | Refused before play |
+| 0.1.1 | Refused before play | Joined |
+| Back on 0.1.0 | Rejoined | No second attempt |
+
+On disposable Windows loopback servers, we placed one of each of the 51 blocks using commands. We gave the first guest three triple Compact Tuff and the second five double Compact Tuff. Only the stopped host changed versions. Each successful join showed all 51 blocks. Both closed saves retained all 51 and both players’ stacks. The Workshop drive still held 53 chests. This covered these samples only. Keep the original save and matching packages together when testing an upgrade.
 
 ### Rehearse an upgrade on disposable copies
 
-1. In a disposable Outlands world running Compact Blocks 0.1.0, place examples of all three tiers in the Overworld. Also store all three tiers in a chest or barrel and carry all three in the test player's inventory. Record the chunk coordinates and player UUID, then shut down cleanly.
+1. In a disposable Outlands or Workshop world running Compact Blocks 0.1.0, place examples of all three tiers in the Overworld. Also store all three tiers in a chest or barrel and carry all three in the test player's inventory. Record the chunk coordinates and player UUID, then shut down cleanly.
 2. Preserve that baseline. Run the command below without `--after AFTER_WORLD` to check the fixtures. Substitute the actual chunk coordinates for `0 0` and repeat `--chunk X Z` or `--player UUID` as needed.
 3. Open a separate copy with the reviewed 0.1.1 archive on the test host and guest. Load the same chunks and rejoin with the same player. Stop, reopen, then stop again. Leave the samples untouched until the comparison finishes.
 
@@ -35,7 +47,7 @@ A [Workshop guest](../tests/compression-workshop.json) completed the same 102 st
 python tools/check-compression-migration.py CANDIDATE.hmod BEFORE_WORLD --chunk 0 0 --player UUID --after AFTER_WORLD
 ```
 
-The [read-only checker](../tools/check-compression-migration.py) uses the cached 0.1.0 and VastCompressed archives and the supplied candidate. It checks hashes, compares all 51 IDs and rebuilds the Outlands recipe ZIP. It compares saved placements and direct item slots, including counts and components. It cannot confirm which version ran, check other dimensions or inspect nested storage. Confirm versions in the launch logs and test unpacking separately.
+The [read-only checker](../tools/check-compression-migration.py) uses the cached 0.1.0 and VastCompressed archives and the supplied candidate. It checks hashes, compares all 51 IDs and rebuilds the Outlands recipe ZIP by default. For Workshop, append `--workshop` to both checks. That mode rebuilds `zzz_infinity_endgame.zip` with the Valor Core recipe and checks the [Workshop versions and hashes](../tests/compression-workshop.json). It compares saved placements and direct item slots, including counts and components. It cannot confirm which version ran, check other dimensions or inspect nested storage. Confirm versions in the launch logs and test unpacking separately.
 
 By default the checker takes exact versions and hashes from the [0.1.0 to 0.1.1 test record](../tests/compression-update.json). This keeps the rehearsal reproducible when the installer changes. To compare another pair of data-only releases with the same content, add `--comparison-lock PATH`. Use the same JSON fields as the test record. Supply a version and SHA-256 for `compared_with`, `compact_blocks` and `vastcompressed`. Include cache filenames for `compared_with` and `vastcompressed`, plus the expected filename and SHA-256 for `overlay`. The candidate comes from the command line. The checker reads local files and leaves the installed versions alone.
 

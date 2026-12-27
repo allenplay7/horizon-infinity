@@ -1,9 +1,13 @@
 # Unreleased
 
+- [Match Compact Blocks versions](docs/compression.md#match-compact-blocks-on-every-computer) before joining. Both editions refused mismatched guests. All 51 blocks and both players’ stacks survived rollback. The offline migration checker now supports Workshop with `--workshop`.
+
+- [Recover AE2 machines with a pickaxe](docs/outlands-drops.md#recover-ae2-machines-with-a-pickaxe) using the repaired Infinity Core. Two Workshop guests mined a loaded Charger at once and recovered its contents once. [Restoring the shape of a crafting CPU](docs/workshop-terminal.md#when-the-cpu-shape-changes) also resumed a stalled order after a restart.
+
 - [Grow Certus and build the next storage tiers](docs/outlands.md#grow-more-certus). A powered meteorite farm yielded 128 crystals. Using 100 of them, the player crafted all 13 new 1k components and held the five Pattern workshop and Bulk grid items together. The guide lists supplied materials and fuel.
 
 - [Workshop disconnect tests](docs/workshop-pair.md#full-inventories-and-lost-connections) showed that one spare slot only helped on normal close. After an abrupt exit the hopper catch recovered both stacks, including 125 items still in transit at restart.
-- The [Survival route](docs/outlands.md#survival-route-to-the-infinity-core) reached six Expedition goals without item grants or teleports. A village anvil applied Sharpness I to a stone sword. The sword kept its enchantment after death, recovery and restart.
+- The [Survival route](docs/outlands.md#what-worked-in-survival) reached seven Expedition goals without item grants or teleports. The new Storage kit held 185 items through a restart. A village anvil applied Sharpness I to a stone sword. The sword kept its enchantment after death, recovery and restart.
 
 - The [update checker](docs/setup.md#daily-update-checks) now checks dependencies separately for clients and servers in full Outlands, RC2 and Workshop. It also checks whether installed add-ons require the old version. Compiled Workshop projects must stay native. Offline checks also compare exact cached archives with their original source trees.
 - [Cancelled items in a paused CPU](docs/workshop-terminal.md#when-cancelled-items-stay-in-the-cpu) can be recovered manually on Workshop. The optional [full Outlands controls](docs/outlands-terminal.md#try-job-specific-controls) address the old paused return state in `+infinity.7`.
