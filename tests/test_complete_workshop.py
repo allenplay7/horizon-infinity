@@ -242,6 +242,16 @@ class CompleteWorkshopTests(unittest.TestCase):
         for wrong in (latest, current, prior | {"client": latest["client"]}, prior | {"server": latest["server"]}):
             with self.assertRaises(ValueError):
                 TOOL["verify_lock"](wrong, prior_archive=True)
+        earlier = deepcopy(latest)
+        for side in TOOL["SIDES"]:
+            earlier[side]["ae2_horizon"] = pair["ae2"]["earlier_archive"]
+        TOOL["verify_lock"](earlier, prior_archive=True)
+        with self.assertRaisesRegex(ValueError, "repair-workshop"):
+            TOOL["verify_lock"](earlier)
+        for mixed in (earlier | {"client": prior["client"]}, earlier | {"server": prior["server"]}):
+            for repair in (False, True):
+                with self.assertRaises(ValueError):
+                    TOOL["verify_lock"](mixed, prior_archive=repair)
         previous = deepcopy(latest)
         previous["native"]["jei_hzn"] = pair["jei"]["previous_source"]
         for side in TOOL["SIDES"]:

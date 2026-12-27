@@ -289,7 +289,7 @@ class TestWorkshopRepair(unittest.TestCase):
         self.assertTrue(self.launcher.rows[0]["selected"])
         self.assertFalse((self.workshop / ".repair-dimstorage").exists())
 
-    def set_prior_archive_revision(self):
+    def set_prior_archive_revision(self, previous_key="prior_archive"):
         self.assertTrue(REPAIR(self.launcher, self.versions)[1])
         self.launcher.builds = 0
         self.check.reset_mock()
@@ -298,11 +298,14 @@ class TestWorkshopRepair(unittest.TestCase):
         self.patch_ae2.reset_mock()
         self.fix_chest.reset_mock()
         pin = self.pins["pack/workshop-terminal.json"]["ae2"]
-        pin["prior_archive"] = sha256(b"new WASM").hexdigest()
+        pin["prior_archive"] = sha256(b"prior WASM").hexdigest()
+        pin["earlier_archive"] = sha256(b"earlier WASM").hexdigest()
         pin["sha256"] = "newer WASM"
+        for path in self.archives:
+            path.write_bytes(b"prior WASM" if previous_key == "prior_archive" else b"earlier WASM")
         receipt = json.loads(self.receipt.read_bytes())
         for side in ("client", "server"):
-            receipt[side]["ae2_horizon"] = pin["prior_archive"]
+            receipt[side]["ae2_horizon"] = pin[previous_key]
         self.receipt.write_text(json.dumps(receipt))
         self.patch_ae2.side_effect = lambda original, _: {b"old WASM": b"newer WASM"}[original]
         return tuple(path.read_bytes() for path in self.files)
@@ -330,6 +333,15 @@ class TestWorkshopRepair(unittest.TestCase):
             else:
                 self.assertEqual(path.read_bytes(), previous_content)
         self.assertFalse(REPAIR(self.launcher, self.versions)[1])
+
+    def test_earlier_archive_only_repair_reuses_installed_native_build(self):
+        self.set_prior_archive_revision("earlier_archive")
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.assertEqual(self.check.call_args_list[0].kwargs, {"prior_archive": True})
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertEqual(self.launcher.builds, 0)
+        self.reuse.assert_not_called()
+        self.assertEqual([path.read_bytes() for path in self.archives], [b"newer WASM", b"newer WASM"])
 
     def test_archive_only_repair_rolls_back_on_failed_final_check(self):
         before = self.set_prior_archive_revision()

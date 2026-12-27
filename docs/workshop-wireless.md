@@ -74,7 +74,7 @@ Give the inventory a moment to load after opening a handheld. During reconnect o
 
 - About 475 blocks away the handheld said **Wireless Out Of Range**. In the Nether it said **Device is not linked**. Storage was hidden in both places. Returning to the Overworld access point restored access automatically.
 - We put the drive and CPU on one side of a chunk boundary and the pattern provider and assembler on the other. With both chunks reported unloaded, the saved order stayed unchanged. When only the CPU chunk was force loaded, work continued even though `execute if loaded` failed on the assembler side. Keep the network together if you need predictable timing.
-- After returning, the CPU sometimes said **CPU offline or incomplete** while work continued. Wait a few seconds and reopen the menu before placing another order. Check the stored count first.
+- After returning on `+infinity.3`, the CPU sometimes said **CPU offline or incomplete** while work continued. The [display fix](workshop-terminal.md#keep-the-cpu-display-in-sync) passed a two-player test on `+infinity.4`. Travel still needs a repeat test. Wait a few seconds and reopen the menu before placing another order. Check the stored count first.
 
 **Check the result with a lamp**
 

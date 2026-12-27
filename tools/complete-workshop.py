@@ -317,6 +317,16 @@ def complete(root, cache, *, reuse=None, apply=False):
     return record
 
 
+def repair_archive_digest(record, ae2):
+    """Identify a published AE2-only repair input shared by both profiles."""
+    digest = record["client"].get("ae2_horizon")
+    if (digest and digest != ae2["sha256"]
+            and digest in (ae2.get("prior_archive"), ae2.get("earlier_archive"))
+            and record["server"].get("ae2_horizon") == digest):
+        return digest
+    return None
+
+
 def verify_lock(record, *, previous_ae2=False, prior_archive=False):
     if previous_ae2 and prior_archive:
         raise ValueError("Ambiguous AE2 repair")
@@ -367,14 +377,23 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
                     read("pack/workshop-cinnamon.json")["resource_sha256"]}):
             raise ValueError("Unexpected terminal build combination")
         pins["native"]["jei_hzn"] = viewer
-        for side in SIDES:
-            if pins[side]["ae2_horizon"] != terminal["ae2"]["original"]:
-                raise ValueError("Unexpected base AE2 archive")
-            key = "previous_sha256" if previous_ae2 else "prior_archive" if prior_archive else "sha256"
-            if key == "sha256" and record[side].get("ae2_horizon") == terminal["ae2"]["prior_archive"]:
-                raise ValueError("Opening a busy AE2 crafting CPU can stop this version. "
+        ae2 = terminal["ae2"]
+        old_archive = repair_archive_digest(record, ae2)
+        if prior_archive:
+            if old_archive is None:
+                raise ValueError("Expected matching previous AE2 archives on both profiles")
+            expected = old_archive
+        elif previous_ae2:
+            expected = ae2["previous_sha256"]
+        else:
+            if old_archive is not None:
+                raise ValueError("Update the AE2 archives before opening this Workshop version. "
                                  "Run python tools/repair-workshop.py --trust-native-code")
-            pins[side]["ae2_horizon"] = terminal["ae2"][key]
+            expected = ae2["sha256"]
+        for side in SIDES:
+            if pins[side]["ae2_horizon"] != ae2["original"]:
+                raise ValueError("Unexpected base AE2 archive")
+            pins[side]["ae2_horizon"] = expected
     for group in ("client", "server", "resources", "native", "world"):
         if record[group] != pins[group]:
             changed = sorted(k for k in record[group].keys() | pins[group].keys()

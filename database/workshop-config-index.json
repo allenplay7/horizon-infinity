@@ -47,7 +47,7 @@
         ],
         "status": "reader-recorded"
       },
-      "0.8.7-preview.12.1+infinity.3": {
+      "0.8.7-preview.12.1+infinity.4": {
         "atm_comparison": {
           "note": "Channel mode matches. The sampled power, tick rate and growth settings have no verified Horizon config fields.",
           "status": "selected-values-compared"

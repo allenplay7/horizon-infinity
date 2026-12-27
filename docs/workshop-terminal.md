@@ -6,7 +6,7 @@
 
 An older build can leave the ME crafting screen blank on first use. The player inventory may still be visible. If that happens, close the game before moving anything. Horizon stopped the AE2 module after a client update exceeded its time limit.
 
-**Update to AE2 `+infinity.3` before opening a busy Crafting CPU.** On `+infinity.2` the CPU window went blank and Horizon stopped AE2 while drawing the item icons. The new build loads icons in small batches. It keeps the earlier fix for world startup.
+**Update to AE2 `+infinity.4` on the server and each client.** This fixes the [false offline message and missed pause clicks](#keep-the-cpu-display-in-sync) when two players watch the same crafting job. It includes the earlier fixes for world startup and blank CPU screens.
 
 If you already installed Workshop, **close the game and stop the server**. Back up your saves. In PowerShell, run these commands from the updated project folder.
 
@@ -76,11 +76,27 @@ The stopped server save also held one chest in the cell. The guests used local t
 | During assembly | 2 chests and 176 planks | Empty |
 | Finished | Empty | 24 chests |
 
-**Take turns at the CPU.** With both guests looking at it, one window showed **CPU offline or incomplete** while the other showed progress. Some pause clicks did nothing. Closing one window and using the other worked. Check the status before clicking again.
+On `+infinity.3`, one guest sometimes saw **CPU offline or incomplete** while the other saw progress. Pause clicks could also appear to do nothing. If you still have this version, use one window at a time until you update.
 
 **Either guest could cancel.** We supplied 32 more logs. The first guest ordered 16 chests. The second paused and cancelled at the CPU. All 30 unused logs and eight crafted planks went back into storage beside the original 24 chests. The planks stayed planks. The stopped server save held the same amounts, both encoded patterns and no active job.
 
 This test used two local guests on one Windows dedicated server, AE2 `+infinity.3`, supplied materials and a powered test network. It did not establish which simultaneous request won. [Inventory records](../tests/workshop-cpu-pair.json) · [Save checks](../tests/test_workshop_cpu_pair.py)
+
+### Keep the CPU display in sync
+
+With `+infinity.4`, two players can watch the same CPU and press **Pause** together. Pressing the same button twice leaves the job paused. The same applies to **Resume**. If the CPU really loses power, check the energy supply before placing another order.
+
+We started a 32-chest order with 64 oak logs on a Windows dedicated server. We stopped the server with the job paused, updated AE2 and opened the same world. The CPU still held 48 logs and 64 planks. Both guests pressed Resume together, then Pause together, three times. After one last shared Resume, the storage cell held **exactly 32 chests**. The saved CPU had no job left.
+
+| While the job was running | False offline readings for guest 1 | False offline readings for guest 2 |
+| --- | ---: | ---: |
+| Before the update | 9 of 36 | 8 of 36 |
+| After the update | 0 of 36 | 0 of 36 |
+| After both reopened the CPU | 0 of 36 | 0 of 36 |
+
+We sampled the two screens in sequence. This covers two local Survival guests using a powered test network with supplied items. We did not record every frame or test internet latency.
+
+[Screen readings and inventories](../tests/workshop-cpu-display.json) · [Save checks](../tests/test_workshop_cpu_display.py) · [Repeat the screen check](../integrations/terminal/README.md#sample-two-cpu-windows)
 
 ## Scope
 

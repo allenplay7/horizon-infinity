@@ -168,10 +168,8 @@ def repair(launcher, versions):
                      and recorded["resources"].get(LAYERS) == cinnamon["previous_sha256"])
     update_native = combined != new_hashes
     if not update_native:
-        archive_before = ae2.get("prior_archive")
-        update_archive = bool(archive_before and archive_before != ae2["sha256"] and all(
-            recorded[side]["ae2_horizon"] == archive_before for side in ("client", "server")
-        ))
+        archive_before = PAIR["repair_archive_digest"](recorded, ae2)
+        update_archive = archive_before is not None
         if update_archive:
             WORKSHOP["check_home"](original, versions, prior_archive=True)
         else:

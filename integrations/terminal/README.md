@@ -15,6 +15,22 @@ Four calls exceeded the default WASM hook budget in different test runs.
 
 These changes use the original Horizon hook limits. The server still validates the recipe, inventory and network before moving ingredients. This patch does not change the crafting recipes.
 
+### Crafting CPU windows
+
+Horizon `0342a42` [reloads block entities on a data write](https://github.com/horizon-rust/horizon/blob/0342a42/crates/horizon-client/src/game/modding/native_block_entity_loot.rs#L63-L84). The [decoder starts with empty menu slots](https://github.com/horizon-rust/horizon/blob/0342a42/crates/horizon-client/src/save.rs#L1177-L1184). The [server pads the missing slots with zeroes](https://github.com/horizon-rust/horizon/blob/0342a42/crates/horizon-client/src/lan/containers.rs#L1601-L1614) when sending an update. That can briefly make a working CPU look like a zero-capacity machine and disable its buttons.
+
+AE2 `+infinity.4` reads the existing menu slots immediately before writing each CPU job and restores them after a successful write. This uses the same block entity handle. The next CPU tick refreshes progress. Saved job data remains authoritative. The two buttons send separate pause and resume requests, so repeated requests for the same state leave it unchanged. The patch uses the existing 136 slots and the existing job format.
+
+### Sample two CPU windows
+
+Use two Windows clients with English text, default font, GUI scale 2 and a 960 × 600 window. Open the same active CPU on both. Run the [screen sampler](../../tests/measure-workshop-cpu.ps1) in PowerShell 7.2 or newer from the project root. Set the three paths to the client control executable and each local control socket.
+
+```powershell
+./tests/measure-workshop-cpu.ps1 -Controller $controller -FirstSocket $west -SecondSocket $east -Samples 36
+```
+
+The script captures one window at a time, compares the heading to the three known text masks and deletes each temporary image. An unknown reading needs visual review. The [recorded sample](../../tests/workshop-cpu-display.json) uses R for running, O for offline and P for paused. Times are elapsed milliseconds at the end of each pair. The [test](../../tests/test_workshop_cpu_display.py) checks those observations and the material counts. With `INFINITY_TERMINAL_PAIR_WORLD` set to the stopped test world, it also checks the CPU, cell, assembler and terminals.
+
 ### Reproduce the code changes
 
 Start from a clean folder containing the extracted files of the pinned upstream archive. Omit the old `mod.wasm` and generated `uses.json`. Use the Horizon mod tools for `0342a42` and Rust 1.99.1.

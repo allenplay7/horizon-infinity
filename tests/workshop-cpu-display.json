@@ -1,0 +1,198 @@
+{
+  "before": {
+    "west": "ORRRRRORRRRRORRRRROORRRROORRRRROORRR",
+    "east": "ORRRROORRRRRORRRRRORRRRROORRRRRORRRR",
+    "ms": [
+      201,
+      402,
+      599,
+      800,
+      1002,
+      1192,
+      1376,
+      1566,
+      1763,
+      1973,
+      2155,
+      2342,
+      2537,
+      2735,
+      2918,
+      3124,
+      3320,
+      3521,
+      3723,
+      3893,
+      4068,
+      4261,
+      4463,
+      4654,
+      4831,
+      5012,
+      5187,
+      5359,
+      5541,
+      5737,
+      5915,
+      6106,
+      6290,
+      6469,
+      6647,
+      6826
+    ]
+  },
+  "after": {
+    "west": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "east": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "ms": [
+      152,
+      352,
+      533,
+      725,
+      888,
+      1077,
+      1269,
+      1459,
+      1647,
+      1828,
+      2027,
+      2231,
+      2431,
+      2627,
+      2812,
+      2990,
+      3174,
+      3346,
+      3537,
+      3749,
+      3946,
+      4128,
+      4303,
+      4483,
+      4684,
+      4886,
+      5091,
+      5289,
+      5468,
+      5652,
+      5832,
+      6019,
+      6201,
+      6398,
+      6569,
+      6737
+    ]
+  },
+  "reopened": {
+    "west": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "east": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "ms": [
+      151,
+      348,
+      536,
+      713,
+      893,
+      1080,
+      1266,
+      1450,
+      1667,
+      1864,
+      2046,
+      2228,
+      2417,
+      2612,
+      2788,
+      2972,
+      3156,
+      3338,
+      3516,
+      3685,
+      3874,
+      4068,
+      4245,
+      4434,
+      4618,
+      4796,
+      4987,
+      5172,
+      5348,
+      5525,
+      5703,
+      5884,
+      6058,
+      6246,
+      6434,
+      6618
+    ]
+  },
+  "paused": {
+    "west": "PPP",
+    "east": "PPP",
+    "ms": [
+      209,
+      475,
+      741
+    ]
+  },
+  "job": {
+    "first": {
+      "sequence": 67440,
+      "held": {
+        "oak_planks": 8,
+        "oak_log": 62
+      },
+      "paused": false,
+      "requested": 32,
+      "cell": {}
+    },
+    "saved": {
+      "sequence": 67440,
+      "held": {
+        "oak_log": 48,
+        "oak_planks": 64
+      },
+      "paused": true,
+      "requested": 32,
+      "cell": {}
+    },
+    "reopened": {
+      "sequence": 67440,
+      "held": {
+        "oak_log": 48,
+        "oak_planks": 64
+      },
+      "paused": true,
+      "requested": 32,
+      "cell": {}
+    },
+    "cycles": {
+      "sequence": 67440,
+      "held": {
+        "oak_planks": 96,
+        "oak_log": 40
+      },
+      "paused": true,
+      "requested": 32,
+      "cell": {}
+    },
+    "running": {
+      "sequence": 67440,
+      "held": {
+        "oak_planks": 104,
+        "oak_log": 38
+      },
+      "paused": false,
+      "requested": 32,
+      "cell": {}
+    },
+    "done": {
+      "sequence": 67440,
+      "held": {},
+      "paused": false,
+      "requested": null,
+      "cell": {
+        "chest": 32
+      }
+    }
+  }
+}

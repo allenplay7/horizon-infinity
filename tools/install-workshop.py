@@ -118,6 +118,7 @@ def prepared_resources(versions):
 
 
 def check_home(instance, versions, *, legacy=False, prior_archive=False):
+    """Verify an installation, allowing a published prior AE2 pair only for repair."""
     if legacy and prior_archive:
         raise ValueError("Ambiguous Workshop migration")
     if not consent(versions):

@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Update Workshop](docs/workshop-terminal.md#update-workshop) to fix false offline messages and repeated clicks on a shared AE2 crafting CPU. [Two players finished the same paused order](docs/workshop-terminal.md#keep-the-cpu-display-in-sync) after updating the server and both clients.
+
 - [Update Workshop](docs/workshop-terminal.md#update-workshop) to fix [cinnamon saplings](docs/workshop-checks.md#cinnamon-saplings-and-xnet-blocks). We also checked all five XNet replacement models and [two players sharing one crafting CPU](docs/workshop-terminal.md#two-players-using-one-crafting-cpu).
 
 - [Repair Workshop](docs/workshop-terminal.md#update-workshop) before inspecting a busy AE2 crafting CPU. The new version loads its icons in batches. [A 24-chest job](docs/workshop-wireless.md#travel-during-a-crafting-job) survived travel, the update and a pause. The Level Emitter tracked wireless withdrawals after restart.

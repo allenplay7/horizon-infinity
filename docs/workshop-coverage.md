@@ -55,7 +55,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Package | Version | What was checked | Test setup |
 | --- | --- | --- | --- |
 | Additional Lights <br>`additional_lights` | 3.1.5 | See individual result and limitations | [Outlands](outlands-checks.md) |
-| Applied Energistics 2 (Horizon preview) <br>`ae2_horizon` | 0.8.7-preview.12.1+infinity.3 | [11 crystals recovered](workshop-full.md#what-passed) in the earlier trial. [Parallel orders](workshop-wireless.md#run-two-orders-together) and [CPU repair, travel and Level Emitter](workshop-wireless.md#travel-during-a-crafting-job) | [Solo](workshop-terminal.md) · [Two guests](workshop-terminal.md#two-players-sharing-one-cell) · [Shared CPU](workshop-terminal.md#two-players-using-one-crafting-cpu) |
+| Applied Energistics 2 (Horizon preview) <br>`ae2_horizon` | 0.8.7-preview.12.1+infinity.4 | [11 crystals recovered](workshop-full.md#what-passed) in the earlier trial. [Parallel orders](workshop-wireless.md#run-two-orders-together) and [CPU repair, travel and Level Emitter](workshop-wireless.md#travel-during-a-crafting-job) | [Solo](workshop-terminal.md) · [Two guests](workshop-terminal.md#two-players-sharing-one-cell) · [Shared CPU and display fix](workshop-terminal.md#keep-the-cpu-display-in-sync) |
 | AutoPickup <br>`autopickup` | 1.4.21 | See individual result and limitations | [Outlands](outlands-checks.md) |
 | Chunk Map <br>`chunkmap` | 0.3.0+infinity.1 | 60 colours present on rejoin | [Workshop trial](combined.md#workshop-with-outlands) |
 | ClickThrough <br>`clickthrough` | 0.3.1 | See individual result and limitations | [Outlands](outlands-checks.md) |
