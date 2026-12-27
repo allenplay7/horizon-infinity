@@ -37,6 +37,25 @@ class ReconnectTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify(wrong + "\n" + reply, guest)
 
+    def test_refuse_open_menu_occupied_cursor_or_unverified_inventory(self):
+        idle = {"screen": "playing"}
+        empty = {"carried": None, "counts": {}}
+        for state, data in [({"screen": "inventory"}, empty), ({"screen": "container"}, empty),
+                            (idle, {"carried": {"count": 1}, "counts": {}}),
+                            (idle, {"counts": {}}), (idle, {"carried": None})]:
+            with self.subTest(state=state, data=data), self.assertRaises(ValueError):
+                tools["check_inventories"]({"status": [idle, state], "inventory": [empty, data]}.__getitem__)
+
+    def test_verify_per_guest_ownership_even_if_totals_match(self):
+        players = [{"carried": None, "counts": {"minecraft:cobblestone": n}} for n in (9, 18)]
+        answers = {"status": [{"screen": "playing"}] * 2, "inventory": players}
+        check = tools["check_inventories"]
+        baseline = check(answers.__getitem__)
+        self.assertEqual(check(answers.__getitem__, baseline), baseline)
+        answers["inventory"] = players[::-1]
+        with self.assertRaisesRegex(ValueError, "counts changed"):
+            check(answers.__getitem__, baseline)
+
     def test_only_new_replies_count(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "a.log"

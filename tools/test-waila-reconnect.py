@@ -61,6 +61,25 @@ def verify_reply(text, guest):
     return False
 
 
+def check_inventories(together, expected=None):
+    """Refuse to drop grid or cursor items and compare each guest separately."""
+    snapshots = together("inventory")
+    screens = together("status")
+    if len(snapshots) != 2 or len(screens) != 2 or any(
+        row.get("screen") != "playing" for row in screens
+    ):
+        raise ValueError("Close both guests' menus and check their inventories before reconnecting")
+    for snapshot in snapshots:
+        if "carried" not in snapshot or snapshot["carried"] is not None:
+            raise ValueError("Verify both cursors are empty before reconnecting")
+        if not isinstance(snapshot.get("counts"), dict):
+            raise ValueError("Cannot verify guest item counts")
+    counts = [row["counts"] for row in snapshots]
+    if expected is not None and counts != expected:
+        raise ValueError("Guest item counts changed during reconnect testing")
+    return counts
+
+
 def run(game, server, guests, rounds):
     if len(guests) != 2 or not 1 <= rounds <= 100:
         raise ValueError("Supply two guests and 1 to 100 rounds")
@@ -101,8 +120,10 @@ def run(game, server, guests, rounds):
                      segment(server_log, server_offset)):
             raise ValueError("Server fault during reconnect test")
 
+    baseline = check_inventories(together)
     for number in range(rounds):
         time.sleep((number % 6) * 0.043)
+        check_inventories(together, baseline)
         together("disconnect")
         wait_for(lambda: screens("title"), "both clients to leave")
         wait_for(lambda: not online(), "an empty server")
@@ -114,6 +135,7 @@ def run(game, server, guests, rounds):
         for guest, offset in zip(guests, offsets):
             wait_for(lambda: verify_reply(segment(guest.log, offset), guest), guest.block)
         check_server()
+        check_inventories(together, baseline)
         print(f"Round {number + 1} passed for both guests", flush=True)
 
 

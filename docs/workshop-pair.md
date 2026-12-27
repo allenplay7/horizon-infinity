@@ -2,7 +2,7 @@
 
 [Setup](workshop-full.md) · [Mod list](workshop-coverage.md) · [Recorded slots and counts](../tests/workshop-pair.json)
 
-**Put items in your inventory before disconnecting.** In our test, a stack held on the cursor dropped into the world when the player left. The other player picked it up. This happened with both an EnderStorage chest and a vanilla chest. Closing the EnderStorage menu first with room in the inventory returned the stack to the owner. All 37 shards survived reconnect.
+**Put items in your inventory before disconnecting.** In our test, a stack held on the cursor dropped into the world when the player left. The other player picked it up. This happened with both an EnderStorage chest and a vanilla chest. Closing the EnderStorage menu first with room in the inventory returned the stack to the owner. All 37 shards survived reconnect. [Full Outlands tests](outlands-multiplayer.md#before-disconnecting) also exposed ingredients in open crafting grids.
 
 Two non-operator Survival guests joined the same Windows loopback server with [Outlands and Workshop](workshop-full.md). We used 119 client packages, 104 server packages, 13 world ZIPs and the revised Lootr build. An operator supplied the test area, chests and materials. The guests used separate clients, control sockets and map data.
 

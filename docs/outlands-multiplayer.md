@@ -4,6 +4,21 @@
 
 **Play with people you trust.** A map claim did not stop a visitor from taking items or changing blocks. An axe aimed at a zombie also hit a nearby player. For co-op play, [disable player damage](#protect-teammates) or leave room around nearby players.
 
+## Before disconnecting
+
+**Close the crafting screen and check that everything returned to your inventory.** Leave room for the ingredients and any stack on the cursor. Disconnecting with the menu open can drop items at your feet. Anyone nearby can pick them up. After a connection failure, have a teammate check the floor where you left.
+
+We tested [two Survival guests](../tests/jei-pair.json) standing one block apart on a disposable full Outlands server. Guest A had nine cobblestone and guest B had 18. A barrel let us split the same 27 items again between tests.
+
+| Action | What happened |
+| --- | --- |
+| Both guests disconnected with nine items each in their crafting tables | On rejoin, A had 15 and B had nine. Three more were on the ground. A picked those up and finished with 18. |
+| One guest left with nine items in a manually filled table, a 2×2 grid or on the cursor | In each of the three tests the other guest picked up all nine. The returning guest had none. |
+| Both closed filled tables, checked their inventories and then disconnected | All five paired reconnects preserved nine and 18 respectively. Closing the 2×2 grid and the other player's cursor stack also worked. |
+| The host stopped normally while one guest still had a filled table | The guest got the inputs back. The other player kept a compressed block. Unpacking it restored the original nine and 18. |
+
+Horizon nightly `0342a42` handles [guest disconnection](https://github.com/horizon-rust/horizon/blob/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/crates/horizon-client/src/game/network/lan_actions/menus.rs#L549-L591) separately from [closing a crafting table](https://github.com/horizon-rust/horizon/blob/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/crates/horizon-client/src/game/network/lan_crafting.rs#L1939-L2005). The [paired reconnect tool](../tools/test-waila-reconnect.py) now refuses open menus and occupied cursors, and checks item counts per player each round. It cannot protect a player who loses their connection.
+
 ## Powered storage on ten ZIPs
 
 Two non-operator guests shared a Grid, 64k disk and Importer on a Windows loopback server. A [coal-fired Miner](outlands-power.md) powered the regular Controller. We used the default WASM viewer, supplied materials and a disposable world.

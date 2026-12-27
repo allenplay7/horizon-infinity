@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Two guests](docs/outlands-smoke.md#two-simultaneous-guests) loaded 25 recipe indexes. [Disconnecting with a crafting screen open](docs/outlands-multiplayer.md#before-disconnecting) exposed ingredients to other players. The reconnect test checks menus, cursors and each guest’s item counts.
+
 - Fresh Workshop installs filter [five incompatible XNet blockstates](docs/workshop-checks.md#cinnamon-saplings-and-xnet-blocks). All five replacement models rendered without the original warnings. Existing Workshop receipts remain valid.
 
 - New full Outlands installs use [JEI .5](docs/outlands-smoke.md#current-full-outlands-viewer). Seven solo launches, six dedicated connections and two reloads each loaded the full list once. The installer leaves existing profiles alone.

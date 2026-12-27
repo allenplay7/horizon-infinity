@@ -10,6 +10,8 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 ## Outlands
 
+- **[Close crafting screens before disconnecting](outlands-multiplayer.md#before-disconnecting).** In full Outlands another guest picked up the departing player’s ingredients from a crafting table, a 2×2 grid and a stack on the cursor. An unexpected disconnect can still expose these items.
+
 - **Keep the patched Infinity Nexus pair.** A Survival player breaking either size of Miner with the newer registry Core 1.0.2 and Miner 1.0.3 received duplicate contents. [Tested versions](outlands-drops.md#tested-update-to-avoid)
 
 - **Keep Refined Storage `2.1.9+infinity.3` in full Outlands.** In [two dedicated server tests](outlands-power.md#why-full-outlands-keeps-its-patched-build), upstream 2.4.0 left a Controller unpowered above a Miner and moved blocked output into an upgrade slot. Installing 2.4.0 over an existing world is untested.

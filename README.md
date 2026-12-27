@@ -23,7 +23,7 @@ Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Open **InfinityOutla
 
 [Compass and tool wear](docs/outlands-hud.md) · [Outlands mining guide](docs/outlands-mining.md) · [Power Refined Storage with coal](docs/outlands-power.md) · [Start Mekanism in Survival](docs/survival-tech.md#workshop-survival) · [Build an XNet smelter](docs/workshop-smelter.md) · [Grow Inferium](docs/workshop-field.md) · [Cook and make juice](docs/workshop-kitchen.md) · [End gateways and dragon](docs/workshop-end.md) · [Quest log](https://allenplay7.github.io/horizon-infinity/quests.html) · [Host a server](docs/setup.md#host-a-server)
 
-**Hosting with friends?** Fresh full installs include a [fix for failed rejoins](docs/outlands-multiplayer.md#block-details-after-a-disconnect). [Two-player tests](docs/outlands-multiplayer.md) found that map claims leave chests and blocks accessible. [Prevent friendly axe hits](docs/outlands-multiplayer.md#protect-teammates) with a world or team setting.
+**Hosting with friends?** In full Outlands, [close crafting screens before leaving](docs/outlands-multiplayer.md#before-disconnecting) to keep your ingredients. Fresh full installs include a [fix for failed rejoins](docs/outlands-multiplayer.md#block-details-after-a-disconnect). [Two-player tests](docs/outlands-multiplayer.md) found that map claims leave chests and blocks accessible. [Prevent friendly axe hits](docs/outlands-multiplayer.md#protect-teammates) with a world or team setting.
 
 ## Compatibility
 

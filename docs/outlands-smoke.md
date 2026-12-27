@@ -16,6 +16,12 @@ Each index contained 5,588 recipes. The 8,695,998-byte reply took 36–50 ms of 
 
 The smoke command now requires exactly one host read on each ordinary solo start without a reload. Late leave and busy callback warnings still occurred in this trial. Timings on one machine cannot establish safety under the 100 ms limit on other computers. [Viewer choices and recovery](outlands-viewer.md)
 
+### Two simultaneous guests
+
+[Two Windows clients on one loopback server](../tests/jei-pair.json) completed 25 indexes across 21 guest connections and two server reloads. Each index needed one host read of 5,588 recipes. Reads took 34–84 ms, with the slowest while the second client was starting. Neither client nor the server logged a stopped mod group. Both players transferred a recipe into the same crafting table independently. The two grids kept their inputs across a reload.
+
+The server ran at 20 TPS before the first reload and at the final check. It fell 4.58 and 4.26 seconds behind during the reloads. Schedule reloads between play sessions. [Close crafting screens before disconnecting](outlands-multiplayer.md#before-disconnecting) to avoid dropping ingredients.
+
 ## Earlier installer with the tooltip fix
 
 **[All four Windows launches passed](../tests/waila-replies.json).** Both setups loaded 117 chunks on first launch and reopen. Both reopened maps scanned six pages in batches of at most 1 ms. All four saves ended with no pending map regions.

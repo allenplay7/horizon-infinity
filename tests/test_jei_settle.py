@@ -43,3 +43,56 @@ class ViewerLogoutTrials(ViewerTrials):
         self.assertEqual(self.report["version"], pin["version"])
         self.assertEqual(self.report["sha256"], pin["sha256"])
         self.assertTrue(pin["horizon"].startswith(self.report["nightly"]))
+
+
+class ViewerPairTrials(unittest.TestCase):
+    def setUp(self):
+        self.record = json.loads(Path(__file__).with_name("jei-pair.json").read_bytes())
+
+    def test_full_index_on_both_guests_after_each_join_and_reload(self):
+        data = self.record
+        pin = Path(__file__).resolve().parents[1] / "pack/jei-batches.json"
+        self.assertEqual(data["viewer"], json.loads(pin.read_bytes())["sha256"])
+        self.assertEqual((data["recipes"], data["reply_bytes"]), (5588, 8695998))
+        self.assertEqual(len(data["guests"]), 2)
+        reads = 0
+        for guest in data["guests"]:
+            self.assertEqual(guest["completed"], len(guest["host_ms"]))
+            self.assertLess(guest["peak_slice_ms"], 100)
+            self.assertTrue(all(0 < ms < 100 for ms in guest["host_ms"]))
+            reads += guest["completed"]
+        self.assertEqual(reads, data["joins"] + 2 * data["reloads"])
+        self.assertEqual(len(data["reload_lag_ms"]), data["reloads"])
+
+    def test_reload_and_closed_grids_preserve_both_inventories(self):
+        data = self.record
+        start = data["start"]
+        self.assertEqual(start, [9, 18])
+        self.assertEqual(data["filled_after_first_reload"], [9, 9])
+        self.assertEqual(data["filled_before_stop"], [0, 9])
+        self.assertEqual(data["after_craft_and_cancel"],
+                         [{"vastcompressed:cobblestone_1": 1}, {"minecraft:cobblestone": 18}])
+        self.assertEqual(data["after_server_restart"], data["after_craft_and_cancel"])
+        self.assertEqual(data["unpacked"], start)
+        self.assertEqual(len(data["closed_table"]), 5)
+        for trial in data["closed_table"]:
+            self.assertEqual(trial, {"filled": [9, 9], "closed": start, "rejoined": start})
+        self.assertEqual(data["closed_inventory"], {"grid": 9, "cursor": 18, "closed": start, "rejoined": start})
+        self.assertEqual(data["final"], start)
+
+    def test_recorded_open_menu_failures_account_for_drops_and_owner_changes(self):
+        # A record of exposure on this nightly, never a pass criterion for a new server.
+        data = self.record
+        total = sum(data["start"])
+        both = data["open_disconnect"]
+        self.assertEqual(both["filled"], [9, 9])
+        self.assertEqual(sum(both["rejoined"]) + both["floor"], total)
+        self.assertEqual(sum(both["after_pickup"]), total)
+        self.assertNotEqual(both["after_pickup"], data["start"])
+        cases = data["one_guest_leaves"]
+        self.assertEqual(set(cases), {"manual", "cursor", "small"})
+        for trial in cases.values():
+            self.assertEqual(sum(trial["before"]), total)
+            self.assertEqual(sum(trial["rejoined"]), total)
+            self.assertEqual(trial["dropped"], 9)
+            self.assertEqual(abs(trial["before"][0] - trial["rejoined"][0]), trial["dropped"])

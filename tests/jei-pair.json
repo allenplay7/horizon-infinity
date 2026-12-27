@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-28",
+  "source": "7c2c75e23e40bcbeb63cabbdc53208189e204749",
+  "nightly": "0342a42",
+  "minecraft": "26.4.1",
+  "scope": "Windows loopback, allowlisted offline guests on one flat disposable server. Full Outlands, 70 archives per client, 55 on the server, ten world ZIPs. Guest A retained nine cobblestone, guest B received 18. Server commands positioned guests one block apart. All menu actions used Horizon control. A barrel redistributed the same 27 items between tests.",
+  "viewer": "1182e43cb01f5b85d0589c141277bdaaa9542f3d310e737b8c6b8e41a12ca17b",
+  "recipes": 5588,
+  "reply_bytes": 8695998,
+  "joins": 21,
+  "reloads": 2,
+  "guests": [
+    {
+      "host_ms": [
+        84,
+        37,
+        39,
+        35,
+        37,
+        60,
+        36,
+        36,
+        41,
+        37,
+        36,
+        37,
+        40
+      ],
+      "peak_slice_ms": 4,
+      "completed": 13
+    },
+    {
+      "host_ms": [
+        45,
+        37,
+        40,
+        36,
+        34,
+        36,
+        59,
+        36,
+        37,
+        38,
+        37,
+        36
+      ],
+      "peak_slice_ms": 4,
+      "completed": 12
+    }
+  ],
+  "server_snapshots": {
+    "pre-reload": {
+      "tps": 20.0,
+      "average_mspt": 5.13,
+      "p99_ms": 8.08,
+      "rss_mib": 1181
+    },
+    "reload1": {
+      "tps": 20.46,
+      "average_mspt": 50.8,
+      "p99_ms": 4632.43,
+      "rss_mib": 1201
+    },
+    "reload2": {
+      "tps": 20.45,
+      "average_mspt": 47.42,
+      "p99_ms": 4307.63,
+      "rss_mib": 1195
+    },
+    "pairfinal": {
+      "tps": 20.0,
+      "average_mspt": 4.93,
+      "p99_ms": 8.34,
+      "rss_mib": 1311
+    }
+  },
+  "reload_lag_ms": [
+    4582,
+    4258
+  ],
+  "start": [
+    9,
+    18
+  ],
+  "filled_after_first_reload": [
+    9,
+    9
+  ],
+  "after_craft_and_cancel": [
+    {
+      "vastcompressed:cobblestone_1": 1
+    },
+    {
+      "minecraft:cobblestone": 18
+    }
+  ],
+  "filled_before_stop": [
+    0,
+    9
+  ],
+  "after_server_restart": [
+    {
+      "vastcompressed:cobblestone_1": 1
+    },
+    {
+      "minecraft:cobblestone": 18
+    }
+  ],
+  "unpacked": [
+    9,
+    18
+  ],
+  "open_disconnect": {
+    "filled": [
+      9,
+      9
+    ],
+    "rejoined": [
+      15,
+      9
+    ],
+    "floor": 3,
+    "after_pickup": [
+      18,
+      9
+    ]
+  },
+  "one_guest_leaves": {
+    "manual": {
+      "before": [
+        18,
+        9
+      ],
+      "dropped": 9,
+      "rejoined": [
+        27,
+        0
+      ]
+    },
+    "cursor": {
+      "before": [
+        9,
+        18
+      ],
+      "dropped": 9,
+      "rejoined": [
+        0,
+        27
+      ]
+    },
+    "small": {
+      "before": [
+        9,
+        18
+      ],
+      "dropped": 9,
+      "rejoined": [
+        0,
+        27
+      ]
+    }
+  },
+  "closed_table": [
+    {
+      "filled": [
+        9,
+        9
+      ],
+      "closed": [
+        9,
+        18
+      ],
+      "rejoined": [
+        9,
+        18
+      ]
+    },
+    {
+      "filled": [
+        9,
+        9
+      ],
+      "closed": [
+        9,
+        18
+      ],
+      "rejoined": [
+        9,
+        18
+      ]
+    },
+    {
+      "filled": [
+        9,
+        9
+      ],
+      "closed": [
+        9,
+        18
+      ],
+      "rejoined": [
+        9,
+        18
+      ]
+    },
+    {
+      "filled": [
+        9,
+        9
+      ],
+      "closed": [
+        9,
+        18
+      ],
+      "rejoined": [
+        9,
+        18
+      ]
+    },
+    {
+      "filled": [
+        9,
+        9
+      ],
+      "closed": [
+        9,
+        18
+      ],
+      "rejoined": [
+        9,
+        18
+      ]
+    }
+  ],
+  "closed_inventory": {
+    "grid": 9,
+    "cursor": 18,
+    "closed": [
+      9,
+      18
+    ],
+    "rejoined": [
+      9,
+      18
+    ]
+  },
+  "final": [
+    9,
+    18
+  ]
+}
