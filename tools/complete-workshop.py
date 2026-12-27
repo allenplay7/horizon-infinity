@@ -20,6 +20,8 @@ RECEIPT = "workshop-outlands.json"
 ORE = tool("align-ores")
 OUTLANDS = tool("check-outlands")
 COMPACT = runpy.run_path(str(ROOT / "integrations/recipes/compact.py"))
+COMPACT_ID = "compact_blocks"
+COMPACT_FILES = tool("compression-versions")["reviewed_compact_files"]()
 CORE = tool("ae2-harvest")
 STRUCTURES = ("illager-warship-local.zip", "nether-trials-local.zip")
 
@@ -350,7 +352,10 @@ def inventory(root, source, *, client=None):
             key = data["id"]
             if key in native or key in selected or key == "jei_horizon" or not flags.get(key):
                 raise ValueError(f"Duplicate or disabled {side} mod: {key}")
-            selected[key], hashes[key] = data, digest(path)
+            sha = digest(path)
+            if key == COMPACT_ID and COMPACT_FILES.get(path.name) != sha:
+                raise ValueError(f"Unexpected {side} Compact Blocks filename or archive hash: {path.name}")
+            selected[key], hashes[key] = data, sha
         if len(hashes) != {"server": 71, "client": 86}[side]:
             raise ValueError(f"Unexpected {side} archive count")
         harvest["dependency_check"]({}, native | selected)
@@ -436,6 +441,15 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
     if previous_ae2 and prior_archive:
         raise ValueError("Ambiguous AE2 repair")
     pins = read("pack/workshop-outlands.json")
+    compact = read("pack/compression.json")["inputs"][COMPACT_ID]
+    if (COMPACT_FILES.get(compact["file"]) != compact["sha256"]
+            or any(pins[side].get(COMPACT_ID) != compact["sha256"] for side in SIDES)):
+        raise ValueError("Unexpected base Workshop Compact Blocks pin")
+    installed = record["client"].get(COMPACT_ID)
+    if installed not in COMPACT_FILES.values() or record["server"].get(COMPACT_ID) != installed:
+        raise ValueError("Expected matching reviewed Compact Blocks pins on client and server")
+    for side in SIDES:
+        pins[side][COMPACT_ID] = installed
     core = core_digest(record, CORE)
     key = CORE["KEY"]
     for side in SIDES:

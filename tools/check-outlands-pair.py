@@ -111,8 +111,15 @@ def compare(host, client):
     return errors
 
 
-def check_pair(server, clients, world, client_world, require_defaults=False):
-    audit = runpy.run_path(str(Path(__file__).with_name("check-outlands.py")))
+def client_only_ids(audit):
+    ids = audit["expected"]().keys() - audit["expected"](True).keys()
+    ids.update(audit["read"]("pack/client-extras.json")["packages"])
+    return ids
+
+
+def check_pair(server, clients, world, client_world, require_defaults=False, *, native_jei=False):
+    tools = Path(__file__).parent
+    audit = runpy.run_path(str(tools / "check-outlands.py"))
     folders = [client_world] if isinstance(client_world, str) else client_world
     if len(folders) == 1:
         folders = folders * len(clients)
@@ -134,27 +141,31 @@ def check_pair(server, clients, world, client_world, require_defaults=False):
             seen.add(identity)
             errors.extend(f"{label}: {error}" for error in audit["check"](
                 path, server=is_server, world=folder, require_defaults=require_defaults,
+                native_jei=native_jei,
             ))
         except (OSError, ValueError, KeyError, BadZipFile) as error:
             errors.append(f"{label}: {error}")
         else:
-            verified.append((label, mods, packs))
+            verified.append((label, path, mods, packs))
     if errors:
         return errors
 
-    client_only = audit["expected"]().keys() - audit["expected"](True).keys()
-    client_only.update(audit["read"]("pack/client-extras.json")["packages"])
+    client_only = client_only_ids(audit)
+    viewer = runpy.run_path(str(tools / "viewer-files.py")) if native_jei else None
     inventories = []
-    for label, mods, packs in verified:
+    for label, path, mods, packs in verified:
         try:
-            inventories.append((label, (installed_mods(mods, client_only), installed_packs(packs))))
+            parked = viewer["check"](path, native=True) if viewer else None
+            inventories.append((label, (installed_mods(mods, client_only), installed_packs(packs)), parked))
         except (OSError, ValueError, RuntimeError) as error:
             errors.append(f"{label}: {error}")
     if errors:
         return errors
 
-    _, host = inventories[0]
-    for label, client in inventories[1:]:
+    _, host, host_parked = inventories[0]
+    for label, client, parked in inventories[1:]:
+        if parked != host_parked:
+            errors.append(f"{label}: Parked WASM JEI differs. Host has {host_parked}. Client has {parked}.")
         errors.extend(f"{label}: {error}" for error in compare(host, client))
     return errors
 
@@ -167,14 +178,20 @@ def main(argv=None):
     parser.add_argument("--world", type=world_name, default=DEFAULT_WORLD, help="host world folder name")
     parser.add_argument("--client-world", type=world_name, action="append",
                         help="world folder for all clients, or repeat in --client order (defaults to --world)")
-    parser.add_argument("--defaults", action="store_true", help="also require the current full Outlands defaults")
+    parser.add_argument("--defaults", action="store_true", help="also require the current full Outlands content defaults")
+    parser.add_argument("--native-jei", action="store_true",
+                        help="check native-mode profile files and compare the parked WASM JEI archives; "
+                             "native executables require a separate check")
     args = parser.parse_args(argv)
-    errors = check_pair(args.server, args.client, args.world, args.client_world or args.world, args.defaults)
+    errors = check_pair(args.server, args.client, args.world, args.client_world or args.world, args.defaults,
+                        native_jei=args.native_jei)
     for error in errors:
         print(error)
     if errors:
         return 1
     print(f"Full Outlands host and {len(args.client)} client profile(s) match for shared mods and world packs.")
+    if args.native_jei:
+        print("Parked WASM JEI editions match. Native executables require a separate check.")
     return 0
 
 

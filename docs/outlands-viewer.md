@@ -31,7 +31,7 @@ Start **InfinityOutlandsPlus**. If the build fails and the installer confirms re
 
 ## Switch on Windows
 
-**Stop the game and any local server first.** Use the current [main installer](setup.md) and keep the original instance and world. Back up any save you care about. This switch expects a verified eight-, nine- or ten-ZIP installation on nightly `0342a42`. Match the client and server editions of WASM JEI, Refined Storage and Infinity Nexus, along with Compact Blocks, Expedition and Small Structures. Run from the repository folder.
+**Stop the game and any local server first.** Use the current [main installer](setup.md) and keep the original instance and world. Back up any save you care about. This switch expects a verified eight-, nine- or ten-ZIP installation on nightly `0342a42`. Match all shared mod versions and hashes, including AE2 and [Compact Blocks](compression.md#match-compact-blocks-on-every-computer). The switch checks all world ZIPs and the active or parked WASM JEI edition too. Run from the repository folder.
 
 **Native code runs with your Windows account permissions.** The launcher remembers trust. Review the [pinned source](../pack/foundry-jei.json) and use this option only if you trust that code and have the [native build tools](combined.md). Switching back leaves launcher trust and the build cache in place.
 

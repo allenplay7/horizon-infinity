@@ -8,6 +8,8 @@ These notes cover Minecraft 26.4.1 on Horizon nightly `0342a42`. An issue with o
 
 ## Workshop crafting
 
+- **[Mining the 1k Crafting Storage cancels its job](workshop-terminal.md#moving-the-storage-block-during-an-order).** Reinstall the exact dropped item to recover its stock. Both tested players had inventory room. A full inventory during removal still needs testing.
+
 - **Iron gives cable anchors instead of a Name Press on older installs.** [Update the world recipes](workshop-anchors.md) on both sides. [Silver storage and blackstone](workshop-silver.md) can still yield a different mod’s item than expected.
 
 ## Outlands

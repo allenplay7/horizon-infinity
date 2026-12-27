@@ -18,7 +18,7 @@ python tools/repair-outlands-core.py --apply --server .\Server --client .\West -
 python tools/check-outlands-pair.py --server .\Server --client .\West --client .\East
 ```
 
-3. Check a solo profile with `python tools/check-outlands.py .\West --files-only`. Look for **AE2 pickaxe repair verified**. If you use the native viewer on all named clients, include `--native-jei` on the repair command and check each client with the same flag.
+3. Check a solo profile with `python tools/check-outlands.py .\West --files-only`. Look for **AE2 pickaxe repair verified**. If every named profile uses the native viewer, add `--native-jei` to the repair command, the pair check and any individual file checks. When a host is included, the repair stops before writing if [Compact Blocks versions differ](compression.md#match-compact-blocks-on-every-computer).
 4. On first open, Horizon can report a change from Infinity Core `0.1.0` to `0.1.0+infinity.1`. Use **Back Up and Open** if this is the only expected change. Investigate unfamiliar changes before loading. The dedicated server logs the version change.
 5. To revert the Outlands archive, stop every profile and rerun the repair command with `--restore` in place of `--apply`. This restores the original drop behavior. The tool leaves saves alone and cannot bring back lost blocks.
 

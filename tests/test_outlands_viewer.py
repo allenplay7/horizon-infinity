@@ -4,6 +4,7 @@ import runpy
 import tempfile
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +52,19 @@ class ViewerTests(unittest.TestCase):
         self.server.mkdir()
         self.launcher = Launcher(self.client)
         self.current = {self.client: False, self.server: False}
+
+    def profile_files(self):
+        worlds = {self.client: self.client / "saves", self.server: self.server}
+        for home, worlds_dir in worlds.items():
+            (home / "horizon-mods").mkdir()
+            (home / "horizon-mods.txt").touch()
+            (worlds_dir / "InfinityOutlandsPlus/datapacks").mkdir(parents=True)
+
+    def archive(self, home, mod, version, filename=None):
+        path = home / "horizon-mods" / (filename or f"{mod}-{version}.hmod")
+        with ZipFile(path, "w") as archive:
+            archive.writestr("horizon-mod.toml", f'id = "{mod}"\nversion = "{version}"\n')
+        return path
 
     def validate(self, homes, target):
         for home in homes:
@@ -119,10 +133,13 @@ class ViewerTests(unittest.TestCase):
         self.assertEqual(self.launcher.builds, 0)
 
     def test_mismatch_of_world_packs_is_refused(self):
+        self.profile_files()
+        for home, root in ((self.client, self.client / "saves"), (self.server, self.server)):
+            (root / "InfinityOutlandsPlus/datapacks/pack.zip").write_bytes(home.name.encode())
         with patch.dict(SCOPE["FILES"], {"check": lambda *_: None}), patch.dict(
-            SCOPE["CHECK"], {"check": lambda *a, **kw: [], "has_small_structures": lambda h, s, w: s}
+            SCOPE["CHECK"], {"check": lambda *a, **kw: []}
         ):
-            with self.assertRaisesRegex(ValueError, "same world packs"):
+            with self.assertRaisesRegex(ValueError, "World pack pack.zip differs"):
                 VIEW["validate"]([self.client, self.server], False)
 
     def test_mismatched_active_or_parked_wasm_editions_block_switch(self):
@@ -134,67 +151,39 @@ class ViewerTests(unittest.TestCase):
                 with self.subTest(native=native), self.assertRaisesRegex(ValueError, "same WASM JEI edition"):
                     VIEW["validate"]([self.client, self.server], native)
 
-    def test_mismatched_storage_editions_block_checks_and_switches(self):
-        stock = {"file": "refined_storage_horizon-2.1.9.hmod", "sha256": "0" * 64}
-        patched = {"file": "refined_storage_horizon-2.1.9+test.hmod", "sha256": "1" * 64}
-        editions = {self.client: patched, self.server: stock}
+    def test_mismatched_shared_editions_block_stock_and_native_viewer_changes(self):
+        self.profile_files()
+        self.archive(self.client, "fps_overlay", "0.1.0")   # Client-only packages are allowed.
+        cases = (
+            ("compact_blocks", "0.1.0", "0.1.1", None),
+            ("ae2_horizon", "0.8.7-preview.12.1", "0.8.7-preview.12.1+infinity.4", "ae2.hmod"),
+            ("refined_storage_horizon", "2.1.9", "2.1.9+infinity.3", None),
+            ("infinity_core", "0.1.0", "0.1.0+infinity.1", "infinity_core-0.1.0.hmod"),
+            ("infinity_nexus_core", "1.0.1", "1.0.1+infinity.1", None),
+            ("chunkmap", "0.3.0", "0.3.0+infinity.1", None),
+            ("gearbox_waila", "0.3.0", "0.3.0+infinity.1", None),
+        )
         with patch.dict(SCOPE["FILES"], {"check": lambda *a: "0.5.0"}), patch.dict(SCOPE["CHECK"], {
             "check": lambda *a, **kw: [],
-            "expected": lambda _: {},
-            "has_small_structures": lambda *a: True,
-            "storage_pins": lambda mods, _: (stock, editions[mods.parent]),
-        }):
-            for native in (False, True):
-                with self.subTest(native=native), self.assertRaisesRegex(ValueError, "same Refined Storage edition"):
-                    VIEW["validate"]([self.client, self.server], native)
-            for target in (None, True):
-                with self.subTest(target=target), self.assertRaisesRegex(ValueError, "same Refined Storage edition"):
-                    CHANGE(self.launcher, self.root, "Test", self.server, target, trust=bool(target))
-            self.assertEqual(self.launcher.builds, 0)
-            self.assert_clean()
-            editions[self.server] = patched
-            VIEW["validate"]([self.client, self.server], False)
-
-    def test_mismatched_shared_addons_block_viewer_change(self):
-        with patch.dict(SCOPE["FILES"], {"check": lambda *_: None}), patch.dict(
-            SCOPE["CHECK"], {"check": lambda *a, **kw: [], "has_small_structures": lambda *a: True}
-        ):
-            check = SCOPE["CHECK"]
-            core = check["OPTIONS"]["core_pins"](ROOT)
-            for files in ((check["COMPACT_FILE"],), (check["EXPEDITION_FILE"],),
-                          tuple(pin["file"] for pin in core.values())):
-                for home in (self.client, self.server):
-                    mods = home / "horizon-mods"
-                    mods.mkdir(exist_ok=True)
-                    for filename in files:
-                        (mods / filename).touch()
-                    if home == self.client:
-                        with self.assertRaisesRegex(ValueError, "shared add-ons"):
-                            VIEW["validate"]([self.client, self.server], False)
-                    else:
-                        VIEW["validate"]([self.client, self.server], False)
-
-            archive = self.server / "horizon-mods" / core["infinity_core"]["file"]
-            archive.write_bytes(b"other Core version under the same filename")
-            with self.assertRaisesRegex(ValueError, "shared add-ons"):
+        }), patch.dict(SCOPE, {"verify": lambda folder, version: folder / version}):
+            for mod, old, new, filename in cases:
+                guest_archive = self.archive(self.client, mod, new, filename)
+                host_archive = self.archive(self.server, mod, old, filename)
+                for version, target in ((STOCK, True), ("native", False)):
+                    self.launcher.row["version"] = version
+                    with self.subTest(mod=mod, viewer=version), self.assertRaisesRegex(
+                        ValueError, f"Shared mod {mod} differs"
+                    ):
+                        CHANGE(self.launcher, self.root, "Test", self.server, target, trust=target)
+                host_archive.unlink()
+                same_archive = self.server / "horizon-mods" / guest_archive.name
+                same_archive.hardlink_to(guest_archive)
                 VIEW["validate"]([self.client, self.server], False)
-
-    def test_mismatched_shared_wasm_editions_block_viewer_change(self):
-        stock = {"version": "0.3.0", "sha256": "0" * 64}
-        patched = {"version": "0.3.0+infinity.1", "sha256": "1" * 64}
-        for key, (label, _) in SCOPE["CHECK"]["SHARED_PATCHES"].items():
-            editions = {self.client: patched, self.server: stock}
-            with patch.dict(SCOPE["FILES"], {"check": lambda *a: "0.5.0"}), patch.dict(SCOPE["CHECK"], {
-                "check": lambda *a, **kw: [],
-                "has_small_structures": lambda *a: True,
-                "shared_patch_pins": lambda mods, _, mod_id: (stock, editions[mods.parent] if mod_id == key else stock),
-            }):
-                for target in (None, True):
-                    with self.subTest(key=key, target=target), self.assertRaisesRegex(ValueError, f"same {label} edition"):
-                        CHANGE(self.launcher, self.root, "Test", self.server, target, trust=bool(target))
-                self.assertEqual(self.launcher.builds, 0)
-                editions[self.server] = patched
-                VIEW["validate"]([self.client, self.server], False)
+                VIEW["validate"]([self.client, self.server], True)
+                same_archive.unlink()
+                guest_archive.unlink()
+        self.assertEqual(self.launcher.builds, 0)
+        self.assert_clean()
 
     def test_pinned_native_source_when_cached(self):
         cache = ROOT / ".cache"

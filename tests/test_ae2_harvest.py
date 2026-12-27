@@ -80,6 +80,33 @@ class HarvestTests(unittest.TestCase):
                 TOOL["repair"](self.profiles)
             self.assertEqual(self.paths[0].read_bytes(), STOCK)
 
+    def test_native_viewer_preflight_includes_server_and_refuses_mixed_compression(self):
+        old, new = sorted(CHECK["COMPACT_FILES"])
+
+        def compact(path):
+            with ZipFile(path, "x") as archive:
+                archive.writestr("horizon-mod.toml", 'id = "compact_blocks"')
+
+        compact(self.paths[0].parent / old)
+        checked = []
+
+        def check(home, server, world, native):
+            checked.append((server, native))
+            return []
+
+        with patch.dict(CHECK, check=check):
+            for candidate in (None, new):
+                if candidate:
+                    compact(self.paths[1].parent / candidate)
+                with self.assertRaisesRegex(ValueError, "Match Compact Blocks"):
+                    TOOL["repair"](self.profiles, native_jei=True)
+                self.assertEqual([p.read_bytes() for p in self.paths], [STOCK, STOCK])
+                self.assertEqual(checked, [(False, True), (True, True)])
+                checked.clear()
+            (self.paths[0].parent / old).rename(self.paths[0].parent / new)
+            self.assertEqual(TOOL["repair"](self.profiles, native_jei=True), 2)
+            self.assertEqual(checked, [(False, True), (True, True)])
+
     def test_failed_verification_or_second_write_keeps_both_installs(self):
         with patch.dict(CHECK, check=lambda home, server, *_: ["incomplete"] if server else []):
             with self.assertRaisesRegex(ValueError, "incomplete"):

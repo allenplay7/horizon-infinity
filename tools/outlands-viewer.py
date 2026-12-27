@@ -2,7 +2,6 @@
 
 import argparse
 from contextlib import ExitStack, contextmanager
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -21,6 +20,7 @@ def tool(name):
 INSTALL = tool("install-native")
 FILES = tool("viewer-files")
 CHECK = tool("check-outlands")
+PAIR = tool("check-outlands-pair")
 LOCK = json.loads((ROOT / "pack/foundry-jei.json").read_bytes())
 PIN = LOCK["packages"]["jei_hzn"]
 STOCK = INSTALL["VERSION"]
@@ -63,40 +63,25 @@ def instance(launcher, ident):
 
 
 def validate(homes, native):
-    layouts = set()
     wasm_versions = set()
-    storage_editions = set()
-    shared_editions = {key: set() for key in CHECK["SHARED_PATCHES"]}
-    core = CHECK["OPTIONS"]["core_pins"](ROOT)
     for index, home in enumerate(homes):
         server = index == 1
         wasm_versions.add(FILES["check"](home, native))
         errors = CHECK["check"](home, server=server, native_jei=native)
         if errors:
             raise ValueError(f"{home}: " + ", ".join(errors))
-        pins = CHECK["expected"](server)
-        _, storage = CHECK["storage_pins"](home / "horizon-mods", pins)
-        storage_editions.add((storage["file"], storage["sha256"]) if storage else None)
-        for key, editions in shared_editions.items():
-            _, active = CHECK["shared_patch_pins"](home / "horizon-mods", pins, key)
-            editions.add((active["version"], active["sha256"]) if active else None)
-        layouts.add((
-            CHECK["has_small_structures"](home, server, "InfinityOutlandsPlus"),
-            (home / "horizon-mods" / CHECK["COMPACT_FILE"]).is_file(),
-            (home / "horizon-mods" / CHECK["EXPEDITION_FILE"]).is_file(),
-            tuple(hashlib.sha256(path.read_bytes()).digest() if path.is_file() else None
-                  for path in (home / "horizon-mods" / pin["file"] for pin in core.values())),
-        ))
-    if len(layouts) != 1:
-        raise ValueError("Client and server must use the same world packs and shared add-ons")
     if len(wasm_versions) != 1:
         raise ValueError("Client and server must use the same WASM JEI edition before switching viewers")
-    if len(storage_editions) != 1:
-        raise ValueError("Client and server must use the same Refined Storage edition")
-    for key, editions in shared_editions.items():
-        if len(editions) != 1:
-            label, _ = CHECK["SHARED_PATCHES"][key]
-            raise ValueError(f"Client and server must use the same {label} edition")
+    if len(homes) == 2:
+        client_only = PAIR["client_only_ids"](CHECK)
+        inventories = []
+        for index, home in enumerate(homes):
+            mods, packs = PAIR["package_locations"](home, PAIR["DEFAULT_WORLD"], server=index == 1)
+            inventories.append((PAIR["installed_mods"](mods, client_only), PAIR["installed_packs"](packs)))
+        client, server = inventories
+        errors = PAIR["compare"](server, client)
+        if errors:
+            raise ValueError("\n".join(errors))
 
 
 def change(launcher, versions, ident, server, target, trust=False):

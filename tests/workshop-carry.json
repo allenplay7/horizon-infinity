@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-28",
+  "setup": "Workshop, Horizon 0342a42, Minecraft 26.4.1 on Windows. Two allowlisted offline Survival guests, repaired Core, AE2 +infinity.4, earlier XNet resources. This continues the Workshop rollback world. The original drive held 53 chests.",
+  "method": "Creative Energy Cell and two patterns already in place. Host supplied oak logs, a barrel and positioning. Both players used a stone pickaxe. The same wood was reused for three attempts.",
+  "start": {"chest": 53},
+  "supplied_logs": 16,
+  "order_chests": 8,
+  "paused": {
+    "held": {"oak_log": 15, "oak_planks": 4},
+    "transfer": "The miner received one loaded 1k Crafting Storage. After a host restart, the first guest passed it to the other guest through a barrel. The second guest placed it without the drive cell. After another restart the first guest reinserted the cell.",
+    "returned": {"chest": 53, "oak_log": 15, "oak_planks": 4}
+  },
+  "running": {
+    "held_at_break": {"oak_log": 14, "oak_planks": 8},
+    "transfer": "The second guest mined and replaced the base during a new order. One log craft finished during mining. No cell was removed this time.",
+    "returned": {"chest": 53, "oak_log": 14, "oak_planks": 8}
+  },
+  "finish": {
+    "target_tps": 60,
+    "restored_tps": 20,
+    "closed_drive": {"chest": 61}
+  }
+}

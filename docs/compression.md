@@ -37,6 +37,14 @@ A [Workshop guest](../tests/compression-workshop.json) completed the same 102 st
 
 On disposable Windows loopback servers, we placed one of each of the 51 blocks using commands. We gave the first guest three triple Compact Tuff and the second five double Compact Tuff. Only the stopped host changed versions. Each successful join showed all 51 blocks. Both closed saves retained all 51 and both players’ stacks. The Workshop drive still held 53 chests. This covered these samples only. Keep the original save and matching packages together when testing an upgrade.
 
+### Check an existing installation
+
+The full Outlands file checks recognize [two reviewed archives](../tools/compression-versions.py). Use the [pair checker](outlands-multiplayer.md#check-the-host-and-clients-before-joining) without `--defaults` to compare an existing installation. The stricter `--defaults` option still expects 0.1.0. [Switching JEI](outlands-viewer.md) checks the shared packages and world ZIPs first. [Infinity Core repair](outlands-drops.md#upgrade-an-existing-installation) also checks Compact Blocks when a host is included.
+
+Workshop requires the matching hashes on both sides **and** a matching installation record. Replacing the archives by hand leaves a stale record and blocks [Workshop repair](workshop-terminal.md#update-workshop). Restore the matching files from your backup. The migration check below reads saves and recipes. It does not install a new version or change a receipt.
+
+On stopped test profiles, both matched versions passed a switch to native JEI and back in Outlands. The parked WASM viewer returned byte for byte. With native JEI selected, Core restore and reapply passed both matched versions and refused both mixed pairs. Workshop passed verification on both matched versions and a tool wear repair on 0.1.1. These checks used local caches and a test launcher.
+
 ### Rehearse an upgrade on disposable copies
 
 1. In a disposable Outlands or Workshop world running Compact Blocks 0.1.0, place examples of all three tiers in the Overworld. Also store all three tiers in a chest or barrel and carry all three in the test player's inventory. Record the chunk coordinates and player UUID, then shut down cleanly.

@@ -1,5 +1,8 @@
 # Unreleased
 
+- [Recover an interrupted Workshop order](docs/workshop-terminal.md#moving-the-storage-block-during-an-order) by placing the original 1k Crafting Storage block back on the network. Two guests passed it through a barrel and recovered the materials after two restarts.
+- [Check existing Outlands and Workshop installations](docs/compression.md#check-an-existing-installation) on either reviewed Compact Blocks version. The Outlands viewer now compares shared archives and world ZIPs. Native JEI users can add `--native-jei` to the pair checker. Core repair now checks the native viewer on the host too.
+
 - [Match Compact Blocks versions](docs/compression.md#match-compact-blocks-on-every-computer) before joining. Both editions refused mismatched guests. All 51 blocks and both players’ stacks survived rollback. The offline migration checker now supports Workshop with `--workshop`.
 
 - [Recover AE2 machines with a pickaxe](docs/outlands-drops.md#recover-ae2-machines-with-a-pickaxe) using the repaired Infinity Core. Two Workshop guests mined a loaded Charger at once and recovered its contents once. [Restoring the shape of a crafting CPU](docs/workshop-terminal.md#when-the-cpu-shape-changes) also resumed a stalled order after a restart.

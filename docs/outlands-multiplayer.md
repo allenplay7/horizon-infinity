@@ -14,7 +14,7 @@ python tools/check-outlands-pair.py --server .\Server --client .\West --client .
 
 The checker works offline and makes no changes. It checks each installation first, then compares shared mod IDs, versions and full file hashes plus the names and hashes of the world pack ZIPs. Client-only mods are excluded from the comparison. Matching filenames alone missed a real difference between registry AE2 and the terminal patch in our test. The check failed on that pair and passed after we applied the patch on both sides.
 
-The default world folder is `InfinityOutlandsPlus`. Set `--world` for a different name or `--client-world` for a different folder on the clients. If the clients use different names, repeat `--client-world` once per guest in the same order as `--client`. Omit `--defaults` for reviewed older setups. Use the [separate viewer check](outlands-viewer.md) for native JEI. A match does not verify settings, runtime behavior or network quality.
+The default world folder is `InfinityOutlandsPlus`. Set `--world` for a different name or `--client-world` for a different folder on the clients. If the clients use different names, repeat `--client-world` once per guest in the same order as `--client`. Omit `--defaults` for other reviewed setups, including the [Compact Blocks 0.1.1 trial](compression.md#check-an-existing-installation). With native JEI on every profile, replace `--defaults` with `--native-jei` to compare the parked WASM viewers and shared files. Also run the [separate viewer check](outlands-viewer.md) to verify the native build. A match does not verify settings, runtime behavior or network quality.
 
 ## Taking a portal with a friend
 

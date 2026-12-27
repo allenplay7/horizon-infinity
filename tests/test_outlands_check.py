@@ -452,10 +452,12 @@ class InstalledOutlandsTests(unittest.TestCase):
         catalog = read("database/content-catalog.json")["packages"]
         lock = read("pack/compression.json")
         compact = TOOL["COMPACT_FILE"]
+        candidate = "compact_blocks-0.1.1.hmod"
         overlay = TOOL["COMPRESSION_FILE"]
         vast = "vastcompressed"
         companion = TOOL["COMPANION"]
         payloads = {compact: b"compact fixture", overlay: b"overlay fixture", "vastcompressed-0.1.1.hmod": b"vast fixture"}
+        payloads[candidate] = b"candidate fixture"
         hashes = {name: hashlib.sha256(data).hexdigest() for name, data in payloads.items()}
         fixture_pins = {mod: dict(catalog[mod], sha256=hashes[pin["file"]]) for mod, pin in lock["inputs"].items()}
         fixture_lock = {
@@ -481,27 +483,42 @@ class InstalledOutlandsTests(unittest.TestCase):
             with patch.dict(TOOL["check"].__globals__, {
                 "read": lambda path: records[path] if path in records else read(path),
                 "expected": lambda server: {vast: fixture_pins[vast].copy()},
+                "COMPACT_FILES": {name: hashes[name] for name in (compact, candidate)},
                 "world_pins": dict,
                 "runpy": type("Loader", (), {"run_path": staticmethod(lambda _: worker)}),
             }):
                 check = lambda: TOOL["check"](home, server=True)
                 self.assertEqual(check(), [])
-                for component in ("flag", "archive", "overlay"):
+                for component in ("flag", "archive", "candidate", "overlay"):
                     with self.subTest(component=component):
                         if component == "flag":
                             flags.write_text(baseline + "mod.compact_blocks:true\n")
                         elif component == "archive":
                             (mods / compact).write_bytes(payloads[compact])
+                        elif component == "candidate":
+                            (mods / candidate).write_bytes(payloads[candidate])
                         else:
                             (packs / overlay).write_bytes(payloads[overlay])
                         self.assertEqual(len(check()), 2)
                         flags.write_text(baseline)
                         (mods / compact).unlink(missing_ok=True)
+                        (mods / candidate).unlink(missing_ok=True)
                         (packs / overlay).unlink(missing_ok=True)
                 flags.write_text(baseline + "mod.compact_blocks:true\n")
                 (mods / compact).write_bytes(payloads[compact])
                 (packs / overlay).write_bytes(payloads[overlay])
                 self.assertEqual(check(), [])
+                (mods / candidate).write_bytes(payloads[candidate])
+                self.assertIn("Two Compact Blocks archives found. Keep only one reviewed version.", check())
+                (mods / compact).unlink()
+                self.assertEqual(check(), [])
+                strict = TOOL["check"](home, server=True, require_defaults=True)
+                self.assertIn(f"Missing {compact}", strict)
+                self.assertIn(f"Extra package {candidate}", strict)
+                (mods / candidate).write_bytes(b"other bytes under reviewed name")
+                self.assertIn(f"Different SHA-256 for {candidate}", check())
+                (mods / candidate).unlink()
+                (mods / compact).write_bytes(payloads[compact])
                 flags.write_text(baseline + "mod.compact_blocks:false\n")
                 self.assertIn("Disabled or missing setting compact_blocks", check())
                 flags.write_text(baseline + "mod.compact_blocks:true\nmod.compact_blocks:malformed\n")
@@ -516,6 +533,14 @@ class InstalledOutlandsTests(unittest.TestCase):
                 self.assertIn(f"Different SHA-256 for {overlay}", check())
                 fixture_lock["inputs"][vast]["version"] = "wrong"
                 self.assertIn("Compression inputs or overlay differ from the reviewed Outlands layout", check())
+
+    def test_reviewed_compact_archives_match_historical_receipt(self):
+        record = TOOL["read"]("tests/compression-update.json")
+        stock, candidate = record["compared_with"], record["compact_blocks"]
+        self.assertEqual(TOOL["COMPACT_FILES"], {
+            stock["file"]: stock["sha256"],
+            f"compact_blocks-{candidate['version']}.hmod": candidate["sha256"],
+        })
 
     def test_defaults_recognize_current_legacy_and_stock_viewers_and_reject_duplicates(self):
         scope = TOOL["check"].__globals__

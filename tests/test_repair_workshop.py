@@ -538,6 +538,28 @@ class TestWorkshopRepair(unittest.TestCase):
                          {path: data for path, data in before.items() if path not in (self.wear, self.receipt)})
         self.assertFalse(REPAIR(self.launcher, self.versions)[1])
 
+    def test_wear_repair_preserves_the_installed_compact_archives_and_pins(self):
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.set_stock_wear()
+        name = "compact_blocks-0.1.1.hmod"
+        cache = self.versions.parent / name
+        cache.write_bytes(b"reviewed Compact Blocks fixture")
+        archives = [path.with_name(name) for path in self.archives]
+        for path in archives:
+            path.hardlink_to(cache)
+        installed = sha256(cache.read_bytes()).hexdigest()
+        recorded = json.loads(self.receipt.read_bytes())
+        for side in GLOBALS["PAIR"]["SIDES"]:
+            recorded[side]["compact_blocks"] = installed
+        self.receipt.write_text(json.dumps(recorded))
+
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        expected = recorded | {"client": recorded["client"] | {"durabilityviewer": self.wear_digest}}
+        self.assertEqual(json.loads(self.receipt.read_bytes()), expected)
+        self.assertEqual(sha256(cache.read_bytes()).hexdigest(), installed)
+        self.assertTrue(all(path.samefile(cache) for path in archives))
+        self.assertEqual(self.launcher.builds, 1)
+
     def test_wear_only_repair_rolls_back_on_failed_final_check(self):
         self.assertTrue(REPAIR(self.launcher, self.versions)[1])
         self.set_stock_wear()

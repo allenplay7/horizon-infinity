@@ -60,7 +60,7 @@ class OutlandsPairCheckTests(unittest.TestCase):
         self.assertEqual(self.check(host, one, two), [])
         self.loader.assert_called_once_with(str(ROOT / "tools/check-outlands.py"))
         for path, server in [(host, True), (one, False), (two, False)]:
-            self.audit.assert_any_call(path, server=server, world=WORLD, require_defaults=False)
+            self.audit.assert_any_call(path, server=server, world=WORLD, require_defaults=False, native_jei=False)
 
     def test_same_filename_ae2_and_different_jei_filenames_report_editions(self):
         host, _ = self.profile("host", True)
@@ -144,8 +144,8 @@ class OutlandsPairCheckTests(unittest.TestCase):
             status = TOOL["main"](["--server", str(host), "--client", str(guest), "--defaults",
                                    "--world", "Host Copy", "--client-world", "Guest Copy"])
         self.assertEqual(status, 0)
-        self.audit.assert_any_call(host, server=True, world="Host Copy", require_defaults=True)
-        self.audit.assert_any_call(guest, server=False, world="Guest Copy", require_defaults=True)
+        self.audit.assert_any_call(host, server=True, world="Host Copy", require_defaults=True, native_jei=False)
+        self.audit.assert_any_call(guest, server=False, world="Guest Copy", require_defaults=True, native_jei=False)
         self.assertIn("1 client profile(s) match", out.getvalue())
 
     def test_cli_exit_status_and_world_override_defaults_to_host_name(self):
@@ -156,7 +156,7 @@ class OutlandsPairCheckTests(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             status = TOOL["main"](["--server", str(host), "--client", str(guest), "--world", "Copy"])
         self.assertEqual(status, 1)
-        self.audit.assert_any_call(guest, server=False, world="Copy", require_defaults=False)
+        self.audit.assert_any_call(guest, server=False, world="Copy", require_defaults=False, native_jei=False)
         self.assertIn("ae2_horizon missing on client", out.getvalue())
 
     def test_different_world_folders_on_two_clients(self):
@@ -168,6 +168,42 @@ class OutlandsPairCheckTests(unittest.TestCase):
                                    "--client-world", "First World", "--client-world", "Second World"])
         self.assertEqual(status, 0)
         self.assertEqual(self.audit.call_count, 3)
+
+    def test_native_checks_each_role_and_reports_parked_viewer_and_shared_mismatches(self):
+        host, _ = self.profile("host", True)
+        matching, _ = self.profile("matching")
+        mismatch, _ = self.profile("mismatch")
+        for profile in (host, matching):
+            self.mod(profile, "compact_blocks", "0.1.0")
+        different_archive = self.mod(mismatch, "compact_blocks", "0.1.1")
+        parked = {host: "0.5.0+infinity.5", matching: "0.5.0+infinity.5", mismatch: "0.5.0+infinity.3"}
+        check_viewer = Mock(side_effect=lambda home, *, native: parked[home])
+        self.loader.side_effect = [
+            {**AUDIT, "check": self.audit}, {"check": check_viewer},
+            {**AUDIT, "check": self.audit}, {"check": check_viewer},
+        ]
+        args = ("--server", str(host), "--client", str(matching), "--client", str(mismatch), "--native-jei")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(TOOL["main"](args), 1)
+        messages = output.getvalue().splitlines()
+        self.assertEqual(len(messages), 2)
+        self.assertEqual(messages[0],
+                         f"Client {mismatch}: Parked WASM JEI differs. Host has 0.5.0+infinity.5. "
+                         "Client has 0.5.0+infinity.3.")
+        self.assertIn(f"Client {mismatch}: Shared mod compact_blocks differs", messages[1])
+        for home in (host, matching, mismatch):
+            self.audit.assert_any_call(home, server=home == host, world=WORLD, require_defaults=False, native_jei=True)
+            check_viewer.assert_any_call(home, native=True)
+
+        parked[mismatch] = parked[host]
+        different_archive.unlink()
+        self.mod(mismatch, "compact_blocks", "0.1.0")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(TOOL["main"](args), 0)
+        self.assertIn("Parked WASM JEI editions match. Native executables require a separate check.",
+                      output.getvalue())
 
     def test_incomplete_world_list_never_skips_a_client(self):
         with contextlib.redirect_stdout(io.StringIO()):

@@ -19,9 +19,9 @@ RECEIPT = TOOL["RECEIPT"]
 CORE = TOOL["CORE"]
 
 
-def hmod(path, key):
+def hmod(path, key, version="1"):
     with ZipFile(path, "w") as archive:
-        archive.writestr(ZipInfo("horizon-mod.toml"), f'id = "{key}"\nversion = "1"\nside = "both"\n')
+        archive.writestr(ZipInfo("horizon-mod.toml"), f'id = "{key}"\nversion = "{version}"\nside = "both"\n')
 
 
 class CompleteWorkshopTests(unittest.TestCase):
@@ -338,6 +338,27 @@ class CompleteWorkshopTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "matching reviewed Infinity Core pins"):
                 TOOL["verify_lock"](record)
 
+    def test_compact_lock_accepts_only_matching_reviewed_pairs(self):
+        baseline = TOOL["read"]("pack/workshop-outlands.json")
+        stock = TOOL["read"]("pack/compression.json")["inputs"]["compact_blocks"]
+        upgraded = TOOL["COMPACT_FILES"]["compact_blocks-0.1.1.hmod"]
+        self.assertEqual(baseline["client"]["compact_blocks"], stock["sha256"])
+        self.assertEqual(baseline["server"]["compact_blocks"], stock["sha256"])
+        for client, server in ((stock["sha256"], stock["sha256"]), (upgraded, upgraded)):
+            record = deepcopy(baseline)
+            record["client"]["compact_blocks"] = client
+            record["server"]["compact_blocks"] = server
+            TOOL["verify_lock"](record)
+        for client, server in ((stock["sha256"], upgraded), (upgraded, stock["sha256"]),
+                               ("unreviewed", "unreviewed")):
+            with self.subTest(client=client, server=server):
+                record = deepcopy(baseline)
+                record["client"]["compact_blocks"] = client
+                record["server"]["compact_blocks"] = server
+                with self.assertRaisesRegex(ValueError, "matching reviewed Compact Blocks pins"):
+                    TOOL["verify_lock"](record)
+        self.assertEqual(TOOL["read"]("pack/workshop-outlands.json"), baseline)
+
     def test_patching_wear_preserves_original_hardlink_and_server(self):
         cache = self.root / "stock-durabilityviewer.hmod"
         cache.write_bytes(b"stock wear")
@@ -474,7 +495,7 @@ class CompleteWorkshopTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "jei_horizon"):
             TOOL["verify_lock"](changed)
 
-    def test_jvm_free_archive_inventory_refuses_wasm_jei_and_wrong_count(self):
+    def prepare_archive_inventory(self):
         for index in range(33):
             key = "jei_hzn" if index == 0 else f"native_{index}"
             folder = self.root / "native-source" / key
@@ -492,6 +513,36 @@ class CompleteWorkshopTests(unittest.TestCase):
         packs.mkdir()
         for name in ("elevator-chunkmap.zip", "infinity-xnet.zip"):
             (packs / name).write_bytes(b"fixture")
+        return packs
+
+    def test_archive_inventory_rejects_mixed_and_renamed_compact_archives(self):
+        self.prepare_archive_inventory()
+        stock, updated = (self.root / f"compact_blocks-{version}.hmod" for version in ("0.1.0", "0.1.1"))
+        hmod(stock, "compact_blocks", "0.1.0")
+        hmod(updated, "compact_blocks", "0.1.1")
+        reviewed = {p.name: sha256(p.read_bytes()).hexdigest() for p in (stock, updated)}
+        for side in TOOL["SIDES"]:
+            home = self.root / side
+            (home / "horizon-mods/mod_00.hmod").unlink()
+            flags = home / "horizon-mods.txt"
+            flags.write_text(flags.read_text().replace("mod.mod_00:true", "mod.compact_blocks:true"))
+            (home / "horizon-mods" / updated.name).hardlink_to(updated)
+
+        with patch.dict(SCOPE, COMPACT_FILES=reviewed):
+            inventory = TOOL["inventory"](self.root, self.root)
+            for side in TOOL["SIDES"]:
+                self.assertEqual(inventory[side]["compact_blocks"], reviewed[updated.name])
+            server_mods = self.root / "server/horizon-mods"
+            (server_mods / updated.name).unlink()
+            (server_mods / stock.name).hardlink_to(stock)
+            with self.assertRaisesRegex(ValueError, "Shared packages differ across sides"):
+                TOOL["inventory"](self.root, self.root)
+            (server_mods / stock.name).rename(server_mods / updated.name)
+            with self.assertRaisesRegex(ValueError, "Unexpected server Compact Blocks filename or archive hash"):
+                TOOL["inventory"](self.root, self.root)
+
+    def test_jvm_free_archive_inventory_refuses_wasm_jei_and_wrong_count(self):
+        packs = self.prepare_archive_inventory()
         result = TOOL["inventory"](self.root, self.root)
         self.assertEqual(result["client"]["autopickup"], result["server"]["autopickup"])
         client = self.root / "client"

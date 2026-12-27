@@ -15,6 +15,7 @@ EXPEDITION_FILE = OPTIONS["EXPEDITION_FILE"]
 SMALL_STRUCTURES = "supplement-small-structures.zip"
 COMPACT = "compact_blocks"
 COMPACT_FILE = "compact_blocks-0.1.0.hmod"
+COMPACT_FILES = runpy.run_path(str(Path(__file__).with_name("compression-versions.py")))["reviewed_compact_files"]()
 COMPRESSION_FILE = "zzz_infinity_compression.zip"
 EXTRAS_RECEIPT = ".infinity-client-extras.json"
 STORAGE = "refined_storage_horizon"
@@ -191,7 +192,7 @@ def select_feature_pin(packs, wanted, require_defaults):
         wanted[filename] = pin["sha256"]
 
 
-def add_compression_pins(pins, archives, world):
+def add_compression_pins(pins, archives, world, *, compact_file=COMPACT_FILE):
     catalog = read("database/content-catalog.json")["packages"]
     lock = read("pack/compression.json")
     overlay = lock["overlay"]
@@ -202,10 +203,11 @@ def add_compression_pins(pins, archives, world):
     compact = input_pin(catalog[COMPACT])
     vast = input_pin(catalog["vastcompressed"])
     if (lock["inputs"] != {COMPACT: compact, "vastcompressed": vast}
-            or compact["file"] != COMPACT_FILE or overlay["file"] != COMPRESSION_FILE
+            or compact != {"file": COMPACT_FILE, "version": "0.1.0", "sha256": COMPACT_FILES[COMPACT_FILE]}
+            or overlay["file"] != COMPRESSION_FILE
             or not re.fullmatch(r"[a-f0-9]{64}", overlay["sha256"])):
         return ["Compression inputs or overlay differ from the reviewed Outlands layout"]
-    archives[COMPACT_FILE] = compact["sha256"]
+    archives[compact_file] = COMPACT_FILES[compact_file]
     world[overlay["file"]] = overlay["sha256"]
     if "vastcompressed" not in pins or input_pin(pins["vastcompressed"]) != vast:
         return ["Compression requires the reviewed VastCompressed pin"]
@@ -330,11 +332,16 @@ def check(profile, server=False, world="InfinityOutlandsPlus", native_jei=False,
     enabled = set(pins) | {COMPANION}
     compression_flags = [line.strip() for line in lines
                          if line.partition(":")[0].strip() == f"mod.{COMPACT}"]
-    compression_paths = (packs / COMPRESSION_FILE, mods / COMPACT_FILE)
+    compact_installed = [name for name in COMPACT_FILES
+                         if (mods / name).exists() or (mods / name).is_symlink()]
+    overlay = packs / COMPRESSION_FILE
     errors = []
-    if require_defaults or compression_flags or any(p.exists() or p.is_symlink() for p in compression_paths):
+    if require_defaults or compression_flags or compact_installed or overlay.exists() or overlay.is_symlink():
         enabled.add(COMPACT)
-        errors.extend(add_compression_pins(pins, archives, wanted))
+        selected = COMPACT_FILE if require_defaults or not compact_installed else compact_installed[0]
+        errors.extend(add_compression_pins(pins, archives, wanted, compact_file=selected))
+        if len(compact_installed) > 1:
+            errors.append("Two Compact Blocks archives found. Keep only one reviewed version.")
         if len(compression_flags) > 1:
             errors.append(f"Expected exactly one enabled compression setting {COMPACT}")
     errors.extend(audit_files(packs, wanted, ".zip"))

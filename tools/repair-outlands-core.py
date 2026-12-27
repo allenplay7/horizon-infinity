@@ -39,16 +39,20 @@ def repair(profiles, *, restore=False, world="InfinityOutlandsPlus", native_jei=
     stock = json.loads((ROOT / "pack/pack.lock.json").read_bytes())["ae2_horizon"]
     with ExitStack() as stack:
         changes = []
+        compression = set()
         for home, server in sorted(profiles):
             lock = home / AE2["LOCK"]
             lock.touch(exist_ok=False)
             stack.callback(lock.unlink)
             # Shares the AE2 lock, path checks and Workshop exclusion.
             AE2["_archive"](home, stock)
-            errors = CHECK["check"](home, server, world, native_jei and not server)
+            errors = CHECK["check"](home, server, world, native_jei)
             if errors:
                 raise ValueError(f"{home}: " + ", ".join(errors))
-            path = home / "horizon-mods" / CORE["FILE"]
+            # check() has already verified the exact hashes and rejected duplicates.
+            mods = home / "horizon-mods"
+            compression.add(next((name for name in CHECK["COMPACT_FILES"] if (mods / name).is_file()), None))
+            path = mods / CORE["FILE"]
             before = read_core(path)
             if before == target:
                 continue
@@ -59,6 +63,8 @@ def repair(profiles, *, restore=False, world="InfinityOutlandsPlus", native_jei=
             if read_core(new) != target or read_core(old) != before:
                 raise ValueError(f"Core staging failed for {home}")
             changes.append((path, new, old, before))
+        if any(server for _, server in profiles) and len(compression) > 1:
+            raise ValueError("Match Compact Blocks on host and clients before repairing Infinity Core")
         changed = []
         try:
             for path, new, old, before in changes:
@@ -90,7 +96,7 @@ def main():
     parser.add_argument("--client", action="append", default=[], type=Path, help="Stopped client home, repeatable")
     parser.add_argument("--server", type=Path, help="Stopped server home")
     parser.add_argument("--world", default="InfinityOutlandsPlus", help="World folder name for file checks")
-    parser.add_argument("--native-jei", action="store_true", help="All named clients use native JEI")
+    parser.add_argument("--native-jei", action="store_true", help="All named clients and the host use native JEI")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--apply", action="store_true", help="Install the AE2 pickaxe repair")
     action.add_argument("--restore", action="store_true", help="Return to the original Core archive")

@@ -111,6 +111,20 @@ Two Survival guests tried this on a [repaired Workshop copy](../tests/workshop-c
 
 The same guests broke a loaded Charger simultaneously with stone picks. They recovered exactly one Charger and one Certus crystal. Only one pick wore down. This Windows loopback test used supplied tools and blocks, a Creative Energy Cell and the earlier XNet resources. We raised the tick target to 60 after repairing the CPU and restored 20 before saving. These results cover removing a Crafting Unit while leaving the storage block intact.
 
+### Moving the storage block during an order
+
+**Keep the exact 1k Crafting Storage item you mined.** On Workshop AE2 `+infinity.4`, mining the base cancelled the order and put the unfinished materials inside the dropped block. AutoPickup sent it straight to the miner. A replacement from another stack would leave the materials in the original item.
+
+1. Place the recovered item back on the powered network, under the existing Crafting Unit.
+2. Make sure the drive has a writable cell. If you removed the cell, reinsert it.
+3. Check the Terminal for the returned materials before requesting the order again. Some ingredients may already have been processed.
+
+In a [two-guest test](../tests/workshop-carry.json), the first player mined a paused order while the second watched the top unit. Its display changed to *CPU offline or incomplete*. The miner kept the loaded block through a host restart, then passed it through a barrel. The other guest placed it with the cell removed. A second restart preserved the same 15 logs and four planks. Inserting the cell returned them automatically.
+
+We ordered eight chests again and mined the base while the assembler was running. A log became four planks during mining. Replacing the block returned 14 logs and eight planks. A fresh order used exactly those materials. The closed save held **61 chests**, up from 53, and no unfinished job. Both patterns remained in the provider.
+
+The host supplied 16 logs, a barrel and player positioning. We reused the powered setup above, raised the tick target to 60 for the last order and restored 20 before saving. Both miners had inventory room. This test covered a single storage block with a single Crafting Unit above it.
+
 ### When cancelled items stay in the CPU
 
 **Restore a writable cell and check the CPU.** On `+infinity.4`, if you know a teammate already cancelled this order and the CPU says *Crafting job paused*, press **Resume** once. Verify the materials in the terminal before ordering again. Resume on an unfinished order continues crafting.
