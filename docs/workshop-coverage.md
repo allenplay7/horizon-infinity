@@ -19,7 +19,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Carry On <br>`carryon` | 0.3.2 | Barrel moved with its contents | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | CC: Tweaked <br>`computercraft` | 0.2.88 | Program stored 42, full ROM absent | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | craftingpad <br>`craftingpad` | 0.4.1 | Opened 3×3 crafting on a dedicated guest | [Workshop with fix](workshop-play.md) |
-| DimStorage <br>`dimstorage` | 0.2.37 | Linked chests agreed after hopper withdrawal and a full inventory | [Workshop solo](workshop-smelter.md#try-it) |
+| DimStorage <br>`dimstorage` | 0.2.37 | [Full inventory and hopper test](workshop-smelter.md#try-it). Older builds can lose or duplicate items across dimensions | [DimStorage repair](workshop-dimensional.md) |
 | easymagic <br>`easymagic` | 0.4.3 | Sword and lapis survived restart | [Field trial](trial-results.md) |
 | ElevatorMod <br>`elevatorid` | 0.2.19 | Two-way travel over seven blocks | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | EnderStorage <br>`enderstorage` | 0.2.26 | Recovered 11 emeralds and [tested 16 contested withdrawals](workshop-pair.md) | [Workshop with fix](workshop-play.md) |

@@ -49,10 +49,15 @@ def sdk_files(cache, launcher_home, supplied):
     return folder
 
 
-def projects():
+def projects(*, legacy=False):
     sources = PAIR["read"]("pack/workshop-outlands.json")["native"]
     sources.update(PAIR["read"]("pack/workshop-layers.json")["native"])
     sources["lootr"] = PAIR["read"]("pack/workshop-lootr.json")["source"]
+    chest = PAIR["read"]("pack/workshop-dimstorage.json")
+    if sources["dimstorage"] != chest["original"]:
+        raise ValueError("Unexpected base DimStorage source")
+    if not legacy:
+        sources["dimstorage"] = chest["source"]
     _, pins = tool("check-trial")["native_pins"](foundry_jei=True)
     if len(sources) != 33 or sources.keys() != pins.keys():
         raise ValueError("Unexpected Workshop project list")
@@ -103,14 +108,24 @@ def prepared_resources(versions):
     return resources
 
 
-def check_home(instance, versions):
+def check_home(instance, versions, *, legacy=False):
     if not consent(versions):
         raise ValueError("Native permission is off in this launcher. Do not open Workshop on the stock version.")
     home = Path(instance["home"]).absolute()
     extra = home / EXTRA
     for path in (home, extra):
         PAIR["ordinary"](path)
-    build = verify_engine(versions, instance["version"], projects())
+    try:
+        build = verify_engine(versions, instance["version"], projects(legacy=legacy))
+    except ValueError as error:
+        if legacy:
+            raise
+        try:
+            verify_engine(versions, instance["version"], projects(legacy=True))
+        except ValueError:
+            raise error from None
+        raise ValueError("This Workshop build can lose or duplicate DimStorage items across dimensions. "
+                         "Stop both games and run python tools/repair-workshop.py --trust-native-code") from error
     settings = tomllib.loads((extra / "server/server.toml").read_text("utf-8-sig"))
     if Path(settings["engine"]["path"]).resolve() != (build / "horizon-client.exe").resolve():
         raise ValueError("The server and launcher use different engines")

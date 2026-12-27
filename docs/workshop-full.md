@@ -6,6 +6,8 @@
 
 Use a new **InfinityHarvest** world. Never point this installer at an existing save. The regular Outlands installer remains the simpler choice if you don't want to compile and trust native code.
 
+**Already installed Workshop?** [Update DimStorage in place](workshop-dimensional.md) before using a channel in more than one dimension. Older builds can delete or duplicate items.
+
 ## Install before the first launch
 
 Follow the [Windows prerequisites](setup.md#install-on-windows), close Horizon and keep the project and game on the same drive. Native code runs with your Windows account permissions. Horizon remembers that permission in this launcher.

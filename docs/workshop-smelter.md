@@ -18,11 +18,13 @@ Open **`docs/smelter.html`** in your extracted download for the offline planner.
 
 Build with an empty controller and empty input barrels. Put the solar panel above the controller with a clear view of the sky. The first block east of the controller must be a connector. Use ordinary connectors for the furnace.
 
+**[Check your DimStorage build](workshop-dimensional.md) before moving the second chest to another dimension.** Older builds can lose or duplicate items.
+
 **The two chests share one inventory.** Anyone using the same public frequency can reach those items. The second chest in the plan is four blocks south of the line. Keep the relevant chunks loaded for automation.
 
 ## Set the routes
 
-The planner prints commands for your coordinates. Use them in order. XNet requires operator permission to create these routes. Once set up, right-click a channel icon in the top row of the controller to pause or resume it. We toggled the third icon and confirmed the enabled channel count changed from four to three and back.
+The planner prints commands for your coordinates. Run them in order from an in-game operator account. The dedicated server console returned `XNet: no level to act in.` even with `execute as` or `execute in`. Once set up, right-click a channel icon in the top row of the controller to pause or resume it. We toggled the third icon and confirmed the enabled channel count changed from four to three and back.
 
 | Channel | Extract | Insert |
 | --- | --- | --- |

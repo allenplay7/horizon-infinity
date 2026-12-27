@@ -74,7 +74,13 @@ def client_layers(source, pins):
         raise ValueError("Unexpected Workshop client atlas pack")
     if set(layer["native"]) != {"expandeddelight", "farmersdelight", "toms_storage", "things"}:
         raise ValueError("Unexpected Workshop atlas projects")
-    return pins | {k: pins[k] | {"source_sha256": sha} for k, sha in layer["native"].items()}
+    revised = pins | {k: pins[k] | {"source_sha256": sha} for k, sha in layer["native"].items()}
+    chest = read(ROOT / "pack/workshop-dimstorage.json")
+    if pins["dimstorage"]["source_sha256"] != chest["original"]:
+        raise ValueError("Review the DimStorage mirror fix for this revision")
+    if source_hash(source / "dimstorage") == chest["source"]:
+        revised["dimstorage"] = pins["dimstorage"] | {"source_sha256": chest["source"]}
+    return revised
 
 
 def native_pins(*, harvest=False, automation=False, workshop=False, foundry_jei=False):

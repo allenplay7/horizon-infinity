@@ -6,6 +6,8 @@
 
 Two non-operator Survival guests joined the same Windows loopback server with [Outlands and Workshop](workshop-full.md). We used 119 client packages, 104 server packages, 13 world ZIPs and the revised Lootr build. An operator supplied the test area, chests and materials. The guests used separate clients, control sockets and map data.
 
+For XNet transfers between the Overworld and Nether, [check the DimStorage repair](workshop-dimensional.md) first.
+
 ## Shared EnderStorage
 
 The players opened two different chests on the same public **cyan / purple / orange** frequency. A deposit through either chest appeared in the other open menu. Both players then tried to take the same stack of 37 amethyst shards.

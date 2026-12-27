@@ -302,6 +302,12 @@ def verify_lock(record):
         if pins["native"].get("lootr") != upgrade["original"]:
             raise ValueError("Unexpected base Lootr revision")
         pins["native"]["lootr"] = upgrade["source"]
+    if record["native"].get("dimstorage") != pins["native"].get("dimstorage"):
+        chest = read("pack/workshop-dimstorage.json")
+        if (pins["native"]["dimstorage"] != chest["original"]
+                or "infinity-layers.zip" not in record["resources"]):
+            raise ValueError("Unexpected DimStorage build combination")
+        pins["native"]["dimstorage"] = chest["source"]
     if "infinity-layers.zip" in record["resources"]:
         layer = read("pack/workshop-layers.json")
         pins["native"].update(layer["native"])

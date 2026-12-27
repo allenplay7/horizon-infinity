@@ -1,5 +1,7 @@
 # Unreleased
 
+- [Repair DimStorage in your existing Workshop profile](docs/workshop-dimensional.md). Older builds can lose deposits or repeat withdrawals across dimensions. New Workshop installations include the patch.
+
 - [Build an automatic iron smelter](docs/workshop-smelter.md) with a coordinate planner for XNet and DimStorage. Two batches produced 16 ingots across a full chest and restart. A separate channel transferred 48,000 FE.
 
 - [Defeated the Ender Dragon and confirmed the return trip after a restart](docs/workshop-end.md). Added a read-only gateway finder and a tested trapdoor route for stalled Ender Pearls.

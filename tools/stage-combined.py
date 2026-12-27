@@ -345,6 +345,9 @@ def prepare(root, sdk, cache, inputs, *, workshop=False, foundry_jei=False, outl
         sources["lootr"] = check["source_hash"](source / "lootr", pins["lootr"])
         if sources["lootr"] != upgrade["source"]:
             raise ValueError("Unexpected Lootr revision after staging")
+        chest = read("pack/workshop-dimstorage.json")
+        tool("workshop-dimstorage")["install"](source / "dimstorage", chest)
+        sources["dimstorage"] = chest["source"]
         additions = add_outlands(homes, source, inputs, cache)
         textures = runpy.run_path(str(ROOT / "integrations/textures/build-elevator-textures.py"))
         elevator = read("pack/workshop.json")["packages"]["elevatorid"]

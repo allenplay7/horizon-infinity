@@ -1,0 +1,305 @@
+{
+  "profile": "Windows loopback, Horizon 0342a42, Workshop with Outlands",
+  "item": "minecraft:lapis_lazuli",
+  "before": {
+    "engine": "native-0342a42-f96dd67b88d2",
+    "channel": 4271,
+    "deposit_lost": [
+      16,
+      4,
+      4,
+      4
+    ],
+    "separate_channels_delivered": 4,
+    "nether_withdrawal": {
+      "before": 4,
+      "guest_received": 4,
+      "shared_after": 4
+    },
+    "same_dimension_control": {
+      "before": 4,
+      "added": 4,
+      "after": 8
+    }
+  },
+  "intermediate": {
+    "channel": 4274,
+    "controller": [
+      305,
+      212,
+      300
+    ],
+    "source": [
+      307,
+      211,
+      300
+    ],
+    "overworld": [
+      310,
+      211,
+      300
+    ],
+    "nether": [
+      38,
+      119,
+      38
+    ],
+    "commands": [
+      "xnet channel 305 212 300 0 item",
+      "xnet connector 305 212 300 0 307 212 300 down ext",
+      "xnet connector 305 212 300 0 310 212 300 down ins",
+      "xnet filter 305 212 300 0 307 212 300 down minecraft:lapis_lazuli",
+      "xnet info 305 212 300"
+    ],
+    "stages": [
+      {
+        "engine": "native-0342a42-0990e94b6ac0",
+        "players": 0,
+        "input": [4, 12],
+        "closed": {
+          "shared": 12,
+          "hopper_output": 4
+        }
+      },
+      {
+        "engine": "native-0342a42-d62e89e17261",
+        "restart": {
+          "shared": 12,
+          "hopper_output": 4
+        },
+        "guests": 2,
+        "extra_input": [24, 8],
+        "withdrawal": 12,
+        "hopper_and_player": {
+          "added": 24,
+          "hopper": 11,
+          "guest": 13
+        },
+        "contested_8": [8, 8],
+        "accepted": false
+      }
+    ]
+  },
+  "after": {
+    "engine": "native-0342a42-536d94e902f9",
+    "channel": 4274,
+    "guests": [
+      "pairamber",
+      "pairviolet"
+    ],
+    "input": [
+      12,
+      12,
+      24,
+      16
+    ],
+    "round_columns": [
+      "pairamber_inventory",
+      "pairviolet_inventory"
+    ],
+    "simultaneous": [
+      [0, 12],
+      [0, 12],
+      [0, 12],
+      [0, 12],
+      [0, 12],
+      [0, 12],
+      [0, 12],
+      [0, 12],
+      [0, 12],
+      [0, 12],
+      [0, 12],
+      [0, 12]
+    ],
+    "overworld_first_delay_ms": [
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48
+    ],
+    "staggered": [
+      [0, 12],
+      [0, 12],
+      [12, 0],
+      [0, 12],
+      [12, 0],
+      [12, 0],
+      [0, 12],
+      [0, 12],
+      [12, 0],
+      [12, 0],
+      [12, 0],
+      [12, 0]
+    ],
+    "before_restart": {
+      "items": {
+        "source": [],
+        "overworld_chest": [
+          {
+            "Slot": 0,
+            "count": 16,
+            "id": "minecraft:lapis_lazuli"
+          }
+        ],
+        "amber_barrel": [
+          {
+            "Slot": 0,
+            "count": 12,
+            "id": "minecraft:lapis_lazuli"
+          }
+        ],
+        "nether_chest": [
+          {
+            "Slot": 0,
+            "count": 16,
+            "id": "minecraft:lapis_lazuli"
+          }
+        ],
+        "hopper": [],
+        "output": [
+          {
+            "Slot": 0,
+            "count": 24,
+            "id": "minecraft:lapis_lazuli"
+          }
+        ],
+        "violet_barrel": [
+          {
+            "Slot": 0,
+            "count": 12,
+            "id": "minecraft:lapis_lazuli"
+          }
+        ]
+      },
+      "mirrors": {
+        "overworld_chest": {
+          "frequency": "public,4274",
+          "uid": 7757458607118634492
+        },
+        "nether_chest": {
+          "frequency": "public,4274",
+          "uid": -748965624805314071
+        }
+      },
+      "store": [
+        {
+          "count": 16,
+          "id": "minecraft:lapis_lazuli",
+          "Slot": 0
+        }
+      ],
+      "players": {
+        "pairamber": {
+          "dimension": "minecraft:overworld",
+          "mode": 0,
+          "items": []
+        },
+        "pairviolet": {
+          "dimension": "minecraft:the_nether",
+          "mode": 0,
+          "items": [
+            {
+              "Slot": 0,
+              "count": 37,
+              "id": "minecraft:amethyst_shard"
+            }
+          ]
+        }
+      }
+    },
+    "logs": [
+      {
+        "warnings": 62,
+        "errors": 0
+      },
+      {
+        "warnings": 61,
+        "errors": 0
+      }
+    ],
+    "after_restart": {
+      "items": {
+        "source": [],
+        "overworld_chest": [
+          {
+            "Slot": 0,
+            "count": 16,
+            "id": "minecraft:lapis_lazuli"
+          }
+        ],
+        "amber_barrel": [
+          {
+            "Slot": 0,
+            "count": 12,
+            "id": "minecraft:lapis_lazuli"
+          }
+        ],
+        "nether_chest": [
+          {
+            "Slot": 0,
+            "count": 16,
+            "id": "minecraft:lapis_lazuli"
+          }
+        ],
+        "hopper": [],
+        "output": [
+          {
+            "Slot": 0,
+            "count": 24,
+            "id": "minecraft:lapis_lazuli"
+          }
+        ],
+        "violet_barrel": [
+          {
+            "Slot": 0,
+            "count": 12,
+            "id": "minecraft:lapis_lazuli"
+          }
+        ]
+      },
+      "mirrors": {
+        "overworld_chest": {
+          "frequency": "public,4274",
+          "uid": 7757458607118634492
+        },
+        "nether_chest": {
+          "frequency": "public,4274",
+          "uid": -748965624805314071
+        }
+      },
+      "store": [
+        {
+          "count": 16,
+          "id": "minecraft:lapis_lazuli",
+          "Slot": 0
+        }
+      ],
+      "players": {
+        "pairamber": {
+          "dimension": "minecraft:overworld",
+          "mode": 0,
+          "items": []
+        },
+        "pairviolet": {
+          "dimension": "minecraft:the_nether",
+          "mode": 0,
+          "items": [
+            {
+              "Slot": 0,
+              "count": 37,
+              "id": "minecraft:amethyst_shard"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
