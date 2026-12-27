@@ -1,0 +1,108 @@
+{
+  "world": "InfinityHarvest",
+  "seed": 4242,
+  "fuel_input_mb": 32000,
+  "readings": [
+    {
+      "label": "generating",
+      "tick": 2571,
+      "reactor": "Reactor at 13,221,2: formed 5x5x5, 27 fuel rods, 9 control rods, 0/1000000 FE, fuel 31954, waste 46, heat 600.8, fuel heat 1350.1, insertion 0%, moderators 0, active true, t=2573, scans=0, variant basic, charging ports 0, water 0, steam 0, mode passive, waste ejection automatic",
+      "port": "Access Port at 11,221,4: empty, out empty, t=2574",
+      "cell": "16, 221, 4 has the following block data: 199314"
+    },
+    {
+      "label": "manual",
+      "tick": 2778,
+      "reactor": "Reactor at 13,221,2: formed 5x5x5, 27 fuel rods, 9 control rods, 0/1000000 FE, fuel 31908, waste 92, heat 657.4, fuel heat 1440.2, insertion 0%, moderators 0, active true, t=2780, scans=0, variant basic, charging ports 0, water 0, steam 0, mode passive, waste ejection manual",
+      "port": "Access Port at 11,221,4: empty, out empty, t=2781",
+      "cell": "16, 221, 4 has the following block data: 541300"
+    },
+    {
+      "label": "manual2",
+      "tick": 4390,
+      "reactor": "Reactor at 13,221,2: formed 5x5x5, 27 fuel rods, 9 control rods, 0/1000000 FE, fuel 31548, waste 452, heat 656.0, fuel heat 1434.6, insertion 0%, moderators 0, active true, t=4401, scans=0, variant basic, charging ports 0, water 0, steam 0, mode passive, waste ejection manual",
+      "port": "Access Port at 11,221,4: empty, out empty, t=4404",
+      "cell": "16, 221, 4 has the following block data: 3297258"
+    },
+    {
+      "label": "pre_threshold",
+      "tick": 6264,
+      "reactor": "Reactor at 13,221,2: formed 5x5x5, 27 fuel rods, 9 control rods, 1000000/1000000 FE, fuel 31137, waste 863, heat 650.3, fuel heat 1421.8, insertion 0%, moderators 0, active true, t=6275, scans=0, variant basic, charging ports 0, water 0, steam 0, mode passive, waste ejection manual",
+      "port": "Access Port at 11,221,4: empty, out empty, t=6277",
+      "cell": "16, 221, 4 has the following block data: 4000000"
+    },
+    {
+      "label": "manual_held",
+      "tick": 7127,
+      "reactor": "Reactor at 13,221,2: formed 5x5x5, 27 fuel rods, 9 control rods, 1000000/1000000 FE, fuel 30951, waste 1049, heat 647.7, fuel heat 1416.0, insertion 0%, moderators 0, active true, t=7129, scans=0, variant basic, charging ports 0, water 0, steam 0, mode passive, waste ejection manual",
+      "port": "Access Port at 11,221,4: empty, out empty, t=7130",
+      "cell": "16, 221, 4 has the following block data: 4000000"
+    },
+    {
+      "label": "occupied",
+      "tick": 7218,
+      "reactor": "Reactor at 13,221,2: formed 5x5x5, 27 fuel rods, 9 control rods, 1000000/1000000 FE, fuel 30934, waste 1066, heat 621.7, fuel heat 1223.9, insertion 100%, moderators 0, active true, t=7221, scans=0, variant basic, charging ports 0, water 0, steam 0, mode passive, waste ejection automatic",
+      "port": "Access Port at 11,221,4: empty, out minecraft:cobblestone x1, no energy buffer, t=7222",
+      "cell": "16, 221, 4 has the following block data: 4000000"
+    },
+    {
+      "label": "still_occupied",
+      "tick": 7285,
+      "reactor": "Reactor at 13,221,2: formed 5x5x5, 27 fuel rods, 9 control rods, 1000000/1000000 FE, fuel 30934, waste 1066, heat 377.2, fuel heat 666.3, insertion 100%, moderators 0, active true, t=7288, scans=0, variant basic, charging ports 0, water 0, steam 0, mode passive, waste ejection automatic",
+      "port": "Access Port at 11,221,4: empty, out minecraft:cobblestone x1, no energy buffer, t=7289",
+      "cell": "16, 221, 4 has the following block data: 4000000"
+    },
+    {
+      "label": "unblocked",
+      "tick": 7306,
+      "reactor": "Reactor at 13,221,2: formed 5x5x5, 27 fuel rods, 9 control rods, 1000000/1000000 FE, fuel 30934, waste 66, heat 316.7, fuel heat 555.3, insertion 100%, moderators 0, active true, t=7309, scans=0, variant basic, charging ports 0, water 0, steam 0, mode passive, waste ejection automatic",
+      "port": "Access Port at 11,221,4: empty, out bigreactors:cyanite_ingot x1, no energy buffer, t=7310",
+      "cell": "16, 221, 4 has the following block data: 4000000"
+    },
+    {
+      "label": "stacking",
+      "tick": 9514,
+      "reactor": "Reactor at 13,221,2: formed 5x5x5, 27 fuel rods, 9 control rods, 1000000/1000000 FE, fuel 30472, waste 528, heat 640.7, fuel heat 1400.5, insertion 0%, moderators 0, active true, t=9524, scans=0, variant basic, charging ports 0, water 0, steam 0, mode passive, waste ejection automatic",
+      "port": "Access Port at 11,221,4: empty, out bigreactors:cyanite_ingot x1, no energy buffer, t=9528",
+      "cell": "16, 221, 4 has the following block data: 4000000"
+    },
+    {
+      "label": "auto_test",
+      "tick": 12119,
+      "reactor": "Reactor at 13,221,2: formed 5x5x5, 27 fuel rods, 9 control rods, 1000000/1000000 FE, fuel 29920, waste 80, heat 632.7, fuel heat 1382.3, insertion 0%, moderators 0, active true, t=12135, scans=0, variant basic, charging ports 0, water 0, steam 0, mode passive, waste ejection automatic",
+      "port": "Access Port at 11,221,4: empty, out bigreactors:cyanite_ingot x2, no energy buffer, t=12139",
+      "cell": "16, 221, 4 has the following block data: 4000000"
+    },
+    {
+      "label": "stopped",
+      "tick": 12704,
+      "reactor": "Reactor at 13,221,2: formed 5x5x5, 27 fuel rods, 9 control rods, 1000000/1000000 FE, fuel 29814, waste 186, heat 377.1, fuel heat 666.5, insertion 100%, moderators 0, active true, t=12718, scans=0, variant basic, charging ports 0, water 0, steam 0, mode passive, waste ejection automatic",
+      "port": "Access Port at 11,221,4: empty, out bigreactors:cyanite_ingot x2, no energy buffer, t=12722",
+      "cell": "16, 221, 4 has the following block data: 4000000"
+    },
+    {
+      "label": "rejoined",
+      "tick": 39498,
+      "reactor": "Reactor at 13,221,2: formed 5x5x5, 27 fuel rods, 9 control rods, 1000000/1000000 FE, fuel 29814, waste 186, heat 20.0, fuel heat 20.0, insertion 100%, moderators 0, active true, t=39500, scans=1, variant basic, charging ports 0, water 0, steam 0, mode passive, waste ejection automatic",
+      "port": "Access Port at 11,221,4: empty, out bigreactors:cyanite_ingot x2, no energy buffer, t=39501",
+      "cell": "16, 221, 4 has the following block data: 4000000"
+    }
+  ],
+  "save": {
+    "reactor": {
+      "active": 1,
+      "insertion": 100,
+      "fuel": 29814,
+      "waste": 186,
+      "wasteeject": "Automatic"
+    },
+    "access_items": [
+      {
+        "Slot": 1,
+        "count": 2,
+        "id": "bigreactors:cyanite_ingot"
+      }
+    ],
+    "cell_fe": 4000000
+  }
+}

@@ -8,7 +8,7 @@ A **3×3×3 basic reactor** ran an RFTools Builder directly and then charged a P
 
 ## Build the reactor
 
-This setup uses **Extreme Reactors 0.2.38**, **RFTools Builder 0.2.39** and **Powah 0.2.78**. We tested solo on Windows with supplied blocks, fuel and a configured card. Gathering every part in Survival, active cooling, waste ejection and a dedicated-server reactor still need testing.
+This setup uses **Extreme Reactors 0.2.38**, **RFTools Builder 0.2.39** and **Powah 0.2.78**. We tested solo on Windows with supplied blocks, fuel and a configured card. Gathering every part in Survival, active cooling, fluid waste handling and a dedicated-server reactor still need testing.
 
 1. Make a 3×3 floor of basic reactor casing. Use casing for all four corners of the middle layer and all eight outer blocks of the roof.
 2. Put one fuel rod in the middle. Put the control rod in the roof directly above it.
@@ -69,6 +69,24 @@ For this exact test layout, wait for the cell reading to stabilize and close the
 python integrations/energy/check_reactor.py WORLD > before.json
 python integrations/energy/check_reactor.py WORLD --before before.json
 ```
+
+## Collect Cyanite from a solid access port
+
+Leave **the output slot clear** or keep a partial stack of Cyanite there. With automatic ejection, every 1,000 mB of waste produces one Cyanite ingot. Manual mode holds the waste. On this build the reactor keeps burning fuel even when both the reactor and external cell are full. Insert the rods fully to stop fuel use.
+
+We tested a second basic reactor in the combined solo pack. The 5 by 5 by 5 shell contained 27 fuel rods with nine control rods on top. We used 32 supplied Yellorium ingots, a solid access port, an active FE tap and a Powah Basic Energy Cell. We used tick sprint to advance the simulation.
+
+| Observation | Fuel (mB) | Waste (mB) | Output slot |
+| --- | ---: | ---: | --- |
+| Manual ejection | 30,951 | 1,049 | Empty |
+| Automatic, 100% insertion | 30,934 | 1,066 | One cobblestone |
+| Same settings with obstruction removed | 30,934 | 66 | One Cyanite ingot |
+| After a second burn and full insertion | 29,814 | 186 | Two Cyanite ingots |
+| After a full restart | 29,814 | 186 | Two Cyanite ingots |
+
+Clearing the test obstruction released one ingot without losing the remainder. The next ingot stacked in the port. The Powah cell kept **4,000,000 FE** through the restart. The final 29,814 mB of fuel, 186 mB of waste and two ingots account for the original 32,000 mB. This test used commands for settings and slot changes. It did not test extracting the stack with a hopper.
+
+[Controller and port readings](../tests/workshop-waste.json) · [Closed-save checker for this layout](../integrations/energy/check_waste.py)
 
 ## Blue Crystalite
 

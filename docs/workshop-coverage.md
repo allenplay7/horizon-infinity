@@ -10,7 +10,7 @@ The last column links to the scope of each check. **Workshop with fix** covers t
 
 ## What still needs a playthrough
 
-A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in solo play. Priority checks include reactor waste output, normal Inferium growth time and the dragon fight. [Two simultaneous guests](workshop-pair.md) tested shared storage, personal loot and reconnects.
+A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in solo play. We also tested [Cyanite output across a restart](workshop-reactor.md#collect-cyanite-from-a-solid-access-port) and [Inferium growth and seed crafting](workshop-field.md). The dragon fight still needs a playthrough. [Two simultaneous guests](workshop-pair.md) tested shared storage, personal loot and reconnects.
 
 ## Native projects
 
@@ -36,7 +36,7 @@ A [basic reactor powered the Builder and a Powah cell](workshop-reactor.md) in s
 | Mekanism for Horizon <br>`mekanism` | 0.4.0+hz.0342a42 | Cable powered ore processing | [Native trial](results.md) |
 | Mekanism: Tools <br>`mekanismtools` | 0.2.9 | Gold repair tag resolved | [Native trial](combined.md#multiplayer-gameplay-checks) |
 | Mining Gadgets <br>`mininggadgets` | 0.2.25 | Mining stone consumed 200 FE | [Native trial](combined.md#multiplayer-gameplay-checks) |
-| Mystical Agriculture <br>`mysticalagriculture` | 0.2.46 | Grew, harvested and replanted Inferium | [Workshop with fix](workshop-play.md) |
+| Mystical Agriculture <br>`mysticalagriculture` | 0.2.46 | [Grew, harvested, crafted seeds and replanted Inferium](workshop-field.md) | [Workshop with fix](workshop-play.md) |
 | Occultism <br>`occultism_horizon` | 0.14.0-alpha.1 | Spirit Fire converted a diamond | [Field trial](trial-results.md) |
 | Powah <br>`powah` | 0.2.78 | Cell powered adjacent controller and [retained reactor energy](workshop-reactor.md) | [Harvest trial](harvest-results.md) |
 | radiantgear <br>`radiantgear` | 0.4.2 | Needs an equipped light source check | [Workshop with fix](workshop-play.md) |
