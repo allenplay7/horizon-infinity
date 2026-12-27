@@ -1,0 +1,53 @@
+{
+  "edition": "Full Outlands",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "archives": {"client": 70, "server": 55, "world_zips": 10},
+  "versions": {
+    "ae2": "0.8.7-preview.12.1+infinity.6",
+    "jei": "0.5.0+infinity.5",
+    "waila": "0.1.2+infinity.1"
+  },
+  "environment": "Two Survival guests on a dedicated Windows loopback host",
+  "method": {
+    "portal_crossings": "walked in both directions",
+    "assistance": "Travel within dimensions and positioning naturally spawned blazes used teleports. Each guest received an iron pickaxe, a diamond sword, four bread and protective effects. Strength was applied for combat.",
+    "combat_tick_target": 48,
+    "supplied_samples": false,
+    "restart": "Stopped the host with one guest in each dimension, then reopened and rejoined both guests.",
+    "waila": "Screenshots checked the block panels. Captures checked the loaded spawner and portal targets before restart, after rejoining and after looking again."
+  },
+  "milestone": {"id": "infinity_expedition:nether_samples", "criterion": "collected_kit", "xp_reward": 15},
+  "checkpoints": ["start", "equipped", "split1", "both", "mined", "spawner", "firstrod", "secondrod", "pre", "post", "relook", "reunited"],
+  "sessions": {
+    "host_starts": 4,
+    "index_size": 5588,
+    "host_read_ms": [[75, 35, 39, 39], [48, 34, 40, 43]],
+    "host_lag_ms": [2035],
+    "stopped_groups": 0
+  },
+  "sample_order": ["minecraft:quartz", "minecraft:blaze_rod"],
+  "guests": [
+    {
+      "dimensions": ["overworld", "overworld", "the_nether", "the_nether", "the_nether", "the_nether", "the_nether", "the_nether", "the_nether", "the_nether", "the_nether", "overworld"],
+      "samples": [[0, 0], [0, 0], [0, 0], [0, 0], [1, 0], [1, 0], [1, 0], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2]],
+      "total_xp": [0, 0, 0, 0, 2, 2, 12, 37, 37, 37, 37, 37],
+      "split_restart": {
+        "block_position": [-98, 61, 184],
+        "target": {"block": "minecraft:spawner", "position": [-98, 61, 183]},
+        "occupied_slots": 16,
+        "items": 657
+      }
+    },
+    {
+      "dimensions": ["overworld", "overworld", "overworld", "the_nether", "the_nether", "the_nether", "the_nether", "overworld", "overworld", "overworld", "overworld", "overworld"],
+      "samples": [[0, 0], [0, 0], [0, 0], [0, 0], [1, 0], [1, 0], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1]],
+      "total_xp": [0, 0, 0, 0, 4, 4, 29, 39, 39, 39, 39, 39],
+      "split_restart": {
+        "block_position": [164, 28, 169],
+        "target": {"block": "minecraft:nether_portal", "position": [162, 28, 169]},
+        "occupied_slots": 8,
+        "items": 11
+      }
+    }
+  ]
+}

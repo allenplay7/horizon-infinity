@@ -1,0 +1,73 @@
+{
+  "ae2": "0.8.7-preview.12.1+infinity.6",
+  "gamemode": "survival",
+  "setup": {
+    "tool": "minecraft:iron_pickaxe",
+    "crafting_units": 2,
+    "granted_logs": 64,
+    "requested_planks": 256,
+    "initial_player_planks": 2,
+    "withdrawn_storage_planks": 64,
+    "planks_placed_as_step": 1
+  },
+  "cpu": {
+    "holder": "ae2:4k_crafting_storage",
+    "top_offset": [0, 1, 0],
+    "elbow_offset": [-1, 1, 0]
+  },
+  "observed": {
+    "after_top_removed": "paused",
+    "with_elbow_after_restart": "incomplete",
+    "after_elbow_removed": "paused",
+    "restarted_with_cpu_item": true,
+    "first_replacement_blocked": true
+  },
+  "paused": {
+    "logs": 61,
+    "planks": 12,
+    "queued_crafts": 61,
+    "in_flight": 1
+  },
+  "held_cpu": {
+    "original_job_sequence_preserved": true,
+    "logs": 61,
+    "planks": 12,
+    "remaining": 0
+  },
+  "storage": {
+    "base": {"logs": 0, "planks": 64},
+    "before_request": {"logs": 64, "planks": 0},
+    "paused": {"logs": 0, "planks": 0},
+    "invalid": {"logs": 0, "planks": 0},
+    "held": {"logs": 0, "planks": 0},
+    "returned": {"logs": 61, "planks": 12}
+  },
+  "player_planks": 65,
+  "travel": {
+    "withdrawn_refund_planks": 12,
+    "requested_planks": 244,
+    "paused": {"logs": 58, "planks": 12},
+    "same_paused_job_after_travel": true,
+    "client_loaded": [true, false, false, true, true],
+    "server_loaded": [true, false, false, true, true],
+    "forced_chunks": 0,
+    "target_ticks_per_second": [20, 60, 20],
+    "stored_after_resume": {"logs": 0, "planks": 244},
+    "player_planks_before_withdrawal": 77
+  },
+  "running_break": {
+    "granted_logs": 32,
+    "requested_planks": 128,
+    "before_mining": {"logs": 29, "planks": 12},
+    "held_cpu": {"logs": 28, "planks": 16},
+    "stored_after_replacement": {"logs": 28, "planks": 16},
+    "player_planks": 321
+  },
+  "diagnostics": {
+    "jei_ready_runs": 6,
+    "ae2_busy_calls": 13,
+    "chunk_map_busy_calls": 2,
+    "dropped_leave_events": 4,
+    "ae2_or_jei_group_stops": 0
+  }
+}

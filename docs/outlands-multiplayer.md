@@ -16,6 +16,39 @@ The checker works offline and makes no changes. It checks each installation firs
 
 The default world folder is `InfinityOutlandsPlus`. Set `--world` for a different name or `--client-world` for a different folder on the clients. If the clients use different names, repeat `--client-world` once per guest in the same order as `--client`. Omit `--defaults` for reviewed older setups. Use the [separate viewer check](outlands-viewer.md) for native JEI. A match does not verify settings, runtime behavior or network quality.
 
+## Taking a portal with a friend
+
+In [full Outlands on Windows](../tests/outlands-travel.json), two Survival guests walked through the camp portal, mined quartz and collected blaze rods from a fortress spawner. Each earned **Nether Samples** independently. One player returned through the portal. Both closed their menus and disconnected before we stopped the server.
+
+| After restart | Fortress player | Camp player |
+| --- | --- | --- |
+| Stored samples | 1 quartz and 2 rods | 1 quartz and 1 rod |
+| Occupied inventory slots | 16 | 8 |
+| Total XP | 37 | 39 |
+| Block tooltip | Spawner, showing Blaze | Nether Portal |
+
+Both inventories matched slot by slot, including tool damage. Both players kept their exact positions, dimensions, health and XP. The fortress player then walked through the same portal to reunite with the other player. The host fell about two seconds behind as the guests rejoined.
+
+This was an assisted loopback test with the [AE2 controls trial](outlands-terminal.md#try-job-specific-controls). We supplied gear and protective effects, teleported within each dimension and moved nearby spawned blazes into reach. Combat ran at a target of 48 ticks per second. The players gathered both ingredients in-game.
+
+### Collecting dragon’s breath together
+
+**Use a glass bottle while the dragon is perched and breathing onto the ground.** Collect some before finishing the fight. A similar-looking cloud after a fireball impact left our bottle unchanged. On this build [direct breath](https://github.com/horizon-rust/horizon/blob/0342a42/crates/horizon-client/src/game/mobs/dragon.rs#L3303-L3316) lasts up to 200 ticks. The [600-tick impact cloud](https://github.com/horizon-rust/horizon/blob/0342a42/crates/horizon-client/src/game/mobs/dragon.rs#L3923-L3938) lacks the flag required by the [bottle check](https://github.com/horizon-rust/horizon/blob/0342a42/crates/horizon-client/src/game/items/potions.rs#L943-L961). Each successful fill shrank the cloud radius from 5 to 4.5.
+
+On seed 1 the two players shared a stronghold at `-1115, 13, 912`. One filled the 12 frames with supplied Eyes. Both saw nine portal blocks, walked in and arrived on the obsidian platform at `100, 49, 0`. Each collected one bottle of breath. One guest needed one shulker kill and the other needed two. Both collected a shell and earned **End Expedition**. After a host restart at the city, both players kept their precise positions, all inventory slots and 67 and 74 XP respectively.
+
+We used teleports to the portal room, the clouds and the city, supplied bottles, protective effects, Strength and Looting III. We temporarily increased the tick target to 40–50. The two successful fills and the city trial ran at 20. The dragon was alive at the city restart. [End trip results](../tests/outlands-end-trip.json)
+
+### Returning after the dragon fight
+
+Both guests came back from the city and defeated the same dragon. We supplied bows and arrows, used Strength and resistance, and teleported between pillars and to the center. One player shot the eight exposed crystals. The other opened both cages with an iron pickaxe. We verified the two remaining crystals disappeared on the server after close-range attacks. The control tool reported misses for those swings. We waited for landings at up to 54 ticks per second and fought with swords at 20.
+
+- Both players saw the credits on their first exit. They gained 7,200 and 4,800 XP, including one 960 XP orb collected separately. Only the player who finished the dragon earned the dragon kill advancement.
+- After restarting, both players kept their inventory slots, tool damage and total XP. The same stronghold portal sent them to the End again. The dragon stayed gone. This time both returned directly to the Overworld.
+- Both closed saves contained 20 active exit blocks, one egg above the center and a gateway at `-1, 75, 96`. The city trip used teleports, so travel through this gateway remains untested.
+
+Across the four host sessions both guests completed all eight recipe loads, each with 5,588 entries. The slowest host read took 75 ms. No mod group stopped. This test used two local clients on the same Windows computer. Authenticated play across separate computers still needs a test.
+
 ## Shared crafting
 
 [Two guests paused and resumed an AE2 order across restart](outlands-terminal.md#shared-crafting-and-blocked-returns). Use the same AE2 build on both clients and the host. If the CPU still shows items after cancellation, restore a writable cell and wait for the returns. For job-specific buttons and recipe changes during play, see the [optional full Outlands trial](outlands-terminal.md#try-job-specific-controls).

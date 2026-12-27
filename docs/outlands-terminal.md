@@ -52,6 +52,20 @@ To leave the trial, stop everyone and run the first command with `--undo-control
 
 [Solo check](../tests/test_outlands_solo_controls.py) · [Multiplayer measurements](../tests/outlands-controls.json) · [Source and build notes](../integrations/terminal/README.md#full-outlands-controls-trial)
 
+### Moving a CPU during a job
+
+**Wait for Ready before dismantling a CPU.** If you already mined the block that held an order, keep that exact item. In our solo Survival test the dropped 4k Crafting Storage carried the inputs and finished items. Replacing it on a powered network with free storage returned the items once. Check the terminal before ordering again. We used an iron pickaxe and normal block drops. Explosions, missing drops, other tools and third-party processing machines remain untested.
+
+| Action in the .6 trial | Result |
+| --- | --- |
+| Pause a 256-plank order through a Crafting Unit above the 4k storage, then remove the upper block | The single 4k stayed paused with 61 logs and 12 planks. |
+| Replace the upper unit and add one beside it to make an L | The CPU went offline. Its saved job stayed intact. After reopening, removing the extra unit restored the paused display. |
+| Mine the lower 4k, save while carrying it and replace it after reload | The job was cancelled. The drive recovered 61 logs and 12 planks. The player kept 65 separate planks and used one as a step. |
+| Withdraw those 12 and order 244 from the returned logs. Leave the area while paused | Both client and server reported the chunk unloaded. Returning showed the same job with 58 logs and 12 planks. Resume produced 244 stored planks. |
+| Mine the 4k while a new 128-plank order runs | One log finished during mining. The dropped block carried 28 logs and 16 planks. Placing it returned those exact amounts. |
+
+We supplied two Crafting Units, 96 logs and a pickaxe. We used teleports and protective effects and briefly targeted 60 ticks per second during the resumed order. We restored 20 before the running break. Six world openings indexed all 5,588 recipes. The session logged 13 AE2 busy notices, two Chunk Map busy notices and four dropped leave notifications. No group stopped. [Saved counts](../tests/outlands-break.json)
+
 ## Request a stack of planks
 
 1. Connect an ME Drive with an item cell, an ME Crafting Terminal, a Pattern Encoding Terminal, a Pattern Provider and a 4k Crafting Storage block to the powered network. Put the Molecular Assembler beside the provider.

@@ -1,0 +1,75 @@
+{
+  "edition": "Full Outlands",
+  "horizon": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "versions": {"ae2": "0.8.7-preview.12.1+infinity.6", "jei": "0.5.0+infinity.5", "waila": "0.1.2+infinity.1"},
+  "method": {
+    "environment": "Two Survival guests on a dedicated Windows loopback host",
+    "assistance": "Teleports to the stronghold, collection sites and city, protective effects, Strength and Looting III diamond swords. One guest received 12 Eyes of Ender. Each received four glass bottles.",
+    "entry": "Both guests walked into the same naturally generated End portal.",
+    "temporary_tick_targets": [40, 50],
+    "successful_fills_and_city_tick_target": 20,
+    "restart": "Both guests rejoined at the End city while the shared dragon fight was still in progress."
+  },
+  "portal": {
+    "center": [-1115, 13, 912],
+    "arrival_block": [100, 49, 0],
+    "frames": 12,
+    "filled_frames": [0, 12, 12],
+    "eyes_held": [12, 0, 0],
+    "portal_blocks": [0, 9, 9]
+  },
+  "breath": {
+    "direct_cloud": {"duration_ticks": 200, "fills": 2, "radius_before_after": [5.0, 4.5]},
+    "fireball_cloud": {"duration_ticks": 600, "attempts": 1, "fills": 0, "approximate_tps": 40}
+  },
+  "dragon_victory": {
+    "assistance": "Supplied bows, arrows and Strength. Teleports positioned guests for attacks.",
+    "attack_tick_target": 20,
+    "maximum_tick_target_while_awaiting_landing": 54,
+    "first_measured_health": 190.0,
+    "damage_per_measured_decrease": 10.25,
+    "swing_count_order": ["health_decreased", "health_unchanged", "dragon_absent"],
+    "xp_gathered": 12000,
+    "last_orb_xp_observed": 960,
+    "saved_podium": {"position": [0, 60, 0], "active_exit_blocks": 20, "egg": [0, 64, 0], "gateway": [-1, 75, 96]},
+    "exit_stages": ["victory", "secondexit", "again", "exitready", "secondhome"],
+    "exit_state_order": ["dimension", "screen", "total_xp"]
+  },
+  "milestone": {"id": "infinity_expedition:end_expedition", "criterion": "collected_kit", "xp_reward": 25},
+  "checkpoints": ["portal-open", "first-end", "both-end", "bottles", "breath", "city", "oneshell", "shells", "citystop", "cityback"],
+  "inventory_order": ["minecraft:glass_bottle", "minecraft:dragon_breath", "minecraft:shulker_shell"],
+  "guests": [
+    {
+      "entry_dimensions": ["overworld", "the_end", "the_end"],
+      "items": [[0, 0, 0], [0, 0, 0], [0, 0, 0], [4, 0, 0], [3, 1, 0], [3, 1, 0], [3, 1, 1], [3, 1, 1], [3, 1, 1], [3, 1, 1]],
+      "total_xp": [37, 37, 37, 37, 37, 37, 67, 67, 67, 67],
+      "shulker_kills": 1,
+      "shells_held_at_kills": [1],
+      "city_restart": {"block_position": [-2010, 159, 1278], "occupied_slots": 19},
+      "dragon": {
+        "swing_counts": [2, 4, 0],
+        "health_after_batches": [169.5],
+        "xp_gathered": 7200,
+        "seen_credits": true,
+        "kill_advancement": false,
+        "exit_states": [["the_end", "win", 67], ["overworld", "playing", 7267], ["the_end", "playing", 7267], ["the_end", "playing", 7267], ["overworld", "playing", 7267]]
+      }
+    },
+    {
+      "entry_dimensions": ["overworld", "overworld", "the_end"],
+      "items": [[0, 0, 0], [0, 0, 0], [0, 0, 0], [4, 0, 0], [3, 1, 0], [3, 1, 0], [3, 1, 0], [3, 1, 1], [3, 1, 1], [3, 1, 1]],
+      "total_xp": [39, 39, 39, 39, 39, 39, 44, 74, 74, 74],
+      "shulker_kills": 2,
+      "shells_held_at_kills": [0, 0],
+      "city_restart": {"block_position": [-2013, 187, 1279], "occupied_slots": 11},
+      "dragon": {
+        "swing_counts": [16, 0, 1],
+        "health_after_batches": [159.25, 108.0, 56.75, 5.5, null],
+        "xp_gathered": 4800,
+        "seen_credits": true,
+        "kill_advancement": true,
+        "exit_states": [["the_end", "playing", 2954], ["the_end", "win", 4874], ["the_end", "playing", 4874], ["the_end", "playing", 4874], ["overworld", "playing", 4874]]
+      }
+    }
+  ]
+}

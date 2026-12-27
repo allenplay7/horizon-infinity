@@ -1,5 +1,9 @@
 # Unreleased
 
+- [Two guests earned Nether Samples and End Expedition](docs/outlands-multiplayer.md#taking-a-portal-with-a-friend). The host saved them in different dimensions, then together in an End city. Use the perched dragon’s breath to fill glass bottles.
+
+- [Moving an AE2 crafting CPU](docs/outlands-terminal.md#moving-a-cpu-during-a-job) in the controls trial returned the contents of paused and active orders. Another order finished after the chunk unloaded and reloaded.
+
 - The optional [full Outlands AE2 trial](docs/outlands-terminal.md#try-job-specific-controls) ties controls to the displayed job. Solo recovery finished with 64 planks. Two guests tested cancellation, replacement orders and 12 recipe transfers through nine reconnects.
 
 - [Filtered ME cells](docs/outlands-terminal.md#when-a-filter-blocks-the-return) held up both cancelled inputs and finished outputs. The two-guest test recovered all items after two restarts.

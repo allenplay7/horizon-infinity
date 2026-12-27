@@ -44,7 +44,7 @@ Keep each milestone’s required items together until its advancement appears. S
 | Nether samples | Light a Nether portal. Gather quartz and glowstone dust, and find a fortress for blaze rods and Wither skeleton skulls. Keep soul sand for the Wither. |
 | Workshop power, Storage kit | Craft the AE2 Charger, Crank and Inscriber. Charge a vanilla compass to locate a meteorite. Mine its Mysterious Cube without Silk Touch for all four presses and harvest mature Certus clusters. Charge Certus in the Charger, then drop it into water with redstone and Nether quartz for Fluix. Use an Inscriber and the Engineering, Logic and Silicon Presses to make processors for the ME Drive, 1k item cell and terminal. Fuel the Vibration Chamber with coal or charcoal to test Workshop power with an Energy Cell. |
 | Pattern workshop, Bulk grid | Use Certus in the Calculation Press and smelt Certus dust for silicon. Make the Pattern Provider, Molecular Assembler and 1k Crafting Storage before expanding to 4k Crafting Storage and a 16k item cell. To test a crafting request, also craft a Pattern Encoding Terminal, a blank pattern and Fluix cable. |
-| End expedition, Dark archive | Use Eyes of Ender to reach the End. Bottle the dragon’s breath during the fight and visit an End city for a shulker shell. Loot Ancient City chests for at least four echo shards. |
+| End expedition, Dark archive | Use Eyes of Ender to reach the End. Bottle the [perched dragon’s direct breath](outlands-multiplayer.md#collecting-dragons-breath-together) during the fight and visit an End city for a shulker shell. Loot Ancient City chests for at least four echo shards. |
 | Engineering stock, Resonance relay, The Infinity Core | Summon and defeat a Wither with four soul sand and three Wither skeleton skulls. Use the Engineering Press on diamonds and finish two processors in the Inscriber. Craft two Infinity Nexus Advanced Components for two Relays. Follow the [final crafting grids](outlands-core.md), using both Relays, both processors, four echo shards and the Nether Star. |
 
 ### Assisted playthrough
@@ -68,7 +68,7 @@ In a [separate Survival copy](../tests/outlands-exploration.json) we put the fir
 | --- | --- |
 | Ancient City near `-1840, -35, 1232` | Three of eight chests yielded **five echo shards**. We took only the shards. All remaining stacks matched the saved slots, and the three chests were unchanged when reopened. |
 | Stronghold at `-1115, 13, 912` | All 12 frames were empty. Filling them with supplied Eyes opened nine portal blocks. We teleported onto the portal and arrived on the End platform at `100, 49, 0`. |
-| End island and city near `-2016, 158, 1280` | Using a glass bottle in the dragon’s cloud yielded one dragon’s breath. Shulkers dropped three shells. We teleported to the city and left the dragon alive. |
+| End island and city near `-2016, 158, 1280` | Using a glass bottle in the dragon’s direct breath yielded one dragon’s breath. Shulkers dropped three shells. We teleported to the city and left the dragon alive. |
 | Nether fortress near `-96, 61, 144` | A blaze dropped three rods. The spawner at `-98, 61, 183` reset its delay and a new blaze appeared. |
 | Wither on a test platform | A batch of 38 summoned Wither skeletons yielded three skulls. We mined four soul sand, built the Wither and collected one Nether Star after nine damaging sword hits. |
 
