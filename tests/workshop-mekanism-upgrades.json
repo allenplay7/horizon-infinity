@@ -22,6 +22,29 @@
     "saved_dust_per_chamber": 4,
     "rollback": "Loaded with stock after emptying all buffers. Original capacity limits returned and the outputs and credits survived."
   },
+  "archive_trial": {
+    "date": "2026-12-28",
+    "source_sha256": "ea5cf2424e596ca82d43150bc48d3def519c1440e2ebe0be68b369ef7dcc633d",
+    "engine": "native-0342a42-e460b05fd5c9",
+    "profile": "Same Workshop host with the standalone archive, no guests. Powered by command and restarted at tick 7.",
+    "maxUpgradeMultiplier": 16,
+    "chamber_ticks": [200, 141, 141, 12],
+    "factory": {
+      "position": [405, 225, 300], "speed": 1, "energy": 1,
+      "recipe": "mekanism:processing/iron/dust/from_ore",
+      "lanes": 3, "ticks": 141, "joules_per_tick_per_lane": 71,
+      "spent_fe": 12014, "credit_fifths_of_fe": 4, "dust": 6
+    },
+    "crystallizer": {
+      "position": [409, 225, 300], "speed": 1, "energy": 0,
+      "recipe": "mekanism:crystallizing/salt",
+      "brine_supplied_by_command": 15, "salt": 1, "ticks": 141,
+      "joules_per_tick": 800, "spent_fe": 45120, "credit_fifths_of_fe": 0,
+      "redstone_capacity_fe": 64000,
+      "direct_write_observation": "An idle crystallizer retained a direct write of 150000 FE. Ordinary redstone charging stopped at 64000 FE."
+    },
+    "saved_dust_total": 30
+  },
   "atm10_calculated": {
     "version": "8.8",
     "source": "https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859",

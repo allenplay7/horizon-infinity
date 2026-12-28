@@ -76,6 +76,12 @@ The table converts joules at 2.5 J per FE. The machine draws whole FE and keeps 
 
 We supplied ore, upgrades and power by command. Both runs included an empty buffer and a dedicated server restart mid-cycle. The [recorded cases](../tests/workshop-mekanism-upgrades.json) and [timing checks](../tests/test_workshop_mekanism_upgrades.py) compare the installed port with a development build using [ATM10 8.8](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859)’s `maxUpgradeMultiplier` and the [Mekanism formulas](https://github.com/mekanism/Mekanism/blob/v1.21.1-10.7.19.85/src/main/java/mekanism/common/util/MekanismUtils.java#L326-L405). The installed Workshop build still uses 10. Finish jobs and drain upgraded buffers before switching to a smaller multiplier.
 
+### Packaged build and restart
+
+A [third test](../tests/test_workshop_mekanism_package.py) used the packaged port on the same dedicated server. We cut power after seven ticks and restarted all six machines. The four chambers repeated the trial times above. After 141 powered ticks, all three lanes of a Basic Enriching Factory finished together, turning three iron ore into six dust for 12,014 whole FE with 0.8 FE left in credit. A Chemical Crystallizer turned 15 units of supplied brine into one salt in 141 ticks for 45,120 FE. We supplied brine directly, so pipe delivery remains untested.
+
+Redstone charging stopped at 64,000 FE with one dust unused. Writing 150,000 FE directly into the idle crystallizer bypassed that limit. We emptied the buffers, restored stock Workshop and checked the save again. All six machines kept their products, upgrades and credits. The packaged run had no guests.
+
 ## Additional verified defaults
 
 - **Native JEI** starts with the search box off-center, adds bookmarks at the end, and draws no ingredient or bookmark background. Its mod-name and tag search require a prefix, tooltip search is enabled, and item ID and creative-tab searches are disabled. These nine ATM settings already match the port's defaults. Those matches cover the individual toggles and search modes. ATM's sort chain and blacklist lack a verified mapping.
