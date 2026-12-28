@@ -99,7 +99,7 @@ To build the Preview 12.1 trial, apply [the second patch](ae2-controls-owner.pat
 
 [Two-guest checks](../../tests/test_workshop_cpu_pickup.py) covered full inventories, pickup off, a visitor trying to collect while the miner was disconnected, a server restart and pickup on again. The miner recovered the same 16 logs each time. After an 800-tick sprint the drive held eight new chests. We returned the original 77 and verified all 85 after restoring the stock Workshop profile.
 
-The pickup target does not prevent despawning, explosions or another player mining a shared CPU. Hoppers, hopper minecarts, other drop handlers and unmatched spawns still need testing. Neither trial is installed by default.
+The pickup target does not prevent despawning, explosions or another player mining a shared CPU. We tested automation separately on the same server with no guests. We summoned copies of the earlier job stack and plain 1k storage with a synthetic pickup target and a 300-tick pickup delay. After 16 ticks both a stationary hopper and a hopper minecart had collected each type in separate rounds. The job components survived intact. Other drop handlers and unmatched spawns still need testing. Neither trial is installed by default.
 
 ## Foundry JEI
 

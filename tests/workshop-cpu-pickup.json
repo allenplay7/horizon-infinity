@@ -36,5 +36,12 @@
   "finish": {
     "chest": 85
   },
-  "limits": "Pickup target applies only to a matching loose drop. It does not restrict machine access, prevent despawning or guarantee protection from automation."
+  "automation": {
+    "setup": "No guests. Summoned copies of the earlier loose item and plain storage with a synthetic pickup target, directly above each collector.",
+    "pickup_delay_ticks": 300,
+    "ticks_advanced": 16,
+    "hopper": "Collected both types separately in slot 0. All job data preserved.",
+    "hopper_minecart": "Collected both types separately in slot 0. All job data preserved."
+  },
+  "limits": "The pickup target only restricts players. It does not restrict machine access, prevent despawning or stop either collector."
 }

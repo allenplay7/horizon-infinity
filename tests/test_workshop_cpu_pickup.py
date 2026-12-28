@@ -192,3 +192,42 @@ class PickupTests(unittest.TestCase):
             self.assertEqual(block_data(data["cpu"])["id"], BASE)
         self.assertEqual(cell_stock(disk["405,220,299"]), REPORT["finish"])
         self.assertNotIn(JOB, disk["406,220,299"])
+
+    def test_hoppers_collect_targeted_items_with_delay(self):
+        def entity_value(line):
+            self.assertIn(" has the following entity data: ", line)
+            # Wrap scalar NBT so the parser sees the delimiter following a numeric suffix.
+            payload = line.split(" has the following entity data: ", 1)[1]
+            return block_data("value has the following block data: {v:" + payload + "}")["v"]
+
+        original, _ = loose(capture("owner-loose"))
+        for prefix in ("scoop-", "scoop-idle-"):
+            before, after = [capture(prefix + s) for s in ("before", "after")]
+            self.assertEqual(block_data(before["hopper"])["Items"], [])
+            self.assertEqual(entity_value(before["cart"]), [])
+            collected = (block_data(after["hopper"])["Items"], entity_value(after["cart"]))
+            self.assertEqual(len(before["items"]), 2)
+            for x, fields, items in zip((406, 411), before["items"], collected):
+                owner, item, delay, pos = map(entity_value, fields)
+                self.assertEqual(owner, [747, 220, 299, 9])  # Synthetic pickup target
+                self.assertEqual(pos, [x + 0.5, 226.125, 296.5])
+                self.assertEqual(delay, 300)
+                expected = {"id": BASE, "count": 1}
+                if prefix == "scoop-":
+                    expected["components"] = component(original["item"])
+                self.assertEqual(item, expected)
+                self.assertEqual(items, [dict(expected, Slot=0)])
+            self.assertEqual(after["items"], [["No entity was found"] * 4] * 2)
+
+    def test_temporary_hopper_rig_removed_before_shutdown(self):
+        clean, disk = capture("scoop-clean"), capture("scoop-disk")
+        self.assertEqual(clean["items"] + [clean["cart"]], ["No entity was found"] * 3)
+        self.assertEqual(clean["air"], ["Test passed"] * 8)
+        self.assertIn("not marked", clean["forced"])
+        self.assertIn("running normally", clean["tick"])
+        self.assertEqual(disk["air"], ["minecraft:air"] * 8)
+        self.assertEqual(cell_stock(disk["405,220,299"]), REPORT["finish"])
+        self.assertNotIn(JOB, disk["406,220,299"])
+        log = (CAPTURES / "scoop.log").read_bytes()
+        self.assertNotIn(b"joined the game", log)
+        self.assertEqual(log.count(b"Saving worlds"), 1)

@@ -167,6 +167,8 @@ A [follow-up trial](../tests/workshop-cpu-pickup.json) reserved the loose item f
 
 **On current installs and `--job-controls`, keep a free slot and ask teammates to stand clear.** Neither build includes the trial. A loose item can still despawn. The trial does not restrict who can mine a CPU or control a shared order.
 
+**Check below the CPU before mining.** A hopper and a hopper minecart each collected a test copy of the job even with a player pickup target and a 300-tick delay. Lock the hopper and move the cart away first. If a CPU goes missing, check both inventories and any connected storage. We found the job and all 16 logs inside the collected CPU item.
+
 ### When cancelled items stay in the CPU
 
 **Restore a writable cell and check the CPU.** On `+infinity.4`, if you know a teammate already cancelled this order and the CPU says *Crafting job paused*, press **Resume** once. Verify the materials in the terminal before ordering again. Resume on an unfinished order continues crafting.
