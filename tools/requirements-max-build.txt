@@ -1,0 +1,4 @@
+# CPython 3.12 x64 release builder, manylinux and Windows. The game does not use this.
+zlib-ng==1.0.0 \
+    --hash=sha256:5332f9452b2fc27e47a1ca78fc150689ed9c51c7f449a5467bf41c4b206c439f \
+    --hash=sha256:c6e16cb8cb140bc3e76f95294f91939929a0a3fcc0fbb6ba4191fc24dc15dea9

@@ -109,8 +109,22 @@ def check_session(home, log, receipt, expected, target="registered"):
     sides = declared_sides(home, expected)
     if read(cache / "horizon-enabled-mods.json") != sides:
         raise ValueError("The game did not load the declared mod sides")
+    if target in TAB["PLACEMENT_TARGETS"]:
+        viewer["placements_verified"] = check_placement_session(home, cache, log)
     return dict(viewer, server_set=sum(v != "client" for v in sides.values()),
                 client_only=sum(v == "client" for v in sides.values()))
+
+
+def check_placement_session(home, cache, log):
+    docs = TAB["placement_records"](TAB["placement_archives"](home))
+    placed = read(cache / "worldgen/placed_features.json")
+    for key, doc in docs.items():
+        active = placed.get(key)
+        if isinstance(active, str):
+            active = json.loads(active)
+        if active != doc or f"placed feature {key} cannot be placed:" in log:
+            raise ValueError(f"Targeted placement is missing or rejected: {key}")
+    return len(docs)
 
 
 def server_cache(log):
@@ -124,7 +138,7 @@ def server_cache(log):
     return keys[0]
 
 
-def check_server(home, expected, server, log):
+def check_server(home, expected, server, log, *, target="registered"):
     """Check cached server IDs and actual archives, without trusting paths in the log."""
     key = server_cache(log)
     ids = {k: v for k, v in declared_sides(home, expected).items() if v != "client"}
@@ -140,7 +154,11 @@ def check_server(home, expected, server, log):
               for p in folder.iterdir() if p.suffix.lower() == ".hmod"}
     if actual != archives:
         raise ValueError("Server packages differ from the reviewed client")
-    return dict(mods=len(ids), archives=len(archives), wasm=15, saved=True)
+    result = dict(mods=len(ids), archives=len(archives), wasm=15, saved=True)
+    if target in TAB["PLACEMENT_TARGETS"]:
+        result["placements_verified"] = check_placement_session(
+            server, server / ".horizon-cache/mod-content" / key, log)
+    return result
 
 
 def verify(home, versions, instances, log=None, server=None, *, target="registered"):
@@ -159,16 +177,21 @@ def verify(home, versions, instances, log=None, server=None, *, target="register
     for name in (".installed", "horizon-client.exe", "horizon-server.exe"):
         NATIVE["regular"](folder / name)
     check_profile(home, expected, read(home.parent / "pack.json"), row)
+    if target in TAB["PLACEMENT_TARGETS"] and log is None:
+        TAB["placement_records"](TAB["placement_archives"](home))
     check_build(folder, receipt, pins, home)
     if NATIVE["WORKSHOP"]["native_options"](hashes) != (True, True):
         raise ValueError("Expected seed drops and safe quarry output")
     result = dict(version=row["version"], engine=tag, base=row["base"], enabled=len(expected),
                   compiled=len(pins), libraries=len(receipt["libraries"]), excluded=[])
+    if target == "art":
+        result["embedded_assets_verified"] = TAB["verify_art"](TAB["art_archives"](home))
     if log is not None:
         result["runtime"] = check_session(home, log.read_text(encoding="utf-8-sig"), receipt, expected, target)
     if server is not None:
         folder, output = server
-        result["dedicated"] = check_server(home, expected, folder, output.read_text(encoding="utf-8-sig"))
+        result["dedicated"] = check_server(home, expected, folder, output.read_text(encoding="utf-8-sig"),
+                                           target=target)
     return result
 
 

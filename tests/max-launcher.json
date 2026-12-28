@@ -1,0 +1,146 @@
+{
+  "launcher": "0.2.149",
+  "interface": "stock Windows launcher CLI",
+  "public_listing": {
+    "id": "horizon_infinity_max",
+    "version": "0.1.0-rc.1",
+    "sha256": "cc908c2aaf38029c7620e5b527a024a7020612d7bcf3b85c9fd052caeaa4a127",
+    "count": 56
+  },
+  "fresh": [
+    {
+      "target": "loot",
+      "version": "0.1.0-experimental.119.7",
+      "sha256": "ef357df63097297f4890ed25f3c8237c848cf5a1769fd3f2c837b5475e8b99cc",
+      "selection_checks": 2,
+      "verified": 119,
+      "enabled": 86,
+      "held_native": 33,
+      "initially_selected": false,
+      "verified_overrides_at_install": 11
+    },
+    {
+      "target": "placement",
+      "version": "0.1.0-experimental.119.7.1",
+      "sha256": "43bcb8b377e00d22a614a8eff973bef19bb2787969307a9937081ac220d86986",
+      "selection_checks": 2,
+      "verified": 119,
+      "enabled": 86,
+      "held_native": 33,
+      "initially_selected": false,
+      "verified_overrides_at_install": 11
+    },
+    {
+      "target": "station",
+      "version": "0.1.0-experimental.119.8",
+      "sha256": "496d0a8dc82b444858554f19082d2b0492b294de4c92bfbd7af612caaeee4cdd",
+      "selection_checks": 2,
+      "verified": 119,
+      "enabled": 86,
+      "held_native": 33,
+      "initially_selected": false,
+      "verified_overrides_at_install": 11
+    },
+    {
+      "target": "art",
+      "version": "0.1.0-experimental.119.8.1",
+      "sha256": "6004120f60847d1aa25b94828cc38ef1a71ae369f5d1c77c97d9a8bb0c283910",
+      "selection_checks": 2,
+      "verified": 119,
+      "enabled": 86,
+      "embedded_assets_verified": 15,
+      "held_native": 33,
+      "initially_selected": false,
+      "verified_overrides_at_install": 10
+    }
+  ],
+  "upgrade": {
+    "target": "0.1.0-experimental.119.7",
+    "route": "Repeated registry Install with the private test catalog after the public install",
+    "verified": 119,
+    "same_instance": true,
+    "save_marker_preserved": true,
+    "overrides": {
+      "horizon-mods/.horizon-mod-data/inventory_hud_next/armor_mode": "matched",
+      "horizon-mods/.horizon-mod-data/inventory_hud_next/inv_mini": "matched",
+      "horizon-mods/.horizon-mod-data/inventory_hud_next/inv_offset_y": "matched",
+      "horizon-mods/.horizon-mod-data/inventory_hud_next/potions_enabled": "matched",
+      "horizon-mods/.horizon-mod-data/totemcounter/x": "matched",
+      "horizon-mods/.horizon-mod-data/totemcounter/y": "matched",
+      "options.txt": "absent",
+      "resourcepacks/elevator-chunkmap.zip": "absent",
+      "resourcepacks/infinity-items-0.1.0-rc.3.zip": "absent",
+      "resourcepacks/infinity-layers.zip": "absent",
+      "resourcepacks/infinity-xnet.zip": "absent"
+    }
+  },
+  "embedded_items": {
+    "pack": "0.1.0-experimental.119.8.1",
+    "same_home": true,
+    "sha256": "6004120f60847d1aa25b94828cc38ef1a71ae369f5d1c77c97d9a8bb0c283910",
+    "updated_ids": [
+      "infinity_core",
+      "infinity_expedition_core",
+      "infinity_materials",
+      "infinity_workshop",
+      "infinity_workshop_capstone",
+      "jei_hzn",
+      "regions_unexplored",
+      "repurposed_structures"
+    ],
+    "marker_ok": true,
+    "options": false,
+    "resource_zips": 0,
+    "native_build_started": false,
+    "verified": 119,
+    "verified_art_files": 15,
+    "preserved_hud": 6
+  },
+  "art_survival": {
+    "world": "MaxArtwork",
+    "assistance": "Supplied apples, an apple crate, the crafting table and five Infinity items. Checked sprites in the hotbar and inventory before and after reopening the world.",
+    "method": "Direct offscreen client in the registered home. Reused the exact native build after verifying all native sources.",
+    "build": {
+      "version": "0.1.0-experimental.119.8.1",
+      "engine": "native-0ee5716-481f24a702f8",
+      "base": "nightly-2026-12-28-0ee5716",
+      "enabled": 119,
+      "compiled": 33,
+      "libraries": 35,
+      "excluded": [],
+      "embedded_assets_verified": 15,
+      "runtime": {
+        "enabled_mods": 119,
+        "tooltip": "jade_horizon",
+        "toggle": "key.keyboard.keypad.0",
+        "recipe_viewer": "jei_hzn",
+        "verified_wasm_archives": {
+          "jade_horizon": "0.1.4"
+        },
+        "placements_verified": 6,
+        "server_set": 104,
+        "client_only": 15
+      }
+    },
+    "legacy_item_zip": false,
+    "world_zips": 0,
+    "jade": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1386,
+      "mod_name_pixels": 936,
+      "panel_pixels": 19932
+    },
+    "jei_apples_transferred": 9,
+    "inventory_after_restart": {
+      "cratedelight:apple_crate": 2,
+      "infinity_core:infinity_core": 1,
+      "infinity_core:relay": 1,
+      "infinity_materials:silver_ingot": 1,
+      "infinity_workshop:refined_glowstone_ingot": 1,
+      "infinity_workshop_capstone:frontier_beacon_core": 1
+    }
+  }
+}

@@ -1,11 +1,13 @@
 """Modpacks registration, native builds and public registry drift are separate gates."""
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import runpy
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import unittest
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECK = runpy.run_path(str(ROOT / "tools/max_registered.py"))
@@ -219,6 +221,95 @@ class RegisteredTests(unittest.TestCase):
         row["dependencies"] = [dict(id="ironfurnaces_foundry", version="=0.3.5-dev.17")]
         self.assertNotIn(frontier, WATCH["compare"](index, "loot")["gaps"])
 
+    def test_placement_changes_only_two_data_packages_after_loot(self):
+        loot = TAB["pins"]("loot")
+        placement = TAB["pins"]("placement")
+        self.assertEqual(loot.keys(), placement.keys())
+        self.assertEqual({key for key in loot if loot[key] != placement[key]}, TAB["PLACEMENT_FEATURES"].keys())
+        self.assertEqual(TAB["native_sources"]("loot"), TAB["native_sources"]("placement"))
+        self.assertEqual(TAB["metadata"]("loot")["version"], "0.1.0-experimental.119.7")
+        self.assertEqual(TAB["metadata"]("placement")["version"], "0.1.0-experimental.119.7.1")
+
+    def test_station_changes_only_jei_and_retains_placement_gate(self):
+        previous = TAB["pins"]("placement")
+        station = TAB["pins"]("station")
+        self.assertEqual(previous.keys(), station.keys())
+        self.assertEqual({key for key in previous if previous[key] != station[key]}, {"jei_hzn"})
+        self.assertEqual(station["jei_hzn"]["version"], "0.10.12+foundry.17.3")
+        self.assertEqual(TAB["metadata"]("station")["version"], "0.1.0-experimental.119.8")
+        self.assertEqual(TAB["metadata"]("placement")["version"], "0.1.0-experimental.119.7.1")
+        self.assertIn("station", TAB["PLACEMENT_TARGETS"])
+        previous_sources = TAB["native_sources"]("placement")
+        station_sources = TAB["native_sources"]("station")
+        self.assertEqual({key for key in previous_sources if previous_sources[key] != station_sources[key]},
+                         {"jei_hzn"})
+        self.assertEqual(station_sources["jei_hzn"],
+                         "b713d85e9fb2080632083ff4c254b0c150653bfe89dd48e588f75f3199319ee5")
+
+    def test_art_changes_only_five_content_pins_and_keeps_station_checks(self):
+        station, art = TAB["pins"]("station"), TAB["pins"]("art")
+        self.assertEqual(station.keys(), art.keys())
+        changed = {key for key in art if art[key] != station[key]}
+        self.assertEqual(changed, TAB["ART_PROVIDERS"])
+        self.assertTrue(all(art[key]["kind"] == "mod" for key in changed))
+        self.assertEqual(TAB["native_sources"]("station"), TAB["native_sources"]("art"))
+        self.assertEqual(TAB["metadata"]("art")["version"], "0.1.0-experimental.119.8.1")
+        self.assertEqual(TAB["metadata"]("station")["version"], "0.1.0-experimental.119.8")
+        self.assertIn("art", TAB["PLACEMENT_TARGETS"])
+
+    def test_art_gate_validates_every_locked_embedded_asset(self):
+        assets = CHECK["LOCK"]["art"]["assets"]
+        valid = b"fixture asset bytes"
+        fixture_lock = {name: {**row, "sha256": sha256(valid).hexdigest()} for name, row in assets.items()}
+        damaged = next(iter(assets))
+
+        def fixtures(change=False):
+            result = {}
+            for provider in TAB["ART_PROVIDERS"]:
+                buffer = BytesIO()
+                with ZipFile(buffer, "w") as archive:
+                    for name, row in fixture_lock.items():
+                        if row["provider"] == provider:
+                            archive.writestr(name, b"corrupt" if change and name == damaged else valid)
+                result[provider] = buffer
+            return result
+
+        with patch.dict(CHECK["LOCK"]["art"], assets=fixture_lock):
+            self.assertEqual(TAB["verify_art"](fixtures()), 15)
+            with self.assertRaisesRegex(ValueError, "Missing or changed embedded Infinity asset"):
+                TAB["verify_art"](fixtures(change=True))
+
+    def test_placement_gate_rejects_a_legacy_offset_or_fungus_predicate(self):
+        def archives(broken=None):
+            result = {}
+            for provider, names in TAB["PLACEMENT_FEATURES"].items():
+                buffer = BytesIO()
+                with ZipFile(buffer, "w") as zip_file:
+                    for name in names:
+                        if provider == "repurposed_structures":
+                            block = "minecraft:" + name.removeprefix("huge_")
+                            predicate = {"type": "minecraft:would_survive", "state": block}
+                            if name == broken:
+                                predicate["state"] = {"Name": block}
+                            doc = {"feature": block, "placement": [
+                                {"type": "minecraft:block_predicate_filter", "predicate": predicate}]}
+                        else:
+                            feature = name if name == "mineral_pool" else "moss_patch_with_water"
+                            offset = {"type": "minecraft:offset", "x": 0, "y": 1, "z": 0}
+                            if name == broken:
+                                offset = {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": 1}
+                            doc = {"feature": f"{provider}:{feature}", "placement": [
+                                {"type": "minecraft:environment_scan"}, offset, {"type": "minecraft:biome"}]}
+                        path = f"data/{provider}/worldgen/placed_feature/{name}.json"
+                        zip_file.writestr(path, json.dumps(doc))
+                result[provider] = buffer
+            return result
+
+        self.assertEqual(len(TAB["placement_records"](archives())), 6)
+        for broken in ("mineral_pool", "huge_warped_fungus"):
+            with self.subTest(broken=broken), self.assertRaisesRegex(ValueError, broken):
+                TAB["placement_records"](archives(broken))
+
     def test_original_frontier_is_stable_after_generating_the_lootr_preview(self):
         modules = runpy.run_path(str(ROOT / "tools/max_modules.py"))
         before = modules["verify"]()
@@ -245,6 +336,32 @@ class RegisteredTests(unittest.TestCase):
         self.assertEqual(loot["stacks"], 6)
         self.assertEqual(sum(loot["gained"].values()), 10)
         self.assertEqual(loot["inventory_after_restart"], loot["gained"] | {"cratedelight:apple_crate": 2})
+
+    def test_lootr_personal_inventories_persist_on_the_dedicated_server(self):
+        record = json.loads((ROOT / "tests/max-loot.json").read_bytes())
+        test = record["multiplayer"]
+        self.assertEqual(test["dedicated"], dict(mods=104, archives=71, wasm=15, saved=True))
+        self.assertEqual(test["block"], "lootr:lootr_chest")
+        self.assertEqual([(v["player"], v["opening_stacks"], v["claims"], v["decode_errors"])
+                          for v in test["visits"]],
+                         [("LootEast", 6, 1, 0), ("LootWest", 11, 2, 0), ("LootEast", 1, 2, 0)])
+        before, after = (test[key] for key in ("before_restart", "after_restart"))
+        for snapshot in (before, after):
+            self.assertTrue(snapshot["saved"])
+            self.assertEqual(snapshot["claims"], 2)
+            self.assertEqual(set(snapshot["players"]), {"LootEast", "LootWest"})
+            for player in snapshot["players"].values():
+                self.assertEqual(player["looted"], 1)
+                self.assertEqual(player["advancements"], record["loot"]["advancements"])
+        east, west = before["players"]["LootEast"], before["players"]["LootWest"]
+        self.assertEqual(east["remaining_personal_slots"], [dict(slot=5, item="minecraft:gunpowder", count=2)])
+        self.assertEqual(west["remaining_personal_slots"], [])
+        self.assertEqual(sum(west["inventory"].values()), 44)
+        self.assertEqual(after["players"]["LootWest"], west)
+        self.assertNotIn("minecraft:gunpowder", east["inventory"])
+        self.assertEqual(after["players"]["LootEast"]["inventory"],
+                         east["inventory"] | {"minecraft:gunpowder": 2})
+        self.assertEqual(after["players"]["LootEast"]["remaining_personal_slots"], [])
 
     def test_catalog_requires_exact_pack_and_dependency_rows(self):
         pins = [dict(id=k, version=p["version"], sha256=p["sha256"]) for k, p in PINS.items()]
@@ -348,6 +465,13 @@ class RegisteredTests(unittest.TestCase):
         self.assertEqual(terrain["candidate"], TAB["metadata"]("terrain")["version"])
         self.assertEqual(terrain["matched"], report["matched"] - len(terrain["additional_gaps"])
                          + len(terrain["resolved_gaps"]))
+        for target in ("loot", "placement", "station", "art"):
+            detail = report[target]
+            self.assertEqual(detail["candidate"], TAB["metadata"](target)["version"])
+            self.assertEqual(detail["matched"], report["matched"] - len(detail["additional_gaps"])
+                             + len(detail["resolved_gaps"]))
+            self.assertTrue(set(detail["resolved_gaps"]).issubset(report["gaps"]))
+            self.assertFalse(set(detail["additional_gaps"]) & report["gaps"].keys())
         self.assertEqual(report["matched"] + len(report["gaps"]), len(PINS))
         for kind, info in report["counts"].items():
             keys = {k for k, p in PINS.items() if p["kind"] == kind}

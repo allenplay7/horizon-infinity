@@ -29,7 +29,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - run: |
           python tools/build-registry.py --check
+          python -m pip install --only-binary=:all: --no-deps --require-hashes -r tools/requirements-max-build.txt
           python tools/max_modules.py
+          python tools/max_modules.py --target art
           python tools/verify-workshop.py
           python tools/build-expanded.py
           python tools/build-frontier.py

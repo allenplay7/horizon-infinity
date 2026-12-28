@@ -1,0 +1,230 @@
+"""Exercise the Max maintainer smoke workflow without running a launcher."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import runpy
+from subprocess import CompletedProcess
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import Mock, patch
+from zipfile import ZipFile
+
+TOOL = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/max_import.py"))
+
+
+class ImportSmokeTests(unittest.TestCase):
+    def test_launcher_receipts_separate_fresh_installs_from_pack_updates(self):
+        report = json.loads((Path(__file__).parent / "max-launcher.json").read_bytes())
+        self.assertEqual(report["public_listing"]["count"], 56)
+        self.assertEqual({r["target"] for r in report["fresh"]}, {"loot", "placement", "station", "art"})
+        for row in report["fresh"]:
+            self.assertEqual(row["sha256"], TOOL["TAB"]["LOCK"][row["target"]]["sha256"])
+            self.assertEqual(row["verified"], 119)
+            self.assertEqual(row["enabled"], 86)
+            self.assertEqual(row["held_native"], 33)
+            self.assertEqual(row["verified_overrides_at_install"], 10 if row["target"] == "art" else 11)
+            self.assertEqual(row["selection_checks"], 2)
+            self.assertFalse(row["initially_selected"])
+        upgraded = report["upgrade"]
+        self.assertTrue(upgraded["same_instance"] and upgraded["save_marker_preserved"])
+        self.assertEqual(upgraded["verified"], 119)
+        self.assertEqual(sum(v == "matched" for v in upgraded["overrides"].values()), 6)
+        self.assertEqual({k for k, v in upgraded["overrides"].items() if v == "absent"}, {
+            "options.txt", "resourcepacks/elevator-chunkmap.zip", "resourcepacks/infinity-layers.zip",
+            "resourcepacks/infinity-xnet.zip", "resourcepacks/infinity-items-0.1.0-rc.3.zip",
+        })
+
+    def test_art_survival_retains_the_five_items_and_two_crates(self):
+        report = json.loads((Path(__file__).parent / "max-launcher.json").read_bytes())
+        play = report["art_survival"]
+        build = play["build"]
+        self.assertEqual(build["version"], report["embedded_items"]["pack"])
+        self.assertEqual(build["runtime"]["enabled_mods"], 119)
+        self.assertEqual(build["embedded_assets_verified"], 15)
+        self.assertFalse(play["legacy_item_zip"])
+        self.assertEqual(play["world_zips"], 0)
+        self.assertGreater(play["jade"]["title_pixels"], 0)
+        self.assertEqual(play["jei_apples_transferred"], 9)
+        items = {name.split("/")[1] + ":" + Path(name).stem: 1
+                 for name in TOOL["TAB"]["LOCK"]["art"]["assets"] if name.endswith(".png")}
+        self.assertEqual(len(items), 5)
+        self.assertEqual(play["inventory_after_restart"], items | {"cratedelight:apple_crate": 2})
+
+    def test_upgraded_max_gets_infinity_art_without_overwriting_options(self):
+        report = json.loads((Path(__file__).parent / "max-launcher.json").read_bytes())
+        test = report["embedded_items"]
+        self.assertTrue(test["same_home"] and test["marker_ok"])
+        self.assertEqual(test["sha256"], TOOL["TAB"]["LOCK"]["art"]["sha256"])
+        self.assertEqual(test["verified"], 119)
+        self.assertEqual(test["verified_art_files"], 15)
+        self.assertEqual(test["preserved_hud"], 6)
+        self.assertEqual(test["resource_zips"], 0)
+        self.assertFalse(test["options"])
+        self.assertFalse(test["native_build_started"])
+
+    def test_station_transfer_feedback_matches_server_side_counts_after_fix(self):
+        evidence = json.loads((Path(__file__).parent / "max-stations.json").read_bytes())
+        baseline, fixed = evidence["trials"]
+        self.assertEqual([baseline["target"], fixed["target"]], ["placement", "station"])
+        self.assertNotEqual(baseline["build"]["engine"], fixed["build"]["engine"])
+        self.assertEqual(len(evidence["cleared_placements"]), 6)
+        for trial in (baseline, fixed):
+            lock = TOOL["TAB"]
+            build = trial["build"]
+            self.assertEqual(trial["pack_sha256"], lock["LOCK"][trial["target"]]["sha256"])
+            self.assertEqual(build["runtime"]["enabled_mods"], 119)
+            self.assertEqual((build["compiled"], build["libraries"], build["excluded"]), (33, 35, []))
+            self.assertTrue(build["dedicated"]["saved"])
+            self.assertEqual(build["dedicated"]["mods"], 104)
+            self.assertEqual(build["runtime"]["placements_verified"], 6)
+            self.assertEqual(build["dedicated"]["placements_verified"], 6)
+            self.assertEqual(trial["unresolved_placements"], evidence["prior_placement_warnings"] - 6)
+            self.assertEqual(trial["jade_emerald_counts"], [0, 7])
+            self.assertEqual(trial["decode_errors"], 0)
+            self.assertEqual([(e["before"], e["after"], e["moved"]) for e in trial["transfers"]],
+                             [(0, 8, 8), (64, 64, 0)])
+        self.assertEqual([e["reported_success"] for e in baseline["transfers"]], [True, True])
+        self.assertEqual([e["reported_success"] for e in fixed["transfers"]], [True, False])
+
+    def test_override_audit_reports_every_gap_and_preserves_settings(self):
+        archive = self.root / "defaults.hpack"
+        with ZipFile(archive, "w") as pack:
+            pack.writestr("horizon-modpack.toml", "id = 'example'")
+            pack.writestr("overrides/options.txt", "pack")
+            pack.writestr("overrides/resourcepacks/art.zip", b"art")
+            pack.writestr("overrides/resourcepacks/models.zip", b"models")
+        options = self.root / "options.txt"
+        options.write_bytes(b"my settings")
+        result = TOOL["TAB"]["override_differences"](self.root, archive.read_bytes())
+        self.assertEqual(result, {"missing": ["resourcepacks/art.zip", "resourcepacks/models.zip"],
+                                  "changed": ["options.txt"]})
+        self.assertEqual(options.read_bytes(), b"my settings")
+        with ZipFile(archive, "a") as pack:
+            pack.writestr("overrides/../options.txt", "escape")
+        with self.assertRaisesRegex(ValueError, "Unsafe Max override"):
+            TOOL["TAB"]["override_differences"](self.root, archive.read_bytes())
+
+    def setUp(self):
+        workspace = TemporaryDirectory()
+        self.addCleanup(workspace.cleanup)
+        self.root = Path(workspace.name)
+        self.launcher = self.root / "launcher"
+        self.launcher.touch()
+        self.output = self.root / "run"
+        self.index = self.root / "registry.json"
+        self.version = "0.1.0-experimental.119.7"
+        self.pins = {}
+        for kind, count in TOOL["COUNTS"].items():
+            for number in range(count):
+                self.pins[f"{kind.replace('-', '_')}_{number}"] = {
+                    "version": "1.0.0", "sha256": "a" * 64, "kind": kind,
+                }
+        self.requires = [{"id": key, "version": pin["version"], "sha256": pin["sha256"]}
+                         for key, pin in self.pins.items()]
+        pack = self.root / "max.hpack"
+        text = f'id = "{TOOL["PACK"]}"\nversion = "{self.version}"\n'
+        for row in self.requires:
+            text += "\n[[mods]]\n" + "".join(f'{key} = "{value}"\n' for key, value in row.items())
+        with ZipFile(pack, "w") as archive:
+            archive.writestr("horizon-modpack.toml", text)
+        self.meta = {"version": self.version, "sha256": sha256(pack.read_bytes()).hexdigest()}
+        projects = [{"id": key, "kind": pin["kind"], "versions": [
+            {"version": pin["version"], "file": {"sha256": pin["sha256"]}},
+        ]} for key, pin in self.pins.items()]
+        projects.append({"id": TOOL["PACK"], "kind": "modpack", "versions": [{
+            "version": self.version, "requires": self.requires,
+            "file": {"sha256": self.meta["sha256"], "size": pack.stat().st_size, "url": pack.as_uri()},
+        }]})
+        self.catalog = {"schema": 1, "projects": projects, "revoked": []}
+        self.index.write_text(json.dumps(self.catalog), encoding="utf-8")
+        self.native = [key for key in self.pins if self.pins[key]["kind"] == "native-mod"]
+        context = patch.dict(TOOL["TAB"], {
+            "pins": lambda target: self.pins,
+            "metadata": lambda target: self.meta,
+            "verify_install": Mock(return_value={"verified": 119, "enabled": 86, "held_native": self.native}),
+        })
+        context.start()
+        self.addCleanup(context.stop)
+
+    def smoke(self, run):
+        return TOOL["smoke"](self.launcher, self.index, "loot", self.output, run=run)
+
+    def launcher_mock(self, *, appears=True, select=True):
+        default = {"id": "horizon", "home": str(self.output / "game"), "kind": "default"}
+        home = self.output / "game" / "horizon-packs" / TOOL["PACK"] / "home"
+        pack = {"id": TOOL["INSTANCE"], "home": str(home), "kind": "pack"}
+        installed = selected = False
+
+        def execute(args, **kwargs):
+            nonlocal installed, selected
+            cmd = tuple(args[1:-1])
+            self.assertEqual(args[-1], "--json")
+            self.assertEqual(Path(kwargs["env"]["HORIZON_HOME"]), self.output / "game")
+            self.assertEqual(Path(kwargs["env"]["HORIZON_MOD_INDEX"]), self.output / "index.json")
+            self.assertEqual(Path(kwargs["env"]["HORIZON_LAUNCHER_HOME"]), self.output / "launcher")
+            self.assertEqual(Path(kwargs["env"]["HORIZON_LAUNCHER_LOCATION_FILE"]), self.output / "location.json")
+            if cmd == ("instance", "list"):
+                rows = [dict(default, selected=not selected)]
+                if installed:
+                    rows.append(dict(pack, selected=selected))
+            elif cmd == ("mods", "search", "--source", "horizon", "--kind", "modpack", "Horizon Infinity Max"):
+                rows = [{"id": TOOL["PACK"]}]
+            elif cmd == ("mods", "install", TOOL["PACK"], "--source", "horizon"):
+                installed = appears
+                if installed:
+                    for key, pin in self.pins.items():
+                        folder = home / ("horizon-mods" if pin["kind"] == "mod" else "horizon-native-mods")
+                        folder.mkdir(parents=True, exist_ok=True)
+                        (folder / f"{key}.hmod").touch()
+                return CompletedProcess(args, 0, "100%", "")
+            elif cmd == ("instance", "select", TOOL["INSTANCE"]):
+                selected = select
+                return CompletedProcess(args, 0, "", "")
+            else:
+                self.fail(f"Unexpected launcher call {cmd}")
+            return CompletedProcess(args, 0, json.dumps(rows), "")
+
+        return Mock(side_effect=execute)
+
+    def test_invalid_dependency_rules_fail_before_any_launcher_call(self):
+        for rule in ("=2.0.0", "^2"):
+            with self.subTest(rule=rule):
+                row = self.catalog["projects"][0]["versions"][0]
+                row["dependencies"] = [{"id": "mod_1", "version": rule}]
+                self.index.write_text(json.dumps(self.catalog), encoding="utf-8")
+                launch = Mock()
+                with self.assertRaisesRegex(ValueError, "[Dd]ependency"):
+                    self.smoke(launch)
+                launch.assert_not_called()
+                self.assertFalse(self.output.exists())
+
+    def test_wrong_pack_archive_fails_before_any_launcher_call(self):
+        (self.root / "max.hpack").write_bytes(b"unexpected")
+        run = Mock()
+        with self.assertRaisesRegex(ValueError, "Pack archive differs"):
+            self.smoke(run)
+        run.assert_not_called()
+
+    def test_progress_100_is_not_an_install_receipt(self):
+        launch = self.launcher_mock(appears=False)
+        with self.assertRaisesRegex(ValueError, "newly registered"):
+            self.smoke(launch)
+        self.assertEqual((self.output / "install.stdout").read_text(), "100%")
+        self.assertFalse(json.loads((self.output / "report.json").read_bytes())["ok"])
+
+    def test_successful_exit_without_selection_fails(self):
+        launch = self.launcher_mock(select=False)
+        with self.assertRaisesRegex(ValueError, "select Max on attempt 1"):
+            self.smoke(launch)
+
+    def test_success_checks_two_selection_round_trips(self):
+        launch = self.launcher_mock()
+        result = self.smoke(launch)
+        self.assertEqual((result["verified"], result["enabled"], len(result["held_native"])), (119, 86, 33))
+        self.assertEqual(result["selection_checks"], 2)
+        self.assertEqual(sum(call.args[0][1:3] == ["instance", "select"] for call in launch.call_args_list), 2)
+        self.assertEqual(json.loads((self.output / "report.json").read_bytes()), result)
+
+
+if __name__ == "__main__":
+    unittest.main()

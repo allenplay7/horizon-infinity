@@ -1,6 +1,7 @@
 """Rebuild and verify Max's Infinity content modules without publishing them."""
 
 import argparse
+from copy import copy
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -8,7 +9,7 @@ from pathlib import Path
 import runpy
 from tempfile import TemporaryDirectory
 import tomllib
-from zipfile import BadZipFile, ZipFile
+from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,14 +60,73 @@ def build_modules(scratch, *, lootr_preview=False):
         yield recipes["package"](ROOT / "integrations" / source)
 
 
+def build_art(payloads, art):
+    """Embed the reviewed item art in its existing namespace-owning providers."""
+    texture_pack = load_tool("integrations/textures/build-infinity-items.py")["prepare"]()
+    providers = {}
+    with ZipFile(BytesIO(texture_pack)) as textures:
+        names = [name for name in textures.namelist() if name.startswith("assets/")]
+        if len(names) != len(art["assets"]) or set(names) != art["assets"].keys():
+            raise ValueError("Generated Infinity artwork has unexpected paths")
+        for name, record in art["assets"].items():
+            data = textures.read(name)
+            provider = record["provider"]
+            if (provider not in art["replace"] or not name.startswith(f"assets/{provider}/")
+                    or sha256(data).hexdigest() != record["sha256"]):
+                raise ValueError(f"Generated Infinity artwork does not match the pin for {name}")
+            providers.setdefault(provider, {})[name] = data
+
+    versions = {key: record["version"] for key, record in art["replace"].items()}
+    for payload in payloads:
+        with ZipFile(BytesIO(payload)) as original:
+            manifest_name = "horizon-mod.toml"
+            manifest_text = original.read(manifest_name).decode("utf-8")
+            manifest = tomllib.loads(manifest_text)
+            key = manifest["id"]
+            if key not in versions:
+                yield payload
+                continue
+            old = f'version = "{manifest["version"]}"'
+            if manifest_text.count(old) != 1:
+                raise ValueError(f"Ambiguous manifest version for {key}")
+            manifest_text = manifest_text.replace(old, f'version = "{versions[key]}"', 1)
+            for dependency, constraint in manifest.get("dependencies", {}).items():
+                if dependency not in versions:
+                    continue
+                old = f'{dependency} = "{constraint}"'
+                if (not isinstance(constraint, str) or not constraint.startswith("=")
+                        or manifest_text.count(old) != 1):
+                    raise ValueError(f"Unexpected art dependency {key} → {dependency}")
+                manifest_text = manifest_text.replace(old, f'{dependency} = "={versions[dependency]}"', 1)
+
+            replacements = dict(providers.get(key, {}))
+            replacements[manifest_name] = manifest_text.encode("utf-8")
+            stream = BytesIO()
+            with ZipFile(stream, "w") as rebuilt:
+                rebuilt.comment = original.comment
+                for info in original.infolist():
+                    data = (replacements.pop(info.filename) if info.filename in replacements
+                            else original.read(info))
+                    rebuilt.writestr(copy(info), data)
+                for name, data in sorted(replacements.items()):
+                    info = ZipInfo(name)
+                    info.create_system = 0
+                    rebuilt.writestr(info, data, compress_type=ZIP_DEFLATED)
+        yield stream.getvalue()
+
+
 def verify(world_packs=None, *, target="registered"):
     """Return the checked ID, version and SHA-256 records keyed by package ID."""
-    if target not in ("registered", "loot"):
+    if target not in ("registered", "loot", "art"):
         raise ValueError("Unknown Infinity module version")
-    pins = load_tool("tools/max_tab.py")["pins"](target)
+    tab = load_tool("tools/max_tab.py")
+    pins = tab["pins"](target)
     expected = MODULES | ({WORLD_REGISTRATIONS} if world_packs is not None else set())
-    with TemporaryDirectory(prefix="infinity-modules-") as scratch:
-        payloads = list(build_modules(Path(scratch), lootr_preview=target == "loot"))
+    locked_compression = load_tool("tools/locked_compression.py")["locked_compression"]
+    with locked_compression(), TemporaryDirectory(prefix="infinity-modules-") as scratch:
+        payloads = list(build_modules(Path(scratch), lootr_preview=target in ("loot", "art")))
+        if target == "art":
+            payloads = list(build_art(payloads, tab["LOCK"]["art"]))
     if world_packs is not None:
         world = load_tool("tools/world-registrations.py")
         lock = json.loads((ROOT / "pack/world-packs.json").read_bytes())
@@ -96,8 +156,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--world-packs", type=Path,
                         help="Directory of the five locked local world ZIPs for verifying the companion")
-    parser.add_argument("--target", choices=("registered", "loot"), default="registered",
-                        help="Use loot for the 119.7 Frontier and Lootr pair")
+    parser.add_argument("--target", choices=("registered", "loot", "art"), default="registered",
+                        help="Use loot for the 119.7 Frontier and Lootr pair or art for the 119.8.1 embedded artwork")
     args = parser.parse_args()
     try:
         checked = verify(args.world_packs, target=args.target)

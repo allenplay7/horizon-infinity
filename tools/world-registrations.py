@@ -216,7 +216,8 @@ def assemble(datapacks, groups, lock):
         f'namespaces = {json.dumps(sorted(groups))}\n'
     )
     buffer = io.BytesIO()
-    with ZipFile(buffer, "w") as archive:
+    compression = runpy.run_path(str(ROOT / "tools/locked_compression.py"))
+    with compression["locked_compression"](), ZipFile(buffer, "w") as archive:
         zip_member(archive, "horizon-mod.toml", manifest.encode("utf8"))
         for name, payload in sorted(payloads.items()):
             zip_member(archive, name, payload)

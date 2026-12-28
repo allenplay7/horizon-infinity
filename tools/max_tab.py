@@ -19,7 +19,18 @@ LOCK = json.loads((ROOT / "registry/max-tab.json").read_bytes())
 PACK_ID = "horizon_infinity_max"
 WORLD_PREFIX = "overrides/new-world-datapacks/"
 RESOURCE_PREFIX = "overrides/resourcepacks/"
-REPAIRED = ("repaired", "terrain", "loot")
+
+PLACEMENT_FEATURES = {
+    "repurposed_structures": ("huge_crimson_fungus", "huge_warped_fungus"),
+    "regions_unexplored": ("mineral_pool", "moss_patch_with_water", "moss_patch_with_water_rare",
+                          "moss_patch_with_water_uncommon"),
+}
+STATION_TARGETS = ("station", "art")
+PLACEMENT_TARGETS = ("placement", *STATION_TARGETS)
+ART_PROVIDERS = {"infinity_core", "infinity_expedition_core", "infinity_materials",
+                 "infinity_workshop", "infinity_workshop_capstone"}
+LOOT = ("loot", *PLACEMENT_TARGETS)
+REPAIRED = ("repaired", "terrain", *LOOT)
 CURRENT_SDK = ("registered", "seeded", *REPAIRED)
 STOCK_TARGETS = ("registered", *REPAIRED)
 
@@ -68,18 +79,33 @@ def pins(target):
             raise ValueError("Unexpected changes in the data and HUD test")
         content = content | {key: patch[key] for key in ("chunkmap", "repurposed_structures")}
         native = native | {"powah": patch["powah"]}
-    if target in ("terrain", "loot"):
+    if target in ("terrain", *LOOT):
         patch = LOCK["terrain"]["replace"]
         if set(patch) != {"regions_unexplored", "silentgems"}:
             raise ValueError("Unexpected changes in the terrain test")
         content = content | patch
-    if target == "loot":
+    if target in LOOT:
         patch = LOCK["loot"]["replace"]
         frontier = "infinity_expedition_frontier"
         if set(patch) != {"lootr", frontier}:
             raise ValueError("Expected Lootr and Frontier together")
         content = content | {frontier: patch[frontier]}
         native = native | {"lootr": patch["lootr"]}
+    if target in PLACEMENT_TARGETS:
+        patch = LOCK["placement"]["replace"]
+        if patch.keys() != PLACEMENT_FEATURES.keys():
+            raise ValueError("Unexpected provider changes in the placement trial")
+        content = content | patch
+    if target in STATION_TARGETS:
+        patch = LOCK["station"]["replace"]
+        if patch.keys() != {"jei_hzn"} or "jei_hzn" not in native:
+            raise ValueError("Unexpected changes in the JEI station trial")
+        native = native | patch
+    if target == "art":
+        patch = LOCK["art"]["replace"]
+        if patch.keys() != ART_PROVIDERS or not ART_PROVIDERS <= content.keys():
+            raise ValueError("Unexpected provider changes in the embedded art trial")
+        content = content | patch
     result = {}
     for key, pin in sorted((content | native).items()):
         if (set(pin) != {"version", "sha256"} or not pin["version"]
@@ -133,9 +159,12 @@ def blockers(expected, index):
     return result
 
 
-def overlays(source, worlds):
+def overlays(source, worlds, *, art=False):
     row = LOCK["full"]
+    removed = LOCK["art"]["removed_zip"] if art else None
     for name, expected in row["overrides"].items():
+        if name == removed:
+            continue
         if name == "overrides/options.txt":
             raw = (row["options"] + "\n").encode()
         else:
@@ -153,6 +182,13 @@ def overlays(source, worlds):
             raw = (folder / filename).read_bytes()
         if sha256(raw).hexdigest() != expected:
             raise ValueError(f"Changed Max override {name}")
+        if art and name == "overrides/options.txt":
+            packs = json.loads(raw.decode().removeprefix("resourcePacks:"))
+            old = "file/" + Path(removed).name
+            if packs.count(old) != 1:
+                raise ValueError("Expected the reviewed legacy Infinity items resource pack")
+            packs.remove(old)
+            raw = ("resourcePacks:" + json.dumps(packs, separators=(",", ":")) + "\n").encode()
         yield name, raw
 
 
@@ -162,12 +198,20 @@ def native_sources(target):
         result.update({k: p["source_sha256"] for k, p in LOCK["registered"]["ports"].items()})
     if target in REPAIRED:
         result["powah"] = LOCK["repaired"]["powah_source"]
-    if target == "loot":
+    if target in LOOT:
         result["lootr"] = LOCK["loot"]["lootr_source"]
+    if target in STATION_TARGETS:
+        digest = LOCK["station"]["jei_source"]
+        if not re.fullmatch("[a-f0-9]{64}", digest):
+            raise ValueError("Invalid JEI station source hash")
+        result["jei_hzn"] = digest
     return result
 
 
 def metadata(target):
+    if target in PLACEMENT_TARGETS:
+        return (LOCK["registered"] | LOCK["loot"] | LOCK["placement"]
+                | (LOCK["station"] if target in STATION_TARGETS else {}) | LOCK[target])
     if target == "seeded" or target in REPAIRED:
         return LOCK["registered"] | LOCK[target]
     if target == "registered":
@@ -198,7 +242,9 @@ def build(target, source=None):
     if target != "viewers":
         if source is None:
             raise ValueError("Supply the verified Max 119 profile for the private asset pins")
-        files.update(overlays(source, target in ("worlds", "seeded")))
+        files.update(overlays(source, target in ("worlds", "seeded"), art=target == "art"))
+        if target == "art":
+            files.pop(LOCK["art"]["removed_zip"], None)
     buf = BytesIO()
     with ZipFile(buf, "w") as z:
         for name, raw in sorted(files.items()):
@@ -210,6 +256,87 @@ def build(target, source=None):
         raise ValueError("Candidate differs from reviewed archive")
     return base, data
 
+
+def placement_records(archives):
+    """Read and check the six reviewed data-only placements from their providers."""
+    records = {}
+    for provider, features in PLACEMENT_FEATURES.items():
+        with ZipFile(archives[provider]) as archive:
+            members = archive.namelist()
+            for name in features:
+                key = f"{provider}:{name}"
+                path = f"data/{provider}/worldgen/placed_feature/{name}.json"
+                if members.count(path) != 1:
+                    raise ValueError(f"Missing or duplicate placement {key}")
+                record = json.loads(archive.read(path))
+                if provider == "repurposed_structures":
+                    block = "minecraft:" + name.removeprefix("huge_")
+                    valid = record == {"feature": block, "placement": [{
+                        "type": "minecraft:block_predicate_filter",
+                        "predicate": {"type": "minecraft:would_survive", "state": block},
+                    }]}
+                else:
+                    feature = name if name == "mineral_pool" else "moss_patch_with_water"
+                    steps = record["placement"]
+                    types = [step["type"] for step in steps]
+                    valid = (record["feature"] == f"{provider}:{feature}"
+                             and "minecraft:random_offset" not in types
+                             and types[-3:] == ["minecraft:environment_scan", "minecraft:offset", "minecraft:biome"]
+                             and types.count("minecraft:offset") == 1
+                             and steps[-2] == {"type": "minecraft:offset", "x": 0, "y": 1, "z": 0})
+                if not valid:
+                    raise ValueError(f"Unexpected placement payload {key}")
+                records[key] = record
+    return records
+
+
+def placement_archives(home):
+    return {key: home / "horizon-mods" / f"{key}.hmod" for key in PLACEMENT_FEATURES}
+
+
+def override_differences(home, data):
+    """Compare every bundled default, keeping absent files distinct from player edits."""
+    missing, changed = [], []
+    with ZipFile(BytesIO(data)) as pack:
+        for entry in pack.infolist():
+            if not entry.filename.startswith("overrides/") or entry.is_dir():
+                continue
+            name = entry.filename.removeprefix("overrides/")
+            path = home / name
+            if not path.resolve().is_relative_to(home.resolve()) or "\\" in name or ".." in name.split("/"):
+                raise ValueError("Unsafe Max override path")
+            if not path.is_file():
+                missing.append(name)
+            elif path.read_bytes() != pack.read(entry):
+                changed.append(name)
+    return {"missing": sorted(missing), "changed": sorted(changed)}
+
+
+
+def verify_art(archives):
+    """Validate the exact provider and bytes for the 15 reviewed embedded assets."""
+    assets = LOCK["art"]["assets"]
+    grouped = {}
+    for name, row in assets.items():
+        provider = row["provider"]
+        if not name.startswith(f"assets/{provider}/"):
+            raise ValueError(f"Asset ownership differs for {name}")
+        grouped.setdefault(provider, {})[name] = row["sha256"]
+    if (len(assets), set(grouped)) != (15, ART_PROVIDERS - {"infinity_expedition_core"}):
+        raise ValueError("Expected 15 embedded Infinity assets across four providers")
+    if archives.keys() != ART_PROVIDERS:
+        raise ValueError("Missing provider archive for embedded Infinity assets")
+    for provider, expected in grouped.items():
+        with ZipFile(archives[provider]) as archive:
+            members = Counter(archive.namelist())
+            for name, checksum in expected.items():
+                if members[name] != 1 or sha256(archive.read(name)).hexdigest() != checksum:
+                    raise ValueError(f"Missing or changed embedded Infinity asset: {name}")
+    return len(assets)
+
+
+def art_archives(home):
+    return {provider: home / "horizon-mods" / f"{provider}.hmod" for provider in ART_PROVIDERS}
 
 def verify_install(home, target, data):
     """Read back the registry receipt, downloaded packages, flags and fresh overrides."""
@@ -243,11 +370,17 @@ def verify_install(home, target, data):
             held.append(key)
     if Counter(entries[k]["title"] for k in held) != Counter(record.get("held_off", [])):
         raise ValueError("Native hold list disagrees with activation flags")
-    with ZipFile(BytesIO(data)) as z:
-        for name in z.namelist():
-            if name.startswith("overrides/") and (home / name[10:]).read_bytes() != z.read(name):
-                raise ValueError(f"Changed fresh override {name}")
-    return dict(verified=len(entries), enabled=len(enabled), held_native=held)
+    differences = override_differences(home, data)
+    if any(differences.values()):
+        raise ValueError(f"Max overrides differ from a fresh installation: {differences}")
+    if target in PLACEMENT_TARGETS:
+        placement_records(placement_archives(home))
+    result = dict(verified=len(entries), enabled=len(enabled), held_native=held)
+    if target == "art":
+        if (home / LOCK["art"]["removed_zip"].removeprefix("overrides/")).exists():
+            raise ValueError("Legacy Infinity items resource pack exists in the fresh art profile")
+        result["embedded_assets_verified"] = verify_art(art_archives(home))
+    return result
 
 
 def runtime_files(home, cache, receipt, target):

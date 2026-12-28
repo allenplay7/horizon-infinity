@@ -1,0 +1,124 @@
+{
+  "launcher": "0.2.149",
+  "method": "Isolated registry install. The stock launcher started the dedicated server, and the approved client ran directly offscreen. Each guest checked an empty chest and a chest stocked with seven supplied emeralds. JEI transferred supplied raw gold with the Smelting plus button. Reopened both furnace menus to verify server state.",
+  "world_zips": 0,
+  "prior_placement_warnings": 274,
+  "cleared_placements": [
+    "regions_unexplored:mineral_pool",
+    "regions_unexplored:moss_patch_with_water",
+    "regions_unexplored:moss_patch_with_water_rare",
+    "regions_unexplored:moss_patch_with_water_uncommon",
+    "repurposed_structures:huge_crimson_fungus",
+    "repurposed_structures:huge_warped_fungus"
+  ],
+  "trials": [
+    {
+      "target": "placement",
+      "pack_sha256": "43bcb8b377e00d22a614a8eff973bef19bb2787969307a9937081ac220d86986",
+      "build": {
+        "version": "0.1.0-experimental.119.7.1",
+        "engine": "native-0ee5716-8a321397b282",
+        "base": "nightly-2026-12-28-0ee5716",
+        "enabled": 119,
+        "compiled": 33,
+        "libraries": 35,
+        "excluded": [],
+        "runtime": {
+          "enabled_mods": 119,
+          "tooltip": "jade_horizon",
+          "toggle": "key.keyboard.keypad.0",
+          "recipe_viewer": "jei_hzn",
+          "verified_wasm_archives": {
+            "jade_horizon": "0.1.4"
+          },
+          "placements_verified": 6,
+          "server_set": 104,
+          "client_only": 15
+        },
+        "dedicated": {
+          "mods": 104,
+          "archives": 71,
+          "wasm": 15,
+          "saved": true,
+          "placements_verified": 6
+        }
+      },
+      "world": "MaxStation",
+      "station_mod": "0.10.12+foundry.17.2",
+      "jade_emerald_counts": [
+        0,
+        7
+      ],
+      "transfers": [
+        {
+          "before": 0,
+          "after": 8,
+          "moved": 8,
+          "reported_success": true
+        },
+        {
+          "before": 64,
+          "after": 64,
+          "moved": 0,
+          "reported_success": true
+        }
+      ],
+      "unresolved_placements": 268,
+      "decode_errors": 0
+    },
+    {
+      "target": "station",
+      "pack_sha256": "496d0a8dc82b444858554f19082d2b0492b294de4c92bfbd7af612caaeee4cdd",
+      "build": {
+        "version": "0.1.0-experimental.119.8",
+        "engine": "native-0ee5716-481f24a702f8",
+        "base": "nightly-2026-12-28-0ee5716",
+        "enabled": 119,
+        "compiled": 33,
+        "libraries": 35,
+        "excluded": [],
+        "runtime": {
+          "enabled_mods": 119,
+          "tooltip": "jade_horizon",
+          "toggle": "key.keyboard.keypad.0",
+          "recipe_viewer": "jei_hzn",
+          "verified_wasm_archives": {
+            "jade_horizon": "0.1.4"
+          },
+          "placements_verified": 6,
+          "server_set": 104,
+          "client_only": 15
+        },
+        "dedicated": {
+          "mods": 104,
+          "archives": 71,
+          "wasm": 15,
+          "saved": true,
+          "placements_verified": 6
+        }
+      },
+      "world": "MaxTransfer",
+      "station_mod": "0.10.12+foundry.17.3",
+      "jade_emerald_counts": [
+        0,
+        7
+      ],
+      "transfers": [
+        {
+          "before": 0,
+          "after": 8,
+          "moved": 8,
+          "reported_success": true
+        },
+        {
+          "before": 64,
+          "after": 64,
+          "moved": 0,
+          "reported_success": false
+        }
+      ],
+      "unresolved_placements": 268,
+      "decode_errors": 0
+    }
+  ]
+}

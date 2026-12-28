@@ -1,0 +1,206 @@
+"""Maintainer smoke test for Max discovery, installation and selection on stock Horizon."""
+import argparse
+from collections import Counter
+from hashlib import sha256
+from io import BytesIO
+import json
+import os
+from pathlib import Path
+import runpy
+import subprocess
+import tomllib
+from urllib.parse import unquote, urlsplit
+from zipfile import BadZipFile, ZipFile
+
+TAB = runpy.run_path(str(Path(__file__).with_name("max_tab.py")))
+PACK = TAB["PACK_ID"]
+INSTANCE = f"pack:{PACK}"
+TARGETS = TAB["STOCK_TARGETS"]
+COUNTS = {"mod": 86, "native-mod": 33}
+
+
+def write_json(path, value):
+    path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+
+
+def local_archive(url):
+    uri = urlsplit(url)
+    if uri.scheme != "file" or uri.netloc or uri.query or uri.fragment:
+        raise ValueError("The selected catalog must reference a local pack archive")
+    literal = uri.path[1:] if os.name == "nt" and uri.path[2:3] == ":" else uri.path
+    # The launcher accepts literal Windows file paths. Also support standard
+    # URI escapes used when revision artifacts are prepared outside the launcher.
+    path = Path(literal)
+    if not path.exists():
+        path = Path(unquote(literal))
+    if not path.is_absolute():
+        raise ValueError("Expected an absolute pack archive URL")
+    return path.read_bytes()
+
+
+def preflight(index, target):
+    expected = TAB["pins"](target)
+    meta = TAB["metadata"](target)
+    if Counter(pin["kind"] for pin in expected.values()) != COUNTS:
+        raise ValueError("The target must lock 86 content and 33 native mods")
+    pack_pin = {"kind": "modpack", "version": meta["version"], "sha256": meta["sha256"]}
+    blockers = TAB["blockers"]({**expected, PACK: pack_pin}, index)
+    if blockers:
+        raise ValueError(f"Catalog disagrees with the Max lock: {blockers}")
+    match_version = runpy.run_path(str(Path(__file__).with_name("audit-native.py")))["version_matches"]
+    for project in index["projects"]:
+        key = project["id"]
+        if key not in expected:
+            continue
+        release = next(row for row in project["versions"] if row["version"] == expected[key]["version"])
+        for dependency in release.get("dependencies", []):
+            rule = dependency["version"]
+            if rule.startswith("="):
+                continue  # Exact pins, including build metadata, are checked by blockers.
+            pinned = expected.get(dependency["id"])
+            if (not pinned or not match_version(rule, pinned["version"])
+                    or dependency.get("sha256") not in (None, "", pinned["sha256"])):
+                raise ValueError(f"Catalog dependency mismatch: {key} needs {dependency['id']} {rule}")
+    project = next(row for row in index["projects"] if row["id"] == PACK)
+    versions = project["versions"]
+    # Search/install selects a catalog release, not a caller-supplied version.
+    if len(versions) != 1 or versions[0]["version"] != pack_pin["version"]:
+        raise ValueError("Isolated QA catalog must offer only the selected Max release")
+    record = versions[0]
+    desired = {key: {field: pin[field] for field in ("version", "sha256")}
+               for key, pin in expected.items()}
+
+    def require_exact(rows, description):
+        indexed = {row["id"]: {field: row[field] for field in ("version", "sha256")} for row in rows}
+        if len(rows) != len(indexed) or indexed != desired:
+            raise ValueError(f"{description} does not match all 119 exact Max pins")
+
+    require_exact(record["requires"], "Catalog pack requirements")
+    def checked_providers(keys, description):
+        providers = {}
+        for project in index["projects"]:
+            provider = project["id"]
+            if provider in keys:
+                pin = expected[provider]
+                row = next(row for row in project["versions"] if row["version"] == pin["version"])
+                payload = local_archive(row["file"]["url"])
+                if sha256(payload).hexdigest() != pin["sha256"]:
+                    raise ValueError(f"{description} provider differs from reviewed archive: {provider}")
+                providers[provider] = BytesIO(payload)
+        return providers
+
+    if target in TAB["PLACEMENT_TARGETS"]:
+        TAB["placement_records"](checked_providers(TAB["PLACEMENT_FEATURES"], "Placement"))
+    if target == "art":
+        TAB["verify_art"](checked_providers(TAB["ART_PROVIDERS"], "Embedded art"))
+    data = local_archive(record["file"]["url"])
+    if len(data) != record["file"]["size"] or sha256(data).hexdigest() != pack_pin["sha256"]:
+        raise ValueError("Pack archive differs from the reviewed lock")
+    with ZipFile(BytesIO(data)) as archive:
+        if archive.namelist().count("horizon-modpack.toml") != 1:
+            raise ValueError("Expected exactly one pack manifest")
+        manifest = tomllib.loads(archive.read("horizon-modpack.toml").decode())
+    if (manifest["id"], manifest["version"]) != (PACK, pack_pin["version"]):
+        raise ValueError("Pack manifest has an unexpected ID or version")
+    require_exact(manifest["mods"], "Archive pack requirements")
+    return pack_pin, data
+
+
+def installed_instance(rows, home):
+    matches = [row for row in rows if row["id"] == INSTANCE]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one newly registered {INSTANCE} instance, found {len(matches)}")
+    entry = matches[0]
+    if entry["kind"] != "pack" or Path(entry["home"]).resolve() != home.resolve():
+        raise ValueError("Launcher registered Max in an unexpected directory")
+    return entry
+
+
+def smoke(launcher, index_path, target, output, *, run=subprocess.run):
+    if target not in TARGETS:
+        raise ValueError("Expected a stock Max target")
+    launcher = Path(launcher).resolve(strict=True)
+    index_path = Path(index_path).resolve(strict=True)
+    output = Path(output).absolute()
+    if not launcher.is_file() or not index_path.is_file():
+        raise ValueError("Expected a stock launcher executable and local index file")
+    if os.path.lexists(output):
+        raise ValueError("Smoke test output directory must be new")
+    index_bytes = index_path.read_bytes()
+    pack, data = preflight(json.loads(index_bytes), target)
+    output.mkdir()
+
+    game = output / "game"
+    game.mkdir()
+    home = game / "horizon-packs" / PACK / "home"
+    isolated_index = output / "index.json"
+    isolated_index.write_bytes(index_bytes)
+    env = dict(os.environ, HORIZON_HOME=str(game), HORIZON_MOD_INDEX=str(isolated_index),
+               HORIZON_LAUNCHER_HOME=str(output / "launcher"),
+               HORIZON_LAUNCHER_LOCATION_FILE=str(output / "location.json"),
+               HORIZON_LAUNCHER_NO_SELF_UPDATE="1")
+    write_json(output / "preflight.json", {"target": target, "pack": PACK, **pack})
+
+    def command(label, *args, read_json=True):
+        result = run([str(launcher), *args, "--json"], cwd=output, env=env, capture_output=True,
+                     encoding="utf-8", errors="replace")
+        (output / f"{label}.stdout").write_text(result.stdout, encoding="utf-8")
+        (output / f"{label}.stderr").write_text(result.stderr, encoding="utf-8")
+        if result.returncode:
+            raise ValueError(f"Launcher {label} failed with exit {result.returncode}")
+        if read_json:
+            return json.loads(result.stdout)
+
+    try:
+        fresh = command("fresh", "instance", "list")
+        if any(row["id"] == INSTANCE for row in fresh):
+            raise ValueError("The isolated launcher already has Max registered")
+        discovery = command("search", "mods", "search", "--source", "horizon", "--kind", "modpack",
+                            "Horizon Infinity Max")
+        if sum(row["id"] == PACK for row in discovery) != 1:
+            raise ValueError("Stock Horizon search did not uniquely discover Max")
+        command("install", "mods", "install", PACK, "--source", "horizon", read_json=False)
+        installed_instance(command("installed", "instance", "list"), home)
+        receipt = TAB["verify_install"](home, target, data)
+        files_expected = TAB["pins"](target)
+        if (receipt["verified"] != 119 or receipt["enabled"] != 86
+                or set(receipt["held_native"]) != {key for key, pin in files_expected.items()
+                                                   if pin["kind"] == "native-mod"}):
+            raise ValueError("Expected 119 verified packages, 86 enabled content and 33 held native")
+        for kind, directory in (("mod", "horizon-mods"), ("native-mod", "horizon-native-mods")):
+            actual = {path.name for path in (home / directory).glob("*.hmod")}
+            if actual != {f"{key}.hmod" for key, pin in files_expected.items() if pin["kind"] == kind}:
+                raise ValueError(f"Unexpected installed files under {directory}")
+        for attempt in (1, 2):
+            command(f"select-{attempt}", "instance", "select", INSTANCE, read_json=False)
+            rows = command(f"selected-{attempt}", "instance", "list")
+            selected = installed_instance(rows, home)
+            if [row for row in rows if row["selected"]] != [selected]:
+                raise ValueError(f"Launcher did not select Max on attempt {attempt}")
+    except (OSError, KeyError, TypeError, ValueError, BadZipFile) as error:
+        write_json(output / "report.json", {"ok": False, "target": target, "error": str(error)})
+        raise
+
+    report = {"ok": True, "target": target, "id": PACK, "version": pack["version"], "sha256": pack["sha256"],
+              "instance": INSTANCE, "selection_checks": 2, **receipt}
+    write_json(output / "report.json", report)
+    return report
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--launcher", type=Path, required=True)
+    parser.add_argument("--index", type=Path, required=True)
+    parser.add_argument("--target", choices=TARGETS, default="loot")
+    parser.add_argument("--output", type=Path, required=True, help="New short directory with an existing parent")
+    args = parser.parse_args(argv)
+    try:
+        report = smoke(args.launcher, args.index, args.target, args.output)
+    except (OSError, KeyError, TypeError, ValueError, BadZipFile) as error:
+        parser.exit(1, f"Max import smoke test failed: {error}\n")
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

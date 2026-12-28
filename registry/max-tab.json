@@ -692,5 +692,120 @@
       }
     },
     "lootr_source": "abb576ec1fc9ea3ca7854167e960366318caf20e667354c629af55ad99834f77"
+  },
+  "placement": {
+    "version": "0.1.0-experimental.119.7.1",
+    "sha256": "43bcb8b377e00d22a614a8eff973bef19bb2787969307a9937081ac220d86986",
+    "replace": {
+      "regions_unexplored": {
+        "version": "0.5.12+infinity.offset.1",
+        "sha256": "2c0f474c3dc4f2ffb518cd897a8560bb3d494148c8be4d6965883c954ed6cbce"
+      },
+      "repurposed_structures": {
+        "version": "0.1.11+infinity.pools.fungus.1",
+        "sha256": "5f937c68492ce72b819194c291c4fcba10006928c6120d15104209f518c3b140"
+      }
+    }
+  },
+  "station": {
+    "version": "0.1.0-experimental.119.8",
+    "description": "Private Max 119 JEI station feedback trial on Horizon 0ee5716. Build all 33 native mods before Play.",
+    "sha256": "496d0a8dc82b444858554f19082d2b0492b294de4c92bfbd7af612caaeee4cdd",
+    "replace": {
+      "jei_hzn": {
+        "version": "0.10.12+foundry.17.3",
+        "sha256": "203c023c714fea1338bda002a18805da5afc07c0fdc91876cddbd555b6a2166e"
+      }
+    },
+    "jei_source": "b713d85e9fb2080632083ff4c254b0c150653bfe89dd48e588f75f3199319ee5"
+  },
+  "art": {
+    "version": "0.1.0-experimental.119.8.1",
+    "sha256": "6004120f60847d1aa25b94828cc38ef1a71ae369f5d1c77c97d9a8bb0c283910",
+    "replace": {
+      "infinity_core": {
+        "version": "0.1.0+infinity.1.art.1",
+        "sha256": "b51434560821d0edb3a9e1616ef1a38fc9b15b96edcf6e05daeac23ca2408671"
+      },
+      "infinity_expedition_core": {
+        "version": "0.1.0+infinity.art.1",
+        "sha256": "0a3561e566df0db2a6c4e546f6816839a4c7ccc280ded1c30506430ab7075b8b"
+      },
+      "infinity_materials": {
+        "version": "0.1.1-atm8.8+infinity.art.1",
+        "sha256": "36b984da78da24e8dc027ba2be616d431d15fdc828cd8dd8b140e871af4918ee"
+      },
+      "infinity_workshop": {
+        "version": "0.1.0+infinity.art.1",
+        "sha256": "76a96fa533bcd7f610ae567fa4880a513fe18e2da8ed725c3fc5c9bf2ae0892a"
+      },
+      "infinity_workshop_capstone": {
+        "version": "0.1.0+infinity.art.1",
+        "sha256": "bad7d3abf8c6b34a8703734c6120b9fcff57a78d5e9009939a84c3904b40c02a"
+      }
+    },
+    "removed_zip": "overrides/resourcepacks/infinity-items-0.1.0-rc.3.zip",
+    "assets": {
+      "assets/infinity_core/items/infinity_core.json": {
+        "provider": "infinity_core",
+        "sha256": "8c536e5c8cb4c7574ada6c16b2f60d6f87ae0b13c2650e9207547c6becb1732d"
+      },
+      "assets/infinity_core/items/relay.json": {
+        "provider": "infinity_core",
+        "sha256": "89161990eaa3758a3e2eaf9139fbd94b03d8da8f15037aef78378719b5f40a5f"
+      },
+      "assets/infinity_core/models/item/infinity_core.json": {
+        "provider": "infinity_core",
+        "sha256": "21820b2cb310f2f6e0fd0f6bd144b64d74667ecf23d01a5fe6b31ea1a6842776"
+      },
+      "assets/infinity_core/models/item/relay.json": {
+        "provider": "infinity_core",
+        "sha256": "a2706b5342a6c9ee58aec65b51f3ed7bc26c96f0a6c6701fec4a96d2849851d8"
+      },
+      "assets/infinity_core/textures/item/infinity_core.png": {
+        "provider": "infinity_core",
+        "sha256": "5aeb921a1699204ebf95ada4a62f3bf38de85a2071facfae551d92001c0c742b"
+      },
+      "assets/infinity_core/textures/item/relay.png": {
+        "provider": "infinity_core",
+        "sha256": "8fcd595bb274b5c801c2322a9c7bc79b1b4ed2431bd32223cae51f3cd98a615e"
+      },
+      "assets/infinity_materials/items/silver_ingot.json": {
+        "provider": "infinity_materials",
+        "sha256": "c8ce40527c16af33995a02af65b4d66fd252820d8397081fa4d6b131bb91ba46"
+      },
+      "assets/infinity_materials/models/item/silver_ingot.json": {
+        "provider": "infinity_materials",
+        "sha256": "4101cb42420e518b045d9c1cfd7c80d5c1004d9b095816b2bf718d73480b9036"
+      },
+      "assets/infinity_materials/textures/item/silver_ingot.png": {
+        "provider": "infinity_materials",
+        "sha256": "13e2ab5d2ac97a255020e06aa11ced8517b97c59ea9a3d6ea378d9725ac2f3fa"
+      },
+      "assets/infinity_workshop/items/refined_glowstone_ingot.json": {
+        "provider": "infinity_workshop",
+        "sha256": "f52763b492f53372e03ee7d15ef842b951568d2863583211739b80730a585096"
+      },
+      "assets/infinity_workshop/models/item/refined_glowstone_ingot.json": {
+        "provider": "infinity_workshop",
+        "sha256": "2234ef0408a9e1389fccd92065e57664b6dd4ebf8ad13d950209e4f7771877d6"
+      },
+      "assets/infinity_workshop/textures/item/refined_glowstone_ingot.png": {
+        "provider": "infinity_workshop",
+        "sha256": "7a7837a50323ba357c149c9cc9a8212196f0aebaf1bca823879fa4a478d81d8a"
+      },
+      "assets/infinity_workshop_capstone/items/frontier_beacon_core.json": {
+        "provider": "infinity_workshop_capstone",
+        "sha256": "575d8e202026cb5906070a3b275df4d70f93dd868c43a66f2d8bd29c15da3b07"
+      },
+      "assets/infinity_workshop_capstone/models/item/frontier_beacon_core.json": {
+        "provider": "infinity_workshop_capstone",
+        "sha256": "614c8f026944507e6f43d496d3205932327ba13409339de486bf498219f56cee"
+      },
+      "assets/infinity_workshop_capstone/textures/item/frontier_beacon_core.png": {
+        "provider": "infinity_workshop_capstone",
+        "sha256": "3177cbe1db2020e93738b84e262889eedbc6a2593fc94fb5fe92ffa39ea605d4"
+      }
+    }
   }
 }

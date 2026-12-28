@@ -371,5 +371,41 @@
       "silentgems"
     ],
     "resolved_gaps": []
+  },
+  "placement": {
+    "candidate": "0.1.0-experimental.119.7.1",
+    "matched": 72,
+    "listed": false,
+    "additional_gaps": [
+      "powah",
+      "regions_unexplored",
+      "repurposed_structures",
+      "silentgems"
+    ],
+    "resolved_gaps": []
+  },
+  "station": {
+    "candidate": "0.1.0-experimental.119.8",
+    "matched": 72,
+    "listed": false,
+    "additional_gaps": [
+      "powah",
+      "regions_unexplored",
+      "repurposed_structures",
+      "silentgems"
+    ],
+    "resolved_gaps": []
+  },
+  "art": {
+    "candidate": "0.1.0-experimental.119.8.1",
+    "matched": 72,
+    "listed": false,
+    "additional_gaps": [
+      "powah",
+      "regions_unexplored",
+      "repurposed_structures",
+      "silentgems"
+    ],
+    "resolved_gaps": []
   }
 }

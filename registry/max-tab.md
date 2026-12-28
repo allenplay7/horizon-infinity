@@ -1,10 +1,10 @@
 # Max 119 in Horizon Modpacks
 
-**29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs the [56-mod edition](editions.md). The private 119-mod test keeps the same Max ID in an isolated catalog. Horizon Launcher 0.2.147 found Max through its Modpacks search, installed all 119 archives and registered a new instance. We used the stock launcher commands. The full graphical walkthrough remains open.
+**29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs the [56-mod edition](editions.md). The private 119-mod test keeps the same Max ID in an isolated catalog. Stock launcher commands on Windows 0.2.147 and 0.2.149 found Max in Modpacks, installed all 119 archives and registered a new instance. The signed-in graphical walkthrough remains open.
 
 ## Installing the private test
 
-1. Open the test catalog in Horizon Launcher. In **Mods → Modpacks**, choose **Horizon Infinity: Max**. Check for **0.1.0-experimental.119.7** before installing. This version includes the terrain fixes and the Lootr update. A listing for **0.1.0-rc.1** is the public 56-mod pack.
+1. Open the test catalog in Horizon Launcher. In **Mods → Modpacks**, choose **Horizon Infinity: Max**. Check for **0.1.0-experimental.119.8.1** before installing. This version includes the terrain and Lootr updates, the JEI transfer fix and five built-in Infinity item textures. A listing for **0.1.0-rc.1** is the public 56-mod pack.
 2. Use Minecraft **26.4.1** and Nightly **2026-12-28** (`0ee5716`). Use a short game directory on Windows. A deeply nested folder failed while staging the world registration archive.
 3. Select **Max** in the instance list. The launcher left the previous instance selected after installation. Review the 33 native projects in **Mods**. They run with your account's permissions. Only enable and build them if you trust them. The other 86 mods start enabled.
 4. Check for **33 compiled and zero left out**. Horizon can select a partially successful build. Stop if the engine, counts or version differ. Use a fresh test world and keep previous saves on the build that created them.
@@ -21,6 +21,9 @@ A fresh native build on `0342a42` stopped when Horizon's release list no longer 
 | experimental.119.5 with three updated packages | 74/119 | 119 | 86 |
 | experimental.119.6 with two further terrain fixes | 72/119 | 119 | 86 |
 | experimental.119.7 with Lootr and Frontier | 72/119 | 119 | 86 |
+| experimental.119.7.1 with six terrain repairs | 72/119 | 119 | 86 |
+| experimental.119.8 with JEI station feedback | 72/119 | 119 | 86 |
+| experimental.119.8.1 with embedded Infinity art | 72/119 | 119 | 86 |
 
 The fresh installer used to reject ClickThrough because its older SDK imported retired clipboard functions. Rebuilding ClickThrough, Clumps, Item Scroller, Nismo's Better Double Doors and Right-Click Crops against `0342a42` removed ten unused imports. Rust sources and capabilities stayed the same. The [two sets of archive hashes](max-tab.json) keep the variants separate. All 30 WASM modules in the revised build passed the import check.
 
@@ -28,7 +31,7 @@ The fresh installer used to reject ClickThrough because its older SDK imported r
 
 Aim at a block and press **Numpad 0** to toggle Jade. Open the inventory, hover over an item and press **R** to see its recipe. At a crafting table, use **+** to move available ingredients into the grid.
 
-The full test uses Jade for Horizon 0.1.4 in the tooltip slot previously occupied by GearBox WAILA and the existing native JEI `0.10.12+foundry.17.2`. The other 118 project IDs stay the same. Loading two tooltip providers or two recipe viewers together fails the verification.
+The full test uses Jade for Horizon 0.1.4 in the tooltip slot previously occupied by GearBox WAILA and native JEI `0.10.12+foundry.17.3` in the newest trial. The other 118 project IDs stay the same. Loading two tooltip providers or two recipe viewers together fails the verification.
 
 On the registered build, Jade correctly labeled a crafting table and toggled with Numpad 0. We supplied one apple crate and nine apples in a fresh Survival world. JEI displayed the recipe and filled the nine crafting slots. The player crafted a second crate and still had both after restarting. The test launched the selected client directly in the isolated pack home. The public Modpacks listing and signed-in graphical Play path remain separate checks.
 
@@ -82,16 +85,38 @@ The private 119.7 trial pairs Lootr `0.4.8+hz.0ee5716` with Infinity Expedition 
 
 The updated Lootr source passed 94 Rust tests and 83 tooling tests. The stock launcher installed all 119 projects from the corrected test index and compiled the 33 native projects. Our checker verified all 35 libraries and found no exclusions. The package remains a local compatibility preview.
 
-The [MaxLoot Survival test](../tests/max-loot.json) checked Jade and used JEI to craft a second apple crate. We prepared a seeded dungeon chest and collected ten items from six slots. The initial controller looked for an inventory instead of the Personal Loot container. We continued from the open chest and corrected the check. The same player retained all ten items and both crates after a restart. The chest stayed empty, the claim count remained one, and both Lootr advancements and the Frontier milestone stayed unlocked. Another player's personal claim in the same chest remains untested on this build.
+The [MaxLoot Survival test](../tests/max-loot.json) checked Jade and used JEI to craft a second apple crate. We prepared a seeded dungeon chest and collected ten items from six slots. The initial controller looked for an inventory instead of the Personal Loot container. We continued from the open chest and corrected the check. The same player retained all ten items and both crates after a restart. The chest stayed empty, the claim count remained one, and both Lootr advancements and the Frontier milestone stayed unlocked. On a separate dedicated server, two Survival players visited the same prepared chest in succession. Jade identified the Personal Loot Chest. The first player took five of six stacks, leaving two gunpowder. The second received 11 stacks, including Farmer's Delight rope and tomato seeds, and emptied their own chest. After restart the first player found only the two gunpowder. Taking them left the total at two claims. Both saves were checked for separate inventories, one Lootr statistic per player and all three milestones. Simultaneous opens remain untested.
+
+## Checking JEI and Jade on a server
+
+The [paired furnace trials](../tests/max-stations.json) ran the same Survival setup on two isolated dedicated servers. Both loaded 104 shared mods. Each guest loaded all 119. Jade displayed the correct chest title in both directions. Only the stocked chest showed an emerald and the count seven.
+
+In 119.7.1, JEI reported a successful transfer even when the furnace held a full stack. In 119.8, our private Hipped JEI adaptation checks that enough matching items actually leave the selected stack and enter the station in the client's prediction. With an empty input, the Smelting **+** button moved the whole stack of eight raw gold. With 64 already present, JEI warned the player and all eight stayed in their inventory. We reopened the menus and checked both world saves. Server data matched both results. This test covers vanilla furnaces. Other stations and network delays still need testing.
+
+The same two trials checked six feature definitions in client and server caches. Two huge fungus predicates and four pool placements now decode. The dedicated server logged 268 distinct placement failures, down from 274 in 119.7. The six repaired entries account for the entire difference. Natural generation of those six features remains unverified.
+
+## Fresh installations and upgrades on 0.2.149
+
+The [Windows launcher checks](../tests/max-launcher.json) used fresh, separate profiles for 119.7, 119.7.1 and 119.8. Every import included 119 verified packages and 11 default files. Max appeared in the instance list. Horizon left the previous instance selected. Selecting Max twice and reading the list back after each selection worked in all three profiles. This launcher contains the [sidebar fix](https://github.com/horizon-rust/horizon/pull/30575). These checks used the CLI and did not exercise the graphical sidebar.
+
+**Keep the public 56-mod instance separate.** A fourth test imported public Max, selected it and ran the registry install again with private 119.7 under the same ID. Horizon retained the selected instance, a marker inside its saves folder, and six HUD defaults. It updated all 119 packages but skipped all four resource packs and the options file that loads them. The generic mod update command did not recognize the pack. This upgrade does not pass the fresh installation check. No existing campaign was used.
+
+The experimental.119.8.1 update carries the five Infinity sprites and their models and item definitions in four existing Infinity projects. A fifth project received an updated dependency. The test instance with missing defaults received all 15 art files through the next registry Install. Its 119 hashes, six HUD defaults, instance directory, selection and save marker all passed. We confirmed the upgrade created no options file and installed no ZIPs. The three third-party resource packs still depend on fresh installation or a launcher fix.
+
+On a separate fresh 119.8.1 import, all 119 mods ran in Survival with no legacy Infinity item ZIP. All five sprites rendered in the inventory and hotbar. Jade identified the crafting table and toggled with Numpad 0. JEI moved nine supplied apples into the crafting grid. Both crates, all five items and their textures survived a restart. This test used the directly launched client and isolated registered home. The third-party resource packs were present in this fresh profile.
 
 ## What still needs to ship
 
-- The [catalog comparison](../database/max-registry.json) tracks all 119 pins. For rc.119.2 at the last test, 12 projects had no public listing, 24 required versions were missing and seven files differed under the same version. A scheduled check reports changes without moving pins. Publication requires the matching builds, owner review and permission to distribute their contents.
+- On the 119.8.1 target the public catalog matched 59 of 86 content packages and 13 of 33 native packages. The gaps are 12 unlisted projects, 28 missing versions and seven different archives. The [catalog comparison](../database/max-registry.json) tracks all 119 pins and summarizes changes for each later trial. For rc.119.2 at the last test, 12 projects had no public listing, 24 required versions were missing and seven files differed under the same version. A scheduled check reports changes without moving pins. Publication requires the matching builds, owner review and permission to distribute their contents.
 - The stock installer accepts four resource packs and settings but rejects `overrides/new-world-datapacks/`. The separate rc.119.3 candidate adds [14 world ZIPs](max-world-packs.md) to the same 119 dependencies. Isolated tests of the proposed launcher change verified a 56-to-119 upgrade, rollback, preservation of existing saves and settings, and all 14 archive hashes. Public launcher and registry support are still pending.
 - A proposed Play check detects partial native builds, changed archive contents and missing installed projects while preserving optional disables. The checks used isolated Rust tests. A full graphical build and clean approved walkthrough are still needed.
 - Startup and crafting checks do not cover every machine or multiplayer interaction. Keep client and server builds matched.
 
 ## Maintainer checks
+
+To reproduce the eleven pack-owned content modules, run `python tools/max_modules.py --target art`. Their archive pins use zlib-ng. On a CPython 3.12 x64 release builder with standard zlib, first run `python -m pip install --only-binary=:all: --no-deps --require-hashes -r tools/requirements-max-build.txt` in an isolated build environment. The file pins the Linux and Windows wheels. Python builds with native zlib-ng can use the built-in encoder. The launcher never runs this build step.
+
+For a repeatable import check, use `python tools/max_import.py --launcher PATH_TO_EXE --index LOCAL_INDEX --target art --output NEW_DIRECTORY`. This maintainer test drives the stock CLI in an isolated profile. It leaves native projects disabled. Players use Horizon directly.
 
 Use an isolated registry profile and a [verified local Max source](../docs/max.md). Check the fresh profile immediately after import. Once the authorized native build finishes, export a fresh instance list and check the selected build. The checks do not enable mods or grant trust.
 
@@ -114,4 +139,4 @@ python tools/max_jade.py $freshPackHome $clientLog --toggle $shownPng $hiddenPng
 python tools/max_overlays.py $freshPackHome $clientLog --world MaxFoundry --tab-build $nativeReceipt --registered
 ```
 
-`watch-max.py --require-listed` fails until every exact archive and the pack are listed. `max_modules.py --world-packs DIR` also verifies the separate registration companion from its five locked inputs. The last overlay check requires a world created with all 14 ZIPs. Use `registered` for rc.119.2, `seeded` for the proposed world ZIP integration, `repaired` for experimental.119.5 `terrain` for experimental.119.6 and `loot` for experimental.119.7. The earlier tests use `full`, `cold` and `worlds`. Keep private archives, source trees and test catalogs local.
+`watch-max.py --require-listed` fails until every exact archive and the pack are listed. `max_modules.py --world-packs DIR` also verifies the separate registration companion from its five locked inputs. The last overlay check requires a world created with all 14 ZIPs. Use `registered` for rc.119.2, `seeded` for the proposed world ZIP integration, `repaired` for experimental.119.5, `terrain` for experimental.119.6, `loot` for experimental.119.7, `placement` for experimental.119.7.1, `station` for experimental.119.8 and `art` for experimental.119.8.1. The earlier tests use `full`, `cold` and `worlds`. Keep private archives, source trees and test catalogs local.
