@@ -1,0 +1,58 @@
+{
+  "veinminer": {
+    "version": "0.1.3+infinity.2",
+    "revision": "8d03b50f55c620b89ff3ddea022d134404fda0bd",
+    "base": "a045fb7ce494c6df9470394e62d32c9615aff8e4df4eee017fa93e305b17b90b",
+    "patch": "5d0fb877cfd5ae027d919b8605819849413c02115c5b6da1ae7a35ae785e323a",
+    "sha256": "42fcc67c1f9165bf4188989e5e885b29466bc89ecd9b53799b1df7ae38ea0fdd"
+  },
+  "autopickup": {
+    "version": "1.4.21+infinity.1",
+    "revision": "9d61cc9145d2ec675a8d52500f702b72b4e0aec1",
+    "base": "05df5ef81c3aff19d1bd02b67e24c666417906d922cf041edd501c3be963f872",
+    "patch": "3bd9a02e157ff6959181f3403d912b5990495b3ceb98d148f66a68bc2136bb4f",
+    "sha256": "20fbdef8309f7805960897db40c3107ae9d7a6cac9ce6135c3a6efbffa88d84b"
+  },
+  "columns": [
+    "blocks",
+    "block_drops",
+    "autopickup",
+    "pick_damage",
+    "miner_xp",
+    "inventory_gain",
+    "ground_items"
+  ],
+  "last_use_xp": [
+    482,
+    489,
+    489,
+    548
+  ],
+  "mending_xp": [
+    548,
+    548,
+    548,
+    567
+  ],
+  "mending_damage": [
+    100,
+    93,
+    93,
+    0
+  ],
+  "saved_xp": [
+    567,
+    15
+  ],
+  "runs": {
+    "no-drops": [12, false, true, [0, 12], [296, 296], {}, {}],
+    "control": [1, false, true, [12, 13], [296, 296], {}, {}],
+    "control-manual": [1, false, false, [13, 14], [296, 296], {}, {}],
+    "no-drops-manual": [12, false, false, [14, 26], [296, 296], {}, {}],
+    "plain-manual": [12, true, false, [26, 38], [296, 359], {}, {"minecraft:diamond": 12}],
+    "distant": [1, true, true, [38, 39], [359, 366], {"minecraft:diamond": 1}, {}],
+    "plain": [12, true, true, [39, 51], [366, 421], {"minecraft:diamond": 12}, {}],
+    "fortune": [12, true, true, [51, 63], [421, 482], {"minecraft:diamond": 31}, {}],
+    "silk": [12, true, true, [0, 12], [482, 482], {"minecraft:deepslate_diamond_ore": 6, "minecraft:diamond_ore": 6}, {}]
+  }
+}

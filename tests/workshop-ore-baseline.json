@@ -1,0 +1,33 @@
+{
+  "platform": "Windows dedicated Workshop, Horizon 0342a42, two Survival guests",
+  "vein_miner": {
+    "version": "0.1.3+infinity.1",
+    "sha256": "a045fb7ce494c6df9470394e62d32c9615aff8e4df4eee017fa93e305b17b90b"
+  },
+  "autopickup": {
+    "version": "1.4.21",
+    "sha256": "05df5ef81c3aff19d1bd02b67e24c666417906d922cf041edd501c3be963f872"
+  },
+  "setup": "Supplied ore fixtures and diamond pickaxes. One guest mined each fixture while the other observed. Manual-pickup runs disabled both Blocks and Block XP in AutoPickup by admin override.",
+  "initial": {"xp": [5, 15], "drive": {"chest": 93}},
+  "vein_input": {"minecraft:diamond_ore": 6, "minecraft:deepslate_diamond_ore": 6},
+  "single_input": {"minecraft:deepslate_diamond_ore": 1},
+  "columns": ["blocks", "block_drops", "autopickup", "pick_damage", "miner_xp", "inventory_gain", "ground_items"],
+  "runs": {
+    "plain": [12, true, true, [0, 12], [5, 59], {"minecraft:diamond": 12}, {}],
+    "fortune": [12, true, true, [12, 24], [59, 112], {"minecraft:diamond": 27}, {}],
+    "silk": [12, true, true, [0, 12], [112, 112], {"minecraft:diamond_ore": 6, "minecraft:deepslate_diamond_ore": 6}, {}],
+    "no-drops": [12, false, true, [0, 12], [112, 176], {}, {}],
+    "control": [1, false, true, [12, 13], [176, 182], {}, {}],
+    "control-manual": [1, false, false, [13, 14], [182, 182], {}, {}],
+    "no-drops-manual": [12, false, false, [14, 26], [182, 236], {}, {}],
+    "plain-manual": [12, true, false, [26, 38], [236, 296], {}, {"minecraft:diamond": 12}]
+  },
+  "xp_leaks_with_block_drops_disabled": {
+    "vein_miner_and_autopickup": 64,
+    "ordinary_break_with_autopickup": 6,
+    "vein_miner_with_autopickup_disabled": 54
+  },
+  "manual_pickup": {"minecraft:diamond": 12},
+  "first_save": {"xp": [296, 15], "drive": {"chest": 93}, "block_drops": true, "autopickup_default": true}
+}

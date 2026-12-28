@@ -1,0 +1,67 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 1708b99..bfaf6c4 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -167,7 +167,7 @@ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+ 
+ [[package]]
+ name = "mod-autopickup"
+-version = "1.4.21"
++version = "1.4.21+infinity.1"
+ dependencies = [
+  "horizon-mod-api",
+  "log",
+diff --git a/Cargo.toml b/Cargo.toml
+index b08de89..0929136 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "mod-autopickup"
+-version = "1.4.21"
++version = "1.4.21+infinity.1"
+ edition = "2024"
+ license = "AGPL-3.0-only"
+ publish = false
+@@ -16,4 +16,4 @@ horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api", features =
+ 
+ # The SDK build this mod is made for: `cargo horizon-mod update` moves it.
+ [package.metadata.horizon]
+-sdk = "4d72ee15124290ff73153c4e6ae696e730b69484"
++sdk = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+diff --git a/horizon-mod.toml b/horizon-mod.toml
+index 7e82b03..1b35dc6 100644
+--- a/horizon-mod.toml
++++ b/horizon-mod.toml
+@@ -1,6 +1,6 @@
+ id = "autopickup"
+ name = "AutoPickup"
+-version = "1.4.21"
++version = "1.4.21+infinity.1"
+ description = "What you break, kill or harvest goes straight into your inventory, and only yours."
+ authors = ["Lukarbonite"]
+ license = "AGPL-3.0"
+@@ -11,5 +11,5 @@ side = "server"
+ capabilities = ["registries"]
+ 
+ [wasm]
+-sha512 = "69217f17f1ce28f726851e5e3bb035f65b02a09e43b844b775c96ff0a67f93253f69e0e87dc91e83e3dd3bfa8c9f552d6974f6bad75098a238fb032f45072441"
++sha512 = "baea9e4ebf2a5c98b430b7784aec26750d20860a5fca68c12b9a06be137fa9e71884cc42ee13ca95541e3718cc5b750e0565189bd756d1f17588de60af69266b"
+ toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
+diff --git a/src/lib.rs b/src/lib.rs
+index 3564a2e..c9faf63 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -207,10 +207,8 @@ impl Hooks for Mod {
+             return Flow::Continue;
+         };
+         state.owners.remember_broken(owner, dimension, pos, block);
+-        if state.settings.is_on(owner, Toggle::BlockXp) {
+-            state.xp.add(owner, event.experience);
+-            event.experience = 0;
+-        }
++        // Experience here is provisional. Horizon applies block_drops after
++        // this callback. Let orb_joins collect XP only if the orb is emitted.
+         Flow::Continue
+     }
+ 

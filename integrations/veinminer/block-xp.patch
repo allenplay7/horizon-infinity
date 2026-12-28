@@ -1,0 +1,64 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 8920b25..4c57b37 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -167,7 +167,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+ 
+ [[package]]
+ name = "mod-gearbox-veinminer"
+-version = "0.1.3+infinity.1"
++version = "0.1.3+infinity.2"
+ dependencies = [
+  "horizon-mod-api",
+  "log",
+diff --git a/Cargo.toml b/Cargo.toml
+index 0722d23..5c3e46f 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "mod-gearbox-veinminer"
+-version = "0.1.3+infinity.1"
++version = "0.1.3+infinity.2"
+ edition = "2024"
+ 
+ [dependencies]
+diff --git a/horizon-mod.toml b/horizon-mod.toml
+index d3cd976..ba84ab4 100644
+--- a/horizon-mod.toml
++++ b/horizon-mod.toml
+@@ -1,6 +1,6 @@
+ id = "gearbox_veinminer"
+ name = "Vein Miner"
+-version = "0.1.3+infinity.1"
++version = "0.1.3+infinity.2"
+ description = "Hold the vein key while breaking a block to mine the whole connected vein, or dig in shapes (3x3, 5x5, tunnels, staircases). Enchantments apply per block and each block costs hunger. Inspired by FTB Ultimine; an independent reimplementation."
+ authors = ["HerculeWu"]
+ # A wasm mod: Rust in src/, built to mod.wasm by `cargo horizon-mod build --wasm` against the SDK build Cargo.toml pins, beside data/ and assets/.
+@@ -10,5 +10,5 @@ side = "both"
+ capabilities = ["registries"]
+ 
+ [wasm]
+-sha512 = "8b512638d676486e02857dcd02348d5736531d2a529dd094faea55d12769800fedb5e85a0542371ec6df56783e9a9180567e14207e6ddbb8f80c2a0e9072a5d6"
++sha512 = "14fdff7cdf7d277813421f8d17d97bc256121c28ccc229214a39967b47219912c79e41f5211e498a17ee9ce4127276fb7f6c72043a560f1f74fe21c676549ce2"
+ toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
+diff --git a/src/lib.rs b/src/lib.rs
+index 1b70371..f0e0490 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -410,6 +410,15 @@ impl Hooks for VeinMiner {
+             let ok = matches!(level.pop_resource(host, origin, stack), Ok(Some(_)));
+             popped.push((count, ok));
+         }
++        // BlockDropsEvent precedes the engine's block_drops check. The
++        // merged orb award bypasses that check, unlike pop_resource.
++        let experience = if experience > 0
++            && matches!(level.game_rule(&*host, "minecraft:block_drops"), Ok(Some(GameRuleValue::Bool(true))))
++        {
++            experience
++        } else {
++            0
++        };
+         if experience > 0 {
+             let [x, y, z] = origin.map(|v| f64::from(v) + 0.5);
+             level.award_experience(host, x, y, z, experience);
