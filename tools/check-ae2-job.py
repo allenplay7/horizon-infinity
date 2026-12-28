@@ -18,6 +18,8 @@ from horizon_chunks import _NBT, _read_region, _region_folder, chunk_at, decode
 STORAGE = {f"ae2:{size}k_crafting_storage" for size in (1, 4, 16, 64, 256)}
 CPU_BLOCKS = STORAGE | {"ae2:crafting_unit", "ae2:crafting_accelerator", "ae2:crafting_monitor"}
 CONTAINERS = {"minecraft:barrel": 27, "minecraft:chest": 27, "minecraft:hopper": 5}
+HOPPER_CART = "minecraft:hopper_minecart"
+HOPPER_CART_SLOTS = 5
 JOB = "ae2_crafting_job"
 ENTITY_DATA_VERSION = 5141
 RESOURCE_ID = re.compile(r"(?:[a-z0-9_.-]+:)?[a-z0-9_./-]+")
@@ -71,13 +73,19 @@ def saved_block(world, dimension, position, allowed):
 
 
 def stored_cpu(block, entity, slot):
-    """Read one CPU stack. Refuse missing or ambiguous items."""
-    if block not in CONTAINERS or not entity or not isinstance(entity.get("Items"), list):
+    if block not in CONTAINERS or not entity:
         raise ValueError("Expected a supported container")
+    return cpu_in_slot(entity, slot, CONTAINERS[block])
+
+
+def cpu_in_slot(container, slot, size):
+    """Read one CPU stack. Refuse missing or ambiguous items."""
+    if not 0 <= slot < size or not isinstance(container.get("Items"), list):
+        raise ValueError("Expected a saved container slot")
     slots = {}
-    for entry in entity["Items"]:
+    for entry in container["Items"]:
         index = typed(entry["Slot"], 1)
-        if index in slots or not 0 <= index < CONTAINERS[block]:
+        if index in slots or not 0 <= index < size:
             raise ValueError("Invalid container slot")
         slots[index] = entry
     return cpu_item(slots[slot])
@@ -98,15 +106,15 @@ def cpu_item(item):
     return item_id, data
 
 
-def loose_cpus(world, dimension, position):
-    """Find top-level CPU drop candidates in one saved entity column."""
+def saved_entities(world, dimension, position):
+    """Yield top-level entities in one saved entity column."""
     x, _, z = position
     point = x // 16, z // 16
     rx, rz = (coordinate // 32 for coordinate in point)
     folder = _region_folder(world, dimension).with_name("entities")
     records = list(_read_region(folder / f"r.{rx}.{rz}.mca", rx, rz, only=point))
     if not records:
-        return []
+        return
     root = _CpuNBT(records[0][1]).root()
     if typed(root["DataVersion"], 3) != ENTITY_DATA_VERSION or typed(root["Position"], 11) != point:
         raise ValueError("Unexpected entity chunk version or position")
@@ -114,11 +122,30 @@ def loose_cpus(world, dimension, position):
     if not isinstance(entities, list):
         raise ValueError("Missing saved entity list")
 
-    found = []
     for entity in entities:
         kind = entity["id"]
         if not isinstance(kind, str) or not RESOURCE_ID.fullmatch(kind):
             raise ValueError("Invalid saved entity ID")
+        yield kind, entity
+
+
+def entity_block(entity, position):
+    coords = entity["Pos"]
+    if not isinstance(coords, list) or len(coords) != 3:
+        raise ValueError("Invalid saved entity position")
+    axes = [typed(coord, 6) for coord in coords]
+    if not all(isfinite(coord) for coord in axes):
+        raise ValueError("Invalid saved entity coordinates")
+    x, y, z = (floor(axis) for axis in axes)
+    if (x // 16, z // 16) != (position[0] // 16, position[2] // 16):
+        raise ValueError("Entity is outside the saved entity chunk")
+    return x, y, z
+
+
+def loose_cpus(world, dimension, position):
+    """Find top-level CPU drop candidates in one saved entity column."""
+    found = []
+    for kind, entity in saved_entities(world, dimension, position):
         if kind not in ("minecraft:item", "item"):
             continue
         item = entity["Item"]
@@ -132,13 +159,7 @@ def loose_cpus(world, dimension, position):
         if (item_id not in STORAGE and item.keys() <= {"id", "count", "components"}
                 and item.get("components", {}) == {} and typed(item["count"], 3) > 0):
             continue
-        coords = entity["Pos"]
-        if not isinstance(coords, list) or len(coords) != 3:
-            raise ValueError("Invalid dropped item's position")
-        px, py, pz = (typed(coord, 6) for coord in coords)
-        if not all(isfinite(coord) for coord in (px, py, pz)) or (floor(px) // 16, floor(pz) // 16) != point:
-            raise ValueError("Dropped item is outside the saved entity chunk")
-        found.append((item, (floor(px), floor(py), floor(pz)), entity))
+        found.append((item, entity_block(entity, position), entity))
     return found
 
 
@@ -254,6 +275,33 @@ def job_status(cpu):
         return 2, ("Cannot verify a saved AE2 job. The job data is invalid or unsupported.",)
 
 
+def check_cart_job(world, dimension, position, slot):
+    if not 0 <= slot < HOPPER_CART_SLOTS:
+        return 2, ("Hopper minecart slot must be between 0 and 4.",)
+    try:
+        carts = [entity for kind, entity in saved_entities(world, dimension, position)
+                 if kind == HOPPER_CART and entity_block(entity, position) == position]
+    except FileNotFoundError:
+        return 2, ("Cannot verify a hopper minecart. The world or entity region is missing.",)
+    except (OSError, ValueError, KeyError, TypeError, struct.error, zlib.error):
+        return 2, ("Cannot verify a hopper minecart. Check the dimension, coordinates and entity chunk data.",)
+    if not carts:
+        return 2, ("No saved hopper minecart found at those block coordinates.",)
+    if len(carts) != 1:
+        return 2, ("Multiple saved hopper minecarts found at those block coordinates.",)
+    try:
+        if "LootTable" in carts[0]:
+            raise ValueError("Pending loot replaces saved inventory")
+        _, cpu = cpu_in_slot(carts[0], slot, HOPPER_CART_SLOTS)
+    except (ValueError, KeyError, TypeError):
+        return 2, ("Cannot verify a single Crafting Storage item or job-bearing CPU item in this hopper minecart slot.",)
+    location = f"Hopper minecart at block {position}, slot {slot}."
+    if JOB not in cpu:
+        return 0, ("No saved AE2 job on the Crafting Storage item in this hopper minecart slot.", location)
+    status, lines = job_status(cpu)
+    return status, (*lines, location)
+
+
 def check_loose_job(world, dimension, position):
     try:
         items = loose_cpus(world, dimension, position)
@@ -303,10 +351,14 @@ def main(argv=None):
                       help="read one CPU item in a barrel, chest or hopper, starting at slot 0")
     mode.add_argument("--loose-item", action="store_true",
                       help="read one dropped CPU item in the X/Z chunk, at any Y")
+    mode.add_argument("--hopper-cart-slot", type=int, metavar="N",
+                      help="read one CPU item in a hopper minecart at the given block, slots 0 through 4")
     args = parser.parse_args(argv)
     point = args.x, args.y, args.z
     if args.loose_item:
         status, lines = check_loose_job(args.world, args.dimension, point)
+    elif args.hopper_cart_slot is not None:
+        status, lines = check_cart_job(args.world, args.dimension, point, args.hopper_cart_slot)
     else:
         status, lines = check_job(args.world, args.dimension, point, args.container_slot)
     print("\n".join(lines))

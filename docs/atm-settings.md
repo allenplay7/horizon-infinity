@@ -52,6 +52,7 @@ The dedicated Outlands host matched **2 of 2** fields, AE2 channels and the Vein
 | --- | --- |
 | Powah | The starter furnator generates 80 FE/t and transfers up to 240 FE/t in ATM. Horizon compiles 20 FE/t and 80 FE/t for those limits. The 20,000 FE buffer, 1,000,000 FE starter cell, 1,000 FE/t cell limit and 500 FE/t cable limit match. |
 | Refined Storage | The ATM controller buffer is 50,000 FE. Horizon compiles 32,000 FE. Full Outlands keeps energy enabled and adds a [local Miner connection](outlands-power.md). The ATM disk and grid power draws are recorded without a verified Horizon setting for those fields. |
+| Mekanism upgrades | Workshop uses a multiplier of 10. ATM10 uses 16. A [dedicated server trial](#enrichment-chamber-test) tested both with the same four machines. |
 | Mekanism ore placement | The full Workshop installer uses ten placement bands from ATM10 8.8. The original Materials build used five. The port lacks a matching salt ore block. [Workshop ore settings](../integrations/materials/README.md#atm10-ore-settings) · [675-chunk comparison](../tests/workshop-ore-survey.json) |
 | Iron Furnaces | The sampled furnace storage tiers, speeds and generation values match. The port emits a recipe XP-cap field that this native pin does not read. |
 | Extreme Reactors and Integrated Dynamics | ATM exposes reactor production multipliers and wider network tuning. The pinned Horizon packages have no verified setting for those fields. The sampled Fluidizer draw of 25 and Integrated Dynamics battery capacity of 1,000,000 match. |
@@ -59,6 +60,21 @@ The dedicated Outlands host matched **2 of 2** fields, AE2 channels and the Vein
 | Explorer and Nature compasses | Papillon Compass is an alternative. Search-radius and sampling settings use different algorithms, and a matching cap was not established. |
 | FTB Ultimine | The 64-block limit carries over. The implementations apply exhaustion differently, so the two numbers use different scales. |
 | JEI, Lootr, EnderStorage and DimStorage | JEI row and column limits have a stock mapping. The item blacklist still needs a separate review. The pinned DimStorage and EnderStorage archives register their own config files. No corresponding ATM override was observed for either package or for Lootr. |
+
+## Enrichment Chamber test
+
+With one Speed Upgrade, an iron ore finished eight ticks sooner in the trial and drew 335 more whole FE from the buffer. Each machine made two iron dust per ore. These are active server ticks, excluding time spent waiting for power.
+
+| Speed / Energy upgrades | Workshop ticks | Trial ticks | Workshop cost | Trial cost |
+| --- | ---: | ---: | ---: | ---: |
+| 0 / 0 | 200 | 200 | 4,000 FE | 4,000 FE |
+| 1 / 0 | 149 | 141 | 5,304.4 FE | 5,640 FE |
+| 1 / 1 | 149 | 141 | 3,993.2 FE | 4,004.4 FE |
+| 8 / 8 | 20 | 12 | 4,000 FE | 3,840 FE |
+
+The table converts joules at 2.5 J per FE. The machine draws whole FE and keeps fractional credit for the next tick. In the first row with a Speed Upgrade, the stock run drew 5,305 FE and kept 0.6 FE of credit. The second run started with the saved credits. With eight Energy Upgrades, the buffer grew from 80,000 to 128,000 FE.
+
+We supplied ore, upgrades and power by command. Both runs included an empty buffer and a dedicated server restart mid-cycle. The [recorded cases](../tests/workshop-mekanism-upgrades.json) and [timing checks](../tests/test_workshop_mekanism_upgrades.py) compare the installed port with a development build using [ATM10 8.8](https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859)’s `maxUpgradeMultiplier` and the [Mekanism formulas](https://github.com/mekanism/Mekanism/blob/v1.21.1-10.7.19.85/src/main/java/mekanism/common/util/MekanismUtils.java#L326-L405). The installed Workshop build still uses 10. Finish jobs and drain upgraded buffers before switching to a smaller multiplier.
 
 ## Additional verified defaults
 

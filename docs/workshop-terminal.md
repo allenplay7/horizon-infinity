@@ -167,7 +167,7 @@ A [follow-up trial](../tests/workshop-cpu-pickup.json) reserved the loose item f
 
 **On current installs and `--job-controls`, keep a free slot and ask teammates to stand clear.** Neither build includes the trial. A loose item can still despawn. The trial does not restrict who can mine a CPU or control a shared order.
 
-**Check below the CPU before mining.** A hopper and a hopper minecart each collected a test copy of the job even with a player pickup target and a 300-tick delay. Lock the hopper and move the cart away first. If a CPU goes missing, check both inventories and any connected storage. We found the job and all 16 logs inside the collected CPU item.
+**Check below the CPU before mining.** A hopper and a hopper minecart each collected a test copy of the job even with a player pickup target and a 300-tick delay. Lock the hopper and move the cart away first. If a CPU goes missing, check both inventories and any connected storage. We found the job and all 16 logs inside the collected CPU item. In a stopped save, use the [hopper minecart check](outlands-terminal.md#check-a-saved-crafting-job) with the cart’s block coordinates and slot number. A second cart at the same coordinates makes the result ambiguous.
 
 ### When cancelled items stay in the CPU
 

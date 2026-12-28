@@ -72,6 +72,16 @@ def drop(stack, *, pos=(-8.5, 128.25, 537.75), kind="minecraft:item", owner=OWNE
     )
 
 
+def hopper_cart(*items, pos=(-2.5, -16.75, 530.5), kind="minecraft:hopper_minecart", fields=()):
+    return compound(
+        (8, "id", text(kind)),
+        (9, "Pos", nbt_list(6, *(struct.pack(">d", axis) for axis in pos))),
+        (11, "UUID", struct.pack(">iiiii", 4, 123456, 234567, 345678, 456789)),
+        (9, "Items", nbt_list(10, *items)),
+        *fields,
+    )
+
+
 class SavedCpuTests(unittest.TestCase):
     def setUp(self):
         self.world = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -209,10 +219,76 @@ class SavedCpuTests(unittest.TestCase):
         output = self.check(2, "Cannot verify a saved AE2 job.", mode)
         self.assertNotIn("private malformed data", output)
 
-    def test_loose_item_and_container_slot_are_exclusive(self):
-        with patch("sys.stderr", new_callable=StringIO), self.assertRaises(SystemExit) as error:
-            TOOL["main"]([str(self.world), *map(str, POS), "--loose-item", "--container-slot", "0"])
-        self.assertEqual(error.exception.code, 2)
+    def test_item_location_modes_are_exclusive(self):
+        loose = ("--loose-item",)
+        stored = ("--container-slot", "0")
+        cart = ("--hopper-cart-slot", "0")
+        for args in (*loose, *stored), (*loose, *cart), (*stored, *cart):
+            with self.subTest(args=args):
+                with patch("sys.stderr", new_callable=StringIO), self.assertRaises(SystemExit) as error:
+                    TOOL["main"]([str(self.world), *map(str, POS), *args])
+                self.assertEqual(error.exception.code, 2)
+
+    def test_hopper_cart_reads_saved_slots_at_exact_block_without_writing(self):
+        loaded = job(0, ((LOG, 16),), fields=(number(4, "sequence", 42),))
+        monitor = item(loaded, item_id="ae2:crafting_monitor", entity="ae2:crafting_monitor",
+                       extra=(number(1, "Slot", 0),))
+        idle_storage = item(extra=(number(1, "Slot", 4),))
+        region = self.save_loose(hopper_cart(monitor, idle_storage),
+                                 hopper_cart(idle_storage, pos=(-2.5, -17.25, 530.5)),
+                                 hopper_cart(kind="minecraft:chest_minecart"), drop(item(loaded)),
+                                 dimension="the_nether", external=True)
+        paths = region, region.with_name("c.-1.33.mcc")
+        before = [(path.read_bytes(), path.stat().st_mtime_ns) for path in paths]
+        nether = ("--dimension", "minecraft:the_nether")
+        output = self.check(1, "Saved AE2 job is return waiting.", ("--hopper-cart-slot", "0", *nether))
+        self.assertIn("Job sequence 42.", output)
+        self.assertIn("Held stock 16 raw units across 1 resource types.", output)
+        self.assertIn("Hopper minecart at block (-3, -17, 530), slot 0.", output)
+        self.assertNotIn("123456", output)
+        self.assertNotIn("pickup target", output)
+        self.check(0, "No saved AE2 job on the Crafting Storage item", ("--hopper-cart-slot", "4", *nether))
+        self.assertEqual([(path.read_bytes(), path.stat().st_mtime_ns) for path in paths], before)
+
+    def test_hopper_cart_rejects_missing_ambiguous_or_invalid_entities(self):
+        mode = ("--hopper-cart-slot", "0")
+        self.check(2, "The world or entity region is missing.", mode)
+        self.save_loose(hopper_cart(kind="minecraft:chest_minecart"), hopper_cart(pos=(-3, -18, 530)))
+        self.check(2, "No saved hopper minecart found", mode)
+        storage = item(extra=(number(1, "Slot", 0),))
+        self.save_loose(hopper_cart(storage), hopper_cart(pos=(-3, -17, 530)))
+        self.check(2, "Multiple saved hopper minecarts found", mode)
+        for pos in ((-16.01, -17, 530), (-3, float("nan"), 530), (-3, 530)):
+            with self.subTest(pos=pos):
+                self.save_loose(hopper_cart(storage), hopper_cart(pos=pos))
+                self.check(2, "Check the dimension, coordinates and entity chunk data.", mode)
+        self.save_loose(hopper_cart(storage), version=5140)
+        self.check(2, "Check the dimension, coordinates and entity chunk data.", mode)
+
+    def test_hopper_cart_rejects_invalid_slot_or_job(self):
+        mode = ("--hopper-cart-slot", "0")
+        storage = item(extra=(number(1, "Slot", 0),))
+        cases = (
+            hopper_cart(),
+            hopper_cart(storage, storage),
+            hopper_cart(storage, item(extra=(number(1, "Slot", 5),))),
+            hopper_cart(item(extra=(number(3, "Slot", 0),))),
+            hopper_cart(item(count=2, extra=(number(1, "Slot", 0),))),
+            hopper_cart(item(item_id="ae2:crafting_unit", extra=(number(1, "Slot", 0),))),
+            hopper_cart(storage, fields=((8, "LootTable", text("private:pending")),)),
+            hopper_cart(storage, fields=((8, "Items", text("private ambiguous items")),)),
+        )
+        for index, cart in enumerate(cases):
+            with self.subTest(case=index):
+                self.save_loose(cart)
+                output = self.check(2, "Cannot verify", mode)
+                self.assertNotIn("private", output)
+        malformed = item((8, TOOL["JOB"], text("private malformed job")), extra=(number(1, "Slot", 0),))
+        self.save_loose(hopper_cart(malformed))
+        output = self.check(2, "The job data is invalid or unsupported.", mode)
+        self.assertNotIn("private malformed job", output)
+        for slot in ("-1", "5"):
+            self.check(2, "Hopper minecart slot must be between 0 and 4.", ("--hopper-cart-slot", slot))
 
     def test_cpu_item_waiting_to_return_materials(self):
         held = ((LOG, 15), (OUTPUT, 4))
@@ -313,6 +389,19 @@ class SavedCpuTests(unittest.TestCase):
 
 @unittest.skipUnless(QA, "requires the stopped Outlands CPU fixtures")
 class SavedCpuFixtureTests(unittest.TestCase):
+    def test_recovered_hopper_cart_job_from_dedicated_server(self):
+        world = Path(QA) / "workshop-core-pair" / "mek-cart-fixture"
+        status, lines = TOOL["check_cart_job"](world, "minecraft:overworld", (411, 225, 296), 0)
+        self.assertEqual(status, 1)
+        self.assertIn("Saved AE2 job is return waiting.", lines)
+        self.assertIn("Job sequence 180508.", lines)
+        self.assertIn("Held stock 16 raw units across 1 resource types.", lines)
+        self.assertIn("Hopper minecart at block (411, 225, 296), slot 0.", lines)
+        self.assertNotIn("target", " ".join(lines))
+        for pos, slot in [((411, 225, 296), 1), ((411, 226, 296), 0)]:
+            status, _ = TOOL["check_cart_job"](world, "minecraft:overworld", pos, slot)
+            self.assertEqual(status, 2)
+
     def test_interrupted_and_recovered_outlands_saves(self):
         point = (162, 29, 174)
         stopped = Path(QA)

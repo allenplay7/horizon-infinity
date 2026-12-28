@@ -36,6 +36,14 @@ python -B tools/check-ae2-job.py .\Server\InfinityHarvest 408 220 301 --containe
 
 Use a barrel, chest or hopper with one Crafting Storage or another CPU part carrying a saved job in the selected slot. If the checker reports **return waiting**, keep the item. [Replace it on the powered network](workshop-terminal.md) with room for the ingredients. Check for returned stock before starting another order. Empty slots, stacks of multiple CPUs and unknown data give exit code 2.
 
+If a hopper minecart collected the item, give the cart's saved block coordinates and the slot from 0 to 4, counting from the left. This example reads slot 0 of the cart at the Workshop test site.
+
+```powershell
+python -B tools/check-ae2-job.py .\Server\InfinityHarvest 411 225 296 --hopper-cart-slot 0
+```
+
+Use the block containing the cart when the world was saved. Multiple hopper minecarts in that block give exit code 2. The cart check reports the slot and the job on its item. Pickup targets are reported by `--loose-item` only.
+
 For a multiblock, start with the member with the lowest X, breaking ties by Y and then Z. Check the original location too if the shape changed. The result covers one saved block. It cannot tell you if a running network has power, room in a cell or an available assembler.
 
 The interrupted order recorded 64 planks remaining. The CPU already held 20 planks along with 11 logs. That left **44 to produce**. One of the 11 queued crafts was in flight. Counting it twice would overstate the work left.

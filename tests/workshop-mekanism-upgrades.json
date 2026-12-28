@@ -1,0 +1,75 @@
+{
+  "game": "26.4.1",
+  "nightly": "0342a42",
+  "mekanism": "0.4.0+hz.0342a42",
+  "native_sha256": "61b14432d0fd1404c7e06e6d58e7b75afcac0605a7940b128a493bc596109385",
+  "stock_multiplier": 10,
+  "workshop_trial": {
+    "date": "2026-12-28",
+    "profile": "Isolated Workshop dedicated server, 33 native projects, 15 WASM mods. One guest checked the UI.",
+    "port_commit": "614ef1a3d5898d3bdaecd5eeb2ce1b116023b15d",
+    "launcher_source_sha256": "1374a9316832813951124341e6bc28ffa4dfec7d223a2a9baac2838e854c12f6",
+    "standalone_archive_sha256": "9a90468264b8b8c111f80c85c34d3cb921500d44dc42a9f111e5e5836f3a7cc3",
+    "archive_scope": "Built and checked separately. The launcher used the native source tree before standalone packaging.",
+    "maxUpgradeMultiplier": 16,
+    "starting_dust_per_chamber": 2,
+    "starting_credit_fifths_of_fe": [0, 3, 4, 0],
+    "paused_at": 7,
+    "ticks": [200, 141, 141, 12],
+    "capacity_fe": [8000, 8000, 11313, 128000],
+    "spent_fe": [4000, 5640, 4004, 3840],
+    "ending_credit_fifths_of_fe": [0, 3, 2, 0],
+    "saved_dust_per_chamber": 4,
+    "rollback": "Loaded with stock after emptying all buffers. Original capacity limits returned and the outputs and credits survived."
+  },
+  "atm10_calculated": {
+    "version": "8.8",
+    "source": "https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859",
+    "model": "Workshop upgrade formula with the ATM10 multiplier",
+    "file": "overrides/config/Mekanism/general.toml",
+    "setting": "maxUpgradeMultiplier",
+    "multiplier": 16
+  },
+  "base": {
+    "ticks": 200,
+    "joules_per_tick": 50,
+    "capacity_joules": 20000,
+    "joules_per_fe": 2.5
+  },
+  "trial": {
+    "speed_wait_ticks": 20,
+    "capacity_probe_fe": 150000,
+    "active_ticks_before_starvation": 13,
+    "starved_ticks": 16,
+    "ticks_after_all_finished": 4,
+    "input_slot": 0,
+    "input": "minecraft:iron_ore",
+    "input_count": 1,
+    "output_slot": 1,
+    "output": "mekanism:dust_iron",
+    "output_count": 2,
+    "recipe": "mekanism:processing/iron/dust/from_ore"
+  },
+  "chambers": [
+    {
+      "position": [404, 225, 300], "speed": 0, "energy": 0,
+      "stock": {"ticks": 200, "joules_per_tick": 50, "capacity_fe": 8000, "spent_fe": 4000, "credit_fifths_of_fe": 0},
+      "atm10_calculated": {"ticks": 200, "joules_per_tick": 50, "capacity_whole_fe_equivalent": 8000, "energy_fe_equivalent": 4000}
+    },
+    {
+      "position": [406, 225, 300], "speed": 1, "energy": 0,
+      "stock": {"ticks": 149, "joules_per_tick": 89, "capacity_fe": 8000, "spent_fe": 5305, "credit_fifths_of_fe": 3},
+      "atm10_calculated": {"ticks": 141, "joules_per_tick": 100, "capacity_whole_fe_equivalent": 8000, "energy_fe_equivalent": 5640}
+    },
+    {
+      "position": [408, 225, 300], "speed": 1, "energy": 1,
+      "stock": {"ticks": 149, "joules_per_tick": 67, "capacity_fe": 10668, "spent_fe": 3994, "credit_fifths_of_fe": 4},
+      "atm10_calculated": {"ticks": 141, "joules_per_tick": 71, "capacity_whole_fe_equivalent": 11313, "energy_fe_equivalent": 4004.4}
+    },
+    {
+      "position": [410, 225, 300], "speed": 8, "energy": 8,
+      "stock": {"ticks": 20, "joules_per_tick": 500, "capacity_fe": 80000, "spent_fe": 4000, "credit_fifths_of_fe": 0},
+      "atm10_calculated": {"ticks": 12, "joules_per_tick": 800, "capacity_whole_fe_equivalent": 128000, "energy_fe_equivalent": 3840}
+    }
+  ]
+}
