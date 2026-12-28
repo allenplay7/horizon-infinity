@@ -1,0 +1,134 @@
+{
+  "candidate": "0.1.0-experimental.119.8.4.flowers.2",
+  "sha256": "f45c4a5c245a88471e717016cf3c6548dbfc0d3044e3e2abe76af6359c5ddbec",
+  "catalog": "private",
+  "launcher": "horizon-launcher 0.2.150",
+  "import_checks": {
+    "verified": 119,
+    "enabled": 86,
+    "held_native": 33,
+    "selected_twice": true,
+    "only_changed": [
+      "regions_unexplored"
+    ],
+    "gui_verified": false
+  },
+  "engine": "native-0ee5716-9f39ccc32235",
+  "compiled": 33,
+  "libraries": 35,
+  "excluded": [],
+  "defaults": {
+    "missing": [],
+    "changed": [],
+    "resource_packs_match": true
+  },
+  "dedicated": {
+    "mods": 104,
+    "archives": 71,
+    "wasm": 15,
+    "saved": true,
+    "placements_verified": 6,
+    "hyacinth_verified": true,
+    "registrations": {
+      "originals": 4,
+      "definitions": 98,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+      "bound": 98
+    },
+    "tall_flowers": {
+      "verified": true,
+      "cache": "2c38df3f957c8167",
+      "configured": "regions_unexplored:patch_tall_flowers",
+      "placed": "regions_unexplored:tall_flowers",
+      "provider_sha256": "72877fe890bc00b0c0767c156b15118d8c3c98933ce3a375b3a84dd7ed72b711"
+    }
+  },
+  "rejected_ids": {
+    "feature": {
+      "prior": 170,
+      "after": 169,
+      "fixed": [
+        "regions_unexplored:patch_tall_flowers"
+      ]
+    },
+    "placed feature": {
+      "prior": 267,
+      "after": 266,
+      "fixed": [
+        "regions_unexplored:tall_flowers"
+      ]
+    }
+  },
+  "field": {
+    "world": "MaxFlowers",
+    "assisted": true,
+    "natural_generation_verified": false,
+    "open_target": [
+      160,
+      159,
+      144
+    ],
+    "under_glass_target": [
+      160,
+      164,
+      144
+    ],
+    "open": {
+      "minecraft:lilac": 2,
+      "regions_unexplored:tassel": 10,
+      "minecraft:rose_bush": 65,
+      "regions_unexplored:day_lily": 29,
+      "minecraft:peony": 36,
+      "minecraft:lily_of_the_valley": 13,
+      "regions_unexplored:meadow_sage": 2
+    },
+    "under_glass": {
+      "minecraft:lily_of_the_valley": 20
+    },
+    "paired": 144,
+    "paired_per_chunk": {
+      "(9, 8)": 32,
+      "(9, 9)": 31,
+      "(10, 8)": 38,
+      "(10, 9)": 43
+    },
+    "unchanged_after_reopen": true,
+    "chunk_sha256_after_play": {
+      "(9, 8)": "fbc6b8da33e3c001e57e3c95562d660fef7378827ad10aa8f418457b4e5c3bdf",
+      "(9, 9)": "d3f2173c9a74c5c1f793e1d1c603eeff82c9dc858428adbba68724405e326d52",
+      "(10, 8)": "ec8a78e2051cb8faadc9fd25d1f61bc430755880479ecaca8c8435bfc6745e30",
+      "(10, 9)": "7b8b5fe9b802e6c259acdba02bd1832d590f166f5fc6c54c6be545385ff86e30"
+    }
+  },
+  "client": {
+    "enabled": 119,
+    "client_only": 15,
+    "decode_errors": 0,
+    "jade_target": "regions_unexplored:tassel",
+    "jade_halves": [
+      "lower",
+      "upper"
+    ],
+    "toggle": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 909,
+      "mod_name_pixels": 1953,
+      "panel_pixels": 11218
+    },
+    "jei": "jei_hzn",
+    "smithing_verified": [
+      "missing-third",
+      "missing-second",
+      "complete"
+    ],
+    "apple_slots_filled": 9,
+    "crate_uses_preview": "9 minecraft:apple",
+    "inventory_saved": {
+      "cratedelight:apple_crate": 2,
+      "minecraft:netherite_sword": 1
+    }
+  }
+}

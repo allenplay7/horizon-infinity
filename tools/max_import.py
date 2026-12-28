@@ -53,6 +53,11 @@ def preflight(index, target):
         if key not in expected:
             continue
         release = next(row for row in project["versions"] if row["version"] == expected[key]["version"])
+        if target in TAB["PREFLIGHT_TARGETS"]:
+            file = release["file"]
+            payload = local_archive(file["url"])
+            if len(payload) != file["size"] or sha256(payload).hexdigest() != expected[key]["sha256"]:
+                raise ValueError(f"Mod archive differs from the reviewed lock: {key}")
         for dependency in release.get("dependencies", []):
             rule = dependency["version"]
             if rule.startswith("="):

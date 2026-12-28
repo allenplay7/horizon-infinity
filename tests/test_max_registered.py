@@ -548,6 +548,17 @@ class RegisteredTests(unittest.TestCase):
         self.assertEqual(start["verified"]["trinkets"]["worn_slot"],
                          after["verified"]["trinkets"]["reopened_worn_slot"])
 
+    def test_same_blocked_id_can_need_a_different_version(self):
+        prior = dict(gaps={"jei_hzn": dict(reason="version", required="old"),
+                           "resolved": dict(reason="sha256")})
+        gaps = {"jei_hzn": dict(reason="version", required="current"), "new": dict(reason="unlisted")}
+        trial = dict(candidate="test", listed=False, matched=117, gaps=gaps)
+        detail = WATCH["summarize_trial"](prior, trial)
+        self.assertEqual(detail["additional_gaps"], ["new"])
+        self.assertEqual(detail["resolved_gaps"], ["resolved"])
+        self.assertEqual(detail["changed_gaps"], gaps)
+        self.assertEqual(detail["reasons"], {"version": 1, "unlisted": 1})
+
     def test_committed_report_accounts_for_every_project(self):
         report = json.loads((ROOT / "database/max-registry.json").read_bytes())
         self.assertEqual(report["candidate"], ROW["version"])
@@ -568,6 +579,15 @@ class RegisteredTests(unittest.TestCase):
                              + len(detail["resolved_gaps"]))
             self.assertTrue(set(detail["resolved_gaps"]).issubset(report["gaps"]))
             self.assertFalse(set(detail["additional_gaps"]) & report["gaps"].keys())
+            if target in TAB["PREFLIGHT_TARGETS"]:
+                pins = TAB["pins"](target)
+                gaps = {k: v for k, v in report["gaps"].items() if k not in detail["resolved_gaps"]}
+                gaps.update(detail["changed_gaps"])
+                self.assertEqual(detail["matched"] + len(gaps), len(pins))
+                self.assertEqual({k: row["required"] for k, row in gaps.items()},
+                                 {k: pins[k]["version"] for k in gaps})
+                actual = [row["reason"] for row in gaps.values()]
+                self.assertEqual(detail["reasons"], {reason: actual.count(reason) for reason in set(actual)})
         self.assertEqual(report["matched"] + len(report["gaps"]), len(PINS))
         for kind, info in report["counts"].items():
             keys = {k for k, p in PINS.items() if p["kind"] == kind}

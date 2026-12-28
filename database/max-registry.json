@@ -431,5 +431,239 @@
       "silentgems"
     ],
     "resolved_gaps": []
+  },
+  "preflight": {
+    "candidate": "0.1.0-experimental.119.8.4",
+    "matched": 72,
+    "listed": false,
+    "additional_gaps": [
+      "powah",
+      "regions_unexplored",
+      "repurposed_structures",
+      "silentgems"
+    ],
+    "resolved_gaps": [],
+    "reasons": {
+      "sha256": 7,
+      "unlisted": 12,
+      "version": 28
+    },
+    "changed_gaps": {
+      "chunkmap": {
+        "reason": "version",
+        "required": "0.3.0+infinity.2",
+        "current": "0.3.0",
+        "owners": [
+          "HerculeWu"
+        ]
+      },
+      "infinity_core": {
+        "reason": "unlisted",
+        "required": "0.1.0+infinity.1.art.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_expedition_core": {
+        "reason": "unlisted",
+        "required": "0.1.0+infinity.art.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_expedition_frontier": {
+        "reason": "unlisted",
+        "required": "0.1.1+hz.0ee5716",
+        "current": null,
+        "owners": []
+      },
+      "infinity_local_world_registrations": {
+        "reason": "unlisted",
+        "required": "0.1.0+originals.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_materials": {
+        "reason": "unlisted",
+        "required": "0.1.1-atm8.8+infinity.art.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_workshop": {
+        "reason": "unlisted",
+        "required": "0.1.0+infinity.art.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_workshop_capstone": {
+        "reason": "unlisted",
+        "required": "0.1.0+infinity.art.1",
+        "current": null,
+        "owners": []
+      },
+      "jei_hzn": {
+        "reason": "version",
+        "required": "0.10.12+foundry.17.4",
+        "current": "0.10.12",
+        "owners": [
+          "HippedPainter68"
+        ]
+      },
+      "lootr": {
+        "reason": "version",
+        "required": "0.4.8+hz.0ee5716",
+        "current": "0.4.7",
+        "owners": [
+          "allenplay7"
+        ]
+      },
+      "powah": {
+        "reason": "version",
+        "required": "0.2.78+infinity.loot.1",
+        "current": "0.2.78",
+        "owners": [
+          "AdLf0208"
+        ]
+      },
+      "regions_unexplored": {
+        "reason": "version",
+        "required": "0.5.12+infinity.offset.hyacinth.1",
+        "current": "0.5.12",
+        "owners": [
+          "AdLf0208"
+        ]
+      },
+      "repurposed_structures": {
+        "reason": "version",
+        "required": "0.1.11+infinity.pools.fungus.1",
+        "current": "0.1.11",
+        "owners": [
+          "AdLf0208"
+        ]
+      },
+      "silentgems": {
+        "reason": "version",
+        "required": "5.2.0+infinity.ore.1",
+        "current": "5.2.0",
+        "owners": [
+          "AdLf0208"
+        ]
+      }
+    }
+  },
+  "flowers": {
+    "candidate": "0.1.0-experimental.119.8.4.flowers.2",
+    "matched": 72,
+    "listed": false,
+    "additional_gaps": [
+      "powah",
+      "regions_unexplored",
+      "repurposed_structures",
+      "silentgems"
+    ],
+    "resolved_gaps": [],
+    "reasons": {
+      "sha256": 7,
+      "unlisted": 12,
+      "version": 28
+    },
+    "changed_gaps": {
+      "chunkmap": {
+        "reason": "version",
+        "required": "0.3.0+infinity.2",
+        "current": "0.3.0",
+        "owners": [
+          "HerculeWu"
+        ]
+      },
+      "infinity_core": {
+        "reason": "unlisted",
+        "required": "0.1.0+infinity.1.art.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_expedition_core": {
+        "reason": "unlisted",
+        "required": "0.1.0+infinity.art.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_expedition_frontier": {
+        "reason": "unlisted",
+        "required": "0.1.1+hz.0ee5716",
+        "current": null,
+        "owners": []
+      },
+      "infinity_local_world_registrations": {
+        "reason": "unlisted",
+        "required": "0.1.0+originals.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_materials": {
+        "reason": "unlisted",
+        "required": "0.1.1-atm8.8+infinity.art.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_workshop": {
+        "reason": "unlisted",
+        "required": "0.1.0+infinity.art.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_workshop_capstone": {
+        "reason": "unlisted",
+        "required": "0.1.0+infinity.art.1",
+        "current": null,
+        "owners": []
+      },
+      "jei_hzn": {
+        "reason": "version",
+        "required": "0.10.12+foundry.17.4",
+        "current": "0.10.12",
+        "owners": [
+          "HippedPainter68"
+        ]
+      },
+      "lootr": {
+        "reason": "version",
+        "required": "0.4.8+hz.0ee5716",
+        "current": "0.4.7",
+        "owners": [
+          "allenplay7"
+        ]
+      },
+      "powah": {
+        "reason": "version",
+        "required": "0.2.78+infinity.loot.1",
+        "current": "0.2.78",
+        "owners": [
+          "AdLf0208"
+        ]
+      },
+      "regions_unexplored": {
+        "reason": "version",
+        "required": "0.5.12+infinity.offset.hyacinth.flowers.2",
+        "current": "0.5.12",
+        "owners": [
+          "AdLf0208"
+        ]
+      },
+      "repurposed_structures": {
+        "reason": "version",
+        "required": "0.1.11+infinity.pools.fungus.1",
+        "current": "0.1.11",
+        "owners": [
+          "AdLf0208"
+        ]
+      },
+      "silentgems": {
+        "reason": "version",
+        "required": "5.2.0+infinity.ore.1",
+        "current": "5.2.0",
+        "owners": [
+          "AdLf0208"
+        ]
+      }
+    }
   }
 }

@@ -827,5 +827,26 @@
         "sha256": "9829e90ac9bb2b71f23b99f44fb5656658f60c8479231caa4189d33e6be17d02"
       }
     }
+  },
+  "preflight": {
+    "version": "0.1.0-experimental.119.8.4",
+    "sha256": "ee76f54fea29feea5023430f5536a75763d6af62ecdfb5cad8b90c7f1dde66c7",
+    "jei_source": "1d3ea011ee0de83547b6cb533c16bd400b0399243ac4624d5eea002b4ca5c56b",
+    "replace": {
+      "jei_hzn": {
+        "version": "0.10.12+foundry.17.4",
+        "sha256": "d3ad857bf4828be3ea80454b11013befd7f56dd1426753ebb52b0edd5fd694c1"
+      }
+    }
+  },
+  "flowers": {
+    "version": "0.1.0-experimental.119.8.4.flowers.2",
+    "sha256": "f45c4a5c245a88471e717016cf3c6548dbfc0d3044e3e2abe76af6359c5ddbec",
+    "replace": {
+      "regions_unexplored": {
+        "version": "0.5.12+infinity.offset.hyacinth.flowers.2",
+        "sha256": "72877fe890bc00b0c0767c156b15118d8c3c98933ce3a375b3a84dd7ed72b711"
+      }
+    }
   }
 }

@@ -4,6 +4,7 @@ The scheduled job reports gaps without modifying pins. A revoked package,
 ambiguous index, or changed file for an already listed pack version is an error.
 """
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 import runpy
@@ -47,12 +48,23 @@ def compare(index, target="registered"):
                 counts=result, gaps=gaps)
 
 
+def summarize_trial(baseline, trial):
+    """Keep the new required version visible even when an ID was already blocked."""
+    gaps = trial["gaps"]
+    original = baseline["gaps"]
+    return dict(candidate=trial["candidate"], matched=trial["matched"], listed=trial["listed"],
+                additional_gaps=sorted(gaps.keys() - original.keys()),
+                resolved_gaps=sorted(original.keys() - gaps.keys()),
+                reasons=dict(sorted(Counter(row["reason"] for row in gaps.values()).items())),
+                changed_gaps={key: row for key, row in gaps.items() if row != original.get(key)})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, help="Use a saved Horizon catalog")
     parser.add_argument("--output", type=Path, help="Save a report to this path instead of database/")
     parser.add_argument("--target", choices=TAB["STOCK_TARGETS"], default="registered",
-                        help="Use placement, station, art, hyacinth or references to audit separate local trials")
+                        help="Use preflight for the 119.8.4 preview or flowers for the separate Regions test")
     parser.add_argument("--require-listed", action="store_true", help="Require all exact pins and the Max entry")
     args = parser.parse_args()
     data = args.index.read_bytes() if args.index else VERIFY["download"](VERIFY["INDEX"], 32 * 1024 * 1024)
@@ -62,15 +74,20 @@ def main():
         for target in TAB["REPAIRED"]:
             section = "experimental" if target == "repaired" else target
             other = compare(catalog, target)
-            report[section] = dict(candidate=other["candidate"], matched=other["matched"],
-                                   listed=other["listed"],
-                                   additional_gaps=sorted(other["gaps"].keys() - report["gaps"].keys()),
-                                   resolved_gaps=sorted(report["gaps"].keys() - other["gaps"].keys()))
+            detail = summarize_trial(report, other)
+            if target not in TAB["PREFLIGHT_TARGETS"]:
+                del detail["changed_gaps"], detail["reasons"]
+            report[section] = detail
     filename = "max-registry.json" if args.target == "registered" else f"max-{args.target}.json"
     output = args.output or ROOT / "database" / filename
     output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8", newline="\n")
     print(f"Max {report['candidate']} matches {report['matched']}/{report['expected']} catalog packages. "
           f"Candidate listed: {report['listed']}.")
+    if args.target == "registered":
+        for target in TAB["PREFLIGHT_TARGETS"]:
+            detail = report[target]
+            print(f"Max {detail['candidate']} matches {detail['matched']}/{report['expected']}. "
+                  f"Candidate listed: {detail['listed']}. Remaining gaps: {detail['reasons']}")
     for key, gap in report["gaps"].items():
         if gap["reason"] == "dependency":
             print(f"{key} requires a different dependency in this catalog. Check its exact version and hash.")

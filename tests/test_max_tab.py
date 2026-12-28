@@ -54,6 +54,35 @@ class MaxTabTests(unittest.TestCase):
         self.assertEqual(set(TOOL["LOCK"]["native_sources"]),
                          {k for k, p in cold.items() if p["kind"] == "native-mod"})
 
+    def test_preflight_only_changes_jei_from_the_references_trial(self):
+        previous = PINS("references")
+        current = PINS("preflight")
+        self.assertEqual(current.keys(), previous.keys())
+        self.assertEqual({key for key in current if current[key] != previous[key]}, {"jei_hzn"})
+        self.assertEqual(current["jei_hzn"]["version"], "0.10.12+foundry.17.4")
+        self.assertEqual(current["jei_hzn"]["kind"], "native-mod")
+        baseline_sources = TOOL["native_sources"]("references")
+        locked_sources = TOOL["native_sources"]("preflight")
+        self.assertEqual(locked_sources.keys(), baseline_sources.keys())
+        self.assertEqual({key for key in locked_sources if locked_sources[key] != baseline_sources[key]},
+                         {"jei_hzn"})
+        self.assertEqual(TOOL["metadata"]("preflight")["version"], "0.1.0-experimental.119.8.4")
+        self.assertIn("preflight", TOOL["STOCK_TARGETS"])
+        self.assertIn("preflight", TOOL["REFERENCE_TARGETS"])
+
+    def test_flowers_only_changes_regions_from_the_preflight_trial(self):
+        previous = PINS("preflight")
+        current = PINS("flowers")
+        self.assertEqual(len(current), 119)
+        self.assertEqual(current.keys(), previous.keys())
+        self.assertEqual({key for key in current if current[key] != previous[key]}, {"regions_unexplored"})
+        self.assertEqual(current["regions_unexplored"]["kind"], "mod")
+        self.assertEqual(TOOL["native_sources"]("flowers"), TOOL["native_sources"]("preflight"))
+        self.assertEqual(TOOL["metadata"]("flowers")["version"], "0.1.0-experimental.119.8.4.flowers.2")
+        self.assertIn("flowers", TOOL["STOCK_TARGETS"])
+        self.assertIn("flowers", TOOL["HYACINTH_TARGETS"])
+        self.assertIn("flowers", TOOL["REFERENCE_TARGETS"])
+
     def test_native_receipt_rejects_partial_build_or_a_changed_source(self):
         pins = PINS("cold")
         native = TOOL["LOCK"]["native_sources"]

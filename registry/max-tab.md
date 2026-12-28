@@ -1,13 +1,15 @@
 # Max 119 in Horizon Modpacks
 
-**29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs the [56-mod edition](editions.md). The private 119-mod test keeps the same Max ID in an isolated catalog. Stock launcher commands on Windows 0.2.147 and 0.2.149 found Max in Modpacks, installed all 119 archives and registered a new instance. The signed-in graphical walkthrough remains open.
+**29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs the [56-mod edition](editions.md). The private 119-mod test keeps the same Max ID in an isolated catalog. Stock launcher commands on Windows 0.2.149 and 0.2.150 found 119.8.4 in Modpacks, installed all 119 archives and registered one instance each. The signed-in graphical walkthrough remains open.
 
 ## Installing the private test
 
-1. Open the test catalog in Horizon Launcher. In **Mods → Modpacks**, choose **Horizon Infinity: Max**. Check for **0.1.0-experimental.119.8.3** before installing. It includes the terrain and Lootr updates, the JEI transfer fix and five built-in Infinity item textures. The launcher downloads four additional originals from Modrinth for world registrations. A listing for **0.1.0-rc.1** is the public 56-mod pack.
+The private test needs a local catalog and all 119 reviewed archives. The default catalog offers 56. Start stock Horizon Launcher in an isolated profile configured with `HORIZON_MOD_INDEX` pointing to the private index. The [maintainer checks](#maintainer-checks) exercise the same catalog through the CLI. The steps below are for the pending graphical test.
+
+1. In **Mods → Modpacks**, choose **Horizon Infinity: Max**. Check for **0.1.0-experimental.119.8.4** before installing. It includes the terrain and Lootr updates, the JEI transfer fix and five built-in Infinity item textures. The launcher downloads four additional originals from Modrinth for world registrations. A listing for **0.1.0-rc.1** is the public 56-mod pack.
 2. Use Minecraft **26.4.1** and Nightly **2026-12-28** (`0ee5716`). Use a short game directory on Windows. A deeply nested folder failed while staging the world registration archive.
-3. Select **Max** in the instance list. The launcher left the previous instance selected after installation. Review the 33 native projects in **Mods**. They run with your account's permissions. Only enable and build them if you trust them. The other 86 mods start enabled.
-4. Check for **33 compiled and zero left out**. Horizon can select a partially successful build. Stop if the engine, counts or version differ. Use a fresh test world and keep previous saves on the build that created them.
+3. Select **Max** in the instance list. The CLI left the previous instance selected after installation. Launcher builds with [#30575](https://github.com/horizon-rust/horizon/pull/30575) should open the new instance automatically in the graphical interface. Review the 33 native projects in **Mods**. They run with your account's permissions. Only enable and build them if you trust them. The other 86 mods start enabled.
+4. Check for **33 compiled and zero left out**. Horizon can select a partially successful build. Stop if the engine, counts or version differ. Check the enabled count again after reinstalling. Use a fresh test world and keep previous saves on the build that created them.
 
 ## Why the engine changed
 
@@ -26,6 +28,8 @@ A fresh native build on `0342a42` stopped when Horizon's release list no longer 
 | experimental.119.8.1 with embedded Infinity art | 72/119 | 119 | 86 |
 | experimental.119.8.2 with the Hyacinth Flowers fix | 72/119 | 119 | 86 |
 | experimental.119.8.3 with original world registrations | 72/119 | 119 | 86 |
+| experimental.119.8.4 with JEI station checks | 72/119 | 119 | 86 |
+| experimental.119.8.4.flowers.2 with a Regions Unexplored repair | 72/119 | 119 | 86 |
 
 The fresh installer used to reject ClickThrough because its older SDK imported retired clipboard functions. Rebuilding ClickThrough, Clumps, Item Scroller, Nismo's Better Double Doors and Right-Click Crops against `0342a42` removed ten unused imports. Rust sources and capabilities stayed the same. The [two sets of archive hashes](max-tab.json) keep the variants separate. All 30 WASM modules in the revised build passed the import check.
 
@@ -33,7 +37,7 @@ The fresh installer used to reject ClickThrough because its older SDK imported r
 
 Aim at a block and press **Numpad 0** to toggle Jade. Open the inventory, hover over an item and press **R** to see its recipe. At a crafting table, use **+** to move available ingredients into the grid.
 
-The full test uses Jade for Horizon 0.1.4 in the tooltip slot previously occupied by GearBox WAILA and native JEI `0.10.12+foundry.17.3` in the newest trial. The other 118 project IDs stay the same. Loading two tooltip providers or two recipe viewers together fails the verification.
+The full test uses Jade for Horizon 0.1.4 in the tooltip slot previously occupied by GearBox WAILA and native JEI `0.10.12+foundry.17.4` in 119.8.4. The other 118 project IDs stay the same. Loading two tooltip providers or two recipe viewers together fails the verification.
 
 On the registered build, Jade correctly labeled a crafting table and toggled with Numpad 0. We supplied one apple crate and nine apples in a fresh Survival world. JEI displayed the recipe and filled the nine crafting slots. The player crafted a second crate and still had both after restarting. The test launched the selected client directly in the isolated pack home. The public Modpacks listing and signed-in graphical Play path remain separate checks.
 
@@ -48,6 +52,30 @@ A separate assisted Survival save verified Crafting Pad's 3×3 grid, the Trinket
 The [earlier tests](../tests/max-tab.json) used a separately built client on `0342a42`. Those runs verified both viewers on the original and clean-install variants. The [registered build record](../tests/max-registered.json) tracks the later launcher trial independently.
 
 The smaller trial with public `jei_horizon` 0.5.0 and Jade kept the 56 existing pins. A first launch and reload passed. A later launch stopped JEI at the 100 ms WASM deadline. Hold that release. The private [batched JEI fix](../pack/jei-batches.json) passed the crafting and restart test in a copy. It is a separate WASM implementation.
+
+## Smithing and crafting in 119.8.4
+
+JEI now checks that it can find a separate inventory stack for every station ingredient before it moves the first stack. It can choose a different matching ingredient if another slot needs the first choice. Quick Move still transfers entire stacks. A full station or a server correction can interrupt later moves.
+
+In the [recorded multiplayer test](../tests/max-smithing.json), one assisted Survival player joined a dedicated server with 104 shared mods. The client had all 119 active. Jade identified the smithing table and toggled off and on. In JEI, search for **netherite sword** and choose the **Smithing Table** tab. Press **+** to transfer the ingredients.
+
+| Supplied items | What the server and open menu showed |
+| --- | --- |
+| Upgrade template and diamond sword | JEI reported the missing ingot. No clicks were sent and all 40 slots were unchanged. |
+| Upgrade template and netherite ingot | JEI reported the missing sword. No clicks were sent and all 40 slots were unchanged. |
+| All three ingredients | All three landed in the correct slots. Taking slot 650 consumed the inputs and produced one netherite sword. |
+
+JEI also moved nine apples into the crafting grid and eight raw iron into a Foundry iron furnace. The server saved one netherite sword, two apple crates, nine ingots including the starter ingot, and 6 XP. An empty output click paid nothing. The client reported zero packet decoding errors.
+
+The 0.2.149 build and 0.2.150 reuse check found the same 33 native projects and 35 libraries with zero exclusions. Gameplay used the launcher-built client directly in the isolated 0.2.149 profile. The 0.2.150 check covered search, installation, selection and build reuse.
+
+## Tall flowers and the 0.2.150 client
+
+A [separate 119.8.4.flowers.2 test](../tests/max-tall-flowers.json) changed only Regions Unexplored. Stock 0.2.150 installed the 119 packages and reused all 35 native libraries after review. We ran the selected client directly with a dedicated server, with 119 client mods, 104 shared mods and zero packet decoding errors. Horizon declined the manually staged WASM cache on Windows and compiled the modules again. Leave cache creation to Horizon.
+
+In MaxFlowers we used `/place feature regions_unexplored:patch_tall_flowers` on two 31×31 beds. The open bed saved 144 matching double plants and 13 lilies across four chunks. Only 20 single lilies grew under glass. All seven plant types survived a restart. This tests deliberate placement. The frequency in naturally generated Flower Fields remains unknown. Rejected placed features fell from 267 to 266 and rejected configured features from 170 to 169.
+
+Jade named both halves of a tassel and showed Regions Unexplored. JEI repeated all three smithing cases. **R** opened the apple crate recipe, **+** filled all nine slots and **U** on a crate showed nine apples. Leave the search field before using shortcuts. The saved player had one upgraded sword and two crates, including the supplied example.
 
 ## Testing repairs without world ZIPs
 
@@ -99,6 +127,12 @@ The same two trials checked six feature definitions in client and server caches.
 
 ## Fresh installations and upgrades on 0.2.149
 
+A fresh Windows launcher profile with the default catalog returned Outlands, Plus and Max for **Horizon Infinity**. We installed public Max directly from that catalog and checked every downloaded file against the published pack and 56 mod hashes. The CLI reported exactly one new Max instance. It kept the old profile selected. After selecting Max we opened another launcher process and confirmed that the selection persisted. The [graphical launcher fix](https://github.com/horizon-rust/horizon/pull/30575) refreshes the list and selects a uniquely identified installed pack after a successful GUI install. The command line has a separate selection path. The graphical walkthrough is still open.
+
+Switching that isolated profile to the 119.8.4 test catalog and installing Max again kept the same selected instance, a user ZIP and a save marker. Every package matched and all 15 Infinity item assets were present. The three resource ZIPs and `options.txt` were still missing. Use a fresh instance for complete defaults. The 119.8.4 native build took 341 seconds with the cached game and compiler. Horizon selected the build with all 33 projects and 35 libraries.
+
+After any reinstall, check enabled mods and rebuild before playing. In an earlier 119.8.3 trial, the selected native engine stayed in place even after the launcher held 31 of its 33 native mods. The other two matched past approvals. Command-line trust covers a single build. The graphical launcher can remember reviewed packages.
+
 The [Windows launcher checks](../tests/max-launcher.json) used fresh, separate profiles for 119.7, 119.7.1 and 119.8. Every import included 119 verified packages and 11 default files. Max appeared in the instance list. Horizon left the previous instance selected. Selecting Max twice and reading the list back after each selection worked in all three profiles. This launcher contains the [sidebar fix](https://github.com/horizon-rust/horizon/pull/30575). These checks used the CLI and did not exercise the graphical sidebar.
 
 **Keep the public 56-mod instance separate.** A fourth test imported public Max, selected it and ran the registry install again with private 119.7 under the same ID. Horizon retained the selected instance, a marker inside its saves folder, and six HUD defaults. It updated all 119 packages but skipped all four resource packs and the options file that loads them. The generic mod update command did not recognize the pack. This upgrade does not pass the fresh installation check. No existing campaign was used.
@@ -133,12 +167,26 @@ For 119.8.1 and later, `max_registered.py` reports missing and changed defaults 
 
 ## What still needs to ship
 
-- On the 119.8.3 target the public catalog matched 59 of 86 content packages and 13 of 33 native packages. The gaps are 12 unlisted projects, 28 missing versions and seven different archives. The [catalog comparison](../database/max-registry.json) tracks all 119 pins and summarizes changes for each later trial. For rc.119.2 at the last test, 12 projects had no public listing, 24 required versions were missing and seven files differed under the same version. A scheduled check reports changes without moving pins. Publication requires the matching builds, owner review and permission to distribute their contents.
+- On 119.8.3, 119.8.4 and the flower trial the public catalog matched 59 of 86 content packages and 13 of 33 native packages. The gaps are 12 unlisted projects, 28 missing versions and seven different archives. The [catalog comparison](../database/max-registry.json) tracks all 119 pins and summarizes changes for each later trial. For rc.119.2 at the last test, 12 projects had no public listing, 24 required versions were missing and seven files differed under the same version. The scheduled check reports changes without moving pins. In the `preflight` and `flowers` sections, `reasons` counts all current gaps. Apply `resolved_gaps` and then `changed_gaps` to the top-level list to see the current version requirements, including updates to projects already blocked. Publication requires the matching builds, owner review and permission to distribute their contents.
 - The stock installer accepts resource packs and settings on a fresh install but rejects `overrides/new-world-datapacks/`. The separate rc.119.3 candidate adds [14 world ZIPs](max-world-packs.md) to the same 119 dependencies. Isolated tests of the proposed launcher change verified a 56-to-119 upgrade, rollback, preservation of existing saves and settings, and all 14 archive hashes. Public launcher and registry support are still pending.
 - A proposed Play check detects partial native builds, changed archive contents and missing installed projects while preserving optional disables. The checks used isolated Rust tests. A full graphical build and clean approved walkthrough are still needed.
 - Startup and crafting checks do not cover every machine or multiplayer interaction. Keep client and server builds matched.
 
 ## Maintainer checks
+
+To reproduce the [tall flower repair](../tools/max_tall_flowers.py), use CPython 3.14 with zlib-ng 2.2.4 for the exact archive build. A different compressor can produce different bytes. Use the stopped server's actual mod-content hash directory for the check. Omit `--world` unless you have the two prepared MaxFlowers beds.
+
+```powershell
+python tools/max_tall_flowers.py build --input $inputHmod --output $newHmod
+python tools/max_tall_flowers.py check --input $installedHmod --cache $cacheDir --log $dedicatedLog --world $maxFlowers
+python tools/max_import.py --launcher $launcher --index $flowersIndex --target flowers --output $newFlowersFolder
+```
+
+For the [smithing check](../tools/max_smithing.py), capture controller screen JSON immediately before and after pressing **+**. Copy the fresh JEI transfer log while retaining its timestamp. Keep the same menu open, since closing the menu returns the items. Repeat for `missing-third`, `missing-second` and `complete`.
+
+```powershell
+python tools/max_smithing.py --case missing-third --before before.json --after after.json --trace transfer-station.txt
+```
 
 To reproduce the eleven pack-owned content modules, run `python tools/max_modules.py --target art`. Their archive pins use zlib-ng. On a CPython 3.12 x64 release builder with standard zlib, first run `python -m pip install --only-binary=:all: --no-deps --require-hashes -r tools/requirements-max-build.txt` in an isolated build environment. The file pins the Linux and Windows wheels. Python builds with native zlib-ng can use the built-in encoder. The launcher never runs this build step.
 
@@ -148,9 +196,9 @@ Use an isolated registry profile and a [verified local Max source](../docs/max.m
 
 ```powershell
 python tools/watch-max.py
-python tools/watch-max.py --target references --require-listed --index $privateIndex
-python tools/max_import.py --target references --index $privateIndex --launcher $launcher --output $newShortFolder
-python tools/max_registered.py $homeDir $versions instances.json --target references --log $clientLog --server $serverFolder $serverLog --server-jars $serverJars --require-resources
+python tools/watch-max.py --target preflight --require-listed --index $preflightIndex
+python tools/max_import.py --target preflight --index $preflightIndex --launcher $launcher --output $newShortFolder
+python tools/max_registered.py $preflightHome $versions preflight-instances.json --target preflight --log $clientLog --server $serverFolder $serverLog --server-jars $serverJars --require-resources
 python tools/max_modules.py
 python tools/watch-max.py --target repaired
 python tools/watch-max.py --target terrain
@@ -161,11 +209,11 @@ python tools/max_registered.py $terrainHome $versions terrain-instances.json --t
 python tools/max_terrain.py --home $terrainHome --cache $terrainModContentFolder --log $terrainLog
 python tools/max_repaired.py $freshPackHome $experimentalHome
 python tools/max_registered.py $experimentalHome $versions experimental-instances.json --target repaired --log $experimentalLog
-python tools/max_tab.py registered --source $verifiedMaxProfile --index $privateIndex --check-home $freshPackHome
+python tools/max_tab.py registered --source $verifiedMaxProfile --index $registeredIndex --check-home $freshPackHome
 horizon-launcher instance list --json | Set-Content -Encoding utf8 instances.json
 python tools/max_registered.py $freshPackHome $versions instances.json --log $clientLog --server $serverFolder $serverLog
 python tools/max_jade.py $freshPackHome $clientLog --toggle $shownPng $hiddenPng
 python tools/max_overlays.py $freshPackHome $clientLog --world MaxFoundry --tab-build $nativeReceipt --registered
 ```
 
-`watch-max.py --require-listed` fails until every exact archive and the pack are listed. `max_modules.py --world-packs DIR` also verifies the separate registration companion from its five locked inputs. The last overlay check requires a world created with all 14 ZIPs. Use `registered` for rc.119.2, `seeded` for the proposed world ZIP integration, `repaired` for experimental.119.5, `terrain` for experimental.119.6, `loot` for experimental.119.7, `placement` for experimental.119.7.1, `station` for experimental.119.8, `art` for experimental.119.8.1, `hyacinth` for experimental.119.8.2 and `references` for experimental.119.8.3. The earlier tests use `full`, `cold` and `worlds`. Keep private archives, source trees and test catalogs local.
+`watch-max.py --require-listed` fails until every exact archive and the pack are listed. `max_modules.py --world-packs DIR` also verifies the separate registration companion from its five locked inputs. The last overlay check requires a world created with all 14 ZIPs. Use `registered` for rc.119.2, `seeded` for the proposed world ZIP integration, `repaired` for experimental.119.5, `terrain` for experimental.119.6, `loot` for experimental.119.7, `placement` for experimental.119.7.1, `station` for experimental.119.8, `art` for experimental.119.8.1, `hyacinth` for experimental.119.8.2, `references` for experimental.119.8.3 `preflight` for experimental.119.8.4 and `flowers` for experimental.119.8.4.flowers.2. The earlier tests use `full`, `cold` and `worlds`. Keep private archives, source trees and test catalogs local.

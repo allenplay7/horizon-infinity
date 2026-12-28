@@ -113,7 +113,7 @@ def check_session(home, log, receipt, expected, target="registered", *, server_l
         viewer["placements_verified"] = check_placement_session(home, cache, log)
     if target in TAB["HYACINTH_TARGETS"]:
         viewer["hyacinth_verified"] = check_hyacinth(home, cache, log)
-    if target == "references":
+    if target in TAB["REFERENCE_TARGETS"]:
         viewer["registrations"] = TAB["references"](home, expected, cache=cache, log=log, server_log=server_log)
     return dict(viewer, server_set=sum(v != "client" for v in sides.values()),
                 client_only=sum(v == "client" for v in sides.values()))
@@ -183,9 +183,14 @@ def check_server(home, expected, server, log, *, target="registered", server_jar
             server, server / ".horizon-cache/mod-content" / key, log)
     if target in TAB["HYACINTH_TARGETS"]:
         result["hyacinth_verified"] = check_hyacinth(server, server / ".horizon-cache/mod-content" / key, log)
-    if target == "references":
+    if target in TAB["REFERENCE_TARGETS"]:
         result["registrations"] = TAB["references"](
             server, expected, store=server_jars, cache=server / ".horizon-cache/mod-content" / key, log=log)
+    if target == "flowers":
+        flowers = runpy.run_path(str(HERE / "max_tall_flowers.py"))
+        provider = NATIVE["regular"](folder / "regions_unexplored.hmod")
+        result["tall_flowers"] = flowers["check_bound"](
+            provider.read_bytes(), server / ".horizon-cache/mod-content" / key, log)
     return result
 
 
@@ -232,7 +237,7 @@ def verify(home, versions, instances, log=None, server=None, *, target="register
         result["defaults"] = check_overrides(home, row, require_resources=require_resources)
     if target in TAB["ART_TARGETS"]:
         result["embedded_assets_verified"] = TAB["verify_art"](TAB["art_archives"](home))
-    if target == "references" and log is None:
+    if target in TAB["REFERENCE_TARGETS"] and log is None:
         result["registrations"] = TAB["references"](home, expected)
     server_log = None
     if server is not None:

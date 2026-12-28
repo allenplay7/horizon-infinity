@@ -25,7 +25,9 @@ PLACEMENT_FEATURES = {
     "regions_unexplored": ("mineral_pool", "moss_patch_with_water", "moss_patch_with_water_rare",
                           "moss_patch_with_water_uncommon"),
 }
-HYACINTH_TARGETS = ("hyacinth", "references")
+PREFLIGHT_TARGETS = ("preflight", "flowers")
+REFERENCE_TARGETS = ("references", *PREFLIGHT_TARGETS)
+HYACINTH_TARGETS = ("hyacinth", *REFERENCE_TARGETS)
 ART_TARGETS = ("art", *HYACINTH_TARGETS)
 STATION_TARGETS = ("station", *ART_TARGETS)
 PLACEMENT_TARGETS = ("placement", *STATION_TARGETS)
@@ -113,10 +115,22 @@ def pins(target):
         if patch.keys() != {"regions_unexplored"}:
             raise ValueError("Only Regions Unexplored can change in the Hyacinth trial")
         content = content | patch
-    if target == "references":
-        patch = LOCK[target]["replace"]
+    if target in REFERENCE_TARGETS:
+        patch = LOCK["references"]["replace"]
         if patch.keys() != {"infinity_local_world_registrations"}:
             raise ValueError("Only world registrations can change in the reference trial")
+        content = content | patch
+    if target in PREFLIGHT_TARGETS:
+        patch = LOCK["preflight"]["replace"]
+        if (patch.keys() != {"jei_hzn"}
+                or patch["jei_hzn"]["version"] != "0.10.12+foundry.17.4"):
+            raise ValueError("Only the JEI station preflight release can change in this trial")
+        native = native | patch
+    if target == "flowers":
+        patch = LOCK[target]["replace"]
+        if (patch.keys() != {"regions_unexplored"}
+                or patch["regions_unexplored"]["version"] != "0.5.12+infinity.offset.hyacinth.flowers.2"):
+            raise ValueError("Only the strict Regions Unexplored flower release can change in this trial")
         content = content | patch
     result = {}
     for key, pin in sorted((content | native).items()):
@@ -213,7 +227,7 @@ def native_sources(target):
     if target in LOOT:
         result["lootr"] = LOCK["loot"]["lootr_source"]
     if target in STATION_TARGETS:
-        digest = LOCK["station"]["jei_source"]
+        digest = LOCK["preflight" if target in PREFLIGHT_TARGETS else "station"]["jei_source"]
         if not re.fullmatch("[a-f0-9]{64}", digest):
             raise ValueError("Invalid JEI station source hash")
         result["jei_hzn"] = digest
@@ -392,7 +406,7 @@ def verify_install(home, target, data):
         if (home / LOCK["art"]["removed_zip"].removeprefix("overrides/")).exists():
             raise ValueError("Legacy Infinity items resource pack exists in the fresh art profile")
         result["embedded_assets_verified"] = verify_art(art_archives(home))
-    if target == "references":
+    if target in REFERENCE_TARGETS:
         result["registrations"] = references(home, expected)
     return result
 

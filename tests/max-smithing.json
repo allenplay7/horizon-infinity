@@ -1,0 +1,292 @@
+{
+  "candidate": "0.1.0-experimental.119.8.4",
+  "sha256": "ee76f54fea29feea5023430f5536a75763d6af62ecdfb5cad8b90c7f1dde66c7",
+  "catalog": "private",
+  "published_matches": 72,
+  "public_cli": {
+    "official_index": "8e3c19017dea25abe6b05682ee0ad6a84e2378a5140e28c796c3bae7848baf7c",
+    "pack": "horizon_infinity_max",
+    "version": "0.1.0-rc.1",
+    "verified": 56,
+    "after_import": false,
+    "after_select": true,
+    "registered_once": true
+  },
+  "import_checks": {
+    "launchers": [
+      "0.2.149",
+      "0.2.150"
+    ],
+    "verified": 119,
+    "enabled": 86,
+    "held_native": 33,
+    "selections_per_launcher": 2,
+    "compiled_on": "0.2.149",
+    "reused_on": "0.2.150",
+    "gui_verified": false
+  },
+  "direct_upgrade": {
+    "public": "0.1.0-rc.1",
+    "candidate": "0.1.0-experimental.119.8.4",
+    "same_selected": true,
+    "retained_user_files": true,
+    "verified": 119,
+    "held": 33,
+    "defaults": {
+      "missing": [
+        "options.txt",
+        "resourcepacks/elevator-chunkmap.zip",
+        "resourcepacks/infinity-layers.zip",
+        "resourcepacks/infinity-xnet.zip"
+      ],
+      "changed": []
+    },
+    "inputs": {
+      "originals": 4,
+      "definitions": 98,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    },
+    "art": 15
+  },
+  "build": {
+    "version": "0.1.0-experimental.119.8.4",
+    "engine": "native-0ee5716-9f39ccc32235",
+    "base": "nightly-2026-12-28-0ee5716",
+    "enabled": 119,
+    "compiled": 33,
+    "libraries": 35,
+    "excluded": [],
+    "defaults": {
+      "missing": [],
+      "changed": [],
+      "resource_packs_match": true
+    },
+    "embedded_assets_verified": 15,
+    "dedicated": {
+      "mods": 104,
+      "archives": 71,
+      "wasm": 15,
+      "saved": true,
+      "placements_verified": 6,
+      "hyacinth_verified": true,
+      "registrations": {
+        "originals": 4,
+        "definitions": 98,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+        "bound": 98
+      }
+    },
+    "runtime": {
+      "enabled_mods": 119,
+      "tooltip": "jade_horizon",
+      "toggle": "key.keyboard.keypad.0",
+      "recipe_viewer": "jei_hzn",
+      "verified_wasm_archives": {
+        "jade_horizon": "0.1.4"
+      },
+      "placements_verified": 6,
+      "hyacinth_verified": true,
+      "registrations": {
+        "originals": 4,
+        "definitions": 98,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+        "bound": 98,
+        "worldgen_source": "dedicated"
+      },
+      "server_set": 104,
+      "client_only": 15
+    }
+  },
+  "scenario": {
+    "world": "MaxSmith",
+    "mode": "assisted Survival",
+    "server": "loopback",
+    "decode_errors": 0,
+    "jade": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1395,
+      "mod_name_pixels": 936,
+      "panel_pixels": 19934
+    },
+    "jei": "0.10.12+foundry.17.4",
+    "smithing": [
+      {
+        "case": "missing-second",
+        "prior": [
+          {
+            "count": 1,
+            "item": "minecraft:netherite_upgrade_smithing_template",
+            "slot": 0
+          },
+          {
+            "count": 1,
+            "item": "minecraft:netherite_ingot",
+            "slot": 1
+          }
+        ],
+        "after": [
+          {
+            "count": 1,
+            "item": "minecraft:netherite_upgrade_smithing_template",
+            "slot": 0
+          },
+          {
+            "count": 1,
+            "item": "minecraft:netherite_ingot",
+            "slot": 1
+          }
+        ],
+        "trace": [
+          "inputs=3 kinds=40 station_slots=4 candidates=36 first_candidates=[4, 5, 6, 7, 8, 9]",
+          "input 1: no distinct inventory stack met the required count"
+        ]
+      },
+      {
+        "case": "missing-third",
+        "prior": [
+          {
+            "count": 1,
+            "item": "minecraft:netherite_upgrade_smithing_template",
+            "slot": 0
+          },
+          {
+            "count": 1,
+            "durability_left": 1561,
+            "item": "minecraft:diamond_sword",
+            "max_damage": 1561,
+            "slot": 1
+          }
+        ],
+        "after": [
+          {
+            "count": 1,
+            "item": "minecraft:netherite_upgrade_smithing_template",
+            "slot": 0
+          },
+          {
+            "count": 1,
+            "durability_left": 1561,
+            "item": "minecraft:diamond_sword",
+            "max_damage": 1561,
+            "slot": 1
+          }
+        ],
+        "trace": [
+          "inputs=3 kinds=40 station_slots=4 candidates=36 first_candidates=[4, 5, 6, 7, 8, 9]",
+          "input 2: no distinct inventory stack met the required count"
+        ]
+      },
+      {
+        "case": "complete",
+        "prior": [
+          {
+            "count": 1,
+            "item": "minecraft:netherite_upgrade_smithing_template",
+            "slot": 0
+          },
+          {
+            "count": 1,
+            "item": "minecraft:netherite_ingot",
+            "slot": 1
+          },
+          {
+            "count": 1,
+            "durability_left": 1561,
+            "item": "minecraft:diamond_sword",
+            "max_damage": 1561,
+            "slot": 2
+          }
+        ],
+        "after": [
+          {
+            "count": 1,
+            "item": "minecraft:netherite_upgrade_smithing_template",
+            "slot": 600
+          },
+          {
+            "count": 1,
+            "durability_left": 1561,
+            "item": "minecraft:diamond_sword",
+            "max_damage": 1561,
+            "slot": 601
+          },
+          {
+            "count": 1,
+            "item": "minecraft:netherite_ingot",
+            "slot": 602
+          },
+          {
+            "count": 1,
+            "durability_left": 2031,
+            "item": "minecraft:netherite_sword",
+            "max_damage": 2031,
+            "slot": 650
+          }
+        ],
+        "trace": [
+          "inputs=3 kinds=40 station_slots=4 candidates=36 first_candidates=[4, 5, 6, 7, 8, 9]",
+          "input 0: click=true item=minecraft:netherite_upgrade_smithing_template required=1 source=1->0 station=0->1 landed=true",
+          "input 1: click=true item=minecraft:diamond_sword required=1 source=1->0 station=0->1 landed=true",
+          "input 2: click=true item=minecraft:netherite_ingot required=1 source=1->0 station=0->1 landed=true"
+        ]
+      }
+    ],
+    "crafted_swords": 1,
+    "crafting": {
+      "apples_transferred": 9,
+      "apple_crates_before": 1,
+      "apple_crates_after": 2
+    },
+    "iron_furnace": {
+      "raw_iron": 8,
+      "coal": 1,
+      "output": 8,
+      "starting_ingots": 1,
+      "xp": 6,
+      "second_payout": 0
+    },
+    "saved": {
+      "inventory": {
+        "minecraft:iron_ingot": 9,
+        "cratedelight:apple_crate": 2,
+        "minecraft:netherite_sword": 1
+      },
+      "xp": 6,
+      "stations": [
+        {
+          "position": [
+            162,
+            110,
+            160
+          ],
+          "block": "minecraft:smithing_table",
+          "chunk_sha256": "c371e0d2c949b91225982efb9e9d3b78f1d3be348bd1ccbb44a5aabaaed149a4"
+        },
+        {
+          "position": [
+            158,
+            110,
+            160
+          ],
+          "block": "minecraft:crafting_table",
+          "chunk_sha256": "8ee63cf0d4609004de3a71b040668bc43e9675293b7225f9ba6d1d5eb92dd91f"
+        },
+        {
+          "position": [
+            160,
+            110,
+            162
+          ],
+          "block": "ironfurnaces:iron_furnace",
+          "chunk_sha256": "c371e0d2c949b91225982efb9e9d3b78f1d3be348bd1ccbb44a5aabaaed149a4",
+          "items": {},
+          "credit_present": false,
+          "id": "ironfurnaces:iron_furnace"
+        }
+      ]
+    }
+  }
+}
