@@ -14,11 +14,11 @@ jobs:
       matrix:
         include:
           - issue: 29712
-            sha: cce059718a265f2b1cf850589dfd59d41b7a1a01
+            sha: 0138e721ded56efdef0b9bc93b786843c3176b33
           - issue: 29713
-            sha: a909448b644512782ed53563d6fd851c39f5f4f8
+            sha: 9d428805da23e3f2e4c58af7f8af883a83ed33cc
     env:
-      REVIEW_BASE: dc8643a492c0580531acdc96b45fb7088b3210be
+      REVIEW_BASE: de5d75a863686cb7a74b1767b4f3e87e759daa03
       CARGO_INCREMENTAL: '0'
       RUSTUP_TOOLCHAIN: stable
       HORIZON_NO_SCCACHE: '1'
@@ -34,7 +34,7 @@ jobs:
         with:
           repository: allenplay7/horizon
           ref: ${{ matrix.sha }}
-          fetch-depth: 3
+          fetch-depth: 2
           persist-credentials: false
       - name: Assert revision and prepare isolated test home
         env:
@@ -43,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$HEAD_SHA"
-          test "$(git rev-parse HEAD~2)" = "$REVIEW_BASE"
+          test "$(git rev-parse HEAD^1)" = "$REVIEW_BASE"
           git diff --check "$REVIEW_BASE" HEAD
           for var in HORIZON_HOME HORIZON_LAUNCHER_HOME XDG_DATA_HOME XDG_CONFIG_HOME; do
             printf '%s=%s\n' "$var" "$(mktemp -d "$RUNNER_TEMP/$var.XXXXXXXX")" >> "$GITHUB_ENV"
@@ -80,6 +80,9 @@ jobs:
             run_tests horizon-client game::functions::tests::loot_worldgen_tags_distinguish_empty_and_unavailable_registries
             run_tests horizon-world loot::location_check_biome_tests::a_pack_biome_tag_counts
           fi
+      - name: Upstream Cargo workspace format
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        run: cargo +stable fmt --all -- --check
       - name: Format workspace
         if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
         shell: bash
