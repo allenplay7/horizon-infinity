@@ -1,0 +1,47 @@
+{
+  "setup": "Two Survival guests on a Windows dedicated Workshop test host. The host supplied ores and picks. Each pair of client mining calls started together through a barrier.",
+  "initial_xp": [567, 15],
+  "drive": {"chest": 93},
+  "fixtures": {
+    "adjacent": {"minecraft:diamond_ore": 3, "minecraft:deepslate_diamond_ore": 3, "minecraft:emerald_ore": 3, "minecraft:deepslate_emerald_ore": 3},
+    "shared": {"minecraft:diamond_ore": 6, "minecraft:deepslate_diamond_ore": 6}
+  },
+  "timing_columns": ["start_skew_ns", "overlap_ns"],
+  "debug_columns": ["blocks_broken", "blocks_planned", "items_rolled", "xp_awarded"],
+  "runs": {
+    "adjacent": {
+      "fixture": "adjacent",
+      "timing_ns": [67300, 1017436300],
+      "wear": [6, 6],
+      "xp_gain": [33, 30],
+      "debug": [[6, 6, 6, 33], [6, 6, 6, 30]],
+      "inventory_gain": [{"minecraft:diamond": 6, "minecraft:emerald": 6}, {}],
+      "misrouted": {"minecraft:emerald": 6}
+    },
+    "second": {
+      "fixture": "adjacent",
+      "timing_ns": [66200, 1264296600],
+      "wear": [6, 6],
+      "xp_gain": [30, 30],
+      "debug": [[6, 6, 6, 30], [6, 6, 6, 30]],
+      "inventory_gain": [{"minecraft:diamond": 6}, {"minecraft:emerald": 6}]
+    },
+    "shared": {
+      "fixture": "shared",
+      "timing_ns": [46400, 1264206700],
+      "wear": [12, 0],
+      "xp_gain": [59, 0],
+      "debug": [[12, 12, 12, 59], null],
+      "inventory_gain": [{"minecraft:diamond": 12}, {}]
+    },
+    "silk": {
+      "fixture": "adjacent",
+      "timing_ns": [78800, 1264676800],
+      "wear": [6, 6],
+      "xp_gain": [0, 27],
+      "debug": [[6, 6, 6, 0], [6, 6, 6, 27]],
+      "enchantments": [{"minecraft:silk_touch": 1}, {}],
+      "inventory_gain": [{"minecraft:diamond_ore": 3, "minecraft:deepslate_diamond_ore": 3}, {"minecraft:emerald": 6}]
+    }
+  }
+}

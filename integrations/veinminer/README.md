@@ -46,7 +46,7 @@ With drops enabled, the mixed vein contained six stone diamond ores and six deep
 
 A pick with one use left broke one block. A replacement mined the other 11. Mending reduced the damage on a separate pick from 100 to 93 on a single ore. Mining a fresh vein fully repaired it and left 19 XP. Both players returned to their starting positions with their original inventories. The saved AE2 drive still held 93 chests.
 
-The [baseline checks](../../tests/test_workshop_ore_baseline.py) and [patch checks](../../tests/test_workshop_ore_xp.py) compare the observations and replay both clients when their private captures are available. The XP tests used one active miner. Simultaneous miners, merged orbs from adjacent players and multiple loaded AE2 machines remain untested on this pair. Both patches are experimental.
+The [baseline checks](../../tests/test_workshop_ore_baseline.py) and [patch checks](../../tests/test_workshop_ore_xp.py) compare the observations and replay both clients when their private captures are available. These XP tests used one active miner. The [next AutoPickup build](../autopickup/README.md#two-miners-in-the-same-area) covers two active miners, nearby orbs and two loaded units. All three patches remain experimental.
 
 ## Reproduce the build
 

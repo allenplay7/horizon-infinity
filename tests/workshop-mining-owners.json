@@ -1,0 +1,25 @@
+{
+  "platform": "Dedicated Workshop 0342a42, two Survival guests and supplied ore. Timings compare overlapping client calls, without assuming a shared server tick.",
+  "source": "7ee176ce7f40cc996fa0a8ac332279a4ee00762e",
+  "patch": "61b7ea35c8f1131860562c7f740c090cd457f499ecbce534f23329cb9a0c387d",
+  "autopickup": {"version": "1.4.21+infinity.2", "sha256": "506d1720cf919a91996769777bb2625a89bcda3db778dd62488a491f1e3276b3"},
+  "clumps": "43af825f42673998c648483b5d8b74984f60c7f0b84f4df23b332aafe09f7929",
+  "vein_miner": "42fcc67c1f9165bf4188989e5e885b29466bc89ecd9b53799b1df7ae38ea0fdd",
+  "start": [869, 226],
+  "runs": {
+    "new-first": {"fixture": "adjacent", "timing_ns": [78400, 994562200], "wear": [6, 6], "xp_gain": [28, 20], "debug": [[6, 6, 6, 28], [6, 6, 6, 20]], "inventory_gain": [{"minecraft:diamond": 6}, {"minecraft:emerald": 6}]},
+    "new-second": {"fixture": "adjacent", "timing_ns": [67400, 1260772400], "wear": [6, 6], "xp_gain": [24, 24], "debug": [[6, 6, 6, 24], [6, 6, 6, 24]], "inventory_gain": [{"minecraft:diamond": 6}, {"minecraft:emerald": 6}]},
+    "new-third": {"fixture": "adjacent", "timing_ns": [69000, 1260625300], "wear": [6, 6], "xp_gain": [32, 28], "debug": [[6, 6, 6, 32], [6, 6, 6, 28]], "inventory_gain": [{"minecraft:diamond": 6}, {"minecraft:emerald": 6}]},
+    "new-fourth": {"fixture": "adjacent", "timing_ns": [67600, 1259323900], "wear": [6, 6], "xp_gain": [35, 28], "debug": [[6, 6, 6, 35], [6, 6, 6, 28]], "inventory_gain": [{"minecraft:diamond": 6}, {"minecraft:emerald": 6}]},
+    "new-shared": {"fixture": "shared", "timing_ns": [71500, 1260744300], "wear": [12, 0], "xp_gain": [66, 0], "debug": [[12, 12, 12, 66], null], "inventory_gain": [{"minecraft:diamond": 12}, {}]},
+    "new-disabled": {"fixture": "adjacent", "timing_ns": [48200, 1294686800], "wear": [6, 6], "xp_gain": [0, 0], "debug": [[6, 6, 6, 0], [6, 6, 6, 0]], "inventory_gain": [{}, {}], "block_drops": false},
+    "new-silk": {"fixture": "adjacent", "timing_ns": [61300, 1261153000], "wear": [6, 6], "xp_gain": [0, 27], "debug": [[6, 6, 6, 0], [6, 6, 6, 27]], "inventory_gain": [{"minecraft:deepslate_diamond_ore": 3, "minecraft:diamond_ore": 3}, {"minecraft:emerald": 6}], "enchantments": [{"minecraft:silk_touch": 1}, {}]}
+  },
+  "orb_setup": "West used Silk Touch. A tagged orb with value 31 and count 2 was present at the upper emerald ore. One server step positioned it before both breaks. Compare its identity and total during the freeze, then check both players after unfreezing.",
+  "orbs": {
+    "clumps": {"auto_xp": true, "ore_xp": [0, 31], "ambient": [62, 93], "xp_gain": [93, 0]},
+    "protected": {"auto_xp": true, "ore_xp": [0, 35], "ambient": [62, 62], "xp_gain": [62, 35]},
+    "manual": {"auto_xp": false, "ore_xp": [0, 37], "ambient": [62, 99], "xp_gain": [99, 0]}
+  },
+  "finish": [1215, 388]
+}

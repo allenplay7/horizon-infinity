@@ -1,0 +1,18 @@
+{
+  "setup": "Two Survival guests. Commands copied two real paused orders into detached Crafting Units. Mining, collection and placement used the guest clients.",
+  "positions": [[408, 220, 298], [409, 220, 298]],
+  "sources": ["fixed-before", "manual-before"],
+  "jobs": [
+    {"sequence": 229900, "held": {"oak_log": 13, "oak_planks": 12}},
+    {"sequence": 230732, "held": {"oak_log": 12, "oak_planks": 16}}
+  ],
+  "drive": {"chest": 93},
+  "columns": ["automatic", "free_slots", "broken", "miner_inventory", "on_ground", "wear_before", "wear_after"],
+  "runs": {
+    "tight": [true, 1, 1, 1, 0, 0, 1],
+    "auto": [true, 33, 2, 2, 0, 1, 3],
+    "off": [false, 33, 2, 1, 1, 3, 5],
+    "far": [false, 33, 2, 0, 2, 5, 7],
+    "two": [true, 2, 2, 2, 0, 7, 9]
+  }
+}

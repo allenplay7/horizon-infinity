@@ -69,6 +69,7 @@ The [extra structure test](structures.md) covered solo play and one guest on a l
 
 | Issue | What it means for players |
 | --- | --- |
+| Mining side by side | [A two-player Workshop test](../integrations/autopickup/README.md#two-miners-in-the-same-area) sent both stacks to the same miner. Leave space between veins. Ground XP can also merge with mining rewards. The repair is experimental. |
 | Block drops and XP | Disabling `minecraft:block_drops` still allowed mining XP in [Workshop tests](../integrations/veinminer/README.md#diamond-ore-and-experience). Turning off AutoPickup alone left the Vein Miner path open. The installer has no XP fix yet. |
 | Vein Miner and AE2 | [Mining several units](workshop-terminal.md#mining-several-units-at-once) can fill your last slot and leave a loaded unit where another player can collect it. Release the vein key, let the order finish and check that its materials are in storage before dismantling a CPU. |
 | Cursor items on disconnect | In [two-player Workshop](workshop-pair.md), leaving with a stack on the cursor dropped it beside the chest. Another guest collected it. A [lost connection with one free slot](workshop-pair.md#full-inventories-and-lost-connections) dropped both the cursor stack and the crafting ingredient. Put valuables in inventory and close the menu before leaving. |

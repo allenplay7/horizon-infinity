@@ -1,0 +1,178 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index bfaf6c4..94f0b9e 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -167,7 +167,7 @@ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+ 
+ [[package]]
+ name = "mod-autopickup"
+-version = "1.4.21+infinity.1"
++version = "1.4.21+infinity.2"
+ dependencies = [
+  "horizon-mod-api",
+  "log",
+diff --git a/Cargo.toml b/Cargo.toml
+index 0929136..2ef851d 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "mod-autopickup"
+-version = "1.4.21+infinity.1"
++version = "1.4.21+infinity.2"
+ edition = "2024"
+ license = "AGPL-3.0-only"
+ publish = false
+diff --git a/horizon-mod.toml b/horizon-mod.toml
+index 1b35dc6..08f2e3b 100644
+--- a/horizon-mod.toml
++++ b/horizon-mod.toml
+@@ -1,6 +1,6 @@
+ id = "autopickup"
+ name = "AutoPickup"
+-version = "1.4.21+infinity.1"
++version = "1.4.21+infinity.2"
+ description = "What you break, kill or harvest goes straight into your inventory, and only yours."
+ authors = ["Lukarbonite"]
+ license = "AGPL-3.0"
+@@ -11,5 +11,5 @@ side = "server"
+ capabilities = ["registries"]
+ 
+ [wasm]
+-sha512 = "baea9e4ebf2a5c98b430b7784aec26750d20860a5fca68c12b9a06be137fa9e71884cc42ee13ca95541e3718cc5b750e0565189bd756d1f17588de60af69266b"
++sha512 = "3dab2698a9bc974a65204a69a394bcdfa86c0ff6b0c29ee7a3cb56a3be48c60698fa8bba0cdfe7382239784962f9dfbed555d6a58c4e4e59c032c2e2f42475cb"
+ toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
+diff --git a/src/lib.rs b/src/lib.rs
+index c9faf63..abce7e4 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -17,7 +17,7 @@ use menu::Button;
+ use mod_api::{
+     AttackEntityEvent, BlockDropsEvent, BreakBlockEvent, Config, ConfigKind, ConfigLoadingEvent, ConfigReloadingEvent,
+     CommandArgumentValue, CommandSource, Compound, CustomClickActionEvent,
+-    EntityJoinLevelEvent, EntityLeaveLevelEvent, Flow, Hooks, HostSide, ItemStack,
++    EntityJoinLevelEvent, EntityLeaveLevelEvent, ExperienceOrbMergeEvent, Flow, Hooks, HostSide, ItemStack,
+     LevelDimension, LevelHost, LevelRandomHost, LivingDamagePostEvent, LivingDropsEvent, LivingExperienceDropEvent, LootDropsEvent,
+     PlayerDestroyedBlockEvent, PlayerCommandEvent, PlayerCommandsSentEvent, PlayerLeavingEvent, PlayerLoggedInEvent, PlayerRef, RegisterCommandsEvent, RegisterConfigsEvent, Registrar,
+     RegistrationContext, RightClickBlockEvent, RunModCommandEvent, ServerAboutToStartEvent, ServerHost,
+@@ -212,6 +212,24 @@ impl Hooks for Mod {
+         Flow::Continue
+     }
+ 
++    // Before Clumps writes the combined value. A spawning orb absorbed by
++    // an existing one never reaches orb_joins. Keep the original untouched
++    // and let the normal join listener determine the new orb's owner.
++    #[listener(priority = 100)]
++    fn experience_orb_merge(&self, host: &mut dyn ServerHost, event: &mut ExperienceOrbMergeEvent<'_>) -> Flow {
++        if event.from != 0 {
++            return Flow::Continue; // two live orbs
++        }
++        let Some(at) = host.entity(event.into).and_then(|orb| orb.position(host)) else {
++            return Flow::Continue;
++        };
++        let state = self.state();
++        if state.owners.overlaps_award(event.dimension, at, |p| state.settings.is_on(p, Toggle::BlockXp)) {
++            return Flow::Cancel;
++        }
++        Flow::Continue
++    }
++
+     #[listener(priority = -100)]
+     fn entity_join_level(&self, host: &mut dyn ServerHost, event: &mut EntityJoinLevelEvent<'_>) -> Flow {
+         if event.loaded_from_disk {
+diff --git a/src/owners.rs b/src/owners.rs
+index 2632ded..221519b 100644
+--- a/src/owners.rs
++++ b/src/owners.rs
+@@ -172,10 +172,35 @@ impl<B: PartialEq> Owners<B> {
+             return owner;
+         }
+         self.clicked_at(dimension, at)
++            .or_else(|| self.exact_break(dimension, at))
+             .or_else(|| self.acting_at(dimension, at).map(|a| a.player))
+             .or_else(|| self.chain_at(dimension, at))
+     }
+ 
++    // Vein Miner re-emits loot inside its origin block. Near an edge,
++    // another miner's padded action or chain can also cover the drop.
++    // Use the most recent actual break in this cell before guessing by margin.
++    fn exact_break(&self, dimension: &str, at: [f64; 3]) -> Option<u128> {
++        let pos = at.map(|v| v.floor() as i32);
++        self.broken.iter().rev().take_while(|b| b.tick == self.tick)
++            .find(|b| b.dimension == dimension && b.pos == pos)
++            .map(|b| b.player)
++    }
++
++    // Incoming XP does not have an entity yet. Its merge box extends
++    // half a block from the award centre. The resident orb's bounds
++    // extend 0.25 horizontally and 0.5 upwards from its position.
++    pub fn overlaps_award(&self, dimension: &str, at: [f64; 3], enabled: impl Fn(u128) -> bool) -> bool {
++        self.broken.iter().rev().take_while(|b| b.tick == self.tick).any(|b| {
++            let [x, y, z] = b.pos.map(f64::from);
++            b.dimension == dimension
++                && (at[0] - x - 0.5).abs() < 0.75
++                && (at[2] - z - 0.5).abs() < 0.75
++                && at[1] > y - 0.5 && at[1] < y + 1.0
++                && enabled(b.player)
++        })
++    }
++
+     /// The player who clicked the very block `at` is in.
+     fn clicked_at(&self, dimension: &str, at: [f64; 3]) -> Option<u128> {
+         let pos = at.map(|c| c.floor() as i32);
+@@ -208,6 +233,9 @@ impl<B: PartialEq> Owners<B> {
+         if let Some(owner) = self.announced_at(dimension, at) {
+             return owner;
+         }
++        if let Some(owner) = self.exact_break(dimension, at) {
++            return Some(owner);
++        }
+         self.acting_at(dimension, at)
+             .filter(|a| a.kind == ActionKind::Break)
+             .map(|a| a.player)
+@@ -258,6 +286,45 @@ mod tests {
+         Owners::default()
+     }
+ 
++    #[test]
++    fn neighboring_veins_use_their_own_block_before_overlapping_margins() {
++        for order in [[A, B], [B, A]] {
++            let mut o = owners();
++            for player in order {
++                let pos = [0, 64, if player == A { -1 } else { 0 }];
++                o.begin_block(player, WORLD, pos, ActionKind::Break);
++                o.block_removed(player, WORLD, pos);
++                o.remember_broken(player, WORLD, pos, "ore");
++            }
++            for (z, player) in [(-0.26, A), (0.26, B)] {
++                let at = [0.5, 64.3, z];
++                assert_eq!(o.owner_of_item(WORLD, at), Some(player));
++                assert_eq!(o.owner_of_orb(WORLD, at), Some(player));
++                assert_eq!(o.owner_of_item("minecraft:the_end", at), None);
++                o.announce(None, WORLD, at);
++                assert_eq!(o.owner_of_item(WORLD, at), None);
++                assert_eq!(o.owner_of_orb(WORLD, at), None);
++            }
++            o.end_tick();
++            assert_eq!(o.owner_of_item(WORLD, [0.5, 64.3, 0.26]), None);
++        }
++    }
++
++    #[test]
++    fn only_recent_enabled_breaks_can_keep_an_orb_separate() {
++        let mut o = owners();
++        o.remember_broken(A, WORLD, [408, 221, 298], "ore");
++        let at = [408.5, 221.53, 298.57];
++        assert!(o.overlaps_award(WORLD, at, |p| p == A));
++        assert!(!o.overlaps_award(WORLD, at, |p| p == B));
++        assert!(!o.overlaps_award("minecraft:the_nether", at, |_| true));
++        for far in [[409.25, 221.5, 298.5], [408.5, 222.0, 298.5], [408.5, 220.5, 298.5]] {
++            assert!(!o.overlaps_award(WORLD, far, |_| true));
++        }
++        o.end_tick();
++        assert!(!o.overlaps_award(WORLD, at, |_| true));
++    }
++
+     #[test]
+     fn an_announced_drop_matches_only_its_exact_spot() {
+         let mut o = owners();
