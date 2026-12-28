@@ -1,5 +1,11 @@
 # Unreleased
 
+## Outlands registry RC4 · 28 December 2026
+
+- Fixed installation in an empty Horizon Launcher 0.2.146 profile. Five packages imported removed clipboard functions. The new archive keeps 49 packages, including 36 for servers, and all six display settings.
+- [Find the installed instance and upgrade from RC2](registry/README.md#install-with-horizon-launcher). The optional verifier can now select an installed, verified profile for Play.
+- Tested clean installation, reinstall, RC2 upgrade, save preservation and Survival crafting. Full Outlands and Workshop remain on RC3.
+
 - Existing Workshop pairs can [enable or restore job-specific AE2 controls](docs/workshop-terminal.md#try-job-specific-controls). The repair keeps the seed and quarry choices and checks both archive hashes.
 
 - [Find a dropped AE2 Crafting Storage](docs/outlands-terminal.md#check-a-saved-crafting-job) in a stopped world with `--loose-item`. In [Workshop testing](docs/workshop-terminal.md#if-your-inventory-is-full), another guest could collect the loaded block when the miner had no free slots.

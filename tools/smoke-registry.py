@@ -36,7 +36,7 @@ def wait_for(test, seconds, message):
 def inspect_run(log, report):
     text = log.read_text(encoding="utf8", errors="replace")
     require("Horizon Nightly 2026-12-25 · 0342a42" in text, "Unexpected Horizon build")
-    require(text.count("wasm mods loaded (") == 1 and "wasm mods loaded (23)" in text, "Expected 23 WASM modules")
+    require(text.count("wasm mods loaded (") == 1 and "wasm mods loaded (18)" in text, "Expected 18 WASM modules")
     require(not re.search(r"^\s*(?:Horizon: )?(?:wasm trap:|payload \S+ failed:)", text, re.M),
             f"Runtime failure in {log.name}")
     known = {"intentional-biome-tags", "legacy-template-weights"}
@@ -166,6 +166,9 @@ def gather(ctl):
                     (161, 69, 155), (161, 69, 154)]:
         require(ctl("break", x, y, z)["block_before"] == "minecraft:stone", "Unexpected mining site")
     ctl("goto", 164, 73, 158, "--near", 2, "--timeout", 12)
+    # A seed-1 oak leaf can still block the return path before it decays.
+    if ctl("block", 163, 72, 158)["block"] == "minecraft:oak_leaves":
+        ctl("break", 163, 72, 158)
     ctl("interact", *TABLE)
     require(ctl("inventory")["counts"].get(COBBLE) == 9, "Expected nine mined cobblestone")
     craft(ctl, {COBBLE: range(100, 109)}, COMPRESSED, 1)

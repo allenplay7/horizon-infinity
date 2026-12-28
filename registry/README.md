@@ -1,41 +1,48 @@
 # Horizon Infinity: Outlands
 
-**Registry release candidate 0.1.0-rc.2** · Minecraft 26.4.1 · [Download the .hpack](https://github.com/allenplay7/horizon-infinity/releases/download/v0.1.0-rc.2/horizon_infinity-0.1.0-rc.2.hpack) · [SHA-256](../dist/horizon_infinity-0.1.0-rc.2.hpack.sha256)
+**Registry candidate 0.1.0-rc.4** · Minecraft 26.4.1 · [Pack manifest](horizon-modpack.toml) · [SHA-256](../dist/horizon_infinity-0.1.0-rc.4.hpack.sha256)
 
-This is the standalone exploration and building edition. Start a new world. Look for a village, collect metals from Vast Ores and bring your materials home in compressed blocks. The launcher downloads 54 pinned registry packages. You don’t need a native compiler.
+Explore villages, collect metals from Vast Ores and carry a quarry's worth of stone home in compressed blocks. This standalone edition has 49 pinned packages and six display settings. It needs no native compiler. For machines, quests, Infinity items and world packs, use the separate [full RC3 installer](../docs/setup.md).
+
+## Install with Horizon Launcher
+
+1. Open **Mods → Horizon → Modpacks**. Choose **Horizon Infinity: Outlands** and check the version. While the [official listing](https://github.com/horizon-rust/horizon-mods/blob/main/mods/horizon_infinity.toml) still shows RC2, follow the RC2 instructions below.
+2. Choose **Import as an instance** once. On Launcher 0.2.146 the catalog button stays visible even after installation. Scroll down the **Modpacks** page to the installed packs and find **Horizon Infinity: Outlands**. Its sidebar icon can take you straight back to this page.
+3. Choose **Play** on the installed row. The Home button can still start the previously selected instance. Use a prepared **Minecraft 26.4.1** with **Horizon Nightly 2026-12-25** (`0342a42`) for the tested setup. Start a new world and keep saves from other editions separate.
+
+A downloaded `.hpack` is a registry archive. The launcher's **Import a pack file** picker accepts different formats.
 
 ## Install RC2 on Windows
 
-1. Prepare **Minecraft 26.4.1** with **Horizon Nightly 2026-12-25** (`0342a42`) in Horizon Launcher and sign in with your Minecraft account.
-2. In the mod browser choose **Horizon** as the source, open **Modpacks** and install **Horizon Infinity: Outlands** version **0.1.0-rc.2**. [Official listing](https://github.com/horizon-rust/horizon-mods/blob/main/mods/horizon_infinity.toml)
-3. Play the separate `horizon_infinity` profile on that nightly and create a **new world**. Keep other editions and their saves in their own profiles.
+Prepare the tested nightly **before** importing RC2. Without an installed engine the launcher can reject ClickThrough at the end of the download. If the installed row exists, use its **Play** button. You can also [check RC2 against the original release](https://github.com/allenplay7/horizon-infinity/tree/v0.1.0-rc.2/registry).
 
-If you already have RC2, keep that installation. To check it offline, [download and extract the current project ZIP](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip). In PowerShell, from the folder containing `tools`, run `python tools/install-registry.py --check` using Python 3.11 or later. This leaves personal settings alone.
+## Updating RC2 to RC4
 
-**PowerShell install.** For a fresh profile, the following launcher commands use the official registry. Check the version in the install result before playing.
+Wait for RC4 to appear in Modpacks. Back up the profile before updating. The launcher reuses the same instance and keeps your settings. In our test it also kept five old mods enabled. For an exact match with an RC4 server, remove **ClickThrough**, **Clumps**, **Item Scroller**, **Nismo's Better Double Doors** and **Right-Click Crops** from the updated Outlands instance in the mod manager. Keep them if you are staying on RC2.
+
+### Optional Windows checks
+
+These steps are for troubleshooting. With the game closed, run the following in PowerShell to see which instance Play starts and select Outlands if it is installed. Reopen the launcher if Home still shows the previous profile.
 
 ```powershell
 $launcher = "$env:LOCALAPPDATA/Programs/Horizon Launcher/horizon-launcher.exe"
-& $launcher mods install horizon_infinity --source horizon --json | Out-Host
-& $launcher modpack play horizon_infinity --version nightly-2026-12-25-0342a42
+& $launcher instance list
+& $launcher instance version "pack:horizon_infinity" nightly-2026-12-25-0342a42
+& $launcher instance select "pack:horizon_infinity"
 ```
 
-For an install pinned to RC2, run `python tools/install-registry.py` from the current ZIP instead. It refuses existing profiles, limits one launcher command to the official RC2 record and its 54 pinned downloads, and verifies the installed archive, mods and six initial settings. It downloads about 103 MiB. Use `--launcher "D:\path\to\horizon-launcher.exe"` for a custom launcher location.
+Once RC4 is listed, [download and extract the project ZIP](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip). With Python 3.11 or later, run `python tools/install-registry.py --check` in the project folder to verify the installed RC4 files offline. Append `--select` to make that verified profile the active instance. On a fresh profile, omit `--check` to install from the official registry. The installer refuses to overwrite an existing profile.
 
-**ClickThrough error.** An empty launcher home with no installed engine rejected ClickThrough for removed clipboard calls. The same launcher installed the pack in a fresh game folder with the prepared engine available. Check the build and preparation before retrying. Keep the pack pins intact.
+## Host an RC4 server
 
-**Already using Workshop or Experimental 4?** Keep those worlds on their original profiles. This candidate has its own ID and omits the full installer’s machines, quest lines, world packs and private compatibility changes. Use [the full installer](../docs/setup.md) for those features.
-
-## Host an RC2 server
-
-Install RC2 above and stop the game. Download the current project ZIP linked above and extract it. With Python 3.11 or later, open PowerShell in the extracted project folder and choose a **new** server folder. The following commands use the same drive as the game and link the mod files to save space.
+Install RC4 above and stop the game. Download the current project ZIP linked above and extract it. With Python 3.11 or later, open PowerShell in the extracted project folder and choose a **new** server folder. The following commands use the same drive as the game and link the mod files to save space.
 
 ```powershell
-$folder = ".\Outlands-RC2"
+$folder = ".\Outlands-RC4"
 python tools/stage-registry-server.py $folder --share
 ```
 
-Wait for **Verified 40 server packages**. The tool checks the installed profile and each archive's declared side. It leaves 14 client-only mods and all HUD settings on the client. With `--share`, edits to a linked archive affect both installations. Omit that option for independent files or a different drive.
+Wait for **Verified 36 server packages**. The tool checks the installed profile and each archive's declared side. It leaves 13 client-only mods and all HUD settings on the client. With `--share`, edits to a linked archive affect both installations. Omit that option for independent files or a different drive.
 
 Find `horizon-server.exe` in the prepared nightly folder (`nightly-2026-12-25-0342a42`). Replace the example path below. Run setup, review the EULA and choose your allowlist.
 
@@ -44,13 +51,13 @@ $server = "D:\Horizon\versions\nightly-2026-12-25-0342a42\horizon-server.exe"
 & $server --dir $folder init
 ```
 
-For a local test, set `bind = "127.0.0.1"` under **[server]** in `Outlands-RC2\server.toml`. Leave the other bind settings alone. Keep `online_mode = true` and `whitelist = true`. Then run the server.
+For a local test, set `bind = "127.0.0.1"` under **[server]** in `Outlands-RC4\server.toml`. Leave the other bind settings alone. Keep `online_mode = true` and `whitelist = true`. Then run the server.
 
 ```powershell
 & $server --dir $folder run
 ```
 
-Launch RC2 and connect to `127.0.0.1` with the port you chose. Press **Ctrl+C** in the server console to stop. To check the server mods later, run `python tools/stage-registry-server.py $folder --check`. This checks local files offline and leaves saves and server settings alone.
+Launch RC4 and connect to `127.0.0.1` with the port you chose. Press **Ctrl+C** in the server console to stop. To check the server mods later, run `python tools/stage-registry-server.py $folder --check`. This checks local files offline and leaves saves and server settings alone.
 
 ## Three things to try
 
@@ -60,23 +67,27 @@ Launch RC2 and connect to `127.0.0.1` with the port you chose. Press **Ctrl+C** 
 
 ## What passed
 
+**RC4.** Launchers 0.2.146 and 0.2.147 accepted a clean install without a prepared engine. Launcher 0.2.146 accepted the new archive through a local test index with the official mod files on an existing RC2 profile as well. Reinstalling left one instance and all 24 saved-world files unchanged. In Survival on build `0342a42`, we mined nine cobblestone, cleared a leaf blocking the table, compressed the stone, saved and reopened the world, then recovered all nine. Two sessions logged a late disconnect notice. [Test record](../tests/registry-rc4.json)
+
+### RC2 results
+
 [Registry PR #4196](https://github.com/horizon-rust/horizon-mods/pull/4196) merged on 27 December 2026. The official registry download, GitHub release and source build matched byte for byte. Launcher 0.2.136 installed RC2 into two new game folders on one prepared Windows machine. The first used the launcher’s normal Horizon source. The second used the pinned installer. Both matched the 54 archives and six settings. We ran the stock client directly for the following [post-publication tests](../tests/registry-listed.json).
 
 - **Survival from an empty inventory.** On seed 1 we harvested oak, crafted a table and wooden pickaxe, mined nine cobblestone and packed them into one block. The table and inventory survived reopening. Unpacking returned all nine. We used Horizon’s local controls to find blocks, walk, mine and craft. Both solo shutdowns logged a dropped leave notification.
 - **Dedicated restart.** Two allowlisted guests on loopback gathered and transferred an oak log. The recipient kept the log and the sender kept a sapling after both rejoined. Host and client counts agreed before shutdown, after reconnect and after walking. The client applied 67 server biome definitions at join.
 - **Short performance sample.** Across 25 observations over two minutes with two players, median TPS was 20.002, the highest reported p95 tick time was 8.454 ms and peak sampled server memory was 811 MiB. This included standing still and walking. Some pathfinding attempts timed out. View and simulation distances were both five chunks.
 
-### Repeat the Survival test
+### Repeat the Survival test once RC4 is listed
 
 Run the [Windows workflow](../.github/workflows/windows.yml) with `registry` selected, or use the command below on a prepared Windows PC. Substitute the installed nightly folder and a new test folder. The [runner](../tools/smoke-registry.py) downloads the listed pack in isolation and uses the stock client twice. It saves the world, logs and a `survival.json` summary locally. Never point it at a live profile.
 
 ```powershell
-python tools/smoke-registry.py "D:\Horizon\versions\nightly-2026-12-25-0342a42" ".\RC2-Survival"
+python tools/smoke-registry.py "D:\Horizon\versions\nightly-2026-12-25-0342a42" ".\RC4-Survival"
 ```
 
-The automated replay in another fresh folder also recovered nine cobblestone. Both sessions loaded 117 chunks. The second shutdown logged the same leave warning. This seed-specific check covers early crafting and save persistence.
+The RC2 automated replay in another fresh folder also recovered nine cobblestone. Both sessions loaded 117 chunks. The second shutdown logged the same leave warning. This seed-specific check covers early crafting and save persistence.
 
-### Earlier release tests
+### Earlier RC2 release tests
 
 Horizon Launcher 0.2.136 installed the archive using a local test index with the public versions and verified file hashes. We checked the exact 54 installed archives and six settings, then used the stock Windows client on Horizon Nightly `0342a42`. The client created a fresh solo world and reopened it. Both runs loaded 117 chunks. The logs showed no errors, WASM traps or stopped groups.
 
@@ -107,7 +118,7 @@ From a Git checkout, run `python tools/verify-registry-release.py --require-list
 
 ## Included mods
 
-### Shared (38)
+### Shared (34)
 
 | Mod | Version |
 | --- | --- |
@@ -118,8 +129,6 @@ From a Git checkout, run `python tools/verify-registry-release.py --require-list
 | [YUNG's Better Ocean Monuments](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betteroceanmonuments.toml) | 0.2.2 |
 | [YUNG's Better Strongholds](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterstrongholds.toml) | 0.2.6 |
 | [YUNG's Better Witch Huts](https://github.com/horizon-rust/horizon-mods/blob/main/mods/betterwitchhuts.toml) | 0.2.0 |
-| [ClickThrough](https://github.com/horizon-rust/horizon-mods/blob/main/mods/clickthrough.toml) | 0.3.1 |
-| [Clumps](https://github.com/horizon-rust/horizon-mods/blob/main/mods/clumps.toml) | 26.3.2 |
 | [Crystalix](https://github.com/horizon-rust/horizon-mods/blob/main/mods/crystalix.toml) | 0.2.3 |
 | [Day Counter](https://github.com/horizon-rust/horizon-mods/blob/main/mods/day_counter.toml) | 1.0.0 |
 | [Factory Blocks](https://github.com/horizon-rust/horizon-mods/blob/main/mods/factory_blocks.toml) | 1.4.2 |
@@ -133,11 +142,9 @@ From a Git checkout, run `python tools/verify-registry-release.py --require-list
 | [Macaw's Trapdoors](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mcwtrpdoors.toml) | 1.1.5 |
 | [MoStructures](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mostructures.toml) | 0.1.1 |
 | [MVS - Moog's Voyager Structures](https://github.com/horizon-rust/horizon-mods/blob/main/mods/mvs.toml) | 0.1.0 |
-| [Nismo's Better Double Doors](https://github.com/horizon-rust/horizon-mods/blob/main/mods/nismos_better_double_doors.toml) | 1.0.1 |
 | [Papillon Combat Animations](https://github.com/horizon-rust/horizon-mods/blob/main/mods/papillon_combat.toml) | 1.1.0 |
 | [Papillon Compass](https://github.com/horizon-rust/horizon-mods/blob/main/mods/papillon_compass.toml) | 1.0.0 |
 | [Repurposed Structures](https://github.com/horizon-rust/horizon-mods/blob/main/mods/repurposed_structures.toml) | 0.1.11 |
-| [Right-Click Crops](https://github.com/horizon-rust/horizon-mods/blob/main/mods/right_click_crops.toml) | 2.0.1 |
 | [Salvage](https://github.com/horizon-rust/horizon-mods/blob/main/mods/salvage.toml) | 1.2.0 |
 | [Simply Light](https://github.com/horizon-rust/horizon-mods/blob/main/mods/simplylight.toml) | 0.2.3 |
 | [Underground Villages Mod](https://github.com/horizon-rust/horizon-mods/blob/main/mods/underground_villages.toml) | 0.1.2 |
@@ -150,7 +157,7 @@ From a Git checkout, run `python tools/verify-registry-release.py --require-list
 | [Wild Ruins](https://github.com/horizon-rust/horizon-mods/blob/main/mods/wildruins.toml) | 1.0.0 |
 | [Xtones Reworked](https://github.com/horizon-rust/horizon-mods/blob/main/mods/xtonesreworked.toml) | 1.1.1-1.21.1 |
 
-### Client only (14)
+### Client only (13)
 
 | Mod | Version |
 | --- | --- |
@@ -161,7 +168,6 @@ From a Git checkout, run `python tools/verify-registry-release.py --require-list
 | [Enchantment Descriptions](https://github.com/horizon-rust/horizon-mods/blob/main/mods/ench_desc.toml) | 1.0.5 |
 | [FPS Counter](https://github.com/horizon-rust/horizon-mods/blob/main/mods/fps_overlay.toml) | 3.0.4 |
 | [Inventory HUD Next](https://github.com/horizon-rust/horizon-mods/blob/main/mods/inventory_hud_next.toml) | 1.0.0 |
-| [Item Scroller](https://github.com/horizon-rust/horizon-mods/blob/main/mods/item_scroller.toml) | 0.5.1 |
 | [Particle Rain (unofficial port)](https://github.com/horizon-rust/horizon-mods/blob/main/mods/particlerain.toml) | 0.1.0 |
 | [Shulker Box Tooltip](https://github.com/horizon-rust/horizon-mods/blob/main/mods/shulkerboxtooltip_hzn.toml) | 1.0.3 |
 | [Smooth Swapping](https://github.com/horizon-rust/horizon-mods/blob/main/mods/smooth_swapping.toml) | 1.0.0 |

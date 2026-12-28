@@ -73,6 +73,16 @@ class RegistryInstallerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing from"):
             self.pinned()
 
+    def test_selects_exact_registry_instance_and_checks_the_result(self):
+        row = {"id": "pack:horizon_infinity", "selected": True}
+        with patch("subprocess.run") as run, patch("subprocess.check_output") as output:
+            output.return_value = json.dumps([row])
+            TOOL["select_instance"]("launcher", self.pack)
+            self.assertEqual(run.call_args.args[0], ["launcher", "instance", "select", row["id"], "--json"])
+            output.return_value = json.dumps([dict(row, id="horizon")])
+            with self.assertRaisesRegex(ValueError, "did not select"):
+                TOOL["select_instance"]("launcher", self.pack)
+
     def test_existing_profile_refused_before_network_or_launcher(self):
         self.profile.mkdir(parents=True)
         save = self.profile / "world.dat"

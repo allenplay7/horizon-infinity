@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-28",
+  "id": "horizon_infinity",
+  "version": "0.1.0-rc.4",
+  "sha256": "33b4f2502db2bfc56bfb4464e182230e38179df8b42f741198458115ea68bf87",
+  "packages": 49,
+  "server_packages": 36,
+  "settings": 6,
+  "launcher": "0.2.146",
+  "os": "Windows",
+  "build": "0342a42",
+  "game": "26.4.1",
+  "method": "Official RC2 install with a prepared build. Replayed the stock launcher installer against a local index with the new archive and SHA-256 checked official dependencies. Played with the stock client directly.",
+  "empty_home_rejections": [
+    "clickthrough",
+    "clumps",
+    "item_scroller",
+    "nismos_better_double_doors",
+    "right_click_crops"
+  ],
+  "instance": "pack:horizon_infinity",
+  "auto_selected": false,
+  "upgrade": "RC2 kept all five retired packages. Removed them in the test profile with launcher mods remove --instance. The changed FOV, totem position and version pin survived.",
+  "reinstall_unchanged_world_files": 24,
+  "solo": {
+    "seed": 1,
+    "world": "ListedSurvival",
+    "table": [
+      164,
+      72,
+      158
+    ],
+    "notes": "Survival. Reopened after an oak leaf obstructed the table at the end of mining. Broke the leaf at 163,72,158, compressed nine stone drops, saved, reopened, verified the table and inventory and unpacked.",
+    "saved": {
+      "minecraft:leaf_litter": 3,
+      "minecraft:oak_planks": 3,
+      "minecraft:oak_sapling": 1,
+      "minecraft:stick": 2,
+      "minecraft:wooden_pickaxe": 1,
+      "vastcompressed:cobblestone_1": 1
+    },
+    "resume": {
+      "chunks": 117,
+      "frames": 687,
+      "late_leave_notice": true
+    },
+    "unpacked": {
+      "minecraft:cobblestone": 9,
+      "minecraft:leaf_litter": 3,
+      "minecraft:oak_planks": 3,
+      "minecraft:oak_sapling": 1,
+      "minecraft:stick": 2,
+      "minecraft:wooden_pickaxe": 1
+    },
+    "reopen": {
+      "chunks": 117,
+      "frames": 637,
+      "late_leave_notice": true
+    }
+  },
+  "launcher_0.2.147": "New engine-less launcher and game homes installed the same 49 packages. The default instance remained selected. A separate reinstall also passed verification."
+}

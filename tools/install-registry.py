@@ -111,16 +111,29 @@ def install(launcher, root, pack, data):
 def release():
     pack, data = BUILD["archive"]()
     asset = ROOT / "dist" / f"{pack['id']}-{pack['version']}.hpack"
-    proof = json.loads((ROOT / "tests/registry-outlands.json").read_bytes())
-    if asset.read_bytes() != data or proof["sha256"] != sha256(data).hexdigest():
+    proof = json.loads((ROOT / "tests/registry-rc4.json").read_bytes())
+    if (asset.read_bytes() != data or proof["sha256"] != sha256(data).hexdigest()
+            or proof["version"] != pack["version"] or proof["id"] != pack["id"]):
         raise ValueError("The supplied .hpack differs from the tested release")
     return pack, data
+
+
+def select_instance(launcher, pack):
+    instance = "pack:" + pack["id"]
+    subprocess.run([str(launcher), "instance", "select", instance, "--json"],
+                   check=True, stdout=subprocess.DEVNULL)
+    rows = json.loads(subprocess.check_output([str(launcher), "instance", "list", "--json"]))
+    if [row["id"] for row in rows if row["selected"]] != [instance]:
+        raise ValueError("Horizon did not select the installed Outlands instance")
+    print(f"Selected {pack['name']} for Play. Reopen the launcher if Home still shows another instance.")
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--launcher", type=Path, help="Path to horizon-launcher.exe")
     parser.add_argument("--check", action="store_true", help="Check installed files offline. Keep personal settings.")
+    parser.add_argument("--select", action="store_true",
+                        help="Select this verified instance for Play in Horizon Launcher.")
     args = parser.parse_args()
     try:
         pack, data = release()
@@ -135,6 +148,8 @@ def main():
                 raise ValueError("Cannot find Horizon Launcher. Supply --launcher PATH.")
             install(launcher, root, pack, data)
         print(f"Verified {pack['name']} {pack['version']} with {len(pack['mods'])} mod packages.")
+        if args.select:
+            select_instance(launcher, pack)
         print(f'& "{launcher}" modpack play {pack["id"]} --version nightly-2026-12-25-0342a42')
     except (ValueError, KeyError, OSError, subprocess.CalledProcessError, StopIteration) as error:
         parser.exit(1, f"{error}\n")

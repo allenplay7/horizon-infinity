@@ -10,7 +10,10 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = runpy.run_path(str(ROOT / "tools/build-registry.py"))
-PROOF = json.loads((ROOT / "tests/registry-outlands.json").read_bytes())
+RC2 = json.loads((ROOT / "tests/registry-outlands.json").read_bytes())
+
+
+PROOF = json.loads((ROOT / "tests/registry-rc4.json").read_bytes())
 
 
 class RegistryPackTests(unittest.TestCase):
@@ -32,11 +35,18 @@ class RegistryPackTests(unittest.TestCase):
             for name in archive.namelist():
                 if name != "horizon-modpack.toml":
                     self.assertRegex(name, r"^overrides/horizon-mods/\.horizon-mod-data/[a-z0-9_]+/[a-z0-9_]+$")
+        self.assertEqual({m["id"] for m in pack["mods"]}.intersection(PROOF["empty_home_rejections"]), set())
+        self.assertEqual(PROOF["instance"], "pack:" + pack["id"])
+        self.assertGreater(PROOF["reinstall_unchanged_world_files"], 0)
+
+    def test_original_rc2_receipt(self):
+        path = ROOT / "dist" / (RC2["id"] + "-" + RC2["version"] + ".hpack")
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), RC2["sha256"])
         for key in ("initial", "reopened"):
-            self.assertIsNone(PROOF[key]["error"])
-            self.assertGreater(PROOF[key]["chunks"], 0)
-        self.assertEqual(PROOF["survival_crafts_with_supplied_items"][-1]["inventory"],
-                         PROOF["after_restart"]["inventory"])
+            self.assertIsNone(RC2[key]["error"])
+            self.assertGreater(RC2[key]["chunks"], 0)
+        self.assertEqual(RC2["survival_crafts_with_supplied_items"][-1]["inventory"],
+                         RC2["after_restart"]["inventory"])
 
     def test_reject_changed_digest_and_revoked_project_or_file(self):
         pack, _ = BUILD["archive"]()
@@ -57,7 +67,7 @@ class RegistryPackTests(unittest.TestCase):
     def test_multiplayer_reconnect_and_no_jei(self):
         pack, _ = BUILD["archive"]()
         self.assertNotIn("jei_horizon", {m["id"] for m in pack["mods"]})
-        mp = PROOF["dedicated"]
+        mp = RC2["dedicated"]
         self.assertEqual(mp["prior_to_restart"][-1]["inventory"], mp["reconnected_inventory"])
         self.assertEqual(mp["after_restart"]["inventory"], mp["server_final_inventory"])
         self.assertEqual(mp["server_final_inventory"], {"additional_lights:al_lamp_blackstone": 4,

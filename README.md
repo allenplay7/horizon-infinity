@@ -6,7 +6,7 @@ An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage 
 
 ![Infinity Core, Resonance Relay, silver ingot, refined glowstone ingot and Frontier Beacon Core](integrations/textures/infinity-items.png)
 
-**[Install Outlands RC2 from Horizon](registry/README.md#install-rc2-on-windows)** for 54 mods focused on exploration and building. [Host RC2](registry/README.md#host-an-rc2-server) · [Included mods](registry/README.md#included-mods) · [Release files](https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-rc.2). For machines, quests and custom world packs, use the full installer below.
+**[Install Outlands in Horizon Launcher](registry/README.md#install-with-horizon-launcher)** · [RC4 candidate and mod list](registry/README.md#included-mods) · [RC2 instructions](registry/README.md#install-rc2-on-windows). After import, scroll down **Modpacks** and choose **Play** beside the installed pack. The launcher may leave the previous instance selected. The registry edition focuses on exploration and building.
 
 [Development snapshot](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip) · [Browse the mod list](https://allenplay7.github.io/horizon-infinity/)
 

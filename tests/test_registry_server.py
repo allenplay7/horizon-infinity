@@ -48,11 +48,11 @@ class RegistryServerTests(unittest.TestCase):
     def verify(self):
         return TOOL["verify_server"](self.destination, self.pack, self.sides)
 
-    def test_real_release_covers_all_54_pins_and_server_split(self):
+    def test_real_release_covers_all_49_pins_and_server_split(self):
         pack, _ = BUILD["archive"]()
         sides = json.loads((ROOT / "registry/sides.json").read_bytes())
         self.assertEqual(set(sides), {pin["id"] for pin in pack["mods"]})
-        self.assertEqual(Counter(sides.values()), {"both": 38, "client": 14, "server": 2})
+        self.assertEqual(Counter(sides.values()), {"both": 34, "client": 13, "server": 2})
 
     def test_copies_exact_server_pins_and_refuses_existing_destination(self):
         self.stage()

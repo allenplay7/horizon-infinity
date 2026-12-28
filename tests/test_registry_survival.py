@@ -13,10 +13,18 @@ RECORD = json.loads((ROOT / "tests/registry-listed.json").read_bytes())
 class RegistrySurvivalTests(unittest.TestCase):
     def test_post_publication_inventory_and_release(self):
         pack, data = SMOKE["INSTALL"]["release"]()
-        self.assertEqual(RECORD["sha256"], SMOKE["sha256"](data).hexdigest())
-        self.assertEqual(RECORD["client_packages"], len(pack["mods"]))
+        current = json.loads((ROOT / "tests/registry-rc4.json").read_bytes())
+        self.assertEqual(current["sha256"], SMOKE["sha256"](data).hexdigest())
+        self.assertEqual(current["packages"], len(pack["mods"]))
         sides = json.loads((ROOT / "registry/sides.json").read_bytes())
-        self.assertEqual(RECORD["server_packages"], sum(side != "client" for side in sides.values()))
+        self.assertEqual(current["server_packages"], sum(side != "client" for side in sides.values()))
+        solo = current["solo"]
+        self.assertEqual(solo["saved"][SMOKE["COMPRESSED"]], 1)
+        self.assertEqual(solo["unpacked"][SMOKE["COBBLE"]], 9)
+        for step in ("resume", "reopen"):
+            self.assertGreater(solo[step]["frames"], 0)
+
+    def test_rc2_post_publication_inventory(self):
         solo = RECORD["solo"]
         self.assertEqual(solo["mode"], "survival")
         self.assertEqual(solo["start"], {})
@@ -45,10 +53,10 @@ class RegistrySurvivalTests(unittest.TestCase):
             path = Path(tmp) / "fresh.log"
             report = path.with_suffix(".json")
             report.write_bytes(b'{"chunks":117,"frames":1600,"error":null}')
-            header = "Horizon Nightly 2026-12-25 · 0342a42\nHorizon: wasm mods loaded (23)\n"
+            header = "Horizon Nightly 2026-12-25 · 0342a42\nHorizon: wasm mods loaded (18)\n"
             path.write_text(header, encoding="utf8")
             self.assertEqual(SMOKE["inspect_run"](path, report)["chunks"], 117)
-            for text in (header.replace("(23)", "(22)"), header + "Horizon: wasm trap: failure\n",
+            for text in (header.replace("(18)", "(17)"), header + "Horizon: wasm trap: failure\n",
                          header + "    payload example:foo failed: epoch exceeded\n",
                          header + "Horizon: wasm mod libexample.so stopped its group: timeout\n"):
                 path.write_text(text, encoding="utf8")

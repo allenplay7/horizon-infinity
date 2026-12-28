@@ -23,7 +23,7 @@
 format = 1
 id = "horizon_infinity"
 name = "Horizon Infinity: Outlands"
-version = "0.1.0-rc.2"
+version = "0.1.0-rc.4"
 game = "26.4.1"
 authors = ["allenplay7"]
 description = "Explore ruined villages, hunt for gems and build with carved stone and new lights. Start a fresh world."
@@ -89,16 +89,6 @@ version = "1.0.3"
 sha256 = "47c455d7c603f4fb7d2caede82e34dbe63ee2499f7f1eff52286cb41c0ecbb8b"
 
 [[mods]]
-id = "clickthrough"
-version = "0.3.1"
-sha256 = "f5c54cd4aeb5e41de7812b78b045857d51ce4317c73e0818ac290ce9fdbb4173"
-
-[[mods]]
-id = "clumps"
-version = "26.3.2"
-sha256 = "43af825f42673998c648483b5d8b74984f60c7f0b84f4df23b332aafe09f7929"
-
-[[mods]]
 id = "crystalix"
 version = "0.2.3"
 sha256 = "eb3435a34db26bb7c9d11423c7c304df9194003379720abf639e708df939bdec"
@@ -137,11 +127,6 @@ sha256 = "6619fa7613007da607122558f39213d3beafcf6e03a75167bbdbb5bba925c132"
 id = "inventory_hud_next"
 version = "1.0.0"
 sha256 = "95298252aa63fb76dbae4b7b31e692d2bb1533125756651eaab399468d5a52a2"
-
-[[mods]]
-id = "item_scroller"
-version = "0.5.1"
-sha256 = "997fbf4f3165ff218d791ff7f6fa9821e51d7aa98e668c2e54b28cb89908facb"
 
 [[mods]]
 id = "karak_house"
@@ -189,11 +174,6 @@ version = "0.1.0"
 sha256 = "19b54b1fecade3ff2894eb598d63629fb6f9aaaad8422eeaee8dd95401592ac2"
 
 [[mods]]
-id = "nismos_better_double_doors"
-version = "1.0.1"
-sha256 = "309b65e6f4e4734cf7c135b9577d5a4d7a786db5e4b11c10f1473516bbc64be0"
-
-[[mods]]
 id = "papillon_combat"
 version = "1.1.0"
 sha256 = "2c70afe7ffbf71e9b2c79a86a04cc667d68af717f4f24d44a656d04740f49239"
@@ -212,11 +192,6 @@ sha256 = "0945b7fe2052524356a34a4599bdbaa696d0958c9c241802a6d1398678708a9c"
 id = "repurposed_structures"
 version = "0.1.11"
 sha256 = "3b3819935dbcc8e66c290b725deda7b0db0ff48d633905b6c79a8d80739c9a1b"
-
-[[mods]]
-id = "right_click_crops"
-version = "2.0.1"
-sha256 = "e6b741f6d45f0d498eaf8fddbef5a517955befbedacca0093a4a5b3e64d8b1a1"
 
 [[mods]]
 id = "salvage"
