@@ -25,7 +25,9 @@ PLACEMENT_FEATURES = {
     "regions_unexplored": ("mineral_pool", "moss_patch_with_water", "moss_patch_with_water_rare",
                           "moss_patch_with_water_uncommon"),
 }
-STATION_TARGETS = ("station", "art")
+HYACINTH_TARGETS = ("hyacinth", "references")
+ART_TARGETS = ("art", *HYACINTH_TARGETS)
+STATION_TARGETS = ("station", *ART_TARGETS)
 PLACEMENT_TARGETS = ("placement", *STATION_TARGETS)
 ART_PROVIDERS = {"infinity_core", "infinity_expedition_core", "infinity_materials",
                  "infinity_workshop", "infinity_workshop_capstone"}
@@ -101,10 +103,20 @@ def pins(target):
         if patch.keys() != {"jei_hzn"} or "jei_hzn" not in native:
             raise ValueError("Unexpected changes in the JEI station trial")
         native = native | patch
-    if target == "art":
+    if target in ART_TARGETS:
         patch = LOCK["art"]["replace"]
         if patch.keys() != ART_PROVIDERS or not ART_PROVIDERS <= content.keys():
             raise ValueError("Unexpected provider changes in the embedded art trial")
+        content = content | patch
+    if target in HYACINTH_TARGETS:
+        patch = LOCK["hyacinth"]["replace"]
+        if patch.keys() != {"regions_unexplored"}:
+            raise ValueError("Only Regions Unexplored can change in the Hyacinth trial")
+        content = content | patch
+    if target == "references":
+        patch = LOCK[target]["replace"]
+        if patch.keys() != {"infinity_local_world_registrations"}:
+            raise ValueError("Only world registrations can change in the reference trial")
         content = content | patch
     result = {}
     for key, pin in sorted((content | native).items()):
@@ -242,8 +254,8 @@ def build(target, source=None):
     if target != "viewers":
         if source is None:
             raise ValueError("Supply the verified Max 119 profile for the private asset pins")
-        files.update(overlays(source, target in ("worlds", "seeded"), art=target == "art"))
-        if target == "art":
+        files.update(overlays(source, target in ("worlds", "seeded"), art=target in ART_TARGETS))
+        if target in ART_TARGETS:
             files.pop(LOCK["art"]["removed_zip"], None)
     buf = BytesIO()
     with ZipFile(buf, "w") as z:
@@ -376,11 +388,18 @@ def verify_install(home, target, data):
     if target in PLACEMENT_TARGETS:
         placement_records(placement_archives(home))
     result = dict(verified=len(entries), enabled=len(enabled), held_native=held)
-    if target == "art":
+    if target in ART_TARGETS:
         if (home / LOCK["art"]["removed_zip"].removeprefix("overrides/")).exists():
             raise ValueError("Legacy Infinity items resource pack exists in the fresh art profile")
         result["embedded_assets_verified"] = verify_art(art_archives(home))
+    if target == "references":
+        result["registrations"] = references(home, expected)
     return result
+
+
+def references(home, expected, **kwargs):
+    tool = runpy.run_path(str(ROOT / "tools/max_references.py"))
+    return tool["verify"](home, expected[tool["PROVIDER"]], **kwargs)
 
 
 def runtime_files(home, cache, receipt, target):

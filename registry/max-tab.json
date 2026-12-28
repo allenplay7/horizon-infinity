@@ -807,5 +807,25 @@
         "sha256": "3177cbe1db2020e93738b84e262889eedbc6a2593fc94fb5fe92ffa39ea605d4"
       }
     }
+  },
+  "hyacinth": {
+    "version": "0.1.0-experimental.119.8.2",
+    "sha256": "f09c5b3e5af4d5d6420751bdfab6683e4423e5fd8a47a3857da254ff9fa68ed3",
+    "replace": {
+      "regions_unexplored": {
+        "version": "0.5.12+infinity.offset.hyacinth.1",
+        "sha256": "f18fadeb244c59872b7cfa79fe3a45b697c99e90cea7ef257ce04f2a6bec628f"
+      }
+    }
+  },
+  "references": {
+    "version": "0.1.0-experimental.119.8.3",
+    "sha256": "21154236081eed1b282ad821482ca13657604af10e2ab872ec221821012f94c5",
+    "replace": {
+      "infinity_local_world_registrations": {
+        "version": "0.1.0+originals.1",
+        "sha256": "9829e90ac9bb2b71f23b99f44fb5656658f60c8479231caa4189d33e6be17d02"
+      }
+    }
   }
 }

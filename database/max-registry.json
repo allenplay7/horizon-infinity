@@ -407,5 +407,29 @@
       "silentgems"
     ],
     "resolved_gaps": []
+  },
+  "hyacinth": {
+    "candidate": "0.1.0-experimental.119.8.2",
+    "matched": 72,
+    "listed": false,
+    "additional_gaps": [
+      "powah",
+      "regions_unexplored",
+      "repurposed_structures",
+      "silentgems"
+    ],
+    "resolved_gaps": []
+  },
+  "references": {
+    "candidate": "0.1.0-experimental.119.8.3",
+    "matched": 72,
+    "listed": false,
+    "additional_gaps": [
+      "powah",
+      "regions_unexplored",
+      "repurposed_structures",
+      "silentgems"
+    ],
+    "resolved_gaps": []
   }
 }

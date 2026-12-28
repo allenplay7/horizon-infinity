@@ -1,0 +1,153 @@
+{
+  "candidate": "0.1.0-experimental.119.8.3",
+  "sha256": "21154236081eed1b282ad821482ca13657604af10e2ab872ec221821012f94c5",
+  "launcher": "0.2.149",
+  "catalog": "private",
+  "published_matches": 72,
+  "public_pack": "0.1.0-rc.1",
+  "imported": {
+    "verified": 119,
+    "enabled": 86,
+    "held_native": 33,
+    "selection_checks": 2
+  },
+  "build": {
+    "version": "0.1.0-experimental.119.8.3",
+    "engine": "native-0ee5716-481f24a702f8",
+    "base": "nightly-2026-12-28-0ee5716",
+    "enabled": 119,
+    "compiled": 33,
+    "libraries": 35,
+    "excluded": [],
+    "embedded_assets_verified": 15,
+    "runtime": {
+      "enabled_mods": 119,
+      "tooltip": "jade_horizon",
+      "toggle": "key.keyboard.keypad.0",
+      "recipe_viewer": "jei_hzn",
+      "verified_wasm_archives": {
+        "jade_horizon": "0.1.4"
+      },
+      "placements_verified": 6,
+      "hyacinth_verified": true,
+      "registrations": {
+        "originals": 4,
+        "definitions": 98,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+        "bound": 98
+      },
+      "server_set": 104,
+      "client_only": 15
+    },
+    "dedicated": {
+      "mods": 104,
+      "archives": 71,
+      "wasm": 15,
+      "saved": true,
+      "placements_verified": 6,
+      "hyacinth_verified": true,
+      "registrations": {
+        "originals": 4,
+        "definitions": 98,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+        "bound": 98
+      }
+    }
+  },
+  "provider_payload": [
+    "horizon-mod.toml"
+  ],
+  "installed_inputs": {
+    "originals": 4,
+    "definitions": 98,
+    "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+  },
+  "changes": {
+    "hyacinth": {
+      "regions_unexplored": {
+        "version": "0.5.12+infinity.offset.hyacinth.1",
+        "sha256": "f18fadeb244c59872b7cfa79fe3a45b697c99e90cea7ef257ce04f2a6bec628f"
+      }
+    },
+    "references": {
+      "infinity_local_world_registrations": {
+        "version": "0.1.0+originals.1",
+        "sha256": "9829e90ac9bb2b71f23b99f44fb5656658f60c8479231caa4189d33e6be17d02"
+      }
+    }
+  },
+  "assisted_survival": {
+    "world": "MaxReferences",
+    "crafting_table": [
+      162,
+      79,
+      160
+    ],
+    "supplied_for_recipe": {
+      "cratedelight:apple_crate": 1,
+      "minecraft:apple": 9
+    },
+    "jei_apples_transferred": 9,
+    "items_after_reload": {
+      "cratedelight:apple_crate": 2,
+      "infinity_core:infinity_core": 1,
+      "infinity_core:relay": 1,
+      "infinity_materials:silver_ingot": 1,
+      "infinity_workshop:refined_glowstone_ingot": 1,
+      "infinity_workshop_capstone:frontier_beacon_core": 1
+    },
+    "frames": [
+      2848,
+      683
+    ],
+    "jade": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1386,
+      "mod_name_pixels": 936,
+      "panel_pixels": 20020
+    }
+  },
+  "dedicated_world": "MaxReferenceServer",
+  "dedicated_players": 0,
+  "removed_warning": "regions_unexplored:hyacinth_flowers",
+  "remaining_warnings": {
+    "first": {
+      "feature": 170,
+      "placed feature": 267
+    },
+    "reload": {
+      "feature": 170,
+      "placed feature": 267
+    },
+    "server": {
+      "feature": 170,
+      "placed feature": 267
+    }
+  },
+  "direct_upgrade": {
+    "old": "0.1.0-rc.1",
+    "new": "0.1.0-experimental.119.8.3",
+    "same_selected_instance": true,
+    "user_zip_preserved": true,
+    "marker_preserved": true,
+    "verified": 119,
+    "held_native": 33,
+    "inputs": {
+      "originals": 4,
+      "definitions": 98,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    },
+    "overrides": {
+      "missing": [
+        "options.txt",
+        "resourcepacks/elevator-chunkmap.zip",
+        "resourcepacks/infinity-layers.zip",
+        "resourcepacks/infinity-xnet.zip"
+      ],
+      "changed": []
+    }
+  }
+}

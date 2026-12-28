@@ -91,7 +91,7 @@ def preflight(index, target):
 
     if target in TAB["PLACEMENT_TARGETS"]:
         TAB["placement_records"](checked_providers(TAB["PLACEMENT_FEATURES"], "Placement"))
-    if target == "art":
+    if target in TAB["ART_TARGETS"]:
         TAB["verify_art"](checked_providers(TAB["ART_PROVIDERS"], "Embedded art"))
     data = local_archive(record["file"]["url"])
     if len(data) != record["file"]["size"] or sha256(data).hexdigest() != pack_pin["sha256"]:

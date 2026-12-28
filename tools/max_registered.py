@@ -111,6 +111,10 @@ def check_session(home, log, receipt, expected, target="registered"):
         raise ValueError("The game did not load the declared mod sides")
     if target in TAB["PLACEMENT_TARGETS"]:
         viewer["placements_verified"] = check_placement_session(home, cache, log)
+    if target in TAB["HYACINTH_TARGETS"]:
+        viewer["hyacinth_verified"] = check_hyacinth(home, cache, log)
+    if target == "references":
+        viewer["registrations"] = TAB["references"](home, expected, cache=cache, log=log)
     return dict(viewer, server_set=sum(v != "client" for v in sides.values()),
                 client_only=sum(v == "client" for v in sides.values()))
 
@@ -127,6 +131,25 @@ def check_placement_session(home, cache, log):
     return len(docs)
 
 
+def check_hyacinth(home, cache, log):
+    """Require both active definitions and fail if either one was rejected."""
+    trial = runpy.run_path(str(HERE / "max_hyacinth.py"))
+    key = trial["KEY"]
+    provider = home / "horizon-mods" / (trial["PROVIDER"] + ".hmod")
+    with ZipFile(provider) as archive:
+        configured = json.loads(archive.read(trial["FEATURE"]))
+        placed = json.loads(archive.read(trial["PLACED"]))
+    if configured != {"type": "minecraft:multiface_growth", **trial["SETTINGS"]} or placed["feature"] != key:
+        raise ValueError("Unexpected Hyacinth configuration or placement")
+    for table, expected in (("features", configured), ("placed_features", placed)):
+        active = read(cache / "worldgen" / f"{table}.json").get(key)
+        if isinstance(active, str):
+            active = json.loads(active)
+        if active != expected or f"feature {key} cannot be placed:" in log:
+            raise ValueError(f"Hyacinth missing or rejected in {table}")
+    return True
+
+
 def server_cache(log):
     keys = re.findall(r"content from \d+ mod\(s\) in .*[/\\]mod-content[/\\]([a-f0-9]{16})$", log, re.M)
     ready = "[Server thread/INFO]: Done ("
@@ -138,7 +161,7 @@ def server_cache(log):
     return keys[0]
 
 
-def check_server(home, expected, server, log, *, target="registered"):
+def check_server(home, expected, server, log, *, target="registered", server_jars=None):
     """Check cached server IDs and actual archives, without trusting paths in the log."""
     key = server_cache(log)
     ids = {k: v for k, v in declared_sides(home, expected).items() if v != "client"}
@@ -158,10 +181,15 @@ def check_server(home, expected, server, log, *, target="registered"):
     if target in TAB["PLACEMENT_TARGETS"]:
         result["placements_verified"] = check_placement_session(
             server, server / ".horizon-cache/mod-content" / key, log)
+    if target in TAB["HYACINTH_TARGETS"]:
+        result["hyacinth_verified"] = check_hyacinth(server, server / ".horizon-cache/mod-content" / key, log)
+    if target == "references":
+        result["registrations"] = TAB["references"](
+            server, expected, store=server_jars, cache=server / ".horizon-cache/mod-content" / key, log=log)
     return result
 
 
-def verify(home, versions, instances, log=None, server=None, *, target="registered"):
+def verify(home, versions, instances, log=None, server=None, *, target="registered", server_jars=None):
     home = NATIVE["NATIVE"]["directory"](home.absolute())
     versions = NATIVE["NATIVE"]["directory"](versions.absolute())
     if target not in TAB["STOCK_TARGETS"]:
@@ -184,14 +212,16 @@ def verify(home, versions, instances, log=None, server=None, *, target="register
         raise ValueError("Expected seed drops and safe quarry output")
     result = dict(version=row["version"], engine=tag, base=row["base"], enabled=len(expected),
                   compiled=len(pins), libraries=len(receipt["libraries"]), excluded=[])
-    if target == "art":
+    if target in TAB["ART_TARGETS"]:
         result["embedded_assets_verified"] = TAB["verify_art"](TAB["art_archives"](home))
+    if target == "references" and log is None:
+        result["registrations"] = TAB["references"](home, expected)
     if log is not None:
         result["runtime"] = check_session(home, log.read_text(encoding="utf-8-sig"), receipt, expected, target)
     if server is not None:
         folder, output = server
         result["dedicated"] = check_server(home, expected, folder, output.read_text(encoding="utf-8-sig"),
-                                           target=target)
+                                           target=target, server_jars=server_jars)
     return result
 
 
@@ -201,13 +231,15 @@ if __name__ == "__main__":
     parser.add_argument("versions", type=Path)
     parser.add_argument("instances", type=Path, help="Launcher instance list JSON")
     parser.add_argument("--log", type=Path, help="Also check the client log, cached mod IDs and side declarations")
+    parser.add_argument("--server-jars", type=Path, help="Dedicated HORIZON_HOME/jars for the reference trial")
     parser.add_argument("--server", nargs=2, type=Path, metavar=("FOLDER", "LOG"),
                         help="Check the separate dedicated server folder and console log")
     parser.add_argument("--target", choices=TAB["STOCK_TARGETS"], default="registered",
                         help="Explicit private Max version to check")
     args = parser.parse_args()
     try:
-        result = verify(args.home, args.versions, read(args.instances), args.log, args.server, target=args.target)
+        result = verify(args.home, args.versions, read(args.instances), args.log, args.server,
+                        target=args.target, server_jars=args.server_jars)
         print(json.dumps(result, indent=2))
     except (ValueError, KeyError, OSError, BadZipFile, TypeError) as exc:
         parser.error(str(exc))

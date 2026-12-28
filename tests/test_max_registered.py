@@ -20,6 +20,48 @@ NATIVE = {k: (PINS[k]["version"], digest) for k, digest in SOURCES.items()}
 
 
 class RegisteredTests(unittest.TestCase):
+    def test_hyacinth_and_references_retain_the_viewers_and_native_build(self):
+        sources = TAB["native_sources"]("art")
+        previous = TAB["pins"]("art")
+        for target, changed in (("hyacinth", "regions_unexplored"),
+                                ("references", "infinity_local_world_registrations")):
+            pins = TAB["pins"](target)
+            self.assertEqual(len(pins), 119)
+            self.assertEqual(pins.keys(), previous.keys())
+            self.assertEqual({k for k in pins if pins[k] != previous[k]}, {changed})
+            self.assertEqual(TAB["native_sources"](target), sources)
+            self.assertEqual(TAB["metadata"](target)["sdk"], ROW["sdk"])
+            self.assertEqual(TAB["metadata"](target)["sha256"], CHECK["LOCK"][target]["sha256"])
+            previous = pins
+        tool = runpy.run_path(str(ROOT / "tools/max_hyacinth.py"))
+        self.assertEqual(CHECK["LOCK"]["hyacinth"]["sha256"], tool["NEW_PACK_SHA"])
+        self.assertEqual(previous["regions_unexplored"]["sha256"], tool["NEW_PROVIDER_SHA"])
+
+    def test_hyacinth_requires_the_live_config_placement_and_clean_log(self):
+        trial = runpy.run_path(str(ROOT / "tools/max_hyacinth.py"))
+        key = trial["KEY"]
+        configured = {"type": "minecraft:multiface_growth", **trial["SETTINGS"]}
+        placed = {"feature": key, "placement": []}
+        with TemporaryDirectory() as scratch:
+            home = Path(scratch)
+            (home / "horizon-mods").mkdir()
+            with ZipFile(home / "horizon-mods/regions_unexplored.hmod", "w") as archive:
+                archive.writestr(trial["FEATURE"], json.dumps(configured))
+                archive.writestr(trial["PLACED"], json.dumps(placed))
+            cache = home / "cache"
+            world = cache / "worldgen"
+            world.mkdir(parents=True)
+            (world / "features.json").write_text(json.dumps({key: json.dumps(configured)}))
+            (world / "placed_features.json").write_text(json.dumps({key: placed}))
+            check = CHECK["check_hyacinth"]
+            self.assertTrue(check(home, cache, ""))
+            for prefix in ("feature", "placed feature"):
+                with self.assertRaisesRegex(ValueError, "missing or rejected"):
+                    check(home, cache, f"{prefix} {key} cannot be placed: broken")
+            (world / "placed_features.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "missing or rejected"):
+                check(home, cache, "")
+
     def test_registered_keeps_all_ids_and_only_nine_hook_ports_change(self):
         previous = TAB["pins"]("cold")
         self.assertEqual(previous.keys(), PINS.keys())
@@ -48,6 +90,32 @@ class RegisteredTests(unittest.TestCase):
         self.assertEqual(record["build"]["enabled"], len(updated))
         self.assertEqual(record["build"]["compiled"], len(sources))
         self.assertEqual(record["build"]["excluded"], [])
+
+    def test_two_active_players_keep_independent_claims_and_one_payout(self):
+        run = json.loads((ROOT / "tests/max-together.json").read_bytes())
+        self.assertTrue(run["shutdown_seen"])
+        self.assertEqual(run["build"]["version"], TAB["metadata"]("art")["version"])
+        self.assertEqual(run["build"]["runtime"]["enabled_mods"], 119)
+        self.assertEqual(run["build"]["dedicated"]["mods"], 104)
+        self.assertEqual(run["chest"]["claims"], 2)
+        self.assertEqual(set(run["clients"]), {"MaxFresh", "MaxUpgrade"})
+        furnace = run["furnace"]
+        self.assertFalse(furnace["saved_items"] or furnace["saved_recipes_used"])
+        self.assertEqual(sum(row["gold"] for row in furnace["observed_payouts"].values()), 8)
+        self.assertEqual(sum(row["xp"] for row in furnace["observed_payouts"].values()), 8)
+        for name, client in run["clients"].items():
+            player = run["players"][name]
+            self.assertEqual(player["looted"], 1)
+            self.assertTrue(all(player["advancements"].values()))
+            self.assertEqual(len(player["remaining_personal_slots"]), int(name == "MaxUpgrade"))
+            self.assertEqual(client["gold_output_at_open"], 8)
+            self.assertTrue(client["unchanged_after_retry"])
+            self.assertEqual(client["decode_errors"], 0)
+            payout = furnace["observed_payouts"][name]
+            self.assertEqual(payout["gold"], payout["xp"])
+            self.assertEqual(player["xp_total"], payout["starting_xp"] + payout["xp"])
+        self.assertTrue(run["upgrade"]["preserved_marker"])
+        self.assertEqual(run["players"]["MaxUpgrade"]["inventory"]["cratedelight:apple_crate"], 1)
 
     def test_multiplayer_two_visits_and_empty_output_checks(self):
         evidence = json.loads((ROOT / "tests/max-repaired.json").read_bytes())["multiplayer"]
@@ -465,7 +533,7 @@ class RegisteredTests(unittest.TestCase):
         self.assertEqual(terrain["candidate"], TAB["metadata"]("terrain")["version"])
         self.assertEqual(terrain["matched"], report["matched"] - len(terrain["additional_gaps"])
                          + len(terrain["resolved_gaps"]))
-        for target in ("loot", "placement", "station", "art"):
+        for target in ("loot", *TAB["PLACEMENT_TARGETS"]):
             detail = report[target]
             self.assertEqual(detail["candidate"], TAB["metadata"](target)["version"])
             self.assertEqual(detail["matched"], report["matched"] - len(detail["additional_gaps"])

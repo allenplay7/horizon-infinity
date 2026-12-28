@@ -1,0 +1,191 @@
+{
+  "world": "MaxTogether",
+  "dimension": "minecraft:overworld",
+  "shutdown_seen": true,
+  "players": {
+    "MaxUpgrade": {
+      "inventory": {
+        "cratedelight:apple_crate": 1,
+        "infinity_core:infinity_core": 1,
+        "infinity_core:relay": 1,
+        "infinity_materials:silver_ingot": 1,
+        "infinity_workshop:refined_glowstone_ingot": 1,
+        "infinity_workshop_capstone:frontier_beacon_core": 1,
+        "minecraft:bone": 4,
+        "minecraft:bucket": 1,
+        "minecraft:enchanted_book": 1,
+        "minecraft:gold_ingot": 8,
+        "minecraft:string": 1,
+        "minecraft:wheat": 1
+      },
+      "inventory_receipt_checked": true,
+      "looted": 1,
+      "advancements": {
+        "lootr:root": true,
+        "lootr:1chest": true,
+        "infinity_expedition_frontier:lootr_claim_1": true
+      },
+      "player_nbt_sha256": "2cc30318401a543025d03cf6560a28926d705b88e9351cb68650b4a0d71382c1",
+      "xp_total": 91,
+      "withdrawn_from_personal_loot": {
+        "minecraft:enchanted_book": 1,
+        "minecraft:bucket": 1,
+        "minecraft:wheat": 1,
+        "minecraft:string": 1,
+        "minecraft:bone": 4
+      },
+      "remaining_personal_slots": [
+        {
+          "slot": 5,
+          "item": "minecraft:gunpowder",
+          "count": 2
+        }
+      ]
+    },
+    "MaxFresh": {
+      "inventory": {
+        "farmersdelight:rope": 12,
+        "farmersdelight:tomato_seeds": 7,
+        "minecraft:bread": 2,
+        "minecraft:gunpowder": 9,
+        "minecraft:leather": 5,
+        "minecraft:redstone": 3,
+        "minecraft:rotten_flesh": 6
+      },
+      "inventory_receipt_checked": true,
+      "looted": 1,
+      "advancements": {
+        "lootr:root": true,
+        "lootr:1chest": true,
+        "infinity_expedition_frontier:lootr_claim_1": true
+      },
+      "player_nbt_sha256": "0f8be35249586356f5286de4adcd37d5a87dc769b370f53009660fec8fc1fdd3",
+      "xp_total": 0,
+      "withdrawn_from_personal_loot": {
+        "minecraft:leather": 5,
+        "minecraft:bread": 2,
+        "minecraft:redstone": 3,
+        "minecraft:rotten_flesh": 6,
+        "minecraft:gunpowder": 9,
+        "farmersdelight:tomato_seeds": 7,
+        "farmersdelight:rope": 12
+      },
+      "remaining_personal_slots": []
+    }
+  },
+  "chest": {
+    "position": [
+      162,
+      110,
+      160
+    ],
+    "table": "minecraft:chests/simple_dungeon",
+    "seed": 41,
+    "claims": 2,
+    "chunk_sha256": "5059292593d96cd7a4286d81803e64fbec768fe8f338fe427157826a137e30b5"
+  },
+  "furnace": {
+    "position": [
+      160,
+      110,
+      158
+    ],
+    "observed_payouts": {
+      "MaxUpgrade": {
+        "gold": 8,
+        "xp": 8,
+        "starting_xp": 83,
+        "saved_xp": 91
+      },
+      "MaxFresh": {
+        "gold": 0,
+        "xp": 0,
+        "starting_xp": 0,
+        "saved_xp": 0
+      }
+    },
+    "saved_items": [],
+    "saved_recipes_used": {},
+    "chunk_sha256": "1e75731486774ea83ab258c16358961e9b5798f99174b62a2b8fe97007a698af",
+    "output_control_requests_within_ms": 1
+  },
+  "crafting_table": [
+    158,
+    110,
+    160
+  ],
+  "log_sha256": "a813a21ac22dd053c615e815129d2a86111d695b15742f1393f97dc165d0c286",
+  "build": {
+    "version": "0.1.0-experimental.119.8.1",
+    "engine": "native-0ee5716-481f24a702f8",
+    "base": "nightly-2026-12-28-0ee5716",
+    "enabled": 119,
+    "compiled": 33,
+    "libraries": 35,
+    "excluded": [],
+    "embedded_assets_verified": 15,
+    "runtime": {
+      "enabled_mods": 119,
+      "tooltip": "jade_horizon",
+      "toggle": "key.keyboard.keypad.0",
+      "recipe_viewer": "jei_hzn",
+      "verified_wasm_archives": {
+        "jade_horizon": "0.1.4"
+      },
+      "placements_verified": 6,
+      "server_set": 104,
+      "client_only": 15
+    },
+    "dedicated": {
+      "mods": 104,
+      "archives": 71,
+      "wasm": 15,
+      "saved": true,
+      "placements_verified": 6
+    }
+  },
+  "clients": {
+    "MaxUpgrade": {
+      "profile": "upgrade",
+      "frames": 36869,
+      "decode_errors": 0,
+      "personal_stacks_at_open": 6,
+      "gold_output_at_open": 8,
+      "unchanged_after_retry": true
+    },
+    "MaxFresh": {
+      "profile": "fresh",
+      "frames": 11104,
+      "decode_errors": 0,
+      "personal_stacks_at_open": 11,
+      "gold_output_at_open": 8,
+      "unchanged_after_retry": true
+    }
+  },
+  "launcher": "0.2.149",
+  "catalog": "private",
+  "connection": "loopback",
+  "mode": "assisted Survival",
+  "upgrade": {
+    "start": "0.1.0-rc.1",
+    "intermediate": "0.1.0-experimental.119.7",
+    "preserved_marker": true,
+    "resource_zips": 0,
+    "hotbar_icons": 5,
+    "tooltip": "Personal Loot Chest",
+    "jade": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1836,
+      "mod_name_pixels": 477,
+      "panel_pixels": 37722
+    },
+    "jei": {
+      "uses_key": "U",
+      "input_apples": 9,
+      "apple_crates_crafted": 1
+    }
+  }
+}
