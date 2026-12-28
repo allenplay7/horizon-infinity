@@ -6,11 +6,12 @@
 
 | Profile | Client archives | Server archives | Setup | Test record |
 | --- | --- | --- | --- | --- |
-| [Outlands RC2](<../../registry/README.md#install-rc2-on-windows>) | 54 | 40 | Listed in the Horizon registry, fresh world | [Recorded checks](<../../tests/registry-listed.json>) |
+| [Outlands RC4](<../../registry/README.md#install-with-horizon-launcher>) | 49 | 36 | Launcher candidate, check the version in Modpacks | [Recorded checks](<../../tests/registry-rc4.json>) |
+| [Outlands RC2](<../../registry/README.md#install-rc2-on-windows>) | 54 | 40 | Earlier registry release, prepare the engine first | [Recorded checks](<../../tests/registry-listed.json>) |
 | [Full Outlands](<../../docs/setup.md#install-on-windows>) | 70 | 55 | 10 world ZIPs | [Recorded checks](<../../tests/outlands-core.json>) |
 | [Workshop with Outlands](<../../docs/workshop-full.md>) | 119 | 104 | 13 world ZIPs, trusted native build | [Recorded checks](<../../tests/workshop-full.json>) |
 
-Keep saves on their original profiles. [RC2 package list](../../registry/README.md#included-mods) · [Workshop package list](../workshop-coverage.md)
+Keep saves on their original profiles. [RC4 package list](../../registry/README.md#included-mods) · [RC2 package list](https://github.com/allenplay7/horizon-infinity/tree/v0.1.0-rc.2/registry#included-mods) · [Workshop package list](../workshop-coverage.md)
 
 ## Experimental 4 · Outlands archive
 

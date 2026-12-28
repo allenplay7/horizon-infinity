@@ -59,6 +59,7 @@ class PublicReleaseTests(unittest.TestCase):
 
     def test_current_install_profiles_and_older_evidence_are_scoped_in_both_views(self):
         profiles = (
+            ("Outlands RC4", "tests/registry-rc4.json", 49, 36),
             ("Outlands RC2", "tests/registry-listed.json", 54, 40),
             ("Full Outlands", "tests/outlands-core.json", 70, 55),
             ("Workshop with Outlands", "tests/workshop-full.json", 119, 104),

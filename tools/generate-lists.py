@@ -217,7 +217,8 @@ def pack_contents(registry, release, native):
             lines.append(f"| {link(name, '../../' + guide)} | {client} | {server} | {setup} | "
                          f"{link('Recorded checks', '../../' + receipt)} |")
         lines.extend(["", "Keep saves on their original profiles. "
-                      "[RC2 package list](../../registry/README.md#included-mods) · "
+                      "[RC4 package list](../../registry/README.md#included-mods) · "
+                      "[RC2 package list](https://github.com/allenplay7/horizon-infinity/tree/v0.1.0-rc.2/registry#included-mods) · "
                       "[Workshop package list](../workshop-coverage.md)", ""])
     lines.extend([f"## {release['name']} archive", "",
                   f"This experimental archive pins {len(base)} registry packages for Minecraft {release['game']}. "

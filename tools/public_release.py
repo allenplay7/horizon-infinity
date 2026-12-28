@@ -91,11 +91,15 @@ def world_candidates():
 
 def tested_profiles():
     registry = load("tests/registry-listed.json")
+    candidate = load("tests/registry-rc4.json")
     workshop = load("tests/workshop-full.json")
     outlands = load("tests/outlands-core.json")["archives"]
     return (
+        ("Outlands RC4", candidate["packages"], candidate["server_packages"],
+         "Launcher candidate, check the version in Modpacks", "registry/README.md#install-with-horizon-launcher",
+         "tests/registry-rc4.json"),
         ("Outlands RC2", registry["client_packages"], registry["server_packages"],
-         "Listed in the Horizon registry, fresh world", "registry/README.md#install-rc2-on-windows",
+         "Earlier registry release, prepare the engine first", "registry/README.md#install-rc2-on-windows",
          "tests/registry-listed.json"),
         ("Full Outlands", outlands["client"], outlands["server"],
          f"{outlands['world_zips']} world ZIPs", "docs/setup.md#install-on-windows",
