@@ -14,10 +14,11 @@ jobs:
       matrix:
         include:
           - issue: 29712
-            sha: f6bb4a11f9abfa054a957ed39ebfc5afc98f74ca
+            sha: cce059718a265f2b1cf850589dfd59d41b7a1a01
           - issue: 29713
-            sha: f0da9c83c684d2b69c600c44d5532082fd302a70
+            sha: a909448b644512782ed53563d6fd851c39f5f4f8
     env:
+      REVIEW_BASE: dc8643a492c0580531acdc96b45fb7088b3210be
       CARGO_INCREMENTAL: '0'
       RUSTUP_TOOLCHAIN: stable
       HORIZON_NO_SCCACHE: '1'
@@ -33,7 +34,7 @@ jobs:
         with:
           repository: allenplay7/horizon
           ref: ${{ matrix.sha }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Assert revision and prepare isolated test home
         env:
@@ -42,8 +43,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$HEAD_SHA"
-          test "$(git rev-parse HEAD^1)" = dc8643a492c0580531acdc96b45fb7088b3210be
-          git diff --check HEAD^1 HEAD
+          test "$(git rev-parse HEAD~2)" = "$REVIEW_BASE"
+          git diff --check "$REVIEW_BASE" HEAD
           for var in HORIZON_HOME HORIZON_LAUNCHER_HOME XDG_DATA_HOME XDG_CONFIG_HOME; do
             printf '%s=%s\n' "$var" "$(mktemp -d "$RUNNER_TEMP/$var.XXXXXXXX")" >> "$GITHUB_ENV"
           done
@@ -81,7 +82,23 @@ jobs:
           fi
       - name: Format workspace
         if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
-        run: python3 tools/ci/format_scan.py
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'Candidate formatting, %s\n' "$(git rev-parse HEAD)"
+          status=0
+          python3 tools/ci/format_scan.py || status=$?
+          if [[ "$status" != 0 ]]; then
+            # Diagnose inherited rustfmt differences independently of the candidate.
+            # The candidate's actual result remains the formatting gate.
+            baseline="$RUNNER_TEMP/format-base"
+            git worktree add --detach "$baseline" "$REVIEW_BASE"
+            printf 'Upstream baseline formatting, %s\n' "$REVIEW_BASE"
+            base_status=0
+            (cd "$baseline" && python3 tools/ci/format_scan.py) || base_status=$?
+            printf 'Baseline formatter exit: %s\n' "$base_status"
+          fi
+          exit "$status"
       - name: Scoped lints
         if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
         shell: bash
