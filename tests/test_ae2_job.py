@@ -20,9 +20,12 @@ chunk, compound, nbt_list, palette, region_record, section, text = (
 QA = os.getenv("INFINITY_OUTLANDS_CPU_DIR")
 POS = (-3, -17, 530)
 CPU = "ae2:4k_crafting_storage"
+MEMBERS = {"ae2:crafting_unit": "Crafting Unit", "ae2:crafting_accelerator": "Crafting Accelerator",
+           "ae2:crafting_monitor": "Crafting Monitor"}
 OUTPUT = "minecraft:oak_planks|0|0|"
 LOG = "minecraft:oak_log|0|0|"
 PATTERN = "ae2:crafting_pattern|0|0|"
+OWNER = (11, "Owner", struct.pack(">iiiii", 4, 789012, 890123, 901234, 123456))
 
 
 def number(tag, field, n):
@@ -59,13 +62,13 @@ def item(*jobs, item_id=CPU, count=1, entity=CPU, extra=()):
     return compound(*fields)
 
 
-def drop(stack, *, pos=(-8.5, 128.25, 537.75), kind="minecraft:item"):
+def drop(stack, *, pos=(-8.5, 128.25, 537.75), kind="minecraft:item", owner=OWNER):
     return compound(
         (8, "id", text(kind)),
         (9, "Pos", nbt_list(6, *(struct.pack(">d", axis) for axis in pos))),
         (11, "UUID", struct.pack(">iiiii", 4, 123456, 234567, 345678, 456789)),
-        (11, "Owner", struct.pack(">iiiii", 4, 789012, 890123, 901234, 123456)),
         (10, "Item", stack),
+        *((owner,) if owner is not None else ()),
     )
 
 
@@ -95,8 +98,9 @@ class SavedCpuTests(unittest.TestCase):
             self.assertNotIn(private, output.getvalue())
         return output.getvalue()
 
-    def store(self, *jobs, slot=0, count=1, duplicate=False, container="minecraft:barrel", entity=CPU):
-        stack = item(*jobs, count=count, entity=entity, extra=(number(1, "Slot", slot),))
+    def store(self, *jobs, slot=0, count=1, duplicate=False, container="minecraft:barrel", item_id=CPU, entity=None):
+        stack = item(*jobs, count=count, item_id=item_id, entity=item_id if entity is None else entity,
+                     extra=(number(1, "Slot", slot),))
         entries = [stack] * (2 if duplicate else 1)
         return self.save((9, "Items", nbt_list(10, *entries)), block=container, entity=container)
 
@@ -124,6 +128,7 @@ class SavedCpuTests(unittest.TestCase):
         self.assertIn("Job sequence 42.", output)
         self.assertIn("Held stock 8 raw units across 1 resource types.", output)
         self.assertIn("Dropped Crafting Storage at block (-9, 128, 537).", output)
+        self.assertIn("Saved player pickup target present.", output)
         self.assertNotIn("123456", output)
         self.assertNotIn("789012", output)
         self.assertEqual([(path.read_bytes(), path.stat().st_mtime_ns) for path in (region, external)], snapshot)
@@ -136,12 +141,52 @@ class SavedCpuTests(unittest.TestCase):
         self.check(2, "No dropped Crafting Storage item found", mode)
         self.save_loose(drop(item(item_id="minecraft:stone")))
         self.check(2, "No dropped Crafting Storage item found", mode)
-        self.save_loose(drop(item()))
-        self.check(0, "No saved AE2 job on the dropped Crafting Storage item", mode)
+        self.save_loose(drop(item(), owner=None), *(drop(item(item_id=member)) for member in MEMBERS))
+        output = self.check(0, "No saved AE2 job on the dropped Crafting Storage item", mode)
+        self.assertIn("No saved player pickup target.", output)
         self.save_loose(drop(item()), drop(item(item_id="ae2:16k_crafting_storage")))
         self.check(2, "Multiple dropped Crafting Storage items", mode)
         self.save_loose(drop(item(count=2)))
         self.check(2, "Cannot verify a single loose Crafting Storage item", mode)
+
+    def test_loose_non_storage_items_need_verified_jobs_and_keep_ambiguity(self):
+        mode = ("--loose-item",)
+        saved = job(0, ((LOG, 3),))
+        plain = tuple(drop(item(item_id=member)) for member in MEMBERS)
+        self.save_loose(*plain)
+        self.check(2, "no other CPU job candidates", mode)
+        for member, label in MEMBERS.items():
+            with self.subTest(member=member):
+                loaded = drop(item(saved, item_id=member, entity=member), owner=None)
+                self.save_loose(loaded, *plain)
+                output = self.check(1, "Saved AE2 job is return waiting.", mode)
+                self.assertIn(f"Dropped {label} at block (-9, 128, 537).", output)
+                self.assertIn("No saved player pickup target.", output)
+                self.save_loose(loaded, drop(item()))
+                self.check(2, "Multiple dropped AE2 CPU items", mode)
+
+        member = "ae2:crafting_unit"
+        malformed = drop(item((8, TOOL["JOB"], text("private malformed job")), item_id=member, entity=member))
+        self.save_loose(malformed)
+        output = self.check(2, "Cannot verify a saved AE2 job.", mode)
+        self.assertNotIn("private malformed job", output)
+        self.save_loose(malformed, drop(item(saved)))
+        self.check(2, "Multiple dropped AE2 CPU items", mode)
+
+    def test_loose_item_rejects_malformed_pickup_target(self):
+        mode = ("--loose-item",)
+        owners = (
+            (8, "Owner", text("private invalid target")),
+            (9, "Owner", nbt_list(3, *(struct.pack(">i", n) for n in (1, 2, 3, 4)))),
+            *((11, "Owner", struct.pack(">" + "i" * (length + 1), length, *range(length)))
+              for length in (0, 3, 5)),
+        )
+        for owner in owners:
+            with self.subTest(tag=owner[0], size=len(owner[2])):
+                self.save_loose(drop(item(job(0, ((LOG, 1),))), owner=owner))
+                output = self.check(2, "pickup target has an invalid type or length", mode)
+                self.assertNotIn("private invalid target", output)
+                self.assertNotIn("123456", output)
 
     def test_loose_item_rejects_wrong_chunk_version_position_and_bad_data(self):
         mode = ("--loose-item",)
@@ -194,6 +239,17 @@ class SavedCpuTests(unittest.TestCase):
         self.check(2, "Cannot verify a single Crafting Storage item", args)
         self.store(job(1, ((LOG, 0),)))
         self.check(2, "Cannot verify a saved AE2 job", args)
+
+    def test_container_slot_accepts_each_non_storage_member_with_a_saved_job(self):
+        args = ("--container-slot", "0")
+        for member in MEMBERS:
+            with self.subTest(member=member):
+                self.store(item_id=member)
+                self.check(2, "Cannot verify a single Crafting Storage item or job-bearing CPU item", args)
+                self.store(job(0, ((LOG, 1),)), item_id=member)
+                self.check(1, "Saved AE2 job is return waiting.", args)
+                self.store(job(0, ((LOG, 1),)), item_id=member, entity=CPU)
+                self.check(2, "Cannot verify a single Crafting Storage item or job-bearing CPU item", args)
 
     def test_active_job_with_pending_work_and_held_output(self):
         path = self.save(job(64, ((LOG, 11), (OUTPUT, 20)), tasks=11, fields=(

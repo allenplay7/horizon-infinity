@@ -24,7 +24,9 @@ If your inventory was full, look on the ground. In a stopped world, add `--loose
 python -B tools/check-ae2-job.py .\Server\InfinityHarvest 406 220 298 --loose-item
 ```
 
-The checker scans the entire 16 by 16 chunk at any height and prints the dropped item's block coordinates. It needs one loose Crafting Storage item in that chunk. No matching item, multiple matches, a stack of two or more, or unreadable data give exit code 2. Check neighboring chunks if the item bounced across a boundary. A drop can despawn or be collected when the world runs. Make room before returning to the site.
+The checker scans the entire 16 by 16 chunk at any height and prints the dropped item's block coordinates. It needs one candidate in that chunk. It recognizes Crafting Storage and saved jobs carried by a Crafting Unit, Crafting Monitor or Crafting Accelerator. Ordinary untagged non-storage parts are ignored. No matching item, multiple matches, a stack of two or more, or unreadable data give exit code 2. Check neighboring chunks if the item bounced across a boundary.
+
+**Saved player pickup target present** means the saved item names a player for ordinary pickup. The checker keeps that identifier private. A pickup target does not stop hoppers or despawn. A drop can despawn or be collected when the world runs. Make room before returning to the site.
 
 If you mined the CPU and stored the block, check the **container coordinates** and add `--container-slot N`. The top left slot is 0. Count from left to right, starting again on the next row with slot 9 in a barrel or single chest. For a double chest, use the coordinates and local slots of the half holding the item. This example reads the first slot of the Workshop handoff barrel.
 
@@ -32,7 +34,7 @@ If you mined the CPU and stored the block, check the **container coordinates** a
 python -B tools/check-ae2-job.py .\Server\InfinityHarvest 408 220 301 --container-slot 0
 ```
 
-Use a barrel, chest or hopper containing one Crafting Storage item in the selected slot. If the checker reports **return waiting**, keep the item. [Replace it on the powered network](workshop-terminal.md) with room for the ingredients. Check for returned stock before starting another order. Empty slots, stacks of multiple CPUs and unknown data give exit code 2.
+Use a barrel, chest or hopper with one Crafting Storage or another CPU part carrying a saved job in the selected slot. If the checker reports **return waiting**, keep the item. [Replace it on the powered network](workshop-terminal.md) with room for the ingredients. Check for returned stock before starting another order. Empty slots, stacks of multiple CPUs and unknown data give exit code 2.
 
 For a multiblock, start with the member with the lowest X, breaking ties by Y and then Z. Check the original location too if the shape changed. The result covers one saved block. It cannot tell you if a running network has power, room in a cell or an available assembler.
 

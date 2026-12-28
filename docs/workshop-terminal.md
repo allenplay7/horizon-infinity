@@ -161,7 +161,11 @@ This [dedicated server run](../tests/workshop-cpu-drop.json) used the same 1k CP
 
 #### Loaded CPU trial
 
-A [separate test build](../integrations/terminal/README.md#loaded-cpu-trial) kept a loaded CPU in place when the miner had no free slot. With one free slot, the right tool and automatic pickup enabled, mining returned the CPU to the guest. The test covered one guest on a dedicated server. Current installs and the optional `--job-controls` repair still need a free slot. Neither option locks drops to a player.
+A [separate test build](../integrations/terminal/README.md#loaded-cpu-trial) kept a loaded CPU in place when the miner had no free slot. With one free slot, the right tool and automatic pickup enabled, mining returned the CPU to the guest. With automatic pickup off, a second guest could collect the item and its ingredients.
+
+A [follow-up trial](../tests/workshop-cpu-pickup.json) reserved the loose item for the miner. The other guest stood on it with inventory space while the miner was away, including after a server restart. Only the returning miner collected it. Automatic pickup still worked when we turned it back on. We reinstalled the CPU and used the same 16 logs to make eight chests.
+
+**On current installs and `--job-controls`, keep a free slot and ask teammates to stand clear.** Neither build includes the trial. A loose item can still despawn. The trial does not restrict who can mine a CPU or control a shared order.
 
 ### When cancelled items stay in the CPU
 

@@ -89,7 +89,17 @@ The server checks the main inventory and hotbar. It tries an item in a seemingly
 | Idle storage, full inventory | One ordinary drop. The guest collected it and rebuilt the CPU. |
 | Running order, full inventory | Mining refused. After an 800-tick sprint, the eight chests were in the drive. |
 
-The [save checks](../../tests/test_workshop_cpu_guard.py) counted the original 69 chests and eight new ones after restoring the profile. The check runs before player mining. It does not reserve the resulting item, assign an owner, prevent explosions or restrict who can control shared orders. Automatic pickup was enabled. Repeat with two guests, competing listeners and automatic pickup disabled before adoption.
+The [save checks](../../tests/test_workshop_cpu_guard.py) counted the original 69 chests and eight new ones after restoring the profile. The check runs before player mining. It does not reserve the resulting item, assign an owner, prevent explosions or restrict who can control shared orders. Automatic pickup was enabled. With two guests and automatic pickup disabled for the miner, the visitor picked up the loaded CPU and reinstalled it. All 16 logs returned to the drive.
+
+### Reserving loose CPU drops
+
+The [follow-up in the fork](https://github.com/allenplay7/ae2-horizon/commit/70e93c380f273aa7fe1013b36ae635869de4e9e5) waits until automatic pickup has run. If an item spawns, the server compares its dimension, exact position, item, count and components with the saved drop. A unique match gets the miner as its pickup target. Pending records expire after two tick ends. The mod keeps at most 64 and clears them on shutdown. It never writes a replacement stack to the player.
+
+To build the Preview 12.1 trial, apply [the second patch](ae2-controls-owner.patch) immediately after the guard patch above, before testing and building. It takes `+infinity.8` to `+infinity.9` under the same license. See the [build hashes and test results](../../tests/workshop-cpu-pickup.json).
+
+[Two-guest checks](../../tests/test_workshop_cpu_pickup.py) covered full inventories, pickup off, a visitor trying to collect while the miner was disconnected, a server restart and pickup on again. The miner recovered the same 16 logs each time. After an 800-tick sprint the drive held eight new chests. We returned the original 77 and verified all 85 after restoring the stock Workshop profile.
+
+The pickup target does not prevent despawning, explosions or another player mining a shared CPU. Hoppers, hopper minecarts, other drop handlers and unmatched spawns still need testing. Neither trial is installed by default.
 
 ## Foundry JEI
 

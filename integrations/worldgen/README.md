@@ -46,4 +46,6 @@ cargo horizon-mod check regions-trial.hmod
 
 The [dedicated server check](test_regions_noise.py) covered three starts with all 13 Workshop datapacks enabled. The stock archive logged the rejection once. The trial loaded without it. Restoring stock brought the warning back. The same saved drive held 77 chests on both reloads. The host and both guest folders were staged together. No guest joined during the noise trial.
 
+We also ran [two Workshop guests](../../tests/test_workshop_cpu_pickup.py) with the same noise trial on the host and both clients. All six guest connections across three server starts reached WAILA. No trial log reported the missing `base_octave`. Restoring stock brought back the warning.
+
 This change supplies no TerraBlender routing. Natural placement of the 71 biome definitions remains unverified. The pack still installs the stock archive. Keep world generation experiments on test saves.

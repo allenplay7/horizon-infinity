@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-28",
+  "setup": "Horizon 0342a42, Workshop Core Pair, dedicated server and two guests. Regions Unexplored noise trial on all three installations.",
+  "port": "70e93c380f273aa7fe1013b36ae635869de4e9e5",
+  "source": "0.8.7-preview.12.1+infinity.8",
+  "version": "0.8.7-preview.12.1+infinity.9",
+  "sha256": "f72b72f7a126acda814f022cb699608697ae94fb4da611b93d7722a4bac14b98",
+  "patch_sha256": "9bbb0d9aa7d8bcb9ab690c96cd312149ad1ddec1e31d495353d54a12612a063f",
+  "start": {
+    "chest": 77
+  },
+  "supplied": {
+    "oak_log": 16
+  },
+  "trials": [
+    {
+      "sequence": 174168,
+      "automatic": false,
+      "collected_by": "visitor"
+    },
+    {
+      "sequence": 180508,
+      "automatic": false,
+      "collected_by": "miner",
+      "restarted": true
+    },
+    {
+      "sequence": 187616,
+      "automatic": true,
+      "collected_by": "miner"
+    }
+  ],
+  "crafted": {
+    "chest": 8
+  },
+  "finish": {
+    "chest": 85
+  },
+  "limits": "Pickup target applies only to a matching loose drop. It does not restrict machine access, prevent despawning or guarantee protection from automation."
+}
