@@ -125,7 +125,7 @@ def check_layer_sources(home, log, target):
     """Verify each moved atlas declaration appears exactly once in the reviewed sources."""
     layers = {"farmersdelight": {"blocks", "items"}, "expandeddelight": {"blocks", "items"},
               "toms_storage": {"blocks"}, "things": {"blocks"}}
-    suppliers = set(layers) if target == "nightly" else set(layers) - {"things"}
+    suppliers = set(layers) if target in TAB["NIGHTLY_TARGETS"] else set(layers) - {"things"}
     prefix = "assets/minecraft/atlases/"
     for name in sorted(suppliers):
         with ZipFile(home / "horizon-native-mods" / (name + ".hmod")) as archive:
@@ -137,7 +137,7 @@ def check_layer_sources(home, log, target):
                     raise ValueError(f"Unrecognized layer source in {name}")
     with ZipFile(home / "resourcepacks/infinity-layers.zip") as overlay:
         files = [f for f in overlay.namelist() if f.startswith(prefix)]
-        if target == "nightly":
+        if target in TAB["NIGHTLY_TARGETS"]:
             if files:
                 raise ValueError("Duplicate atlas in the resource pack")
         elif (files != [prefix + "blocks.json"] or
@@ -149,7 +149,7 @@ def check_layer_sources(home, log, target):
                 raise ValueError(f"Missing model override for {path}")
     if any("unknown sprite source type " + name + ":layers" in log for name in layers):
         raise ValueError("The game client skipped a required sprite source")
-    return dict(providers=sorted(suppliers), fallback=target != "nightly", declarations=6)
+    return dict(providers=sorted(suppliers), fallback=target not in TAB["NIGHTLY_TARGETS"], declarations=6)
 
 
 def check_placement_session(home, cache, log):

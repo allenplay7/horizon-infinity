@@ -46,6 +46,33 @@ class RecipeFilterTests(unittest.TestCase):
         self.assertEqual(summary, {"filter_files": 2, "swap_rules": 3, "changed_recipes": 1,
                                    "deleted_recipes": 0, "skipped_rules": []})
 
+    def test_valor_swaps_preserve_exact_recipe_id_grid_and_output(self):
+        capstone = "infinity_workshop_capstone"
+        source = ["gem_solar", "seal_of_sockets", "gem_lunar", "seal_of_extraction", "titan_pearl",
+                  "seal_of_erasure", "gem_royalty", "starsand", "gem_warlord"]
+        old = {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["123", "456", "789"],
+               "key": {str(i): "vastadventures:" + name for i, name in enumerate(source, 1)},
+               "result": {"id": "vaststar:valor_core", "count": 1}}
+        correct = runpy.run_path(str(ROOT / "integrations/recipes/compact.py"))["VALOR"]
+        tweaks = json.loads((ROOT / "integrations/recipes/valor_core.json").read_bytes())
+        recipe = ("vaststar", "data/vaststar/recipe/valor_core.json", old)
+        other = ("vaststar", "data/vaststar/recipe/vast_star.json", old)
+        docs = [other, recipe, filter_document(capstone, *tweaks["filters"])]
+        revised, stats = APPLY(docs, {capstone, "vaststar"})
+        self.assertEqual(revised[0], other)
+        self.assertEqual(revised[1][:2], recipe[:2])
+        self.assertEqual(stats["changed_recipes"], 1)
+        self.assertEqual(stats["swap_rules"], 9)
+        self.assertEqual(stats["skipped_rules"], [])
+        actual = revised[1][2]
+        self.assertEqual(actual["result"], correct["result"])
+        self.assertEqual([actual["key"][c] for c in "123456789"],
+                         [correct["key"][c] for c in "".join(correct["pattern"])])
+        changed_kind = (*recipe[:2], dict(old, type="minecraft:crafting_shapeless"))
+        result, stats = APPLY([docs[2], changed_kind], {capstone, "vaststar"})
+        self.assertEqual(result[1], changed_kind)
+        self.assertEqual(stats["changed_recipes"], 0)
+
     def test_winning_resources_are_required_and_unknown_rules_are_reported(self):
         recipe = ("test", "data/test/recipe/example.json", {"ingredient": "test:copper"})
         filters = filter_document("test", {"remove": True}, {"replace_input": {"from": "a"}},

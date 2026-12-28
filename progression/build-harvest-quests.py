@@ -63,15 +63,22 @@ def advancements(catalog):
     return documents
 
 
-def build(output):
+def build(output, *, nightly=False):
     catalog = load_catalog()
+    pins = dependency_pins(catalog)
+    version = VERSION
+    if nightly:
+        if pins["craftingpad"] != "0.4.1":
+            raise ValueError("Unexpected baseline Crafting Pad dependency")
+        pins["craftingpad"] = "0.4.2"
+        version = "0.1.0+craftingpad.1"
     manifest = [
         f'id = "{MOD_ID}"', f'name = "Infinity Expedition | {catalog["title"]}"',
-        f'version = "{VERSION}"', 'api = "0.2"', 'side = "both"',
+        f'version = "{version}"', 'api = "0.2"', 'side = "both"',
         'authors = ["Horizon Infinity contributors"]', 'capabilities = ["registries"]',
         "", "[dependencies]",
     ]
-    manifest.extend(f'{key} = "={version}"' for key, version in dependency_pins(catalog).items())
+    manifest.extend(f'{key} = "={version}"' for key, version in pins.items())
     entries = {"horizon-mod.toml": ("\n".join(manifest) + "\n").encode()}
     for key, value in advancements(catalog).items():
         path = f"data/{MOD_ID}/advancement/{key}.json"

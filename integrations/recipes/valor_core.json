@@ -1,0 +1,76 @@
+{
+  "filters": [
+    {
+      "id": "vaststar:valor_core",
+      "type": "minecraft:crafting_shaped",
+      "replace_input": {
+        "from": "vastadventures:gem_solar",
+        "to": "minecraft:echo_shard"
+      }
+    },
+    {
+      "id": "vaststar:valor_core",
+      "type": "minecraft:crafting_shaped",
+      "replace_input": {
+        "from": "vastadventures:seal_of_sockets",
+        "to": "minecraft:dragon_breath"
+      }
+    },
+    {
+      "id": "vaststar:valor_core",
+      "type": "minecraft:crafting_shaped",
+      "replace_input": {
+        "from": "vastadventures:gem_lunar",
+        "to": "minecraft:echo_shard"
+      }
+    },
+    {
+      "id": "vaststar:valor_core",
+      "type": "minecraft:crafting_shaped",
+      "replace_input": {
+        "from": "vastadventures:seal_of_extraction",
+        "to": "minecraft:heart_of_the_sea"
+      }
+    },
+    {
+      "id": "vaststar:valor_core",
+      "type": "minecraft:crafting_shaped",
+      "replace_input": {
+        "from": "vastadventures:titan_pearl",
+        "to": "infinity_workshop_capstone:frontier_beacon_core"
+      }
+    },
+    {
+      "id": "vaststar:valor_core",
+      "type": "minecraft:crafting_shaped",
+      "replace_input": {
+        "from": "vastadventures:seal_of_erasure",
+        "to": "minecraft:heart_of_the_sea"
+      }
+    },
+    {
+      "id": "vaststar:valor_core",
+      "type": "minecraft:crafting_shaped",
+      "replace_input": {
+        "from": "vastadventures:gem_royalty",
+        "to": "minecraft:netherite_ingot"
+      }
+    },
+    {
+      "id": "vaststar:valor_core",
+      "type": "minecraft:crafting_shaped",
+      "replace_input": {
+        "from": "vastadventures:starsand",
+        "to": "minecraft:totem_of_undying"
+      }
+    },
+    {
+      "id": "vaststar:valor_core",
+      "type": "minecraft:crafting_shaped",
+      "replace_input": {
+        "from": "vastadventures:gem_warlord",
+        "to": "minecraft:netherite_ingot"
+      }
+    }
+  ]
+}

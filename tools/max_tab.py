@@ -30,9 +30,10 @@ PLACEMENT_FEATURES = {
     "regions_unexplored": ("mineral_pool", "moss_patch_with_water", "moss_patch_with_water_rare",
                           "moss_patch_with_water_uncommon"),
 }
-FLOWERS_TARGETS = ("flowers", "unified", "nightly")
-ATLAS_TARGETS = ("atlas", "unified", "nightly")
-PREFLIGHT_TARGETS = ("preflight", "flowers", "atlas", "unified", "nightly")
+NIGHTLY_TARGETS = ("nightly", "valor")
+FLOWERS_TARGETS = ("flowers", "unified", *NIGHTLY_TARGETS)
+ATLAS_TARGETS = ("atlas", "unified", *NIGHTLY_TARGETS)
+PREFLIGHT_TARGETS = ("preflight", "flowers", "atlas", "unified", *NIGHTLY_TARGETS)
 REFERENCE_TARGETS = ("references", *PREFLIGHT_TARGETS)
 HYACINTH_TARGETS = ("hyacinth", *REFERENCE_TARGETS)
 ART_TARGETS = ("art", *HYACINTH_TARGETS)
@@ -146,8 +147,8 @@ def pins(target):
                        for key, pin in patch.items())):
             raise ValueError("Expected only the three public native atlas archive replacements")
         native = native | patch
-    if target == "nightly":
-        patch = LOCK[target]["replace"]
+    if target in NIGHTLY_TARGETS:
+        patch = LOCK["nightly"]["replace"]
         if (patch.keys() != NIGHTLY_PORTS | {NIGHTLY_HARVEST}
                 or not NIGHTLY_PORTS <= native.keys() or NIGHTLY_HARVEST not in content
                 or any(pin["version"] == (native | content)[key]["version"]
@@ -155,6 +156,14 @@ def pins(target):
             raise ValueError("Unexpected changes in the Nightly native refresh")
         native = native | {key: patch[key] for key in NIGHTLY_PORTS}
         content = content | {NIGHTLY_HARVEST: patch[NIGHTLY_HARVEST]}
+    if target == "valor":
+        patch = LOCK["valor"]["replace"]
+        if (patch.keys() != {"vaststar", "infinity_workshop_capstone"}
+                or patch["vaststar"]["version"] != content["vaststar"]["version"]
+                or patch["infinity_workshop_capstone"]["version"] == content["infinity_workshop_capstone"]["version"]
+                or any(p["sha256"] == content[k]["sha256"] for k, p in patch.items())):
+            raise ValueError("Expected the public Vast Star and revised Capstone pair")
+        content = content | patch
     result = {}
     for key, pin in sorted((content | native).items()):
         if (set(pin) != {"version", "sha256"} or not pin["version"]
@@ -309,8 +318,8 @@ def native_sources(target):
                        for key, digest in hashes.items())):
             raise ValueError("Invalid native atlas source hash")
         result.update(hashes)
-    if target == "nightly":
-        hashes = LOCK[target]["native_sources"]
+    if target in NIGHTLY_TARGETS:
+        hashes = LOCK["nightly"]["native_sources"]
         if (hashes.keys() != NIGHTLY_PORTS
                 or any(not re.fullmatch("[a-f0-9]{64}", digest) or digest == result[key]
                        for key, digest in hashes.items())):
@@ -354,7 +363,7 @@ def build(target, source=None):
         if source is None:
             raise ValueError("Supply the verified Max 119 profile for the private asset pins")
         files.update(overlays(source, target in ("worlds", "seeded"), art=target in ART_TARGETS,
-                              atlas=target in ATLAS_TARGETS, nightly=target == "nightly"))
+                              atlas=target in ATLAS_TARGETS, nightly=target in NIGHTLY_TARGETS))
         if target in ART_TARGETS:
             files.pop(LOCK["art"]["removed_zip"], None)
     buf = BytesIO()

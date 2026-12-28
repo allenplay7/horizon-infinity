@@ -937,5 +937,23 @@
       "universalbonemeal": "091abaa24b6bc5309a1cc057a5a5d0fbfe844a71c2bdf3f4a476edefd3bd98fa",
       "yungsbridges": "6331a49c55b52ed04d022e786b8bb56c15a6fd9996a8e7676d266aa6efaa684c"
     }
+  },
+  "valor": {
+    "version": "0.1.0-experimental.119.8.8",
+    "sha256": "19e348e7dad8fdb6beca1a2851e2c530fa71fa455007cf1db7e1f81c8478d44f",
+    "description": "Private Max 119 for Horizon Nightly 2026-12-28 (a397cae), Minecraft 26.4.1. Build all 33 native mods before Play.",
+    "sdk": "a397caeaceaf33013856fcc42e439022effa5edb",
+    "base": "nightly-2026-12-28-a397cae",
+    "overlay_sha256": "c659ff12d9954db94313a36fe8321ded68beb118bc836107579311874c7fedcd",
+    "replace": {
+      "infinity_workshop_capstone": {
+        "version": "0.1.0+infinity.valor.1",
+        "sha256": "c48709be1941182a010acb39e297ea6eb7ae1717a9c21e88c54448892647d60d"
+      },
+      "vaststar": {
+        "version": "0.1.1",
+        "sha256": "65fad9ffe488b425dd5ee1ac02c86e5edafb784a57ca2b3fa5f396ae178b6c7c"
+      }
+    }
   }
 }

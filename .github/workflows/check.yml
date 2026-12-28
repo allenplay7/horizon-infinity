@@ -32,6 +32,7 @@ jobs:
           python -m pip install --only-binary=:all: --no-deps --require-hashes -r tools/requirements-max-build.txt
           python tools/max_modules.py
           python tools/max_modules.py --target art
+          python tools/max_modules.py --target valor
           python tools/verify-workshop.py
           python tools/build-expanded.py
           python tools/build-frontier.py

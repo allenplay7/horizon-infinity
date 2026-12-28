@@ -1,4 +1,4 @@
-"""Apply the unconditional recipe swaps used by the pinned Vast Unify archive."""
+"""Audit unconditional swaps and swaps scoped to one exact recipe ID and type."""
 from functools import cache
 import re
 
@@ -18,14 +18,22 @@ def collect_rules(files):
             skipped.append({"file": identifier, "reason": "expected a filters list"})
             continue
         for index, entry in enumerate(entries):
-            if isinstance(entry, dict) and len(entry) == 1:
-                action, values = next(iter(entry.items()))
-                if (action in SWAPS and isinstance(values, dict) and set(values) == {"from", "to"}
-                        and all(isinstance(value, str) for value in values.values())):
-                    rules[SWAPS[action]].append((values["from"], values["to"]))
-                    continue
+            if isinstance(entry, dict):
+                actions = entry.keys() & SWAPS.keys()
+                selectors = entry.keys() - actions
+                exact = selectors == {"id", "type"} and all(
+                    isinstance(entry[k], str) and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", entry[k])
+                    for k in selectors)
+                if len(actions) == 1 and (not selectors or exact):
+                    action, = actions
+                    values = entry[action]
+                    if (isinstance(values, dict) and set(values) == {"from", "to"}
+                            and all(isinstance(v, str) for v in values.values())):
+                        scope = (entry["id"], entry["type"]) if exact else None
+                        rules[SWAPS[action]].append((scope, values["from"], values["to"]))
+                        continue
             skipped.append({"file": identifier, "index": index,
-                            "reason": "expected an unconditional replace_input or replace_output"})
+                            "reason": "expected a swap with no selectors or an exact id and type"})
     return rules, skipped
 
 
@@ -54,21 +62,25 @@ def apply(documents, mods):
 
     rules, skipped = collect_rules(files)
 
+    scopes = {scope for group in rules.values() for scope, _, _ in group if scope}
+
     @cache
-    def swap(value, output, tag):
-        for source, target in rules[output]:
+    def swap(value, output, tag, scope):
+        for selector, source, target in rules[output]:
+            if selector is not None and selector != scope:
+                continue
             named = f"#{value}" if tag else value
             if source == named:
                 value = target.lstrip("#") if tag else target
         return value
 
-    def walk(value, key=None, output=False):
+    def walk(value, scope, key=None, output=False):
         if isinstance(value, str):
-            return swap(value, output, key == "tag")
+            return swap(value, output, key == "tag", scope)
         if isinstance(value, list):
-            return [walk(item, key, output) for item in value]
+            return [walk(item, scope, key, output) for item in value]
         if isinstance(value, dict):
-            return {name: item if name in NOT_ITEMS else walk(item, name, output or name in OUTPUT_KEYS)
+            return {name: item if name in NOT_ITEMS else walk(item, scope, name, output or name in OUTPUT_KEYS)
                     for name, item in value.items()}
         return value
 
@@ -77,7 +89,10 @@ def apply(documents, mods):
     for owner, path, data in documents:
         match = RESOURCE.fullmatch(path)
         if match and match.group(2) == "recipe" and (rules[False] or rules[True]):
-            replacement = walk(data)
+            kind = data.get("type") if isinstance(data, dict) else None
+            scope = (f"{match[1]}:{match[3]}", kind) if isinstance(kind, str) else None
+            # All unscoped recipes can continue sharing cached swap results.
+            replacement = walk(data, scope if scope in scopes else None)
             if replacement != data:
                 changed += 1
                 data = replacement

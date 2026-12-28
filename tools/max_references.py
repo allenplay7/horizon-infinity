@@ -1,16 +1,56 @@
 """Audit the four original downloads and the 98 world registrations in Max."""
 
 from hashlib import sha256, sha512
+from io import BytesIO
 import json
 from pathlib import Path
 import re
 import tomllib
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 PROVIDER = "infinity_local_world_registrations"
 COUNTS = {"nullscape": 4, "structory": 15, "structory_towers": 21, "t_and_t": 58}
 # Canonical path -> SHA-256 map from the previously mounted, reviewed definitions.
 DEFINITIONS = "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+
+
+def build_references():
+    """Reproduce the manifest-only provider without downloading or shipping any original data."""
+    pack = Path(__file__).resolve().parents[1] / "pack"
+    originals = json.loads((pack / "world-originals.json").read_bytes())
+    reviewed = json.loads((pack / "world-registrations.json").read_bytes())
+    return reference_archive(originals, reviewed["definitions"])
+
+
+def reference_archive(originals, definitions):
+    members = {d["member"]: d["sha256"] for d in definitions}
+    digest = sha256(json.dumps(members, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    if (digest != DEFINITIONS or len(members) != len(definitions)
+            or {d["zip"] for d in definitions} != originals.keys()):
+        raise ValueError("Changed or duplicate reviewed world definitions")
+    if len(originals) != len(COUNTS) or {r["id"] for r in originals.values()} != COUNTS.keys():
+        raise ValueError("Unexpected original world providers")
+    lines = [
+        f'id = "{PROVIDER}"', 'name = "Infinity World Registration References"',
+        'version = "0.1.0+originals.1"', 'description = "Layer only the reviewed original-world registration paths."',
+        'authors = ["Horizon Infinity contributors"]', 'api = "0.2"', 'side = "both"',
+        'capabilities = ["registries"]', "",
+    ]
+    for source, jar in sorted(originals.items(), key=lambda pair: Path(pair[0]).stem):
+        take = sorted(d["member"] for d in definitions if d["zip"] == source)
+        if (len(take) != COUNTS[jar["id"]] or not re.fullmatch("[a-f0-9]{128}", jar["sha512"])
+                or not jar["url"].startswith("https://cdn.modrinth.com/data/")):
+            raise ValueError(f"Invalid reference for {source}")
+        lines.append("[[jar]]")
+        for key in ("id", "version", "sha512", "url"):
+            lines.append(f"{key} = {json.dumps(jar[key])}")
+        lines.extend([f"take = {json.dumps(take)}", ""])
+    stream = BytesIO()
+    with ZipFile(stream, "w") as archive:
+        info = ZipInfo("horizon-mod.toml")
+        info.create_system = 0
+        archive.writestr(info, "\n".join(lines).encode())
+    return stream.getvalue()
 
 
 def verify_selection(manifest, store, *, cache=None, log="", server_log=None):

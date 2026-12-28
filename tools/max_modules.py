@@ -5,6 +5,7 @@ from copy import copy
 from hashlib import sha256
 from io import BytesIO
 import json
+from os.path import lexists
 from pathlib import Path
 import runpy
 from tempfile import TemporaryDirectory
@@ -33,7 +34,7 @@ def load_tool(path):
     return runpy.run_path(str(ROOT / path))
 
 
-def build_modules(scratch, *, lootr_preview=False):
+def build_modules(scratch, *, lootr_preview=False, nightly=False):
     original = load_tool("tools/core.py")["payload"]()
     yield load_tool("tools/ae2-harvest.py")["payload"](original)
 
@@ -46,7 +47,11 @@ def build_modules(scratch, *, lootr_preview=False):
         ("integrations/materials/build-workshop.py", "workshop.hmod"),
     ):
         path = scratch / filename
-        load_tool(script)["build"](path)
+        builder = load_tool(script)["build"]
+        if filename == "harvest.hmod":
+            builder(path, nightly=nightly)
+        else:
+            builder(path)
         yield path.read_bytes()
 
     capstone = scratch / "inputs" / "capstone.hmod"
@@ -115,18 +120,76 @@ def build_art(payloads, art):
         yield stream.getvalue()
 
 
-def verify(world_packs=None, *, target="registered"):
+CAPSTONE = "infinity_workshop_capstone"
+VALOR_MEMBER = f"data/{CAPSTONE}/recipe_filter/valor_core.json"
+
+
+def with_valor(payload):
+    """Keep Vast Star unchanged and repair only its existing Valor Core recipe."""
+    with ZipFile(BytesIO(payload)) as archive:
+        name = "horizon-mod.toml"
+        text = archive.read(name).decode()
+        manifest = tomllib.loads(text)
+        if manifest["id"] != CAPSTONE:
+            return payload
+        old = 'version = "0.1.0+infinity.art.1"'
+        if (text.count(old) != 1 or "vaststar" in manifest["dependencies"]
+                or VALOR_MEMBER in archive.namelist()):
+            raise ValueError("Unexpected Capstone baseline")
+        text = text.replace(old, 'version = "0.1.0+infinity.valor.1"')
+        text = text.rstrip() + '\nvaststar = "=0.1.1"\n'
+        updated = tomllib.loads(text)
+        if updated["dependencies"] != manifest["dependencies"] | {"vaststar": "=0.1.1"}:
+            raise ValueError("Unexpected Capstone dependency change")
+        stream = BytesIO()
+        with ZipFile(stream, "w") as result:
+            for entry in archive.infolist():
+                data = text.encode() if entry.filename == name else archive.read(entry)
+                result.writestr(copy(entry), data)
+            info = ZipInfo(VALOR_MEMBER)
+            info.create_system = 0
+            data = (ROOT / "integrations/recipes/valor_core.json").read_bytes()
+            result.writestr(info, data)
+    return stream.getvalue()
+
+
+TARGETS = ("registered", "loot", "art", "unified", "nightly", "valor")
+REFERENCE_TARGETS = ("unified", "nightly", "valor")
+
+
+def export_modules(output, modules):
+    """Write all archives beside the new destination before publishing it."""
+    if lexists(output):
+        raise FileExistsError(f"Module output already exists: {output}")
+    with TemporaryDirectory(dir=output.parent, prefix=".max-") as directory:
+        staging = Path(directory)
+        for key, payload in modules:
+            (staging / (key + ".hmod")).write_bytes(payload)
+        if lexists(output):
+            raise FileExistsError(f"Module output already exists: {output}")
+        staging.rename(output)
+
+
+def verify(world_packs=None, *, target="registered", output=None):
     """Return the checked ID, version and SHA-256 records keyed by package ID."""
-    if target not in ("registered", "loot", "art"):
+    if target not in TARGETS:
         raise ValueError("Unknown Infinity module version")
     tab = load_tool("tools/max_tab.py")
     pins = tab["pins"](target)
-    expected = MODULES | ({WORLD_REGISTRATIONS} if world_packs is not None else set())
+    references = target in REFERENCE_TARGETS
+    if references and world_packs is not None:
+        raise ValueError("This target uses reference metadata and cannot embed world ZIP data")
+    expected = MODULES | ({WORLD_REGISTRATIONS} if references or world_packs is not None else set())
     locked_compression = load_tool("tools/locked_compression.py")["locked_compression"]
     with locked_compression(), TemporaryDirectory(prefix="infinity-modules-") as scratch:
-        payloads = list(build_modules(Path(scratch), lootr_preview=target in ("loot", "art")))
-        if target == "art":
+        payloads = list(build_modules(Path(scratch), lootr_preview=target != "registered",
+                                      nightly=target in ("nightly", "valor")))
+        if target == "art" or references:
             payloads = list(build_art(payloads, tab["LOCK"]["art"]))
+        if target == "valor":
+            payloads = [with_valor(raw) for raw in payloads]
+    if references:
+        payloads.append(load_tool("tools/max_references.py")["build_references"]())
     if world_packs is not None:
         world = load_tool("tools/world-registrations.py")
         lock = json.loads((ROOT / "pack/world-packs.json").read_bytes())
@@ -149,6 +212,10 @@ def verify(world_packs=None, *, target="registered"):
         verified[key] = {"version": manifest["version"], "sha256": checksum}
     if verified.keys() != expected:
         raise ValueError(f"Missing rebuilt packages: {', '.join(sorted(expected - verified.keys()))}")
+    if output is not None:
+        if not references:
+            raise ValueError("Only the reference-based targets support local module export")
+        export_modules(output, zip(verified, payloads, strict=True))
     return dict(sorted(verified.items()))
 
 
@@ -156,11 +223,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--world-packs", type=Path,
                         help="Directory of the five locked local world ZIPs for verifying the companion")
-    parser.add_argument("--target", choices=("registered", "loot", "art"), default="registered",
-                        help="Use loot for the 119.7 Frontier and Lootr pair or art for the 119.8.1 embedded artwork")
+    parser.add_argument("--target", choices=TARGETS, default="registered",
+                        help="Use valor for 119.8.8 or nightly for 119.8.7")
+    parser.add_argument("--output", type=Path,
+                        help="New directory for the 12 verified local modules in a reference-based target")
     args = parser.parse_args()
     try:
-        checked = verify(args.world_packs, target=args.target)
+        checked = verify(args.world_packs, target=args.target, output=args.output)
     except (OSError, ValueError, BadZipFile, KeyError) as exc:
         parser.exit(1, f"{exc}\n")
     for key, pin in checked.items():

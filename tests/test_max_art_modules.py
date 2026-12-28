@@ -5,6 +5,7 @@ from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 import runpy
+import json
 from tempfile import TemporaryDirectory
 import tomllib
 import unittest
@@ -53,6 +54,83 @@ class MaxArtModulesTests(unittest.TestCase):
         self.assertEqual(len(checked), 11)
         for package, record in checked.items():
             self.assertEqual(record, {key: want[package][key] for key in ("version", "sha256")})
+
+    def test_reference_targets_regenerate_all_twelve_including_nightly_harvest(self):
+        with TemporaryDirectory() as scratch:
+            outputs = {}
+            for target in ("unified", "nightly", "valor"):
+                root = Path(scratch) / target
+                outputs[target] = MODULES["verify"](target=target, output=root)
+                self.assertEqual(set(outputs[target]), MODULES["MODULES"] | {MODULES["WORLD_REGISTRATIONS"]})
+                self.assertEqual(len(list(root.iterdir())), 12)
+                for name, pin in outputs[target].items():
+                    self.assertEqual(sha256((root / (name + ".hmod")).read_bytes()).hexdigest(), pin["sha256"])
+                with ZipFile(root / (MODULES["WORLD_REGISTRATIONS"] + ".hmod")) as archive:
+                    self.assertEqual(archive.namelist(), ["horizon-mod.toml"])
+                    jars = tomllib.loads(archive.read("horizon-mod.toml").decode())["jar"]
+                    self.assertEqual(len(jars), 4)
+                    self.assertEqual(sum(len(jar["take"]) for jar in jars), 98)
+                with ZipFile(root / "infinity_expedition_harvest.hmod") as archive:
+                    deps = tomllib.loads(archive.read("horizon-mod.toml").decode())["dependencies"]
+                    self.assertEqual(deps["craftingpad"], "=0.4.1" if target == "unified" else "=0.4.2")
+            for old, new, delta in (("unified", "nightly", "infinity_expedition_harvest"),
+                                    ("nightly", "valor", "infinity_workshop_capstone")):
+                self.assertEqual({k for k in outputs[old] if outputs[old][k] != outputs[new][k]}, {delta})
+            with self.assertRaises(FileExistsError):
+                MODULES["verify"](target="valor", output=root)
+            with self.assertRaisesRegex(ValueError, "cannot embed"):
+                MODULES["verify"](scratch, target="valor")
+
+    def test_failed_export_leaves_no_partial_output_and_can_be_retried(self):
+        with TemporaryDirectory() as scratch:
+            parent = Path(scratch)
+            output = parent / "modules"
+            archives = [("first", b"archive one"), ("second", b"archive two")]
+            write_bytes = Path.write_bytes
+
+            def interrupted(path, data):
+                if path.name == "second.hmod":
+                    self.assertFalse(output.exists())
+                    self.assertEqual((path.parent / "first.hmod").read_bytes(), archives[0][1])
+                    raise OSError("write interrupted")
+                return write_bytes(path, data)
+
+            export = MODULES["export_modules"]
+            with patch.object(Path, "write_bytes", interrupted):
+                with self.assertRaisesRegex(OSError, "write interrupted"):
+                    export(output, archives)
+            self.assertEqual(list(parent.iterdir()), [])
+
+            export(output, archives)
+            self.assertEqual({p.stem: p.read_bytes() for p in output.iterdir()}, dict(archives))
+            self.assertEqual(list(parent.iterdir()), [output])
+
+    def test_reference_manifest_rejects_changed_or_repeated_selections(self):
+        build = MODULES["load_tool"]("tools/max_references.py")["reference_archive"]
+        metadata = json.loads((ROOT / "pack/world-originals.json").read_bytes())
+        definitions = json.loads((ROOT / "pack/world-registrations.json").read_bytes())["definitions"]
+        self.assertEqual(build(metadata, definitions), build(metadata, list(reversed(definitions))))
+        for invalid in (definitions[:-1], definitions + [definitions[0]],
+                        [dict(definitions[0], sha256="f" * 64), *definitions[1:]]):
+            with self.assertRaisesRegex(ValueError, "definitions"):
+                build(metadata, invalid)
+        bad = deepcopy(metadata)
+        bad["structory.zip"]["url"] = "file:///not-a-jar"
+        with self.assertRaisesRegex(ValueError, "Invalid reference"):
+            build(bad, definitions)
+
+    def test_valor_refresh_keeps_the_same_engine_and_changes_only_the_pair(self):
+        before = TAB["pins"]("nightly")
+        after = TAB["pins"]("valor")
+        self.assertEqual(before.keys(), after.keys())
+        self.assertEqual(len(after), 119)
+        self.assertEqual({k for k in after if before[k] != after[k]},
+                         {"vaststar", "infinity_workshop_capstone"})
+        self.assertEqual(after["vaststar"]["version"], before["vaststar"]["version"])
+        self.assertEqual(after["vaststar"]["sha256"],
+                         "65fad9ffe488b425dd5ee1ac02c86e5edafb784a57ca2b3fa5f396ae178b6c7c")
+        self.assertEqual(TAB["native_sources"]("nightly"), TAB["native_sources"]("valor"))
+        self.assertEqual(TAB["metadata"]("nightly")["sdk"], TAB["metadata"]("valor")["sdk"])
 
     def test_only_reviewed_module_bytes_and_dependencies_change(self):
         def archive_members(payloads):

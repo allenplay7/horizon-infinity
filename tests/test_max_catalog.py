@@ -55,6 +55,25 @@ class CatalogTests(unittest.TestCase):
     def build(self):
         return CAT["select"](self.public, self.private, "nightly")
 
+    def test_compact_names_leave_public_siblings_and_local_origins_untouched(self):
+        local = {"file": {"name": "some_very_long_filename.hmod", "url": "file:///private/a.hmod",
+                          "sha256": "a" * 64}}
+        upstream = {"file": {"name": "official.hmod", "url": "https://example.org/f.hmod", "signature": "s"}}
+        pack = {"file": {"name": "preview.hpack", "url": "file:///private/preview.hpack"}}
+        before = deepcopy([local, upstream, pack])
+        cat = {"projects": [dict(id="example", kind="mod", versions=[local, upstream]),
+                            dict(id="pack", kind="modpack", versions=[pack])]}
+        CAT["compact_names"](cat)
+        before[0]["file"]["name"] = "example.hmod"
+        self.assertEqual([local, upstream, pack], before)
+
+    def test_compact_names_keep_already_short_local_filenames(self):
+        file = {"name": "p.hmod", "url": "file:///private/p.hmod", "sha256": "a" * 64}
+        row = {"file": file}
+        catalog = {"projects": [dict(id="long_mod_id", kind="mod", versions=[row])]}
+        CAT["compact_names"](catalog)
+        self.assertEqual(row["file"], file)
+
     def test_exact_rows_and_multiple_editions(self):
         before = deepcopy(self.public)
         merged, files = self.build()

@@ -1,0 +1,224 @@
+{
+  "launcher_ui": {
+    "launcher": "0.2.151",
+    "source": "ec103f73863e7c82b0de8d8499a990bf75b0d7a1",
+    "target": "0.1.0-experimental.119.8.8",
+    "sha256": "19e348e7dad8fdb6beca1a2851e2c530fa71fa455007cf1db7e1f81c8478d44f",
+    "window": "GPUI TestAppContext",
+    "signed_in": false,
+    "desktop_clicks": false,
+    "theme_flags": {
+      "glass": {
+        "search": "Max 119",
+        "single_installable_result": true,
+        "record_at_100": true,
+        "home_selected": true,
+        "sidebar_handler": true,
+        "selected_in_stock_cli": true,
+        "verified": 119,
+        "enabled": 86,
+        "held_native": 33,
+        "originals": 4,
+        "log_sha256": "ca6423a0e876aea3b835477375576c2d813c5d3b7f65fb9598aecb561956a45f"
+      },
+      "blocky": {
+        "search": "Max 119",
+        "single_installable_result": true,
+        "record_at_100": true,
+        "home_selected": true,
+        "sidebar_handler": true,
+        "selected_in_stock_cli": true,
+        "verified": 119,
+        "enabled": 86,
+        "held_native": 33,
+        "originals": 4,
+        "log_sha256": "0479e622c85da869659d18a8d3ee8c8f7d1c1c6e24ab4129d5f2a313fe6ed209"
+      }
+    }
+  },
+  "compact_local_names": true,
+  "original_names_ui_passed": true,
+  "stock_import": {
+    "sha256": "19e348e7dad8fdb6beca1a2851e2c530fa71fa455007cf1db7e1f81c8478d44f",
+    "version": "0.1.0-experimental.119.8.8",
+    "verified": 119,
+    "enabled": 86,
+    "held_native": 33,
+    "selection_checks": 2
+  },
+  "catalog": {
+    "snapshot_sha256": "28e09971b9ca235fc20c43dba70fc9ebc79ef31216fe30b2a1d3191a20b87988",
+    "public_version": "0.1.0-rc.1",
+    "listed": false,
+    "matched": 84,
+    "gaps": {
+      "sha256": 3,
+      "unlisted": 12,
+      "version": 20
+    },
+    "public_kinds": {
+      "mod": 60,
+      "native-mod": 24
+    },
+    "public_bytes": 101409103,
+    "public_signatures_verified": 8,
+    "local_mod_files": 35,
+    "compact_cli_test_root_characters": 99,
+    "compact_cli_verified": 119,
+    "latest_comparison_snapshot_sha256": "00a737a17abc3816d90d856ab68525965c5ba8f8e9cc011029869f61150edafd"
+  },
+  "reused_native_build": true,
+  "runtime_check": {
+    "version": "0.1.0-experimental.119.8.8",
+    "engine": "native-a397cae-3bbaa4045ad2",
+    "base": "nightly-2026-12-28-a397cae",
+    "enabled": 119,
+    "compiled": 33,
+    "libraries": 35,
+    "excluded": [],
+    "defaults": {
+      "missing": [],
+      "changed": [
+        "options.txt"
+      ],
+      "resource_packs_match": true
+    },
+    "embedded_assets_verified": 15,
+    "dedicated": {
+      "mods": 104,
+      "archives": 71,
+      "wasm": 15,
+      "saved": true,
+      "placements_verified": 6,
+      "hyacinth_verified": true,
+      "registrations": {
+        "originals": 4,
+        "definitions": 98,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+        "bound": 98
+      },
+      "tall_flowers": {
+        "verified": true,
+        "cache": "9e38e2ea525ed69a",
+        "configured": "regions_unexplored:patch_tall_flowers",
+        "placed": "regions_unexplored:tall_flowers",
+        "provider_sha256": "72877fe890bc00b0c0767c156b15118d8c3c98933ce3a375b3a84dd7ed72b711"
+      }
+    },
+    "runtime": {
+      "enabled_mods": 119,
+      "tooltip": "jade_horizon",
+      "toggle": "key.keyboard.keypad.0",
+      "recipe_viewer": "jei_hzn",
+      "verified_wasm_archives": {
+        "jade_horizon": "0.1.4"
+      },
+      "placements_verified": 6,
+      "hyacinth_verified": true,
+      "registrations": {
+        "originals": 4,
+        "definitions": 98,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+        "bound": 98,
+        "worldgen_source": "dedicated"
+      },
+      "texture_layers": {
+        "providers": [
+          "expandeddelight",
+          "farmersdelight",
+          "things",
+          "toms_storage"
+        ],
+        "fallback": false,
+        "declarations": 6
+      },
+      "server_set": 104,
+      "client_only": 15
+    }
+  },
+  "player": {
+    "assisted": true,
+    "gamemode": "survival",
+    "world": "MaxValor",
+    "decode_errors": 0,
+    "block_position": [
+      160,
+      110,
+      161
+    ],
+    "client": "offscreen",
+    "host": "dedicated"
+  },
+  "jei": {
+    "uses_of": "infinity_workshop_capstone:frontier_beacon_core",
+    "visible_uses": 1,
+    "missing": "minecraft:totem_of_undying",
+    "untouched_slots": true,
+    "ingredient_counts": {
+      "infinity_workshop_capstone:frontier_beacon_core": 1,
+      "minecraft:dragon_breath": 1,
+      "minecraft:echo_shard": 2,
+      "minecraft:heart_of_the_sea": 2,
+      "minecraft:netherite_ingot": 2,
+      "minecraft:totem_of_undying": 1
+    },
+    "transfer_button_gui_xy": [
+      284,
+      118
+    ],
+    "grid_by_slot": [
+      "minecraft:echo_shard",
+      "minecraft:dragon_breath",
+      "minecraft:echo_shard",
+      "minecraft:heart_of_the_sea",
+      "infinity_workshop_capstone:frontier_beacon_core",
+      "minecraft:heart_of_the_sea",
+      "minecraft:netherite_ingot",
+      "minecraft:totem_of_undying",
+      "minecraft:netherite_ingot"
+    ],
+    "result_preview": "vaststar:valor_core",
+    "output_collected_by_shift_click": 1,
+    "remaining_slot_101": "minecraft:glass_bottle",
+    "recipe_for": "vaststar:valor_core",
+    "visible_crafting_recipes": 1,
+    "saved_inventory": {
+      "minecraft:glass_bottle": 1,
+      "vaststar:valor_core": 1
+    }
+  },
+  "jade": {
+    "enabled_mods": 119,
+    "tooltip": "jade_horizon",
+    "toggle": "key.keyboard.keypad.0",
+    "recipe_viewer": "jei_hzn",
+    "verified_wasm_archives": {
+      "jade_horizon": "0.1.4"
+    },
+    "tooltip_difference": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1386,
+      "mod_name_pixels": 936,
+      "panel_pixels": 19550
+    },
+    "aim": "minecraft:crafting_table",
+    "coordinates": [
+      162,
+      110,
+      161
+    ]
+  },
+  "screenshot_sha256": {
+    "valor-uses": "5d1af12a8d0ab8269ee4a8754eeb90b47fa276440fc81e378dcdb820a2322989",
+    "missing": "dcea19ec394b9b3cf6e0edff5bf2fc3f2e376efc2f6ffa4745c5005bacafc350",
+    "complete": "22cebd8a2de2e652bb43c84a3b6635b1b04e0c66f2bac1667f7335dbf756ab6a",
+    "grid": "251f3ecdbd676351675d85fa86d47daa80e8c10ea9c8495f6c935ef4b5e54dc3",
+    "recipe": "76f01ae3db4276a510607929cb1d1ade58734bb93f023a241bb4c036198be507",
+    "jade": "95512642b89ef18b1f516f5eac16578146c3010d6a2fe7dcdb4d979aaf3cb4a7",
+    "off": "de2e01c675538b63426e8309c9aabb132724920915bb2f75b21c094022dd0994",
+    "restored": "9b92f37c36eadafeb40d5db20cf48d7608b7245753f0ab30e386fa46f0e4d353"
+  }
+}

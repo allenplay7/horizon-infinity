@@ -17,7 +17,7 @@ PACK = TAB["PACK_ID"]
 # Independently verified registry snapshot. A new catalog requires renewed review.
 SNAPSHOT = "28e09971b9ca235fc20c43dba70fc9ebc79ef31216fe30b2a1d3191a20b87988"
 RELEASES = "https://github.com/horizon-rust/horizon-mods/releases/download/"
-TARGETS = ("unified", "nightly")
+TARGETS = ("unified", *TAB["NIGHTLY_TARGETS"])
 
 
 def verified_snapshot(path):
@@ -129,10 +129,28 @@ def review(public, index, target):
     return approved
 
 
-def prepare(public_path, private_path, target):
+def compact_names(catalog):
+    """Shorten the local staging filenames under Horizon's nested Windows downloads folder."""
+    for project in catalog["projects"]:
+        key = project["id"]
+        if project["kind"] == "modpack":
+            continue
+        for row in project["versions"]:
+            file = row["file"]
+            name = key + ".hmod"
+            if urlsplit(file["url"]).scheme == "file" and len(name) < len(file["name"]):
+                # The result of select() may also contain the public version of this mod.
+                row["file"] = dict(file, name=name)
+
+
+def prepare(public_path, private_path, target, *, compact=False):
     public = verified_snapshot(public_path)
     local = json.loads(private_path.read_bytes())
     catalog, downloads = select(public, local, target)
+    if compact:
+        compact_names(catalog)
+        if review(public, catalog, target) != downloads:
+            raise ValueError("Shortening local filenames changed the public downloads")
     check = runpy.run_path(str(HERE / "max_import.py"))
     pack, _ = check["preflight"](catalog, target, public_files=downloads)
     raw = (json.dumps(catalog, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode()
@@ -153,9 +171,11 @@ def main():
     parser.add_argument("--local", type=Path, required=True, help="Private catalog or its local rows")
     parser.add_argument("--target", choices=TARGETS, required=True)
     parser.add_argument("--output", type=Path, required=True, help="New local development index")
+    parser.add_argument("--compact", action="store_true",
+                        help="Stage local mods as ID.hmod to leave more space in Windows download paths")
     args = parser.parse_args()
     try:
-        raw, report = prepare(args.public, args.local, args.target)
+        raw, report = prepare(args.public, args.local, args.target, compact=args.compact)
         with args.output.open("xb") as stream:
             stream.write(raw)
     except (OSError, KeyError, TypeError, ValueError) as error:

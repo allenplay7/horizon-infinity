@@ -1,0 +1,26 @@
+{
+  "nullscape.zip": {
+    "id": "nullscape",
+    "version": "2.0.1+26.4",
+    "sha512": "fcf995cb5a83e7640f9bf1dae7b81404b18712b594860c4aa08401fa27ea3605a10967f95264d4b87f5119a739834d3bdc922a3cfd07bc4612e6fc0458856f9c",
+    "url": "https://cdn.modrinth.com/data/LPjGiSO4/versions/OsMN3CTr/Nullscape_26.4_v2.0.1%2B26.4.jar"
+  },
+  "structory.zip": {
+    "id": "structory",
+    "version": "1.3.18+26.4",
+    "sha512": "104acbabb31bf72432349425e78d3db6fe75137b14f79055f41dc089fbb4ae12de66a3e6aef725bea1e23b9da56d1c19fc89d50a95b6eaf381600c4c65f06773",
+    "url": "https://cdn.modrinth.com/data/aKCwCJlY/versions/K8fQA6YD/Structory_26.4_v1.3.18%2B26.4.jar"
+  },
+  "structory-towers.zip": {
+    "id": "structory_towers",
+    "version": "1.0.20+26.4",
+    "sha512": "e1313e76d3327cf93bc48ba584888e4501e0b62baa5ef3751c7e5e39443b0ac5ddfbe49b0038f5cb520387a088743613f26c67ed74f5153feba96f5df42a008e",
+    "url": "https://cdn.modrinth.com/data/j3FONRYr/versions/IqpOe6Di/Structory_Towers_26.4_v1.0.20%2B26.4.jar"
+  },
+  "towns-and-towers.zip": {
+    "id": "t_and_t",
+    "version": "1.13.13",
+    "sha512": "bd0469d23a80d1bbbb0a3696b3c1a62f90cc5ad16e4cc58fe9e0e08e7453c3015ff7619b1d429106a034279b46fe909a0962b6dc9e970920f717fc518d9e292d",
+    "url": "https://cdn.modrinth.com/data/DjLobEOy/versions/vHZIKy6e/t_and_t-fabric-neoforge-1.13.13.jar"
+  }
+}
