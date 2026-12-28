@@ -876,5 +876,66 @@
   "unified": {
     "version": "0.1.0-experimental.119.8.5",
     "sha256": "e5426bd9c68dc4d19cc1c4590812c121a002c239bcb7271cf94c3a10a6d21daf"
+  },
+  "nightly": {
+    "version": "0.1.0-experimental.119.8.7",
+    "sha256": "40ad12c567d258a286ed7354150d44e7437ed8e2c2e03d9acee234fdfd8bf6fd",
+    "description": "Private Max 119 for Horizon Nightly 2026-12-28 (a397cae), Minecraft 26.4.1. Build all 33 native mods before Play.",
+    "sdk": "a397caeaceaf33013856fcc42e439022effa5edb",
+    "base": "nightly-2026-12-28-a397cae",
+    "overlay_sha256": "c659ff12d9954db94313a36fe8321ded68beb118bc836107579311874c7fedcd",
+    "replace": {
+      "craftingpad": {
+        "version": "0.4.2",
+        "sha256": "f6086a1e518c475e08f102b5a8b8298c48ffdb20acc9db67239080bbad5b4ac2"
+      },
+      "easymagic": {
+        "version": "0.4.4",
+        "sha256": "39129c1466c88da9fc22eb53cec6215769cbf3e30e65092da8d117259126abe4"
+      },
+      "grindenchantments": {
+        "version": "0.4.3",
+        "sha256": "e7a27558b08e32d077cc4ddd7e4efac31985779f50fb924a5ee188ef23e22f25"
+      },
+      "infinity_expedition_harvest": {
+        "version": "0.1.0+craftingpad.1",
+        "sha256": "08b6458aa9d2928539769c52eea20a2e5613090a750b91c8609623ca5e946a3b"
+      },
+      "ironfurnaces_foundry": {
+        "version": "0.3.5-dev.17+hz.a397cae",
+        "sha256": "f0793d02242eb9142d40d087f85efedc3c2b7335baac5ac38a61a08e40d6c280"
+      },
+      "radiantgear": {
+        "version": "0.4.3",
+        "sha256": "41e1f28811170500a335ec907d46d444ddc3d9a5bcd37483d0427ad2bdc4f182"
+      },
+      "things": {
+        "version": "0.4.4",
+        "sha256": "94a090f2411f65cb224082946498ca36ba02728899cc95cb4350610a6dc44232"
+      },
+      "trinkets": {
+        "version": "0.4.5",
+        "sha256": "b270850724102de141ac42f2c0d897fc69374ec7dc26ad2b0e6a3e1f235f5482"
+      },
+      "universalbonemeal": {
+        "version": "0.4.3",
+        "sha256": "45f13441e6e9ededb9be44390475bd45e2486ae9292d62795906913a45058b90"
+      },
+      "yungsbridges": {
+        "version": "0.4.3",
+        "sha256": "e147893f793dd66b08672cd39cfbe25c099b2d1f3f5c26d89fe28f1a1d28696a"
+      }
+    },
+    "native_sources": {
+      "craftingpad": "0f75c24025c3b2128cdaf07c8f3ea5c88317915040c46badd4243475ebf3c1fa",
+      "easymagic": "397e54a645b2bb1c9edb2a451f863023bba69f7750046ab1d98007fa9b902468",
+      "grindenchantments": "92b042ba55781de74cb56e327022b4f063842978e25794e6a2e3fc8aacb7be61",
+      "ironfurnaces_foundry": "a07f1ecc808ece9cb9ec21eab641e918d2d477580cc254a40e703058a9955d20",
+      "radiantgear": "66dc43b7275fa46a39fe575dfc462b1ed52194875800fa0d7f7dc069457b9c5f",
+      "things": "c04e4235527ed589adf2eff0ac2a7bb25ea6df055c0c2669714fc07608db99d4",
+      "trinkets": "d7aa521253a07b076fa0f093c6af979b70af687f0cf197899268d60991a07b8d",
+      "universalbonemeal": "091abaa24b6bc5309a1cc057a5a5d0fbfe844a71c2bdf3f4a476edefd3bd98fa",
+      "yungsbridges": "6331a49c55b52ed04d022e786b8bb56c15a6fd9996a8e7676d266aa6efaa684c"
+    }
   }
 }

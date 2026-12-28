@@ -64,7 +64,7 @@ def main():
     parser.add_argument("--index", type=Path, help="Use a saved Horizon catalog")
     parser.add_argument("--output", type=Path, help="Save a report to this path instead of database/")
     parser.add_argument("--target", choices=TAB["STOCK_TARGETS"], default="registered",
-                        help="Use unified for 119.8.5 or preflight for 119.8.4")
+                        help="Use nightly for 119.8.7 or unified for 119.8.5")
     parser.add_argument("--require-listed", action="store_true", help="Require all exact pins and the Max entry")
     args = parser.parse_args()
     data = args.index.read_bytes() if args.index else VERIFY["download"](VERIFY["INDEX"], 32 * 1024 * 1024)

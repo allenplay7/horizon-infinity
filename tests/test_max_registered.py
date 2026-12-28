@@ -20,6 +20,43 @@ NATIVE = {k: (PINS[k]["version"], digest) for k, digest in SOURCES.items()}
 
 
 class RegisteredTests(unittest.TestCase):
+    def test_things_layer_moves_to_the_mod_and_both_models_survive(self):
+        layers = CHECK["check_layer_sources"]
+        with TemporaryDirectory() as scratch:
+            home = Path(scratch)
+            native = home / "horizon-native-mods"
+            native.mkdir()
+            overlay = home / "resourcepacks/infinity-layers.zip"
+            overlay.parent.mkdir()
+            prefix = "assets/minecraft/atlases/"
+
+            def declaration(name):
+                return json.dumps({"sources": [{"type": name + ":layers"}]})
+
+            for name in ("things", "farmersdelight", "expandeddelight", "toms_storage"):
+                with ZipFile(native / (name + ".hmod"), "w") as z:
+                    z.writestr(prefix + "blocks.json", declaration(name))
+                    if name in ("farmersdelight", "expandeddelight"):
+                        z.writestr(prefix + "items.json", declaration(name))
+            with ZipFile(overlay, "w") as z:
+                z.writestr("assets/regions_unexplored/models/block/blue_crystalite.json", "{}")
+            with self.assertRaisesRegex(ValueError, "cinnamon_sapling"):
+                layers(home, "", "nightly")
+            with ZipFile(overlay, "a") as z:
+                z.writestr("assets/expandeddelight/models/block/cinnamon_sapling.json", "{}")
+            result = layers(home, "", "nightly")
+            self.assertFalse(result["fallback"])
+            self.assertEqual(result["declarations"], 6)
+            with self.assertRaisesRegex(ValueError, "Missing the fallback"):
+                layers(home, "", "unified")
+            with self.assertRaisesRegex(ValueError, "skipped"):
+                layers(home, "unknown sprite source type things:layers", "nightly")
+            with ZipFile(overlay, "a") as z:
+                z.writestr(prefix + "blocks.json", declaration("things"))
+            self.assertTrue(layers(home, "", "unified")["fallback"])
+            with self.assertRaisesRegex(ValueError, "Duplicate atlas"):
+                layers(home, "", "nightly")
+
     def test_hyacinth_and_references_retain_the_viewers_and_native_build(self):
         sources = TAB["native_sources"]("art")
         previous = TAB["pins"]("art")

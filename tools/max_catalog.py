@@ -1,0 +1,167 @@
+"""Prepare a private three-edition QA catalog with verified public downloads.
+
+Only the private Max entry and unresolved mod archives use local origins. This
+does not publish a registry or change any launcher settings.
+"""
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+import runpy
+from urllib.parse import urlsplit
+
+HERE = Path(__file__).resolve().parent
+TAB = runpy.run_path(str(HERE / "max_tab.py"))
+PACK = TAB["PACK_ID"]
+# Independently verified registry snapshot. A new catalog requires renewed review.
+SNAPSHOT = "28e09971b9ca235fc20c43dba70fc9ebc79ef31216fe30b2a1d3191a20b87988"
+RELEASES = "https://github.com/horizon-rust/horizon-mods/releases/download/"
+TARGETS = ("unified", "nightly")
+
+
+def verified_snapshot(path):
+    raw = path.read_bytes()
+    if sha256(raw).hexdigest() != SNAPSHOT:
+        raise ValueError("Expected the reviewed Horizon public index snapshot")
+    return json.loads(raw)
+
+
+def release(project, pin):
+    rows = [v for v in project["versions"] if v["version"] == pin["version"]]
+    if len(rows) != 1 or rows[0]["file"]["sha256"] != pin["sha256"]:
+        raise ValueError(f"Expected one exact release for {project['id']}")
+    return rows[0]
+
+
+def public_file(project, row):
+    file = row["file"]
+    url = urlsplit(file["url"])
+    if (not file["url"].startswith(RELEASES) or url.query or url.fragment
+            or not file["name"].endswith((".hmod", ".hpack")) or file["size"] <= 0):
+        raise ValueError(f"Unexpected public download for {project['id']}")
+    if bool(project.get("key")) != bool(file.get("signature")):
+        raise ValueError(f"Incomplete public signature data for {project['id']}")
+    return file
+
+
+def select(public, private, target):
+    """Combine an authenticated public snapshot with reviewed local exceptions."""
+    if target not in TARGETS:
+        raise ValueError("Expected a reviewed three-edition target")
+    pins = TAB["pins"](target)
+    meta = TAB["metadata"](target)
+    max_pin = {"kind": "modpack", "version": meta["version"], "sha256": meta["sha256"]}
+    projects = {row["id"]: row for row in public["projects"]}
+    local = {row["id"]: row for row in private["projects"]}
+    gaps = TAB["blockers"](pins, public)
+    if any(reason not in {"sha256", "unlisted", "version"} for reason in gaps.values()):
+        raise ValueError("An existing public project changed kind or dependencies")
+    needed = {k: pins[k] for k in gaps} | {PACK: max_pin}
+    if private["schema"] != 1 or len(local) != len(private["projects"]) or set(local) not in (set(needed), set(pins) | {PACK}):
+        raise ValueError("Unexpected or duplicate local project")
+    all_pins = pins | {PACK: max_pin}
+    for revoked in private["revoked"]:
+        pin = all_pins.get(revoked["id"])
+        if pin and revoked.get("sha256") in (None, pin["sha256"]):
+            raise ValueError("Revoked private release")
+    merged = {}
+    official = {}
+    for key, pin in all_pins.items():
+        if key in needed:
+            project = local[key]
+            row = release(project, pin)
+            url = row["file"]["url"]
+            origin = urlsplit(url)
+            if (project["kind"] != pin["kind"] or len(project["versions"]) != 1
+                    or not url.startswith("file:///") or url.startswith("file:////")
+                    or origin.netloc or origin.query or origin.fragment):
+                raise ValueError(f"Expected one local release for {key}")
+        else:
+            project = projects[key]
+            row = release(project, pin)
+            official[key] = public_file(project, row)
+        merged[key] = dict(project, versions=[row])
+
+    # The two other entries and their exact dependencies come from upstream.
+    # Preserve different versions when e.g. Outlands and Max pin different mods.
+    for doc, data in TAB["EDITIONS"]["editions"]():
+        key = doc["id"]
+        if key == PACK:
+            continue
+        pin = dict(kind="modpack", version=doc["version"], sha256=sha256(data).hexdigest())
+        required = {i["id"]: dict(kind="mod", version=i["version"], sha256=i["sha256"]) for i in doc["mods"]}
+        if TAB["blockers"](required | {key: pin}, public):
+            raise ValueError(f"The public catalog cannot install the reviewed {key}")
+        project = projects[key]
+        row = release(project, pin)
+        public_file(project, row)
+        if sorted(row["requires"], key=lambda r: r["id"]) != sorted(doc["mods"], key=lambda r: r["id"]):
+            raise ValueError(f"Unexpected public pack requirements for {key}")
+        merged[key] = dict(project, versions=[row])
+        for mod, rule in required.items():
+            upstream = projects[mod]
+            extra = release(upstream, rule)
+            public_file(upstream, extra)
+            entry = merged.setdefault(mod, dict(upstream, versions=[]))
+            if any(v["version"] == rule["version"] for v in entry["versions"]):
+                release(entry, rule)
+                continue
+            if upstream.get("key") != entry.get("key"):
+                raise ValueError(f"Public and local signing keys differ for {mod}")
+            merged[mod] = dict(upstream, versions=[*entry["versions"], extra])
+    catalog = dict(public, projects=[merged[key] for key in sorted(merged)])
+    if TAB["blockers"](pins | {PACK: max_pin}, catalog):
+        raise ValueError("Merged catalog does not satisfy Max's exact pins")
+    return catalog, official
+
+
+def review(public, index, target):
+    """Recreate the whole index from local releases and trusted public rows."""
+    local = dict(index, projects=[])
+    for project in index["projects"]:
+        rows = [v for v in project["versions"] if urlsplit(v["file"]["url"]).scheme == "file"]
+        if rows:
+            local["projects"].append(dict(project, versions=rows))
+    reviewed, approved = select(public, local, target)
+    if index != reviewed:
+        raise ValueError("Unexpected edits to the combined catalog")
+    return approved
+
+
+def prepare(public_path, private_path, target):
+    public = verified_snapshot(public_path)
+    local = json.loads(private_path.read_bytes())
+    catalog, downloads = select(public, local, target)
+    check = runpy.run_path(str(HERE / "max_import.py"))
+    pack, _ = check["preflight"](catalog, target, public_files=downloads)
+    raw = (json.dumps(catalog, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode()
+    pins = TAB["pins"](target)
+    report = dict(target=target, version=pack["version"], sha256=pack["sha256"],
+                  index_sha256=sha256(raw).hexdigest(), snapshot_sha256=SNAPSHOT,
+                  public=len(downloads), private=len(pins) - len(downloads),
+                  public_bytes=sum(x["size"] for x in downloads.values()),
+                  public_signatures=sum(bool(x.get("signature")) for x in downloads.values()),
+                  public_kinds=dict(sorted(Counter(pins[k]["kind"] for k in downloads).items())),
+                  remaining=sorted(pins.keys() - downloads.keys()))
+    return raw, report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--public", type=Path, required=True, help="Reviewed public snapshot")
+    parser.add_argument("--local", type=Path, required=True, help="Private catalog or its local rows")
+    parser.add_argument("--target", choices=TARGETS, required=True)
+    parser.add_argument("--output", type=Path, required=True, help="New local development index")
+    args = parser.parse_args()
+    try:
+        raw, report = prepare(args.public, args.local, args.target)
+        with args.output.open("xb") as stream:
+            stream.write(raw)
+    except (OSError, KeyError, TypeError, ValueError) as error:
+        parser.error(str(error))
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()

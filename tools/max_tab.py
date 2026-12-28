@@ -21,15 +21,18 @@ WORLD_PREFIX = "overrides/new-world-datapacks/"
 RESOURCE_PREFIX = "overrides/resourcepacks/"
 ATLAS_OVERLAY = RESOURCE_PREFIX + "infinity-layers.zip"
 ATLAS_PROVIDERS = {"farmersdelight", "expandeddelight", "toms_storage"}
+NIGHTLY_PORTS = {"craftingpad", "easymagic", "grindenchantments", "ironfurnaces_foundry",
+                 "radiantgear", "things", "trinkets", "universalbonemeal", "yungsbridges"}
+NIGHTLY_HARVEST = "infinity_expedition_harvest"
 
 PLACEMENT_FEATURES = {
     "repurposed_structures": ("huge_crimson_fungus", "huge_warped_fungus"),
     "regions_unexplored": ("mineral_pool", "moss_patch_with_water", "moss_patch_with_water_rare",
                           "moss_patch_with_water_uncommon"),
 }
-FLOWERS_TARGETS = ("flowers", "unified")
-ATLAS_TARGETS = ("atlas", "unified")
-PREFLIGHT_TARGETS = ("preflight", "flowers", "atlas", "unified")
+FLOWERS_TARGETS = ("flowers", "unified", "nightly")
+ATLAS_TARGETS = ("atlas", "unified", "nightly")
+PREFLIGHT_TARGETS = ("preflight", "flowers", "atlas", "unified", "nightly")
 REFERENCE_TARGETS = ("references", *PREFLIGHT_TARGETS)
 HYACINTH_TARGETS = ("hyacinth", *REFERENCE_TARGETS)
 ART_TARGETS = ("art", *HYACINTH_TARGETS)
@@ -143,6 +146,15 @@ def pins(target):
                        for key, pin in patch.items())):
             raise ValueError("Expected only the three public native atlas archive replacements")
         native = native | patch
+    if target == "nightly":
+        patch = LOCK[target]["replace"]
+        if (patch.keys() != NIGHTLY_PORTS | {NIGHTLY_HARVEST}
+                or not NIGHTLY_PORTS <= native.keys() or NIGHTLY_HARVEST not in content
+                or any(pin["version"] == (native | content)[key]["version"]
+                       or pin["sha256"] == (native | content)[key]["sha256"] for key, pin in patch.items())):
+            raise ValueError("Unexpected changes in the Nightly native refresh")
+        native = native | {key: patch[key] for key in NIGHTLY_PORTS}
+        content = content | {NIGHTLY_HARVEST: patch[NIGHTLY_HARVEST]}
     result = {}
     for key, pin in sorted((content | native).items()):
         if (set(pin) != {"version", "sha256"} or not pin["version"]
@@ -223,7 +235,26 @@ def atlas_overlay(raw):
     return result
 
 
-def overlays(source, worlds, *, art=False, atlas=False):
+def nightly_overlay(raw):
+    """Preserve the model fixes after the standalone Things mod supplies its atlas."""
+    expected = LOCK["nightly"]["overlay_sha256"]
+    if sha256(raw).hexdigest() == expected:
+        return raw
+    blocks = "assets/minecraft/atlases/blocks.json"
+    buffer = BytesIO()
+    with ZipFile(BytesIO(atlas_overlay(raw))) as source, ZipFile(buffer, "w") as archive:
+        for name in source.namelist():
+            if name != blocks:
+                info = ZipInfo(name)
+                info.create_system = 0
+                archive.writestr(info, source.read(name))
+    result = buffer.getvalue()
+    if sha256(result).hexdigest() != expected:
+        raise ValueError("Rebuilt Nightly overlay differs from reviewed archive")
+    return result
+
+
+def overlays(source, worlds, *, art=False, atlas=False, nightly=False):
     row = LOCK["full"]
     removed = LOCK["art"]["removed_zip"] if art else None
     for name, expected in row["overrides"].items():
@@ -245,7 +276,7 @@ def overlays(source, worlds, *, art=False, atlas=False):
                 raise ValueError(f"Unknown override type {name}")
             raw = (folder / filename).read_bytes()
         if atlas and name == ATLAS_OVERLAY:
-            raw = atlas_overlay(raw)
+            raw = nightly_overlay(raw) if nightly else atlas_overlay(raw)
         elif sha256(raw).hexdigest() != expected:
             raise ValueError(f"Changed Max override {name}")
         if art and name == "overrides/options.txt":
@@ -277,6 +308,13 @@ def native_sources(target):
                 or any(not re.fullmatch("[a-f0-9]{64}", digest) or digest == result[key]
                        for key, digest in hashes.items())):
             raise ValueError("Invalid native atlas source hash")
+        result.update(hashes)
+    if target == "nightly":
+        hashes = LOCK[target]["native_sources"]
+        if (hashes.keys() != NIGHTLY_PORTS
+                or any(not re.fullmatch("[a-f0-9]{64}", digest) or digest == result[key]
+                       for key, digest in hashes.items())):
+            raise ValueError("Invalid Nightly native source hash")
         result.update(hashes)
     return result
 
@@ -316,7 +354,7 @@ def build(target, source=None):
         if source is None:
             raise ValueError("Supply the verified Max 119 profile for the private asset pins")
         files.update(overlays(source, target in ("worlds", "seeded"), art=target in ART_TARGETS,
-                              atlas=target in ATLAS_TARGETS))
+                              atlas=target in ATLAS_TARGETS, nightly=target == "nightly"))
         if target in ART_TARGETS:
             files.pop(LOCK["art"]["removed_zip"], None)
     buf = BytesIO()

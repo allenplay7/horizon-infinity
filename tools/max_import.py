@@ -9,7 +9,7 @@ from pathlib import Path
 import runpy
 import subprocess
 import tomllib
-from urllib.parse import unquote, urlsplit
+from urllib.parse import urlsplit
 from zipfile import BadZipFile, ZipFile
 
 TAB = runpy.run_path(str(Path(__file__).with_name("max_tab.py")))
@@ -25,20 +25,20 @@ def write_json(path, value):
 
 def local_archive(url):
     uri = urlsplit(url)
-    if uri.scheme != "file" or uri.netloc or uri.query or uri.fragment:
+    if (not url.startswith("file:///") or url.startswith("file:////")
+            or uri.netloc or uri.query or uri.fragment):
         raise ValueError("The selected catalog must reference a local pack archive")
     literal = uri.path[1:] if os.name == "nt" and uri.path[2:3] == ":" else uri.path
-    # The launcher accepts literal Windows file paths. Also support standard
-    # URI escapes used when revision artifacts are prepared outside the launcher.
+    # Match stock Horizon, which opens literal file URLs without decoding escapes.
     path = Path(literal)
-    if not path.exists():
-        path = Path(unquote(literal))
     if not path.is_absolute():
         raise ValueError("Expected an absolute pack archive URL")
     return path.read_bytes()
 
 
-def preflight(index, target):
+def preflight(index, target, *, public_files=None):
+    """Only an authenticated catalog may defer exact public files to the launcher."""
+    public_files = public_files or {}
     expected = TAB["pins"](target)
     meta = TAB["metadata"](target)
     if Counter(pin["kind"] for pin in expected.values()) != COUNTS:
@@ -55,9 +55,13 @@ def preflight(index, target):
         release = next(row for row in project["versions"] if row["version"] == expected[key]["version"])
         if target in TAB["PREFLIGHT_TARGETS"]:
             file = release["file"]
-            payload = local_archive(file["url"])
-            if len(payload) != file["size"] or sha256(payload).hexdigest() != expected[key]["sha256"]:
-                raise ValueError(f"Mod archive differs from the reviewed lock: {key}")
+            if key in public_files:
+                if file != public_files[key] or urlsplit(file["url"]).scheme != "https":
+                    raise ValueError(f"Public download differs from the reviewed catalog: {key}")
+            else:
+                payload = local_archive(file["url"])
+                if len(payload) != file["size"] or sha256(payload).hexdigest() != expected[key]["sha256"]:
+                    raise ValueError(f"Mod archive differs from the reviewed lock: {key}")
         for dependency in release.get("dependencies", []):
             rule = dependency["version"]
             if rule.startswith("="):
@@ -94,10 +98,14 @@ def preflight(index, target):
                 providers[provider] = BytesIO(payload)
         return providers
 
-    if target in TAB["PLACEMENT_TARGETS"]:
-        TAB["placement_records"](checked_providers(TAB["PLACEMENT_FEATURES"], "Placement"))
-    if target in TAB["ART_TARGETS"]:
-        TAB["verify_art"](checked_providers(TAB["ART_PROVIDERS"], "Embedded art"))
+    # A future public match can supply an art or placement provider. In that
+    # case verify the whole group from the installed files, as verify_install already does.
+    placement = TAB["PLACEMENT_FEATURES"]
+    art = TAB["ART_PROVIDERS"]
+    if target in TAB["PLACEMENT_TARGETS"] and not public_files.keys() & placement.keys():
+        TAB["placement_records"](checked_providers(placement, "Placement"))
+    if target in TAB["ART_TARGETS"] and not public_files.keys() & art:
+        TAB["verify_art"](checked_providers(art, "Embedded art"))
     data = local_archive(record["file"]["url"])
     if len(data) != record["file"]["size"] or sha256(data).hexdigest() != pack_pin["sha256"]:
         raise ValueError("Pack archive differs from the reviewed lock")
@@ -121,7 +129,17 @@ def installed_instance(rows, home):
     return entry
 
 
-def smoke(launcher, index_path, target, output, *, run=subprocess.run):
+def verify_download_trust(home, public_files):
+    rows = json.loads((home / "mod-browser.json").read_bytes())["entries"]
+    verdicts = {row["project"]: row.get("verdict") for row in rows}
+    for key, file in public_files.items():
+        expected = "Verified" if file.get("signature") else "Unsigned"
+        if verdicts.get(key) != expected:
+            raise ValueError(f"Public download trust verdict differs for {key}")
+    return sum(bool(file.get("signature")) for file in public_files.values())
+
+
+def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_index=None):
     if target not in TARGETS:
         raise ValueError("Expected a stock Max target")
     launcher = Path(launcher).resolve(strict=True)
@@ -132,7 +150,13 @@ def smoke(launcher, index_path, target, output, *, run=subprocess.run):
     if os.path.lexists(output):
         raise ValueError("Smoke test output directory must be new")
     index_bytes = index_path.read_bytes()
-    pack, data = preflight(json.loads(index_bytes), target)
+    index = json.loads(index_bytes)
+    public_files = None
+    if public_index is not None:
+        helper = runpy.run_path(str(Path(__file__).with_name("max_catalog.py")))
+        snapshot = helper["verified_snapshot"](public_index)
+        public_files = helper["review"](snapshot, index, target)
+    pack, data = preflight(index, target, public_files=public_files)
     output.mkdir()
 
     game = output / "game"
@@ -160,13 +184,20 @@ def smoke(launcher, index_path, target, output, *, run=subprocess.run):
         fresh = command("fresh", "instance", "list")
         if any(row["id"] == INSTANCE for row in fresh):
             raise ValueError("The isolated launcher already has Max registered")
-        discovery = command("search", "mods", "search", "--source", "horizon", "--kind", "modpack",
-                            "Horizon Infinity Max")
-        if sum(row["id"] == PACK for row in discovery) != 1:
-            raise ValueError("Stock Horizon search did not uniquely discover Max")
+        query = "Horizon Infinity" if public_index is not None else "Horizon Infinity Max"
+        discovery = command("search", "mods", "search", "--source", "horizon", "--kind", "modpack", query)
+        expected_editions = ({p["id"] for p in index["projects"] if p["kind"] == "modpack"}
+                             if public_index is not None else {PACK})
+        found_editions = Counter(row["id"] for row in discovery if row["id"] in expected_editions)
+        if found_editions != Counter(expected_editions):
+            raise ValueError("Stock Horizon search did not uniquely discover the expected editions")
         command("install", "mods", "install", PACK, "--source", "horizon", read_json=False)
         installed_instance(command("installed", "instance", "list"), home)
         receipt = TAB["verify_install"](home, target, data)
+        if public_files is not None:
+            receipt["public_downloads"] = len(public_files)
+            receipt["public_signatures_verified"] = verify_download_trust(home, public_files)
+            receipt["discovered_editions"] = sorted(found_editions)
         files_expected = TAB["pins"](target)
         if (receipt["verified"] != 119 or receipt["enabled"] != 86
                 or set(receipt["held_native"]) != {key for key, pin in files_expected.items()
@@ -196,11 +227,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--launcher", type=Path, required=True)
     parser.add_argument("--index", type=Path, required=True)
+    parser.add_argument("--public-index", type=Path, help="Reviewed snapshot used by max_catalog.py")
     parser.add_argument("--target", choices=TARGETS, default="loot")
     parser.add_argument("--output", type=Path, required=True, help="New short directory with an existing parent")
     args = parser.parse_args(argv)
     try:
-        report = smoke(args.launcher, args.index, args.target, args.output)
+        report = smoke(args.launcher, args.index, args.target, args.output, public_index=args.public_index)
     except (OSError, KeyError, TypeError, ValueError, BadZipFile) as error:
         parser.exit(1, f"Max import smoke test failed: {error}\n")
     print(json.dumps(report, indent=2))

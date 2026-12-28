@@ -115,6 +115,24 @@ class MaxTabTests(unittest.TestCase):
         self.assertEqual(TOOL["metadata"]("unified")["version"], "0.1.0-experimental.119.8.5")
         self.assertIn("unified", TOOL["STOCK_TARGETS"])
 
+    def test_nightly_refresh_replaces_nine_native_sources_and_harvest(self):
+        prior, current = PINS("unified"), PINS("nightly")
+        self.assertEqual(len(current), 119)
+        self.assertEqual(current.keys(), prior.keys())
+        changed = {key for key in current if current[key] != prior[key]}
+        self.assertEqual(changed, TOOL["NIGHTLY_PORTS"] | {TOOL["NIGHTLY_HARVEST"]})
+        baseline = TOOL["native_sources"]("unified")
+        sources = TOOL["native_sources"]("nightly")
+        self.assertEqual(len(sources), 33)
+        self.assertEqual(sources.keys(), baseline.keys())
+        self.assertEqual({key for key in sources if sources[key] != baseline[key]}, TOOL["NIGHTLY_PORTS"])
+        row = TOOL["metadata"]("nightly")
+        self.assertEqual(row["version"], "0.1.0-experimental.119.8.7")
+        self.assertEqual(row["base"], "nightly-2026-12-28-a397cae")
+        self.assertTrue(row["sdk"].startswith("a397cae"))
+        for target in ("preflight", "atlas", "flowers", "unified"):
+            self.assertTrue(TOOL["metadata"](target)["sdk"].startswith("0ee5716"))
+
     def test_atlas_rejects_unreviewed_provider_set_version_or_overlay(self):
         row = TOOL["LOCK"]["atlas"]
         replacements = row["replace"]

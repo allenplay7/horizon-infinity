@@ -115,8 +115,41 @@ def check_session(home, log, receipt, expected, target="registered", *, server_l
         viewer["hyacinth_verified"] = check_hyacinth(home, cache, log)
     if target in TAB["REFERENCE_TARGETS"]:
         viewer["registrations"] = TAB["references"](home, expected, cache=cache, log=log, server_log=server_log)
+    if target in TAB["ATLAS_TARGETS"]:
+        viewer["texture_layers"] = check_layer_sources(home, log, target)
     return dict(viewer, server_set=sum(v != "client" for v in sides.values()),
                 client_only=sum(v == "client" for v in sides.values()))
+
+
+def check_layer_sources(home, log, target):
+    """Verify each moved atlas declaration appears exactly once in the reviewed sources."""
+    layers = {"farmersdelight": {"blocks", "items"}, "expandeddelight": {"blocks", "items"},
+              "toms_storage": {"blocks"}, "things": {"blocks"}}
+    suppliers = set(layers) if target == "nightly" else set(layers) - {"things"}
+    prefix = "assets/minecraft/atlases/"
+    for name in sorted(suppliers):
+        with ZipFile(home / "horizon-native-mods" / (name + ".hmod")) as archive:
+            files = [f for f in archive.namelist() if f.startswith(prefix) and not f.endswith("/")]
+            if sorted(files) != sorted(prefix + part + ".json" for part in layers[name]):
+                raise ValueError(f"Unexpected atlas declarations for {name}")
+            for path in files:
+                if json.loads(archive.read(path)) != {"sources": [{"type": name + ":layers"}]}:
+                    raise ValueError(f"Unrecognized layer source in {name}")
+    with ZipFile(home / "resourcepacks/infinity-layers.zip") as overlay:
+        files = [f for f in overlay.namelist() if f.startswith(prefix)]
+        if target == "nightly":
+            if files:
+                raise ValueError("Duplicate atlas in the resource pack")
+        elif (files != [prefix + "blocks.json"] or
+              json.loads(overlay.read(files[0])) != {"sources": [{"type": "things:layers"}]}):
+            raise ValueError("Missing the fallback Things atlas")
+        for path in ("expandeddelight/models/block/cinnamon_sapling",
+                     "regions_unexplored/models/block/blue_crystalite"):
+            if overlay.namelist().count("assets/" + path + ".json") != 1:
+                raise ValueError(f"Missing model override for {path}")
+    if any("unknown sprite source type " + name + ":layers" in log for name in layers):
+        raise ValueError("The game client skipped a required sprite source")
+    return dict(providers=sorted(suppliers), fallback=target != "nightly", declarations=6)
 
 
 def check_placement_session(home, cache, log):

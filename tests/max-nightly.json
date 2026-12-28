@@ -1,0 +1,285 @@
+{
+  "launcher_ui": {
+    "launcher": "0.2.151",
+    "source": "ec103f73863e7c82b0de8d8499a990bf75b0d7a1",
+    "target": "0.1.0-experimental.119.8.7",
+    "sha256": "40ad12c567d258a286ed7354150d44e7437ed8e2c2e03d9acee234fdfd8bf6fd",
+    "window": "GPUI TestAppContext",
+    "signed_in": false,
+    "desktop_clicks": false,
+    "theme_flags": {
+      "glass": {
+        "search": "Max 119",
+        "single_installable_result": true,
+        "record_at_100": true,
+        "home_selected": true,
+        "sidebar_handler": true,
+        "selected_in_stock_cli": true,
+        "verified": 119,
+        "enabled": 86,
+        "held_native": 33,
+        "originals": 4,
+        "log_sha256": "21095359feae7e6ad85f89febadf010aa4f49da2dbded7c5cc3d0e0cdaa84cb8"
+      },
+      "blocky": {
+        "search": "Max 119",
+        "single_installable_result": true,
+        "record_at_100": true,
+        "home_selected": true,
+        "sidebar_handler": true,
+        "selected_in_stock_cli": true,
+        "verified": 119,
+        "enabled": 86,
+        "held_native": 33,
+        "originals": 4,
+        "log_sha256": "c6d54f0a544c621d6fc9fd87984daecf7d4f9173cc10e3c37516267f0fa1440c"
+      }
+    }
+  },
+  "fresh_cli": {
+    "sha256": "40ad12c567d258a286ed7354150d44e7437ed8e2c2e03d9acee234fdfd8bf6fd",
+    "version": "0.1.0-experimental.119.8.7",
+    "verified": 119,
+    "enabled": 86,
+    "held_native": 33,
+    "selection_checks": 2
+  },
+  "edition_switch": {
+    "installed": {
+      "horizon_infinity": {
+        "verified": 49,
+        "version": "0.1.0-rc.4",
+        "sha256": "33b4f2502db2bfc56bfb4464e182230e38179df8b42f741198458115ea68bf87"
+      },
+      "horizon_infinity_plus": {
+        "verified": 52,
+        "version": "0.1.0-rc.1",
+        "sha256": "84010c9efb094a49b33e536dc5eb0607cef392e5901b8545f23eb2a68cb21f34"
+      },
+      "horizon_infinity_max": {
+        "verified": 119,
+        "version": "0.1.0-experimental.119.8.7",
+        "sha256": "40ad12c567d258a286ed7354150d44e7437ed8e2c2e03d9acee234fdfd8bf6fd"
+      }
+    },
+    "selected": "pack:horizon_infinity_max",
+    "preserved_max_files": 138,
+    "separate_homes": 3
+  },
+  "catalog": {
+    "snapshot_sha256": "28e09971b9ca235fc20c43dba70fc9ebc79ef31216fe30b2a1d3191a20b87988",
+    "public_version": "0.1.0-rc.1",
+    "listed": false,
+    "matched": 83,
+    "gaps": {
+      "sha256": 4,
+      "unlisted": 12,
+      "version": 20
+    },
+    "public_kinds": {
+      "mod": 59,
+      "native-mod": 24
+    },
+    "public_bytes": 101386680,
+    "local_mod_files": 36,
+    "public_signatures_verified": 8,
+    "checked_profiles": 5
+  },
+  "build": {
+    "version": "0.1.0-experimental.119.8.7",
+    "engine": "native-a397cae-3bbaa4045ad2",
+    "base": "nightly-2026-12-28-a397cae",
+    "enabled": 119,
+    "compiled": 33,
+    "libraries": 35,
+    "excluded": [],
+    "defaults": {
+      "missing": [],
+      "changed": [
+        "options.txt"
+      ],
+      "resource_packs_match": true
+    },
+    "embedded_assets_verified": 15,
+    "dedicated": {
+      "mods": 104,
+      "archives": 71,
+      "wasm": 15,
+      "saved": true,
+      "placements_verified": 6,
+      "hyacinth_verified": true,
+      "registrations": {
+        "originals": 4,
+        "definitions": 98,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+        "bound": 98
+      },
+      "tall_flowers": {
+        "verified": true,
+        "cache": "b1ce8b2b41270730",
+        "configured": "regions_unexplored:patch_tall_flowers",
+        "placed": "regions_unexplored:tall_flowers",
+        "provider_sha256": "72877fe890bc00b0c0767c156b15118d8c3c98933ce3a375b3a84dd7ed72b711"
+      }
+    },
+    "runtime": {
+      "enabled_mods": 119,
+      "tooltip": "jade_horizon",
+      "toggle": "key.keyboard.keypad.0",
+      "recipe_viewer": "jei_hzn",
+      "verified_wasm_archives": {
+        "jade_horizon": "0.1.4"
+      },
+      "placements_verified": 6,
+      "hyacinth_verified": true,
+      "registrations": {
+        "originals": 4,
+        "definitions": 98,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+        "bound": 98,
+        "worldgen_source": "dedicated"
+      },
+      "texture_layers": {
+        "providers": [
+          "expandeddelight",
+          "farmersdelight",
+          "things",
+          "toms_storage"
+        ],
+        "fallback": false,
+        "declarations": 6
+      },
+      "server_set": 104,
+      "client_only": 15
+    }
+  },
+  "jade": {
+    "enabled_mods": 119,
+    "tooltip": "jade_horizon",
+    "toggle": "key.keyboard.keypad.0",
+    "recipe_viewer": "jei_hzn",
+    "verified_wasm_archives": {
+      "jade_horizon": "0.1.4"
+    },
+    "tooltip_difference": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1216,
+      "mod_name_pixels": 1269,
+      "panel_pixels": 81240
+    }
+  },
+  "foundry": {
+    "version": "0.3.5-dev.17+hz.a397cae",
+    "target": "client",
+    "sdk": "a397caeaceaf33013856fcc42e439022effa5edb",
+    "package_sha256": "f0793d02242eb9142d40d087f85efedc3c2b7335baac5ac38a61a08e40d6c280",
+    "source_sha256": "a07f1ecc808ece9cb9ec21eab641e918d2d477580cc254a40e703058a9955d20",
+    "foundry_files": 585,
+    "foundry_library_sha256": "37861f2689b9ad83e382165bc01951c169ad931423015b2ecdfa4d43e6f8efc6",
+    "native_mods": 33,
+    "checked_libraries": 35
+  },
+  "world": {
+    "name": "MaxPublic",
+    "mode": "assisted Survival",
+    "server": "dedicated loopback",
+    "client": "offscreen selected engine",
+    "decode_errors": 0,
+    "overlays": [
+      "file/elevator-chunkmap.zip",
+      "file/infinity-xnet.zip",
+      "file/infinity-layers.zip"
+    ],
+    "server_layer_warnings": 6,
+    "client_layer_warnings": 0,
+    "targets": {
+      "sapling": "expandeddelight:cinnamon_sapling",
+      "jade-furnace": "ironfurnaces:iron_furnace",
+      "table": "minecraft:crafting_table"
+    },
+    "jei_recipe": {
+      "ingredient": "minecraft:carrot",
+      "filled_grid_slots": 9,
+      "result": "farmersdelight:carrot_crate",
+      "output_count": 1
+    },
+    "jei_uses": {
+      "input": "farmersdelight:carrot_crate",
+      "moved": 1,
+      "result": "minecraft:carrot",
+      "count": 9,
+      "closed_without_crafting": true
+    },
+    "crafting_pad": {
+      "grid": 3,
+      "retained": 1
+    },
+    "foundry_payment": {
+      "before": 0,
+      "after": 6,
+      "empty_take": 6,
+      "gained": 6,
+      "output": 8
+    },
+    "after_save": {
+      "enchanting": {
+        "minecraft:book": 1,
+        "minecraft:lapis_lazuli": 2
+      },
+      "trinkets": {
+        "charm/charm": "minecraft:totem_of_undying"
+      }
+    },
+    "saved_inventory": {
+      "craftingpad:craftingpad": 1,
+      "farmersdelight:carrot_crate": 2,
+      "minecraft:iron_ingot": 8,
+      "minecraft:oak_planks": 1
+    },
+    "screenshots_sha256": {
+      "tooltip": "28f70915a90f7449051f467a6e304029dce8e8b86f2db8b7a03ab5297a3676a9",
+      "hidden": "4a53ceb845872ff3460569f320d2d22a21107357ffeefdc2f60d91573ec17143",
+      "jade-furnace": "f77c9c16566cc95ecbde1d662ba6ff366f0305990a5d13658eab89e04fbfb77b",
+      "off": "3fe8165d8e56ffa2987de3e3b4c7676c0c7da7bfcf8a57c531d8b0a18fb07f36",
+      "sapling": "c5b5cc33c1abdc306d344d61de652090830466b8ab2d6202915660614b3a1b8a",
+      "table": "1e161ebeed4b9cfc7a4ddece193493659c3b9d02676b2f35f877bbc95db01157",
+      "carrot-grid": "bf16802bc090f093299595ea0b054c5cb567dfc1569d227b7c11c802b0e49400",
+      "crate-back": "f0a9331b5b6ecc45f6db338bcd07dee7e565824de85f7b2d712525dbf4385892",
+      "crate-uses": "5ebf2206350b64eae254899e8457dd9c18b3b1181f939962d7431faae94afc2a",
+      "carrot-recipe": "8ef60d0382465624079eee20ff781441e0c92b4015121b3e292aa76142f0b2bb"
+    }
+  },
+  "warm_restart": {
+    "server_saved": true,
+    "guests": "sequential",
+    "jei_reverse_output": 9,
+    "retained_inputs": true,
+    "worn_totem": true,
+    "owner": {
+      "retained_ingots": 8,
+      "xp": 6,
+      "next_output": 2,
+      "decode_errors": 0
+    },
+    "collector": {
+      "xp": [
+        0,
+        1,
+        1
+      ],
+      "ingots": 2,
+      "empty_furnace": true,
+      "recipe_credit_cleared": true,
+      "decode_errors": 0
+    },
+    "wasm_module_ms": {
+      "client_cold": 209201,
+      "client_warm": 46504,
+      "server_cold": 112280,
+      "server_warm": 685
+    }
+  }
+}
