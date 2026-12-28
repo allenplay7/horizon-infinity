@@ -1,13 +1,13 @@
 # Horizon Infinity: Outlands
 
-**Registry candidate 0.1.0-rc.4** · Minecraft 26.4.1 · [Pack manifest](horizon-modpack.toml) · [SHA-256](../dist/horizon_infinity-0.1.0-rc.4.hpack.sha256)
+**Listed release 0.1.0-rc.4** · Minecraft 26.4.1 · [Pack manifest](horizon-modpack.toml) · [SHA-256](../dist/horizon_infinity-0.1.0-rc.4.hpack.sha256)
 
 Explore villages, collect metals from Vast Ores and carry a quarry's worth of stone home in compressed blocks. This standalone edition has 49 pinned packages and six display settings. It needs no native compiler. For machines, quests, Infinity items and world packs, use the separate [full RC3 installer](../docs/setup.md).
 
 ## Install with Horizon Launcher
 
-1. Open **Mods → Horizon → Modpacks**. Choose **Horizon Infinity: Outlands** and check the version. While [the RC4 update](https://github.com/horizon-rust/horizon-mods/pull/4272) is pending and the [official listing](https://github.com/horizon-rust/horizon-mods/blob/main/mods/horizon_infinity.toml) still shows RC2, follow the RC2 instructions below.
-2. Choose **Import as an instance** once. On Launcher 0.2.146 the catalog button stays visible even after installation. Scroll down the **Modpacks** page to the installed packs and find **Horizon Infinity: Outlands**. Its sidebar icon can take you straight back to this page.
+1. Open **Mods → Horizon → Modpacks**. Choose **Horizon Infinity: Outlands**. The [official listing](https://github.com/horizon-rust/horizon-mods/blob/main/mods/horizon_infinity.toml) now offers **0.1.0-rc.4**. If you see RC2, check whether you are looking at an existing installation. Read [Updating RC2 to RC4](#updating-rc2-to-rc4) before importing over it.
+2. Choose **Import as an instance** once. The catalog can still show Import at 100%. Scroll down the **Modpacks** page to the installed packs and find **Horizon Infinity: Outlands**. Its sidebar icon can take you straight back to this page.
 3. Choose **Play** on the installed row. The Home button can still start the previously selected instance. Use a prepared **Minecraft 26.4.1** with **Horizon Nightly 2026-12-25** (`0342a42`) for the tested setup. Start a new world and keep saves from other editions separate.
 
 A downloaded `.hpack` is a registry archive. The launcher's **Import a pack file** picker accepts different formats.
@@ -18,7 +18,15 @@ Prepare the tested nightly **before** importing RC2. Without an installed engine
 
 ## Updating RC2 to RC4
 
-Wait for RC4 to appear in Modpacks. Back up the profile before updating. The launcher reuses the same instance and keeps your settings. In our test it also kept five old mods enabled. For an exact match with an RC4 server, remove **ClickThrough**, **Clumps**, **Item Scroller**, **Nismo's Better Double Doors** and **Right-Click Crops** from the updated Outlands instance in the mod manager. Keep them if you are staying on RC2.
+Back up the profile before updating. The launcher reuses the same instance and keeps your settings. In our test it also kept five old mods enabled. For an exact match with an RC4 server, remove **ClickThrough**, **Clumps**, **Item Scroller**, **Nismo's Better Double Doors** and **Right-Click Crops** from the updated Outlands instance in the mod manager. Keep them if you are staying on RC2.
+
+## Windows shortcut
+
+If Home keeps starting the wrong instance, [download the Windows helper](https://github.com/allenplay7/horizon-infinity/raw/refs/heads/main/dist/Horizon-Infinity-RC4-Windows.zip) and extract the whole folder. Close the game and launcher, then double-click **Install Outlands RC4.cmd**. This optional shortcut needs Horizon Launcher and Python 3.11 or later. The Modpacks instructions above work without Python.
+
+The shortcut installs RC4 if absent. If the folder already exists, it checks the files offline. It selects Outlands for Play only after verifying the files and finding exactly one matching launcher instance. Open Horizon Launcher again and check the name on Home. Use nightly `0342a42` with Minecraft 26.4.1.
+
+If the check lists missing, extra, changed or disabled mods, review them in the instance's mod manager. Back up your profile before changing anything. The shortcut leaves RC2, modified profiles and incomplete installations intact. It never deletes a mod or a save.
 
 ### Optional Windows checks
 
@@ -37,11 +45,11 @@ if ($packs.Count -eq 1 -and $packs[0].kind -eq "pack") {
 }
 ```
 
-Once RC4 is listed, [download and extract the project ZIP](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip). With Python 3.11 or later, run `python tools/install-registry.py --check` in the project folder to verify the installed RC4 files offline. Append `--select` to make that verified profile the active instance. The tool checks the folder before and after selection. If two copies share the same ID, keep both saves and use **Play** on the intended installed row in Modpacks. On a fresh profile, omit `--check` to install from the official registry. The installer refuses to overwrite an existing profile.
+[Download and extract the project ZIP](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip). With Python 3.11 or later, run `python tools/install-registry.py --check` in the project folder to verify the installed RC4 files offline. Append `--select` to make that verified profile the active instance. The tool checks the folder before and after selection. If two copies share the same ID, keep both saves and use **Play** on the intended installed row in Modpacks. On a fresh profile, omit `--check` to install from the official registry. The installer refuses to overwrite an existing profile.
 
 ## Host an RC4 server
 
-Install RC4 above and stop the game. Download the current project ZIP linked above and extract it. With Python 3.11 or later, open PowerShell in the extracted project folder and choose a **new** server folder. The following commands use the same drive as the game and link the mod files to save space.
+Install RC4 above and stop the game. Download the [full project ZIP](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip) and extract it. With Python 3.11 or later, open PowerShell in the extracted project folder and choose a **new** server folder. The following commands use the same drive as the game and link the mod files to save space.
 
 ```powershell
 $folder = ".\Outlands-RC4"
@@ -73,7 +81,11 @@ Launch RC4 and connect to `127.0.0.1` with the port you chose. Press **Ctrl+C** 
 
 ## What passed
 
-**RC4.** Launchers 0.2.146 and 0.2.147 accepted a clean install without a prepared engine. Launcher 0.2.146 accepted the new archive through a local test index with the official mod files on an existing RC2 profile as well. Reinstalling left one instance and all 24 saved-world files unchanged. In Survival on build `0342a42`, we mined nine cobblestone, cleared a leaf blocking the table, compressed the stone, saved and reopened the world, then recovered all nine. Two sessions logged a late disconnect notice. [Test record](../tests/registry-rc4.json)
+**Public RC4 install.** After [registry update #4272](https://github.com/horizon-rust/horizon-mods/pull/4272), stock Windows Launcher 0.2.147 selected RC4 from its public catalog in a clean folder with no prepared engine. Its terminal installer verified 49 archives and applied six settings. The launcher registered one Outlands instance but kept Horizon selected. The shortcut installed and selected a fresh profile and worked again on that profile. A separate reinstall preserved all 23 save files. The server staging tool verified all 36 server packages.
+
+**Survival on the public download.** On seed 1 we harvested oak, made a table and pickaxe, mined nine cobblestone and compressed them. After restarting, the table and inventory matched. Unpacking returned all nine blocks. Both sessions loaded 117 chunks. The second shutdown logged a late disconnect notice. Horizon skipped ten mineshaft start pools. [Results and individual package checks](../tests/registry-rc4.json)
+
+**Earlier RC4 tests.** Launchers 0.2.146 and 0.2.147 accepted a clean install without a prepared engine. Launcher 0.2.146 accepted the new archive through a local test index with the official mod files on an existing RC2 profile as well. Reinstalling left one instance and all 24 saved-world files unchanged. In Survival on build `0342a42`, we mined nine cobblestone, cleared a leaf blocking the table, compressed the stone, saved and reopened the world, then recovered all nine. Two sessions logged a late disconnect notice. [Test record](../tests/registry-rc4.json)
 
 **Dedicated restart.** One allowlisted Survival guest placed a supplied compressed block. After both host and client restarted, the block, exact inventory slots, four XP and position persisted. Both connections recorded zero decode errors. This was a local loopback check.
 
@@ -87,9 +99,9 @@ The [launcher fix](https://github.com/horizon-rust/horizon/pull/30575) addresses
 - **Dedicated restart.** Two allowlisted guests on loopback gathered and transferred an oak log. The recipient kept the log and the sender kept a sapling after both rejoined. Host and client counts agreed before shutdown, after reconnect and after walking. The client applied 67 server biome definitions at join.
 - **Short performance sample.** Across 25 observations over two minutes with two players, median TPS was 20.002, the highest reported p95 tick time was 8.454 ms and peak sampled server memory was 811 MiB. This included standing still and walking. Some pathfinding attempts timed out. View and simulation distances were both five chunks.
 
-### Repeat the Survival test once RC4 is listed
+### Repeat the public Survival test
 
-Run the [Windows workflow](../.github/workflows/windows.yml) with `registry` selected, or use the command below on a prepared Windows PC. Substitute the installed nightly folder and a new test folder. The [runner](../tools/smoke-registry.py) downloads the listed pack into fresh game and launcher folders without a prepared engine. It checks for exactly one matching entry in the launcher, records whether it was selected, then uses the prepared stock client twice. It saves the world, logs and a `survival.json` summary locally. Never point it at a live profile.
+Run the [Windows workflow](../.github/workflows/windows.yml) with `registry` selected, or use the command below on a prepared Windows PC. Substitute the installed nightly folder and a new test folder. The [runner](../tools/smoke-registry.py) downloads the listed pack into fresh game and launcher folders without a prepared engine. It checks for exactly one matching entry in the launcher, records whether it was selected, then runs the prepared stock client twice offscreen. It saves the world, logs and a `survival.json` summary locally. Never point it at a live profile.
 
 ```powershell
 python tools/smoke-registry.py "D:\Horizon\versions\nightly-2026-12-25-0342a42" ".\RC4-Survival"
@@ -113,7 +125,7 @@ Before publication we also ran the [preview installer](../tools/install-registry
 
 - Horizon skipped ten Repurposed Structures mineshaft pools and one Better Desert Temples doorway pool. Layouts can be incomplete.
 - RC1’s JEI viewer hit the 100 ms limit during a multiplayer join. RC2 leaves it out. Use the crafting table’s recipe book. [Full installer viewer fixes](../docs/outlands-smoke.md)
-- The full installer supplies fixes for machine drops, transfers, storage and map loading that a registry pack cannot install as world overrides. This candidate leaves those affected machines and map out. Horizon also skipped the Silent’s Gems ore files in an earlier trial, so that package is absent.
+- The full installer supplies fixes for machine drops, transfers, storage and map loading that a registry pack cannot install as world overrides. RC4 leaves those affected machines and map out. Horizon also skipped the Silent’s Gems ore files in an earlier trial, so that package is absent.
 - Check server rules for inventory helpers, vein mining and zoom. The two-player tests used local guests on one Windows PC. We started a separate server with account verification enabled. Authenticated joins, internet play, larger groups, long sessions, full progression and other platforms remain untested.
 
 ## Reproduce the archive

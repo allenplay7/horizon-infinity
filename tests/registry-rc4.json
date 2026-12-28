@@ -100,5 +100,113 @@
       }
     ],
     "scope": "Second status was sampled during chunk streaming. The later block read reported loaded. No public or authenticated join tested."
+  },
+  "listed": {
+    "launcher": "0.2.147",
+    "method": "Stock launcher CLI with the public catalog in empty game and launcher folders, then the prepared stock client offscreen. Measured loaded chunks before shutdown.",
+    "instance": {
+      "id": "pack:horizon_infinity",
+      "selected_after_install": false
+    },
+    "version": "0.1.0-rc.4",
+    "sha256": "33b4f2502db2bfc56bfb4464e182230e38179df8b42f741198458115ea68bf87",
+    "seed": 1,
+    "saved": {
+      "minecraft:leaf_litter": 3,
+      "minecraft:oak_planks": 3,
+      "minecraft:oak_sapling": 1,
+      "minecraft:stick": 2,
+      "minecraft:wooden_pickaxe": 1,
+      "vastcompressed:cobblestone_1": 1
+    },
+    "fresh": {
+      "chunks": 117,
+      "frames": 4611,
+      "late_leave_notice": false
+    },
+    "unpacked": {
+      "minecraft:cobblestone": 9,
+      "minecraft:leaf_litter": 3,
+      "minecraft:oak_planks": 3,
+      "minecraft:oak_sapling": 1,
+      "minecraft:stick": 2,
+      "minecraft:wooden_pickaxe": 1
+    },
+    "reopen": {
+      "chunks": 117,
+      "frames": 832,
+      "late_leave_notice": true
+    },
+    "checks": {
+      "server_packages": 36,
+      "separate_reinstall_unchanged_save_files": 23,
+      "helper_selected_on_first_and_second_run": true,
+      "skipped_mineshaft_start_pools": 10
+    }
+  },
+  "standalone": {
+    "method": "One clean launcher home per package, no prepared engine. Latest official registry versions checked individually on 0.2.147. Each rejected archive still imports removed clipboard calls. This checks installation only.",
+    "packages": {
+      "appleskin_plus": {
+        "version": "2.0.3",
+        "installed": true,
+        "matched": true
+      },
+      "betterpingdisplay": {
+        "version": "1.0.4",
+        "installed": true,
+        "matched": true
+      },
+      "boatiview": {
+        "version": "1.0.5",
+        "installed": true,
+        "matched": true
+      },
+      "ench_desc": {
+        "version": "1.0.7",
+        "installed": true,
+        "matched": true
+      },
+      "shulkerboxtooltip_hzn": {
+        "version": "1.0.5",
+        "installed": true,
+        "matched": true
+      },
+      "snaplook": {
+        "version": "0.1.2",
+        "installed": true,
+        "matched": true
+      },
+      "totemcounter": {
+        "version": "1.2.0",
+        "installed": true,
+        "matched": true
+      },
+      "clickthrough": {
+        "version": "0.3.1",
+        "installed": false,
+        "matched": false
+      },
+      "clumps": {
+        "version": "26.3.2",
+        "installed": false,
+        "matched": false
+      },
+      "item_scroller": {
+        "version": "0.5.1",
+        "installed": false,
+        "matched": false
+      },
+      "nismos_better_double_doors": {
+        "version": "1.0.1",
+        "installed": false,
+        "matched": false
+      },
+      "right_click_crops": {
+        "version": "2.0.1",
+        "installed": false,
+        "matched": false
+      }
+    }
   }
 }

@@ -2,6 +2,7 @@
 
 ## Outlands registry RC4 · 28 December 2026
 
+- RC4 is live in Horizon’s catalog. The [Windows shortcut](registry/README.md#windows-shortcut) installs or checks it and selects the verified instance for Play. The verifier now names missing, extra, disabled and changed packages together.
 - Fixed installation in an empty Horizon Launcher 0.2.146 profile. Five packages imported removed clipboard functions. The new archive keeps 49 packages, including 36 for servers, and all six display settings.
 - [Find the installed instance and upgrade from RC2](registry/README.md#install-with-horizon-launcher). The optional verifier can now select an installed, verified profile for Play.
 - Tested clean installation, reinstall, RC2 upgrade, save preservation and Survival crafting. Full Outlands and Workshop remain on RC3.

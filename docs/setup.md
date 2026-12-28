@@ -2,7 +2,7 @@
 
 ## Install on Windows
 
-For the 54-mod edition, follow the [Outlands RC2 registry instructions](https://github.com/allenplay7/horizon-infinity/tree/main/registry#install-rc2-on-windows). [Host an RC2 server](https://github.com/allenplay7/horizon-infinity/tree/main/registry#host-an-rc2-server) with the same versions. The steps below install the larger editions.
+For the 49-mod edition, use [Horizon Launcher’s Modpacks tab](https://github.com/allenplay7/horizon-infinity/tree/main/registry#install-with-horizon-launcher) or the [Windows shortcut](https://github.com/allenplay7/horizon-infinity/tree/main/registry#windows-shortcut). [Host an RC4 server](https://github.com/allenplay7/horizon-infinity/tree/main/registry#host-an-rc4-server) with the same versions. The steps below install the larger editions.
 
 1. Prepare Horizon Nightly **2026-12-25 `0342a42`** for Minecraft **26.4.1** using your own Minecraft installation and sign in to the launcher.
 2. Download and extract the [RC3 installer ZIP](https://github.com/allenplay7/horizon-infinity/releases/download/v0.1.0-rc.3/Horizon-Infinity-0.1.0-rc.3.zip). Open PowerShell in the extracted project folder with Python 3.11 or later and curl on your PATH.

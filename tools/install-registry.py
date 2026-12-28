@@ -77,15 +77,23 @@ def verify(profile, pack, data, *, fresh=False):
         raise ValueError("The installed pack archive differs from the verified release")
     mods = home / "horizon-mods"
     expected = {m["id"] + ".hmod": m["sha256"] for m in pack["mods"]}
-    if {f.name for f in mods.glob("*.hmod")} != set(expected):
-        raise ValueError("Unexpected or missing .hmod files")
+    present = {f.name for f in mods.glob("*.hmod")}
+    issues = []
+    for label, files in (("Missing", expected.keys() - present), ("Extra", present - expected.keys())):
+        if files:
+            issues.append(label + ": " + ", ".join(sorted(files)))
     flags = (home / "horizon-mods.txt").read_text("utf-8-sig").splitlines()
     for name, digest in expected.items():
+        if name not in present:
+            continue
         if sha256((mods / name).read_bytes()).hexdigest() != digest:
-            raise ValueError("Archive differs from release pin: " + name)
+            issues.append("Archive differs from release pin: " + name)
         flag = "mod." + name[:-5] + ":"
         if [s for s in flags if s.startswith(flag)] != [flag + "true"]:
-            raise ValueError("Mod is disabled or has conflicting settings: " + name)
+            issues.append("Mod is disabled or has conflicting settings: " + name)
+    if issues:
+        raise ValueError("Check this instance in Horizon's mod manager. Files left untouched.\n" +
+                         "\n".join(issues))
     if fresh:
         with ZipFile(BytesIO(data)) as archive:
             for key in archive.namelist():
@@ -145,10 +153,27 @@ def select_instance(launcher, pack, profile):
     print(f"Selected {pack['name']} for Play. Reopen the launcher if Home still shows another instance.")
 
 
+def ensure(launcher, root, pack, data):
+    """Reuse a verified profile offline, or install if no registered copy exists."""
+    profile = root / "horizon-packs" / pack["id"]
+    if os.path.lexists(profile):
+        if not (profile / "pack.json").is_file():
+            raise ValueError(f"Incomplete installation at {profile}. Back it up before retrying.")
+        verify(profile, pack, data)
+        return
+    rows = json.loads(subprocess.check_output([str(launcher), "instance", "list", "--json"]))
+    if any(row["id"] == "pack:" + pack["id"] for row in rows):
+        raise ValueError("Outlands already exists in another folder. Use Play on its row in Modpacks.")
+    install(launcher, root, pack, data)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--launcher", type=Path, help="Path to horizon-launcher.exe")
-    parser.add_argument("--check", action="store_true", help="Check installed files offline. Keep personal settings.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--ensure", action="store_true",
+                      help="Install if absent or check an existing copy without replacing it.")
+    mode.add_argument("--check", action="store_true", help="Check installed files offline. Keep personal settings.")
     parser.add_argument("--select", action="store_true",
                         help="Select this verified instance for Play in Horizon Launcher.")
     args = parser.parse_args()
@@ -163,10 +188,16 @@ def main():
         else:
             if not launcher.is_file():
                 raise ValueError("Cannot find Horizon Launcher. Supply --launcher PATH.")
-            install(launcher, root, pack, data)
+            if args.ensure:
+                ensure(launcher, root, pack, data)
+            else:
+                install(launcher, root, pack, data)
         print(f"Verified {pack['name']} {pack['version']} with {len(pack['mods'])} mod packages.")
         if args.select:
             select_instance(launcher, pack, root / "horizon-packs" / pack["id"])
+        if args.ensure and args.select:
+            print("Open Horizon Launcher. Check Outlands on Home and use Play with nightly 0342a42.")
+            return
         print(f'& "{launcher}" modpack play {pack["id"]} --version nightly-2026-12-25-0342a42')
     except (ValueError, KeyError, OSError, subprocess.CalledProcessError, StopIteration) as error:
         parser.exit(1, f"{error}\n")

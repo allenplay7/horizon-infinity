@@ -6,7 +6,7 @@
 
 | Profile | Client archives | Server archives | Setup | Test record |
 | --- | --- | --- | --- | --- |
-| [Outlands RC4](<../../registry/README.md#install-with-horizon-launcher>) | 49 | 36 | Launcher candidate, check the version in Modpacks | [Recorded checks](<../../tests/registry-rc4.json>) |
+| [Outlands RC4](<../../registry/README.md#install-with-horizon-launcher>) | 49 | 36 | Horizon Launcher → Modpacks → Import as an instance | [Recorded checks](<../../tests/registry-rc4.json>) |
 | [Outlands RC2](<../../registry/README.md#install-rc2-on-windows>) | 54 | 40 | Earlier registry release, prepare the engine first | [Recorded checks](<../../tests/registry-listed.json>) |
 | [Full Outlands](<../../docs/setup.md#install-on-windows>) | 70 | 55 | 10 world ZIPs | [Recorded checks](<../../tests/outlands-core.json>) |
 | [Workshop with Outlands](<../../docs/workshop-full.md>) | 119 | 104 | 13 world ZIPs, trusted native build | [Recorded checks](<../../tests/workshop-full.json>) |

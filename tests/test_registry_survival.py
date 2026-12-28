@@ -5,7 +5,7 @@ from pathlib import Path
 import runpy
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SMOKE = runpy.run_path(str(ROOT / "tools/smoke-registry.py"))
@@ -25,6 +25,21 @@ class RegistrySurvivalTests(unittest.TestCase):
         self.assertEqual(solo["unpacked"][SMOKE["COBBLE"]], 9)
         for step in ("resume", "reopen"):
             self.assertGreater(solo[step]["frames"], 0)
+
+    def test_public_catalog_installed_the_tested_release_and_kept_the_inventory(self):
+        current = json.loads((ROOT / "tests/registry-rc4.json").read_bytes())
+        run = current["listed"]
+        self.assertEqual(run["instance"]["id"], "pack:" + current["id"])
+        self.assertEqual(run["sha256"], current["sha256"])
+        self.assertEqual(run["version"], current["version"])
+        self.assertEqual(run["checks"]["server_packages"], current["server_packages"])
+        for step in ("fresh", "reopen"):
+            self.assertGreater(run[step]["chunks"], 0)
+            self.assertGreater(run[step]["frames"], 0)
+        inventory = run["saved"].copy()
+        self.assertEqual(inventory.pop(SMOKE["COMPRESSED"]), 1)
+        self.assertNotIn(SMOKE["COBBLE"], inventory)
+        self.assertEqual(run["unpacked"], inventory | {SMOKE["COBBLE"]: 9})
 
     def test_rc2_post_publication_inventory(self):
         solo = RECORD["solo"]
@@ -56,17 +71,20 @@ class RegistrySurvivalTests(unittest.TestCase):
             pack = {"id": "horizon_infinity"}
             profile = root / "horizon-packs" / pack["id"] / "home"
             seen = {}
+            verify = Mock()
 
-            def install(launcher, game, manifest, data, *, launcher_env):
-                self.assertEqual(game, root)
-                self.assertNotIn("HORIZON_MOD_INDEX", launcher_env)
-                self.assertEqual(Path(launcher_env["HORIZON_HOME"]), root)
-                engine = Path(launcher_env["HORIZON_LAUNCHER_HOME"])
+            def install(command, *, env, stdout, check):
+                self.assertEqual(command, ["launcher", "mods", "install", pack["id"],
+                                           "--source", "horizon", "--json"])
+                self.assertTrue(check)
+                self.assertNotIn("HORIZON_MOD_INDEX", env)
+                self.assertEqual(Path(env["HORIZON_HOME"]), root)
+                engine = Path(env["HORIZON_LAUNCHER_HOME"])
                 self.assertTrue(engine.is_relative_to(root))
                 self.assertFalse(engine.exists())
-                self.assertTrue(Path(launcher_env["HORIZON_LAUNCHER_LOCATION_FILE"]).is_relative_to(root))
+                self.assertTrue(Path(env["HORIZON_LAUNCHER_LOCATION_FILE"]).is_relative_to(root))
                 profile.mkdir(parents=True)
-                seen.update(launcher_env)
+                seen.update(env)
 
             def listing(command, *, env):
                 self.assertEqual(env, seen)
@@ -74,9 +92,11 @@ class RegistrySurvivalTests(unittest.TestCase):
                                     "home": str(profile), "selected": True}])
 
             with patch.dict(os.environ, HORIZON_MOD_INDEX="parent", HORIZON_HOME="player"), \
-                    patch.dict(SMOKE["INSTALL"], install=install), \
+                    patch("subprocess.run", side_effect=install), \
+                    patch.dict(SMOKE["INSTALL"], verify=verify), \
                     patch("subprocess.check_output", side_effect=listing):
                 info = SMOKE["clean_install"]("launcher", root, pack, b"")
+                verify.assert_called_once_with(profile.parent, pack, b"", fresh=True)
                 self.assertTrue(info["selected_after_install"])
                 self.assertEqual(os.environ["HORIZON_HOME"], "player")
                 self.assertEqual(os.environ["HORIZON_MOD_INDEX"], "parent")
@@ -99,13 +119,15 @@ class RegistrySurvivalTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "fresh.log"
             report = path.with_suffix(".json")
-            report.write_bytes(b'{"chunks":117,"frames":1600,"error":null}')
+            report.write_bytes(b'{"chunks":0,"frames":1600,"error":null}')
             header = "Horizon Nightly 2026-12-25 · 0342a42\nHorizon: wasm mods loaded (18)\n"
             path.write_text(header, encoding="utf8")
-            self.assertEqual(SMOKE["inspect_run"](path, report)["chunks"], 117)
+            self.assertEqual(SMOKE["inspect_run"](path, report, 117)["chunks"], 117)
+            with self.assertRaises(ValueError):
+                SMOKE["inspect_run"](path, report, 0)
             for text in (header.replace("(18)", "(17)"), header + "Horizon: wasm trap: failure\n",
                          header + "    payload example:foo failed: epoch exceeded\n",
                          header + "Horizon: wasm mod libexample.so stopped its group: timeout\n"):
                 path.write_text(text, encoding="utf8")
                 with self.assertRaises(ValueError):
-                    SMOKE["inspect_run"](path, report)
+                    SMOKE["inspect_run"](path, report, 117)

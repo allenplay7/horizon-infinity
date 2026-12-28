@@ -6,7 +6,8 @@ from pathlib import Path
 import runpy
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from zipfile import ZipFile
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = runpy.run_path(str(ROOT / "tools/install-registry.py"))
@@ -105,6 +106,43 @@ class RegistryInstallerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "folder"):
                 TOOL["select_instance"]("launcher", self.pack, self.profile)
 
+    def test_downloadable_helper_matches_source_and_runs_outside_checkout(self):
+        builder = runpy.run_path(str(ROOT / "tools/build-registry-helper.py"))
+        path = builder["OUTPUT"]
+        self.assertEqual(path.read_bytes(), builder["build"]())
+        with ZipFile(path) as archive:
+            archive.extractall(self.root)
+        base = self.root / "Horizon Infinity RC4"
+        self.assertIn(b"--ensure --select", (base / builder["BUTTON"]).read_bytes())
+        helper = runpy.run_path(str(base / "tools/install-registry.py"))
+        self.assertEqual(helper["release"](), (self.pack, self.data))
+
+    def test_ensure_installs_once_and_reuses_only_a_verified_copy(self):
+        actions = TOOL["ensure"].__globals__
+        args = ("launcher", self.root, self.pack, self.data)
+        with patch.dict(actions, install=Mock(), verify=Mock()), \
+                patch("subprocess.check_output", return_value=b"[]") as listing:
+            TOOL["ensure"](*args)
+            actions["install"].assert_called_once_with(*args)
+            self.profile.mkdir(parents=True)
+            with self.assertRaisesRegex(ValueError, "Incomplete"):
+                TOOL["ensure"](*args)
+            (self.profile / "pack.json").write_bytes(b"{}")
+            TOOL["ensure"](*args)
+            actions["verify"].assert_called_once_with(self.profile, self.pack, self.data)
+            actions["verify"].side_effect = ValueError("different release")
+            with self.assertRaisesRegex(ValueError, "different release"):
+                TOOL["ensure"](*args)
+            listing.assert_called_once()
+            actions["install"].assert_called_once()
+
+    def test_ensure_refuses_a_registered_copy_elsewhere(self):
+        rows = json.dumps([{"id": "pack:" + self.name}])
+        with patch("subprocess.check_output", return_value=rows), \
+                patch.dict(TOOL["ensure"].__globals__, install=lambda *a: self.fail("install")):
+            with self.assertRaisesRegex(ValueError, "another folder"):
+                TOOL["ensure"]("launcher", self.root, self.pack, self.data)
+
     def test_existing_profile_refused_before_network_or_launcher(self):
         self.profile.mkdir(parents=True)
         save = self.profile / "world.dat"
@@ -166,5 +204,11 @@ class RegistryInstallerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "disabled"):
             TOOL["verify"](self.profile, pack, self.data)
         file.write_bytes(b"altered")
-        with self.assertRaisesRegex(ValueError, "pin"):
+        with self.assertRaisesRegex(ValueError, "pin") as raised:
             TOOL["verify"](self.profile, pack, self.data)
+        self.assertIn("disabled", str(raised.exception))
+        file.rename(mods / "other.hmod")
+        with self.assertRaises(ValueError) as raised:
+            TOOL["verify"](self.profile, pack, self.data)
+        self.assertIn("Missing: example.hmod", str(raised.exception))
+        self.assertIn("Extra: other.hmod", str(raised.exception))

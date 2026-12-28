@@ -33,7 +33,7 @@ def wait_for(test, seconds, message):
     raise TimeoutError(message)
 
 
-def inspect_run(log, report):
+def inspect_run(log, report, live_chunks):
     text = log.read_text(encoding="utf8", errors="replace")
     require("Horizon Nightly 2026-12-25 · 0342a42" in text, "Unexpected Horizon build")
     require(text.count("wasm mods loaded (") == 1 and "wasm mods loaded (18)" in text, "Expected 18 WASM modules")
@@ -43,9 +43,9 @@ def inspect_run(log, report):
     for (_, name, _), (line, _, _) in SCAN(log, None, None).items():
         require(name in known, f"Check {log.name} at line {line}")
     metrics = json.loads(report.read_bytes())
-    require(metrics["error"] is None and metrics["chunks"] > 0 and metrics["frames"] > 0,
+    require(metrics["error"] is None and live_chunks > 0 and metrics["frames"] > 0,
             "Game reported an error or no rendered world")
-    return {"chunks": metrics["chunks"], "frames": metrics["frames"],
+    return {"chunks": live_chunks, "frames": metrics["frames"],
             "late_leave_notice": "leave was dropped" in text}
 
 
@@ -55,7 +55,7 @@ def client(game, home, stage, result):
     report = stage + ".json"
     log = home / (stage + ".log")
     command = [game / "horizon-client.exe", "--resources", game / ".local/horizon-client/26.4.1",
-               "--game-dir", ".", "--home", ".", "--control", "--control-socket", socket,
+               "--game-dir", ".", "--home", ".", "--offscreen", "--control", "--control-socket", socket,
                "--world", WORLD, "--seed", "1", "--width", "900", "--height", "540",
                "--render-distance", "4", "--no-experimental-warning", "--smoke-report", report]
     with log.open("xb") as stream:
@@ -83,6 +83,10 @@ def client(game, home, stage, result):
             ctl("wait-ready", 15)
             require(ctl("state")["gamemode"] == "survival", "Expected Survival")
             yield ctl
+            # Offscreen shutdown can unload the world before writing the report.
+            chunks = ctl("status")["chunks"]
+            state = ctl("state")
+            require(state["world"] == WORLD and state["screen"] == "playing", "Lost the test world")
             ctl("quit")
             require(proc.wait(timeout=90) == 0, "Client did not exit cleanly")
         finally:
@@ -94,7 +98,7 @@ def client(game, home, stage, result):
                     if proc.poll() is None:
                         proc.kill()
                         proc.wait()
-    result[stage] = inspect_run(log, home / report)
+    result[stage] = inspect_run(log, home / report, chunks)
 
 
 def craft(ctl, items, output, quantity):
@@ -195,9 +199,16 @@ def clean_install(launcher, root, pack, data):
                 "XDG_CONFIG_HOME", "XDG_DATA_HOME"):
         env[key] = str(scratch / key)
     env.pop("HORIZON_MOD_INDEX", None)
-    INSTALL["install"](launcher, root, pack, data, launcher_env=env)
+    # Use the launcher's own catalog and version selection, just like the Modpacks
+    # page. Only start the client after the selected release and all pins match.
+    profile = root / "horizon-packs" / pack["id"]
+    if os.path.lexists(profile):
+        raise ValueError("Refusing an existing pack instance")
+    subprocess.run([str(launcher), "mods", "install", pack["id"], "--source", "horizon", "--json"],
+                   env=env, stdout=subprocess.DEVNULL, check=True)
+    INSTALL["verify"](profile, pack, data, fresh=True)
     rows = json.loads(subprocess.check_output([str(launcher), "instance", "list", "--json"], env=env))
-    return require_instance(rows, pack, root / "horizon-packs" / pack["id"])
+    return require_instance(rows, pack, profile)
 
 
 def main():

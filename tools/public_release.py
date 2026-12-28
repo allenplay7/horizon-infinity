@@ -96,7 +96,7 @@ def tested_profiles():
     outlands = load("tests/outlands-core.json")["archives"]
     return (
         ("Outlands RC4", candidate["packages"], candidate["server_packages"],
-         "Launcher candidate, check the version in Modpacks", "registry/README.md#install-with-horizon-launcher",
+         "Horizon Launcher → Modpacks → Import as an instance", "registry/README.md#install-with-horizon-launcher",
          "tests/registry-rc4.json"),
         ("Outlands RC2", registry["client_packages"], registry["server_packages"],
          "Earlier registry release, prepare the engine first", "registry/README.md#install-rc2-on-windows",
