@@ -174,13 +174,23 @@ def diagnostics(log):
                 excluded_commands=sorted(set(re.findall(r"a client command was left out: `([^`]+)`", log))))
 
 
-def audit(home, log, *, world="InfinityHarvest", legacy=False):
+def audit(home, log, *, world="InfinityHarvest", legacy=False, tab_build=None, cold=False):
     if not world or Path(world).name != world or world == "..":
         raise ValueError("Expected the saved world name")
     home = home.resolve(strict=True)
     cache, packed = cache_for(home, log)
     saved = home / "saves" / world
-    files = checked_files(home, saved, cache, legacy)
+    if tab_build is None:
+        if cold:
+            raise ValueError("A cold-install trial needs its native receipt")
+        files = checked_files(home, saved, cache, legacy)
+    else:
+        if legacy:
+            raise ValueError("The Modpacks trial requires all 14 world packs")
+        tab = runpy.run_path(str(TOOLS / "max_tab.py"))
+        FUNGUS["verify_world"](saved, FUNGUS["world_pins"]() | {FUNGUS["NAME"]: FUNGUS["SHA256"]})
+        files = tab["runtime_files"](home, cache, read(tab_build), "cold" if cold else "full")
+        runpy.run_path(str(TOOLS / "max_jade.py"))["session"](home, log)
     docs = world_documents(saved)
     items = read(cache / "items.json")
     gen = cache / "worldgen"
@@ -201,9 +211,12 @@ if __name__ == "__main__":
     parser.add_argument("log", type=Path, help="Captured client console output for one session")
     parser.add_argument("--world", default="InfinityHarvest")
     parser.add_argument("--legacy", action="store_true", help="Inspect the older 13-ZIP world without fungus fixes")
+    parser.add_argument("--tab-build", type=Path, help="Check Max with Jade against a native-mods.json build receipt")
+    parser.add_argument("--cold", action="store_true", help="Expect five mods rebuilt for fresh launcher profiles")
     args = parser.parse_args()
     try:
-        result = audit(args.home, args.log.read_text(encoding="utf-8-sig"), world=args.world, legacy=args.legacy)
+        result = audit(args.home, args.log.read_text(encoding="utf-8-sig"), world=args.world,
+                       legacy=args.legacy, tab_build=args.tab_build, cold=args.cold)
         print(json.dumps(result, indent=2, sort_keys=True))
     except (OSError, ValueError, KeyError, TypeError, BadZipFile) as exc:
         parser.error(str(exc))

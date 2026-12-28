@@ -1,0 +1,330 @@
+{
+  "launcher": "0.2.147",
+  "game": "26.4.1",
+  "catalog_utc": "2026-12-28T12:17:07Z",
+  "public_max": "0.1.0-rc.1",
+  "import_method": "Horizon mods install via a private preview index, graphical privacy screen left for player",
+  "installs": {
+    "full": {
+      "version": "0.1.0-rc.119",
+      "sha256": "42eaf9165f023d1148b9b6d60bf32f7baa8e3de7be671a6cf930fff5d8411ae4",
+      "matched_public": 88,
+      "missing": {
+        "ae2_horizon": "version",
+        "chunkmap": "version",
+        "dimstorage": "sha256",
+        "durabilityviewer": "version",
+        "expandeddelight": "sha256",
+        "farmersdelight": "sha256",
+        "infinity_core": "unlisted",
+        "infinity_expedition": "unlisted",
+        "infinity_expedition_core": "unlisted",
+        "infinity_expedition_frontier": "unlisted",
+        "infinity_expedition_harvest": "unlisted",
+        "infinity_expedition_mechanical": "unlisted",
+        "infinity_local_world_registrations": "unlisted",
+        "infinity_materials": "unlisted",
+        "infinity_nexus_core": "version",
+        "infinity_nexus_miner": "version",
+        "infinity_occultism_dusts": "unlisted",
+        "infinity_power": "unlisted",
+        "infinity_workshop": "unlisted",
+        "infinity_workshop_capstone": "unlisted",
+        "ironfurnaces_foundry": "version",
+        "jei_hzn": "version",
+        "lootr": "version",
+        "mekanism": "version",
+        "mysticalagriculture": "sha256",
+        "occultism_horizon": "version",
+        "refined_storage_horizon": "version",
+        "rftoolsbuilder": "sha256",
+        "things": "sha256",
+        "toms_storage": "sha256",
+        "vaststar": "sha256"
+      },
+      "verified": 119,
+      "enabled": 94,
+      "held_native": [
+        "bigreactors",
+        "carryon",
+        "computercraft",
+        "craftingpad",
+        "dimstorage",
+        "elevatorid",
+        "enderstorage",
+        "expandeddelight",
+        "farmersdelight",
+        "functionalstorage",
+        "gateways",
+        "integrateddynamics",
+        "jei_hzn",
+        "lootr",
+        "mekanismtools",
+        "mininggadgets",
+        "mysticalagriculture",
+        "powah",
+        "radiantgear",
+        "rftoolsbase",
+        "rftoolsbuilder",
+        "storagedelight",
+        "things",
+        "toms_storage",
+        "xnet"
+      ]
+    },
+    "cold": {
+      "version": "0.1.0-rc.119.1",
+      "sha256": "caf08af2790eb35f2f7b0e763afb56b6d960b2a1843f6c2536fda7d57c5b52bb",
+      "matched_public": 83,
+      "missing": {
+        "ae2_horizon": "version",
+        "chunkmap": "version",
+        "clickthrough": "version",
+        "clumps": "version",
+        "dimstorage": "sha256",
+        "durabilityviewer": "version",
+        "expandeddelight": "sha256",
+        "farmersdelight": "sha256",
+        "infinity_core": "unlisted",
+        "infinity_expedition": "unlisted",
+        "infinity_expedition_core": "unlisted",
+        "infinity_expedition_frontier": "unlisted",
+        "infinity_expedition_harvest": "unlisted",
+        "infinity_expedition_mechanical": "unlisted",
+        "infinity_local_world_registrations": "unlisted",
+        "infinity_materials": "unlisted",
+        "infinity_nexus_core": "version",
+        "infinity_nexus_miner": "version",
+        "infinity_occultism_dusts": "unlisted",
+        "infinity_power": "unlisted",
+        "infinity_workshop": "unlisted",
+        "infinity_workshop_capstone": "unlisted",
+        "ironfurnaces_foundry": "version",
+        "item_scroller": "version",
+        "jei_hzn": "version",
+        "lootr": "version",
+        "mekanism": "version",
+        "mysticalagriculture": "sha256",
+        "nismos_better_double_doors": "version",
+        "occultism_horizon": "version",
+        "refined_storage_horizon": "version",
+        "rftoolsbuilder": "sha256",
+        "right_click_crops": "version",
+        "things": "sha256",
+        "toms_storage": "sha256",
+        "vaststar": "sha256"
+      },
+      "verified": 119,
+      "enabled": 86,
+      "held_native": [
+        "bigreactors",
+        "carryon",
+        "computercraft",
+        "craftingpad",
+        "dimstorage",
+        "easymagic",
+        "elevatorid",
+        "enderstorage",
+        "expandeddelight",
+        "farmersdelight",
+        "functionalstorage",
+        "gateways",
+        "grindenchantments",
+        "integrateddynamics",
+        "ironfurnaces_foundry",
+        "jei_hzn",
+        "lootr",
+        "mekanism",
+        "mekanismtools",
+        "mininggadgets",
+        "mysticalagriculture",
+        "occultism_horizon",
+        "powah",
+        "radiantgear",
+        "rftoolsbase",
+        "rftoolsbuilder",
+        "storagedelight",
+        "things",
+        "toms_storage",
+        "trinkets",
+        "universalbonemeal",
+        "xnet",
+        "yungsbridges"
+      ]
+    },
+    "viewers": {
+      "version": "0.1.0-rc.3",
+      "sha256": "17e084f693a09a5f68f42291c4666dd0799ddcd3ba4cd0e03400bfea7e3e44c1",
+      "matched_public": 58,
+      "missing": {},
+      "verified": 58,
+      "enabled": 58,
+      "held_native": []
+    }
+  },
+  "sessions": {
+    "InfinityGuide119": {
+      "launch": "trusted-test-client",
+      "saved_player": [
+        160,
+        78,
+        160
+      ],
+      "table": [
+        162,
+        79,
+        160
+      ],
+      "world": "InfinityGuide119",
+      "assisted_inventory": {
+        "cratedelight:apple_crate": 1,
+        "minecraft:apple": 9
+      },
+      "jei_transfer_slots": 9,
+      "saved_and_reopened_inventory": {
+        "cratedelight:apple_crate": 2
+      },
+      "verified": {
+        "enabled_mods": 119,
+        "tooltip": "jade_horizon",
+        "toggle": "key.keyboard.keypad.0",
+        "recipe_viewer": "jei_hzn",
+        "verified_wasm_archives": {
+          "jade_horizon": "0.1.4"
+        }
+      },
+      "native_build": "native-0342a42-816c695b163a",
+      "jade_toggle": {
+        "size": [
+          1920,
+          1080
+        ],
+        "title_pixels": 2470,
+        "mod_name_pixels": 1664,
+        "panel_pixels": 34798
+      },
+      "overlay_check": {
+        "enabled_mods": 119,
+        "server_mods": 104,
+        "world_packs": 14,
+        "cached_items": 8164,
+        "recipe_pass_files": 17872,
+        "checked_recipes": 122,
+        "ore_features": 28,
+        "noises": 2,
+        "oversized_pools_fixed": 62,
+        "block_loot_tables": 508,
+        "fungus_placements_fixed": 2,
+        "ignored_worldgen_files": {
+          "nullscape.zip": 4,
+          "structory-towers.zip": 2,
+          "towns-and-towers.zip": 4,
+          "structory.zip": 3
+        },
+        "excluded_commands": [
+          "storagedelight client"
+        ]
+      },
+      "world_pack_delivery": "Separate game trial, new-world-datapacks present in profile before first launch"
+    },
+    "InfinityGuideCold": {
+      "launch": "trusted-test-client",
+      "saved_player": [
+        160,
+        78,
+        160
+      ],
+      "table": [
+        162,
+        79,
+        160
+      ],
+      "world": "InfinityGuideCold",
+      "assisted_inventory": {
+        "cratedelight:apple_crate": 1,
+        "minecraft:apple": 9
+      },
+      "jei_transfer_slots": 9,
+      "saved_and_reopened_inventory": {
+        "cratedelight:apple_crate": 2
+      },
+      "verified": {
+        "enabled_mods": 119,
+        "tooltip": "jade_horizon",
+        "toggle": "key.keyboard.keypad.0",
+        "recipe_viewer": "jei_hzn",
+        "verified_wasm_archives": {
+          "jade_horizon": "0.1.4"
+        }
+      },
+      "native_build": "native-0342a42-816c695b163a",
+      "jade_toggle": {
+        "size": [
+          1920,
+          1080
+        ],
+        "title_pixels": 2464,
+        "mod_name_pixels": 1664,
+        "panel_pixels": 35468
+      },
+      "overlay_check": {
+        "enabled_mods": 119,
+        "server_mods": 104,
+        "world_packs": 14,
+        "cached_items": 8164,
+        "recipe_pass_files": 17872,
+        "checked_recipes": 122,
+        "ore_features": 28,
+        "noises": 2,
+        "oversized_pools_fixed": 62,
+        "block_loot_tables": 508,
+        "fungus_placements_fixed": 2,
+        "ignored_worldgen_files": {
+          "nullscape.zip": 4,
+          "structory-towers.zip": 2,
+          "towns-and-towers.zip": 4,
+          "structory.zip": 3
+        },
+        "excluded_commands": [
+          "storagedelight client"
+        ]
+      },
+      "world_pack_delivery": "Separate game trial, new-world-datapacks present in profile before first launch"
+    },
+    "InfinityGuide": {
+      "launch": "registered",
+      "saved_player": [
+        160,
+        78,
+        160
+      ],
+      "table": [
+        162,
+        79,
+        160
+      ],
+      "world": "InfinityGuide",
+      "assisted_inventory": {
+        "cratedelight:apple_crate": 1,
+        "minecraft:apple": 9
+      },
+      "jei_transfer_slots": 9,
+      "saved_and_reopened_inventory": {
+        "cratedelight:apple_crate": 2
+      },
+      "verified": {
+        "enabled_mods": 58,
+        "tooltip": "jade_horizon",
+        "toggle": "key.keyboard.keypad.0",
+        "recipe_viewer": "jei_horizon",
+        "verified_wasm_archives": {
+          "jade_horizon": "0.1.4",
+          "jei_horizon": "0.5.0+infinity.5"
+        }
+      },
+      "nightly": "0ee5716"
+    }
+  },
+  "held_viewers_candidate": "jei_horizon 0.5.0 stopped its group on the third launch at the 100 ms limit, fixed trial uses 0.5.0+infinity.5",
+  "stock_world_overrides": "rejected"
+}

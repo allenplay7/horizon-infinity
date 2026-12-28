@@ -2,7 +2,7 @@
 
 **Horizon Infinity Max 119** puts [all 119 Workshop and Outlands packages](workshop-coverage.md) in one Windows launcher instance. It includes 86 client archives and 33 native projects. The matching local server has 104 packages and stays stopped until you start it. The installer enables [the quarry fix](workshop-full.md#prevent-duplicate-quarry-drops) and [ATM10 seed drops](workshop-field.md#match-atm10-seed-drops).
 
-**Looking for the Modpacks tab?** The [three catalog editions](../registry/README.md#launcher-editions) need no extra installer. The public Max entry has 56 mods. Its instance and saves stay separate. The catalog cannot yet resolve all the native projects against the same SDK. Only eight of the 33 projects in the December 28 index had a version matching this build’s SDK. Local fixes also change some source hashes.
+**Looking for the Modpacks tab?** The [three catalog editions](../registry/README.md#launcher-editions) need no extra installer. The public Max entry still has 56 mods. A [private 119-mod preview](../registry/max-tab.md) with Jade and native JEI now imports on a clean launcher. The 33 native packages passed SDK checks on published Nightly 0342a42. The public catalog still needs 36 exact builds for that preview, and the launcher needs support for the 14 new-world packs. Keep the two installs and their saves separate.
 
 ## Install on Windows
 

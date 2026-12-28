@@ -1,0 +1,586 @@
+{
+  "viewers": {
+    "version": "0.1.0-rc.3",
+    "description": "Max with Jade tooltips, JEI recipes, AE2 storage, Chunk Map, Infinity Nexus Core and Regions Unexplored. Use a fresh world.",
+    "sha256": "17e084f693a09a5f68f42291c4666dd0799ddcd3ba4cd0e03400bfea7e3e44c1",
+    "add": {
+      "jade_horizon": {
+        "version": "0.1.4",
+        "sha256": "d6b2738f4410564941aff263f8f552b2fa22805f3bb45051a0bb5a5da84520ad"
+      },
+      "jei_horizon": {
+        "version": "0.5.0",
+        "sha256": "588612bdddc31559874a7185d1e8307321382437adbe104dd18fa4c557dd306b"
+      }
+    }
+  },
+  "full": {
+    "version": "0.1.0-rc.119",
+    "description": "Private Max compatibility build with native JEI and Jade. Native mods require player approval. For new test instances only.",
+    "sha256": "42eaf9165f023d1148b9b6d60bf32f7baa8e3de7be671a6cf930fff5d8411ae4",
+    "world_sha256": "8b0c4816735298a089d58bbad92eba4b633e9efc0b78d0ffeda9fc76e80a6996",
+    "overrides": {
+      "overrides/new-world-datapacks/explorify.zip": "cb0843ae978063a7778fd4e1c2df34979e651c950ef81c1a239aa51f387c8bde",
+      "overrides/new-world-datapacks/illager-warship-local.zip": "5cfd31fb4bde3a93002b15b1c926c1ee5dfbbf3680da19bbfb985f2edf6deae2",
+      "overrides/new-world-datapacks/infinity_powah_loot-0.1.0.zip": "dec37605ec6eb8df6c626b7f7e48ccabbea8c20583f23ee2862e4cc985055084",
+      "overrides/new-world-datapacks/nether-trials-local.zip": "61a068171c01d4e89bf9217854fdc01105f1c82105ba2ed7ca6240bd17adbee4",
+      "overrides/new-world-datapacks/nullscape.zip": "2b47a5abc5d662ca18129ff257dc8f7fa9bbd765af825925064d304bda185b0f",
+      "overrides/new-world-datapacks/structory-towers.zip": "685e8a570b25ffefb57bb7a8878349a6651aa7dd8714d70054b045a671ddba93",
+      "overrides/new-world-datapacks/structory.zip": "7a1b135c9a35a64fd42f1669b260adc63dd45a2f1dc6fda5d05cd3dede1e36a8",
+      "overrides/new-world-datapacks/supplement-small-structures.zip": "2d25383c4e2007471a40658bae51053d3ca2841fbf21fb2a2cb06bbc3d31ce4f",
+      "overrides/new-world-datapacks/towns-and-towers.zip": "84d50197a60bd3c286eba7f15c753d85a3fea57794a4b7eb4005578092079088",
+      "overrides/new-world-datapacks/zz_infinity_deserts.zip": "ba48df6246254dc0f8398508da58ac9cbfec7cc9d876f2cfcd9d5651e7707bab",
+      "overrides/new-world-datapacks/zz_infinity_regions_recipes.zip": "2ebf88cb1b411f668476679d1633f18eb27cfb9b6a6879fb20ea74b12009c35d",
+      "overrides/new-world-datapacks/zzz_infinity_endgame.zip": "535392a7fa9a5a2bb31b653d1b2d358cbb174094bc7dabd5489f58e5e29a221e",
+      "overrides/new-world-datapacks/zzz_infinity_features.zip": "5e1d48feec269a66c35df3c5abe1a1835abc82d11bb4d5ed0bfedc4823b25f69",
+      "overrides/new-world-datapacks/zzzz_infinity_fungus.zip": "8807555414c2c82d83d9f41ba12d16d4ef1cbfd94c56e52615fad55ae798e836",
+      "overrides/options.txt": "a645c73b213257baed93a68f840bc89edf2c65e37b3b2c544b256868c5a2e721",
+      "overrides/resourcepacks/elevator-chunkmap.zip": "c322a4b93e731b1a421c58ee262caf66f50f0ab782e879012cec7b16a94b5469",
+      "overrides/resourcepacks/infinity-items-0.1.0-rc.3.zip": "d9b8a3cb5a4ff9fb51a841b5aa6e3297ce70122ee7dfdf5654209a2ea893323c",
+      "overrides/resourcepacks/infinity-layers.zip": "bcc3e531da2b18e6c0bd370d693db9b60733ef4eb1283cb2b4e1bc3cc6cb98dd",
+      "overrides/resourcepacks/infinity-xnet.zip": "ef175e31c34508bcf75b12d62b0e3e2081171560eb8b587a225b16b1f70d1bc2"
+    },
+    "options": "resourcePacks:[\"file/infinity-items-0.1.0-rc.3.zip\",\"file/elevator-chunkmap.zip\",\"file/infinity-xnet.zip\",\"file/infinity-layers.zip\"]",
+    "mod": {
+      "additional_lights": {
+        "version": "3.1.5",
+        "sha256": "8183fb780b7f2ce953fcdd653eb254e2410b35af2d04272441a0afd871f27df4"
+      },
+      "ae2_horizon": {
+        "version": "0.8.7-preview.12.1+infinity.4",
+        "sha256": "9caea204352f4ae17a6251004f6a2f7d7490dc198c4949b59f15564652ec64c4"
+      },
+      "appleskin_plus": {
+        "version": "2.0.1",
+        "sha256": "cd1d5bc41d320e9494b0274a0fdfdf5e24d76985eafa7d42527ebabc08d1ba67"
+      },
+      "autopickup": {
+        "version": "1.4.21",
+        "sha256": "05df5ef81c3aff19d1bd02b67e24c666417906d922cf041edd501c3be963f872"
+      },
+      "betterdeserttemples": {
+        "version": "0.2.4",
+        "sha256": "07e446f04d91c6ceb83a5cd55ad7f09995993587a9e8f52905aa10df64d60d48"
+      },
+      "betterendisland": {
+        "version": "0.2.2",
+        "sha256": "331373a2b0517c0b78c47f7cfe7cd5093f63db2c5ed1aa778428fe54ab38a054"
+      },
+      "betterfortresses": {
+        "version": "0.2.4",
+        "sha256": "3c10a6d2063f91ef210902e86ea910d27a8fb5780d707044dfb2e16f41c1daee"
+      },
+      "betterjungletemples": {
+        "version": "0.2.0",
+        "sha256": "74394afa0ebd90f1b24d017ec427dfd744fc8c23da83b33ea3f5c283e9729615"
+      },
+      "betteroceanmonuments": {
+        "version": "0.2.2",
+        "sha256": "a7849af79156e592f9bdd76e3249e0f9863ec110fa86081cefe82852ed968940"
+      },
+      "betterpingdisplay": {
+        "version": "1.0.2",
+        "sha256": "b3a0ee52c8eb5c8139517462a60416716757aedd0b7215fb7664dac7ff179d00"
+      },
+      "betterstrongholds": {
+        "version": "0.2.6",
+        "sha256": "4de527d4dfa7a8f4adc6d5c6389b05c3825d3a25fc3af8ae2adc53e7a4880ffb"
+      },
+      "betterwitchhuts": {
+        "version": "0.2.0",
+        "sha256": "a3e8391ddc8ccc87a122256e0b10e86751e396dca8829783a16858bc9fda9a87"
+      },
+      "blockmeter": {
+        "version": "0.1.0",
+        "sha256": "336a7717c62462493da3954e5dcb99bbcf5ed972bb172cdd094d68c1414e9e7b"
+      },
+      "boatiview": {
+        "version": "1.0.3",
+        "sha256": "47c455d7c603f4fb7d2caede82e34dbe63ee2499f7f1eff52286cb41c0ecbb8b"
+      },
+      "chunkmap": {
+        "version": "0.3.0+infinity.1",
+        "sha256": "dfa30720d13057c91ac2e0b08a4e8af8094ae987107ec6995a5fc6e7c8837c68"
+      },
+      "clickthrough": {
+        "version": "0.3.1",
+        "sha256": "f5c54cd4aeb5e41de7812b78b045857d51ce4317c73e0818ac290ce9fdbb4173"
+      },
+      "clumps": {
+        "version": "26.3.2",
+        "sha256": "43af825f42673998c648483b5d8b74984f60c7f0b84f4df23b332aafe09f7929"
+      },
+      "compact_blocks": {
+        "version": "0.1.0",
+        "sha256": "5e0920e6858c772d0102a39fb7cb4ea011051966dc16d524eb686b66b08e0531"
+      },
+      "cratedelight": {
+        "version": "26.7.1-horizon.3",
+        "sha256": "1c4089becedfde7fc6bd3123c1f00deef25c622f87c3ce5e90c5638c502f9160"
+      },
+      "crystalix": {
+        "version": "0.2.3",
+        "sha256": "eb3435a34db26bb7c9d11423c7c304df9194003379720abf639e708df939bdec"
+      },
+      "day_counter": {
+        "version": "1.0.0",
+        "sha256": "fd07ec5e5e316756e95600523f3ad5d664e5fabcf1c1b42c6fc3b3af3835f5f5"
+      },
+      "durabilityviewer": {
+        "version": "1.13.1+infinity.1",
+        "sha256": "efddb586b56877ac1bdf8d6aaf2ee0599878d492328c79bcf2e43ef11f5a9efb"
+      },
+      "ench_desc": {
+        "version": "1.0.5",
+        "sha256": "8d294d8e1c406b671f70a00ca69f44357fa4b93eb1a95180e3befc077f08dc05"
+      },
+      "ends_delight": {
+        "version": "2.5-horizon.5",
+        "sha256": "04cc4b6ef7b6a86da5508c9b80d0be0bec5e4ee4b7641ed4f801ef0d7e20daf8"
+      },
+      "factory_blocks": {
+        "version": "1.4.2",
+        "sha256": "520ad2ca64d2d4a0711a56f538074be64ab9a19337dae018bfee625e8672e43b"
+      },
+      "flesh_to_leather": {
+        "version": "1.0.0",
+        "sha256": "2caac39306a051b53ae489137fa2a3a204fc8f156860fcbc4568275392a7e5c6"
+      },
+      "fps_overlay": {
+        "version": "3.0.4",
+        "sha256": "bfce69c2df68d8db6f650169a9e3ccddd3750f53da4665be37ba7dc1461548da"
+      },
+      "gearbox_veinminer": {
+        "version": "0.1.3",
+        "sha256": "6619fa7613007da607122558f39213d3beafcf6e03a75167bbdbb5bba925c132"
+      },
+      "infinity_core": {
+        "version": "0.1.0+infinity.1",
+        "sha256": "474eedeae9fed0114cc3ec7bef07c603955d999df34df669848124f30cab405d"
+      },
+      "infinity_expedition": {
+        "version": "0.1.0",
+        "sha256": "00697f6bada3bd4e5893d43c210e5ccddb362a462fd69c1ff1b1ef6495fd9b8e"
+      },
+      "infinity_expedition_core": {
+        "version": "0.1.0",
+        "sha256": "19a15a6eca24a907a096ed1f019ffc6bc938bba08c2f22112874a9936f7e8482"
+      },
+      "infinity_expedition_frontier": {
+        "version": "0.1.1",
+        "sha256": "ac469bb35e73e6008514ad5a842d767e034e88e48561ed651378ba5da42508e8"
+      },
+      "infinity_expedition_harvest": {
+        "version": "0.1.0",
+        "sha256": "e717cd78c2a6f42e6930bf9f1f7b9a89bded2cc8ac14fc459ccaf4027ec2be1f"
+      },
+      "infinity_expedition_mechanical": {
+        "version": "0.1.0",
+        "sha256": "2733ca14c2c7ee0ee20cba43ea6dc5c0d13a8fec1fdb68919f7e929f49c33982"
+      },
+      "infinity_local_world_registrations": {
+        "version": "0.1.0",
+        "sha256": "01b69041de38eb2f3b61a6f68f9dfbcb5f6379aef4468425ba7a9a62d714c0aa"
+      },
+      "infinity_materials": {
+        "version": "0.1.1-atm8.8",
+        "sha256": "86395e56e55c9f9295daf2c1aff39af7723bb394333487bad6885e5671cef0bf"
+      },
+      "infinity_nexus_core": {
+        "version": "1.0.1+infinity.1",
+        "sha256": "5111a9829e34a5834c96c7cadea50d73cb892ecc5faea9297a7fcbdd048bab00"
+      },
+      "infinity_nexus_miner": {
+        "version": "1.0.2+infinity.1",
+        "sha256": "315f0d235f0117fff991ee4ea9578a79f551032a81c1f7288a8c109692d2d406"
+      },
+      "infinity_occultism_dusts": {
+        "version": "0.1.0",
+        "sha256": "ade583fd6d509b1a173fe8d36571e61e321dcd1879a0c6931fd805442f24500e"
+      },
+      "infinity_power": {
+        "version": "0.1.0",
+        "sha256": "75e94ae9d1f2f598750bbe988bca6b2d4a1bba996233f33ae158a6189769886f"
+      },
+      "infinity_workshop": {
+        "version": "0.1.0",
+        "sha256": "d1b0b1c72453eb474284368335dde572a45e4710097eab6abbf2b52c5e70e37e"
+      },
+      "infinity_workshop_capstone": {
+        "version": "0.1.0",
+        "sha256": "8b077c5d6e2c7246feebbf6ac1750d096963795fd93233894578d6f49e176be9"
+      },
+      "inventory_hud_next": {
+        "version": "1.0.0",
+        "sha256": "95298252aa63fb76dbae4b7b31e692d2bb1533125756651eaab399468d5a52a2"
+      },
+      "item_scroller": {
+        "version": "0.5.1",
+        "sha256": "997fbf4f3165ff218d791ff7f6fa9821e51d7aa98e668c2e54b28cb89908facb"
+      },
+      "jade_horizon": {
+        "version": "0.1.4",
+        "sha256": "d6b2738f4410564941aff263f8f552b2fa22805f3bb45051a0bb5a5da84520ad"
+      },
+      "karak_house": {
+        "version": "0.2.0",
+        "sha256": "ea0db324ecfab441994811829cd3cd544b522576438a2f597a9f956b71f57b64"
+      },
+      "kotost_gems": {
+        "version": "0.2.0",
+        "sha256": "e3aad2eebf6d82ffdd367e28db1f76f56d3c5339bf019175a12893d1fd11412c"
+      },
+      "kotost_mage_items": {
+        "version": "0.6.2",
+        "sha256": "30ac207a97283ec84af6cc49dc4e5494c183aad2e568e1568560a535e8f121ce"
+      },
+      "librarian_filter": {
+        "version": "0.1.0",
+        "sha256": "cd7d765f4ce39daa3e3c9b6896c84f9e7b4b93171a153dc0ff4c44004b7822dc"
+      },
+      "mcwdoors": {
+        "version": "0.1.0",
+        "sha256": "c700189996a89e80e350c0c143fa808e8b63fc6f4fa6da5828c7e493e3222142"
+      },
+      "mcwfences": {
+        "version": "1.0.1",
+        "sha256": "2613024a492f3a566eedd94c5218876271ded4506871e97a5f4474cf7932ee4b"
+      },
+      "mcwpaths": {
+        "version": "0.1.0",
+        "sha256": "9f4800ee7ed2be45446afc477fcb83b6d8f250b991897d502314e1ed465eefa0"
+      },
+      "mcwtrpdoors": {
+        "version": "1.1.5",
+        "sha256": "c75926e47c2649be36cc86880ac3e09a40035b5134ae96dfb4403be3c2d95905"
+      },
+      "mostructures": {
+        "version": "0.1.1",
+        "sha256": "dfb5e10ae2d7e54a149e733f2c285b5514d0a2689f5e9a31679f032971a12e1a"
+      },
+      "mvs": {
+        "version": "0.1.0",
+        "sha256": "19b54b1fecade3ff2894eb598d63629fb6f9aaaad8422eeaee8dd95401592ac2"
+      },
+      "nethersdelight": {
+        "version": "4.1.1-horizon.5",
+        "sha256": "48c5e628046e2e7cd805c4697bd581e42f1b440a4dd32211dbd950e6143491cc"
+      },
+      "netherstarrecipe": {
+        "version": "1.0.0",
+        "sha256": "8ce5770dc39156b64f872938e810e6cc037b8d711a82374eaf4e228adda9b266"
+      },
+      "nismos_better_double_doors": {
+        "version": "1.0.1",
+        "sha256": "309b65e6f4e4734cf7c135b9577d5a4d7a786db5e4b11c10f1473516bbc64be0"
+      },
+      "oceansdelight": {
+        "version": "1.0.2-horizon.4",
+        "sha256": "e4f612894742bb3a501400360d0575b32dd3419d3fe0129b169cfb372f48f4e7"
+      },
+      "papillon_combat": {
+        "version": "1.0.0",
+        "sha256": "582fdfe4b73ea61a50c2bedcecfc2af96b0ae8e81d9fa9e8790d043f69d96f69"
+      },
+      "papillon_compass": {
+        "version": "1.0.0",
+        "sha256": "3ee53bcd73ee318f55e8d0db6fc9a1a3143923752db096d4252442d04bf59530"
+      },
+      "particlerain": {
+        "version": "0.1.0",
+        "sha256": "0945b7fe2052524356a34a4599bdbaa696d0958c9c241802a6d1398678708a9c"
+      },
+      "refined_storage_horizon": {
+        "version": "2.1.9+infinity.3",
+        "sha256": "a336dd1c996234edd637e44138e43c1bbebcaaa4e91256a90061203b2c9e1f77"
+      },
+      "regions_unexplored": {
+        "version": "0.5.12",
+        "sha256": "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e"
+      },
+      "repurposed_structures": {
+        "version": "0.1.11",
+        "sha256": "3b3819935dbcc8e66c290b725deda7b0db0ff48d633905b6c79a8d80739c9a1b"
+      },
+      "right_click_crops": {
+        "version": "2.0.1",
+        "sha256": "e6b741f6d45f0d498eaf8fddbef5a517955befbedacca0093a4a5b3e64d8b1a1"
+      },
+      "salvage": {
+        "version": "1.2.0",
+        "sha256": "6aa95ed89c3e23f20c47a87543eafa123b96bc3e1c3f231e6fc72359c26726f6"
+      },
+      "shulkerboxtooltip_hzn": {
+        "version": "1.0.3",
+        "sha256": "380bf7ebcfbc21f890716529484c20a47a0717d640927d888dfe8a592a04a9dc"
+      },
+      "silentgems": {
+        "version": "5.2.0",
+        "sha256": "cd47ec932c984e81ce5b9450a65eeec8ac3b3c48206cc468a63d9979eee0343b"
+      },
+      "silk_spawners": {
+        "version": "1.3.0",
+        "sha256": "8e5299ed7459298290303d44cb5f45407f21c0e7fd995a8980457468c55b6f82"
+      },
+      "simplylight": {
+        "version": "0.2.3",
+        "sha256": "c86a2de6af650d1a1cabf17ace2e27bc697247938717561067b8e1bef4de43a2"
+      },
+      "smooth_swapping": {
+        "version": "1.0.0",
+        "sha256": "d8ca245a9d4eacd41bd8fd8a359dcd6c4304e33ac94ca7fb8c0e4fd8563cc503"
+      },
+      "snaplook": {
+        "version": "0.1.1",
+        "sha256": "5b73a2f92247fb190b7df1894bf4a80b732a032c3ee0409fa80ffbc511cab387"
+      },
+      "totemcounter": {
+        "version": "1.1.8",
+        "sha256": "81740634ec66e5a4973ada307d573ad3bd4abd22e2cc20841b93451a5f3258a2"
+      },
+      "trinketlantern": {
+        "version": "1.0.1-horizon.3",
+        "sha256": "70300534395e401c231135e5cb52defed042ae619cb7cf3586d5b257b4528390"
+      },
+      "underground_villages": {
+        "version": "0.1.2",
+        "sha256": "08bbde0c234fb0ef84ba192cb82b56823fedceac7dedb704747e725e57a323ec"
+      },
+      "useful_armory": {
+        "version": "0.1.6",
+        "sha256": "5013bd4fd853d30506a39686c51d163f32e047eca375079e177ac2a988b50218"
+      },
+      "vastcompressed": {
+        "version": "0.1.1",
+        "sha256": "827bacfddf297e32480eb5fce18904dc1724b4470debf5f667f0b6ad67c15cdf"
+      },
+      "vastdepths": {
+        "version": "0.4.2",
+        "sha256": "295bdcfe744f61acbabcdae483f4faa9dab7115b3f8f19f04bba00f740ce0d02"
+      },
+      "vastores": {
+        "version": "0.4.1",
+        "sha256": "d50a6839ce8f52d0961ba5887431e194a6f7e9756c7958562e2e6d615af36af4"
+      },
+      "vaststar": {
+        "version": "0.1.1",
+        "sha256": "92ff0a911696ec57fb987fbda48d44d06e5453024ca7aa516446873d25b4130f"
+      },
+      "vastunify": {
+        "version": "0.1.0",
+        "sha256": "ddd150ec10aacc2b07fc2230056f187999cccf30dcdd746accaf018afce6c411"
+      },
+      "villages": {
+        "version": "1.0.0",
+        "sha256": "d433de8fbaf3d197788efef2f893dc4401215ba2b199c021b368a7b7a26e548c"
+      },
+      "wildruins": {
+        "version": "1.0.0",
+        "sha256": "e74940b104599fba2ed0d97df365fb372dcfbd19b987c19b051e51620b8435ae"
+      },
+      "xtonesreworked": {
+        "version": "1.1.1-1.21.1",
+        "sha256": "5952a00793cfc9b1eb999569a3e69be7a5a1cd4e1fb6e4453e3c06ed1198ea00"
+      },
+      "zoom": {
+        "version": "3.0.5",
+        "sha256": "f56b90e6af96e0b79fda53ffe61d7b3da4b2ff702120abd45162c70184eb452e"
+      }
+    },
+    "native-mod": {
+      "bigreactors": {
+        "version": "0.2.38",
+        "sha256": "30fd9d67669f82834bde84677ad8b91c501cd971665b92aa1dc49ad02af125e5"
+      },
+      "carryon": {
+        "version": "0.3.2",
+        "sha256": "96738a7d9b99ff9daa27c0078b782d1c9b2cbaec291d5ba6621dbfea0cb44b47"
+      },
+      "computercraft": {
+        "version": "0.2.88",
+        "sha256": "71124d48afc2f5f7b247ac9549f33f2ba4efe487d7451957113b0460f345bbd2"
+      },
+      "craftingpad": {
+        "version": "0.4.1",
+        "sha256": "17e058690546514d8ce2e8ed504f9d67caf436391b7150ccc0f218e690ce3fd5"
+      },
+      "dimstorage": {
+        "version": "0.2.37",
+        "sha256": "a71372539a5b4f7dd42f085bd610fa5ccbf694ce60ff06eefefdb185581a2d2c"
+      },
+      "easymagic": {
+        "version": "0.4.3",
+        "sha256": "34c164fde6abfc593ea03f97cf4ee340e80473c3b17ac83459e140298402be28"
+      },
+      "elevatorid": {
+        "version": "0.2.19",
+        "sha256": "4552fded6713172ee2a2843b2298dec0b10039be7659f5c9534a54ab5c9f0435"
+      },
+      "enderstorage": {
+        "version": "0.2.26",
+        "sha256": "e49b36ca5728fd5da047ef7747ec97c12d76d0c86f6382c1d6b6c4f4aedfa193"
+      },
+      "expandeddelight": {
+        "version": "0.6.2",
+        "sha256": "31ef765662da5dbe239f1a63dce40ab9b0c6805474f648afdc7cf31115b46fc1"
+      },
+      "farmersdelight": {
+        "version": "0.5.6",
+        "sha256": "70d30f238bc1a968b38362a283cd4212074d4c722daee57dac33e50602c4b672"
+      },
+      "functionalstorage": {
+        "version": "0.2.31",
+        "sha256": "31fe92912c099771f7d90d2b30aabef728a89edacfb0a690b715e3493c91c7db"
+      },
+      "gateways": {
+        "version": "0.2.37",
+        "sha256": "81a54fb47aaf050547cdfb37675e485146da72aff84e787f0b05ecca57b9f1aa"
+      },
+      "grindenchantments": {
+        "version": "0.4.2",
+        "sha256": "19f0c069883c8aa5c5f1c063e99a8d80f0d47e571fc095f3f3733f3cc3119fd5"
+      },
+      "integrateddynamics": {
+        "version": "0.2.49",
+        "sha256": "864a92ffe91052560edfa88779febc0975861522f6067a3d1d259d9de8d3f956"
+      },
+      "ironfurnaces_foundry": {
+        "version": "0.3.5-dev.17",
+        "sha256": "a8d485fece603b6dd84ad7178635334fc93a521b1b4dd1b55ac002f2ff57ba62"
+      },
+      "jei_hzn": {
+        "version": "0.10.12+foundry.17.2",
+        "sha256": "69950e4735f7f67f8f21e481602904fd1de17c9005dedfe8c0c9bae46f0ad0be"
+      },
+      "lootr": {
+        "version": "0.4.7+hz.0342a42",
+        "sha256": "69baf46b63e42d23407e624a3b4ee276a46ced4c932aadee4fc314ba23cb52c0"
+      },
+      "mekanism": {
+        "version": "0.4.0+hz.0342a42",
+        "sha256": "61b14432d0fd1404c7e06e6d58e7b75afcac0605a7940b128a493bc596109385"
+      },
+      "mekanismtools": {
+        "version": "0.2.9",
+        "sha256": "12a80b8dc18d25d2009f5cee1a051fe274aa84ba085918d96ecb61c188cc8365"
+      },
+      "mininggadgets": {
+        "version": "0.2.25",
+        "sha256": "1c4fbc0ad8b5ba695be9ec7256ac2a2bb36e0504267955c16364c49659229efe"
+      },
+      "mysticalagriculture": {
+        "version": "0.2.46",
+        "sha256": "7eb68f19d18240eb83b7dcd948f7c7c198d5d62e43c4ff966dfe6a303fe1384e"
+      },
+      "occultism_horizon": {
+        "version": "0.14.0-alpha.1",
+        "sha256": "9580efd43fee20be96be400ad2077acc6c00819d6e43015bbcad0c57a0ff1029"
+      },
+      "powah": {
+        "version": "0.2.78",
+        "sha256": "9ef58f9f38b27c3cfcdd762659a700747e87c49cfbf19b5438a87726b69ab4a0"
+      },
+      "radiantgear": {
+        "version": "0.4.2",
+        "sha256": "4aa230f548d0db0acb09903096327fe5808f9582af0f346dc353c154ac44683a"
+      },
+      "rftoolsbase": {
+        "version": "0.2.34",
+        "sha256": "8ce24f2730137972ffc754b58fcf6530dec03da5f3acd201831b9021f13fe294"
+      },
+      "rftoolsbuilder": {
+        "version": "0.2.39",
+        "sha256": "7d3798b1ee0dc2e03ac91dee5d9f1024913f692f26cfc39e5c77d2d91004424f"
+      },
+      "storagedelight": {
+        "version": "0.2.7",
+        "sha256": "78d97eb4fc5cc91c9cad4d8a219481801d6f339e3ce526a61c29a743a662f5a8"
+      },
+      "things": {
+        "version": "0.4.3",
+        "sha256": "4841391eb901ba6ed525730905a77b6f229c45881dff376c60ecffc51b2e6641"
+      },
+      "toms_storage": {
+        "version": "0.4.1",
+        "sha256": "6a3f10603db733bdfc95aa6a03a7eef35a0cb28bb3367b51c702adb6f87acdaf"
+      },
+      "trinkets": {
+        "version": "0.4.4",
+        "sha256": "4370de9b00d277011568a7e4fc1a28fee40a286a83655f2af0bc0dd4c9fcc0b2"
+      },
+      "universalbonemeal": {
+        "version": "0.4.2",
+        "sha256": "8c7ec23745e56fad4256ed57ac641da12c4038a02da02e37ba334d86003dd41b"
+      },
+      "xnet": {
+        "version": "0.2.51",
+        "sha256": "76fb62c73d3dbf469097fe50e8fc0f3eb3e4f59b9fd240f95456523143de93ee"
+      },
+      "yungsbridges": {
+        "version": "0.4.2",
+        "sha256": "afd0948c51c5afeda7c4cfb061a1fa912df5b9e2fdd72c96fc8661ca3e1ae4f2"
+      }
+    }
+  },
+  "cold": {
+    "version": "0.1.0-rc.119.1",
+    "sha256": "caf08af2790eb35f2f7b0e763afb56b6d960b2a1843f6c2536fda7d57c5b52bb",
+    "replace": {
+      "clickthrough": {
+        "version": "0.3.1+infinity.1",
+        "sha256": "cfe64900c31268ddb4cb623ba2738251583f309671fbbaf9faaba8097850bfeb"
+      },
+      "clumps": {
+        "version": "26.3.2+infinity.1",
+        "sha256": "f5d0dd4116070f737bfe683e778c82ab09d2a3f7d3a5b5ceb26e46cf9eb58c82"
+      },
+      "item_scroller": {
+        "version": "0.5.1+infinity.1",
+        "sha256": "262564e4c3ac519fb456e076ea85eda460c21d92772822c7eefbb43a9c7406a0"
+      },
+      "nismos_better_double_doors": {
+        "version": "1.0.1+infinity.1",
+        "sha256": "f738d63c3c47dc736efe702d72d1656bc3ca3fed3faa518213eb70b684fcbb4b"
+      },
+      "right_click_crops": {
+        "version": "2.0.1+infinity.1",
+        "sha256": "fd9430fede5d333f1d0b4e565b2749c72104cec15cf001e2658c72a398388b94"
+      }
+    }
+  },
+  "native_sources": {
+    "bigreactors": "5160269d98bd4f1f7ba63ad8aaeb0ffe8dcf1f6cc88d28860f459363e61732bf",
+    "carryon": "134b75be97744794ca11001eac685b349f8b2b88c112fb4ecaacb9c5e6c03c9a",
+    "computercraft": "b6dd795feb63dbc6865bff9a79076de09d87bb5a671ffbfb087519b3ae603c4e",
+    "craftingpad": "12fbdbe280ba3f11ce5c3e848ed7662f5984ea05b7a1619381bb843af3da2fc5",
+    "dimstorage": "f4c7ef93b5111ba9cb0f882d8863ca3f4bdc8920d6087378f8828ebfe11e54cf",
+    "easymagic": "8c084eac7950f9c0b5425f90aac4d879cf022d936c039eb2bc2e9fd84b865384",
+    "elevatorid": "40ec30233aeb168c89fd3992421af1f591ca2e3de07ee21aee29514efee99ec4",
+    "enderstorage": "8827fb8240055f292e007b01e01712840b6fcfbd591f76071d95ac9d2723e43b",
+    "expandeddelight": "63b7599905497f76097ceba104baab23445a8c7516309d956ea1c0aa9da24a6b",
+    "farmersdelight": "a76f70f31f9e58b75899e978bbbed13bc997fe249a86336755cbb2a156039704",
+    "functionalstorage": "9237ca51eed8a4ebf9e845021ae04bf9cebd68a1cf2a3e64511a29e358e2f4b5",
+    "gateways": "bc889647e180c767b9abea0006651c8c8dfa784f47f977339f9bb258193a3fb9",
+    "grindenchantments": "c59330d7b8d8db1812b2fdadf6e5e2d41063d269626be613121e3f7d9103230b",
+    "integrateddynamics": "ff2ebe6c7df8498797c1e4fdd5a9a6d16bbeaead6ba004189b0db79a7a3beb94",
+    "ironfurnaces_foundry": "0ed2d92bb040613f0f44fed2f0034003313f4adaf0bb87e29f4e39f9a8370779",
+    "jei_hzn": "873a1505789c463d83b7fcc3918a6a30066dab63debbc8cf18eaab89b2419f85",
+    "lootr": "ad3911037e08ef26125e53f55f799d70ea36a72514328da6db370ff0870a25c9",
+    "mekanism": "144752ff30927278067a8a568f687ff81acd017d5a54156a7c91456e5355ed9a",
+    "mekanismtools": "25072bce001022c53bf3edde8205ce7b00694b6bb57b6d3f81c69eac159d3107",
+    "mininggadgets": "49c09ca612ac161cbf8e359b198819750bc0b8bef6f1ab628400c29bcead8d21",
+    "mysticalagriculture": "4b446869e5fe4ad6c637ff16ff7bc98040766584a7196d439129fe4f7d24038d",
+    "occultism_horizon": "41387ff99c75cf46f34df30c0c3bf3a84443a3ed6e6c14c4c24226acca01e790",
+    "powah": "329b16d2e44e7da1f3afce941cecd6abda091d9b3320fcf7e5eb02843f2b781a",
+    "radiantgear": "d6707f727033287a2b0c4638435807b997655791e1c4b6d822c9494182d62081",
+    "rftoolsbase": "479b6d11c645c7228f646cccd146457ba95778746b381dcca1127e93a6cd2689",
+    "rftoolsbuilder": "1c2b9e0a332770d8814b756097863ddf87ddf3920ffaf14a396fab01dd24e916",
+    "storagedelight": "6829847e111312ac63988a1b8acfd5f38d18158b9dc5c9a2dab84fe79ce7a7f4",
+    "things": "0512103844c50fc308d65aa976672e135d9b1f5b01f30812730bcb57c7d8580f",
+    "toms_storage": "997306394d3f170b2bde4fc3890d8d44367907a89647a24727707d7e0f4be5d1",
+    "trinkets": "6e9998d34a13344222525f216ef8d4d6c8b638432423793cf705cdf72cbc1c3f",
+    "universalbonemeal": "ade0adbeb211c5ff9d808a4a8041f2487f8abb0d8bba4a82d2d71c47f3a9b0d4",
+    "xnet": "a0e536f6ac32164275f08f029b8cbdf1dd477088b41d1e7e3c2dace9a41e268e",
+    "yungsbridges": "109350747d150c79ab3eeba3e9dd8eb3f889dcd9b8c45243b5f7e27cdea1803c"
+  }
+}

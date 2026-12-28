@@ -2,6 +2,8 @@
 
 [How to install](README.md#install-with-horizon-launcher) · [Pin changes](editions.json) · [Launcher test record](../tests/launcher-editions.json)
 
+See the [Max 119 Modpacks trial](max-tab.md) for the private catalog, native approval and JEI and Jade checks.
+
 ## Three permanent instance IDs
 
 | Edition | Launcher ID | Packages | Additions |
