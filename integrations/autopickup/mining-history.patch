@@ -1,0 +1,281 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 94f0b9e..4fa3a1c 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -167,7 +167,7 @@ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+ 
+ [[package]]
+ name = "mod-autopickup"
+-version = "1.4.21+infinity.2"
++version = "1.4.21+infinity.3"
+ dependencies = [
+  "horizon-mod-api",
+  "log",
+diff --git a/Cargo.toml b/Cargo.toml
+index 2ef851d..76bc97f 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "mod-autopickup"
+-version = "1.4.21+infinity.2"
++version = "1.4.21+infinity.3"
+ edition = "2024"
+ license = "AGPL-3.0-only"
+ publish = false
+diff --git a/horizon-mod.toml b/horizon-mod.toml
+index 08f2e3b..edf987d 100644
+--- a/horizon-mod.toml
++++ b/horizon-mod.toml
+@@ -1,6 +1,6 @@
+ id = "autopickup"
+ name = "AutoPickup"
+-version = "1.4.21+infinity.2"
++version = "1.4.21+infinity.3"
+ description = "What you break, kill or harvest goes straight into your inventory, and only yours."
+ authors = ["Lukarbonite"]
+ license = "AGPL-3.0"
+@@ -11,5 +11,5 @@ side = "server"
+ capabilities = ["registries"]
+ 
+ [wasm]
+-sha512 = "3dab2698a9bc974a65204a69a394bcdfa86c0ff6b0c29ee7a3cb56a3be48c60698fa8bba0cdfe7382239784962f9dfbed555d6a58c4e4e59c032c2e2f42475cb"
++sha512 = "9fa93082eddf0a52627dc27d1014e7ea4f6c50d1fcfde5d5875d14356c166c13f48a52542c754d56a437a62ab0ef04aa6165567cb0477aa5a194e335276ba987"
+ toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
+diff --git a/src/owners.rs b/src/owners.rs
+index 221519b..06ca3fc 100644
+--- a/src/owners.rs
++++ b/src/owners.rs
+@@ -10,6 +10,8 @@ const COLUMN_MAX: usize = 256;
+ const CHAIN_PAUSE: u64 = 2;
+ /// How many blocks of one chain are remembered.
+ const CHAIN_MAX: usize = 4096;
++/// Distinct positions across all dimensions in the current tick.
++const TICK_MAX: usize = 4096;
+ /// How far outside a broken block its contents can appear.
+ const BREAK_MARGIN: f64 = 0.3;
+ /// How far outside a used block (a jukebox, a composter) its item can appear.
+@@ -69,6 +71,9 @@ pub struct Owners<B> {
+     /// Where the game is about to spawn block drops, and whose they are, if anyone's.
+     announced: HashMap<String, HashMap<Spot, Option<u128>>>,
+     broken: Vec<Broken<B>>,
++    mined: HashMap<String, HashMap<[i32; 3], u128>>,
++    mined_count: usize,
++    overflow: bool,
+     chains: Vec<Chain>,
+     /// The blocks clicked this tick. Harvest mods can drop a crop after other players have acted.
+     clicked: Vec<(u128, String, [i32; 3])>,
+@@ -76,7 +81,8 @@ pub struct Owners<B> {
+ 
+ impl<B> Default for Owners<B> {
+     fn default() -> Self {
+-        Self { tick: 0, action: None, attack: None, announced: HashMap::new(), broken: Vec::new(), chains: Vec::new(), clicked: Vec::new() }
++        Self { tick: 0, action: None, attack: None, announced: HashMap::new(), broken: Vec::new(),
++            mined: HashMap::new(), mined_count: 0, overflow: false, chains: Vec::new(), clicked: Vec::new() }
+     }
+ }
+ 
+@@ -155,6 +161,18 @@ impl<B: PartialEq> Owners<B> {
+     }
+ 
+     pub fn remember_broken(&mut self, player: u128, dimension: &str, pos: [i32; 3], block: B) {
++        // A completed break supersedes earlier use of this cell. A later
++        // harvest can still claim its items without taking the mining XP.
++        self.clicked.retain(|(_, d, p)| d != dimension || *p != pos);
++        if let Some(owner) = self.mined.get_mut(dimension).and_then(|cells| cells.get_mut(&pos)) {
++            *owner = player;
++        } else if self.mined_count < TICK_MAX {
++            self.mined.entry(dimension.to_owned()).or_default().insert(pos, player);
++            self.mined_count += 1;
++        } else {
++            // Don't guess by proximity once an exact record could be missing.
++            self.overflow = true;
++        }
+         if self.broken.len() >= COLUMN_MAX {
+             self.broken.remove(0);
+         }
+@@ -171,34 +189,40 @@ impl<B: PartialEq> Owners<B> {
+         if let Some(owner) = self.announced_at(dimension, at) {
+             return owner;
+         }
+-        self.clicked_at(dimension, at)
+-            .or_else(|| self.exact_break(dimension, at))
+-            .or_else(|| self.acting_at(dimension, at).map(|a| a.player))
++        if let Some(owner) = self.clicked_at(dimension, at).or_else(|| self.exact_break(dimension, at)) {
++            return Some(owner);
++        }
++        if self.overflow { return None; }
++        self.acting_at(dimension, at).map(|a| a.player)
+             .or_else(|| self.chain_at(dimension, at))
+     }
+ 
+-    // Vein Miner re-emits loot inside its origin block. Near an edge,
+-    // another miner's padded action or chain can also cover the drop.
+-    // Use the most recent actual break in this cell before guessing by margin.
++    // Vein Miner re-emits its merged loot and XP at the origin after all
++    // secondary breaks. Keep this tick's exact positions independent of
++    // the much shorter column history, including across end_actions.
+     fn exact_break(&self, dimension: &str, at: [f64; 3]) -> Option<u128> {
+-        let pos = at.map(|v| v.floor() as i32);
+-        self.broken.iter().rev().take_while(|b| b.tick == self.tick)
+-            .find(|b| b.dimension == dimension && b.pos == pos)
+-            .map(|b| b.player)
++        self.mined.get(dimension)?.get(&at.map(|v| v.floor() as i32)).copied()
+     }
+ 
+-    // Incoming XP does not have an entity yet. Its merge box extends
+-    // half a block from the award centre. The resident orb's bounds
+-    // extend 0.25 horizontally and 0.5 upwards from its position.
+-    pub fn overlaps_award(&self, dimension: &str, at: [f64; 3], enabled: impl Fn(u128) -> bool) -> bool {
+-        self.broken.iter().rev().take_while(|b| b.tick == self.tick).any(|b| {
+-            let [x, y, z] = b.pos.map(f64::from);
+-            b.dimension == dimension
+-                && (at[0] - x - 0.5).abs() < 0.75
+-                && (at[2] - z - 0.5).abs() < 0.75
+-                && at[1] > y - 0.5 && at[1] < y + 1.0
+-                && enabled(b.player)
+-        })
++    // For an award at block centre, only the cells touching this orb's
++    // horizontal radius (0.25) and height (0.5) can overlap the merge box.
++    // Exclude face-only contact. At most eight lookups, even for large veins.
++    pub fn overlaps_award(&self, dimension: &str, [x, y, z]: [f64; 3], enabled: impl Fn(u128) -> bool) -> bool {
++        let Some(mined) = self.mined.get(dimension) else { return false };
++        for bx in (x - 0.25).floor() as i32..=(x + 0.25).floor() as i32 {
++            if (x - f64::from(bx) - 0.5).abs() >= 0.75 { continue; }
++            for by in y.floor() as i32..=(y + 0.5).floor() as i32 {
++                if y <= f64::from(by) - 0.5 || y >= f64::from(by) + 1.0 { continue; }
++                for bz in (z - 0.25).floor() as i32..=(z + 0.25).floor() as i32 {
++                    if (z - f64::from(bz) - 0.5).abs() < 0.75
++                        && mined.get(&[bx, by, bz]).is_some_and(|&owner| enabled(owner))
++                    {
++                        return true;
++                    }
++                }
++            }
++        }
++        false
+     }
+ 
+     /// The player who clicked the very block `at` is in.
+@@ -236,6 +260,7 @@ impl<B: PartialEq> Owners<B> {
+         if let Some(owner) = self.exact_break(dimension, at) {
+             return Some(owner);
+         }
++        if self.overflow { return None; }
+         self.acting_at(dimension, at)
+             .filter(|a| a.kind == ActionKind::Break)
+             .map(|a| a.player)
+@@ -258,6 +283,9 @@ impl<B: PartialEq> Owners<B> {
+ 
+     pub fn end_tick(&mut self) {
+         self.end_actions();
++        self.mined.clear();
++        self.mined_count = 0;
++        self.overflow = false;
+         self.tick += 1;
+         let oldest = self.tick.saturating_sub(COLUMN_TICKS);
+         self.broken.retain(|b| b.tick >= oldest);
+@@ -437,6 +465,103 @@ mod tests {
+         assert_eq!(o.column_owner(WORLD, [0, 80, 0], &"bamboo"), None);
+     }
+ 
++    #[test]
++    fn delayed_origin_survives_column_eviction_and_a_neighboring_break() {
++        for n in [64, 128, 255, 256, 257, 258, 1024] {
++            let mut o = owners();
++            for i in 0..n {
++                let (miner, pos) = if i == n - 1 { (B, [0, 64, 0]) } else { (A, [i, 64, -1]) };
++                o.begin_block(miner, WORLD, pos, ActionKind::Break);
++                o.block_removed(miner, WORLD, pos);
++                o.remember_broken(miner, WORLD, pos, "ore");
++            }
++            let origin = [0.5, 64.5, -0.26];
++            for _ in 0..2 {
++                assert_eq!(o.owner_of_item(WORLD, origin), Some(A), "item at {n}");
++                assert_eq!(o.owner_of_orb(WORLD, origin), Some(A), "xp at {n}");
++                assert!(o.overlaps_award(WORLD, [0.5, 64.5, -0.5], |p| p == A), "merge at {n}");
++                o.end_actions();
++            }
++            o.end_tick();
++            assert_eq!(o.owner_of_item(WORLD, origin), None);
++            assert_eq!(o.owner_of_orb(WORLD, origin), None);
++            assert!(!o.overlaps_award(WORLD, origin, |_| true));
++        }
++    }
++
++    #[test]
++    fn same_cell_use_and_break_follow_the_latest_event_but_announcements_win() {
++        let mut o = owners();
++        let pos = [0, 64, -1];
++        let at = [0.5, 64.5, -0.26];
++        let nether = "minecraft:the_nether";
++        for dim in [WORLD, nether] {
++            o.begin_block(B, dim, pos, ActionKind::Use);
++        }
++        o.begin_block(A, WORLD, pos, ActionKind::Break);
++        o.block_removed(A, WORLD, pos);
++        o.remember_broken(A, WORLD, pos, "ore");
++        assert_eq!(o.owner_of_item(WORLD, at), Some(A));
++        assert_eq!(o.owner_of_item(nether, at), Some(B));
++        o.begin_block(B, WORLD, pos, ActionKind::Use);
++        assert_eq!(o.owner_of_item(WORLD, at), Some(B));
++        assert_eq!(o.owner_of_orb(WORLD, at), Some(A));
++        o.announce(Some(A), WORLD, at);
++        assert_eq!(o.owner_of_item(WORLD, at), Some(A));
++        o.announce(None, WORLD, at);
++        assert_eq!(o.owner_of_item(WORLD, at), None);
++        assert_eq!(o.owner_of_orb(WORLD, at), None);
++    }
++
++    #[test]
++    fn tick_limit_preserves_known_owners_and_skips_ambiguous_fallbacks() {
++        let mut o = owners();
++        for x in 0..TICK_MAX as i32 {
++            o.remember_broken(A, WORLD, [x, 64, 0], "stone");
++        }
++        let extra = [-1, 64, 0];
++        let at = [-0.26, 64.5, 0.5];
++        o.begin_block(A, WORLD, [0, 64, 0], ActionKind::Break);
++        o.remember_broken(B, WORLD, extra, "stone");
++        assert_eq!(o.mined_count, TICK_MAX);
++        assert_eq!(o.owner_of_item(WORLD, at), None);
++        assert_eq!(o.owner_of_orb(WORLD, at), None);
++        o.announce(Some(B), WORLD, at);
++        assert_eq!(o.owner_of_item(WORLD, at), Some(B));
++        o.remember_broken(B, WORLD, [0, 64, 0], "stone");
++        assert_eq!(o.owner_of_orb(WORLD, [0.5, 64.5, 0.5]), Some(B));
++        assert!(!o.overlaps_award(WORLD, [0.5, 64.5, 0.5], |p| p == A));
++        o.end_tick();
++        assert!(o.mined.is_empty() && !o.overflow && o.mined_count == 0);
++        o.begin_block(A, WORLD, [0, 64, 0], ActionKind::Break);
++        assert_eq!(o.owner_of_item(WORLD, at), Some(A));
++    }
++
++    #[test]
++    fn indexed_merge_matches_strict_box_overlap_on_both_sides_of_zero() {
++        let mut o = owners();
++        let cells = [([-3, -1, 0], A), ([0, 0, -2], A), ([0, 0, -1], B), ([1, 0, -1], A)];
++        for (pos, player) in cells {
++            o.remember_broken(player, WORLD, pos, "ore");
++        }
++        for x in -14..=10 {
++            for y in -8..=5 {
++                for z in -10..=6 {
++                    let at = [x, y, z].map(|q| f64::from(q) / 4.0);
++                    for miner in [A, B] {
++                        let expected = cells.iter().any(|(pos, player)| {
++                            let [x, y, z] = pos.map(f64::from);
++                            miner == *player && (at[0] - x - 0.5).abs() < 0.75
++                                && at[1] > y - 0.5 && at[1] < y + 1.0
++                                && (at[2] - z - 0.5).abs() < 0.75
++                        });
++                        assert_eq!(o.overlaps_award(WORLD, at, |p| p == miner), expected, "{at:?}");
++                    }
++                }
++            }
++        }
++    }
++
+     #[test]
+     fn remembered_blocks_stay_bounded() {
+         let mut o = owners();

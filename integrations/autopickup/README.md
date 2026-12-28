@@ -40,6 +40,34 @@ With one free inventory slot and automatic pickup enabled, one unit broke and th
 
 [Five mining trials](../../tests/workshop-mining-jobs.json) · [Job and inventory checks](../../tests/test_workshop_mining_jobs.py)
 
+## Long veins and crop harvesting
+
+The [third patch](mining-history.patch) is a source-only experiment. The [Workshop mining switch](../../docs/workshop-mining.md) still checks for `1.4.21+infinity.2`.
+
+A Rust test recorded a miner's first break, more breaks in the same tick and finally another miner's break beside the first. It then asked who owned an unannounced item and XP inside the first block. At 256 records the second build answered correctly. At 257, 258 and 1,024 it chose the neighbor and lost the protection against merging XP with a nearby orb. In a separate test, an earlier click on the same block took priority over its later break for items.
+
+The third build remembers up to 4,096 distinct broken positions per tick across dimensions. It still keeps 256 recent records for falling columns. A break clears older clicks at that position. A subsequent harvest can claim items while the XP stays with the miner. Explicit drop announcements still take precedence, including drops with no owner. When the limit is exceeded, AutoPickup stops guessing by proximity for unrecorded positions until the next tick.
+
+All seven simulated sizes from 64 through 1,024 retained the first miner and merge protection. The server's normal vein limit is 64 blocks. These simulations exercise event ordering and record counts. Server load remains untested at this scale. Horizon still omits the incoming XP source during an orb merge. Furnace or bottle XP close to a fresh break needs separate testing.
+
+### Two guests sharing one wheat plant
+
+The host supplied mature wheat on farmland. Both Survival players used empty hands with Right-Click Crops 2.0.1 and automatic pickup enabled. Each test started with a fresh plant. A right-click harvested and replanted it. A targeted break removed it.
+
+| Input | West received | East received | Crop left |
+| --- | --- | --- | --- |
+| West harvested, then East broke | 1 wheat, 2 seeds | 1 seed | None |
+| East broke, then West clicked | Nothing | 1 wheat, 1 seed | None |
+| Both harvested together | 1 wheat, 2 seeds | Nothing | Age 0 |
+| West harvested while East broke | 1 wheat, 2 seeds | 1 seed | None |
+| East harvested while West broke | 1 seed | 1 wheat, 3 seeds | None |
+
+The three paired requests overlapped by 12–33 ms on the control machine. Their exact order within server ticks is unknown. Both guests saw the same final crop state. No loose items remained. A preliminary untargeted swing missed the smaller replanted crop. For the five measured tests the guests stood at right angles and aimed breaks at the crop coordinates.
+
+The same players then mined adjacent six-block veins with supplied Silk Touch picks. West received all six diamond ores and East all six emerald ores, three of each in deepslate. Each pick lost six durability. XP stayed at 1,215 and 388. After removing the test supplies and drops, both players had their starting inventories, health and positions. The stopped save retained 93 chests in the drive and all 12 test cells were empty.
+
+[Recorded results](../../tests/workshop-mining-history.json) · [Replay checks](../../tests/test_workshop_mining_history.py)
+
 ## Build from source
 
 Use a clean checkout of [Lukarbonite/AutoPickup at 9d61cc9](https://github.com/Lukarbonite/AutoPickup/tree/9d61cc9145d2ec675a8d52500f702b72b4e0aec1/horizon) with LF endings. The release tag for the Java mod lacks the Horizon folder. From the repository root with Horizon SDK 0342a42 and the Rust 1.99.1 toolchain available, run
@@ -48,6 +76,8 @@ Use a clean checkout of [Lukarbonite/AutoPickup at 9d61cc9](https://github.com/L
 git -c core.autocrlf=false apply --directory=horizon PATH_TO/block-xp.patch
 # For the two-miner trial, also apply this patch before building.
 git -c core.autocrlf=false apply --directory=horizon PATH_TO/mining-pair.patch
+# For the separate harvesting experiment only, apply the third patch as well.
+# git -c core.autocrlf=false apply --directory=horizon PATH_TO/mining-history.patch
 Set-Location horizon
 cargo test --locked --lib --offline
 cargo horizon-mod build --wasm
@@ -58,4 +88,4 @@ The [paired trial](../../docs/workshop-mining.md#reproduce-the-source-inputs) ha
 
 Use a separate test profile. Existing XP in a save is unaffected by this change. No compiled AutoPickup package is distributed here.
 
-AutoPickup by Lukarbonite. Horizon Infinity changed drop attribution, block XP handling, the build pin and version metadata on 28 December 2026. The [AGPL-3.0-only license](LICENSE) applies to both patches.
+AutoPickup by Lukarbonite. Horizon Infinity changed drop attribution, block XP handling, the build pin and version metadata on 28 December 2026. The [AGPL-3.0-only license](LICENSE) applies to all three patches.

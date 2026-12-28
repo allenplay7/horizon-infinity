@@ -1,0 +1,144 @@
+{
+  "patch": "1068d6ae1778234593ffc1d5b0567e1c6e575d7bf208b4a3e742d21fafb4f506",
+  "autopickup": {
+    "version": "1.4.21+infinity.3",
+    "sha256": "c90db10db5107ffaaebd7fd4ccb2367ac2349ffdaa82aa785017052e76aa8bc7",
+    "source_sha256": "f4539674c4f25169f124502417e9024ffc03c5944ea29c05d8bfa39f38e1cbc2"
+  },
+  "xp": [
+    1215,
+    388
+  ],
+  "crops": {
+    "harvest-first": {
+      "buttons": {
+        "west": "right",
+        "east": "left"
+      },
+      "parallel": false,
+      "inventory_gain": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "crop": "minecraft:air",
+      "timing_ns": [
+        399946200,
+        -379384600
+      ]
+    },
+    "break-first": {
+      "buttons": {
+        "east": "left",
+        "west": "right"
+      },
+      "parallel": false,
+      "inventory_gain": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "crop": "minecraft:air",
+      "timing_ns": [
+        599340000,
+        -399845200
+      ]
+    },
+    "double": {
+      "buttons": {
+        "west": "right",
+        "east": "right"
+      },
+      "parallel": true,
+      "inventory_gain": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "crop": "minecraft:wheat[age=0]",
+      "timing_ns": [
+        65500,
+        20263800
+      ]
+    },
+    "mixed": {
+      "buttons": {
+        "west": "right",
+        "east": "left"
+      },
+      "parallel": true,
+      "inventory_gain": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "crop": "minecraft:air",
+      "timing_ns": [
+        63400,
+        11657200
+      ]
+    },
+    "reverse": {
+      "buttons": {
+        "west": "left",
+        "east": "right"
+      },
+      "parallel": true,
+      "inventory_gain": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "crop": "minecraft:air",
+      "timing_ns": [
+        64200,
+        32915600
+      ]
+    }
+  },
+  "ore": {
+    "timing_ns": [
+      51300,
+      1029674300
+    ],
+    "wear": [
+      6,
+      6
+    ],
+    "inventory_gain": [
+      {
+        "minecraft:deepslate_diamond_ore": 3,
+        "minecraft:diamond_ore": 3
+      },
+      {
+        "minecraft:deepslate_emerald_ore": 3,
+        "minecraft:emerald_ore": 3
+      }
+    ]
+  }
+}

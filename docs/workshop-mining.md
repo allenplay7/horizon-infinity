@@ -10,6 +10,8 @@
 | `gearbox_veinminer.hmod` | `0.1.3+infinity.2` | Keeps secondary jobs at their original positions and respects the block drops rule for XP. |
 | `autopickup.hmod` | `1.4.21+infinity.2` | Tracks the miner for each block and keeps nearby experience orbs separate while mining. |
 
+The [third AutoPickup patch](../integrations/autopickup/README.md#long-veins-and-crop-harvesting) is a separate experiment. This switch accepts only the builds in the table.
+
 Keep space between mining areas. The two-guest trials covered nearby ores and an XP orb. Other XP sources, large harvests and independent powered networks need testing. Finish crafting orders before moving machines. A loose unit can despawn or reach a collector after the check.
 
 ## Switch a stopped test profile
