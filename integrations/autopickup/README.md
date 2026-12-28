@@ -54,6 +54,8 @@ cargo horizon-mod build --wasm
 cargo horizon-mod check target/horizon-mod/autopickup.hmod
 ```
 
+The [paired trial](../../docs/workshop-mining.md#reproduce-the-source-inputs) has a separate tool to recreate its exact source inputs. Eleven unchanged text files used CRLF. An all-LF checkout changes the archive hash. Even with matching line endings, an independent build produced different WebAssembly.
+
 Use a separate test profile. Existing XP in a save is unaffected by this change. No compiled AutoPickup package is distributed here.
 
 AutoPickup by Lukarbonite. Horizon Infinity changed drop attribution, block XP handling, the build pin and version metadata on 28 December 2026. The [AGPL-3.0-only license](LICENSE) applies to both patches.

@@ -1,0 +1,24 @@
+{
+  "ae2_horizon": {
+    "file": "ae2_horizon-0.8.7-preview.12.1.hmod",
+    "version": "0.8.7-preview.12.1+infinity.11",
+    "original": "9caea204352f4ae17a6251004f6a2f7d7490dc198c4949b59f15564652ec64c4",
+    "sha256": "50399e75afa73fd5de5b392bbb310cce7b068c6bacf48c49f9a8d57da5f24504",
+    "source_sha256": "8f41e95abaeb1010b4b280e32006c1120f4b4b8694841183cfee3813bd503424",
+    "before_repack": "0a34edf45893255be04d2a840a36531804f9d7fc2c04a3305828114125645077"
+  },
+  "gearbox_veinminer": {
+    "file": "gearbox_veinminer-0.1.3.hmod",
+    "version": "0.1.3+infinity.2",
+    "original": "6619fa7613007da607122558f39213d3beafcf6e03a75167bbdbb5bba925c132",
+    "sha256": "42fcc67c1f9165bf4188989e5e885b29466bc89ecd9b53799b1df7ae38ea0fdd",
+    "source_sha256": "f98b30d9ec119ad051f3a21e0c6633d7f5f7a40488354260302be9d96355ac18"
+  },
+  "autopickup": {
+    "file": "autopickup-horizon-1.4.21.hmod",
+    "version": "1.4.21+infinity.2",
+    "original": "05df5ef81c3aff19d1bd02b67e24c666417906d922cf041edd501c3be963f872",
+    "sha256": "506d1720cf919a91996769777bb2625a89bcda3db778dd62488a491f1e3276b3",
+    "source_sha256": "2733ab565bde852baf08406acbd5f8df3db596bc923f92deac5141ab5d3e7d34"
+  }
+}

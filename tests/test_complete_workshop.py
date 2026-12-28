@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from hashlib import sha256
+from itertools import product
 import json
 from pathlib import Path
 import runpy
@@ -22,6 +23,24 @@ CORE = TOOL["CORE"]
 def hmod(path, key, version="1"):
     with ZipFile(path, "w") as archive:
         archive.writestr(ZipInfo("horizon-mod.toml"), f'id = "{key}"\nversion = "{version}"\nside = "both"\n')
+
+
+def terminal_records():
+    read = TOOL["read"]
+    original = read("pack/workshop-outlands.json")
+    layer = read("pack/workshop-layers.json")
+    original["native"].update(layer["native"])
+    original["native"]["lootr"] = read("pack/workshop-lootr.json")["source"]
+    original["native"]["dimstorage"] = read("pack/workshop-dimstorage.json")["source"]
+    original["resources"]["infinity-layers.zip"] = read("pack/workshop-crystalite.json")["resource_sha256"]
+    for side in TOOL["SIDES"]:
+        original[side]["vaststar"] = layer["vaststar_sha256"]
+    terminal = read("pack/workshop-terminal.json")
+    current = deepcopy(original)
+    current["native"]["jei_hzn"] = terminal["jei"]["source"]
+    for side in TOOL["SIDES"]:
+        current[side]["ae2_horizon"] = terminal["ae2"]["sha256"]
+    return original, current
 
 
 class CompleteWorkshopTests(unittest.TestCase):
@@ -241,21 +260,9 @@ class CompleteWorkshopTests(unittest.TestCase):
 
     def test_terminal_fixes_require_matched_game_and_both_archives(self):
         read = TOOL["read"]
-        current = read("pack/workshop-outlands.json")
-        layer = read("pack/workshop-layers.json")
-        crystal = read("pack/workshop-crystalite.json")
+        current, latest = terminal_records()
         pair = read("pack/workshop-terminal.json")
-        current["native"].update(layer["native"])
-        current["native"]["lootr"] = read("pack/workshop-lootr.json")["source"]
-        current["native"]["dimstorage"] = read("pack/workshop-dimstorage.json")["source"]
-        current["resources"]["infinity-layers.zip"] = crystal["resource_sha256"]
-        for side in TOOL["SIDES"]:
-            current[side]["vaststar"] = layer["vaststar_sha256"]
         TOOL["verify_lock"](current)
-        latest = deepcopy(current)
-        latest["native"]["jei_hzn"] = pair["jei"]["source"]
-        for side in TOOL["SIDES"]:
-            latest[side]["ae2_horizon"] = pair["ae2"]["sha256"]
         TOOL["verify_lock"](latest)
         controls = deepcopy(latest)
         pin = TOOL["controls_pin"](pair["ae2"])
@@ -310,6 +317,58 @@ class CompleteWorkshopTests(unittest.TestCase):
         latest["native"]["dimstorage"] = read("pack/workshop-dimstorage.json")["menus"]
         with self.assertRaisesRegex(ValueError, "terminal build"):
             TOOL["verify_lock"](latest)
+
+    def test_mining_trial_requires_all_three_reviewed_archives_on_both_sides(self):
+        read = TOOL["read"]
+        _, stock = terminal_records()
+        pins = read("pack/workshop-mining.json")
+        self.assertEqual(set(pins), {"ae2_horizon", "gearbox_veinminer", "autopickup"})
+        for side in TOOL["SIDES"]:
+            stock[side][CORE["KEY"]] = CORE["SHA256"]
+        TOOL["verify_lock"](stock)
+
+        terminal = read("pack/workshop-terminal.json")
+        controls = deepcopy(stock)
+        for side in TOOL["SIDES"]:
+            controls[side]["ae2_horizon"] = TOOL["controls_pin"](terminal["ae2"])["sha256"]
+        TOOL["verify_lock"](controls)
+
+        locations = tuple(product(TOOL["SIDES"], pins))
+        trial = deepcopy(stock)
+        for side, ident in locations:
+            trial[side][ident] = pins[ident]["sha256"]
+        TOOL["verify_lock"](trial)
+        for mask in product((False, True), repeat=len(locations)):
+            if not any(mask) or all(mask):
+                continue
+            selected = tuple(where for where, enabled in zip(locations, mask, strict=True) if enabled)
+            mixed = deepcopy(stock)
+            for side, ident in selected:
+                mixed[side][ident] = pins[ident]["sha256"]
+            with self.subTest(trial_packages=selected), self.assertRaises(ValueError):
+                TOOL["verify_lock"](mixed)
+        for ident in pins:
+            unknown = deepcopy(trial)
+            for side in TOOL["SIDES"]:
+                unknown[side][ident] = "0" * 64
+            with self.subTest(unknown=ident), self.assertRaises(ValueError):
+                TOOL["verify_lock"](unknown)
+
+        mixed_controls = deepcopy(trial)
+        for side in TOOL["SIDES"]:
+            mixed_controls[side]["ae2_horizon"] = controls[side]["ae2_horizon"]
+        with self.assertRaises(ValueError):
+            TOOL["verify_lock"](mixed_controls)
+
+        old_core = deepcopy(trial)
+        previous_terminal = deepcopy(trial)
+        previous_terminal["native"]["jei_hzn"] = terminal["jei"]["previous_source"]
+        for side in TOOL["SIDES"]:
+            old_core[side][CORE["KEY"]] = CORE["ORIGINAL"]
+        for record, options in ((old_core, {}), (previous_terminal, {}),
+                                (previous_terminal, {"previous_ae2": True}), (trial, {"prior_archive": True})):
+            with self.assertRaises(ValueError):
+                TOOL["verify_lock"](record, **options)
 
     def test_patching_terminal_preserves_archive_cache(self):
         cache = self.root / "cached.hmod"

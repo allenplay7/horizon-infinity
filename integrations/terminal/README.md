@@ -66,7 +66,7 @@ The [incremental patch](ae2-controls.patch) starts from the `patch_base` digest.
 
 ## Loaded CPU trial
 
-The [AE2 fork](https://github.com/allenplay7/ae2-horizon/commit/9727abcca12c401f6f2465da2d297fb48e4bc020) checks the block carrying a crafting job before the game removes it. The fork targets Preview 13.1. The [Workshop backport](ae2-controls-guard.patch) applies to Preview 12.1 `+infinity.7`. Only the backport ran on the dedicated server. Both changes use the AE2 license above. The normal installer and repair options are unchanged.
+The [AE2 fork](https://github.com/allenplay7/ae2-horizon/commit/9727abcca12c401f6f2465da2d297fb48e4bc020) checks the block carrying a crafting job before the game removes it. The fork targets Preview 13.1. The [Workshop backport](ae2-controls-guard.patch) applies to Preview 12.1 `+infinity.7`. Only the backport ran on the dedicated server. Both changes use the AE2 license above. The [mining trial](../../docs/workshop-mining.md) requires the later collector patch and two companion builds.
 
 To reproduce the trial, start from a separate extraction of the [verified controls archive](../../pack/outlands-controls.json). Exclude its generated `uses.json` and `mod.wasm`. Apply the patch from that folder with the same SDK and Rust toolchain used above.
 

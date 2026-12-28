@@ -664,6 +664,198 @@ class TestWorkshopRepair(unittest.TestCase):
         self.assertEqual(self.launcher.rows[1]["version"], NEW)
         self.assertTrue(self.launcher.rows[0]["selected"])
 
+    def test_windows_project_move_retries_only_brief_sharing_failures(self):
+        move = GLOBALS["move_project"]
+        source, target = self.workshop / "move-from", self.workshop / "move-to"
+        source.mkdir()
+        denied = PermissionError("busy")
+        denied.winerror = 5
+        with patch.object(Path, "rename", side_effect=[denied, None]) as rename, patch("time.sleep") as sleep:
+            move(source, target)
+            self.assertEqual(rename.call_count, 2)
+            sleep.assert_called_once()
+        with patch.object(Path, "rename", side_effect=denied) as rename, patch("time.sleep"):
+            with self.assertRaises(PermissionError):
+                move(source, target)
+            self.assertEqual(rename.call_count, 5)
+        with patch.object(Path, "rename", side_effect=PermissionError("other")) as rename:
+            with self.assertRaises(PermissionError):
+                move(source, target)
+            rename.assert_called_once()
+        with patch.object(Path, "rename", side_effect=denied) as rename, patch("time.sleep", side_effect=lambda _: target.mkdir()):
+            with self.assertRaisesRegex(ValueError, "changed during repair"):
+                move(source, target)
+            rename.assert_called_once()
+
+    def mining_case(self):
+        self.controls_case()
+        self.mining_originals = {"ae2_horizon": b"new WASM", "gearbox_veinminer": b"original Vein Miner",
+                                 "autopickup": b"original AutoPickup"}
+        self.mining_trial = {key: f"experimental {key}".encode() for key in GLOBALS["MINING"]["KEYS"]}
+        pins = {key: pin | {"original": sha256(self.mining_originals[key]).hexdigest(),
+                            "sha256": sha256(self.mining_trial[key]).hexdigest()}
+                for key, pin in GLOBALS["MINING"]["PINS"].items()}
+        self.enterContext(patch.dict(GLOBALS["MINING"]["PINS"], pins, clear=True))
+        self.mining_backup = self.workshop / GLOBALS["MINING"]["BACKUP"]
+        self.mining_files = {}
+        self.mining_inputs = []
+        record = json.loads(self.receipt.read_bytes())
+        for key in GLOBALS["MINING"]["KEYS"]:
+            pin = pins[key]
+            source = self.versions.parent / (key + "-trial.hmod")
+            source.write_bytes(self.mining_trial[key])
+            self.mining_inputs.append(source)
+            for side, home in (("client", self.home), ("server", self.workshop / "server")):
+                path = home / "horizon-mods" / pin["file"]
+                path.write_bytes(self.mining_originals[key])
+                self.mining_files[(side, key)] = path
+                record[side][key] = pin["original"]
+        self.receipt.write_bytes((json.dumps(record, indent=2, sort_keys=True) + "\n").encode())
+        self.files = tuple(dict.fromkeys((*self.files, *self.mining_files.values(), *self.mining_inputs)))
+
+    def mining_snapshot(self):
+        backup = ({path.name: path.read_bytes() for path in self.mining_backup.iterdir()}
+                  if self.mining_backup.exists() else None)
+        return {path: path.read_bytes() for path in self.files}, backup
+
+    def assert_mining_switch(self, before, expected):
+        files, _ = self.mining_snapshot()
+        receipt = json.loads(before[self.receipt])
+        replacements = {}
+        for (side, key), path in self.mining_files.items():
+            replacements[path] = expected[key]
+            receipt[side][key] = sha256(expected[key]).hexdigest()
+        self.assertEqual(json.loads(files.pop(self.receipt)), receipt)
+        self.assertEqual(files, {path: replacements.get(path, data) for path, data in before.items()
+                                 if path != self.receipt})
+
+    def test_mining_trial_restores_exact_standard_and_controls_pairs(self):
+        self.mining_case()
+        retained = self.versions.parent / "retained-ae2.hmod"
+        retained.hardlink_to(self.archives[0])
+        for controls in (False, True):
+            with self.subTest(controls=controls):
+                if controls:
+                    self.assertTrue(REPAIR(self.launcher, self.versions, job_controls=True)[1])
+                originals = self.mining_originals | {"ae2_horizon": CONTROLS_ARCHIVE if controls else b"new WASM"}
+                before = self.mining_snapshot()
+                self.assertTrue(REPAIR(self.launcher, self.versions, mining_trial=self.mining_inputs)[1])
+                self.assert_mining_switch(before[0], self.mining_trial)
+                trial = self.mining_snapshot()
+                self.assertEqual(trial[1], {sha256(data).hexdigest() + ".hmod": data for data in originals.values()})
+                self.assertEqual(retained.read_bytes(), b"new WASM")
+                self.assertFalse(REPAIR(self.launcher, self.versions, mining_trial=self.mining_inputs)[1])
+                self.assertEqual(self.mining_snapshot(), trial)
+                self.assertTrue(REPAIR(self.launcher, self.versions, restore_mining=True)[1])
+                self.assertEqual(self.mining_snapshot(), before)
+                self.assertFalse(REPAIR(self.launcher, self.versions, restore_mining=True)[1])
+        self.assertEqual(self.launcher.builds, 0)
+        self.reuse.assert_not_called()
+
+    def test_mining_trial_survives_wear_repair_and_refuses_ae2_only_switches(self):
+        self.mining_case()
+        self.assertTrue(REPAIR(self.launcher, self.versions, mining_trial=self.mining_inputs)[1])
+        self.set_stock_wear()
+        before, backup = self.mining_snapshot()
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        repaired, saved = self.mining_snapshot()
+        self.assertEqual(saved, backup)
+        expected = json.loads(before[self.receipt])
+        expected["client"]["durabilityviewer"] = self.wear_digest
+        self.assertEqual(json.loads(repaired[self.receipt]), expected)
+        self.assertEqual(repaired[self.wear], b"fixed wear")
+        self.assertEqual({p: repaired[p] for p in before.keys() - {self.wear, self.receipt}},
+                         {p: before[p] for p in before.keys() - {self.wear, self.receipt}})
+        for flag in ("job_controls", "restore_controls"):
+            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, "restore-mining"):
+                REPAIR(self.launcher, self.versions, **{flag: True})
+            self.assertEqual(self.mining_snapshot(), (repaired, saved))
+        self.assertEqual(self.launcher.builds, 0)
+
+    def test_mining_trial_refuses_tampered_archives_and_mismatched_receipts(self):
+        self.mining_case()
+        for path in (self.mining_inputs[1], self.mining_files[("server", "autopickup")]):
+            with self.subTest(file=path.name):
+                old = path.read_bytes()
+                path.write_bytes(b"unreviewed bytes")
+                before = self.mining_snapshot()
+                with self.assertRaisesRegex(ValueError, "Unexpected mining archive"):
+                    REPAIR(self.launcher, self.versions, mining_trial=self.mining_inputs)
+                self.assertEqual(self.mining_snapshot(), before)
+                path.write_bytes(old)
+
+        receipt = json.loads(self.receipt.read_bytes())
+        receipt["server"]["gearbox_veinminer"] = sha256(self.mining_trial["gearbox_veinminer"]).hexdigest()
+        self.receipt.write_text(json.dumps(receipt))
+        before = self.mining_snapshot()
+        with self.assertRaisesRegex(ValueError, "Unexpected mining trial pair"):
+            REPAIR(self.launcher, self.versions, mining_trial=self.mining_inputs)
+        self.assertEqual(self.mining_snapshot(), before)
+        self.assertFalse((self.workshop / ".repair-dimstorage").exists())
+
+    def test_mining_trial_rolls_back_either_switch_after_a_failed_post_check(self):
+        self.mining_case()
+
+        def check_failure(request, expected):
+            before, backup = self.mining_snapshot()
+
+            def fail_final_check(*_, **__):
+                if self.check.call_count == 2:
+                    self.assert_mining_switch(before, expected)
+                    self.assertEqual(self.mining_snapshot()[1], backup)
+                    raise ValueError("final mining check failed")
+
+            self.check.reset_mock(side_effect=True)
+            self.check.side_effect = fail_final_check
+            with self.assertRaisesRegex(ValueError, "final mining check failed"):
+                REPAIR(self.launcher, self.versions, **request)
+            self.assertEqual(self.mining_snapshot(), (before, backup))
+            self.assertFalse((self.workshop / ".repair-dimstorage").exists())
+            self.check.side_effect = None
+
+        check_failure({"mining_trial": self.mining_inputs}, self.mining_trial)
+        self.assertTrue(REPAIR(self.launcher, self.versions, mining_trial=self.mining_inputs)[1])
+        check_failure({"restore_mining": True}, self.mining_originals)
+        self.assertEqual(self.launcher.builds, 0)
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertTrue(self.launcher.rows[0]["selected"])
+
+    def test_mining_trial_requires_complete_verified_originals(self):
+        self.mining_case()
+        self.assertTrue(REPAIR(self.launcher, self.versions, mining_trial=self.mining_inputs)[1])
+        backups = tuple(self.mining_backup.iterdir())
+        backups[0].unlink()
+        for error in ("Unexpected contents in mining trial originals", "Unexpected mining archive"):
+            before = self.mining_snapshot()
+            for request in ({"restore_mining": True}, {"mining_trial": self.mining_inputs}):
+                with self.subTest(error=error, adding_trial="mining_trial" in request), self.assertRaisesRegex(ValueError, error):
+                    REPAIR(self.launcher, self.versions, **request)
+                self.assertEqual(self.mining_snapshot(), before)
+            backups[0].write_bytes(b"tampered backup contents")
+        for path in backups:
+            path.unlink()
+        self.mining_backup.rmdir()
+        before = self.mining_snapshot()
+        with self.assertRaisesRegex(ValueError, "Missing mining trial originals"):
+            REPAIR(self.launcher, self.versions, restore_mining=True)
+        self.assertEqual(self.mining_snapshot(), before)
+        self.assertFalse((self.workshop / ".repair-dimstorage").exists())
+
+    def test_mining_trial_refuses_conflicting_options_and_pending_standard_repair(self):
+        self.mining_case()
+        before = self.mining_snapshot()
+        for flag, value in (("restore_mining", True), ("job_controls", True), ("restore_controls", True),
+                            ("safe_quarry", True), ("atm_seeds", True), ("mek_upgrades", self.mining_inputs[0])):
+            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, "separately"):
+                REPAIR(self.launcher, self.versions, mining_trial=self.mining_inputs, **{flag: value})
+        self.check.assert_not_called()
+        self.assertEqual(self.mining_snapshot(), before)
+        self.set_stock_wear()
+        before = self.mining_snapshot()
+        with self.assertRaisesRegex(ValueError, "standard Workshop repair"):
+            REPAIR(self.launcher, self.versions, mining_trial=self.mining_inputs)
+        self.assertEqual(self.mining_snapshot(), before)
+
     def test_core_only_repair_replaces_links_without_build_or_unrelated_changes(self):
         self.assertTrue(REPAIR(self.launcher, self.versions)[1])
         cache = self.versions.parent / CORE["FILE"]

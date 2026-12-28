@@ -26,6 +26,7 @@ COMPACT = runpy.run_path(str(ROOT / "integrations/recipes/compact.py"))
 COMPACT_ID = "compact_blocks"
 COMPACT_FILES = tool("compression-versions")["reviewed_compact_files"]()
 CORE = tool("ae2-harvest")
+MINING = tool("workshop-mining")
 STRUCTURES = ("illager-warship-local.zip", "nether-trials-local.zip")
 
 
@@ -556,12 +557,17 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
                 raise ValueError("Update the AE2 archives before opening this Workshop version. "
                                  "Run python tools/repair-workshop.py --trust-native-code")
             expected = ae2["sha256"]
-            if record["client"].get("ae2_horizon") != expected:
+            if record["client"].get("ae2_horizon") != expected and not MINING["active"](record):
                 expected = controls_pin(ae2)["sha256"]
         for side in SIDES:
             if pins[side]["ae2_horizon"] != ae2["original"]:
                 raise ValueError("Unexpected base AE2 archive")
             pins[side]["ae2_horizon"] = expected
+    if MINING["active"](record):
+        if (previous_ae2 or prior_archive or core != CORE["SHA256"]
+                or record["native"].get("jei_hzn") != terminal["jei"]["source"]):
+            raise ValueError("Mining trial requires the current Workshop engine and Infinity Core")
+        MINING["apply_pins"](pins, terminal["ae2"])
     for rules in (SEEDS, QUARRY, MEKANISM):
         key = rules["MOD"]
         if pins["native"].get(key) != rules["STOCK"]:

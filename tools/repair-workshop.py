@@ -8,6 +8,7 @@ from pathlib import Path
 import runpy
 import shutil
 import subprocess
+import time
 import tomllib
 
 
@@ -17,6 +18,7 @@ CHECK = WORKSHOP["tool"]("check-trial")
 PAIR = WORKSHOP["PAIR"]
 CORE = PAIR["CORE"]
 MEK = WORKSHOP["MEK"]
+MINING = PAIR["MINING"]
 FIX = WORKSHOP["tool"]("workshop-dimstorage")
 SEED_RUNTIME = Path("native-source/mysticalagriculture/src/runtime.rs")
 QUARRY_SUPPORT = Path("native-source/rftoolsbuilder/src/support.rs")
@@ -24,6 +26,26 @@ SUPPORT = Path("native-source/dimstorage/src/support.rs")
 JEI = Path("native-source/jei_hzn")
 JEI_FILES = tuple(JEI / name for name in ("src/render.rs", "horizon-mod.toml", "NOTICE"))
 LAYERS = "infinity-layers.zip"
+
+
+def move_project(source, destination):
+    """Tolerate brief Windows sharing conflicts without replacing another project."""
+    PAIR["ordinary"](source)
+    identity = source.stat()
+    delays = (0, 0.05, 0.15, 0.3, 0.5)
+    for attempt, delay in enumerate(delays, 1):
+        if delay:
+            time.sleep(delay)
+        PAIR["ordinary"](source)
+        PAIR["ordinary"](destination)
+        if destination.exists() or not os.path.samestat(identity, source.stat()):
+            raise ValueError(f"Workshop project changed during repair: {source}")
+        try:
+            source.rename(destination)
+            return
+        except PermissionError as error:
+            if getattr(error, "winerror", None) not in (5, 32) or attempt == len(delays):
+                raise
 
 
 def verify_sources(source, expected):
@@ -129,9 +151,13 @@ def controls_payload(stock, ae2):
 
 
 def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False, mek_upgrades=None,
-           job_controls=False, restore_controls=False):
+           job_controls=False, restore_controls=False, mining_trial=None, restore_mining=False):
     if job_controls and restore_controls:
         raise ValueError("Choose either job controls or restore controls")
+    switch_mining = mining_trial is not None or restore_mining
+    if switch_mining and ((mining_trial is not None and restore_mining) or job_controls or restore_controls
+                          or safe_quarry or atm_seeds or mek_upgrades is not None):
+        raise ValueError("Run the mining trial switch separately from other Workshop options")
     query = launcher.query
 
     def instances():
@@ -240,8 +266,17 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False, mek_upgrad
         archive_before = ae2["previous_sha256"] if revision == "terminal" else ae2["original"]
         WORKSHOP["check_home"](original, versions, legacy=revision)
         update_archive = True
+    mining_files, mining_updates = {}, []
+    if switch_mining:
+        if update_native or update_archive or update_core or update_layers or update_wear or update_silver:
+            raise ValueError("Run the standard Workshop repair before switching the mining trial")
+        control_hash = PAIR["controls_pin"](ae2)["sha256"]
+        mining_files, mining_updates = MINING["plan"](
+            root, home, recorded, control_hash, mining_trial, PAIR["ordinary"])
     archive_after = ae2["sha256"]
     if job_controls or restore_controls:
+        if MINING["active"](recorded):
+            raise ValueError("Use --restore-mining before changing AE2 job controls")
         controls = PAIR["controls_pin"](ae2)
         installed = recorded["client"].get("ae2_horizon")
         if not installed or installed != recorded["server"].get("ae2_horizon"):
@@ -282,7 +317,8 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False, mek_upgrad
         new = repaired_projects
         new_hashes = {key: value["sha256"] for key, value in new.items()}
         update_native = True
-    if not (update_native or update_archive or update_core or update_layers or update_wear or update_silver or fallbacks):
+    if not (update_native or update_archive or update_core or update_layers or update_wear or update_silver
+            or fallbacks or mining_files):
         return original, False
     scratch.mkdir()
     keep_backups = False
@@ -301,7 +337,7 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False, mek_upgrad
             source_files += (QUARRY_SUPPORT,)
         if old["dimstorage"] != new["dimstorage"]:
             source_files += (SUPPORT, SUPPORT.with_name("lib.rs"))
-        paths = (receipt,)
+        paths = (receipt, *mining_files)
         if update_archive:
             paths += mod_paths
         if update_core:
@@ -319,7 +355,12 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False, mek_upgrad
             PAIR["ordinary"](path)
             originals[path] = path.read_bytes()
         receipt_updates = [(("native",), old_hashes, new_hashes)]
+        receipt_updates.extend(mining_updates)
         updated = {}
+        for path, (expected, payload) in mining_files.items():
+            if sha256(originals[path]).hexdigest() != expected:
+                raise ValueError(f"Mining archive changed during repair: {path}")
+            updated[path] = payload
         terminal_tool = None
         if update_archive:
             receipt_updates.extend(
@@ -384,9 +425,9 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False, mek_upgrad
             PAIR["ordinary"](project)
             CHECK["source_hash"](project, {"source_sha256": MEK["STOCK"]})
             MEK["verify_source"](stage / MEK["MOD"])
-            project.rename(stock_dir)
+            move_project(project, stock_dir)
             detached = True
-            (stage / MEK["MOD"]).rename(project)
+            move_project(stage / MEK["MOD"], project)
         for profile, server, path in fallbacks:
             installed = MEK["seed_fallback"](profile, server=server)
             if installed is not None:
@@ -413,7 +454,11 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False, mek_upgrad
                 if MEK["resolve_config"](profile, server=server).multiplier != MEK["ATM10"]:
                     raise ValueError("Mekanism multiplier changed during repair")
         restore_selection()
-        return current(), True
+        result = current()
+        if mining_files:
+            MINING["finish"](root, scratch, mining_files, originals, control_hash, PAIR["ordinary"],
+                             restoring=restore_mining)
+        return result, True
     except BaseException as error:
         failures = []
         for path, backup, after in reversed(changed):
@@ -437,8 +482,8 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False, mek_upgrad
                 PAIR["ordinary"](project)
                 if project.exists():
                     MEK["verify_source"](project)
-                    project.rename(scratch / "rejected-mekanism")
-                stock_dir.rename(project)
+                    move_project(project, scratch / "rejected-mekanism")
+                move_project(stock_dir, project)
             except (OSError, ValueError) as exc:
                 failures.append(str(exc))
         if launcher_changed:
@@ -479,6 +524,10 @@ def main():
                           help="Use AE2 +infinity.7 on both sides for job-specific CPU controls")
     controls.add_argument("--restore-controls", action="store_true",
                           help="Restore the standard AE2 +infinity.4 on a current Workshop pair")
+    controls.add_argument("--mining-trial", type=Path, nargs=3, metavar=("AE2", "VEIN_MINER", "AUTOPICKUP"),
+                          help="Use the three reviewed local mining trial .hmod files on both sides")
+    controls.add_argument("--restore-mining", action="store_true",
+                          help="Restore the exact three pre-trial archives on both sides, offline")
     cli.add_argument("--launcher", type=Path, help="Path to horizon-launcher.exe")
     args = cli.parse_args()
     native = WORKSHOP["NATIVE"]
@@ -488,7 +537,8 @@ def main():
         instance, changed = repair(native["Launcher"](executable), versions,
                                    safe_quarry=args.safe_quarry, atm_seeds=args.atm_seeds,
                                    mek_upgrades=args.mek_upgrades,
-                                   job_controls=args.job_controls, restore_controls=args.restore_controls)
+                                   job_controls=args.job_controls, restore_controls=args.restore_controls,
+                                   mining_trial=args.mining_trial, restore_mining=args.restore_mining)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
         cli.exit(1, f"Workshop repair failed: {exc}\n")
     print("Repaired Workshop" if changed else "Workshop already repaired", instance["version"])

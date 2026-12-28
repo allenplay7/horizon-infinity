@@ -169,7 +169,7 @@ A [follow-up trial](../tests/workshop-cpu-pickup.json) reserved the loose item f
 
 **Check below the CPU before mining.** A hopper and a hopper minecart each collected a test copy of the job even with a player pickup target and a 300-tick delay. Lock the hopper and move the cart away first. If a CPU goes missing, check both inventories and any connected storage. We found the job and all 16 logs inside the collected CPU item. In a stopped save, use the [hopper minecart check](outlands-terminal.md#check-a-saved-crafting-job) with the cart’s block coordinates and slot number. A second cart at the same coordinates makes the result ambiguous.
 
-In a [two-player test build](../integrations/terminal/README.md#checking-for-hoppers-before-mining), the server kept a loaded unit in place and warned the miner when an active hopper or hopper minecart was within reach. The check runs only when the block breaks. A cart that rolls in later can still take a loose item. This build is outside the installer.
+In a [two-player test build](../integrations/terminal/README.md#checking-for-hoppers-before-mining), the server kept a loaded unit in place and warned the miner when an active hopper or hopper minecart was within reach. The check runs only when the block breaks. A cart that rolls in later can still take a loose item. The [mining trial](workshop-mining.md) switches all three local builds together on an existing test profile.
 
 #### Mining several units at once
 

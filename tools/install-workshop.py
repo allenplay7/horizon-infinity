@@ -421,7 +421,14 @@ def main(args):
         print("Workshop salt ore tag missing. Run the Workshop repair to update both world packs.")
     ae2 = PAIR["read"]("pack/workshop-terminal.json")["ae2"]
     digest = installed["client"]["ae2_horizon"]
-    if digest == ae2["sha256"]:
+    if PAIR["MINING"]["active"](installed):
+        mining = PAIR["MINING"]
+        originals = mining["previous"](receipt.parent / mining["BACKUP"], PAIR["controls_pin"](ae2)["sha256"],
+                                       PAIR["ordinary"])
+        print("Experimental Workshop mining trial installed.", len(originals), "rollback archives verified.")
+        for key, pin in PAIR["MINING"]["PINS"].items():
+            print(key, pin["version"])
+    elif digest == ae2["sha256"]:
         print("Workshop AE2", ae2["version"], "(standard)")
     else:
         controls = PAIR["controls_pin"](ae2)
