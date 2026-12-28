@@ -1,0 +1,154 @@
+{
+  "version": "0.1.0-experimental.119.5",
+  "sha256": "6ef9198e2ea389f97f92e9d1c88f15b3cb8620fc178d86519da59e069a4e2790",
+  "game": "26.4.1",
+  "launcher": "0.2.147",
+  "method": "stock launcher registry commands with an isolated local catalog",
+  "publicly_listed": false,
+  "imported": 119,
+  "fresh_enabled": 86,
+  "native_held": 33,
+  "build": {
+    "version": "0.1.0-experimental.119.5",
+    "engine": "native-0ee5716-2ec1b708e93a",
+    "base": "nightly-2026-12-28-0ee5716",
+    "enabled": 119,
+    "compiled": 33,
+    "libraries": 35,
+    "excluded": []
+  },
+  "changes": {
+    "powah": {
+      "version": "0.2.78+infinity.loot.1",
+      "sha256": "d76cb9154bd96aa8c7eb4f0ee634a3044b68c181d490e3bccfb2f76d80354a8d"
+    },
+    "repurposed_structures": {
+      "version": "0.1.11+infinity.pools.1",
+      "sha256": "20cc89cdf955c65f3994f00162824986b3002bab65a94d21352667e494f75a8c"
+    },
+    "chunkmap": {
+      "version": "0.3.0+infinity.2",
+      "sha256": "63914b77e7843d91894ee34577102cce2eea01963e43b61d3532444632942d8f"
+    }
+  },
+  "data_repair": {
+    "powah_loot_tables": 6,
+    "repurposed_pools": 60,
+    "probability_preserved": true
+  },
+  "world_zips": 0,
+  "client": {
+    "launch": "selected client directly in the registered home, offscreen",
+    "world": "MaxOreLab",
+    "mode": "assisted Survival",
+    "runtime": {
+      "enabled_mods": 119,
+      "tooltip": "jade_horizon",
+      "toggle": "key.keyboard.keypad.0",
+      "recipe_viewer": "jei_hzn",
+      "verified_wasm_archives": {
+        "jade_horizon": "0.1.4"
+      },
+      "server_set": 104,
+      "client_only": 15
+    },
+    "jade": {
+      "target": "minecraft:crafting_table",
+      "toggle": {
+        "size": [
+          1280,
+          720
+        ],
+        "title_pixels": 1386,
+        "mod_name_pixels": 936,
+        "panel_pixels": 19879
+      }
+    },
+    "jei": {
+      "grid_slots": 9,
+      "ingredient": "minecraft:apple",
+      "output": "cratedelight:apple_crate",
+      "supplied_crates": 1,
+      "retained_crates": 2
+    },
+    "powah": {
+      "ordinary": {
+        "powah:uraninite_ore_poor": 1,
+        "powah:uraninite_ore": 2,
+        "powah:uraninite_ore_dense": 4,
+        "powah:deepslate_uraninite_ore_poor": 1,
+        "powah:deepslate_uraninite_ore": 2,
+        "powah:deepslate_uraninite_ore_dense": 4
+      },
+      "silk_touch": [
+        "powah:uraninite_ore_poor",
+        "powah:uraninite_ore",
+        "powah:uraninite_ore_dense",
+        "powah:deepslate_uraninite_ore_poor",
+        "powah:deepslate_uraninite_ore",
+        "powah:deepslate_uraninite_ore_dense"
+      ],
+      "total_raw": 14,
+      "inventory_equal_after_reload": true,
+      "assistance": "Placed ore and supplied tools. Applied Silk Touch after reselecting the pickaxe."
+    },
+    "invalid_powah_loot": 0,
+    "invalid_repurposed_pools": 0
+  },
+  "multiplayer": {
+    "world": "MaxOreRelay",
+    "setup": "Two sequential Survival guests on one loopback server. Supplied ingredients, crafted and smelted through menus.",
+    "server": {
+      "mods": 104,
+      "archives": 71,
+      "wasm": 15,
+      "saved": true
+    },
+    "clients": 2,
+    "decode_errors": 0,
+    "jei_apples_transferred": 9,
+    "jade_toggle": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1386,
+      "mod_name_pixels": 936,
+      "panel_pixels": 19547
+    },
+    "furnaces": {
+      "foundry": {
+        "id": "ironfurnaces:iron_furnace",
+        "output": "minecraft:iron_ingot",
+        "ingots": 2,
+        "xp": 1,
+        "empty_click_xp": 0,
+        "empty_after_save": true
+      },
+      "vanilla": {
+        "id": "minecraft:furnace",
+        "output": "minecraft:gold_ingot",
+        "ingots": 2,
+        "xp": 2,
+        "empty_click_xp": 0,
+        "empty_after_save": true
+      }
+    },
+    "saved_players": {
+      "OreMaker": {
+        "inventory": {
+          "cratedelight:apple_crate": 2
+        },
+        "xp": 0
+      },
+      "OreTester": {
+        "inventory": {
+          "minecraft:gold_ingot": 2,
+          "minecraft:iron_ingot": 2
+        },
+        "xp": 3
+      }
+    },
+    "offline_nbt_checked": true
+  }
+}

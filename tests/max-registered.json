@@ -214,5 +214,129 @@
       "server_mods": 104,
       "world_packs": 14
     }
+  },
+  "interactions": {
+    "setup": {
+      "verified": {
+        "jade": {
+          "size": [
+            1280,
+            720
+          ],
+          "title_pixels": 1386,
+          "mod_name_pixels": 936,
+          "panel_pixels": 19606
+        },
+        "jei": {
+          "exact_slots": 9,
+          "crafted": "cratedelight:apple_crate",
+          "retained": 2
+        },
+        "craftingpad": {
+          "slots": 9,
+          "retained_pad": 1
+        },
+        "trinkets": {
+          "worn_slot": 314
+        },
+        "easymagic": {
+          "book": 1,
+          "lapis": 2,
+          "cursor_returned": 1
+        },
+        "foundry": {
+          "output": "minecraft:iron_ingot",
+          "count": 2
+        }
+      },
+      "world": "MaxHookQA0ee",
+      "blocks": {
+        "table": [
+          [
+            162,
+            92,
+            160
+          ],
+          "minecraft:crafting_table"
+        ],
+        "foundry": [
+          [
+            160,
+            92,
+            162
+          ],
+          "ironfurnaces:iron_furnace"
+        ],
+        "enchanting": [
+          [
+            158,
+            92,
+            160
+          ],
+          "minecraft:enchanting_table"
+        ]
+      },
+      "player": [
+        160,
+        92,
+        160
+      ],
+      "inventory": {
+        "craftingpad:craftingpad": 1,
+        "cratedelight:apple_crate": 2,
+        "minecraft:oak_planks": 1
+      }
+    },
+    "reopened": {
+      "verified": {
+        "trinkets": {
+          "reopened_worn_slot": 314
+        },
+        "easymagic": {
+          "book": 1,
+          "lapis": 2,
+          "cursor_returned": 1
+        },
+        "foundry": {
+          "output": "minecraft:iron_ingot",
+          "count": 2,
+          "xp_gained": 1
+        }
+      },
+      "world": "MaxHookQA0ee",
+      "blocks": {
+        "table": [
+          [
+            162,
+            92,
+            160
+          ],
+          "minecraft:crafting_table"
+        ],
+        "foundry": [
+          [
+            160,
+            92,
+            162
+          ],
+          "ironfurnaces:iron_furnace"
+        ],
+        "enchanting": [
+          [
+            158,
+            92,
+            160
+          ],
+          "minecraft:enchanting_table"
+        ]
+      },
+      "inventory": {
+        "craftingpad:craftingpad": 1,
+        "cratedelight:apple_crate": 2,
+        "minecraft:iron_ingot": 2,
+        "minecraft:oak_planks": 1
+      }
+    },
+    "mode": "isolated assisted solo Survival, two setup sessions and a clean restart"
   }
 }

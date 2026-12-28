@@ -101,11 +101,11 @@ def declared_sides(home, expected):
     return sides
 
 
-def check_session(home, log, receipt, expected):
+def check_session(home, log, receipt, expected, target="registered"):
     jade = runpy.run_path(str(HERE / "max_jade.py"))
     cache = jade["session_cache"](home, log)
     viewer = jade["session"](home, log)
-    TAB["runtime_files"](home, cache, receipt, "registered")
+    TAB["runtime_files"](home, cache, receipt, target)
     sides = declared_sides(home, expected)
     if read(cache / "horizon-enabled-mods.json") != sides:
         raise ValueError("The game did not load the declared mod sides")
@@ -143,13 +143,15 @@ def check_server(home, expected, server, log):
     return dict(mods=len(ids), archives=len(archives), wasm=15, saved=True)
 
 
-def verify(home, versions, instances, log=None, server=None):
+def verify(home, versions, instances, log=None, server=None, *, target="registered"):
     home = NATIVE["NATIVE"]["directory"](home.absolute())
     versions = NATIVE["NATIVE"]["directory"](versions.absolute())
-    row = LOCK["registered"]
+    if target not in ("registered", "repaired", "terrain"):
+        raise ValueError("Expected a stock-importable candidate with reviewed native sources")
+    row = TAB["metadata"](target)
     tag = selected(instances, home, row["sdk"])
-    expected = TAB["pins"]("registered")
-    hashes = TAB["native_sources"]("registered")
+    expected = TAB["pins"](target)
+    hashes = TAB["native_sources"](target)
     pins = {k: (p["version"], hashes[k]) for k, p in expected.items() if p["kind"] == "native-mod"}
     folder = NATIVE["NATIVE"]["directory"](versions / tag)
     receipt = read(folder / "native-mods.json")
@@ -163,7 +165,7 @@ def verify(home, versions, instances, log=None, server=None):
     result = dict(version=row["version"], engine=tag, base=row["base"], enabled=len(expected),
                   compiled=len(pins), libraries=len(receipt["libraries"]), excluded=[])
     if log is not None:
-        result["runtime"] = check_session(home, log.read_text(encoding="utf-8-sig"), receipt, expected)
+        result["runtime"] = check_session(home, log.read_text(encoding="utf-8-sig"), receipt, expected, target)
     if server is not None:
         folder, output = server
         result["dedicated"] = check_server(home, expected, folder, output.read_text(encoding="utf-8-sig"))
@@ -178,8 +180,11 @@ if __name__ == "__main__":
     parser.add_argument("--log", type=Path, help="Also check the client log, cached mod IDs and side declarations")
     parser.add_argument("--server", nargs=2, type=Path, metavar=("FOLDER", "LOG"),
                         help="Check the separate dedicated server folder and console log")
+    parser.add_argument("--target", choices=("registered", "repaired", "terrain"), default="registered",
+                        help="Explicit private Max version to check")
     args = parser.parse_args()
     try:
-        print(json.dumps(verify(args.home, args.versions, read(args.instances), args.log, args.server), indent=2))
+        result = verify(args.home, args.versions, read(args.instances), args.log, args.server, target=args.target)
+        print(json.dumps(result, indent=2))
     except (ValueError, KeyError, OSError, BadZipFile, TypeError) as exc:
         parser.error(str(exc))

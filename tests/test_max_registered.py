@@ -30,6 +30,113 @@ class RegisteredTests(unittest.TestCase):
         self.assertEqual(PINS["jei_hzn"], previous["jei_hzn"])
         self.assertEqual(PINS["jade_horizon"], previous["jade_horizon"])
 
+    def test_repaired_profile_keeps_119_and_rebuilds_only_powah_native(self):
+        updated = TAB["pins"]("repaired")
+        self.assertEqual(updated.keys(), PINS.keys())
+        self.assertEqual({k for k in PINS if PINS[k] != updated[k]},
+                         {"chunkmap", "repurposed_structures", "powah"})
+        sources = TAB["native_sources"]("repaired")
+        self.assertEqual({k for k in SOURCES if SOURCES[k] != sources[k]}, {"powah"})
+        self.assertEqual(TAB["metadata"]("repaired")["base"], ROW["base"])
+        self.assertEqual(TAB["pins"]("registered"), PINS)
+        self.assertEqual(TAB["native_sources"]("registered"), SOURCES)
+        record = json.loads((ROOT / "tests/max-repaired.json").read_bytes())
+        self.assertEqual(record["sha256"], TAB["metadata"]("repaired")["sha256"])
+        self.assertEqual(record["changes"], CHECK["LOCK"]["repaired"]["replace"])
+        self.assertEqual(record["build"]["enabled"], len(updated))
+        self.assertEqual(record["build"]["compiled"], len(sources))
+        self.assertEqual(record["build"]["excluded"], [])
+
+    def test_multiplayer_two_visits_and_empty_output_checks(self):
+        evidence = json.loads((ROOT / "tests/max-repaired.json").read_bytes())["multiplayer"]
+        self.assertEqual(evidence["clients"], 2)
+        self.assertEqual(evidence["decode_errors"], 0)
+        self.assertEqual(evidence["server"], dict(mods=104, archives=71, wasm=15, saved=True))
+        self.assertTrue(evidence["offline_nbt_checked"])
+        self.assertEqual(evidence["jei_apples_transferred"], 9)
+        self.assertGreater(evidence["jade_toggle"]["title_pixels"], 0)
+        expected = {}
+        stations = evidence["furnaces"]
+        for name, ingot, xp in (("foundry", "iron", 1), ("vanilla", "gold", 2)):
+            station = stations[name]
+            self.assertEqual(station["output"], "minecraft:" + ingot + "_ingot")
+            self.assertEqual(station["ingots"], 2)
+            self.assertEqual(station["xp"], xp)
+            self.assertEqual(station["empty_click_xp"], 0)
+            self.assertTrue(station["empty_after_save"])
+            expected[station["output"]] = 2
+        self.assertEqual(evidence["saved_players"]["OreMaker"],
+                         dict(inventory={"cratedelight:apple_crate": 2}, xp=0))
+        self.assertEqual(evidence["saved_players"]["OreTester"],
+                         dict(inventory=expected, xp=sum(row["xp"] for row in stations.values())))
+
+    def test_terrain_reuses_identical_native_inputs_and_viewers(self):
+        original, updated = TAB["pins"]("repaired"), TAB["pins"]("terrain")
+        self.assertEqual(original.keys(), updated.keys())
+        self.assertEqual({k for k in original if updated[k] != original[k]},
+                         {"regions_unexplored", "silentgems"})
+        self.assertEqual(TAB["native_sources"]("terrain"), TAB["native_sources"]("repaired"))
+        self.assertEqual(TAB["metadata"]("terrain")["base"], ROW["base"])
+
+    def test_terrain_record_covers_28_families_in_sampled_dimensions(self):
+        record = json.loads((ROOT / "tests/max-terrain.json").read_bytes())
+        self.assertEqual(record["sha256"], TAB["metadata"]("terrain")["sha256"])
+        self.assertEqual(record["build"]["compiled"], 33)
+        self.assertFalse(record["build"]["excluded"])
+        self.assertEqual(record["fresh_enabled"] + record["native_held"], record["imported"])
+        self.assertEqual(record["build"]["runtime"]["enabled_mods"], 119)
+        self.assertTrue(record["selection_persisted"])
+        self.assertEqual(record["jei"], dict(transferred=9, supplied=1, crates_after_reopen=2))
+        self.assertGreater(record["jade"]["title_pixels"], 0)
+        for dim, count in (("overworld", 11), ("the_nether", 8), ("the_end", 9)):
+            scan = record["scans"][dim]
+            self.assertEqual(record["worldgen"]["silent_gems"][dim]["ore_features"], count)
+            self.assertEqual(len({k.replace("deepslate_", "") for k in scan["found"]}), count)
+            for ore, data in scan["found"].items():
+                self.assertTrue(ore.startswith("silentgems:"))
+                self.assertGreater(data["count"], 0)
+                self.assertEqual(len(data["at"]), 3)
+                self.assertTrue(all(abs(x - int(y)) <= scan["radius"]
+                                    for x, y in zip(data["at"], scan["center"])))
+        self.assertEqual(record["positions_verified_after_reopen"], len(record["scans"]["overworld"]["found"]))
+
+    def test_repaired_save_keeps_both_crates_and_all_six_silk_touch_drops(self):
+        record = json.loads((ROOT / "tests/max-repaired.json").read_bytes())
+        client = record["client"]
+        self.assertEqual(client["runtime"]["enabled_mods"], 119)
+        self.assertEqual(client["runtime"]["tooltip"], "jade_horizon")
+        self.assertEqual(client["runtime"]["recipe_viewer"], "jei_hzn")
+        self.assertEqual(client["jade"]["target"], "minecraft:crafting_table")
+        self.assertGreater(client["jade"]["toggle"]["title_pixels"], 0)
+        self.assertEqual(client["jei"], dict(grid_slots=9, ingredient="minecraft:apple",
+                                            output="cratedelight:apple_crate",
+                                            supplied_crates=1, retained_crates=2))
+        ores = client["powah"]
+        expected = {"powah:" + rock + "uraninite_ore" + grade: amount
+                    for rock in ("", "deepslate_")
+                    for grade, amount in (("_poor", 1), ("", 2), ("_dense", 4))}
+        self.assertEqual(ores["ordinary"], expected)
+        self.assertCountEqual(ores["silk_touch"], list(expected))
+        self.assertEqual(ores["total_raw"], sum(expected.values()))
+        self.assertTrue(ores["inventory_equal_after_reload"])
+        self.assertEqual(client["invalid_powah_loot"], 0)
+        self.assertEqual(client["invalid_repurposed_pools"], 0)
+
+    def test_split_pool_weights_preserve_each_element_and_all_metadata(self):
+        compare = runpy.run_path(str(ROOT / "tools/max_repaired.py"))["compare_pool"]
+        big = dict(element={"kind": "tunnel"}, weight=1000)
+        small = dict(element={"kind": "exit"}, weight=2)
+        source = dict(elements=[big, small], fallback="empty")
+        split = [dict(big, weight=150)] * 6 + [dict(big, weight=100), small]
+        fixed = dict(source, elements=split)
+        compare(source, fixed)
+        for bad in (source, dict(fixed, fallback="wrong"), dict(fixed, elements=split[:-1]),
+                    dict(fixed, elements=split + [small]),
+                    dict(fixed, elements=split[:-1] + [dict(small, weight=True)]),
+                    dict(fixed, elements=split[:-1] + [dict(big, weight=2)])):
+            with self.assertRaises(ValueError):
+                compare(source, bad)
+
     def test_world_variant_only_changes_pack_metadata_and_overrides(self):
         variant = TAB["metadata"]("seeded")
         self.assertNotEqual(ROW["version"], variant["version"])
@@ -170,10 +277,29 @@ class RegisteredTests(unittest.TestCase):
             self.assertEqual(record["first"]["items"], {"cratedelight:apple_crate": 2})
             self.assertEqual(record["reopen"]["items"], record["first"]["items"])
         self.assertEqual(evidence["world_override_proposal"]["sha256"], TAB["metadata"]("seeded")["sha256"])
+        start = evidence["interactions"]["setup"]
+        after = evidence["interactions"]["reopened"]
+        self.assertEqual(start["world"], after["world"])
+        self.assertEqual(start["blocks"], after["blocks"])
+        self.assertEqual(start["inventory"] | {"minecraft:iron_ingot": 2}, after["inventory"])
+        self.assertGreater(after["verified"]["foundry"]["xp_gained"], 0)
+        self.assertEqual(start["verified"]["easymagic"], after["verified"]["easymagic"])
+        self.assertEqual(start["verified"]["trinkets"]["worn_slot"],
+                         after["verified"]["trinkets"]["reopened_worn_slot"])
 
     def test_committed_report_accounts_for_every_project(self):
         report = json.loads((ROOT / "database/max-registry.json").read_bytes())
         self.assertEqual(report["candidate"], ROW["version"])
+        comparison = report["experimental"]
+        self.assertEqual(comparison["candidate"], TAB["metadata"]("repaired")["version"])
+        self.assertEqual(comparison["matched"], report["matched"] - len(comparison["additional_gaps"])
+                         + len(comparison["resolved_gaps"]))
+        self.assertLessEqual(set(comparison["additional_gaps"]) | set(comparison["resolved_gaps"]),
+                             set(CHECK["LOCK"]["repaired"]["replace"]))
+        terrain = report["terrain"]
+        self.assertEqual(terrain["candidate"], TAB["metadata"]("terrain")["version"])
+        self.assertEqual(terrain["matched"], report["matched"] - len(terrain["additional_gaps"])
+                         + len(terrain["resolved_gaps"]))
         self.assertEqual(report["matched"] + len(report["gaps"]), len(PINS))
         for kind, info in report["counts"].items():
             keys = {k for k, p in PINS.items() if p["kind"] == kind}

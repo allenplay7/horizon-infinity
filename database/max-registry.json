@@ -337,5 +337,27 @@
         "lavoide"
       ]
     }
+  },
+  "experimental": {
+    "candidate": "0.1.0-experimental.119.5",
+    "matched": 74,
+    "listed": false,
+    "additional_gaps": [
+      "powah",
+      "repurposed_structures"
+    ],
+    "resolved_gaps": []
+  },
+  "terrain": {
+    "candidate": "0.1.0-experimental.119.6",
+    "matched": 72,
+    "listed": false,
+    "additional_gaps": [
+      "powah",
+      "regions_unexplored",
+      "repurposed_structures",
+      "silentgems"
+    ],
+    "resolved_gaps": []
   }
 }

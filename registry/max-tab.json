@@ -641,5 +641,40 @@
   "seeded": {
     "version": "0.1.0-rc.119.3",
     "sha256": "81334f4250d893cf22cc672a8db5065f1a4ebac35d2a3d6e7a913451c8910964"
+  },
+  "repaired": {
+    "version": "0.1.0-experimental.119.5",
+    "description": "Private Max 119 on 0ee5716. Test the minimap, ore drops and mineshaft pool fixes. Build all 33 native mods before Play.",
+    "sha256": "6ef9198e2ea389f97f92e9d1c88f15b3cb8620fc178d86519da59e069a4e2790",
+    "replace": {
+      "chunkmap": {
+        "version": "0.3.0+infinity.2",
+        "sha256": "63914b77e7843d91894ee34577102cce2eea01963e43b61d3532444632942d8f"
+      },
+      "powah": {
+        "version": "0.2.78+infinity.loot.1",
+        "sha256": "d76cb9154bd96aa8c7eb4f0ee634a3044b68c181d490e3bccfb2f76d80354a8d"
+      },
+      "repurposed_structures": {
+        "version": "0.1.11+infinity.pools.1",
+        "sha256": "20cc89cdf955c65f3994f00162824986b3002bab65a94d21352667e494f75a8c"
+      }
+    },
+    "powah_source": "2b9b4a26d61ec647931ebabef9d05d34c393cd1f7782b16205c367680912d979"
+  },
+  "terrain": {
+    "version": "0.1.0-experimental.119.6",
+    "description": "Private Max 119 on 0ee5716. Test the minimap, ore drops and mineshaft pool fixes. Build all 33 native mods before Play.",
+    "sha256": "3dbc2bb390a044f2c38d67ff0cb56417fd691db3456c84330d024f968db7feeb",
+    "replace": {
+      "regions_unexplored": {
+        "version": "0.5.12+infinity.1",
+        "sha256": "271fbb42e4efc8ce49d37465f1bb346fc9bb6ba23e8ca02cdc6cd767c9e851da"
+      },
+      "silentgems": {
+        "version": "5.2.0+infinity.ore.1",
+        "sha256": "0731c1e0e277f83ed295ad5230a8ba847c5aad6e98a918072e7685d8746ce579"
+      }
+    }
   }
 }

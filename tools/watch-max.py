@@ -13,9 +13,9 @@ VERIFY = runpy.run_path(str(ROOT / "tools/verify-registry-release.py"))
 TAB = runpy.run_path(str(ROOT / "tools/max_tab.py"))
 
 
-def compare(index):
-    expected = TAB["pins"]("registered")
-    candidate = TAB["metadata"]("registered")
+def compare(index, target="registered"):
+    expected = TAB["pins"](target)
+    candidate = TAB["metadata"](target)
     missing = TAB["blockers"](expected, index)
     projects = {p["id"]: p for p in index["projects"]}
     key = TAB["PACK_ID"]
@@ -50,12 +50,23 @@ def compare(index):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, help="Use a saved Horizon catalog")
-    parser.add_argument("--output", type=Path, default=ROOT / "database/max-registry.json")
+    parser.add_argument("--output", type=Path, help="Save a report to this path instead of database/")
+    parser.add_argument("--target", choices=["registered", "repaired", "terrain"], default="registered")
     parser.add_argument("--require-listed", action="store_true", help="Require all exact pins and the Max entry")
     args = parser.parse_args()
     data = args.index.read_bytes() if args.index else VERIFY["download"](VERIFY["INDEX"], 32 * 1024 * 1024)
-    report = compare(json.loads(data))
-    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8", newline="\n")
+    catalog = json.loads(data)
+    report = compare(catalog, args.target)
+    if args.target == "registered":
+        for section, target in (("experimental", "repaired"), ("terrain", "terrain")):
+            other = compare(catalog, target)
+            report[section] = dict(candidate=other["candidate"], matched=other["matched"],
+                                   listed=other["listed"],
+                                   additional_gaps=sorted(other["gaps"].keys() - report["gaps"].keys()),
+                                   resolved_gaps=sorted(report["gaps"].keys() - other["gaps"].keys()))
+    filename = "max-registry.json" if args.target == "registered" else f"max-{args.target}.json"
+    output = args.output or ROOT / "database" / filename
+    output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8", newline="\n")
     print(f"Max {report['candidate']} matches {report['matched']}/{report['expected']} catalog packages. "
           f"Candidate listed: {report['listed']}.")
     return int(args.require_listed and (not report["listed"] or bool(report["gaps"])))

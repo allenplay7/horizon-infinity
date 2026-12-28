@@ -42,13 +42,13 @@ def pins(target):
         for key, record in (content | native).items():
             if key != "jade_horizon" and original[key]["version"] != record["version"]:
                 raise ValueError(f"Unreviewed Max version for {key}")
-    if target in ("cold", "registered", "seeded"):
+    if target in ("cold", "registered", "seeded", "repaired", "terrain"):
         repairs = LOCK["cold"]["replace"]
         if set(repairs) != {"clickthrough", "clumps", "item_scroller",
                             "nismos_better_double_doors", "right_click_crops"}:
             raise ValueError("Unexpected cold install rebuilds")
         content = content | repairs
-    if target in ("registered", "seeded"):
+    if target in ("registered", "seeded", "repaired", "terrain"):
         hooks = LOCK["registered"]["ports"]
         if set(hooks) != {"craftingpad", "easymagic", "grindenchantments", "ironfurnaces_foundry",
                           "radiantgear", "things", "trinkets", "universalbonemeal", "yungsbridges"}:
@@ -59,6 +59,17 @@ def pins(target):
                     or not re.fullmatch("[0-9a-f]{64}", update["source_sha256"])):
                 raise ValueError(f"Unexpected native port {key}")
             native[key] = dict(version=update["version"], sha256=update["sha256"])
+    if target in ("repaired", "terrain"):
+        patch = LOCK["repaired"]["replace"]
+        if set(patch) != {"chunkmap", "powah", "repurposed_structures"}:
+            raise ValueError("Unexpected changes in the data and HUD test")
+        content = content | {key: patch[key] for key in ("chunkmap", "repurposed_structures")}
+        native = native | {"powah": patch["powah"]}
+    if target == "terrain":
+        patch = LOCK["terrain"]["replace"]
+        if set(patch) != {"regions_unexplored", "silentgems"}:
+            raise ValueError("Unexpected changes in the terrain test")
+        content = content | patch
     result = {}
     for key, pin in sorted((content | native).items()):
         if (set(pin) != {"version", "sha256"} or not pin["version"]
@@ -120,14 +131,16 @@ def overlays(source, worlds):
 
 def native_sources(target):
     result = LOCK["native_sources"].copy()
-    if target in ("registered", "seeded"):
+    if target in ("registered", "seeded", "repaired", "terrain"):
         result.update({k: p["source_sha256"] for k, p in LOCK["registered"]["ports"].items()})
+    if target in ("repaired", "terrain"):
+        result["powah"] = LOCK["repaired"]["powah_source"]
     return result
 
 
 def metadata(target):
-    if target == "seeded":
-        return LOCK["registered"] | LOCK["seeded"]
+    if target in ("seeded", "repaired", "terrain"):
+        return LOCK["registered"] | LOCK[target]
     if target == "registered":
         return LOCK[target]
     if target == "cold":
@@ -234,7 +247,7 @@ def runtime_files(home, cache, receipt, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("target", choices=["viewers", "full", "worlds", "cold", "registered", "seeded"])
+    parser.add_argument("target", choices=["viewers", "full", "worlds", "cold", "registered", "seeded", "repaired", "terrain"])
     parser.add_argument("--source", type=Path, help="Verified Max 119 profile containing the asset ZIPs")
     parser.add_argument("--index", type=Path, help="Audit catalog pins, failing on absent or mismatched versions")
     parser.add_argument("--output", type=Path, help="Save the reviewed .hpack in this directory")
