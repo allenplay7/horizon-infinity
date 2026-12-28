@@ -33,13 +33,24 @@ def verify():
             raise ValueError("Unexpected Workshop AE2 input")
         stock = HARVEST["obtain"](base | {"file": ae2["original_file"]}, scratch, cache, False)
         fixed = tools["ae2_payload"](stock.read_bytes(), terminal)
-        with ZipFile(BytesIO(fixed)) as package:
-            HARVEST["TRIAL"]["check_paths"](package)
-            manifest = tomllib.loads(package.read("horizon-mod.toml").decode())
-            if (manifest["id"] != "ae2_horizon" or manifest["version"] != ae2["version"]
-                    or package.testzip() is not None):
-                raise ValueError("Unexpected Workshop AE2 replacement")
-        print("ae2_horizon", ae2["version"], "verified")
+        repair = STAGE["tool"]("repair-workshop")
+        controls = repair["PAIR"]["controls_pin"](ae2)
+        alternate = repair["controls_payload"](stock.read_bytes(), ae2)
+        manifests, resources = [], []
+        for pin, payload in ((ae2, fixed), (controls, alternate)):
+            with ZipFile(BytesIO(payload)) as package:
+                HARVEST["TRIAL"]["check_paths"](package)
+                manifest = tomllib.loads(package.read("horizon-mod.toml").decode())
+                if (manifest["id"] != "ae2_horizon" or manifest.pop("version") != pin["version"]
+                        or package.testzip() is not None):
+                    raise ValueError("Unexpected Workshop AE2 replacement")
+                manifest.pop("wasm")
+                manifests.append(manifest)
+                resources.append({name: package.read(name) for name in package.namelist()
+                                  if name.startswith(("data/", "assets/"))})
+            print("ae2_horizon", pin["version"], "verified")
+        if manifests[0] != manifests[1] or not resources[0] or resources[0] != resources[1]:
+            raise ValueError("AE2 job controls changed Workshop dependencies, data or assets")
         viewer = STAGE["tool"]("tool-wear")
         stock = HARVEST["obtain"](viewer["STOCK"], scratch, cache, False)
         viewer["payload"](stock.read_bytes())

@@ -373,6 +373,17 @@ def main(args):
     receipt = Path(instance["home"]) / EXTRA / "combined.json"
     hashes = json.loads(receipt.read_bytes())["native_sources"]
     source = hashes[SEEDS["MOD"]]
+    installed = json.loads((receipt.parent / PAIR["RECEIPT"]).read_bytes())
+    ae2 = PAIR["read"]("pack/workshop-terminal.json")["ae2"]
+    digest = installed["client"]["ae2_horizon"]
+    if digest == ae2["sha256"]:
+        print("Workshop AE2", ae2["version"], "(standard)")
+    else:
+        controls = PAIR["controls_pin"](ae2)
+        if digest == controls["sha256"]:
+            print("Workshop AE2", controls["version"], "(job controls)")
+        else:
+            print("Workshop AE2 legacy build. Run the Workshop repair before playing.")
     print("Workshop seed drops:", {SEEDS["CANDIDATE"]: "ATM10 (extra seeds disabled)",
                                    SEEDS["STOCK"]: "standard (extra seeds enabled)"}[source])
     print("Workshop quarry:", {QUARRY["CANDIDATE"]: "verified output rollback",

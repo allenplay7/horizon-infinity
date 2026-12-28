@@ -1,11 +1,13 @@
 """Verify the workshop manifest lock and client/server update candidates."""
 from hashlib import sha256
+from io import StringIO
 import os
 from pathlib import Path
 import runpy
 import tempfile
 import tomllib
 import unittest
+from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
 
@@ -37,6 +39,90 @@ class WorkshopUpdateTests(unittest.TestCase):
                 changed = dict(packages[role])
                 changed[min(changed)] = "0" * 64
                 lock["verify"](rows, packages | {role: changed})
+
+    def test_job_controls_reuse_only_the_stock_ae2_roles_and_compose_with_native_options(self):
+        rows = lock["read"]("workshop-update-roles")
+        key = lock["AE2"]
+        ae2 = lock["read"]("workshop-terminal")["ae2"]
+        controls = lock["read"]("outlands-controls")
+        self.assertTrue(ae2["version"].endswith("+infinity.4"))
+        self.assertTrue(controls["version"].endswith("+infinity.7"))
+        for seed, quarry in ((False, False), (True, False), (False, True), (True, True)):
+            with self.subTest(atm_seeds=seed, safe_quarry=quarry):
+                options = {"atm_seeds": seed, "safe_quarry": quarry}
+                base = lock["runtime"](**options)
+                runtime = lock["runtime"](job_controls=True, **options)
+                for side in ("client", "server"):
+                    self.assertEqual(base[side][key], ae2["sha256"])
+                    self.assertEqual(runtime[side], base[side] | {key: controls["sha256"]})
+                self.assertEqual(runtime["native"], base["native"])
+                derived = lock["variant_rows"](rows, job_controls=True, **options)
+                expected = rows["packages"][key] | {"version": controls["version"]}
+                self.assertEqual(derived["packages"], rows["packages"] | {key: expected})
+                verified = lock["verify"](derived, runtime)
+                self.assertEqual(verified[key], expected | {"sha256": controls["sha256"]})
+                self.assertNotEqual(derived["runtime_sha256"], rows["runtime_sha256"])
+                with self.assertRaisesRegex(ValueError, "hashes changed"):
+                    lock["verify"](rows, runtime)
+        self.assertEqual(rows, lock["read"]("workshop-update-roles"))
+
+    def test_job_controls_reject_legacy_and_unreviewed_stock_manifest_rows(self):
+        with self.assertRaisesRegex(ValueError, "current Workshop build"):
+            lock["runtime"](legacy_core=True, job_controls=True)
+        rows = lock["read"]("workshop-update-roles")
+        key = lock["AE2"]
+        for change in ({"version": "0.8.7-preview.12.1+infinity.6"}, {"side": "server"}):
+            baseline = rows["packages"][key] | change
+            edited = rows | {"packages": rows["packages"] | {key: baseline}}
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "AE2 manifest baseline"):
+                lock["variant_rows"](edited, job_controls=True)
+
+    def test_job_controls_compare_both_installed_wasm_hashes(self):
+        key = lock["AE2"]
+        expected = lock["runtime"](job_controls=True)
+        stock = lock["read"]("workshop-terminal")["ae2"]["sha256"]
+        legacy = lock["read"]("outlands-controls-v6")["sha256"]
+        inventory = Mock()
+        collect = lock["collect"]
+        with patch.dict(collect.__globals__, {"runtime": Mock(return_value=expected),
+                                              "tool": Mock(return_value={"inventory": inventory})}):
+            for side in ("client", "server"):
+                for digest in (stock, legacy, "0" * 64):
+                    with self.subTest(side=side, digest=digest):
+                        inventory.return_value = expected | {side: expected[side] | {key: digest}}
+                        with self.assertRaisesRegex(ValueError, "reviewed Workshop client and server archives"):
+                            collect(Path("unused-workshop-profile"), job_controls=True)
+            inventory.return_value = expected | {
+                side: expected[side] | {key: legacy} for side in ("client", "server")
+            }
+            with self.assertRaisesRegex(ValueError, "reviewed Workshop client and server archives"):
+                collect(Path("unused-workshop-profile"), job_controls=True)
+
+    def test_job_controls_command_is_read_only_and_passes_all_options(self):
+        rows = lock["read"]("workshop-update-roles")
+        options = {"atm_seeds": True, "safe_quarry": True, "job_controls": True}
+        collect = Mock(return_value=lock["variant_rows"](rows, **options))
+        main = lock["main"]
+        content = lock["LOCK"].read_bytes()
+        with tempfile.TemporaryDirectory() as temp:
+            baseline = Path(temp) / "lock.json"
+            baseline.write_bytes(content)
+            profile = Path(temp) / "profile"
+            args = [str(profile), "--atm-seeds", "--safe-quarry", "--job-controls"]
+            with patch.dict(main.__globals__, {"collect": collect, "LOCK": baseline}):
+                with patch("sys.stdout", new_callable=StringIO) as output:
+                    main(args)
+                self.assertIn("Verified 119 Workshop manifests.", output.getvalue())
+                collect.assert_called_once_with(profile, legacy_core=False, **options)
+                collect.reset_mock()
+                for mode in ("--write", "--legacy-core"):
+                    with self.subTest(mode=mode), patch("sys.stderr", new_callable=StringIO) as error:
+                        with self.assertRaises(SystemExit) as exit_code:
+                            main([*args, mode])
+                        self.assertEqual(exit_code.exception.code, 2)
+                        self.assertIn("read-only checks", error.getvalue())
+                collect.assert_not_called()
+            self.assertEqual(baseline.read_bytes(), content)
 
     def test_core_lock_tracks_the_exact_rebuilt_archive_and_preserves_legacy_comparison(self):
         rows = lock["read"]("workshop-update-roles")

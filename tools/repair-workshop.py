@@ -105,7 +105,20 @@ def stock_ae2(ae2):
     return WORKSHOP["tool"]("build-pack")["registry_file"]("ae2_horizon", pin, cache).read_bytes()
 
 
-def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False):
+def controls_payload(stock, ae2):
+    controls = PAIR["controls_pin"](ae2)
+    if sha256(stock).hexdigest() != controls["original"]:
+        raise ValueError("Unexpected stock AE2 archive for job controls")
+    payload = WORKSHOP["tool"]("outlands-ae2")["_controls_payload"](stock, controls)
+    if sha256(payload).hexdigest() != controls["sha256"]:
+        raise ValueError("Unexpected AE2 job controls archive")
+    return payload
+
+
+def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False,
+           job_controls=False, restore_controls=False):
+    if job_controls and restore_controls:
+        raise ValueError("Choose either job controls or restore controls")
     query = launcher.query
 
     def instances():
@@ -211,6 +224,22 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False):
         archive_before = ae2["previous_sha256"] if revision == "terminal" else ae2["original"]
         WORKSHOP["check_home"](original, versions, legacy=revision)
         update_archive = True
+    archive_after = ae2["sha256"]
+    if job_controls or restore_controls:
+        controls = PAIR["controls_pin"](ae2)
+        installed = recorded["client"].get("ae2_horizon")
+        if not installed or installed != recorded["server"].get("ae2_horizon"):
+            raise ValueError("The client and server AE2 archives differ")
+        if restore_controls and update_archive:
+            raise ValueError("Restore requires a current Workshop AE2 pair")
+        if update_archive:
+            if archive_before != installed:
+                raise ValueError("Unexpected previous AE2 archive for job controls")
+        elif installed not in (ae2["sha256"], controls["sha256"]):
+            raise ValueError("Unexpected Workshop AE2 archive for job controls")
+        archive_before = installed
+        archive_after = controls["sha256"] if job_controls else ae2["sha256"]
+        update_archive = archive_before != archive_after
     verify_sources(root / "native-source", old)
     requested = set()
     if safe_quarry and not protected:
@@ -262,7 +291,7 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False):
         terminal_tool = None
         if update_archive:
             receipt_updates.extend(
-                ((side, "ae2_horizon"), archive_before, ae2["sha256"]) for side in ("client", "server")
+                ((side, "ae2_horizon"), archive_before, archive_after) for side in ("client", "server")
             )
             terminal_tool = WORKSHOP["tool"]("workshop-terminal")
             if originals[mod_paths[0]] != originals[mod_paths[1]]:
@@ -271,7 +300,8 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False):
             if use_stock_archive and sha256(originals[mod_paths[0]]).hexdigest() != archive_before:
                 raise ValueError("The installed AE2 archive differs from the previous Workshop pin")
             base_ae2 = stock_ae2(ae2) if use_stock_archive else originals[mod_paths[0]]
-            payload = terminal_tool["ae2_payload"](base_ae2, terminal)
+            payload = (controls_payload(base_ae2, ae2) if job_controls
+                       else terminal_tool["ae2_payload"](base_ae2, terminal))
             updated.update(dict.fromkeys(mod_paths, payload))
         if update_core:
             patched = PAIR["core_payload"](tuple(originals[path] for path in core_files), CORE, expected=core_before)
@@ -376,6 +406,11 @@ def main():
                      help="Also prevent partial RFTools Builder quarry deposits")
     cli.add_argument("--atm-seeds", action="store_true",
                      help="Also disable extra Mystical Agriculture seed drops as in ATM10 8.8")
+    controls = cli.add_mutually_exclusive_group()
+    controls.add_argument("--job-controls", action="store_true",
+                          help="Use AE2 +infinity.7 on both sides for job-specific CPU controls")
+    controls.add_argument("--restore-controls", action="store_true",
+                          help="Restore the standard AE2 +infinity.4 on a current Workshop pair")
     cli.add_argument("--launcher", type=Path, help="Path to horizon-launcher.exe")
     args = cli.parse_args()
     native = WORKSHOP["NATIVE"]
@@ -383,7 +418,8 @@ def main():
         executable = args.launcher or Path(os.environ["LOCALAPPDATA"]) / "Programs/Horizon Launcher/horizon-launcher.exe"
         versions = native["launcher_data_folder"]().resolve() / "versions"
         instance, changed = repair(native["Launcher"](executable), versions,
-                                   safe_quarry=args.safe_quarry, atm_seeds=args.atm_seeds)
+                                   safe_quarry=args.safe_quarry, atm_seeds=args.atm_seeds,
+                                   job_controls=args.job_controls, restore_controls=args.restore_controls)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
         cli.exit(1, f"Workshop repair failed: {exc}\n")
     print("Repaired Workshop" if changed else "Workshop already repaired", instance["version"])

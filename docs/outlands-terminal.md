@@ -79,7 +79,7 @@ To undo an existing-profile upgrade, stop everyone again and repeat the repair c
 
 ## Try job-specific controls
 
-**Full Outlands only.** This optional trial makes Pause, Resume and Cancel apply to the job shown in the CPU window. It also refreshes crafting recipes after a server data reload. All clients and the host need the same build. Keep the existing Workshop and registry setups separate.
+**Use these commands only for full Outlands.** Workshop has a [separate repair command](workshop-terminal.md#try-job-specific-controls). This optional trial makes Pause, Resume and Cancel apply to the job shown in the CPU window. It also refreshes crafting recipes after a server data reload. All clients and the host need the same build. Keep the existing Workshop and registry setups separate.
 
 Back up your world and profiles, then stop every process using them. Use copies for the trial. Start from registry AE2 in full Outlands, the +infinity.4 patch above or a +infinity.6 trial with its original backup. Use the following commands from the source folder with your own paths. For solo play, omit `--server .\Server` and the pair check.
 

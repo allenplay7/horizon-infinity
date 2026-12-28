@@ -429,6 +429,17 @@ def complete(root, cache, *, reuse=None, apply=False):
     return record
 
 
+def controls_pin(ae2):
+    """Only accept the reviewed controls variant built on this Workshop repair."""
+    tools = tool("outlands-ae2")
+    stock = read("pack/pack.lock.json")["ae2_horizon"]
+    pin = tools["_controls"](stock)
+    if (ae2 != tools["TERMINAL"]["ae2"] or pin.get("patch_base") != ae2["sha256"]
+            or pin["sha256"] in (ae2["previous_sha256"], ae2["prior_archive"], ae2["earlier_archive"])):
+        raise ValueError("AE2 job controls do not match this Workshop repair")
+    return pin
+
+
 def repair_archive_digest(record, ae2):
     """Identify a published AE2-only repair input shared by both profiles."""
     digest = record["client"].get("ae2_horizon")
@@ -538,6 +549,8 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
                 raise ValueError("Update the AE2 archives before opening this Workshop version. "
                                  "Run python tools/repair-workshop.py --trust-native-code")
             expected = ae2["sha256"]
+            if record["client"].get("ae2_horizon") != expected:
+                expected = controls_pin(ae2)["sha256"]
         for side in SIDES:
             if pins[side]["ae2_horizon"] != ae2["original"]:
                 raise ValueError("Unexpected base AE2 archive")

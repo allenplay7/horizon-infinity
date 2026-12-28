@@ -12,6 +12,7 @@ from zipfile import ZipFile
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 LOCK = ROOT / "pack/workshop-update-roles.json"
+AE2 = "ae2_horizon"
 
 
 def tool(name):
@@ -47,19 +48,21 @@ def core_metadata(root=ROOT):
     return tuple(rows)
 
 
-def runtime(*, legacy_core=False, atm_seeds=False, safe_quarry=False):
+def runtime(*, legacy_core=False, atm_seeds=False, safe_quarry=False, job_controls=False):
     """Use source digests for compiled mods and archive digests for data and WASM."""
-    if legacy_core and (atm_seeds or safe_quarry):
-        raise ValueError("The seed and quarry options require the current Workshop build")
+    if legacy_core and (atm_seeds or safe_quarry or job_controls):
+        raise ValueError("Optional profiles require the current Workshop build")
     record = read("workshop-outlands")
     ae2 = read("workshop-terminal")["ae2"]
+    if job_controls:
+        ae2 = tool("complete-workshop")["controls_pin"](ae2)
     original_core, repaired_core = core_metadata()
     core_key = CORE["KEY"]
     for role in ("client", "server"):
         if record[role][core_key] != original_core["sha256"]:
             raise ValueError("Legacy Workshop Infinity Core pin changed")
         record[role][core_key] = (original_core if legacy_core else repaired_core)["sha256"]
-        record[role]["ae2_horizon"] = ae2["sha256"]
+        record[role][AE2] = ae2["sha256"]
         record[role]["vaststar"] = read("workshop-layers")["vaststar_sha256"]
     record["client"]["durabilityviewer"] = read("tool-wear")["sha256"]
     native = tool("install-workshop")["projects"](atm_seeds=atm_seeds, safe_quarry=safe_quarry)
@@ -164,9 +167,10 @@ def verify(rows, artifacts):
     return pins
 
 
-def collect(profile, *, legacy_core=False, atm_seeds=False, safe_quarry=False):
+def collect(profile, *, legacy_core=False, atm_seeds=False, safe_quarry=False, job_controls=False):
     workshop = profile / "Workshop"
-    expected = runtime(legacy_core=legacy_core, atm_seeds=atm_seeds, safe_quarry=safe_quarry)
+    expected = runtime(legacy_core=legacy_core, atm_seeds=atm_seeds, safe_quarry=safe_quarry,
+                       job_controls=job_controls)
     observed = tool("complete-workshop")["inventory"](workshop, workshop, client=profile)
     if any(observed[role] != expected[role] for role in ("client", "server")):
         raise ValueError("Expected reviewed Workshop client and server archives")
@@ -197,11 +201,11 @@ def legacy_core_rows(rows):
             "packages": rows["packages"] | {key: rule_fields(original)}}
 
 
-def variant_rows(rows, *, atm_seeds=False, safe_quarry=False):
-    """Derive an optional source fingerprint from the verified standard lock."""
+def variant_rows(rows, *, atm_seeds=False, safe_quarry=False, job_controls=False):
+    """Derive optional Workshop hashes and roles from the verified standard lock."""
     stock = runtime()
     verify(rows, stock)
-    variant = runtime(atm_seeds=atm_seeds, safe_quarry=safe_quarry)
+    variant = runtime(atm_seeds=atm_seeds, safe_quarry=safe_quarry, job_controls=job_controls)
     source = stock["native"].copy()
     for enabled, name in ((atm_seeds, "workshop-seeds"), (safe_quarry, "workshop-quarry")):
         if enabled:
@@ -210,16 +214,27 @@ def variant_rows(rows, *, atm_seeds=False, safe_quarry=False):
             if source[key] != rules["STOCK"]:
                 raise ValueError(f"Unexpected Workshop source baseline: {key}")
             source[key] = rules["CANDIDATE"]
-    if variant != stock | {"native": source}:
-        raise ValueError("Unexpected Workshop optional source inputs")
-    return rows | {"runtime_sha256": fingerprint(variant)}
+    expected = stock | {"native": source}
+    packages = rows["packages"]
+    if job_controls:
+        ae2 = read("workshop-terminal")["ae2"]
+        controls = tool("complete-workshop")["controls_pin"](ae2)
+        baseline = packages[AE2]
+        if (baseline["version"], baseline["side"]) != (ae2["version"], "both"):
+            raise ValueError("Unexpected Workshop AE2 manifest baseline")
+        packages = packages | {AE2: baseline | {"version": controls["version"]}}
+        for role in ("client", "server"):
+            expected[role] = stock[role] | {AE2: controls["sha256"]}
+    if variant != expected:
+        raise ValueError("Unexpected Workshop optional inputs")
+    return rows | {"runtime_sha256": fingerprint(variant), "packages": packages}
 
 
 def seed_rows(rows):
     return variant_rows(rows, atm_seeds=True)
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", type=Path, help="Stopped Workshop profile with its Workshop folder")
     mode = parser.add_mutually_exclusive_group()
@@ -227,19 +242,27 @@ if __name__ == "__main__":
     mode.add_argument("--legacy-core", action="store_true", help="Compare with the reviewed legacy Infinity Core archive")
     parser.add_argument("--atm-seeds", action="store_true", help="Check the one-seed build against the standard lock")
     parser.add_argument("--safe-quarry", action="store_true", help="Check the fixed Builder against the standard lock")
-    options = parser.parse_args()
-    if (options.atm_seeds or options.safe_quarry) and (options.write or options.legacy_core):
-        parser.error("The seed and quarry options are checks against the current standard lock")
-    actual = collect(options.profile, legacy_core=options.legacy_core, atm_seeds=options.atm_seeds,
-                     safe_quarry=options.safe_quarry)
+    parser.add_argument("--job-controls", action="store_true",
+                        help="Check the AE2 job controls build against the standard lock")
+    options = parser.parse_args(argv)
+    variants = {"atm_seeds": options.atm_seeds, "safe_quarry": options.safe_quarry,
+                "job_controls": options.job_controls}
+    optional = any(variants.values())
+    if optional and (options.write or options.legacy_core):
+        parser.error("Optional profiles are read-only checks against the current standard lock")
+    actual = collect(options.profile, legacy_core=options.legacy_core, **variants)
     if options.write:
         LOCK.write_bytes((json.dumps(actual, indent=2) + "\n").encode())
     else:
         expected = json.loads(LOCK.read_bytes())
         if options.legacy_core:
             expected = legacy_core_rows(expected)
-        elif options.atm_seeds or options.safe_quarry:
-            expected = variant_rows(expected, atm_seeds=options.atm_seeds, safe_quarry=options.safe_quarry)
+        elif optional:
+            expected = variant_rows(expected, **variants)
         if actual != expected:
             parser.error("Installed Workshop manifest metadata differs from the update lock")
     print(f"Verified {len(actual['packages'])} Workshop manifests.")
+
+
+if __name__ == "__main__":
+    main()

@@ -233,6 +233,12 @@ class CompleteWorkshopTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, key):
                 TOOL["verify_lock"](changed)
 
+    def test_controls_require_the_reviewed_patch_base(self):
+        ae2 = TOOL["read"]("pack/workshop-terminal.json")["ae2"]
+        self.assertEqual(TOOL["controls_pin"](ae2)["patch_base"], ae2["sha256"])
+        with self.assertRaisesRegex(ValueError, "controls"):
+            TOOL["controls_pin"](ae2 | {"sha256": "0" * 64})
+
     def test_terminal_fixes_require_matched_game_and_both_archives(self):
         read = TOOL["read"]
         current = read("pack/workshop-outlands.json")
@@ -251,6 +257,17 @@ class CompleteWorkshopTests(unittest.TestCase):
         for side in TOOL["SIDES"]:
             latest[side]["ae2_horizon"] = pair["ae2"]["sha256"]
         TOOL["verify_lock"](latest)
+        controls = deepcopy(latest)
+        pin = TOOL["controls_pin"](pair["ae2"])
+        for side in TOOL["SIDES"]:
+            controls[side]["ae2_horizon"] = pin["sha256"]
+        TOOL["verify_lock"](controls)
+        for side in TOOL["SIDES"]:
+            with self.subTest(side=side), self.assertRaises(ValueError):
+                TOOL["verify_lock"](controls | {side: latest[side]})
+        for mode in ("previous_ae2", "prior_archive"):
+            with self.assertRaises(ValueError):
+                TOOL["verify_lock"](controls, **{mode: True})
         with_model = deepcopy(latest)
         with_model["resources"]["infinity-layers.zip"] = read("pack/workshop-cinnamon.json")["resource_sha256"]
         TOOL["verify_lock"](with_model)

@@ -1,5 +1,7 @@
 # Unreleased
 
+- Existing Workshop pairs can [enable or restore job-specific AE2 controls](docs/workshop-terminal.md#try-job-specific-controls). The repair keeps the seed and quarry choices and checks both archive hashes.
+
 - [Find a dropped AE2 Crafting Storage](docs/outlands-terminal.md#check-a-saved-crafting-job) in a stopped world with `--loose-item`. In [Workshop testing](docs/workshop-terminal.md#if-your-inventory-is-full), another guest could collect the loaded block when the miner had no free slots.
 
 - The Workshop recipe report now checks [essence progression](docs/workshop-field.md#where-essence-progression-stops). The current build has the four reverse recipes and lacks the crystal upgrades.

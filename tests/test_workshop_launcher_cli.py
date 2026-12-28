@@ -1,7 +1,8 @@
 """Offline CLI and file publication checks for the Workshop launcher path."""
 
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 import io
+import json
 from pathlib import Path
 import runpy
 from tempfile import TemporaryDirectory
@@ -15,6 +16,29 @@ WORKSHOP = runpy.run_path(str(ROOT / "tools/install-workshop.py"))
 
 
 class WorkshopLauncherCliTests(unittest.TestCase):
+    def test_check_identifies_installed_job_controls_even_with_native_options(self):
+        pair = WORKSHOP["PAIR"]
+        stock = pair["read"]("pack/workshop-terminal.json")["ae2"]
+        options = PARSE(["fixture-launcher.exe", "--check-workshop"])
+        with TemporaryDirectory() as directory:
+            home = Path(directory)
+            root = home / "Workshop"
+            root.mkdir()
+            sources = {rule["MOD"]: rule["CANDIDATE"] for rule in (WORKSHOP["SEEDS"], WORKSHOP["QUARRY"])}
+            (root / "combined.json").write_text(json.dumps({"native_sources": sources}))
+            native = {"launcher_data_folder": lambda: home, "Launcher": Mock()}
+            installed = {"home": str(home), "version": "temporary"}
+            for pin, label in ((stock, "standard"), (pair["controls_pin"](stock), "job controls")):
+                record = {side: {"ae2_horizon": pin["sha256"]} for side in pair["SIDES"]}
+                (root / pair["RECEIPT"]).write_text(json.dumps(record))
+                out = io.StringIO()
+                with patch.dict(WORKSHOP["main"].__globals__, NATIVE=native, install=Mock(return_value=installed)):
+                    with redirect_stdout(out):
+                        WORKSHOP["main"](options)
+                self.assertIn(f"Workshop AE2 {pin['version']} ({label})", out.getvalue())
+                self.assertIn("extra seeds disabled", out.getvalue())
+                self.assertIn("verified output rollback", out.getvalue())
+
     def test_workshop_install_and_check_are_distinct_explicit_modes(self):
         for prefix in ([], ["--outlands"]):
             with self.subTest(prefix=prefix):

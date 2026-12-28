@@ -18,6 +18,7 @@ CORE_STOCK = (ROOT / "dist" / CORE["FILE"]).read_bytes()
 CORE_PATCHED = CORE["payload"](CORE_STOCK)
 OLD = "native-0342a42-012345abcdef"
 NEW = "native-0342a42-abcdef012345"
+CONTROLS_ARCHIVE = b"job controls WASM"
 
 
 class Launcher:
@@ -497,6 +498,168 @@ class TestWorkshopRepair(unittest.TestCase):
         self.assertEqual(tuple(path.read_bytes() for path in self.files), before)
         self.stock_ae2.assert_not_called()
         self.patch_ae2.assert_not_called()
+
+    def controls_case(self, *, current=True):
+        if current:
+            self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.launcher.builds = 0
+        self.check.reset_mock()
+        self.reuse.reset_mock()
+        self.stock_ae2.reset_mock()
+        self.patch_ae2.reset_mock()
+        ae2 = self.pins["pack/workshop-terminal.json"]["ae2"]
+        ae2["original"] = sha256(b"old WASM").hexdigest()
+        ae2["sha256"] = sha256(b"new WASM").hexdigest()
+        self.job_controls_pin = {
+            "file": ae2["file"],
+            "version": "0.8.7-preview.12.1+infinity.7",
+            "original": ae2["original"],
+            "patch_base": ae2["sha256"],
+            "sha256": sha256(CONTROLS_ARCHIVE).hexdigest(),
+        }
+        record = json.loads(self.receipt.read_bytes())
+        for side in ("client", "server"):
+            record[side]["ae2_horizon"] = ae2["sha256" if current else "original"]
+        self.receipt.write_text(json.dumps(record))
+        self.patch_controls = Mock(return_value=CONTROLS_ARCHIVE)
+        self.enterContext(patch.dict(GLOBALS, controls_payload=self.patch_controls))
+        self.enterContext(patch.dict(GLOBALS["PAIR"], controls_pin=lambda _: self.job_controls_pin))
+        return ae2
+
+    def assert_archive_switch(self, before, payload):
+        expected = json.loads(before[self.receipt])
+        digest = sha256(payload).hexdigest()
+        for side in ("client", "server"):
+            expected[side]["ae2_horizon"] = digest
+        self.assertEqual(json.loads(self.receipt.read_bytes()), expected)
+        for path, original in before.items():
+            if path != self.receipt:
+                self.assertEqual(path.read_bytes(), payload if path in self.archives else original, path.name)
+
+    def test_job_controls_opt_in_and_restore_change_only_archive_pair_and_receipt(self):
+        ae2 = self.controls_case()
+        cache = self.home / "retained-ae2.hmod"
+        cache.hardlink_to(self.archives[0])
+        before = {path: path.read_bytes() for path in self.files}
+        self.assertFalse(REPAIR(self.launcher, self.versions)[1])
+        self.assertEqual({path: path.read_bytes() for path in self.files}, before)
+        self.patch_controls.assert_not_called()
+
+        self.assertTrue(REPAIR(self.launcher, self.versions, job_controls=True)[1])
+        self.assert_archive_switch(before, CONTROLS_ARCHIVE)
+        self.patch_controls.assert_called_once_with(b"old WASM", ae2)
+        self.assertEqual(cache.read_bytes(), b"new WASM")
+        selected = {path: path.read_bytes() for path in self.files}
+        self.assertFalse(REPAIR(self.launcher, self.versions, job_controls=True)[1])
+        self.assertFalse(REPAIR(self.launcher, self.versions)[1])
+        self.assertEqual({path: path.read_bytes() for path in self.files}, selected)
+        self.patch_controls.assert_called_once()
+
+        self.assertTrue(REPAIR(self.launcher, self.versions, restore_controls=True)[1])
+        self.assert_archive_switch(selected, b"new WASM")
+        restored = {path: path.read_bytes() for path in self.files}
+        self.assertFalse(REPAIR(self.launcher, self.versions, restore_controls=True)[1])
+        self.assertEqual({path: path.read_bytes() for path in self.files}, restored)
+        self.assertEqual(self.launcher.builds, 0)
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertTrue(self.launcher.rows[0]["selected"])
+        self.reuse.assert_not_called()
+
+    def test_job_controls_can_be_selected_during_reviewed_legacy_repair(self):
+        ae2 = self.controls_case(current=False)
+        before = {path: path.read_bytes() for path in self.files}
+        with self.assertRaisesRegex(ValueError, "Restore requires a current Workshop AE2 pair"):
+            REPAIR(self.launcher, self.versions, restore_controls=True)
+        self.assertEqual({path: path.read_bytes() for path in self.files}, before)
+        self.assertEqual(self.launcher.builds, 0)
+        self.assertTrue(REPAIR(self.launcher, self.versions, job_controls=True)[1])
+        self.assertEqual(self.launcher.builds, 1)
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.patch_controls.assert_called_once_with(b"old WASM", ae2)
+        self.assertEqual([path.read_bytes() for path in self.archives], [CONTROLS_ARCHIVE] * 2)
+        record = json.loads(self.receipt.read_bytes())
+        for side in ("client", "server"):
+            self.assertEqual(record[side]["ae2_horizon"], self.job_controls_pin["sha256"])
+        self.assertEqual(self.save.read_bytes(), b"existing world")
+
+    def test_wear_repair_preserves_installed_job_controls(self):
+        self.controls_case()
+        self.assertTrue(REPAIR(self.launcher, self.versions, job_controls=True)[1])
+        self.set_stock_wear()
+        before = {path: path.read_bytes() for path in self.files}
+        archive_inodes = [path.stat().st_ino for path in self.archives]
+        self.patch_controls.reset_mock()
+        self.stock_ae2.reset_mock()
+
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        expected = json.loads(before[self.receipt])
+        expected["client"]["durabilityviewer"] = self.wear_digest
+        self.assertEqual(json.loads(self.receipt.read_bytes()), expected)
+        self.assertEqual(self.wear.read_bytes(), b"fixed wear")
+        for path in before.keys() - {self.receipt, self.wear}:
+            self.assertEqual(path.read_bytes(), before[path], path.name)
+        self.assertEqual([path.stat().st_ino for path in self.archives], archive_inodes)
+        self.patch_controls.assert_not_called()
+        self.stock_ae2.assert_not_called()
+        self.patch_ae2.assert_not_called()
+        self.assertEqual(self.launcher.builds, 0)
+
+    def test_job_controls_reject_mixed_and_unreviewed_archives_before_changes(self):
+        ae2 = self.controls_case()
+        record = json.loads(self.receipt.read_bytes())
+        for request, prior in (({"job_controls": True}, ae2["sha256"]),
+                               ({"restore_controls": True}, self.job_controls_pin["sha256"])):
+            for side in ("client", "server"):
+                record[side]["ae2_horizon"] = prior
+            self.receipt.write_text(json.dumps(record))
+            for payloads in ((b"new WASM", CONTROLS_ARCHIVE), (b"unreviewed WASM",) * 2):
+                with self.subTest(request=request, payloads=payloads):
+                    for path, payload in zip(self.archives, payloads, strict=True):
+                        path.write_bytes(payload)
+                    before = {path: path.read_bytes() for path in self.files}
+                    with self.assertRaisesRegex(ValueError, "AE2|archive"):
+                        REPAIR(self.launcher, self.versions, **request)
+                    self.assertEqual({path: path.read_bytes() for path in self.files}, before)
+                    self.assertFalse((self.workshop / ".repair-dimstorage").exists())
+
+        record["client"]["ae2_horizon"] = ae2["sha256"]
+        self.receipt.write_text(json.dumps(record))
+        before = {path: path.read_bytes() for path in self.files}
+        with self.assertRaisesRegex(ValueError, "client and server AE2 archives differ"):
+            REPAIR(self.launcher, self.versions, job_controls=True)
+        self.assertEqual({path: path.read_bytes() for path in self.files}, before)
+        self.patch_controls.assert_not_called()
+        self.stock_ae2.assert_not_called()
+        self.patch_ae2.assert_not_called()
+        self.assertEqual(self.launcher.builds, 0)
+
+    def test_job_controls_switch_in_either_direction_rolls_back_after_failed_check(self):
+        self.controls_case()
+
+        def check_failure(request, target):
+            before = {path: path.read_bytes() for path in self.files}
+            checks = 0
+
+            def fail_final_check(*_, **__):
+                nonlocal checks
+                checks += 1
+                if checks == 2:
+                    self.assert_archive_switch(before, target)
+                    raise ValueError("final controls check failed")
+
+            self.check.side_effect = fail_final_check
+            with self.assertRaisesRegex(ValueError, "final controls check failed"):
+                REPAIR(self.launcher, self.versions, **request)
+            self.assertEqual({path: path.read_bytes() for path in self.files}, before)
+            self.assertFalse((self.workshop / ".repair-dimstorage").exists())
+            self.check.side_effect = None
+
+        check_failure({"job_controls": True}, CONTROLS_ARCHIVE)
+        self.assertTrue(REPAIR(self.launcher, self.versions, job_controls=True)[1])
+        check_failure({"restore_controls": True}, b"new WASM")
+        self.assertEqual(self.launcher.builds, 0)
+        self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertTrue(self.launcher.rows[0]["selected"])
 
     def test_core_only_repair_replaces_links_without_build_or_unrelated_changes(self):
         self.assertTrue(REPAIR(self.launcher, self.versions)[1])

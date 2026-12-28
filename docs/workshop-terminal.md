@@ -23,6 +23,29 @@ If you have JEI `.17.2`, the repair can update the AE2 archives and [cinnamon sa
 
 Review the changes and choose **Back Up and Open**. If a recipe does not transfer immediately after opening the first terminal, wait a few seconds and try again. The regular Outlands profile uses a different recipe viewer.
 
+## Try job-specific controls
+
+On an existing Workshop installation, you can switch both local sides to **AE2 +infinity.7**. This version checks which order a CPU button belongs to and lets a cancelled order return its materials even if a late Pause was saved. The [restart trial](#when-cancelled-items-stay-in-the-cpu) covered an old stuck order and a genuine pause. Delayed clicks against a replacement order have only been tested in Rust.
+
+1. Let current orders finish. Close every guest, stop the host and back up the profile and world.
+2. Run both commands from the pack source folder on **every computer**. The repair handles the local client and its paired server together. Confirm each reports `+infinity.7` before anyone joins.
+
+```powershell
+python tools/repair-workshop.py --trust-native-code --job-controls
+python tools/install.py --check-workshop
+```
+
+The switch leaves the native engine alone on an up-to-date profile. It can also be combined with `--safe-quarry` and `--atm-seeds`. Earlier builds get outstanding Workshop repairs too. Later repairs keep the selected controls. To check the installed manifest metadata, use `python tools/workshop-update-lock.py PATH_TO_PROFILE --job-controls` and include the seed and quarry flags if enabled.
+
+To return to **+infinity.4**, finish any jobs, close both sides again and run these commands everywhere. This changes the AE2 archive pair and preserves your seed and quarry choices. It does not roll back your world. Keep your backup.
+
+```powershell
+python tools/repair-workshop.py --trust-native-code --restore-controls
+python tools/install.py --check-workshop
+```
+
+The switch and restore passed on a disposable staging profile with the real archives, both native options and simulated launcher selection. We checked the paired archive hashes, 119 manifests and unchanged world packs and configurations. The staging profile had no initialized world. Keep the same AE2 version on every guest and the host.
+
 ## Send raw iron to a Foundry furnace
 
 1. Open an Iron Furnace. Keep raw iron and a fuel item in your inventory.
@@ -142,7 +165,7 @@ This [dedicated server run](../tests/workshop-cpu-drop.json) used the same 1k CP
 
 In a [two-player test](../tests/workshop-return-pause.json) we took the only cell out of the drive while making eight chests. Both guests pressed Cancel together twice. The CPU kept 15 logs and four planks until storage was available. It still accepted a Pause click after cancellation. Reinstalling the cell and restarting did not clear that pause. Resume returned all 19 items once. The original 45 chests were untouched.
 
-We also tested a private Workshop copy with the `+infinity.7` controls build. It recovered the same save automatically. We used the returned materials for a new eight-chest order. The CPU stayed paused with 14 logs and eight planks across restart. After Resume we raised the tick target to 60 until the order finished. The closed save held 53 chests and no leftover ingredients. These were assisted Windows loopback tests using a Creative Energy Cell and the earlier XNet resources. On five of six starts the host fell about two seconds behind before the first guest joined. The normal Workshop repair still installs `+infinity.4`. Use the Workshop repair command above for this edition.
+We also tested a private Workshop copy with the `+infinity.7` controls build. It recovered the same save automatically. We used the returned materials for a new eight-chest order. The CPU stayed paused with 14 logs and eight planks across restart. After Resume we raised the tick target to 60 until the order finished. The closed save held 53 chests and no leftover ingredients. These were assisted Windows loopback tests using a Creative Energy Cell and the earlier XNet resources. On five of six starts the host fell about two seconds behind before the first guest joined. Fresh Workshop installs use `+infinity.4`. Use the [optional controls repair](#try-job-specific-controls) to switch.
 
 ### When both players press Cancel
 

@@ -46,6 +46,10 @@ Omit `--apply` to preview. The preview can populate the download cache. It leave
 python tools/complete-workshop.py .\trial --check
 ```
 
+## AE2 crafting controls
+
+Fresh installations use AE2 `+infinity.4`. The [optional controls repair](workshop-terminal.md#try-job-specific-controls) adds job-specific CPU buttons and recovery for a cancelled order that stayed paused. Match the version on every computer.
+
 ## Prevent duplicate quarry drops
 
 Use **the same build on every guest and the host**. [RFTools Builder 0.2.39 can duplicate items](limitations.md#quarry-output-in-workshop) if only part of a harvest fits. The optional repair checks space for every drop across both containers before completing a harvest.
