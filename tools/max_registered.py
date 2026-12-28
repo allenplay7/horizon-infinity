@@ -101,7 +101,7 @@ def declared_sides(home, expected):
     return sides
 
 
-def check_session(home, log, receipt, expected, target="registered"):
+def check_session(home, log, receipt, expected, target="registered", *, server_log=None):
     jade = runpy.run_path(str(HERE / "max_jade.py"))
     cache = jade["session_cache"](home, log)
     viewer = jade["session"](home, log)
@@ -114,7 +114,7 @@ def check_session(home, log, receipt, expected, target="registered"):
     if target in TAB["HYACINTH_TARGETS"]:
         viewer["hyacinth_verified"] = check_hyacinth(home, cache, log)
     if target == "references":
-        viewer["registrations"] = TAB["references"](home, expected, cache=cache, log=log)
+        viewer["registrations"] = TAB["references"](home, expected, cache=cache, log=log, server_log=server_log)
     return dict(viewer, server_set=sum(v != "client" for v in sides.values()),
                 client_only=sum(v == "client" for v in sides.values()))
 
@@ -189,7 +189,23 @@ def check_server(home, expected, server, log, *, target="registered", server_jar
     return result
 
 
-def verify(home, versions, instances, log=None, server=None, *, target="registered", server_jars=None):
+def check_overrides(home, row, *, require_resources=False):
+    """Report first-install defaults separately from a successful mod build."""
+    filename = f"{PACK}-{row['version']}.hpack"
+    data = NATIVE["regular"](home.parent / filename).read_bytes()
+    if sha256(data).hexdigest() != row["sha256"]:
+        raise ValueError("Installed pack archive differs from the reviewed Max version")
+    differences = TAB["override_differences"](home, data)
+    resources = [path for paths in differences.values() for path in paths
+                 if path.startswith("resourcepacks/") and path.endswith(".zip")]
+    if resources and require_resources:
+        raise ValueError("Missing or changed Max resource packs: " + ", ".join(sorted(resources))
+                         + ". Check a fresh instance before using this profile as a baseline.")
+    return dict(differences, resource_packs_match=not resources)
+
+
+def verify(home, versions, instances, log=None, server=None, *, target="registered", server_jars=None,
+           require_resources=False):
     home = NATIVE["NATIVE"]["directory"](home.absolute())
     versions = NATIVE["NATIVE"]["directory"](versions.absolute())
     if target not in TAB["STOCK_TARGETS"]:
@@ -212,16 +228,21 @@ def verify(home, versions, instances, log=None, server=None, *, target="register
         raise ValueError("Expected seed drops and safe quarry output")
     result = dict(version=row["version"], engine=tag, base=row["base"], enabled=len(expected),
                   compiled=len(pins), libraries=len(receipt["libraries"]), excluded=[])
+    if target in TAB["ART_TARGETS"] or require_resources:
+        result["defaults"] = check_overrides(home, row, require_resources=require_resources)
     if target in TAB["ART_TARGETS"]:
         result["embedded_assets_verified"] = TAB["verify_art"](TAB["art_archives"](home))
     if target == "references" and log is None:
         result["registrations"] = TAB["references"](home, expected)
-    if log is not None:
-        result["runtime"] = check_session(home, log.read_text(encoding="utf-8-sig"), receipt, expected, target)
+    server_log = None
     if server is not None:
         folder, output = server
-        result["dedicated"] = check_server(home, expected, folder, output.read_text(encoding="utf-8-sig"),
+        server_log = output.read_text(encoding="utf-8-sig")
+        result["dedicated"] = check_server(home, expected, folder, server_log,
                                            target=target, server_jars=server_jars)
+    if log is not None:
+        result["runtime"] = check_session(home, log.read_text(encoding="utf-8-sig"), receipt, expected, target,
+                                          server_log=server_log)
     return result
 
 
@@ -231,6 +252,8 @@ if __name__ == "__main__":
     parser.add_argument("versions", type=Path)
     parser.add_argument("instances", type=Path, help="Launcher instance list JSON")
     parser.add_argument("--log", type=Path, help="Also check the client log, cached mod IDs and side declarations")
+    parser.add_argument("--require-resources", action="store_true",
+                        help="Fail if the pack's default resource ZIPs are absent or changed")
     parser.add_argument("--server-jars", type=Path, help="Dedicated HORIZON_HOME/jars for the reference trial")
     parser.add_argument("--server", nargs=2, type=Path, metavar=("FOLDER", "LOG"),
                         help="Check the separate dedicated server folder and console log")
@@ -239,7 +262,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         result = verify(args.home, args.versions, read(args.instances), args.log, args.server,
-                        target=args.target, server_jars=args.server_jars)
+                        target=args.target, server_jars=args.server_jars, require_resources=args.require_resources)
         print(json.dumps(result, indent=2))
     except (ValueError, KeyError, OSError, BadZipFile, TypeError) as exc:
         parser.error(str(exc))

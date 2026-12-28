@@ -111,7 +111,6 @@
     }
   },
   "dedicated_world": "MaxReferenceServer",
-  "dedicated_players": 0,
   "removed_warning": "regions_unexplored:hyacinth_flowers",
   "remaining_warnings": {
     "first": {
@@ -148,6 +147,88 @@
         "resourcepacks/infinity-xnet.zip"
       ],
       "changed": []
+    }
+  },
+  "dedicated_startup_players": 0,
+  "upgrade_guest": {
+    "frames": 17818,
+    "profile": "direct_upgrade",
+    "players": 1,
+    "decode_errors": 0,
+    "server_mods": 104,
+    "runtime": {
+      "enabled_mods": 119,
+      "tooltip": "jade_horizon",
+      "toggle": "key.keyboard.keypad.0",
+      "recipe_viewer": "jei_hzn",
+      "verified_wasm_archives": {
+        "jade_horizon": "0.1.4"
+      },
+      "placements_verified": 6,
+      "hyacinth_verified": true,
+      "registrations": {
+        "originals": 4,
+        "definitions": 98,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+        "bound": 98,
+        "worldgen_source": "dedicated"
+      },
+      "server_set": 104,
+      "client_only": 15
+    },
+    "defaults": {
+      "missing": [
+        "options.txt",
+        "resourcepacks/elevator-chunkmap.zip",
+        "resourcepacks/infinity-layers.zip",
+        "resourcepacks/infinity-xnet.zip"
+      ],
+      "changed": [],
+      "resource_packs_match": false
+    },
+    "assisted_survival": true,
+    "jade": {
+      "empty_chest": [
+        162,
+        110,
+        160
+      ],
+      "chest_with_seven_emeralds": [
+        158,
+        110,
+        160
+      ],
+      "toggle": {
+        "size": [
+          1280,
+          720
+        ],
+        "title_pixels": 684,
+        "mod_name_pixels": 936,
+        "panel_pixels": 27928
+      }
+    },
+    "foundry": {
+      "iron_furnace": [
+        160,
+        110,
+        158
+      ],
+      "initial": {
+        "minecraft:coal": 1,
+        "minecraft:iron_ingot": 1,
+        "minecraft:raw_iron": 8
+      },
+      "jei_raw_iron": 8,
+      "output": 8,
+      "inventory": {
+        "minecraft:iron_ingot": 9
+      },
+      "xp_gained": 6,
+      "second_payout": 0,
+      "saved_stacks": [],
+      "saved_recipe_credit": {},
+      "chunk_sha256": "e5aa184788ff0515cc1cd1233674fbc0232cff64c2235ff5b4aeb81139216898"
     }
   }
 }

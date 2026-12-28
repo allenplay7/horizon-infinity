@@ -91,6 +91,34 @@ class RegisteredTests(unittest.TestCase):
         self.assertEqual(record["build"]["compiled"], len(sources))
         self.assertEqual(record["build"]["excluded"], [])
 
+    def test_upgraded_defaults_do_not_conflate_player_options_and_resource_zips(self):
+        with TemporaryDirectory() as scratch:
+            home = Path(scratch) / "home"
+            resources = home / "resourcepacks"
+            resources.mkdir(parents=True)
+            archive = home.parent / "horizon_infinity_max-fixture.hpack"
+            with ZipFile(archive, "w") as z:
+                z.writestr("overrides/resourcepacks/test.zip", b"pinned resources")
+                z.writestr("overrides/options.txt", b"defaults")
+            row = dict(version="fixture", sha256=sha256(archive.read_bytes()).hexdigest())
+            settings = home / "options.txt"
+            settings.write_bytes(b"custom settings")
+            check = CHECK["check_overrides"]
+            self.assertEqual(check(home, row), dict(missing=["resourcepacks/test.zip"],
+                                                    changed=["options.txt"], resource_packs_match=False))
+            with self.assertRaisesRegex(ValueError, "test.zip"):
+                check(home, row, require_resources=True)
+            self.assertFalse((resources / "test.zip").exists())
+            (resources / "test.zip").write_bytes(b"player's version")
+            with self.assertRaisesRegex(ValueError, "test.zip"):
+                check(home, row, require_resources=True)
+            (resources / "test.zip").write_bytes(b"pinned resources")
+            self.assertTrue(check(home, row, require_resources=True)["resource_packs_match"])
+            self.assertEqual(settings.read_bytes(), b"custom settings")
+            archive.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "reviewed Max version"):
+                check(home, row)
+
     def test_two_active_players_keep_independent_claims_and_one_payout(self):
         run = json.loads((ROOT / "tests/max-together.json").read_bytes())
         self.assertTrue(run["shutdown_seen"])

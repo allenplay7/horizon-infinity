@@ -3,6 +3,7 @@
 from hashlib import sha256, sha512
 import json
 from pathlib import Path
+import re
 import tomllib
 from zipfile import ZipFile
 
@@ -12,7 +13,7 @@ COUNTS = {"nullscape": 4, "structory": 15, "structory_towers": 21, "t_and_t": 58
 DEFINITIONS = "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
 
 
-def verify_selection(manifest, store, *, cache=None, log=""):
+def verify_selection(manifest, store, *, cache=None, log="", server_log=None):
     """Read exact data members only. Never execute, fetch or unpack a JAR."""
     jars = manifest["jar"]
     if len(jars) != 4 or {j["id"]: len(j["take"]) for j in jars} != COUNTS:
@@ -40,11 +41,28 @@ def verify_selection(manifest, store, *, cache=None, log=""):
         raise ValueError("Original definitions differ from the previously reviewed 98 entries")
     result = {"originals": len(jars), "definitions": len(definitions), "sha256": digest}
     if cache is not None:
-        result["bound"] = check_bindings(cache, jars, definitions, log)
+        generator = generation_source(log, server_log)
+        result["bound"] = check_bindings(cache, jars, definitions)
+        if generator == "dedicated":
+            result["worldgen_source"] = generator
     return result
 
 
-def check_bindings(cache, jars, definitions, log):
+def generation_source(log, server_log):
+    """A network guest receives the server's biome registry and never starts its own generator."""
+    marker = "Horizon: worldgen data loaded in"
+    if marker in log:
+        return "local"
+    guest = re.findall(r"chunkmap: map data folder worlds/mp_127_0_0_1_(\d+)\s*$", log, re.M)
+    if server_log and len(guest) == 1 and marker in server_log:
+        port = re.findall(r"Starting Minecraft server on 127\.0\.0\.1:(\d+)\s*$", server_log, re.M)
+        login = re.search(r"\[/127\.0\.0\.1:\d+\] logged in with entity id ", server_log)
+        if guest == port and login and "Horizon: first frame" in log:
+            return "dedicated"
+    raise ValueError("Missing world generation startup receipt or matching dedicated server log")
+
+
+def check_bindings(cache, jars, definitions):
     """Confirm the engine mounted these originals and used each byte-exact definition."""
     used = json.loads((cache / "horizon-mod-jar-inputs.json").read_bytes())
     rows = [entry for entry in used if PROVIDER in entry.get("owners", [])]
@@ -56,8 +74,6 @@ def check_bindings(cache, jars, definitions, log):
         if (row["owners"] != [PROVIDER] or row["side"] != "both" or row["url"] != jar["url"]
                 or any(row["jar"][field] != jar[field] for field in ("version", "sha512"))):
             raise ValueError(f"Engine used unexpected original metadata for {jar['id']}")
-    if "Horizon: worldgen data loaded in" not in log:
-        raise ValueError("Missing world generation startup receipt")
     tables = {kind: json.loads((cache / "worldgen" / (kind + "s.json")).read_bytes())
               for kind in ("structure", "biome")}
     for path, expected in definitions.items():
@@ -69,7 +85,7 @@ def check_bindings(cache, jars, definitions, log):
     return len(definitions)
 
 
-def verify(home, pin, *, store=None, cache=None, log=""):
+def verify(home, pin, *, store=None, cache=None, log="", server_log=None):
     path = home / "horizon-mods" / (PROVIDER + ".hmod")
     if sha256(path.read_bytes()).hexdigest() != pin["sha256"]:
         raise ValueError("Unreviewed reference provider")
@@ -79,4 +95,5 @@ def verify(home, pin, *, store=None, cache=None, log=""):
         manifest = tomllib.loads(package.read("horizon-mod.toml").decode())
     if manifest["id"] != PROVIDER or manifest["version"] != pin["version"]:
         raise ValueError("Unexpected reference provider ID or version")
-    return verify_selection(manifest, Path(store) if store else home / "jars", cache=cache, log=log)
+    return verify_selection(manifest, Path(store) if store else home / "jars",
+                            cache=cache, log=log, server_log=server_log)

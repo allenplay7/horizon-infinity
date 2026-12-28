@@ -125,7 +125,11 @@ Both furnace menus showed the same eight gold ingots. We sent two shift-click re
 
 This covers registration only. The optional 14 world ZIPs remain outside the stock installation. Owner and registry review of selective loading and attribution are still needed before publication.
 
-119.8.2 also moved the seven existing Hyacinth Flowers settings to the fields Horizon reads. The 119.8.3 client, reload and server no longer reported that rejection. The remaining warnings cover 170 configured features and 267 placed features. Natural flower generation is unverified. In the new Survival test Jade toggled, JEI transferred nine apples and the second crate and five Infinity items survived a restart. The dedicated test covered startup and saving without players.
+119.8.2 also moved the seven existing Hyacinth Flowers settings to the fields Horizon reads. The 119.8.3 client, reload and server no longer reported that rejection. The remaining warnings cover 170 configured features and 267 placed features. Natural flower generation is unverified. In the new Survival test Jade toggled, JEI transferred nine apples and the second crate and five Infinity items survived a restart. The dedicated test first covered startup and saving without players.
+
+We then joined that server from the direct RC1 upgrade. Jade distinguished an empty chest from one holding seven emeralds and toggled off and on. In the Foundry iron furnace, **R** on an iron ingot opened JEI. Under **Iron Furnaces Smelting**, shift-clicking **+** on raw iron moved all eight supplied pieces. One coal smelted them. The guest collected eight ingots and six XP. A second click gave nothing. The saved player had nine ingots including the original sample. The saved furnace held no items or recipe credit. The guest reported zero packet decode errors.
+
+For 119.8.1 and later, `max_registered.py` reports missing and changed defaults independently of the native engine and mod count. Add `--require-resources` to a clean baseline check to reject missing or changed resource ZIPs. Player edits to options stay visible in the report without failing that check. The tool reads the archive matching the current pack receipt, leaves edits intact and does not supply missed defaults. For a multiplayer guest on the references trial, pass the matching dedicated log and original file store so the check can verify which server loaded the generator.
 
 ## What still needs to ship
 
@@ -146,7 +150,7 @@ Use an isolated registry profile and a [verified local Max source](../docs/max.m
 python tools/watch-max.py
 python tools/watch-max.py --target references --require-listed --index $privateIndex
 python tools/max_import.py --target references --index $privateIndex --launcher $launcher --output $newShortFolder
-python tools/max_registered.py $homeDir $versions instances.json --target references --log $clientLog --server $serverFolder $serverLog --server-jars $serverJars
+python tools/max_registered.py $homeDir $versions instances.json --target references --log $clientLog --server $serverFolder $serverLog --server-jars $serverJars --require-resources
 python tools/max_modules.py
 python tools/watch-max.py --target repaired
 python tools/watch-max.py --target terrain

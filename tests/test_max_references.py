@@ -74,6 +74,23 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(save["items_after_reload"]["cratedelight:apple_crate"], 2)
         self.assertTrue(all(n > 0 for n in save["frames"]))
 
+    def test_upgraded_multiplayer_guest_keeps_its_smelting_output(self):
+        record = json.loads((ROOT / "tests/max-references.json").read_bytes())
+        guest = record["upgrade_guest"]
+        self.assertEqual(guest["defaults"]["missing"], record["direct_upgrade"]["overrides"]["missing"])
+        self.assertFalse(guest["defaults"]["resource_packs_match"])
+        self.assertEqual(guest["runtime"]["registrations"]["worldgen_source"], "dedicated")
+        self.assertEqual(guest["runtime"]["registrations"]["bound"], 98)
+        self.assertEqual(guest["decode_errors"], 0)
+        furnace = guest["foundry"]
+        ingot = "minecraft:iron_ingot"
+        self.assertEqual(furnace["initial"]["minecraft:raw_iron"], furnace["jei_raw_iron"])
+        self.assertEqual(furnace["output"], furnace["jei_raw_iron"])
+        self.assertEqual(furnace["initial"][ingot] + furnace["output"], furnace["inventory"][ingot])
+        self.assertGreater(furnace["xp_gained"], 0)
+        self.assertEqual(furnace["second_payout"], 0)
+        self.assertFalse(furnace["saved_stacks"] or furnace["saved_recipe_credit"])
+
     def test_complete_originals_and_bindings(self):
         self.assertEqual(self.verify(), dict(definitions=98, bound=98, originals=4, sha256=self.digest))
         with self.assertRaisesRegex(ValueError, "reviewed 98"):
@@ -96,6 +113,17 @@ class ReferenceTests(unittest.TestCase):
         path.write_text(json.dumps(table))
         with self.assertRaisesRegex(ValueError, "missing world registration"):
             self.verify()
+
+    def test_remote_worldgen_requires_the_matching_loopback_server(self):
+        source = TOOL["generation_source"]
+        guest = "Horizon: first frame after 1 ms\nchunkmap: map data folder worlds/mp_127_0_0_1_12345\n"
+        server = LOG + "\nStarting Minecraft server on 127.0.0.1:12345\n"
+        login = "Guest[/127.0.0.1:13579] logged in with entity id 1"
+        self.assertEqual(source(guest, server + login), "dedicated")
+        self.assertEqual(source(LOG, None), "local")
+        for other in (None, server, server.replace("12345", "12346") + login, server.replace(LOG, "") + login):
+            with self.assertRaisesRegex(ValueError, "world generation"):
+                source(guest, other)
 
     def test_missing_accepted_origins(self):
         (self.home / "horizon-mod-jar-inputs.json").write_text("[]")

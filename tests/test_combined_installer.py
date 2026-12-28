@@ -6,7 +6,7 @@ import runpy
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +17,8 @@ GLOBALS = FUNCTIONS["verify_profiles"].__globals__
 def dummy_package(folder, filename, mod_id, version):
     path = folder / filename
     with ZipFile(path, "w") as archive:
-        archive.writestr("horizon-mod.toml", f'id = "{mod_id}"\nversion = "{version}"\n')
+        # Both profiles share one expected quest hash, even across a ZIP timestamp boundary.
+        archive.writestr(ZipInfo("horizon-mod.toml"), f'id = "{mod_id}"\nversion = "{version}"\n')
     return {"version": version, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
