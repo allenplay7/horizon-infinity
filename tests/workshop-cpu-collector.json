@@ -1,0 +1,40 @@
+{
+  "ae2": {
+    "version": "0.8.7-preview.12.1+infinity.11",
+    "source": "0.8.7-preview.12.1+infinity.10",
+    "port": "0328fc0cea1e41b22aeb97802bd4678b06f04fbb",
+    "sha256": "50399e75afa73fd5de5b392bbb310cce7b068c6bacf48c49f9a8d57da5f24504",
+    "patch_sha256": "39f879937c3a5aec3b0f03915327204fd8136ef3ff518004fba9effb89632003"
+  },
+  "autopickup": {
+    "version": "1.4.21+infinity.2",
+    "sha256": "506d1720cf919a91996769777bb2625a89bcda3db778dd62488a491f1e3276b3"
+  },
+  "veinminer": {
+    "version": "0.1.3+infinity.2",
+    "sha256": "42fcc67c1f9165bf4188989e5e885b29466bc89ecd9b53799b1df7ae38ea0fdd"
+  },
+  "positions": {
+    "cpu": [408, 221, 298],
+    "side": [409, 221, 298],
+    "beneath": [408, 220, 298]
+  },
+  "paused_job": {"sequence": 229900, "remaining": 8, "held": {"oak_log": 13, "oak_planks": 12}},
+  "cases": {
+    "enabled": {"target": "cpu", "wear": 0, "cpu": "unchanged", "notice": "hopper", "hopper_enabled": true},
+    "secondary": {"target": "side", "wear": 1, "cpu": "unchanged", "notice": "hopper", "hopper_enabled": true, "vein": true, "picked_up": 1},
+    "locked": {"target": "cpu", "wear": 1, "cpu": "removed", "notice": null, "hopper_enabled": false, "picked_up": 1, "recovered_job": true},
+    "idle": {"target": "cpu", "wear": 1, "cpu": "removed", "notice": null, "hopper_enabled": true, "picked_up": 1, "idle": true},
+    "cart": {"target": "cpu", "wear": 0, "cpu": "unchanged", "notice": "cart", "cart": "near", "miner_pickup": false},
+    "distant": {"target": "cpu", "wear": 1, "cpu": "removed", "notice": null, "cart": "distant", "picked_up": 1, "recovered_job": true},
+    "returned": {"target": "cpu", "wear": 0, "cpu": "unchanged", "notice": "cart", "cart": "near"},
+    "disabled": {"target": "cpu", "wear": 1, "cpu": "removed", "notice": null, "cart": "disabled", "picked_up": 1, "recovered_job": true}
+  },
+  "cart": {
+    "near_x": 408.5,
+    "distant_x": 409.49,
+    "rail_yz": [220.0625, 298.5],
+    "push_speed": 0.2
+  },
+  "checkpoints": {"xp": [1215, 388], "drive": {"chest": 93}, "clear_ore_cells": 12}
+}

@@ -1,0 +1,105 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -4,7 +4,7 @@
+ 
+ [[package]]
+ name = "ae2-horizon-drive"
+-version = "0.8.7-preview.12.1+infinity.10"
++version = "0.8.7-preview.12.1+infinity.11"
+ dependencies = [
+  "horizon-mod-api",
+ ]
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "ae2-horizon-drive"
+-version = "0.8.7-preview.12.1+infinity.10"
++version = "0.8.7-preview.12.1+infinity.11"
+ edition = "2024"
+ license = "LGPL-3.0-or-later"
+ publish = false
+--- a/horizon-mod.toml
++++ b/horizon-mod.toml
+@@ -1,7 +1,7 @@
+ id = "ae2_horizon"
+ namespaces = ["ae2"]
+ name = "Applied Energistics 2 (Horizon preview)"
+-version = "0.8.7-preview.12.1+infinity.10"
++version = "0.8.7-preview.12.1+infinity.11"
+ description = "ME storage, automation, wireless terminals, portable cells, P2P tunnels and quantum network bridges."
+ authors = ["TeamAppliedEnergistics", "Joeypc6"]
+ api = "0.2"
+@@ -11,5 +11,5 @@
+ credits = "Unofficial Horizon port based on Applied Energistics 2 by TeamAppliedEnergistics and AlgorithmX2 et al. and the Rust port by Joeypc6. Textures and models by Ridanisaurus Rid and AlgorithmX2 et al., including the Inscriber model by Sea_Kerman. See NOTICE."
+ 
+ [wasm]
+-sha512 = "96792a60cc0b2670bd4d07497d747b725cca0f94f08572348388d8b626aaa9e6251329e0479e727c275fadf863b70cc5a7eb15dfda3455fddf611e565138d75f"
++sha512 = "01d3256fb12f7ef4ecae2015177d92efd5faf035d4f0f9ebc6623c545ca2e1d637172cc949b3657821cec613164e766123d1c61db3ea9abaf019d4cb8a5b28dc"
+ toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
+--- a/src/autocrafting.rs
++++ b/src/autocrafting.rs
+@@ -1513,6 +1513,54 @@
+     assert!(notices.first(1, "full"));
+ }
+ 
++// A pickup target only restricts players. Check both vanilla collection paths
++// before creating the drop, even when AutoPickup would normally intercept it.
++fn cpu_collector(host: &dyn ServerHost, level: LevelRef, pos: Pos) -> Option<&'static str> {
++    if level.block_state(host, neighbor(pos, Direction::Down)).is_some_and(|state| {
++        state.block().id(host) == "minecraft:hopper"
++            && state.property(&host.block_states(), "enabled").ok().flatten() == Some("true")
++    }) {
++        return Some("Lock the hopper below before mining a CPU with a crafting job.");
++    }
++    let [x, y, z] = pos.map(f64::from);
++    let nearby = level.entities_in(host, [x - 0.5, y - 2.0, z - 0.5], [x + 1.5, y + 1.0, z + 1.5])?;
++    for entity in nearby {
++        if host.minecart(entity).and_then(|cart| cart.hopper_enabled(host)) != Some(true)
++            || entity.is_alive(host) != Some(true) { continue; }
++        if let (Some(at), Some(bounds)) = (entity.position(host), entity.bounding_box(host))
++            && cart_reaches_drop(pos, at, bounds)
++        {
++            return Some("Move or disable the hopper minecart before mining a CPU with a crafting job.");
++        }
++    }
++    None
++}
++
++// Union of the possible fresh item boxes in the broken block. Match the
++// upper intake and the cart body scan. This cannot predict later movement.
++fn cart_reaches_drop(pos: Pos, [x, y, z]: [f64; 3], [lo, hi]: [[f64; 3]; 2]) -> bool {
++    let overlaps = |min: [f64; 3], max: [f64; 3]| (0..3).all(|i| {
++        let base = f64::from(pos[i]);
++        min[i] < base + 0.875 && max[i] > base + 0.125
++    });
++    overlaps([x - 0.5, y + 0.6875, z - 0.5], [x + 0.5, y + 2.0, z + 0.5])
++        || overlaps([lo[0] - 0.25, lo[1], lo[2] - 0.25], [hi[0] + 0.25, hi[1], hi[2] + 0.25])
++}
++
++#[test]
++fn cart_intake_has_strict_edges_and_a_separate_body_scan() {
++    let check = |x, y, z| cart_reaches_drop([-3, 17, 9], [x, y, z],
++        [[x - 0.49, y, z - 0.49], [x + 0.49, y + 0.7, z + 0.49]]);
++    assert!(check(-2.5, 16.0625, 9.5));
++    assert!(!check(-1.5, 16.0625, 9.5));
++    assert!(!check(-2.5, 16.0625, 8.625));
++    assert!(check(-2.5, 16.0625, 8.626));
++    assert!(!check(-2.5, 15.125, 9.5));
++    assert!(check(-2.5, 15.126, 9.5));
++    assert!(check(-1.5, 17.5, 9.5));
++    assert!(!check(-1.5, 17.875, 9.5));
++}
++
+ // A loaded CPU is a unique stack. Its job is only attached during block_drops,
+ // when it is too late to veto the break. Do not depend on a formed network.
+ pub(crate) fn guard_cpu_break(notices: &CpuNotices, host: &mut dyn ServerHost, event: &BreakBlockEvent<'_>) -> Flow {
+@@ -1534,6 +1582,8 @@
+         "Block drops must be enabled to recover this crafting job."
+     } else if !room_for_cpu(host, player, id) {
+         "Free an inventory slot before mining a CPU with a crafting job."
++    } else if let Some(reason) = cpu_collector(host, level, event.pos) {
++        reason
+     } else {
+         return Flow::Continue;
+     };

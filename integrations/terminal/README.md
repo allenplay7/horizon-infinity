@@ -109,6 +109,16 @@ The [AE2 fork change](https://github.com/allenplay7/ae2-horizon/commit/122ace536
 
 To test the Preview 12.1 backport, apply [the notice patch](ae2-controls-notice.patch) after the owner patch, then follow the same build and repack steps. It takes `+infinity.9` to `+infinity.10`. The [two-player test](../../tests/workshop-cpu-notice.json) found a remaining pickup problem with Vein Miner 0.1.3. The [Vein Miner follow-up](../veinminer/README.md) tested a fix on the same save. Keep these builds in an isolated test profile.
 
+### Checking for hoppers before mining
+
+The [AE2 fork](https://github.com/allenplay7/ae2-horizon/commit/0328fc0cea1e41b22aeb97802bd4678b06f04fbb) can stop a player from mining a block that holds a crafting job. It checks for an enabled hopper directly below or a nearby enabled hopper minecart whose intake or body could reach the new item. It tells the miner which collector to disable. It checks even when automatic pickup is on or the collector is full.
+
+For the Preview 12.1 test, apply [the collector patch](ae2-controls-collector.patch) after the notice patch, then build and repack as above. This takes `+infinity.10` to `+infinity.11`. Pair it with the [tested Vein Miner](../veinminer/README.md) and [AutoPickup](../autopickup/README.md). Stock Vein Miner can move a secondary drop to a different block after the check.
+
+In the [two-player Workshop trial](../../tests/workshop-cpu-collector.json), the miner tried to break a detached Crafting Unit holding a copy of a paused order. An active hopper stopped the break. Vein Miner removed an idle neighbor and left the job in place. A minecart rolled one block away and back between attempts. The miner could recover the job with the hopper locked, the cart away or the cart disabled. All three recovered units held 13 logs and 12 planks each. The temporary items were cleared after inspection.
+
+The check uses the collector positions at break time. A cart can roll in later, a hopper can unlock and a loose item can fall or drift. A collector outside the initial pickup area can still take a job. Keep collection paths clear until the CPU is back in your inventory. These builds remain experimental.
+
 ## Foundry JEI
 
 The [Foundry repository](https://github.com/allenplay7/iron-furnaces-horizon/blob/ffb64b0eb97d6df365501d387eaa6bff9b5b77c4/tools/stage_jei_ae2_transfer.py) maintains the JEI companion change under MIT. The Workshop installer applies [three exact substitutions](jei.json) to the verified dev.17 companion or the previous .17.1 companion before compilation. The .17.2 viewer adds the standard, compact and tall wireless crafting menus. Storage-only menus stay excluded. The changes cover the crafting menu list, manifest version and notice. The full source must match the expected digest before and after patching. Recipe placement stays with AE2's existing server handler.
