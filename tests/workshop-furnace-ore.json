@@ -1,0 +1,70 @@
+{
+  "start": [
+    1243,
+    464
+  ],
+  "combined": {
+    "cross1": {
+      "ticks": [
+        416701,
+        416702
+      ],
+      "mined": 18,
+      "gain": [
+        18,
+        4
+      ]
+    },
+    "cross2": {
+      "ticks": [
+        417000,
+        417001
+      ],
+      "mined": 16,
+      "gain": [
+        16,
+        4
+      ]
+    }
+  },
+  "ordinary": {
+    "mined": [
+      29,
+      35
+    ],
+    "gain": [
+      29,
+      35
+    ],
+    "ground_gain": [
+      0,
+      0
+    ]
+  },
+  "tagged": {
+    "mined": [
+      0,
+      33
+    ],
+    "gain": [
+      62,
+      33
+    ],
+    "ground_gain": [
+      62,
+      0
+    ],
+    "ambient": [
+      62,
+      62
+    ]
+  },
+  "early_pickup": [
+    0,
+    62
+  ],
+  "finish": [
+    1368,
+    602
+  ]
+}

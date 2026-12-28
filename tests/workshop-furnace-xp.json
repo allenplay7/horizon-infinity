@@ -1,0 +1,373 @@
+{
+  "batches": {
+    "on": {
+      "start": [
+        1215,
+        388
+      ],
+      "finish": [
+        1231,
+        408
+      ],
+      "clumps": true,
+      "version": "1.4.21+infinity.3"
+    },
+    "off": {
+      "start": [
+        1231,
+        408
+      ],
+      "finish": [
+        1243,
+        420
+      ],
+      "clumps": false,
+      "version": "1.4.21+infinity.3"
+    },
+    "solo": {
+      "start": [
+        1243,
+        420
+      ],
+      "finish": [
+        1243,
+        444
+      ],
+      "clumps": false,
+      "version": "1.4.21+infinity.4"
+    },
+    "fixed": {
+      "start": [
+        1243,
+        444
+      ],
+      "finish": [
+        1243,
+        464
+      ],
+      "clumps": true,
+      "version": "1.4.21+infinity.4"
+    }
+  },
+  "runs": {
+    "on-real": {
+      "creative": false,
+      "block": "minecraft:air",
+      "ticks": null,
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "on-pair1": {
+      "creative": false,
+      "block": "minecraft:torch",
+      "ticks": [
+        402029,
+        402031
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "on-pair2": {
+      "creative": false,
+      "block": "minecraft:torch",
+      "ticks": [
+        402244,
+        402247
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "on-creative": {
+      "creative": true,
+      "block": "minecraft:torch",
+      "ticks": [
+        402773,
+        402774
+      ],
+      "gain": [
+        4,
+        0
+      ]
+    },
+    "on-torch": {
+      "creative": false,
+      "block": "minecraft:torch",
+      "ticks": [
+        402980,
+        402981
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "on-repeat": {
+      "creative": true,
+      "block": "minecraft:torch",
+      "ticks": [
+        403117,
+        403118
+      ],
+      "gain": [
+        4,
+        0
+      ]
+    },
+    "on-snow1": {
+      "creative": false,
+      "block": "minecraft:snow",
+      "ticks": [
+        403971,
+        403978
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "on-snow2": {
+      "creative": false,
+      "block": "minecraft:snow",
+      "ticks": [
+        404221,
+        404222
+      ],
+      "gain": [
+        4,
+        0
+      ]
+    },
+    "on-snow3": {
+      "creative": false,
+      "block": "minecraft:snow",
+      "ticks": [
+        404599,
+        404600
+      ],
+      "gain": [
+        4,
+        0
+      ]
+    },
+    "off-torch1": {
+      "creative": false,
+      "block": "minecraft:torch",
+      "ticks": [
+        408908,
+        408910
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "off-torch2": {
+      "creative": false,
+      "block": "minecraft:torch",
+      "ticks": [
+        409038,
+        409040
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "off-torch3": {
+      "creative": false,
+      "block": "minecraft:torch",
+      "ticks": [
+        409168,
+        409170
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "off-creative1": {
+      "creative": true,
+      "block": "minecraft:torch",
+      "ticks": [
+        409492,
+        409493
+      ],
+      "gain": [
+        4,
+        0
+      ]
+    },
+    "off-snow1": {
+      "creative": false,
+      "block": "minecraft:snow",
+      "ticks": [
+        409622,
+        409623
+      ],
+      "gain": [
+        4,
+        0
+      ]
+    },
+    "off-snow2": {
+      "creative": false,
+      "block": "minecraft:snow",
+      "ticks": [
+        409743,
+        409744
+      ],
+      "gain": [
+        4,
+        0
+      ]
+    },
+    "solo-torch": {
+      "creative": false,
+      "block": "minecraft:torch",
+      "ticks": [
+        410938,
+        410939
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "solo-creative1": {
+      "creative": true,
+      "block": "minecraft:torch",
+      "ticks": [
+        411075,
+        411076
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "solo-snow1": {
+      "creative": false,
+      "block": "minecraft:snow",
+      "ticks": [
+        411207,
+        411209
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "solo-snow2": {
+      "creative": false,
+      "block": "minecraft:snow",
+      "ticks": [
+        411330,
+        411331
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "solo-snow3": {
+      "creative": false,
+      "block": "minecraft:snow",
+      "ticks": [
+        411451,
+        411453
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "solo-snow4": {
+      "creative": false,
+      "block": "minecraft:snow",
+      "ticks": [
+        411574,
+        411575
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "fixed-torch": {
+      "creative": false,
+      "block": "minecraft:torch",
+      "ticks": [
+        415615,
+        415616
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "fixed-creative1": {
+      "creative": true,
+      "block": "minecraft:torch",
+      "ticks": [
+        415754,
+        415755
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "fixed-snow1": {
+      "creative": false,
+      "block": "minecraft:snow",
+      "ticks": [
+        415885,
+        415887
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "fixed-snow2": {
+      "creative": false,
+      "block": "minecraft:snow",
+      "ticks": [
+        416008,
+        416009
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    },
+    "fixed-snow3": {
+      "creative": false,
+      "block": "minecraft:snow",
+      "ticks": [
+        416130,
+        416131
+      ],
+      "gain": [
+        0,
+        4
+      ]
+    }
+  },
+  "autopickup": {
+    "version": "1.4.21+infinity.4",
+    "sha256": "df6ecac92f3a3d2444538d35d2ef196a511d2b632e6b9324a8b58672c0343619",
+    "source_sha256": "e9ad6bfd9cc2bd63c69a4c3ff53fd3098b809fa744884a75179da566cd11474e"
+  },
+  "patch": "a860b8db58d91e263ca2a23a7d1dc975690a508ea6b9ab7dcf0b4afda04e000d",
+  "flags": {
+    "on": "5ed483742aeaa7a13fa666c4460be027173bf20b63b40fe46adf05020fc1546b",
+    "off": "6c7370d308bd440540baf8c792d276ded0b8b7b737217c9057beaf4505b50427"
+  }
+}

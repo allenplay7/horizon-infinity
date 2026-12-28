@@ -1,0 +1,193 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 4fa3a1c..35ba1e2 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -167,7 +167,7 @@ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+ 
+ [[package]]
+ name = "mod-autopickup"
+-version = "1.4.21+infinity.3"
++version = "1.4.21+infinity.4"
+ dependencies = [
+  "horizon-mod-api",
+  "log",
+diff --git a/Cargo.toml b/Cargo.toml
+index 76bc97f..46d2457 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "mod-autopickup"
+-version = "1.4.21+infinity.3"
++version = "1.4.21+infinity.4"
+ edition = "2024"
+ license = "AGPL-3.0-only"
+ publish = false
+diff --git a/horizon-mod.toml b/horizon-mod.toml
+index edf987d..01cba27 100644
+--- a/horizon-mod.toml
++++ b/horizon-mod.toml
+@@ -1,6 +1,6 @@
+ id = "autopickup"
+ name = "AutoPickup"
+-version = "1.4.21+infinity.3"
++version = "1.4.21+infinity.4"
+ description = "What you break, kill or harvest goes straight into your inventory, and only yours."
+ authors = ["Lukarbonite"]
+ license = "AGPL-3.0"
+@@ -11,5 +11,5 @@ side = "server"
+ capabilities = ["registries"]
+ 
+ [wasm]
+-sha512 = "9fa93082eddf0a52627dc27d1014e7ea4f6c50d1fcfde5d5875d14356c166c13f48a52542c754d56a437a62ab0ef04aa6165567cb0477aa5a194e335276ba987"
++sha512 = "22db050630a098288f0796bd855104a9e7ca19184da7b72117bf89845e63749a8f7b8357974aba257688aa2d0b5da351e3531b83fcef78192fc6abe707bb5b92"
+ toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
+diff --git a/src/lib.rs b/src/lib.rs
+index abce7e4..b4d20fe 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -17,7 +17,7 @@ use menu::Button;
+ use mod_api::{
+     AttackEntityEvent, BlockDropsEvent, BreakBlockEvent, Config, ConfigKind, ConfigLoadingEvent, ConfigReloadingEvent,
+     CommandArgumentValue, CommandSource, Compound, CustomClickActionEvent,
+-    EntityJoinLevelEvent, EntityLeaveLevelEvent, ExperienceOrbMergeEvent, Flow, Hooks, HostSide, ItemStack,
++    EntityJoinLevelEvent, EntityLeaveLevelEvent, ExperienceOrbMergeEvent, Flow, FurnaceExtractEvent, Hooks, HostSide, ItemStack,
+     LevelDimension, LevelHost, LevelRandomHost, LivingDamagePostEvent, LivingDropsEvent, LivingExperienceDropEvent, LootDropsEvent,
+     PlayerDestroyedBlockEvent, PlayerCommandEvent, PlayerCommandsSentEvent, PlayerLeavingEvent, PlayerLoggedInEvent, PlayerRef, RegisterCommandsEvent, RegisterConfigsEvent, Registrar,
+     RegistrationContext, RightClickBlockEvent, RunModCommandEvent, ServerAboutToStartEvent, ServerHost,
+@@ -212,6 +212,14 @@ impl Hooks for Mod {
+         Flow::Continue
+     }
+ 
++    // Dedicated guests pop furnace XP at their feet immediately after this
++    // event. Let those orbs use normal pickup even beside a fresh break.
++    fn furnace_extract(&self, host: &mut dyn ServerHost, event: &mut FurnaceExtractEvent<'_>) {
++        let Some(player) = host.player(event.player) else { return };
++        let Some((dimension, at)) = whereabouts(host, player.entity().id()) else { return };
++        self.state().owners.furnace_extract(dimension, at);
++    }
++
+     // Before Clumps writes the combined value. A spawning orb absorbed by
+     // an existing one never reaches orb_joins. Keep the original untouched
+     // and let the normal join listener determine the new orb's owner.
+diff --git a/src/owners.rs b/src/owners.rs
+index 06ca3fc..fb879f5 100644
+--- a/src/owners.rs
++++ b/src/owners.rs
+@@ -70,6 +70,9 @@ pub struct Owners<B> {
+     attack: Option<Attack>,
+     /// Where the game is about to spawn block drops, and whose they are, if anyone's.
+     announced: HashMap<String, HashMap<Spot, Option<u128>>>,
++    // Guest furnace output spawns its XP synchronously at the player's feet.
++    // Keep this separate from the item announcements at those coordinates.
++    furnace: Option<(&'static str, [f64; 3])>,
+     broken: Vec<Broken<B>>,
+     mined: HashMap<String, HashMap<[i32; 3], u128>>,
+     mined_count: usize,
+@@ -81,13 +84,16 @@ pub struct Owners<B> {
+ 
+ impl<B> Default for Owners<B> {
+     fn default() -> Self {
+-        Self { tick: 0, action: None, attack: None, announced: HashMap::new(), broken: Vec::new(),
++        Self { tick: 0, action: None, attack: None, announced: HashMap::new(), furnace: None, broken: Vec::new(),
+             mined: HashMap::new(), mined_count: 0, overflow: false, chains: Vec::new(), clicked: Vec::new() }
+     }
+ }
+ 
+ impl<B: PartialEq> Owners<B> {
+     pub fn begin_block(&mut self, player: u128, dimension: &str, pos: [i32; 3], kind: ActionKind) {
++        if kind == ActionKind::Break {
++            self.furnace = None;
++        }
+         let margin = if kind == ActionKind::Break { BREAK_MARGIN } else { USE_MARGIN };
+         self.action = Some(Action {
+             player,
+@@ -161,6 +167,7 @@ impl<B: PartialEq> Owners<B> {
+     }
+ 
+     pub fn remember_broken(&mut self, player: u128, dimension: &str, pos: [i32; 3], block: B) {
++        self.furnace = None;
+         // A completed break supersedes earlier use of this cell. A later
+         // harvest can still claim its items without taking the mining XP.
+         self.clicked.retain(|(_, d, p)| d != dimension || *p != pos);
+@@ -252,8 +259,17 @@ impl<B: PartialEq> Owners<B> {
+             .map(|c| c.player)
+     }
+ 
++    pub fn furnace_extract(&mut self, dimension: &'static str, at: [f64; 3]) {
++        // The next extraction replaces this one. The engine can emit several
++        // orb denominations during each take, so keep it past the first join.
++        self.furnace = Some((dimension, at));
++    }
++
+     /// Who an orb appearing at `at` belongs to: only breaking a block gives block XP.
+     pub fn owner_of_orb(&self, dimension: &str, at: [f64; 3]) -> Option<u128> {
++        if self.furnace == Some((dimension, at)) {
++            return None;
++        }
+         if let Some(owner) = self.announced_at(dimension, at) {
+             return owner;
+         }
+@@ -277,6 +293,7 @@ impl<B: PartialEq> Owners<B> {
+     pub fn end_actions(&mut self) {
+         self.action = None;
+         self.attack = None;
++        self.furnace = None;
+         self.announced.clear();
+         self.clicked.clear();
+     }
+@@ -314,6 +331,54 @@ mod tests {
+         Owners::default()
+     }
+ 
++    #[test]
++    fn furnace_extraction_is_not_a_nearby_break_even_for_multiple_orbs() {
++        let pos = [408, 220, 298];
++        let centre = [408.5, 220.5, 298.5];
++        for feet in [[409.1, 220.0, 298.5], [408.9, 220.0, 298.5]] {
++            for survival in [true, false] {
++                let mut o = owners();
++                o.begin_block(A, WORLD, pos, ActionKind::Break);
++                o.block_removed(A, WORLD, pos);
++                if survival {
++                    o.remember_broken(A, WORLD, pos, "snow");
++                }
++                assert_eq!(o.owner_of_orb(WORLD, feet), Some(A));
++                o.furnace_extract(WORLD, feet);
++                // A four-point payout can join as a three and a one.
++                for _ in 0..2 {
++                    assert_eq!(o.owner_of_orb(WORLD, feet), None);
++                }
++                assert_eq!(o.owner_of_orb(WORLD, centre), Some(A));
++                assert_eq!(o.owner_of_item(WORLD, feet), Some(A));
++                o.announce(Some(B), WORLD, feet);
++                assert_eq!(o.owner_of_item(WORLD, feet), Some(B));
++                assert_eq!(o.owner_of_orb(WORLD, feet), None);
++            }
++        }
++    }
++
++    #[test]
++    fn furnace_exclusion_ends_before_a_later_break_and_does_not_cross_levels() {
++        let mut o = owners();
++        let pos = [0, 64, -1];
++        let centre = [0.5, 64.5, -0.5];
++        let nether = "minecraft:the_nether";
++        o.remember_broken(A, WORLD, pos, "ore");
++        o.remember_broken(B, nether, pos, "ore");
++        o.furnace_extract(WORLD, centre);
++        assert_eq!(o.owner_of_orb(nether, centre), Some(B));
++        assert_eq!(o.owner_of_orb(WORLD, centre), None);
++        o.begin_block(A, WORLD, pos, ActionKind::Break);
++        assert_eq!(o.owner_of_orb(WORLD, centre), Some(A));
++        o.furnace_extract(WORLD, centre);
++        o.remember_broken(B, WORLD, pos, "ore");
++        assert_eq!(o.owner_of_orb(WORLD, centre), Some(B));
++        o.furnace_extract(WORLD, centre);
++        o.end_actions();
++        assert_eq!(o.owner_of_orb(WORLD, centre), Some(B));
++    }
++
+     #[test]
+     fn neighboring_veins_use_their_own_block_before_overlapping_margins() {
+         for order in [[A, B], [B, A]] {
