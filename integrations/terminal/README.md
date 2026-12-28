@@ -101,6 +101,14 @@ To build the Preview 12.1 trial, apply [the second patch](ae2-controls-owner.pat
 
 The pickup target does not prevent despawning, explosions or another player mining a shared CPU. We tested automation separately on the same server with no guests. We summoned copies of the earlier job stack and plain 1k storage with a synthetic pickup target and a 300-tick pickup delay. After 16 ticks both a stationary hopper and a hopper minecart had collected each type in separate rounds. The job components survived intact. Other drop handlers and unmatched spawns still need testing. Neither trial is installed by default.
 
+### Loaded Crafting Unit and mining notices
+
+The [plain-unit test](../../tests/workshop-cpu-plain.json) put the job on a Crafting Unit, then removed the other CPU blocks. A full inventory still stopped the break even when the CPU screen no longer showed an active job. The HUD captures did not show the explanation.
+
+The [AE2 fork change](https://github.com/allenplay7/ae2-horizon/commit/122ace536b97ba30f2ccc93a7564cc30d60f2b4e) sends a private chat line to the player mining the block. Repeated warnings for the same reason are suppressed for 60 server ticks. A different player or a different reason gets its own timer. All timers clear on server shutdown.
+
+To test the Preview 12.1 backport, apply [the notice patch](ae2-controls-notice.patch) after the owner patch, then follow the same build and repack steps. It takes `+infinity.9` to `+infinity.10`. The [two-player test](../../tests/workshop-cpu-notice.json) found a remaining pickup problem with Vein Miner 0.1.3. The [Vein Miner follow-up](../veinminer/README.md) tested a fix on the same save. Keep these builds in an isolated test profile.
+
 ## Foundry JEI
 
 The [Foundry repository](https://github.com/allenplay7/iron-furnaces-horizon/blob/ffb64b0eb97d6df365501d387eaa6bff9b5b77c4/tools/stage_jei_ae2_transfer.py) maintains the JEI companion change under MIT. The Workshop installer applies [three exact substitutions](jei.json) to the verified dev.17 companion or the previous .17.1 companion before compilation. The .17.2 viewer adds the standard, compact and tall wireless crafting menus. Storage-only menus stay excluded. The changes cover the crafting menu list, manifest version and notice. The full source must match the expected digest before and after patching. Recipe placement stays with AE2's existing server handler.

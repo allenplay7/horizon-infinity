@@ -11,3 +11,5 @@ integrations/terminal/LICENSE -text whitespace=-blank-at-eof,cr-at-eol
 integrations/terminal/COPYING.GPL-3.0 -text whitespace=-blank-at-eof,cr-at-eol
 integrations/terminal/ae2.patch -text whitespace=-blank-at-eol
 integrations/terminal/ae2-controls*.patch -text whitespace=-blank-at-eol
+integrations/veinminer/crafting-job.patch -text whitespace=-blank-at-eol
+integrations/veinminer/LICENSE -text whitespace=-blank-at-eof,cr-at-eol

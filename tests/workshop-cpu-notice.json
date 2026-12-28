@@ -1,0 +1,31 @@
+{
+  "version": "0.8.7-preview.12.1+infinity.10",
+  "source": "0.8.7-preview.12.1+infinity.9",
+  "port": "122ace536b97ba30f2ccc93a7564cc30d60f2b4e",
+  "sha256": "e016d93cd609036537bb57b34d6a3736608d2d579311b7d001647e2e8d999f8e",
+  "patch_sha256": "ab0ec61ef83d0c4959c39fc643bcd41beed200d07d984b556eac054397cc562c",
+  "setup": "Windows dedicated Workshop with two Survival guests. Continued the stopped plain Crafting Unit test. The original chests stayed in the miner's inventory.",
+  "notice": {
+    "cooldown_ticks": 60,
+    "rapid_attempt_start_gap_ticks": 29,
+    "miner_chat_counts": [0, 1, 1, 2],
+    "other_guest_chat_counts": [0, 0, 0, 0]
+  },
+  "direct_recovery": {
+    "removed_wool": 64,
+    "pick_wear": 1,
+    "ordinary_units_kept": 2
+  },
+  "vein": {
+    "occupied_before": 35,
+    "planned": 3,
+    "broken": 3,
+    "miner_ordinary_units": 2,
+    "visitor_loaded_units": 1,
+    "pickup_target_present": false,
+    "job_sequence": 223480,
+    "chests_remaining": 8,
+    "in_flight_before_break": 1,
+    "held_and_returned": {"oak_log": 14, "oak_planks": 8}
+  }
+}

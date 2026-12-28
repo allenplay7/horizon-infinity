@@ -1,0 +1,36 @@
+{
+  "version": "0.8.7-preview.12.1+infinity.9",
+  "sha256": "f72b72f7a126acda814f022cb699608697ae94fb4da611b93d7722a4bac14b98",
+  "setup": "One Survival guest on a Windows dedicated Workshop test host. Supplied 16 logs, two Crafting Units and blue wool. Moved the original 85 chests into the guest inventory before submitting a real order.",
+  "members": {
+    "plain": [406, 220, 298],
+    "base": [406, 220, 299],
+    "corner": [406, 221, 298],
+    "top": [406, 221, 299]
+  },
+  "drive_start": {"chest": 85},
+  "drive_loaded": {"oak_log": 16},
+  "paused_job": {
+    "sequence": 215364,
+    "output": "chest",
+    "remaining": 8,
+    "held": {"oak_log": 15, "oak_planks": 4},
+    "queued": {"oak_planks": 15, "chest": 8},
+    "in_flight": 0
+  },
+  "vein_miner": {
+    "occupied_slots": 36,
+    "filler_added": 2048,
+    "planned": 3,
+    "broken": 2,
+    "ordinary_units_dropped": 2,
+    "pick_wear": 2
+  },
+  "incomplete": {
+    "filler_removed": 128,
+    "ordinary_blocks_recovered": {"ae2:crafting_unit": 2, "ae2:1k_crafting_storage": 1},
+    "pick_wear_removing_storage": 1,
+    "pick_wear_on_refusal": 0,
+    "drops_on_refusal": 0
+  }
+}

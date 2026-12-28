@@ -69,6 +69,7 @@ The [extra structure test](structures.md) covered solo play and one guest on a l
 
 | Issue | What it means for players |
 | --- | --- |
+| Vein Miner and AE2 | [Mining several units](workshop-terminal.md#mining-several-units-at-once) can fill your last slot and leave a loaded unit where another player can collect it. Release the vein key, let the order finish and check that its materials are in storage before dismantling a CPU. |
 | Cursor items on disconnect | In [two-player Workshop](workshop-pair.md), leaving with a stack on the cursor dropped it beside the chest. Another guest collected it. A [lost connection with one free slot](workshop-pair.md#full-inventories-and-lost-connections) dropped both the cursor stack and the crafting ingredient. Put valuables in inventory and close the menu before leaving. |
 | Limited upgrade testing | One [additive test](trial-results.md#adding-mods-to-an-existing-world) passed on the same nightly. No certified upgrade path. Keep the original world and backups with their profile. |
 | Incomplete survival route | A [Survival run](survival-tech.md#from-an-empty-inventory) reached an Iron Furnace and automatic hopper extraction with resource searches. A separate [Workshop run](survival-tech.md#automatic-iron-processing) generated power and processed iron automatically. A [full Outlands guest](outlands-power-cost.md#dedicated-survival-crafting-check) started empty and crafted and powered a normal digital storage network with supplied materials. Acquiring every ingredient in Survival remains unverified. |

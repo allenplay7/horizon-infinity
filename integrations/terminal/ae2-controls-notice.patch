@@ -1,0 +1,143 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -4,7 +4,7 @@
+ 
+ [[package]]
+ name = "ae2-horizon-drive"
+-version = "0.8.7-preview.12.1+infinity.9"
++version = "0.8.7-preview.12.1+infinity.10"
+ dependencies = [
+  "horizon-mod-api",
+ ]
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "ae2-horizon-drive"
+-version = "0.8.7-preview.12.1+infinity.9"
++version = "0.8.7-preview.12.1+infinity.10"
+ edition = "2024"
+ license = "LGPL-3.0-or-later"
+ publish = false
+--- a/horizon-mod.toml
++++ b/horizon-mod.toml
+@@ -1,7 +1,7 @@
+ id = "ae2_horizon"
+ namespaces = ["ae2"]
+ name = "Applied Energistics 2 (Horizon preview)"
+-version = "0.8.7-preview.12.1+infinity.9"
++version = "0.8.7-preview.12.1+infinity.10"
+ description = "ME storage, automation, wireless terminals, portable cells, P2P tunnels and quantum network bridges."
+ authors = ["TeamAppliedEnergistics", "Joeypc6"]
+ api = "0.2"
+@@ -11,5 +11,5 @@
+ credits = "Unofficial Horizon port based on Applied Energistics 2 by TeamAppliedEnergistics and AlgorithmX2 et al. and the Rust port by Joeypc6. Textures and models by Ridanisaurus Rid and AlgorithmX2 et al., including the Inscriber model by Sea_Kerman. See NOTICE."
+ 
+ [wasm]
+-sha512 = "549c126b0cdc73ec6f5d406f2de5901e7beb5fe817d590dacca361333827b7029b7bc886fb2a47953a0aa61eab27cd21ee357fc81d3273f64e22e131e19c5a95"
++sha512 = "96792a60cc0b2670bd4d07497d747b725cca0f94f08572348388d8b626aaa9e6251329e0479e727c275fadf863b70cc5a7eb15dfda3455fddf611e565138d75f"
+ toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
+--- a/src/autocrafting.rs
++++ b/src/autocrafting.rs
+@@ -1468,9 +1468,54 @@
+     *event.reply = BlockEntityTickReply::Changed;
+ }
+ 
++// Another HUD can replace an action-bar message immediately. Use private
++// chat, but coalesce repeated denials from a held tool or a vein break.
++#[derive(Default)]
++pub(crate) struct CpuNotices(Mutex<HashMap<(u128, &'static str), u8>>);
++
++impl CpuNotices {
++    fn first(&self, player: u128, reason: &'static str) -> bool {
++        let mut recent = self.0.lock().unwrap();
++        if let std::collections::hash_map::Entry::Vacant(slot) = recent.entry((player, reason)) {
++            slot.insert(60);
++            true
++        } else {
++            false
++        }
++    }
++
++    pub(crate) fn tick_end(&self) {
++        self.0.lock().unwrap().retain(|_, ticks| {
++            *ticks -= 1;
++            *ticks != 0
++        });
++    }
++
++    pub(crate) fn clear(&self) {
++        self.0.lock().unwrap().clear();
++    }
++}
++
++#[test]
++fn cpu_notice_cooldown_is_per_player_and_reason() {
++    let notices = CpuNotices::default();
++    assert!(notices.first(1, "full"));
++    assert!(!notices.first(1, "full"));
++    assert!(notices.first(2, "full"));
++    assert!(notices.first(1, "tool"));
++    for _ in 0..59 {
++        notices.tick_end();
++        assert!(!notices.first(1, "full"));
++    }
++    notices.tick_end();
++    assert!(notices.first(1, "full"));
++    notices.clear();
++    assert!(notices.first(1, "full"));
++}
++
+ // A loaded CPU is a unique stack. Its job is only attached during block_drops,
+ // when it is too late to veto the break. Do not depend on a formed network.
+-pub(crate) fn guard_cpu_break(host: &mut dyn ServerHost, event: &BreakBlockEvent<'_>) -> Flow {
++pub(crate) fn guard_cpu_break(notices: &CpuNotices, host: &mut dyn ServerHost, event: &BreakBlockEvent<'_>) -> Flow {
+     if event.cancelled { return Flow::Continue; }
+     let Some(state) = host.block_state_string(event.state) else { return Flow::Continue; };
+     let id = state.split('[').next().unwrap_or_default();
+@@ -1492,7 +1537,9 @@
+     } else {
+         return Flow::Continue;
+     };
+-    let _ = player.action_bar(host, Text::literal(message));
++    if notices.first(player.uuid(), message) {
++        let _ = player.tell(host, Text::literal(message));
++    }
+     Flow::Cancel
+ }
+ 
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -87,6 +87,7 @@
+ #[derive(Default)]
+ struct Mod {
+     cpu_drops: autocrafting::CpuDrops,
++    cpu_notices: autocrafting::CpuNotices,
+     terminals: std::sync::Arc<terminal::Terminals>,
+     buses: std::sync::Arc<buses::Buses>,
+     bus_items: std::sync::OnceLock<[ItemKey; buses::Kind::COUNT]>,
+@@ -419,7 +420,7 @@
+ 
+     #[listener(priority = 100)]
+     fn break_block(&self, host: &mut dyn ServerHost, event: &mut BreakBlockEvent<'_>) -> Flow {
+-        autocrafting::guard_cpu_break(host, event)
++        autocrafting::guard_cpu_break(&self.cpu_notices, host, event)
+     }
+ 
+     fn left_click_block(&self, host: &mut dyn ServerHost, event: &mut LeftClickBlockEvent) -> Flow {
+@@ -455,6 +456,7 @@
+     fn server_tick(&self, host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>) {
+         if matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
+             self.cpu_drops.tick_end();
++            self.cpu_notices.tick_end();
+         }
+         #[cfg(target_arch = "wasm32")]
+         if matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
+@@ -530,6 +532,7 @@
+ 
+     fn server_stopping(&self, _: &mut dyn ServerHost, _: &mut ServerStoppingEvent) {
+         self.cpu_drops.clear();
++        self.cpu_notices.clear();
+         #[cfg(target_arch = "wasm32")]
+         transfer_index::reset();
+         self.compass.reset();

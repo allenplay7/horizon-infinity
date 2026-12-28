@@ -169,6 +169,16 @@ A [follow-up trial](../tests/workshop-cpu-pickup.json) reserved the loose item f
 
 **Check below the CPU before mining.** A hopper and a hopper minecart each collected a test copy of the job even with a player pickup target and a 300-tick delay. Lock the hopper and move the cart away first. If a CPU goes missing, check both inventories and any connected storage. We found the job and all 16 logs inside the collected CPU item. In a stopped save, use the [hopper minecart check](outlands-terminal.md#check-a-saved-crafting-job) with the cart’s block coordinates and slot number. A second cart at the same coordinates makes the result ambiguous.
 
+#### Mining several units at once
+
+**Release the Vein Miner key before breaking a CPU.** A plain Crafting Unit can hold a job even when the structure is incomplete. If the display looks idle after you removed a different block, put the missing block back and check the order before mining again.
+
+In the [full-inventory trial](../tests/workshop-cpu-plain.json), Vein Miner targeted three plain units. Two ordinary units dropped. The one with the job stayed in place. Removing the 1k storage disabled the CPU, but its saved job still contained 15 logs and four planks.
+
+The [next build](../tests/workshop-cpu-notice.json) told the miner privately to free a slot. One empty slot worked for a single block. With three blocks and Vein Miner 0.1.3, two ordinary units shared that last slot. The unit holding the order landed on the ground and the other player could collect it. Putting it back returned all 14 logs and eight planks. These tests used supplied materials on a private server.
+
+A [private Vein Miner patch](../integrations/veinminer/README.md) kept the loaded drop at its original location. With automatic pickup enabled, the miner received the loaded unit in the last slot and the two ordinary units fell together. With automatic pickup disabled for the miner, the visitor could stand on the loaded item but could not collect it. The miner recovered the job and crafted all eight chests from the returned materials. [Trial results](../tests/workshop-vein-miner.json)
+
 ### When cancelled items stay in the CPU
 
 **Restore a writable cell and check the CPU.** On `+infinity.4`, if you know a teammate already cancelled this order and the CPU says *Crafting job paused*, press **Resume** once. Verify the materials in the terminal before ordering again. Resume on an unfinished order continues crafting.
