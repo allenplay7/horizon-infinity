@@ -6,7 +6,7 @@ Explore villages, collect metals from Vast Ores and carry a quarry's worth of st
 
 ## Launcher editions
 
-We maintain three separate launcher IDs. Each edition gets its own settings and saves. The Plus and Max builds below are local release candidates awaiting public submission. Only Outlands is currently listed.
+We maintain three separate launcher IDs. Each edition gets its own settings and saves. The [Plus and Max release candidates](https://github.com/allenplay7/horizon-infinity/releases/tag/launcher-0.1.0-rc.1) are submitted in [registry PR #4284](https://github.com/horizon-rust/horizon-mods/pull/4284). Until Horizon publishes the updated catalog, only Outlands is available in search.
 
 | Search for | Mods | Who should choose it |
 | --- | ---: | --- |

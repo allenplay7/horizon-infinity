@@ -16,7 +16,7 @@ Outlands keeps the original ID to protect existing installations. Use one world 
 
 On Windows, Launcher 0.2.147 found Outlands on the public Horizon source, imported RC4 and reported 49 installed mods. The signed-in launcher's Play command reached new worlds on both 0342a42 and 0ee5716. The three-edition test used a private candidate index, the stock launcher and verified registry files. We checked the three separate instance paths, every enabled mod, all six display settings and the launcher's own list of installed versions and hashes. The registry checker pinned to ee172b7 accepted both new packages.
 
-The launcher's Play command opened each candidate offscreen on 0ee5716. In Survival, we supplied nine apples and a table. Each player crafted one crate, saved, reopened the same world and kept the table and exact inventory. Max also kept a supplied Certus Quartz Crystal and Advanced Component. These are startup and early crafting checks. A late disconnect notice appeared on shutdown. Public catalog import of Plus and Max, multiplayer, machines under load and long sessions still need testing.
+The launcher's Play command opened each candidate offscreen on 0ee5716. In Survival, we supplied nine apples and a table. Each player crafted one crate, saved, reopened the same world and kept the table and exact inventory. Max also kept a supplied Certus Quartz Crystal and Advanced Component. These are startup and early crafting checks. A late disconnect notice appeared on shutdown. After [registry review](https://github.com/horizon-rust/horizon-mods/pull/4284), check public catalog import of Plus and Max. Multiplayer, machines under load and long sessions still need testing.
 
 ### Known issues
 
