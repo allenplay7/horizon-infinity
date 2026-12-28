@@ -13,14 +13,20 @@ from test_workshop_core_pair import CAPTURES, ROOT, TESTS
 
 PREP = runpy.run_path(str(ROOT / "tools/prepare-workshop-mining.py"))
 PINS = PREP["PINS"]
+LEGACY_PINS = PREP["MINING"]["trial_pins"](legacy=True)
 TRIAL = json.loads((TESTS / "workshop-cpu-collector.json").read_bytes())
+FURNACE = json.loads((TESTS / "workshop-furnace-xp.json").read_bytes())["autopickup"]
 
 
 class MiningSources(unittest.TestCase):
     def test_trial_uses_the_exact_archives_from_multiplayer(self):
         for key, name in zip(PREP["MINING"]["KEYS"], ("ae2", "veinminer", "autopickup"), strict=True):
             pin = PINS[key]
-            self.assertEqual((pin["version"], pin["sha256"]), (TRIAL[name]["version"], TRIAL[name]["sha256"]))
+            baseline = TRIAL[name]
+            historical = LEGACY_PINS[key]
+            self.assertEqual((historical["version"], historical["sha256"]), (baseline["version"], baseline["sha256"]))
+            reviewed = FURNACE if name == "autopickup" else baseline
+            self.assertEqual((pin["version"], pin["sha256"]), (reviewed["version"], reviewed["sha256"]))
             self.assertRegex(pin["source_sha256"], r"^[a-f0-9]{64}$")
             area, changes = PREP["PATCHES"][key]
             for change in changes:
@@ -33,6 +39,25 @@ class MiningSources(unittest.TestCase):
         self.assertNotEqual(digest(entries), digest([("ab", b"c"), entries[1]]))
         self.assertNotEqual(digest(entries), digest([entries[0], ("d", b"e\r\n")]))
 
+    def test_update_lock_can_check_either_reviewed_edition_without_changing_stock(self):
+        lock = runpy.run_path(str(ROOT / "tools/workshop-update-lock.py"))
+        standard = lock["read"]("workshop-update-roles")
+        original = lock["runtime"]()
+        for key, pins in (("mining_trial", PINS), ("legacy_mining_trial", LEGACY_PINS)):
+            with self.subTest(key=key):
+                options = {key: True}
+                runtime = lock["runtime"](**options)
+                derived = lock["variant_rows"](standard, **options)
+                verified = lock["verify"](derived, runtime)
+                pickup = pins["autopickup"]
+                self.assertEqual(verified["autopickup"],
+                                 {"version": pickup["version"], "side": "server", "sha256": pickup["sha256"]})
+                for role in ("client", "server"):
+                    self.assertEqual(runtime[role], original[role] | {k: pin["sha256"] for k, pin in pins.items()})
+                with self.assertRaisesRegex(ValueError, "hashes changed"):
+                    lock["verify"](derived, original)
+        self.assertEqual(lock["read"]("workshop-update-roles"), standard)
+
     def test_partial_or_unverified_output_is_not_published(self):
         stage = PREP["stage"]
         with tempfile.TemporaryDirectory() as temp:
@@ -43,7 +68,7 @@ class MiningSources(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Registry AE2"):
                 stage(output, data, archives=(data,) * 3)
             self.assertFalse(output.exists())
-            with patch.dict(stage.__globals__, prepare=lambda k, p, f: f.mkdir()):
+            with patch.dict(stage.__globals__, prepare=lambda k, p, f, **options: f.mkdir()):
                 stage(output, data, repos=(root, root))
             for name in ("veinminer", "autopickup"):
                 self.assertEqual((output / (name + "-LICENSE")).read_bytes(),
@@ -55,10 +80,15 @@ class MiningSources(unittest.TestCase):
 @unittest.skipUnless(CAPTURES, "requires the private Workshop mining trial")
 class MiningArchiveTests(unittest.TestCase):
     def test_packaged_sources_match_the_reviewed_trees(self):
-        archive_names = ("ae2-v11.hmod", "vein2.hmod", "pickup2.hmod")
-        for key, name in zip(PREP["MINING"]["KEYS"], archive_names, strict=True):
-            data = PREP["package"](key, CAPTURES.parent / name, None)
-            self.assertEqual(sha256(data).hexdigest(), PINS[key]["sha256"])
+        for legacy, pins, pickup in ((False, PINS, "pickup4.hmod"), (True, LEGACY_PINS, "pickup2.hmod")):
+            archive_names = ("ae2-v11.hmod", "vein2.hmod", pickup)
+            for key, name in zip(PREP["MINING"]["KEYS"], archive_names, strict=True):
+                with self.subTest(legacy=legacy, key=key):
+                    data = PREP["package"](key, CAPTURES.parent / name, None, legacy=legacy)
+                    self.assertEqual(sha256(data).hexdigest(), pins[key]["sha256"])
+        for legacy, pickup in ((False, "pickup2.hmod"), (True, "pickup4.hmod")):
+            with self.subTest(legacy=legacy), self.assertRaisesRegex(ValueError, "differs from the reviewed input"):
+                PREP["package"]("autopickup", CAPTURES.parent / pickup, None, legacy=legacy)
 
     def test_both_initial_versions_survived_repeated_switches(self):
         directory = CAPTURES.parent / "seed-trial"
@@ -78,6 +108,6 @@ class MiningArchiveTests(unittest.TestCase):
         status = json.loads((directory / "mining-check-rehearsal.json").read_bytes())
         self.assertEqual((status["verified_rollbacks"], status["restored"]), (3, True))
         check = json.loads((directory / "mining-source-check.json").read_bytes())
-        self.assertEqual(check["original"], {k: pin["sha256"] for k, pin in PINS.items()})
-        self.assertNotEqual(check["other_autopickup"], PINS["autopickup"]["sha256"])
+        self.assertEqual(check["original"], {k: pin["sha256"] for k, pin in LEGACY_PINS.items()})
+        self.assertNotEqual(check["other_autopickup"], LEGACY_PINS["autopickup"]["sha256"])
         self.assertTrue(check["other_rejected"])

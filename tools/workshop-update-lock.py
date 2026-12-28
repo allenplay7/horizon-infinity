@@ -49,8 +49,11 @@ def core_metadata(root=ROOT):
 
 
 def runtime(*, legacy_core=False, atm_seeds=False, safe_quarry=False, job_controls=False,
-            mek_upgrades=False, mining_trial=False):
+            mek_upgrades=False, mining_trial=False, legacy_mining_trial=False):
     """Use source digests for compiled mods and archive digests for data and WASM."""
+    if mining_trial and legacy_mining_trial:
+        raise ValueError("Choose either the current or the legacy Workshop mining trial")
+    mining_trial = mining_trial or legacy_mining_trial
     if legacy_core and (atm_seeds or safe_quarry or job_controls or mek_upgrades or mining_trial):
         raise ValueError("Optional profiles require the current Workshop build")
     if job_controls and mining_trial:
@@ -69,7 +72,8 @@ def runtime(*, legacy_core=False, atm_seeds=False, safe_quarry=False, job_contro
         record[role]["vaststar"] = read("workshop-layers")["vaststar_sha256"]
     record["client"]["durabilityviewer"] = read("tool-wear")["sha256"]
     if mining_trial:
-        tool("workshop-mining")["apply_pins"](record, ae2)
+        mining = tool("workshop-mining")
+        mining["apply_pins"](record, ae2, edition=mining["trial_pins"](legacy=legacy_mining_trial))
     native = tool("install-workshop")["projects"](atm_seeds=atm_seeds, safe_quarry=safe_quarry,
                                                    mek_upgrades=mek_upgrades)
     return {role: record[role] for role in ("client", "server")} | {
@@ -174,15 +178,19 @@ def verify(rows, artifacts):
 
 
 def collect(profile, *, legacy_core=False, atm_seeds=False, safe_quarry=False, job_controls=False,
-            mek_upgrades=False, mining_trial=False):
+            mek_upgrades=False, mining_trial=False, legacy_mining_trial=False):
     workshop = profile / "Workshop"
     expected = runtime(legacy_core=legacy_core, atm_seeds=atm_seeds, safe_quarry=safe_quarry,
-                       job_controls=job_controls, mek_upgrades=mek_upgrades, mining_trial=mining_trial)
+                       job_controls=job_controls, mek_upgrades=mek_upgrades, mining_trial=mining_trial,
+                       legacy_mining_trial=legacy_mining_trial)
     observed = tool("complete-workshop")["inventory"](workshop, workshop, client=profile)
     if any(observed[role] != expected[role] for role in ("client", "server")):
         raise ValueError("Expected reviewed Workshop client and server archives")
     packages = {}
-    mining = tool("workshop-mining")["PINS"] if mining_trial else {}
+    mining = {}
+    if mining_trial or legacy_mining_trial:
+        rules = tool("workshop-mining")
+        mining = rules["trial_pins"](legacy=True) if legacy_mining_trial else rules["PINS"]
     for path in (profile / "horizon-mods").glob("*.hmod"):
         with ZipFile(path) as archive:
             data = tomllib.loads(archive.read("horizon-mod.toml").decode())
@@ -217,12 +225,13 @@ def legacy_core_rows(rows):
 
 
 def variant_rows(rows, *, atm_seeds=False, safe_quarry=False, job_controls=False, mek_upgrades=False,
-                 mining_trial=False):
+                 mining_trial=False, legacy_mining_trial=False):
     """Derive optional Workshop hashes and roles from the verified standard lock."""
     stock = runtime()
     verify(rows, stock)
     variant = runtime(atm_seeds=atm_seeds, safe_quarry=safe_quarry, job_controls=job_controls,
-                      mek_upgrades=mek_upgrades, mining_trial=mining_trial)
+                      mek_upgrades=mek_upgrades, mining_trial=mining_trial,
+                      legacy_mining_trial=legacy_mining_trial)
     source = stock["native"].copy()
     for enabled, name in ((atm_seeds, "workshop-seeds"), (safe_quarry, "workshop-quarry"),
                           (mek_upgrades, "workshop-mekanism")):
@@ -245,9 +254,10 @@ def variant_rows(rows, *, atm_seeds=False, safe_quarry=False, job_controls=False
         packages = packages | {AE2: baseline | {"version": controls["version"]}}
         for role in ("client", "server"):
             expected[role] = stock[role] | {AE2: controls["sha256"]}
-    if mining_trial:
+    if mining_trial or legacy_mining_trial:
         ae2 = read("workshop-terminal")["ae2"]
         mining = tool("workshop-mining")
+        edition = mining["trial_pins"](legacy=legacy_mining_trial)
         baseline = {
             AE2: {"version": ae2["version"], "side": "both"},
             "gearbox_veinminer": {"version": read("pack.lock")["gearbox_veinminer"]["version"], "side": "both"},
@@ -257,10 +267,10 @@ def variant_rows(rows, *, atm_seeds=False, safe_quarry=False, job_controls=False
             if packages[key] != row:
                 raise ValueError(f"Unexpected Workshop mining trial manifest baseline: {key}")
         packages = packages | {
-            key: baseline[key] | {"version": pin["version"]} for key, pin in mining["PINS"].items()
+            key: baseline[key] | {"version": pin["version"]} for key, pin in edition.items()
         }
         expected.update({role: stock[role].copy() for role in ("client", "server")})
-        mining["apply_pins"](expected, ae2)
+        mining["apply_pins"](expected, ae2, edition=edition)
     if variant != expected:
         raise ValueError("Unexpected Workshop optional inputs")
     return rows | {"runtime_sha256": fingerprint(variant), "packages": packages}
@@ -283,6 +293,8 @@ def main(argv=None):
                                  help="Check the AE2 job controls build against the standard lock")
     archive_variant.add_argument("--mining-trial", action="store_true",
                                  help="Check the reviewed AE2, Vein Miner and AutoPickup trial archives")
+    archive_variant.add_argument("--legacy-mining-trial", action="store_true",
+                                 help="Check a reviewed older mining trial with AutoPickup .2")
     parser.add_argument("--mek-upgrades", action="store_true",
                         help="Check the configurable Mekanism source and SDK usage against the standard lock")
     options = parser.parse_args(argv)
@@ -292,6 +304,8 @@ def main(argv=None):
         variants["mek_upgrades"] = True
     if options.mining_trial:
         variants["mining_trial"] = True
+    if options.legacy_mining_trial:
+        variants["legacy_mining_trial"] = True
     optional = any(variants.values())
     if optional and (options.write or options.legacy_core):
         parser.error("Optional profiles are read-only checks against the current standard lock")

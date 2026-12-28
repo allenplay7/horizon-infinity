@@ -11,6 +11,7 @@ from test_workshop_ore_baseline import AIR, block_drops_enabled, inventory_count
 
 
 REPORT = json.loads((TESTS / "workshop-furnace-xp.json").read_bytes())
+SLAB = json.loads((TESTS / "workshop-mining-xp.json").read_bytes())["slab"]
 RUNS, BATCHES = REPORT["runs"], REPORT["batches"]
 GOLD = "minecraft:gold_ingot"
 RAW_GOLD = "minecraft:raw_gold"
@@ -96,9 +97,15 @@ class FurnaceCaptureTests(unittest.TestCase):
             self.assertEqual((guest["ground"], guest["orbs"]), ([], []))
 
     def test_furnace_output_xp_and_console_tick_bounds(self):
-        for stage, row in RUNS.items():
+        slab_runs = {
+            f"suite-slab{i}": dict(ticks=ticks, gain=gain, block=SNOW, creative=False)
+            for i, (ticks, gain) in enumerate(zip(SLAB["bounds"], SLAB["payouts"], strict=True), 1)
+        }
+        for stage, row in (RUNS | slab_runs).items():
             with self.subTest(stage=stage):
                 before, after = (sample(stage + "-" + end) for end in ("before", "after"))
+                if stage in slab_runs:
+                    self.assertEqual(players(before)[1]["player"]["position"], SLAB["standing"])
                 self.assert_snapshot(before, before["drive"])
                 self.assert_snapshot(after, before["drive"])
                 self.assertEqual(after.get("creative", False), row["creative"])

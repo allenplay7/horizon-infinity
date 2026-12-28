@@ -1,6 +1,6 @@
 # Block XP in AutoPickup
 
-The [Workshop ore tests](../veinminer/README.md#diamond-ore-and-experience) cover this server-side trial with the paired Vein Miner change. The installer still uses AutoPickup 1.4.21.
+The [Workshop ore tests](../veinminer/README.md#diamond-ore-and-experience) cover this server-side trial with the paired Vein Miner change. Standard installations still use AutoPickup 1.4.21.
 
 The original listener puts experience in a player's queue before Horizon checks the block drops rule. With the rule off and both pickup options on, a single deepslate diamond ore awarded six XP and no diamonds. With those settings off it gave nothing.
 
@@ -42,7 +42,7 @@ With one free inventory slot and automatic pickup enabled, one unit broke and th
 
 ## Long veins and crop harvesting
 
-The [third patch](mining-history.patch) is a source-only experiment. The [Workshop mining switch](../../docs/workshop-mining.md) still checks for `1.4.21+infinity.2`.
+The [Workshop mining switch](../../docs/workshop-mining.md) includes this [third patch](mining-history.patch) and the furnace fix in `1.4.21+infinity.4`.
 
 A Rust test recorded a miner's first break, more breaks in the same tick and finally another miner's break beside the first. It then asked who owned an unannounced item and XP inside the first block. At 256 records the second build answered correctly. At 257, 258 and 1,024 it chose the neighbor and lost the protection against merging XP with a nearby orb. In a separate test, an earlier click on the same block took priority over its later break for items.
 
@@ -70,7 +70,7 @@ The same players then mined adjacent six-block veins with supplied Silk Touch pi
 
 ## Multiplayer furnace XP
 
-**If someone mines next to you, wait for them to finish before taking furnace output.** We reproduced this on AutoPickup .3. The earlier builds still need this test. The optional Workshop switch still requires AutoPickup `1.4.21+infinity.2`.
+**On older builds, wait for nearby miners to finish before taking furnace output.** AutoPickup .3 can send the XP to the miner. The optional Workshop trial now requires `.4` for new installs.
 
 A Survival player took four gold ingots and got four XP in a control run. When the other player broke a snow layer at the same time, the furnace user kept the ingots but the miner could get all four XP. Snow awards no XP. The miner also got the XP after removing a torch in Creative. In Survival the instant torch break ran later and the furnace user got the XP.
 
@@ -80,7 +80,7 @@ We sampled game time while the target block and gold were present and again when
 
 The [fourth patch](furnace-xp.patch) listens for a guest taking furnace output. Horizon emits the XP at that guest’s feet. AutoPickup leaves matching orbs alone until a new break, the next extraction or the end of the tick. It still handles items at those coordinates. This gives the guest a chance to pick up the XP normally. Another player can still collect a loose orb.
 
-The integrated single-player owner does not use this guest event. The merge hook still omits the incoming orb’s source and position. Another award at exactly the same spot can also pass through. Bottle XP needs a separate test.
+The integrated single-player owner does not use this guest event. The merge hook still omits the incoming orb’s source and position. Another award at exactly the same spot can also pass through. A bottle breaking in the same tick as mining still needs a separate test.
 
 [Timing checks](../../tests/test_workshop_furnace_xp.py) · [Build and setting checks](../../tests/test_workshop_furnace_build.py)
 
@@ -103,18 +103,25 @@ In a separate test, West received six diamonds and 29 XP. East received six emer
 
 [Ore and XP results](../../tests/workshop-furnace-ore.json) · [Award checks](../../tests/test_workshop_furnace_ore.py)
 
+### Slabs, bottles and crafting jobs
+
+With Clumps enabled, East stood on a bottom slab and collected four gold ingots four times while West broke snow. East got all 16 XP. Console probes placed two of the four pairs of actions within a single tick. The other two spanned two ticks.
+
+East threw a Bottle o’ Enchanting at the ore and collected its eight XP before mining began. For the repeat, East moved two blocks sideways. The second bottle left one nine-XP orb. With simulation paused, West mined six diamonds for 24 XP and East mined six emeralds for 28 XP. The server showed the same orb with the same nine XP before and after both breaks. East collected it after simulation resumed. This checks an existing orb. The bottle had already broken when the miners started.
+
+Both guests then had their original inventories and positions restored for the final save. Earlier in this session, two simultaneous harvest requests produced one wheat and left a replanted crop. An enabled hopper below a loaded Crafting Unit prevented the break. After removing the hopper, the miner recovered the unit and its contents. Mining two adjacent copies returned both distinct material lists. With block drops disabled, two six-block veins cost six durability each and gave neither guest items or XP.
+
+[XP replay](../../tests/test_workshop_mining_xp.py) · [Harvest, hopper and job replay](../../tests/test_workshop_mining_compat.py)
+
 ## Build from source
 
 Use a clean checkout of [Lukarbonite/AutoPickup at 9d61cc9](https://github.com/Lukarbonite/AutoPickup/tree/9d61cc9145d2ec675a8d52500f702b72b4e0aec1/horizon) with LF endings. The release tag for the Java mod lacks the Horizon folder. From the repository root with Horizon SDK 0342a42 and the Rust 1.99.1 toolchain available, run
 
 ```powershell
 git -c core.autocrlf=false apply --directory=horizon PATH_TO/block-xp.patch
-# For the two-miner trial, also apply this patch before building.
 git -c core.autocrlf=false apply --directory=horizon PATH_TO/mining-pair.patch
-# For the harvesting or furnace experiment, apply the third patch as well.
-# git -c core.autocrlf=false apply --directory=horizon PATH_TO/mining-history.patch
-# The fourth experiment needs all preceding patches.
-# git -c core.autocrlf=false apply --directory=horizon PATH_TO/furnace-xp.patch
+git -c core.autocrlf=false apply --directory=horizon PATH_TO/mining-history.patch
+git -c core.autocrlf=false apply --directory=horizon PATH_TO/furnace-xp.patch
 Set-Location horizon
 cargo test --locked --lib --offline
 cargo horizon-mod build --wasm

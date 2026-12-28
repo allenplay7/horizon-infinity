@@ -67,7 +67,7 @@ def assert_pair_run(test, before, after, expected, *, ore_input, drive):
 
     `expected` contains wear, xp_gain, debug and inventory_gain in guest order.
     Optional timing_ns pins the measured interval intersection and start skew.
-    Optional target_ores, enchantments, ground_items and block_drops describe variations.
+    Optional target_ores, enchantments, ground_items, orb_values and block_drops describe variations.
     """
     blocks = sum(ore_input.values())
     outcomes = after["outcomes"]
@@ -122,7 +122,8 @@ def assert_pair_run(test, before, after, expected, *, ore_input, drive):
     test.assertEqual([ground_items(guest) for guest in players(after)], [ground, ground])
     if not ground:
         test.assertEqual([(mine["drops"], mine["items_left_on_ground"]) for _, _, mine in outcomes], [({}, 0)] * 2)
-    test.assertEqual([view["entities"] for view in after["orbs"]], [[], []])
+    test.assertEqual([[orb["value"] for orb in view["entities"]] for view in after["orbs"]],
+                     [expected.get("orb_values", [])] * 2)
 
 
 class MiningPairReceiptTests(unittest.TestCase):

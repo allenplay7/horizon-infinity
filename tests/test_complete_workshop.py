@@ -338,6 +338,15 @@ class CompleteWorkshopTests(unittest.TestCase):
         for side, ident in locations:
             trial[side][ident] = pins[ident]["sha256"]
         TOOL["verify_lock"](trial)
+        legacy = deepcopy(trial)
+        for side in TOOL["SIDES"]:
+            legacy[side]["autopickup"] = pins["autopickup"]["legacy"]["sha256"]
+        TOOL["verify_lock"](legacy)
+        for side in TOOL["SIDES"]:
+            mismatched = deepcopy(legacy)
+            mismatched[side]["autopickup"] = trial[side]["autopickup"]
+            with self.subTest(side=side), self.assertRaisesRegex(ValueError, "Unexpected mining trial pair"):
+                TOOL["verify_lock"](mismatched)
         for mask in product((False, True), repeat=len(locations)):
             if not any(mask) or all(mask):
                 continue

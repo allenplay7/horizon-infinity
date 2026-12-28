@@ -9,7 +9,7 @@ from zipfile import ZipFile
 
 from test_workshop_core_pair import CAPTURES, ROOT, TESTS, block_data, capture, cell_stock
 from test_workshop_mining_pair import BREAKS, barrier_intervals
-from test_workshop_mining_sources import PINS, PREP
+from test_workshop_mining_sources import LEGACY_PINS, PINS, PREP
 from test_workshop_ore_baseline import (
     AIR, DEEPSLATE, ORE, PICK, block_drops_enabled, ground_items, inventory_counts, ore_views,
     pickup_enabled, players, xp_totals,
@@ -41,7 +41,7 @@ def sample(stage):
 class MiningHistoryResultTests(unittest.TestCase):
     def test_history_archive_is_not_an_installer_pin(self):
         prior = json.loads((TESTS / "workshop-mining-owners.json").read_bytes())["autopickup"]
-        trial = PINS["autopickup"]
+        trial = LEGACY_PINS["autopickup"]
         measured = REPORT["autopickup"]
         self.assertEqual(measured["version"], "1.4.21+infinity.3")
         self.assertEqual(sha256(PATCH.read_bytes()).hexdigest(), REPORT["patch"])
@@ -51,6 +51,7 @@ class MiningHistoryResultTests(unittest.TestCase):
             with self.subTest(digest=name):
                 self.assertRegex(measured[name], r"^[0-9a-f]{64}$")
                 self.assertNotEqual(measured[name], trial[name])
+                self.assertNotEqual(measured[name], PINS["autopickup"][name])
         stock = json.loads((ROOT / "pack/workshop-outlands.json").read_bytes())
         for side in ("client", "server"):
             self.assertEqual(stock[side]["autopickup"], trial["original"])

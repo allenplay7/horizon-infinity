@@ -7,6 +7,7 @@ from pathlib import Path
 
 KEYS = ("ae2_horizon", "gearbox_veinminer", "autopickup")
 AE2 = KEYS[0]
+PICKUP = KEYS[-1]
 PINS = json.loads((Path(__file__).resolve().parents[1] / "pack/workshop-mining.json").read_bytes())
 BACKUP = ".mining-originals"
 
@@ -15,12 +16,29 @@ def active(record):
     return record["client"].get(AE2) == PINS[AE2]["sha256"]
 
 
-def apply_pins(pins, ae2):
+def trial_pins(*, legacy=False):
+    if legacy:
+        return PINS | {PICKUP: PINS[PICKUP] | PINS[PICKUP]["legacy"]}
+    return PINS
+
+
+def installed_pins(record):
+    """Select a reviewed edition only when the entire pair matches."""
+    for legacy in (False, True):
+        pins = trial_pins(legacy=legacy)
+        if all(record[side].get(key) == pins[key]["sha256"]
+               for side in ("client", "server") for key in KEYS):
+            return pins
+    raise ValueError("Unexpected mining trial pair. Both sides must use the same reviewed edition.")
+
+
+def apply_pins(pins, ae2, *, edition=None):
     """Replace the expected stock set as a unit. Final equality checks both profiles."""
-    if set(PINS) != set(KEYS) or PINS[AE2]["original"] != ae2["sha256"]:
+    edition = PINS if edition is None else edition
+    if set(edition) != set(KEYS) or edition[AE2]["original"] != ae2["sha256"]:
         raise ValueError("Unexpected Workshop mining trial base")
     for side in ("client", "server"):
-        for key, pin in PINS.items():
+        for key, pin in edition.items():
             if pins[side][key] != pin["original"]:
                 raise ValueError(f"Unexpected mining trial input for {key}")
             pins[side][key] = pin["sha256"]
@@ -53,12 +71,15 @@ def previous(folder, controls, ordinary):
 def plan(root, home, record, controls, supplied, ordinary):
     """Return (path -> prior hash and new bytes, receipt changes). None means restore."""
     installed = active(record)
+    edition = installed_pins(record) if installed else PINS
     folder = root / BACKUP
     ordinary(folder)
     saved = previous(folder, controls, ordinary) if installed else None
     if not installed and folder.exists():
         raise ValueError(f"Inspect existing mining trial originals before continuing: {folder}")
     if supplied is not None:
+        if installed and edition != PINS:
+            raise ValueError("Use --restore-mining before switching the legacy Workshop mining trial")
         target = {key: checked_bytes(Path(path).absolute(), PINS[key]["sha256"], ordinary)
                   for key, path in zip(KEYS, supplied, strict=True)}
     else:
@@ -66,7 +87,7 @@ def plan(root, home, record, controls, supplied, ordinary):
 
     files, updates = {}, []
     for key in KEYS:
-        pin = PINS[key]
+        pin = edition[key]
         name = pin["file"]
         if Path(name).name != name or not name.endswith(".hmod"):
             raise ValueError(f"Unexpected Workshop mining filename: {name}")

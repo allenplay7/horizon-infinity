@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 from test_workshop_core_pair import CAPTURES, ROOT, TESTS, capture
 from test_workshop_furnace_xp import BATCHES, REPORT, RUNS, SNOW
-from test_workshop_mining_sources import PINS, PREP
+from test_workshop_mining_sources import LEGACY_PINS, PINS, PREP
 
 BASE = json.loads((TESTS / "workshop-mining-history.json").read_bytes())["autopickup"]
 CANDIDATE = REPORT["autopickup"]
@@ -36,14 +36,16 @@ class FurnaceVersionTests(unittest.TestCase):
                     if name.startswith(group + "-"):
                         self.assertEqual(row["gain"], [0, 4], name)
 
-    def test_trial_is_separate_from_the_installer(self):
+    def test_trial_uses_the_reviewed_furnace_fix(self):
         self.assertEqual(sha256(PATCH.read_bytes()).hexdigest(), REPORT["patch"])
         self.assertEqual(CANDIDATE["version"], "1.4.21+infinity.4")
         self.assertIn(f'+version = "{CANDIDATE["version"]}"', PATCH.read_text(encoding="utf8"))
-        self.assertEqual(PINS["autopickup"]["version"], "1.4.21+infinity.2")
+        self.assertEqual(PINS["autopickup"]["version"], CANDIDATE["version"])
+        self.assertEqual(LEGACY_PINS["autopickup"]["version"], "1.4.21+infinity.2")
         for field in ("sha256", "source_sha256"):
             self.assertRegex(CANDIDATE[field], r"^[0-9a-f]{64}$")
-            self.assertNotIn(CANDIDATE[field], (PINS["autopickup"][field], BASE[field]))
+            self.assertEqual(CANDIDATE[field], PINS["autopickup"][field])
+            self.assertNotIn(CANDIDATE[field], (LEGACY_PINS["autopickup"][field], BASE[field]))
 
 
 @unittest.skipUnless(CAPTURES, "requires the private Workshop profiles")
@@ -58,8 +60,7 @@ class FurnaceArchiveTests(unittest.TestCase):
             self.assertIn(b'"hook:furnace_extract"', archive.read("uses.json"))
             sources = ((name, archive.read(name)) for name in archive.namelist() if name not in ("mod.wasm", "uses.json"))
             self.assertEqual(PREP["source_digest"](sources), CANDIDATE["source_sha256"])
-        with self.assertRaisesRegex(ValueError, "autopickup archive differs from the reviewed input"):
-            PREP["package"]("autopickup", path, None)
+        self.assertEqual(sha256(PREP["package"]("autopickup", path, None)).hexdigest(), CANDIDATE["sha256"])
 
     def test_host_and_both_guests_used_the_expected_clumps_setting(self):
         path = "west/Workshop/server/"

@@ -16,9 +16,14 @@
   },
   "autopickup": {
     "file": "autopickup-horizon-1.4.21.hmod",
-    "version": "1.4.21+infinity.2",
+    "version": "1.4.21+infinity.4",
     "original": "05df5ef81c3aff19d1bd02b67e24c666417906d922cf041edd501c3be963f872",
-    "sha256": "506d1720cf919a91996769777bb2625a89bcda3db778dd62488a491f1e3276b3",
-    "source_sha256": "2733ab565bde852baf08406acbd5f8df3db596bc923f92deac5141ab5d3e7d34"
+    "sha256": "df6ecac92f3a3d2444538d35d2ef196a511d2b632e6b9324a8b58672c0343619",
+    "source_sha256": "e9ad6bfd9cc2bd63c69a4c3ff53fd3098b809fa744884a75179da566cd11474e",
+    "legacy": {
+      "version": "1.4.21+infinity.2",
+      "sha256": "506d1720cf919a91996769777bb2625a89bcda3db778dd62488a491f1e3276b3",
+      "source_sha256": "2733ab565bde852baf08406acbd5f8df3db596bc923f92deac5141ab5d3e7d34"
+    }
   }
 }

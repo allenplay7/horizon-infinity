@@ -23,7 +23,7 @@ REFS = {
 PATCHES = {
     AE2: ("terminal", [f"ae2-controls-{name}" for name in ("guard", "owner", "notice", "collector")]),
     VEIN: ("veinminer", ["crafting-job", "block-xp"]),
-    PICKUP: ("autopickup", ["block-xp", "mining-pair"]),
+    PICKUP: ("autopickup", ["block-xp", "mining-pair", "mining-history", "furnace-xp"]),
 }
 # The measured AutoPickup checkout used CRLF for these unchanged text files.
 WINDOWS_TEXT = ["README.md", "assets/autopickup/lang/en_us.json"] + [
@@ -39,7 +39,7 @@ def checked(data, digest, label):
     return data
 
 
-def source(key, location, folder):
+def source(key, location, folder, *, legacy=False):
     """Extract an exact Git tree or the controls archive. Never edit the caller's checkout."""
     if key == AE2:
         pin = json.loads((ROOT / "pack/outlands-controls.json").read_bytes())
@@ -50,6 +50,8 @@ def source(key, location, folder):
         data = subprocess.check_output(
             ["git", "-c", "core.autocrlf=false", "archive", "--format=zip", REFS[key]], cwd=location)
     area, changes = PATCHES[key]
+    if key == PICKUP and legacy:
+        changes = changes[:2]
     with ZipFile(BytesIO(data)) as archive:
         for name in archive.namelist():
             if name not in ("mod.wasm", "uses.json", ".gitignore", "DESCRIPTION.md"):
@@ -72,21 +74,21 @@ def source_digest(items):
     return digest.hexdigest()
 
 
-def prepare(key, location, folder):
+def prepare(key, location, folder, *, legacy=False):
     folder.mkdir()
-    source(key, location, folder)
+    source(key, location, folder, legacy=legacy)
     items = ((p.relative_to(folder).as_posix(), p.read_bytes())
              for p in folder.rglob("*") if p.is_file())
     digest = source_digest(items)
-    if digest != PINS[key]["source_sha256"]:
+    if digest != MINING["trial_pins"](legacy=legacy)[key]["source_sha256"]:
         raise ValueError(f"Unexpected {key} source tree ({digest})")
     print(key, "source verified", flush=True)
 
 
-def package(key, path, base):
+def package(key, path, base, *, legacy=False):
     """Accept only the measured binary, including its exact embedded SDK report."""
     data = path.read_bytes()
-    pin = PINS[key]
+    pin = MINING["trial_pins"](legacy=legacy)[key]
     if key == AE2 and sha256(data).hexdigest() == pin["before_repack"]:
         repack = runpy.run_path(str(ROOT / "integrations/terminal/repack.py"))["reuse_members"]
         data = repack(base, data)
@@ -99,7 +101,7 @@ def package(key, path, base):
     return data
 
 
-def stage(output, stock, repos=None, archives=None):
+def stage(output, stock, repos=None, archives=None, *, legacy=False):
     if (repos is None) == (archives is None):
         raise ValueError("Choose source checkouts or built archives")
     if output.exists() or output.is_symlink():
@@ -111,12 +113,12 @@ def stage(output, stock, repos=None, archives=None):
         scratch.mkdir()
         if repos is not None:
             for key, location in zip(MINING["KEYS"], (stock, *repos), strict=True):
-                prepare(key, location, scratch / key)
+                prepare(key, location, scratch / key, legacy=legacy)
         else:
             pin = json.loads((ROOT / "pack/outlands-controls.json").read_bytes())
             base = checked(stock.read_bytes(), pin["original"], "Registry AE2")
             for key, path in zip(MINING["KEYS"], archives, strict=True):
-                data = package(key, path, base)
+                data = package(key, path, base, legacy=legacy)
                 (scratch / (key + ".hmod")).write_bytes(data)
                 print(key, "archive verified")
         for name in ("autopickup", "veinminer"):
@@ -145,9 +147,11 @@ def main():
     options.add_argument("--archives", type=Path, nargs=3, metavar=("AE2", "VEIN", "PICKUP"),
                          help="Check locally built .hmod files and repack the reviewed AE2 build")
     cli.add_argument("--out", type=Path, required=True, help="New directory under an existing parent")
+    cli.add_argument("--legacy-mining-trial", action="store_true",
+                     help="Reproduce or verify the original AutoPickup .2 set for evidence replay")
     args = cli.parse_args()
     try:
-        stage(args.out.absolute(), args.ae2, args.sources, args.archives)
+        stage(args.out.absolute(), args.ae2, args.sources, args.archives, legacy=args.legacy_mining_trial)
     except (OSError, ValueError, subprocess.CalledProcessError, BadZipFile) as error:
         cli.exit(1, f"Mining trial preparation failed: {error}\n")
     print("Prepared", "sources only" if args.sources else "reviewed archives", "in", args.out)

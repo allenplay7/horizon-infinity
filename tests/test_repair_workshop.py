@@ -695,6 +695,10 @@ class TestWorkshopRepair(unittest.TestCase):
         pins = {key: pin | {"original": sha256(self.mining_originals[key]).hexdigest(),
                             "sha256": sha256(self.mining_trial[key]).hexdigest()}
                 for key, pin in GLOBALS["MINING"]["PINS"].items()}
+        self.legacy_pickup = b"previous experimental AutoPickup"
+        pins["autopickup"]["legacy"] = pins["autopickup"]["legacy"] | {
+            "sha256": sha256(self.legacy_pickup).hexdigest()
+        }
         self.enterContext(patch.dict(GLOBALS["MINING"]["PINS"], pins, clear=True))
         self.mining_backup = self.workshop / GLOBALS["MINING"]["BACKUP"]
         self.mining_files = {}
@@ -751,6 +755,35 @@ class TestWorkshopRepair(unittest.TestCase):
                 self.assertFalse(REPAIR(self.launcher, self.versions, restore_mining=True)[1])
         self.assertEqual(self.launcher.builds, 0)
         self.reuse.assert_not_called()
+
+    def test_legacy_mining_trial_requires_restore_before_migrating(self):
+        self.mining_case()
+        self.assertTrue(REPAIR(self.launcher, self.versions, job_controls=True)[1])
+        pickup = GLOBALS["MINING"]["PINS"]["autopickup"]
+        legacy_input = self.versions.parent / "legacy-autopickup.hmod"
+        legacy_input.write_bytes(self.legacy_pickup)
+        self.files = (*self.files, legacy_input)
+        before = self.mining_snapshot()
+        with patch.dict(pickup, pickup["legacy"]):
+            self.assertTrue(REPAIR(self.launcher, self.versions,
+                                   mining_trial=[*self.mining_inputs[:-1], legacy_input])[1])
+        self.assert_mining_switch(before[0], self.mining_trial | {"autopickup": self.legacy_pickup})
+        legacy = self.mining_snapshot()
+        record = json.loads(self.receipt.read_bytes())
+        self.assertEqual(GLOBALS["MINING"]["installed_pins"](record)["autopickup"], pickup | pickup["legacy"])
+        with self.assertRaisesRegex(ValueError, "--restore-mining before switching"):
+            REPAIR(self.launcher, self.versions, mining_trial=self.mining_inputs)
+        self.assertEqual(self.mining_snapshot(), legacy)
+        self.assertTrue(REPAIR(self.launcher, self.versions, restore_mining=True)[1])
+        self.assertEqual(self.mining_snapshot(), before)
+        with self.assertRaisesRegex(ValueError, "Unexpected mining archive"):
+            REPAIR(self.launcher, self.versions, mining_trial=[*self.mining_inputs[:-1], legacy_input])
+        self.assertEqual(self.mining_snapshot(), before)
+        self.assertTrue(REPAIR(self.launcher, self.versions, mining_trial=self.mining_inputs)[1])
+        self.assert_mining_switch(before[0], self.mining_trial)
+        self.assertEqual(self.mining_snapshot()[1], legacy[1])
+        self.assertTrue(REPAIR(self.launcher, self.versions, restore_mining=True)[1])
+        self.assertEqual(self.mining_snapshot(), before)
 
     def test_mining_trial_survives_wear_repair_and_refuses_ae2_only_switches(self):
         self.mining_case()

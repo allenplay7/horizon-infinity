@@ -8,11 +8,11 @@
 | --- | --- | --- |
 | `ae2_horizon.hmod` | `0.8.7-preview.12.1+infinity.11` | Checks the miner's tool, inventory and nearby collectors before dropping a loaded CPU. Includes job-specific controls. |
 | `gearbox_veinminer.hmod` | `0.1.3+infinity.2` | Keeps secondary jobs at their original positions and respects the block drops rule for XP. |
-| `autopickup.hmod` | `1.4.21+infinity.2` | Tracks the miner for each block and keeps nearby experience orbs separate while mining. |
+| `autopickup.hmod` | `1.4.21+infinity.4` | Tracks each miner’s drops and keeps nearby mining from claiming a guest’s furnace XP in the tested cases. |
 
-**Wait for nearby mining to stop before taking furnace output.** A miner could receive the furnace XP in the [multiplayer test](../integrations/autopickup/README.md#multiplayer-furnace-xp). The [third AutoPickup patch](../integrations/autopickup/README.md#long-veins-and-crop-harvesting) and the furnace fix are separate experiments. This switch accepts only the builds in the table.
+**Already using AutoPickup `+infinity.2`?** Run `python tools/install.py --check-workshop` to confirm the installed versions. [Restore the original pair](#restore-the-previous-versions) before installing `.4`. Existing `.2` pairs still pass verification and ordinary repair preserves them. The installer rejects mixed versions and new `.2` installs. For a separate `.2` metadata check, use `--legacy-mining-trial` in place of `--mining-trial` with `workshop-update-lock.py`.
 
-Keep space between mining areas. The two-guest trials covered nearby ores and an XP orb. The furnace fix passed [separate .4 trials](../integrations/autopickup/README.md#results-with-and-without-clumps). Bottle XP, large harvests and independent powered networks need testing. Finish crafting orders before moving machines. A loose unit can despawn or reach a collector after the check.
+The [two-guest trials](../integrations/autopickup/README.md#results-with-and-without-clumps) covered furnace output with and without Clumps, a player standing on a slab, a thrown bottle’s existing XP orb, wheat, disabled block drops and loaded CPUs. Single-player furnace output, simultaneous bottle impact and mining, large farms and independent powered networks still need testing. Finish crafting orders before moving machines. A loose unit can despawn or reach a collector after the check.
 
 ## Switch a stopped test profile
 
@@ -63,4 +63,4 @@ python tools/prepare-workshop-mining.py --ae2 $ae2 --archives `
   "$src/autopickup/target/horizon-mod/autopickup.hmod" --out C:\HorizonTrials\mining
 ```
 
-The [switch rehearsal](../tests/test_workshop_mining_sources.py) used real archives, a stopped disposable profile and simulated launcher selection. Starting from either AE2 version, only six installed packages and the installation record changed. After restoration, all 209 tracked files matched the originals. The gameplay trials used a separate loopback profile with two Survival guests and an additional terrain fix.
+The original `.2` [switch rehearsal](../tests/test_workshop_mining_sources.py) used real archives, a stopped disposable profile and simulated launcher selection. Starting from either AE2 version, only six installed packages and the installation record changed. After restoration, all 209 tracked files matched the originals. The [.4 migration checks](../tests/test_repair_workshop.py) cover refusal to overwrite a legacy trial and switching after restoration. An offline rehearsal with both sets of original AE2 files verified all six restored archive hashes after switching from `.2` to `.4` through the original versions. Gameplay trials used a separate loopback profile with two Survival guests and an additional terrain fix.

@@ -567,7 +567,7 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
         if (previous_ae2 or prior_archive or core != CORE["SHA256"]
                 or record["native"].get("jei_hzn") != terminal["jei"]["source"]):
             raise ValueError("Mining trial requires the current Workshop engine and Infinity Core")
-        MINING["apply_pins"](pins, terminal["ae2"])
+        MINING["apply_pins"](pins, terminal["ae2"], edition=MINING["installed_pins"](record))
     for rules in (SEEDS, QUARRY, MEKANISM):
         key = rules["MOD"]
         if pins["native"].get(key) != rules["STOCK"]:

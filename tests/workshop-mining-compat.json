@@ -1,0 +1,31 @@
+{
+  "setup": "Two Survival guests on the same Workshop host. Mature wheat, paused job data and ores were supplied. Harvesting and mining used the guest controls.",
+  "autopickup": {
+    "version": "1.4.21+infinity.4",
+    "sha256": "df6ecac92f3a3d2444538d35d2ef196a511d2b632e6b9324a8b58672c0343619",
+    "patch_sha256": "a860b8db58d91e263ca2a23a7d1dc975690a508ea6b9ab7dcf0b4afda04e000d"
+  },
+  "clumps": {
+    "enabled": true,
+    "sha256": "43af825f42673998c648483b5d8b74984f60c7f0b84f4df23b332aafe09f7929"
+  },
+  "drive": {"chest": 93},
+  "xp": [1368, 602],
+  "harvest": {
+    "single": {"clicks": 1, "gain": [[1, 1], [0, 0]], "crop": "minecraft:wheat[age=0]", "timing_ns": null},
+    "double": {"clicks": 2, "gain": [[1, 2], [0, 0]], "crop": "minecraft:wheat[age=0]", "timing_ns": [71000, 12220300]}
+  },
+  "jobs": {
+    "hopper": {"input": 1, "retained": 1, "recovered": 0, "wear": [0, 0]},
+    "recover": {"input": 1, "retained": 0, "recovered": 1, "wear": [0, 1]},
+    "dual": {"input": 2, "retained": 0, "recovered": 2, "wear": [1, 3]}
+  },
+  "no_drops": {
+    "blocks_broken": [6, 6],
+    "wear": [[3, 9], [0, 6]],
+    "rolled_items": [6, 6],
+    "awarded_items": [0, 0],
+    "xp_gain": [0, 0],
+    "timing_ns": [50800, 995926200]
+  }
+}
