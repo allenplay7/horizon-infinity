@@ -1,0 +1,35 @@
+{
+  "engine": "native-0342a42-e460b05fd5c9",
+  "multiplier": 16,
+  "guests": 2,
+  "assistance": "Placed test blocks, loaded the tank and supplied metered power and redstone. Advanced exact tick counts.",
+  "delivery": {
+    "tubes": 2,
+    "brine_in_tank": 30,
+    "ticks_to_crystallizer": 1
+  },
+  "crystallizer": {
+    "speed_upgrades": 1,
+    "starting_salt": 1,
+    "initial_fe": 2240,
+    "paid_before_pause": 7,
+    "unpowered_ticks": 5,
+    "redstone_added": 22,
+    "fe_per_redstone": 4000,
+    "columns": ["paid_ticks", "progress", "brine", "salt", "redstone_left", "fe"],
+    "checkpoints": [
+      [8, 8, 30, 1, 21, 3680],
+      [140, 140, 30, 1, 0, 45440],
+      [141, 0, 15, 2, 0, 45120],
+      [281, 140, 15, 2, 0, 320],
+      [282, 0, 0, 3, 0, 0]
+    ]
+  },
+  "handoff": {
+    "overlapping_quick_moves": 2,
+    "salt_taken_by_guest_sorted": [0, 3],
+    "salt_in_barrel": 3,
+    "target_tps_restored": 20,
+    "tracked_blocks_unchanged_after_stock_restart": 5
+  }
+}

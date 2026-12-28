@@ -80,7 +80,13 @@ class BindTests(unittest.TestCase):
 
     def test_outlands_binding_requires_native_viewer_and_all_nine_additions(self):
         self.stage_workshop_worlds()
-        self.bind(outlands=True)
+        # Exercise the stock Mekanism pin even in this minimal binding fixture.
+        (self.root / "native-source/mekanism").mkdir()
+        check = BIND["CHECK"]
+        check["native_pins"].return_value = ({}, {"mekanism": {"version": "test"}})
+        with patch.dict(check, source_hash=Mock(return_value="fixture")):
+            self.bind(outlands=True)
+            self.assertIn("source_sha256", check["source_hash"].call_args.args[1])
         BIND["CHECK"]["native_pins"].assert_called_once_with(
             automation=True, workshop=True, foundry_jei=True)
         kwargs = BIND["COMBINED"]["verify_profiles"].call_args.kwargs

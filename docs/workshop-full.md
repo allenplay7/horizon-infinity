@@ -50,6 +50,21 @@ python tools/complete-workshop.py .\trial --check
 
 Fresh installations use AE2 `+infinity.4`. The [optional controls repair](workshop-terminal.md#try-job-specific-controls) adds job-specific CPU buttons and recovery for a cancelled order that stayed paused. Match the version on every computer.
 
+## Mekanism upgrade settings
+
+The standard Workshop multiplier is **10**. An optional local build supports ATM10’s **16** on the host. With one Speed Upgrade, an Enrichment Chamber takes 141 powered ticks instead of 149. [Machine costs and two-player test](atm-settings.md#enrichment-chamber-test)
+
+Use the same native build for the host and every player. Close Workshop and the dedicated server, finish active recipes and empty the affected power buffers before changing builds. Keep a backup of your world. The option requires the exact local `mekanism-0.4.0+hz.0342a42.hmod` built with `python tools/package.py` at port commit `614ef1a3d5898d3bdaecd5eeb2ce1b116023b15d`. It is a development build. It is not bundled in the registry pack. The stock archive has the same filename. The installer verifies the [archive, source and SDK usage hashes](../tools/workshop-mekanism.py).
+
+For a new installation add `--mek-upgrades PATH_TO_HMOD` to the Workshop install command. For an existing installation, use the following commands from the pack repository, replacing the archive path with yours.
+
+```powershell
+python tools/repair-workshop.py --trust-native-code --mek-upgrades "C:\path\to\mekanism-0.4.0+hz.0342a42.hmod"
+python tools/install.py --check-workshop
+```
+
+Check the reported solo and dedicated multipliers before opening the world. The host reads `serverconfig/mekanism/upgrades.json` inside its world first, then `config/mekanism/upgrades.json` in its game directory. These files take effect at world load. The option writes `{"maxUpgradeMultiplier":16}` only when no setting exists. It stops if the effective value conflicts. The port accepts integers from 1 to 16 and defaults to 10 when both files are absent. You can select 10 with the configurable build installed. A normal repair preserves the selected build.
+
 ## Prevent duplicate quarry drops
 
 Use **the same build on every guest and the host**. [RFTools Builder 0.2.39 can duplicate items](limitations.md#quarry-output-in-workshop) if only part of a harvest fits. The optional repair checks space for every drop across both containers before completing a harvest.

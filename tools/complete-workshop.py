@@ -21,6 +21,7 @@ ORE = tool("align-ores")
 OUTLANDS = tool("check-outlands")
 SEEDS = tool("workshop-seeds")
 QUARRY = tool("workshop-quarry")
+MEKANISM = tool("workshop-mekanism")
 COMPACT = runpy.run_path(str(ROOT / "integrations/recipes/compact.py"))
 COMPACT_ID = "compact_blocks"
 COMPACT_FILES = tool("compression-versions")["reviewed_compact_files"]()
@@ -88,6 +89,12 @@ def native_check(root, *, previous_ae2=False):
         raise ValueError("Unexpected Workshop native project set")
     viewer = read("pack/workshop-terminal.json")["jei"]
     prefix = "previous_" if previous_ae2 else ""
+    mek = MEKANISM["MOD"]
+    selected = check["mekanism_pins"](pins, MEKANISM, receipt)
+    if selected[mek]["source_sha256"] == MEKANISM["CANDIDATE"]:
+        if previous_ae2 or receipt["native_sources"]["jei_hzn"] != viewer["source"]:
+            raise ValueError("Mekanism upgrades require the current Workshop build")
+        MEKANISM["verify_source"](root / "native-source" / mek)
     if receipt["native_sources"]["jei_hzn"] == viewer[prefix + "source"]:
         pins["jei_hzn"] = pins["jei_hzn"] | {"version": viewer[prefix + "version"]}
     check["verify"](engine.parent, "client", target,
@@ -555,13 +562,15 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
             if pins[side]["ae2_horizon"] != ae2["original"]:
                 raise ValueError("Unexpected base AE2 archive")
             pins[side]["ae2_horizon"] = expected
-    for rules in (SEEDS, QUARRY):
+    for rules in (SEEDS, QUARRY, MEKANISM):
         key = rules["MOD"]
         if pins["native"].get(key) != rules["STOCK"]:
             raise ValueError(f"Unexpected base Workshop source pin: {key}")
         if record["native"].get(key) == rules["CANDIDATE"]:
             if previous_ae2 or prior_archive or record["native"].get("jei_hzn") != terminal["jei"]["source"]:
                 raise ValueError(f"{key} option requires the current Workshop build")
+            if rules is MEKANISM and core != CORE["SHA256"]:
+                raise ValueError("Mekanism upgrades require the current Workshop Infinity Core")
             pins["native"][key] = rules["CANDIDATE"]
     for group in ("client", "server", "resources", "native", "world"):
         if record[group] != pins[group]:

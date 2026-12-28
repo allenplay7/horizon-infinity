@@ -95,19 +95,33 @@ def variant_pins(pins, receipt, rules):
         return pins
     if source != rules["CANDIDATE"]:
         raise ValueError(f"Unrecognized Workshop source hash for {mod}")
-    return pins | {mod: original | {"source_sha256": source}}
+    revised = original | {"source_sha256": source}
+    if "USES_SHA256" in rules:
+        revised["uses_sha256"] = rules["USES_SHA256"]
+    return pins | {mod: revised}
 
 
 def seed_pins(pins, receipt, rules):
     return variant_pins(pins, receipt, rules)
 
 
+def mekanism_pins(pins, rules, receipt=None):
+    """Bind Workshop Mekanism to its stock tree or the verified source option."""
+    mod = rules["MOD"]
+    stock = read(ROOT / "pack/workshop-outlands.json")["native"][mod]
+    if stock != rules["STOCK"]:
+        raise ValueError("Unexpected Workshop Mekanism source baseline")
+    bound = pins | {mod: pins[mod] | {"source_sha256": stock}}
+    return bound if receipt is None else variant_pins(bound, receipt, rules)
+
+
 def client_layers(source, pins):
-    """Select the exact four revised source hashes only with the paired resource pack."""
+    """Select the exact revised source hashes only with the paired resource pack."""
+    mek = runpy.run_path(str(Path(__file__).with_name("workshop-mekanism.py")))
     client = Path(os.path.abspath(source)).parent / "client"
     path = client / "resourcepacks/infinity-layers.zip"
     if not path.exists() and not path.is_symlink():
-        return pins
+        return mekanism_pins(pins, mek)
     layer = read(ROOT / "pack/workshop-layers.json")
     if (path.resolve() != path.absolute() or not path.is_file()
             or hashlib.sha256(path.read_bytes()).hexdigest() not in {
@@ -141,7 +155,12 @@ def client_layers(source, pins):
                 if (revised[rules["MOD"]]["source_sha256"] == rules["CANDIDATE"]
                         and revised.get("jei_hzn", {}).get("source_sha256") != viewer["source"]):
                     raise ValueError("Workshop source options require the current native build")
-    return revised
+        selected = mekanism_pins(revised, mek, record)
+        if (selected[mek["MOD"]]["source_sha256"] == mek["CANDIDATE"]
+                and selected.get("jei_hzn", {}).get("source_sha256") != viewer["source"]):
+            raise ValueError("Mekanism upgrades require the current Workshop native build")
+        return selected
+    return mekanism_pins(revised, mek)
 
 
 def native_pins(*, harvest=False, automation=False, workshop=False, foundry_jei=False):

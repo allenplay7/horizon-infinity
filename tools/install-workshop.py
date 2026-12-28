@@ -15,6 +15,7 @@ STAGE, tool = PAIR["STAGE"], PAIR["tool"]
 NATIVE = tool("install-native")
 SEEDS = tool("workshop-seeds")
 QUARRY = tool("workshop-quarry")
+MEK = tool("workshop-mekanism")
 BASE, COMMIT = NATIVE["VERSION"], NATIVE["SDK_COMMIT"]
 NAME = "Horizon Infinity Workshop"
 EXTRA = "Workshop"
@@ -51,7 +52,7 @@ def sdk_files(cache, launcher_home, supplied):
     return folder
 
 
-def projects(*, legacy=False, atm_seeds=False, safe_quarry=False):
+def projects(*, legacy=False, atm_seeds=False, safe_quarry=False, mek_upgrades=False):
     sources = PAIR["read"]("pack/workshop-outlands.json")["native"]
     sources.update(PAIR["read"]("pack/workshop-layers.json")["native"])
     sources["lootr"] = PAIR["read"]("pack/workshop-lootr.json")["source"]
@@ -72,7 +73,7 @@ def projects(*, legacy=False, atm_seeds=False, safe_quarry=False):
         prefix = "previous_" if legacy == "terminal" else ""
         sources["jei_hzn"] = viewer[prefix + "source"]
         pins["jei_hzn"] = pins["jei_hzn"] | {"version": viewer[prefix + "version"]}
-    for enabled, rules in ((atm_seeds, SEEDS), (safe_quarry, QUARRY)):
+    for enabled, rules in ((atm_seeds, SEEDS), (safe_quarry, QUARRY), (mek_upgrades, MEK)):
         if enabled:
             key = rules["MOD"]
             if legacy or sources.get(key) != rules["STOCK"] or pins[key]["version"] != rules["VERSION"]:
@@ -137,10 +138,17 @@ def native_options(hashes):
     return atm_seeds, safe_quarry
 
 
+def mek_option(hashes):
+    value = hashes.get(MEK["MOD"])
+    if value not in (MEK["STOCK"], MEK["CANDIDATE"]):
+        raise ValueError("Unexpected Mekanism source in Workshop")
+    return value == MEK["CANDIDATE"]
+
+
 def installed_projects(hashes):
     """Resolve all current pins independently of the installed source tree."""
     atm_seeds, safe_quarry = native_options(hashes)
-    expected = projects(atm_seeds=atm_seeds, safe_quarry=safe_quarry)
+    expected = projects(atm_seeds=atm_seeds, safe_quarry=safe_quarry, mek_upgrades=mek_option(hashes))
     if hashes != {name: pin["sha256"] for name, pin in expected.items()}:
         raise ValueError("Workshop source receipt does not match a reviewed build")
     return expected
@@ -165,13 +173,15 @@ def check_home(instance, versions, *, legacy=False, prior_archive=False):
     PAIR["ordinary"](receipt)
     hashes = json.loads(receipt.read_bytes())["native_sources"]
     atm_seeds, safe_quarry = native_options(hashes)
-    if (atm_seeds or safe_quarry) and (legacy or prior_archive):
-        raise ValueError("The seed and quarry options require the current Workshop build")
+    mek_upgrades = mek_option(hashes)
+    if (atm_seeds or safe_quarry or mek_upgrades) and (legacy or prior_archive):
+        raise ValueError("Native options require the current Workshop build")
     try:
         build = verify_engine(versions, instance["version"],
-                              projects(legacy=legacy, atm_seeds=atm_seeds, safe_quarry=safe_quarry))
+                              projects(legacy=legacy, atm_seeds=atm_seeds, safe_quarry=safe_quarry,
+                                       mek_upgrades=mek_upgrades))
     except ValueError as error:
-        if legacy or atm_seeds or safe_quarry:
+        if legacy or atm_seeds or safe_quarry or mek_upgrades:
             raise
         for previous in (True, "menus", "hoppers", "terminal"):
             try:
@@ -194,6 +204,13 @@ def check_home(instance, versions, *, legacy=False, prior_archive=False):
         PAIR["check"](extra, client=home, prior_archive=True)
     else:
         PAIR["check"](extra, client=home)
+    if mek_upgrades:
+        upgrade_settings(home)
+
+
+def upgrade_settings(home):
+    return {"solo": MEK["resolve_config"](home),
+            "server": MEK["resolve_config"](home / EXTRA / "server", server=True)}
 
 
 def fresh_home(instance, before, *, pending=False):
@@ -253,6 +270,18 @@ def finish(stage, build, resources, cache, reuse):
     PAIR["check"](stage)
 
 
+def stage_mek_upgrades(stage, receipt, archive):
+    def substitute(project):
+        # The installer owns this temporary stage. Never edit hardlinked source files.
+        with tempfile.TemporaryDirectory(dir=stage) as folder:
+            pending = Path(folder) / project.name
+            MEK["stage_project"](archive, pending)
+            project.rename(Path(folder) / "stock")
+            pending.rename(project)
+
+    return stage_native_variant(stage, receipt, MEK | {"patch_project": substitute})
+
+
 def stage_native_variant(stage, receipt, rules):
     path = stage / "combined.json"
     PAIR["ordinary"](path)
@@ -278,10 +307,15 @@ def stage_atm_seeds(stage, receipt):
 def install(launcher, versions, args):
     atm_seeds = getattr(args, "atm_seeds", False)
     safe_quarry = getattr(args, "safe_quarry", False)
+    archive = getattr(args, "mek_upgrades", None)
+    if archive is not None and args.check_workshop:
+        raise ValueError("--mek-upgrades requires a fresh Workshop installation")
     if atm_seeds and args.check_workshop:
         raise ValueError("--atm-seeds requires a fresh Workshop installation")
     if safe_quarry and args.check_workshop:
         raise ValueError("--safe-quarry requires a fresh Workshop installation")
+    if archive is not None:
+        MEK["verify_archive"](archive)
     query = launcher.query
     before = query("instance", "list")
     present = [x for x in before if x["name"].casefold() == NAME.casefold()]
@@ -312,7 +346,8 @@ def install(launcher, versions, args):
         raise ValueError("Set INFINITY_CACHE to a folder on the launcher game drive")
     sdk = sdk_files(cache, versions.parent, args.sdk)
     stock = projects()
-    expected = projects(atm_seeds=atm_seeds, safe_quarry=safe_quarry) if atm_seeds or safe_quarry else stock
+    expected = (projects(atm_seeds=atm_seeds, safe_quarry=safe_quarry, mek_upgrades=archive is not None)
+                if atm_seeds or safe_quarry or archive is not None else stock)
     build = reuse_engine(versions, expected) if consent(versions) else None
     print("Reusing verified build " + build.name if build else "A native Workshop build will be required.", flush=True)
     with tempfile.TemporaryDirectory(prefix=".ws-", dir=cache) as tmp:
@@ -333,7 +368,9 @@ def install(launcher, versions, args):
         if atm_seeds:
             receipt = stage_atm_seeds(stage, receipt)
         if safe_quarry:
-            stage_native_variant(stage, receipt, QUARRY)
+            receipt = stage_native_variant(stage, receipt, QUARRY)
+        if archive is not None:
+            stage_mek_upgrades(stage, receipt, archive)
         if build:
             finish(stage, build, resources, cache, reuse)
         try:
@@ -353,6 +390,9 @@ def install(launcher, versions, args):
                 selected = next(x for x in query("instance", "list") if x["id"] == ident)
                 build = verify_engine(versions, selected["version"], expected)
                 finish(stage, build, resources, cache, reuse)
+            if archive is not None:
+                MEK["seed_fallback"](stage / "client")
+                MEK["seed_fallback"](stage / "server", server=True)
             current = next(x for x in query("instance", "list") if x["id"] == ident)
             if fresh_home(current, other, pending=True) != home or current["version"] != build.name:
                 raise ValueError("Launcher did not keep the verified Workshop version")
@@ -388,6 +428,11 @@ def main(args):
                                    SEEDS["STOCK"]: "standard (extra seeds enabled)"}[source])
     print("Workshop quarry:", {QUARRY["CANDIDATE"]: "verified output rollback",
                                QUARRY["STOCK"]: "standard"}[hashes[QUARRY["MOD"]]])
+    if hashes.get(MEK["MOD"]) == MEK["CANDIDATE"]:
+        for role, setting in upgrade_settings(Path(instance["home"])).items():
+            print(f"Workshop Mekanism {role} multiplier {setting.multiplier} ({setting.source})")
+    else:
+        print("Workshop Mekanism multiplier 10 (standard)")
     print("Server directory:", Path(instance["home"]) / EXTRA / "server")
     print("Start solo from PowerShell:")
     version = instance["version"]

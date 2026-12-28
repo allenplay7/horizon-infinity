@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import runpy
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +23,26 @@ def active_server_config(profile):
     if not isinstance(world, str) or not world or world in (".", "..") or any(c in world for c in "/\\:"):
         raise ValueError("Invalid world name in server.toml")
     return profile / world / "serverconfig"
+
+
+def upgrade_row(profile, server):
+    """Include the optional field only when the installed source supports it."""
+    home = profile.absolute()
+    root = home.parent if server else home / "Workshop"
+    receipt = root / "combined.json"
+    if not receipt.is_file():
+        return None
+    rules = runpy.run_path(str(ROOT / "tools/workshop-mekanism.py"))
+    digest = json.loads(receipt.read_bytes())["native_sources"][rules["MOD"]]
+    if digest == rules["STOCK"]:
+        return None
+    if digest != rules["CANDIDATE"]:
+        raise ValueError("Unrecognized Workshop Mekanism source")
+    rules["verify_source"](root / "native-source" / rules["MOD"])
+    effective = rules["resolve_config"](home, server=server)
+    path = effective.path.relative_to(home).as_posix() if effective.path else "port default"
+    status = "match" if effective.multiplier == rules["ATM10"] else "different"
+    return path, rules["KEY"], rules["ATM10"], status
 
 
 def compare(profile, workshop=False, *, server=False, include_skipped=False):
@@ -73,17 +94,21 @@ def compare(profile, workshop=False, *, server=False, include_skipped=False):
         except (ValueError, KeyError, TypeError, OSError):
             status = "unreadable file or missing field"
         yield (relative, key, wanted, status)
+    if workshop:
+        extra = upgrade_row(profile, server)
+        if extra:
+            yield extra
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", type=Path, help="Outlands client or dedicated server directory")
-    parser.add_argument("--workshop", action="store_true", help="Also check the five native settings")
+    parser.add_argument("--workshop", action="store_true", help="Also check Workshop native settings, including the optional Mekanism port")
     parser.add_argument("--server", action="store_true", help="Check dedicated server settings and skip client-only settings")
     args = parser.parse_args(argv)
     try:
         rows = list(compare(args.profile, args.workshop, server=args.server, include_skipped=True))
-    except (OSError, ValueError, TypeError) as error:
+    except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, f"Could not check ATM10 settings: {error}\n")
     for relative, key, wanted, status in rows:
         print(f"{relative}  {key}  ATM10={json.dumps(wanted)}  {status}")

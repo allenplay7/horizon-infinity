@@ -76,9 +76,8 @@ class InstallWorkshopSeedsTests(unittest.TestCase):
                 "PAIR": PAIR | {"check": pair_check},
             }):
                 for opt_in, digest in ((False, SEEDS["STOCK"]), (True, SEEDS["CANDIDATE"])):
-                    quarry = INSTALL["QUARRY"]
-                    receipt.write_text(json.dumps({"native_sources": {MOD: digest, quarry["MOD"]: quarry["STOCK"]}}),
-                                       encoding="utf-8")
+                    hashes = {key: pin["sha256"] for key, pin in INSTALL["projects"]().items()}
+                    receipt.write_text(json.dumps({"native_sources": hashes | {MOD: digest}}), encoding="utf-8")
                     before = receipt.read_bytes()
                     check(instance, root)
                     engine.assert_called_with(root, "verified", INSTALL["projects"](atm_seeds=opt_in))

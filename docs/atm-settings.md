@@ -44,7 +44,7 @@ Use the first two commands for clients. For a dedicated host, use one of the las
 
 The Windows Outlands profile matched **6 of 6** fields, including both JEI files. The check verifies stored values even if the viewer has stopped. The installed Windows Workshop profile matched **9 of 9** fields in a read-only check. The two stock JEI fields are skipped when the native viewer replaces it.
 
-The dedicated Outlands host matched **2 of 2** fields, AE2 channels and the Vein Miner block limit. The Workshop host matched **7 of 7**. Both skip four client-only fields for JEI and Enchantment Descriptions. For server-scoped Foundry and Mekanism settings the checker looks first in the active world's `serverconfig` folder, then in the host's `config` folder. An unreadable override needs investigation. These comparisons cover the listed files only.
+The dedicated Outlands host matched **2 of 2** fields, AE2 channels and the Vein Miner block limit. The Workshop host matched **7 of 7**. Both skip four client-only fields for JEI and Enchantment Descriptions. For server-scoped Foundry and Mekanism settings the checker looks first in the active world's `serverconfig` folder, then in the host's `config` folder. An unreadable override needs investigation. These comparisons cover the listed files only. When the Workshop receipt and installed Mekanism sources match the optional build, the checker also compares the effective upgrade multiplier with 16. Run `python tools/install.py --check-workshop` to check the engine and package pair.
 
 ## Differences you may notice
 
@@ -78,9 +78,15 @@ We supplied ore, upgrades and power by command. Both runs included an empty buff
 
 ### Packaged build and restart
 
-A [third test](../tests/test_workshop_mekanism_package.py) used the packaged port on the same dedicated server. We cut power after seven ticks and restarted all six machines. The four chambers repeated the trial times above. After 141 powered ticks, all three lanes of a Basic Enriching Factory finished together, turning three iron ore into six dust for 12,014 whole FE with 0.8 FE left in credit. A Chemical Crystallizer turned 15 units of supplied brine into one salt in 141 ticks for 45,120 FE. We supplied brine directly, so pipe delivery remains untested.
+A [third test](../tests/test_workshop_mekanism_package.py) used the packaged port on the same dedicated server. We cut power after seven ticks and restarted all six machines. The four chambers repeated the trial times above. After 141 powered ticks, all three lanes of a Basic Enriching Factory finished together, turning three iron ore into six dust for 12,014 whole FE with 0.8 FE left in credit. A Chemical Crystallizer turned 15 units of supplied brine into one salt in 141 ticks for 45,120 FE. We supplied brine directly for this first crystallizer test.
 
 Redstone charging stopped at 64,000 FE with one dust unused. Writing 150,000 FE directly into the idle crystallizer bypassed that limit. We emptied the buffers, restored stock Workshop and checked the save again. All six machines kept their products, upgrades and credits. The packaged run had no guests.
+
+### Two players using the same crystallizer
+
+For the [multiplayer run](../tests/workshop-mekanism-pair.json), we filled a Basic Chemical Tank with 30 units of brine. Two Basic Pressurized Tubes carried it into the crystallizer in one tick. We supplied 2,240 FE, waited five ticks after the power ran out, then inserted 22 redstone. The machine produced one salt after 141 powered ticks and another at 282. Both players saw the output change. When they tried to take the full stack together, one received all three salt, including the one from the previous run. Both players then saw three in the barrel. The tank, both tubes, crystallizer and barrel matched after a stock restart. The [checks](../tests/test_workshop_mekanism_pair.py) cover that handoff. Producing the brine itself is still untested.
+
+See [Workshop upgrade settings](workshop-full.md#mekanism-upgrade-settings) for the optional local build.
 
 ## Additional verified defaults
 

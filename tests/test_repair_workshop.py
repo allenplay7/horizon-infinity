@@ -349,7 +349,8 @@ class TestWorkshopRepair(unittest.TestCase):
         quarry.write_text(builder["CANDIDATE" if safe_quarry else "STOCK"])
         seed.write_text(seeds["CANDIDATE" if atm_seeds else "STOCK"])
 
-        def projects(*, legacy=False, atm_seeds=False, safe_quarry=False):
+        def projects(*, legacy=False, atm_seeds=False, safe_quarry=False, mek_upgrades=False):
+            self.assertFalse(mek_upgrades)
             return self.revisions[legacy] | {
                 "mysticalagriculture": {"sha256": seeds["CANDIDATE" if atm_seeds else "STOCK"]},
                 "rftoolsbuilder": {"sha256": builder["CANDIDATE" if safe_quarry else "STOCK"]},

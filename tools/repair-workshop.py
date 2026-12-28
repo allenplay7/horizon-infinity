@@ -16,6 +16,7 @@ WORKSHOP = runpy.run_path(str(TOOLS / "install-workshop.py"))
 CHECK = WORKSHOP["tool"]("check-trial")
 PAIR = WORKSHOP["PAIR"]
 CORE = PAIR["CORE"]
+MEK = WORKSHOP["MEK"]
 FIX = WORKSHOP["tool"]("workshop-dimstorage")
 SEED_RUNTIME = Path("native-source/mysticalagriculture/src/runtime.rs")
 QUARRY_SUPPORT = Path("native-source/rftoolsbuilder/src/support.rs")
@@ -35,6 +36,9 @@ def verify_sources(source, expected):
         PAIR["ordinary"](path)
         if not path.is_dir():
             raise ValueError(f"Expected the Workshop source directory for {ident}")
+        if ident == MEK["MOD"] and project["sha256"] == MEK["CANDIDATE"]:
+            MEK["verify_source"](path)
+            continue
         # source_hash checks the local Occultism report against its separate review pin.
         usage = None if ident == "occultism_horizon" else pins[ident]
         checked_pin = None if usage is None else usage | {"source_sha256": project["sha256"]}
@@ -70,17 +74,26 @@ def replace_receipt(content, updates):
     return (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
 
 
-def stage_sources(root, scratch, old, new, project_names, chest, terminal, terminal_tool):
+def stage_sources(root, scratch, old, new, project_names, chest, terminal, terminal_tool, *, mek_archive=None):
     changed_projects = {key for key in old if old[key] != new[key]}
-    if not changed_projects or changed_projects - {"jei_hzn", "dimstorage", "rftoolsbuilder", "mysticalagriculture"}:
+    if not changed_projects or changed_projects - {"jei_hzn", "dimstorage", "rftoolsbuilder", "mysticalagriculture", MEK["MOD"]}:
         raise ValueError("Unexpected Workshop source upgrade")
     stage = scratch / "native-source"
     project_names = project_names or changed_projects
+    replace_mek = MEK["MOD"] in changed_projects
+    if replace_mek:
+        if mek_archive is None or new[MEK["MOD"]]["sha256"] != MEK["CANDIDATE"]:
+            raise ValueError("Expected the reviewed Mekanism upgrade archive")
+        stage.mkdir()
     for name in project_names:
+        if replace_mek and name == MEK["MOD"]:
+            continue
         # Only the projects patched below need private source files.
         copier = shutil.copy2 if name in changed_projects else os.link
         shutil.copytree(root / "native-source" / name, stage / name, symlinks=True, copy_function=copier)
-    verify_sources(stage, {name: old[name] for name in project_names})
+    verify_sources(stage, {name: old[name] for name in project_names if not (replace_mek and name == MEK["MOD"])})
+    if replace_mek:
+        MEK["stage_project"](mek_archive, stage / MEK["MOD"])
     if "dimstorage" in changed_projects:
         FIX["install"](stage / "dimstorage", chest)
     if "jei_hzn" in changed_projects:
@@ -115,7 +128,7 @@ def controls_payload(stock, ae2):
     return payload
 
 
-def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False,
+def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False, mek_upgrades=None,
            job_controls=False, restore_controls=False):
     if job_controls and restore_controls:
         raise ValueError("Choose either job controls or restore controls")
@@ -183,13 +196,15 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False,
     for path in (combined_file, receipt, config, *mod_paths, *core_files):
         PAIR["ordinary"](path)
     combined = json.loads(combined_file.read_bytes())["native_sources"]
-    # Optional native changes are independent. Preserve both on unrelated repairs.
+    # Preserve installed native options on unrelated repairs.
     single_seed = ("mysticalagriculture" in new
                    and combined.get("mysticalagriculture") == WORKSHOP["SEEDS"]["CANDIDATE"])
     protected = ("rftoolsbuilder" in new
                  and combined.get("rftoolsbuilder") == WORKSHOP["QUARRY"]["CANDIDATE"])
-    if single_seed or protected:
-        new = WORKSHOP["projects"](atm_seeds=single_seed, safe_quarry=protected)
+    upgraded = combined.get(MEK["MOD"]) == MEK["CANDIDATE"]
+    if single_seed or protected or upgraded:
+        new = WORKSHOP["projects"](atm_seeds=single_seed, safe_quarry=protected,
+                                   mek_upgrades=upgraded)
     new_hashes = {key: value["sha256"] for key, value in new.items()}
 
     scratch = root / ".repair-dimstorage"
@@ -242,24 +257,40 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False,
         update_archive = archive_before != archive_after
     verify_sources(root / "native-source", old)
     requested = set()
+    profiles = ((home, False), (root / "server", True))
+    fallbacks = []
+    if mek_upgrades is not None:
+        MEK["verify_archive"](mek_upgrades)
+        if not upgraded:
+            requested.add(MEK["MOD"])
+        for profile, server in profiles:
+            path = MEK["plan_fallback"](profile, server=server)
+            if path is not None:
+                fallbacks.append((profile, server, path))
     if safe_quarry and not protected:
         requested.add("rftoolsbuilder")
     if atm_seeds and not single_seed:
         requested.add("mysticalagriculture")
     if requested:
         repaired_projects = WORKSHOP["projects"](atm_seeds=atm_seeds or single_seed,
-                                                 safe_quarry=safe_quarry or protected)
+                                                 safe_quarry=safe_quarry or protected,
+                                                 mek_upgrades=upgraded or mek_upgrades is not None)
         if (repaired_projects.keys() != new.keys()
                 or {key for key in new if repaired_projects[key] != new[key]} != requested):
             raise ValueError("Unexpected change to another Workshop project")
         new = repaired_projects
         new_hashes = {key: value["sha256"] for key, value in new.items()}
         update_native = True
-    if not (update_native or update_archive or update_core or update_layers or update_wear or update_silver):
+    if not (update_native or update_archive or update_core or update_layers or update_wear or update_silver or fallbacks):
         return original, False
     scratch.mkdir()
     keep_backups = False
     changed = []
+    created = []
+    stock_dir = scratch / "original-mekanism"
+    project = root / "native-source" / MEK["MOD"]
+    replace_mek = MEK["MOD"] in requested
+    detached = False
     launcher_changed = False
     try:
         source_files = JEI_FILES if old["jei_hzn"] != new["jei_hzn"] else ()
@@ -331,7 +362,7 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False,
                 originals[combined_file], [(("native_sources",), old_hashes, new_hashes)])
             build = WORKSHOP["reuse_engine"](versions, new)
             stage = stage_sources(root, scratch, old, new, old.keys() if build is None else (),
-                                  chest, terminal, terminal_tool)
+                                  chest, terminal, terminal_tool, mek_archive=mek_upgrades)
             updated.update({root / name: (scratch / name).read_bytes() for name in source_files})
             if current()["version"] != old_version:
                 raise ValueError("Workshop launcher version changed during repair")
@@ -348,6 +379,19 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False,
         elif current()["version"] != old_version:
             raise ValueError("Workshop launcher version changed during repair")
 
+        if replace_mek:
+            PAIR["ordinary"](project)
+            CHECK["source_hash"](project, {"source_sha256": MEK["STOCK"]})
+            MEK["verify_source"](stage / MEK["MOD"])
+            project.rename(stock_dir)
+            detached = True
+            (stage / MEK["MOD"]).rename(project)
+        for profile, server, path in fallbacks:
+            installed = MEK["seed_fallback"](profile, server=server)
+            if installed is not None:
+                created.append(installed)
+            if installed != path:
+                raise ValueError("Mekanism config changed during repair")
         for index, path in enumerate(paths):
             before, after = originals[path], updated[path]
             PAIR["ordinary"](path)
@@ -363,6 +407,10 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False,
             raise ValueError("Workshop launcher version changed during repair")
         WORKSHOP["check_home"](repaired, versions)
         verify_sources(root / "native-source", new)
+        if mek_upgrades is not None:
+            for profile, server in profiles:
+                if MEK["resolve_config"](profile, server=server).multiplier != MEK["ATM10"]:
+                    raise ValueError("Mekanism multiplier changed during repair")
         restore_selection()
         return current(), True
     except BaseException as error:
@@ -373,6 +421,23 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False,
                 if path.read_bytes() != after:
                     raise ValueError(f"Concurrent change to {path}")
                 backup.replace(path)
+            except (OSError, ValueError) as exc:
+                failures.append(str(exc))
+        for path in reversed(created):
+            try:
+                PAIR["ordinary"](path)
+                if path.read_bytes() != MEK["CONFIG_BYTES"]:
+                    raise ValueError(f"Concurrent change to {path}")
+                path.unlink()
+            except (OSError, ValueError) as exc:
+                failures.append(str(exc))
+        if detached:
+            try:
+                PAIR["ordinary"](project)
+                if project.exists():
+                    MEK["verify_source"](project)
+                    project.rename(scratch / "rejected-mekanism")
+                stock_dir.rename(project)
             except (OSError, ValueError) as exc:
                 failures.append(str(exc))
         if launcher_changed:
@@ -406,6 +471,8 @@ def main():
                      help="Also prevent partial RFTools Builder quarry deposits")
     cli.add_argument("--atm-seeds", action="store_true",
                      help="Also disable extra Mystical Agriculture seed drops as in ATM10 8.8")
+    cli.add_argument("--mek-upgrades", type=Path, metavar="HMOD",
+                     help="Install the reviewed local Mekanism archive and set multiplier 16 when unset")
     controls = cli.add_mutually_exclusive_group()
     controls.add_argument("--job-controls", action="store_true",
                           help="Use AE2 +infinity.7 on both sides for job-specific CPU controls")
@@ -419,6 +486,7 @@ def main():
         versions = native["launcher_data_folder"]().resolve() / "versions"
         instance, changed = repair(native["Launcher"](executable), versions,
                                    safe_quarry=args.safe_quarry, atm_seeds=args.atm_seeds,
+                                   mek_upgrades=args.mek_upgrades,
                                    job_controls=args.job_controls, restore_controls=args.restore_controls)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
         cli.exit(1, f"Workshop repair failed: {exc}\n")

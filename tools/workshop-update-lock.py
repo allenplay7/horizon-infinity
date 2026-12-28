@@ -48,9 +48,9 @@ def core_metadata(root=ROOT):
     return tuple(rows)
 
 
-def runtime(*, legacy_core=False, atm_seeds=False, safe_quarry=False, job_controls=False):
+def runtime(*, legacy_core=False, atm_seeds=False, safe_quarry=False, job_controls=False, mek_upgrades=False):
     """Use source digests for compiled mods and archive digests for data and WASM."""
-    if legacy_core and (atm_seeds or safe_quarry or job_controls):
+    if legacy_core and (atm_seeds or safe_quarry or job_controls or mek_upgrades):
         raise ValueError("Optional profiles require the current Workshop build")
     record = read("workshop-outlands")
     ae2 = read("workshop-terminal")["ae2"]
@@ -65,7 +65,8 @@ def runtime(*, legacy_core=False, atm_seeds=False, safe_quarry=False, job_contro
         record[role][AE2] = ae2["sha256"]
         record[role]["vaststar"] = read("workshop-layers")["vaststar_sha256"]
     record["client"]["durabilityviewer"] = read("tool-wear")["sha256"]
-    native = tool("install-workshop")["projects"](atm_seeds=atm_seeds, safe_quarry=safe_quarry)
+    native = tool("install-workshop")["projects"](atm_seeds=atm_seeds, safe_quarry=safe_quarry,
+                                                   mek_upgrades=mek_upgrades)
     return {role: record[role] for role in ("client", "server")} | {
         "native": {key: pin["sha256"] for key, pin in native.items()}
     }
@@ -167,10 +168,11 @@ def verify(rows, artifacts):
     return pins
 
 
-def collect(profile, *, legacy_core=False, atm_seeds=False, safe_quarry=False, job_controls=False):
+def collect(profile, *, legacy_core=False, atm_seeds=False, safe_quarry=False, job_controls=False,
+            mek_upgrades=False):
     workshop = profile / "Workshop"
     expected = runtime(legacy_core=legacy_core, atm_seeds=atm_seeds, safe_quarry=safe_quarry,
-                       job_controls=job_controls)
+                       job_controls=job_controls, mek_upgrades=mek_upgrades)
     observed = tool("complete-workshop")["inventory"](workshop, workshop, client=profile)
     if any(observed[role] != expected[role] for role in ("client", "server")):
         raise ValueError("Expected reviewed Workshop client and server archives")
@@ -180,9 +182,13 @@ def collect(profile, *, legacy_core=False, atm_seeds=False, safe_quarry=False, j
             data = tomllib.loads(archive.read("horizon-mod.toml").decode())
         packages[data["id"]] = rule_fields(data)
     check = tool("check-trial")
-    for key, pin in tool("install-workshop")["projects"](atm_seeds=atm_seeds, safe_quarry=safe_quarry).items():
+    mek = tool("workshop-mekanism") if mek_upgrades else None
+    projects = tool("install-workshop")["projects"](atm_seeds=atm_seeds, safe_quarry=safe_quarry,
+                                                    mek_upgrades=mek_upgrades)
+    for key, pin in projects.items():
         folder = workshop / "native-source" / key
-        if check["source_hash"](folder) != expected["native"][key]:
+        verify_source = mek["verify_source"] if mek and key == mek["MOD"] else check["source_hash"]
+        if verify_source(folder) != expected["native"][key]:
             raise ValueError(f"Changed Workshop project {key}")
         data = tomllib.loads((folder / "horizon-mod.toml").read_text("utf8"))
         if (data["id"], data["version"]) != (key, pin["version"]):
@@ -201,18 +207,22 @@ def legacy_core_rows(rows):
             "packages": rows["packages"] | {key: rule_fields(original)}}
 
 
-def variant_rows(rows, *, atm_seeds=False, safe_quarry=False, job_controls=False):
+def variant_rows(rows, *, atm_seeds=False, safe_quarry=False, job_controls=False, mek_upgrades=False):
     """Derive optional Workshop hashes and roles from the verified standard lock."""
     stock = runtime()
     verify(rows, stock)
-    variant = runtime(atm_seeds=atm_seeds, safe_quarry=safe_quarry, job_controls=job_controls)
+    variant = runtime(atm_seeds=atm_seeds, safe_quarry=safe_quarry, job_controls=job_controls,
+                      mek_upgrades=mek_upgrades)
     source = stock["native"].copy()
-    for enabled, name in ((atm_seeds, "workshop-seeds"), (safe_quarry, "workshop-quarry")):
+    for enabled, name in ((atm_seeds, "workshop-seeds"), (safe_quarry, "workshop-quarry"),
+                          (mek_upgrades, "workshop-mekanism")):
         if enabled:
             rules = tool(name)
             key = rules["MOD"]
             if source[key] != rules["STOCK"]:
                 raise ValueError(f"Unexpected Workshop source baseline: {key}")
+            if name == "workshop-mekanism" and rows["packages"][key] != {"version": rules["VERSION"], "side": "both"}:
+                raise ValueError("Unexpected Workshop Mekanism manifest baseline")
             source[key] = rules["CANDIDATE"]
     expected = stock | {"native": source}
     packages = rows["packages"]
@@ -244,9 +254,13 @@ def main(argv=None):
     parser.add_argument("--safe-quarry", action="store_true", help="Check the fixed Builder against the standard lock")
     parser.add_argument("--job-controls", action="store_true",
                         help="Check the AE2 job controls build against the standard lock")
+    parser.add_argument("--mek-upgrades", action="store_true",
+                        help="Check the configurable Mekanism source and SDK usage against the standard lock")
     options = parser.parse_args(argv)
     variants = {"atm_seeds": options.atm_seeds, "safe_quarry": options.safe_quarry,
                 "job_controls": options.job_controls}
+    if options.mek_upgrades:
+        variants["mek_upgrades"] = True
     optional = any(variants.values())
     if optional and (options.write or options.legacy_core):
         parser.error("Optional profiles are read-only checks against the current standard lock")

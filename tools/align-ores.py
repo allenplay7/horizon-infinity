@@ -13,8 +13,7 @@ TRIAL = runpy.run_path(str(ROOT / "tools/check-trial.py"))
 MATERIALS = runpy.run_path(str(ROOT / "integrations/materials/build-materials.py"))
 MATERIALS_SHA = "86395e56e55c9f9295daf2c1aff39af7723bb394333487bad6885e5671cef0bf"
 CAPSTONE_SHA = "8b077c5d6e2c7246feebbf6ac1750d096963795fd93233894578d6f49e176be9"
-# Digest of the extracted 61b14432 release, using the launcher's source hashing rule.
-MEKANISM_SOURCE_SHA = "144752ff30927278067a8a568f687ff81acd017d5a54156a7c91456e5355ed9a"
+MEK = runpy.run_path(str(ROOT / "tools/workshop-mekanism.py"))
 
 
 def read(relative):
@@ -51,6 +50,13 @@ class SourceContents:
         return (self.directory / name).read_bytes()
 
 
+def check_material_sources(hashes, recorded):
+    # client_layers binds the selected digest and SDK report. Check the exact
+    # reviewed source set again before reading its block, loot and item data.
+    if hashes != recorded or hashes.get("mekanism") not in (MEK["STOCK"], MEK["CANDIDATE"]):
+        raise ValueError("Native source hashes differ from verified Workshop inputs")
+
+
 def verify_inputs(stage, *, source_root=None):
     trial = read("tests/late-crafts.json")
     catalog = read("database/content-catalog.json")["packages"]
@@ -85,8 +91,7 @@ def verify_inputs(stage, *, source_root=None):
         if source.is_symlink() or (manifest["id"], manifest["version"]) != (key, pin["version"]):
             raise ValueError(f"Native manifest differs for {key}")
         hashes[key] = TRIAL["source_hash"](source, pin)
-    if hashes != receipt["native_sources"] or hashes["mekanism"] != MEKANISM_SOURCE_SHA:
-        raise ValueError("Native source hashes differ from verified Workshop inputs")
+    check_material_sources(hashes, receipt["native_sources"])
 
     miner_pin = read("pack/pack.lock.json")["infinity_nexus_miner"]
     originals = []
