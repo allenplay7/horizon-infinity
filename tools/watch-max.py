@@ -51,14 +51,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, help="Use a saved Horizon catalog")
     parser.add_argument("--output", type=Path, help="Save a report to this path instead of database/")
-    parser.add_argument("--target", choices=["registered", "repaired", "terrain"], default="registered")
+    parser.add_argument("--target", choices=TAB["STOCK_TARGETS"], default="registered")
     parser.add_argument("--require-listed", action="store_true", help="Require all exact pins and the Max entry")
     args = parser.parse_args()
     data = args.index.read_bytes() if args.index else VERIFY["download"](VERIFY["INDEX"], 32 * 1024 * 1024)
     catalog = json.loads(data)
     report = compare(catalog, args.target)
     if args.target == "registered":
-        for section, target in (("experimental", "repaired"), ("terrain", "terrain")):
+        for section, target in (("experimental", "repaired"), ("terrain", "terrain"), ("loot", "loot")):
             other = compare(catalog, target)
             report[section] = dict(candidate=other["candidate"], matched=other["matched"],
                                    listed=other["listed"],
@@ -69,6 +69,9 @@ def main():
     output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8", newline="\n")
     print(f"Max {report['candidate']} matches {report['matched']}/{report['expected']} catalog packages. "
           f"Candidate listed: {report['listed']}.")
+    for key, gap in report["gaps"].items():
+        if gap["reason"] == "dependency":
+            print(f"{key} requires a different dependency in this catalog. Check its exact version and hash.")
     return int(args.require_listed and (not report["listed"] or bool(report["gaps"])))
 
 

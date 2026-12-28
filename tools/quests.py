@@ -45,7 +45,9 @@ def advancement_id(goal):
     return MODS[goal.get("pack", "base")][0] + ":" + goal["id"]
 
 
-def addon_version(profile):
+def addon_version(profile, *, lootr_preview=False):
+    if profile == "frontier" and lootr_preview:
+        return "0.1.1+hz.0ee5716"
     return FRONTIER_VERSION if profile == "frontier" else VERSION
 
 
@@ -154,12 +156,14 @@ def build_advancements(chapters):
     return documents
 
 
-def manifest(profile):
+def manifest(profile, *, lootr_preview=False):
     mod_id, name, dependencies = MODS[profile]
+    if profile == "frontier" and lootr_preview:
+        dependencies = dict(dependencies, lootr="=0.4.8+hz.0ee5716")
     lines = [
         f'id = "{mod_id}"',
         f'name = "{name}"',
-        f'version = "{addon_version(profile)}"',
+        f'version = "{addon_version(profile, lootr_preview=lootr_preview)}"',
         'description = "Original advancements for Horizon Infinity."',
         'authors = ["Horizon Infinity contributors"]',
         'api = "0.2"',
@@ -172,13 +176,14 @@ def manifest(profile):
     return ("\n".join(lines) + "\n").encode()
 
 
-def build_addons(chapters, destination):
+def build_addons(chapters, destination, *, lootr_preview=False):
     destination.mkdir(parents=True, exist_ok=True)
     documents = build_advancements(chapters)
     archives = []
     for profile, (mod_id, _, _) in MODS.items():
-        archive = destination / f"{mod_id}-{addon_version(profile)}.hmod"
-        entries = {"horizon-mod.toml": manifest(profile)}
+        version = addon_version(profile, lootr_preview=lootr_preview)
+        archive = destination / f"{mod_id}-{version}.hmod"
+        entries = {"horizon-mod.toml": manifest(profile, lootr_preview=lootr_preview)}
         for identifier, document in documents.items():
             namespace, key = identifier.split(":")
             if namespace == mod_id:

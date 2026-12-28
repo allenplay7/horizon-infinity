@@ -19,6 +19,9 @@ LOCK = json.loads((ROOT / "registry/max-tab.json").read_bytes())
 PACK_ID = "horizon_infinity_max"
 WORLD_PREFIX = "overrides/new-world-datapacks/"
 RESOURCE_PREFIX = "overrides/resourcepacks/"
+REPAIRED = ("repaired", "terrain", "loot")
+CURRENT_SDK = ("registered", "seeded", *REPAIRED)
+STOCK_TARGETS = ("registered", *REPAIRED)
 
 
 def pins(target):
@@ -42,13 +45,13 @@ def pins(target):
         for key, record in (content | native).items():
             if key != "jade_horizon" and original[key]["version"] != record["version"]:
                 raise ValueError(f"Unreviewed Max version for {key}")
-    if target in ("cold", "registered", "seeded", "repaired", "terrain"):
+    if target == "cold" or target in CURRENT_SDK:
         repairs = LOCK["cold"]["replace"]
         if set(repairs) != {"clickthrough", "clumps", "item_scroller",
                             "nismos_better_double_doors", "right_click_crops"}:
             raise ValueError("Unexpected cold install rebuilds")
         content = content | repairs
-    if target in ("registered", "seeded", "repaired", "terrain"):
+    if target in CURRENT_SDK:
         hooks = LOCK["registered"]["ports"]
         if set(hooks) != {"craftingpad", "easymagic", "grindenchantments", "ironfurnaces_foundry",
                           "radiantgear", "things", "trinkets", "universalbonemeal", "yungsbridges"}:
@@ -59,17 +62,24 @@ def pins(target):
                     or not re.fullmatch("[0-9a-f]{64}", update["source_sha256"])):
                 raise ValueError(f"Unexpected native port {key}")
             native[key] = dict(version=update["version"], sha256=update["sha256"])
-    if target in ("repaired", "terrain"):
+    if target in REPAIRED:
         patch = LOCK["repaired"]["replace"]
         if set(patch) != {"chunkmap", "powah", "repurposed_structures"}:
             raise ValueError("Unexpected changes in the data and HUD test")
         content = content | {key: patch[key] for key in ("chunkmap", "repurposed_structures")}
         native = native | {"powah": patch["powah"]}
-    if target == "terrain":
+    if target in ("terrain", "loot"):
         patch = LOCK["terrain"]["replace"]
         if set(patch) != {"regions_unexplored", "silentgems"}:
             raise ValueError("Unexpected changes in the terrain test")
         content = content | patch
+    if target == "loot":
+        patch = LOCK["loot"]["replace"]
+        frontier = "infinity_expedition_frontier"
+        if set(patch) != {"lootr", frontier}:
+            raise ValueError("Expected Lootr and Frontier together")
+        content = content | {frontier: patch[frontier]}
+        native = native | {"lootr": patch["lootr"]}
     result = {}
     for key, pin in sorted((content | native).items()):
         if (set(pin) != {"version", "sha256"} or not pin["version"]
@@ -103,6 +113,23 @@ def blockers(expected, index):
             result[key] = "version"
         elif versions[0]["file"]["sha256"] != pin["sha256"]:
             result[key] = "sha256"
+        else:
+            # Horizon filters a pack from search when the catalog's exact
+            # dependency rows still point at an earlier version of a mod.
+            for dep in versions[0].get("dependencies", []):
+                required = dep["version"]
+                if not required.startswith("="):
+                    continue
+                pinned = expected.get(dep["id"])
+                # An exact release pin can carry build metadata in the pack.
+                wanted = required[1:]
+                actual = pinned["version"] if pinned else ""
+                if "+" not in wanted:
+                    actual = actual.partition("+")[0]
+                if (not pinned or wanted != actual
+                        or (dep.get("sha256") and dep["sha256"] != pinned["sha256"])):
+                    result[key] = "dependency"
+                    break
     return result
 
 
@@ -131,15 +158,17 @@ def overlays(source, worlds):
 
 def native_sources(target):
     result = LOCK["native_sources"].copy()
-    if target in ("registered", "seeded", "repaired", "terrain"):
+    if target in CURRENT_SDK:
         result.update({k: p["source_sha256"] for k, p in LOCK["registered"]["ports"].items()})
-    if target in ("repaired", "terrain"):
+    if target in REPAIRED:
         result["powah"] = LOCK["repaired"]["powah_source"]
+    if target == "loot":
+        result["lootr"] = LOCK["loot"]["lootr_source"]
     return result
 
 
 def metadata(target):
-    if target in ("seeded", "repaired", "terrain"):
+    if target == "seeded" or target in REPAIRED:
         return LOCK["registered"] | LOCK[target]
     if target == "registered":
         return LOCK[target]
@@ -247,7 +276,7 @@ def runtime_files(home, cache, receipt, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("target", choices=["viewers", "full", "worlds", "cold", "registered", "seeded", "repaired", "terrain"])
+    parser.add_argument("target", choices=["viewers", "full", "worlds", "cold", *CURRENT_SDK])
     parser.add_argument("--source", type=Path, help="Verified Max 119 profile containing the asset ZIPs")
     parser.add_argument("--index", type=Path, help="Audit catalog pins, failing on absent or mismatched versions")
     parser.add_argument("--output", type=Path, help="Save the reviewed .hpack in this directory")

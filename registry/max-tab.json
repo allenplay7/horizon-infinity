@@ -676,5 +676,21 @@
         "sha256": "0731c1e0e277f83ed295ad5230a8ba847c5aad6e98a918072e7685d8746ce579"
       }
     }
+  },
+  "loot": {
+    "version": "0.1.0-experimental.119.7",
+    "description": "Private Max 119 terrain and Lootr milestone trial on Horizon 0ee5716. Build all 33 native mods before Play.",
+    "sha256": "ef357df63097297f4890ed25f3c8237c848cf5a1769fd3f2c837b5475e8b99cc",
+    "replace": {
+      "infinity_expedition_frontier": {
+        "version": "0.1.1+hz.0ee5716",
+        "sha256": "1ef8ef7e3a4ecd739ab00c394c903a8891d3f63b997a994ca3a1939ea17ed57a"
+      },
+      "lootr": {
+        "version": "0.4.8+hz.0ee5716",
+        "sha256": "ec84185025a4d9ed908dcd6f8245962803a62d2dcccd3fee4e56f2075eb61f97"
+      }
+    },
+    "lootr_source": "abb576ec1fc9ea3ca7854167e960366318caf20e667354c629af55ad99834f77"
   }
 }

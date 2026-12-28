@@ -198,6 +198,54 @@ class RegisteredTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Changed package"):
                 CHECK["check_profile"](home, expected, record, ROW)
 
+    def test_loot_catalog_rejects_a_stale_frontier_dependency(self):
+        pins = TAB["pins"]("loot")
+        frontier = "infinity_expedition_frontier"
+        terrain = TAB["pins"]("terrain")
+        self.assertEqual({k for k in pins if pins[k] != terrain[k]}, {"lootr", frontier})
+        self.assertEqual({k for k, v in TAB["native_sources"]("loot").items()
+                          if TAB["native_sources"]("terrain")[k] != v}, {"lootr"})
+        project = dict(id=frontier, kind="mod", versions=[dict(
+            version=pins[frontier]["version"], file=dict(sha256=pins[frontier]["sha256"]))])
+        row = project["versions"][0]
+        index = dict(projects=[project], schema=1, revoked=[])
+        row["dependencies"] = [dict(id="lootr", version="=" + terrain["lootr"]["version"])]
+        self.assertEqual(WATCH["compare"](index, "loot")["gaps"][frontier]["reason"], "dependency")
+        dep = row["dependencies"][0]
+        dep["version"] = "=" + pins["lootr"]["version"]
+        self.assertNotIn(frontier, WATCH["compare"](index, "loot")["gaps"])
+        dep["sha256"] = "0" * 64
+        self.assertIn(frontier, WATCH["compare"](index, "loot")["gaps"])
+        row["dependencies"] = [dict(id="ironfurnaces_foundry", version="=0.3.5-dev.17")]
+        self.assertNotIn(frontier, WATCH["compare"](index, "loot")["gaps"])
+
+    def test_original_frontier_is_stable_after_generating_the_lootr_preview(self):
+        modules = runpy.run_path(str(ROOT / "tools/max_modules.py"))
+        before = modules["verify"]()
+        revised = modules["verify"](target="loot")
+        self.assertEqual({k for k in before if before[k] != revised[k]}, {"infinity_expedition_frontier"})
+        self.assertEqual(modules["verify"](), before)
+
+    def test_lootr_keeps_one_claim_and_the_same_rewards_over_restart(self):
+        record = json.loads((ROOT / "tests/max-loot.json").read_bytes())
+        self.assertEqual(record["sha256"], TAB["metadata"]("loot")["sha256"])
+        self.assertEqual(record["imported"], 119)
+        self.assertEqual(record["build"]["runtime"]["enabled_mods"], 119)
+        self.assertEqual(record["build"]["excluded"], [])
+        self.assertEqual(record["build"]["compiled"], 33)
+        self.assertEqual(record["jei_apples_transferred"], 9)
+        self.assertGreater(record["jade"]["title_pixels"], 0)
+        self.assertTrue(record["terrain_cache_verified"])
+        loot = record["loot"]
+        self.assertTrue(loot["empty_before_restart"] and loot["empty_after_restart"])
+        self.assertEqual(loot["claims_after_reopen"], 1)
+        self.assertEqual(loot["statistic"], 1)
+        self.assertEqual(loot["advancements"], {"lootr:root": True, "lootr:1chest": True,
+                                                 "infinity_expedition_frontier:lootr_claim_1": True})
+        self.assertEqual(loot["stacks"], 6)
+        self.assertEqual(sum(loot["gained"].values()), 10)
+        self.assertEqual(loot["inventory_after_restart"], loot["gained"] | {"cratedelight:apple_crate": 2})
+
     def test_catalog_requires_exact_pack_and_dependency_rows(self):
         pins = [dict(id=k, version=p["version"], sha256=p["sha256"]) for k, p in PINS.items()]
         projects = [dict(id=k, kind=p["kind"], versions=[
@@ -237,7 +285,7 @@ class RegisteredTests(unittest.TestCase):
             first = next(verifier["build_modules"](Path(root)))
         for copies, message in (([first], "Missing"), ([first, first], "duplicate"),
                                 ([first + b"changed"], "does not match")):
-            with patch.dict(verify.__globals__, build_modules=lambda path: iter(copies)):
+            with patch.dict(verify.__globals__, build_modules=lambda path, **options: iter(copies)):
                 with self.assertRaisesRegex(ValueError, message):
                     verify()
 

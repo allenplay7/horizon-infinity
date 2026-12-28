@@ -1,0 +1,79 @@
+{
+  "version": "0.1.0-experimental.119.7",
+  "sha256": "ef357df63097297f4890ed25f3c8237c848cf5a1769fd3f2c837b5475e8b99cc",
+  "launcher": "0.2.147",
+  "method": "Private local catalog, stock launcher registry and native build commands. Tested the generated client directly in the registered home.",
+  "publicly_listed": false,
+  "imported": 119,
+  "fresh_enabled": 86,
+  "native_held": 33,
+  "build": {
+    "version": "0.1.0-experimental.119.7",
+    "engine": "native-0ee5716-8a321397b282",
+    "base": "nightly-2026-12-28-0ee5716",
+    "enabled": 119,
+    "compiled": 33,
+    "libraries": 35,
+    "excluded": [],
+    "runtime": {
+      "enabled_mods": 119,
+      "tooltip": "jade_horizon",
+      "toggle": "key.keyboard.keypad.0",
+      "recipe_viewer": "jei_hzn",
+      "verified_wasm_archives": {
+        "jade_horizon": "0.1.4"
+      },
+      "server_set": 104,
+      "client_only": 15
+    }
+  },
+  "world_zips": 0,
+  "world": "MaxLoot",
+  "assistance": "Supplied a crate and apples, placed a table and a seeded vanilla dungeon chest, then ran Lootr prepare.",
+  "test_note": "The first controller expected an inventory screen. The live test continued from the open Personal Loot container. The second launch used the corrected check.",
+  "jade": {
+    "size": [
+      1280,
+      720
+    ],
+    "title_pixels": 1386,
+    "mod_name_pixels": 936,
+    "panel_pixels": 19932
+  },
+  "jei_apples_transferred": 9,
+  "terrain_cache_verified": true,
+  "loot": {
+    "position": [
+      162,
+      90,
+      160
+    ],
+    "stacks": 6,
+    "gained": {
+      "minecraft:enchanted_book": 1,
+      "minecraft:bucket": 1,
+      "minecraft:wheat": 1,
+      "minecraft:string": 1,
+      "minecraft:bone": 4,
+      "minecraft:gunpowder": 2
+    },
+    "inventory_after_restart": {
+      "cratedelight:apple_crate": 2,
+      "minecraft:enchanted_book": 1,
+      "minecraft:bucket": 1,
+      "minecraft:wheat": 1,
+      "minecraft:string": 1,
+      "minecraft:bone": 4,
+      "minecraft:gunpowder": 2
+    },
+    "claims_after_reopen": 1,
+    "statistic": 1,
+    "advancements": {
+      "lootr:root": true,
+      "lootr:1chest": true,
+      "infinity_expedition_frontier:lootr_claim_1": true
+    },
+    "empty_before_restart": true,
+    "empty_after_restart": true
+  }
+}

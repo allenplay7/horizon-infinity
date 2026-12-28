@@ -4,7 +4,7 @@
 
 ## Installing the private test
 
-1. Open the test catalog in Horizon Launcher. In **Mods → Modpacks**, choose **Horizon Infinity: Max**. Choose **0.1.0-experimental.119.6** for the latest terrain fixes. The earlier test catalogs offer **119.5** and **rc.119.2**. A listing for **0.1.0-rc.1** is the public 56-mod pack.
+1. Open the test catalog in Horizon Launcher. In **Mods → Modpacks**, choose **Horizon Infinity: Max**. Check for **0.1.0-experimental.119.7** before installing. This version includes the terrain fixes and the Lootr update. A listing for **0.1.0-rc.1** is the public 56-mod pack.
 2. Use Minecraft **26.4.1** and Nightly **2026-12-28** (`0ee5716`). Use a short game directory on Windows. A deeply nested folder failed while staging the world registration archive.
 3. Select **Max** in the instance list. The launcher left the previous instance selected after installation. Review the 33 native projects in **Mods**. They run with your account's permissions. Only enable and build them if you trust them. The other 86 mods start enabled.
 4. Check for **33 compiled and zero left out**. Horizon can select a partially successful build. Stop if the engine, counts or version differ. Use a fresh test world and keep previous saves on the build that created them.
@@ -20,6 +20,7 @@ A fresh native build on `0342a42` stopped when Horizon's release list no longer 
 | rc.119.2 targeting Nightly 0ee5716 | 76/119 | 119 | 86 |
 | experimental.119.5 with three updated packages | 74/119 | 119 | 86 |
 | experimental.119.6 with two further terrain fixes | 72/119 | 119 | 86 |
+| experimental.119.7 with Lootr and Frontier | 72/119 | 119 | 86 |
 
 The fresh installer used to reject ClickThrough because its older SDK imported retired clipboard functions. Rebuilding ClickThrough, Clumps, Item Scroller, Nismo's Better Double Doors and Right-Click Crops against `0342a42` removed ten unused imports. Rust sources and capabilities stayed the same. The [two sets of archive hashes](max-tab.json) keep the variants separate. All 30 WASM modules in the revised build passed the import check.
 
@@ -75,6 +76,14 @@ A Spectator scan of fresh terrain in MaxTerrain found every Silent Gems ore fami
 
 After switching back to Survival and restarting, the table, both JEI test crates and 17 sampled Overworld ore positions remained intact. These counts describe one seed. They do not establish ore balance. Other terrain limitations remain. Repurposed Structures still references 81 missing feature definitions across 82 placements. Its archive lacks those definitions. Regions Unexplored still has unsupported features and decorations. This build requires 47 public package updates or additions, including 12 unpublished modules, 28 missing versions and seven archive mismatches.
 
+## Updating Lootr without losing the Max listing
+
+The private 119.7 trial pairs Lootr `0.4.8+hz.0ee5716` with Infinity Expedition Frontier `0.1.1+hz.0ee5716`. Both the add-on manifest and the catalog version record need the exact new Lootr requirement. When only the archive had the change, Horizon's search returned no matches for Max. Updating the dependency row restored the result. The [catalog checker](../tools/max_tab.py) now flags this mismatch. The previous Frontier package and the other 117 Max pins remain reproducible.
+
+The updated Lootr source passed 94 Rust tests and 83 tooling tests. The stock launcher installed all 119 projects from the corrected test index and compiled the 33 native projects. Our checker verified all 35 libraries and found no exclusions. The package remains a local compatibility preview.
+
+The [MaxLoot Survival test](../tests/max-loot.json) checked Jade and used JEI to craft a second apple crate. We prepared a seeded dungeon chest and collected ten items from six slots. The initial controller looked for an inventory instead of the Personal Loot container. We continued from the open chest and corrected the check. The same player retained all ten items and both crates after a restart. The chest stayed empty, the claim count remained one, and both Lootr advancements and the Frontier milestone stayed unlocked. Another player's personal claim in the same chest remains untested on this build.
+
 ## What still needs to ship
 
 - The [catalog comparison](../database/max-registry.json) tracks all 119 pins. For rc.119.2 at the last test, 12 projects had no public listing, 24 required versions were missing and seven files differed under the same version. A scheduled check reports changes without moving pins. Publication requires the matching builds, owner review and permission to distribute their contents.
@@ -91,6 +100,8 @@ python tools/watch-max.py
 python tools/max_modules.py
 python tools/watch-max.py --target repaired
 python tools/watch-max.py --target terrain
+python tools/watch-max.py --target loot --require-listed --index $privateLootIndex --output $trialReport
+python tools/max_modules.py --target loot
 python tools/max_tab.py terrain --source $verifiedMaxProfile --index $terrainIndex --check-home $terrainHome
 python tools/max_registered.py $terrainHome $versions terrain-instances.json --target terrain --log $terrainLog
 python tools/max_terrain.py --home $terrainHome --cache $terrainModContentFolder --log $terrainLog
@@ -103,4 +114,4 @@ python tools/max_jade.py $freshPackHome $clientLog --toggle $shownPng $hiddenPng
 python tools/max_overlays.py $freshPackHome $clientLog --world MaxFoundry --tab-build $nativeReceipt --registered
 ```
 
-`watch-max.py --require-listed` fails until every exact archive and the pack are listed. `max_modules.py --world-packs DIR` also verifies the separate registration companion from its five locked inputs. The last overlay check requires a world created with all 14 ZIPs. Use `registered` for rc.119.2, `seeded` for the proposed world ZIP integration, `repaired` for experimental.119.5 and `terrain` for experimental.119.6. The earlier tests use `full`, `cold` and `worlds`. Keep private archives, source trees and test catalogs local.
+`watch-max.py --require-listed` fails until every exact archive and the pack are listed. `max_modules.py --world-packs DIR` also verifies the separate registration companion from its five locked inputs. The last overlay check requires a world created with all 14 ZIPs. Use `registered` for rc.119.2, `seeded` for the proposed world ZIP integration, `repaired` for experimental.119.5 `terrain` for experimental.119.6 and `loot` for experimental.119.7. The earlier tests use `full`, `cold` and `worlds`. Keep private archives, source trees and test catalogs local.

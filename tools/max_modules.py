@@ -32,12 +32,12 @@ def load_tool(path):
     return runpy.run_path(str(ROOT / path))
 
 
-def build_modules(scratch):
+def build_modules(scratch, *, lootr_preview=False):
     original = load_tool("tools/core.py")["payload"]()
     yield load_tool("tools/ae2-harvest.py")["payload"](original)
 
     quests = load_tool("tools/quests.py")
-    for path in quests["build_addons"](quests["load_catalog"](), scratch):
+    for path in quests["build_addons"](quests["load_catalog"](), scratch, lootr_preview=lootr_preview):
         yield path.read_bytes()
 
     for script, filename in (
@@ -59,12 +59,14 @@ def build_modules(scratch):
         yield recipes["package"](ROOT / "integrations" / source)
 
 
-def verify(world_packs=None):
+def verify(world_packs=None, *, target="registered"):
     """Return the checked ID, version and SHA-256 records keyed by package ID."""
-    pins = load_tool("tools/max_tab.py")["pins"]("registered")
+    if target not in ("registered", "loot"):
+        raise ValueError("Unknown Infinity module version")
+    pins = load_tool("tools/max_tab.py")["pins"](target)
     expected = MODULES | ({WORLD_REGISTRATIONS} if world_packs is not None else set())
     with TemporaryDirectory(prefix="infinity-modules-") as scratch:
-        payloads = list(build_modules(Path(scratch)))
+        payloads = list(build_modules(Path(scratch), lootr_preview=target == "loot"))
     if world_packs is not None:
         world = load_tool("tools/world-registrations.py")
         lock = json.loads((ROOT / "pack/world-packs.json").read_bytes())
@@ -94,9 +96,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--world-packs", type=Path,
                         help="Directory of the five locked local world ZIPs for verifying the companion")
+    parser.add_argument("--target", choices=("registered", "loot"), default="registered",
+                        help="Use loot for the 119.7 Frontier and Lootr pair")
     args = parser.parse_args()
     try:
-        checked = verify(args.world_packs)
+        checked = verify(args.world_packs, target=args.target)
     except (OSError, ValueError, BadZipFile, KeyError) as exc:
         parser.exit(1, f"{exc}\n")
     for key, pin in checked.items():

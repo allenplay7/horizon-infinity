@@ -359,5 +359,17 @@
       "silentgems"
     ],
     "resolved_gaps": []
+  },
+  "loot": {
+    "candidate": "0.1.0-experimental.119.7",
+    "matched": 72,
+    "listed": false,
+    "additional_gaps": [
+      "powah",
+      "regions_unexplored",
+      "repurposed_structures",
+      "silentgems"
+    ],
+    "resolved_gaps": []
   }
 }

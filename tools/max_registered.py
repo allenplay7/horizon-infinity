@@ -146,7 +146,7 @@ def check_server(home, expected, server, log):
 def verify(home, versions, instances, log=None, server=None, *, target="registered"):
     home = NATIVE["NATIVE"]["directory"](home.absolute())
     versions = NATIVE["NATIVE"]["directory"](versions.absolute())
-    if target not in ("registered", "repaired", "terrain"):
+    if target not in TAB["STOCK_TARGETS"]:
         raise ValueError("Expected a stock-importable candidate with reviewed native sources")
     row = TAB["metadata"](target)
     tag = selected(instances, home, row["sdk"])
@@ -180,7 +180,7 @@ if __name__ == "__main__":
     parser.add_argument("--log", type=Path, help="Also check the client log, cached mod IDs and side declarations")
     parser.add_argument("--server", nargs=2, type=Path, metavar=("FOLDER", "LOG"),
                         help="Check the separate dedicated server folder and console log")
-    parser.add_argument("--target", choices=("registered", "repaired", "terrain"), default="registered",
+    parser.add_argument("--target", choices=TAB["STOCK_TARGETS"], default="registered",
                         help="Explicit private Max version to check")
     args = parser.parse_args()
     try:
