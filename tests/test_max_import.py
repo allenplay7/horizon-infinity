@@ -196,7 +196,7 @@ class ImportSmokeTests(unittest.TestCase):
         next(row for row in self.requires if row["id"] == key)["sha256"] = digest
         file = project["versions"][0]["file"]
         file.update(url=path.as_uri(), sha256=digest)
-        for target in ("preflight", "flowers"):
+        for target in TOOL["TAB"]["PREFLIGHT_TARGETS"]:
             for actual, size in ((b"modified", len(payload)), (payload, len(payload) + 1)):
                 with self.subTest(target=target, actual=actual):
                     path.write_bytes(actual)

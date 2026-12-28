@@ -848,5 +848,33 @@
         "sha256": "72877fe890bc00b0c0767c156b15118d8c3c98933ce3a375b3a84dd7ed72b711"
       }
     }
+  },
+  "atlas": {
+    "version": "0.1.0-experimental.119.8.4.atlas.1",
+    "sha256": "316720c007e60c3caed6ff5ed1017af1f27b6612b62fbe7dd111b6b867c7259d",
+    "overlay_sha256": "580adf8bb9697641984f0bb36d6f06b0df089a012326853d5e835674581f54a4",
+    "replace": {
+      "expandeddelight": {
+        "version": "0.6.2",
+        "sha256": "c7fe4236ddcc56790b3674f0fb86c4df793389e17a9deebc01b1fdd6ca0b34a3"
+      },
+      "farmersdelight": {
+        "version": "0.5.6",
+        "sha256": "27d9a267efa44b9d8126bba89efcf259d22f9ffcd6f997148f911cc2bde7d35f"
+      },
+      "toms_storage": {
+        "version": "0.4.1",
+        "sha256": "2a5148225425270d07f54cbc5d242d4996ea41328081695bc96efdc6f3b2bad6"
+      }
+    },
+    "native_sources": {
+      "expandeddelight": "3e4a0e1dbddb7f633044450676bee088a379cef216aae48f4ed507439f288b17",
+      "farmersdelight": "d77e857dcded11bad4011517bbd47113e5ec67c154bbfd110bd0a047d0a9b686",
+      "toms_storage": "212d3c5058c07c660920c2c16a6f34b4eec466375bf11b9c41dca79c2a101ff4"
+    }
+  },
+  "unified": {
+    "version": "0.1.0-experimental.119.8.5",
+    "sha256": "e5426bd9c68dc4d19cc1c4590812c121a002c239bcb7271cf94c3a10a6d21daf"
   }
 }

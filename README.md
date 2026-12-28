@@ -8,7 +8,7 @@ Open **Mods → Horizon → Modpacks**, search for **Horizon Infinity**, and cho
 
 ![Infinity Core, Resonance Relay, silver ingot, refined glowstone ingot and Frontier Beacon Core](integrations/textures/infinity-items.png)
 
-**[Max 119 through Modpacks](registry/max-tab.md)** · Private 119.8.4 trial with [tested JEI smithing transfers](registry/max-tab.md#smithing-and-crafting-in-11984), Jade and built-in Infinity item textures. Horizon retrieves four original files for 94 structure and four biome definitions. The default catalog still installs 56 mods. The [earlier Windows build](docs/max.md) needs a previously prepared game and compatible native engine.
+**[Max 119 through Modpacks](registry/max-tab.md)** · Private [119.8.5 trial](registry/max-tab.md#combined-11985-test) in stock Horizon 0.2.151 with [tested JEI smithing transfers](registry/max-tab.md#smithing-and-crafting-in-11984), Jade and built-in Infinity item textures. Horizon retrieves four original files for 94 structure and four biome definitions. The default catalog still installs 56 mods. The [earlier Windows build](docs/max.md) needs a previously prepared game and compatible native engine.
 
 **[Download RC3 for full Outlands and Workshop](https://github.com/allenplay7/horizon-infinity/releases/download/v0.1.0-rc.3/Horizon-Infinity-0.1.0-rc.3.zip)** · [What changed and how to update](docs/rc3.md) · [Windows setup](docs/setup.md)
 

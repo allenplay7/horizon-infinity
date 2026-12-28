@@ -1,0 +1,139 @@
+"""Offline regression cases for the Max post-upgrade report."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import runpy
+from tempfile import TemporaryDirectory
+import unittest
+
+TOOL = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/max_upgrade.py"))
+
+
+class LauncherReceipts(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads(Path(__file__).with_name("max-atlas.json").read_bytes())
+        self.tab = TOOL["TAB"]
+
+    def test_upgrade_does_not_trust_an_updated_version_record(self):
+        trial = self.data["upgrade"]
+        before = self.tab["pins"]("preflight")
+        after = self.tab["pins"]("atlas")
+        stock = trial["stock"]
+        self.assertTrue(stock["record_matches"])
+        self.assertEqual(stock["version"], self.tab["metadata"]("atlas")["version"])
+        self.assertEqual(stock["verified"], 116)
+        self.assertEqual(set(stock["mismatches"]), self.tab["ATLAS_PROVIDERS"])
+        for project, actual in stock["mismatches"].items():
+            self.assertEqual(before[project]["version"], after[project]["version"])
+            self.assertEqual(actual["installed"], before[project]["sha256"])
+            self.assertEqual(actual["expected"], after[project]["sha256"])
+            self.assertNotEqual(actual["installed"], actual["expected"])
+        self.assertEqual(stock["defaults"]["changed"], ["resourcepacks/infinity-layers.zip"])
+        self.assertFalse(stock["defaults"]["resource_packs_match"])
+        fix = trial["local_prototype"]
+        self.assertEqual((fix["version"], fix["verified"]), (stock["version"], 119))
+        self.assertEqual(fix["mismatches"], {})
+        self.assertTrue(fix["defaults"]["resource_packs_match"])
+        self.assertEqual(trial["disabled_native_after"], 33)
+
+    def test_combined_candidate_uses_the_same_ids_and_profile_after_reimport(self):
+        data = json.loads(Path(__file__).with_name("max-unified.json").read_bytes())
+        pins = self.tab["pins"]("unified")
+        self.assertEqual(pins.keys(), self.tab["pins"]("preflight").keys())
+        pack = self.tab["metadata"]("unified")
+        for receipt in (data["fresh_cli"], data["launcher_ui"]):
+            self.assertEqual(receipt["sha256"], pack["sha256"])
+        for theme in ("glass", "blocky"):
+            row = data["launcher_ui"]["theme_flags"][theme]
+            self.assertTrue(row["record_at_100"] and row["selected_in_stock_cli"] and row["sidebar_handler"])
+            self.assertEqual((row["verified"], row["enabled"], row["held_native"]), (119, 86, 33))
+        path = data["short_path"]
+        self.assertEqual(path["registered_instances"], 1)
+        self.assertTrue(path["selected"] and path["reimport_matches"])
+        self.assertEqual(path["verified"]["verified"], len(pins))
+        self.assertEqual(data["build"]["dedicated"]["tall_flowers"]["provider_sha256"],
+                         pins["regions_unexplored"]["sha256"])
+        self.assertEqual(data["build"]["dedicated"]["registrations"]["bound"], 98)
+        self.assertEqual(data["build"]["excluded"], [])
+        self.assertEqual(data["jade"]["tooltip"], "jade_horizon")
+        self.assertEqual(data["jade"]["recipe_viewer"], "jei_hzn")
+        world = data["world"]
+        self.assertEqual(world["decode_errors"], 0)
+        self.assertIn("file/infinity-layers.zip", world["overlays"])
+        self.assertEqual(world["jei_uses"]["count"], world["jei_recipe"]["filled_grid_slots"])
+        self.assertEqual(world["jei_uses"]["input"], world["jei_recipe"]["result"])
+        self.assertEqual(world["saved_inventory"], {"farmersdelight:carrot_crate": 2})
+
+    def test_fresh_ui_and_multiplayer_records(self):
+        ui = self.data["launcher_ui"]
+        self.assertEqual(ui["sha256"], self.tab["metadata"]("preflight")["sha256"])
+        self.assertEqual(set(ui["theme_flags"]), {"blocky", "glass"})
+        for row in ui["theme_flags"].values():
+            self.assertTrue(row["record_at_100"] and row["home_selected"] and row["selected_in_stock_cli"])
+            self.assertEqual((row["verified"], row["enabled"], row["held_native"]), (119, 86, 33))
+        self.assertEqual(self.data["fresh_cli"]["sha256"], self.tab["metadata"]("atlas")["sha256"])
+        build = self.data["build"]
+        self.assertEqual((build["enabled"], build["compiled"], build["excluded"]), (119, 33, []))
+        self.assertEqual(build["dedicated"]["registrations"]["bound"], 98)
+        self.assertEqual(self.data["jade"]["tooltip"], "jade_horizon")
+        self.assertEqual(self.data["jade"]["recipe_viewer"], "jei_hzn")
+        world = self.data["world"]
+        self.assertEqual(world["decode_errors"], [0, 0])
+        self.assertEqual(world["emeralds"]["confirm-terminal"], {"storage": 4, "player": 3})
+        for counts in world["emeralds"].values():
+            self.assertEqual(sum(counts.values()), 7)
+        for recipe in world["jei"]:
+            self.assertEqual(recipe["filled_grid_slots"], 9)
+            self.assertEqual(world["saved_inventory"][recipe["result"]], 2)
+        self.assertEqual(world["saved_inventory"][world["cooking_pot"]["result"]], 2)
+
+
+class AuditTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.home = Path(temp.name).resolve()
+        for folder in ("horizon-mods", "horizon-native-mods"):
+            (self.home / folder).mkdir()
+        self.file = self.home / "horizon-native-mods" / "test.hmod"
+        self.file.write_bytes(b"new")
+        digest = sha256(b"new").hexdigest()
+        self.pins = {"test": {"kind": "native-mod", "sha256": digest, "version": "1.0.0"}}
+        self.entry = {"project": "test", "checksum": "SHA-256:" + digest, "version": "1.0.0",
+                      "file": "horizon-native-mods/test.hmod", "source": "horizon"}
+
+    def check(self):
+        return TOOL["check_files"](self.home, [self.entry], self.pins)
+
+    def test_unchanged_version_old_bytes_and_old_ledger(self):
+        self.assertEqual(self.check(), {})
+        self.file.write_bytes(b"old")
+        self.entry["checksum"] = "SHA-256:" + sha256(b"old").hexdigest()
+        problem = self.check()["test"]
+        self.assertTrue(problem["version_matches"])
+        self.assertFalse(problem["ledger_matches"])
+        self.assertEqual(problem["installed"], sha256(b"old").hexdigest())
+        self.assertEqual(self.file.read_bytes(), b"old")
+
+    def test_missing_or_edited_bytes_with_expected_ledger(self):
+        self.file.unlink()
+        self.assertIsNone(self.check()["test"]["installed"])
+        self.file.write_bytes(b"local edit")
+        self.assertTrue(self.check()["test"]["ledger_matches"])
+        self.assertEqual(self.file.read_bytes(), b"local edit")
+
+    def test_extra_archives_and_ambiguous_rows_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "one local"):
+            TOOL["check_files"](self.home, [self.entry] * 2, self.pins)
+        (self.home / "horizon-mods" / "old.hmod").write_bytes(b"unexpected")
+        with self.assertRaisesRegex(ValueError, "Unexpected mod archives"):
+            self.check()
+
+    def test_do_not_follow_an_unexpected_ledger_path(self):
+        self.entry["file"] = "../other.hmod"
+        with self.assertRaisesRegex(ValueError, "Unexpected installation"):
+            self.check()
+
+
+if __name__ == "__main__":
+    unittest.main()

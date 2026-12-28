@@ -1,0 +1,250 @@
+{
+  "launcher_ui": {
+    "launcher": "0.2.151",
+    "source": "ec103f73863e7c82b0de8d8499a990bf75b0d7a1",
+    "target": "0.1.0-experimental.119.8.4",
+    "sha256": "ee76f54fea29feea5023430f5536a75763d6af62ecdfb5cad8b90c7f1dde66c7",
+    "window": "GPUI TestAppContext",
+    "signed_in": false,
+    "desktop_clicks": false,
+    "theme_flags": {
+      "glass": {
+        "search": "Max 119",
+        "single_installable_result": true,
+        "record_at_100": true,
+        "home_selected": true,
+        "sidebar_handler": true,
+        "selected_in_stock_cli": true,
+        "verified": 119,
+        "enabled": 86,
+        "held_native": 33,
+        "originals": 4,
+        "log_sha256": "d1d0815188c8697c8f2867a9a9218354c10365adaa673220048db54104809d6d"
+      },
+      "blocky": {
+        "search": "Max 119",
+        "single_installable_result": true,
+        "record_at_100": true,
+        "home_selected": true,
+        "sidebar_handler": true,
+        "selected_in_stock_cli": true,
+        "verified": 119,
+        "enabled": 86,
+        "held_native": 33,
+        "originals": 4,
+        "log_sha256": "82e401775182aa7e8237719af124dfd13a2e1080e5412c68bebc5acd071d5554"
+      }
+    }
+  },
+  "fresh_cli": {
+    "sha256": "316720c007e60c3caed6ff5ed1017af1f27b6612b62fbe7dd111b6b867c7259d",
+    "version": "0.1.0-experimental.119.8.4.atlas.1",
+    "verified": 119,
+    "enabled": 86,
+    "held_native": 33,
+    "selection_checks": 2
+  },
+  "build": {
+    "version": "0.1.0-experimental.119.8.4.atlas.1",
+    "engine": "native-0ee5716-920447c5ce89",
+    "base": "nightly-2026-12-28-0ee5716",
+    "enabled": 119,
+    "compiled": 33,
+    "libraries": 35,
+    "excluded": [],
+    "defaults": {
+      "missing": [],
+      "changed": [],
+      "resource_packs_match": true
+    },
+    "embedded_assets_verified": 15,
+    "dedicated": {
+      "mods": 104,
+      "archives": 71,
+      "wasm": 15,
+      "saved": true,
+      "placements_verified": 6,
+      "hyacinth_verified": true,
+      "registrations": {
+        "originals": 4,
+        "definitions": 98,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+        "bound": 98
+      }
+    },
+    "runtime": {
+      "enabled_mods": 119,
+      "tooltip": "jade_horizon",
+      "toggle": "key.keyboard.keypad.0",
+      "recipe_viewer": "jei_hzn",
+      "verified_wasm_archives": {
+        "jade_horizon": "0.1.4"
+      },
+      "placements_verified": 6,
+      "hyacinth_verified": true,
+      "registrations": {
+        "originals": 4,
+        "definitions": 98,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+        "bound": 98,
+        "worldgen_source": "dedicated"
+      },
+      "server_set": 104,
+      "client_only": 15
+    }
+  },
+  "jade": {
+    "enabled_mods": 119,
+    "tooltip": "jade_horizon",
+    "toggle": "key.keyboard.keypad.0",
+    "recipe_viewer": "jei_hzn",
+    "verified_wasm_archives": {
+      "jade_horizon": "0.1.4"
+    },
+    "tooltip_difference": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1602,
+      "mod_name_pixels": 1260,
+      "panel_pixels": 31570
+    }
+  },
+  "world": {
+    "name": "MaxAtlas",
+    "mode": "assisted Survival",
+    "server": "dedicated loopback",
+    "client": "offscreen selected engine",
+    "sessions": 2,
+    "decode_errors": [
+      0,
+      0
+    ],
+    "server_layer_warnings_per_start": 5,
+    "client_layer_warnings_per_start": 0,
+    "first_split_player_overlays": 0,
+    "second_split_player_overlays": 3,
+    "terminal": [
+      160,
+      110,
+      160
+    ],
+    "emeralds": {
+      "trial-seeded": {
+        "storage": 7,
+        "player": 0
+      },
+      "trial-tom-open": {
+        "storage": 7,
+        "player": 0
+      },
+      "trial-tom-half": {
+        "storage": 3,
+        "player": 4
+      },
+      "trial-tom-return": {
+        "storage": 4,
+        "player": 3
+      },
+      "trial-checked-chest": {
+        "storage": 4,
+        "player": 3
+      },
+      "confirm-terminal": {
+        "storage": 4,
+        "player": 3
+      }
+    },
+    "inventory_matched_after_restart": true,
+    "jei": [
+      {
+        "ingredient": "minecraft:carrot",
+        "filled_grid_slots": 9,
+        "result": "farmersdelight:carrot_crate",
+        "output_count": 1
+      },
+      {
+        "ingredient": "minecraft:apple",
+        "filled_grid_slots": 9,
+        "result": "cratedelight:apple_crate",
+        "output_count": 1
+      }
+    ],
+    "cooking_pot": {
+      "inputs": [
+        "minecraft:water_bucket",
+        "minecraft:apple",
+        "expandeddelight:ground_cinnamon",
+        "minecraft:sugar"
+      ],
+      "container": "minecraft:bowl",
+      "result": "expandeddelight:cinnamon_apples",
+      "result_count": 1,
+      "bucket_recovered": true
+    },
+    "saved_inventory": {
+      "cratedelight:apple_crate": 2,
+      "expandeddelight:cinnamon_apples": 2,
+      "farmersdelight:beef_stew": 1,
+      "farmersdelight:carrot_crate": 2,
+      "minecraft:bucket": 1,
+      "minecraft:emerald": 3
+    }
+  },
+  "upgrade": {
+    "from": "0.1.0-experimental.119.8.4",
+    "stock": {
+      "version": "0.1.0-experimental.119.8.4.atlas.1",
+      "record_matches": true,
+      "expected": 119,
+      "verified": 116,
+      "mismatches": {
+        "expandeddelight": {
+          "version_matches": true,
+          "ledger_matches": false,
+          "expected": "c7fe4236ddcc56790b3674f0fb86c4df793389e17a9deebc01b1fdd6ca0b34a3",
+          "installed": "31ef765662da5dbe239f1a63dce40ab9b0c6805474f648afdc7cf31115b46fc1"
+        },
+        "farmersdelight": {
+          "version_matches": true,
+          "ledger_matches": false,
+          "expected": "27d9a267efa44b9d8126bba89efcf259d22f9ffcd6f997148f911cc2bde7d35f",
+          "installed": "70d30f238bc1a968b38362a283cd4212074d4c722daee57dac33e50602c4b672"
+        },
+        "toms_storage": {
+          "version_matches": true,
+          "ledger_matches": false,
+          "expected": "2a5148225425270d07f54cbc5d242d4996ea41328081695bc96efdc6f3b2bad6",
+          "installed": "6a3f10603db733bdfc95aa6a03a7eef35a0cb28bb3367b51c702adb6f87acdaf"
+        }
+      },
+      "defaults": {
+        "missing": [],
+        "changed": [
+          "resourcepacks/infinity-layers.zip"
+        ],
+        "resource_packs_match": false
+      }
+    },
+    "local_prototype": {
+      "version": "0.1.0-experimental.119.8.4.atlas.1",
+      "record_matches": true,
+      "expected": 119,
+      "verified": 119,
+      "mismatches": {},
+      "defaults": {
+        "missing": [],
+        "changed": [],
+        "resource_packs_match": true
+      }
+    },
+    "disabled_native_after": 33,
+    "preserved": [
+      "options",
+      "enabled mod flags",
+      "custom ZIP",
+      "save marker"
+    ]
+  }
+}

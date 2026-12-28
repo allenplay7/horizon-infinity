@@ -83,6 +83,51 @@ class MaxTabTests(unittest.TestCase):
         self.assertIn("flowers", TOOL["HYACINTH_TARGETS"])
         self.assertIn("flowers", TOOL["REFERENCE_TARGETS"])
 
+    def test_atlas_only_replaces_three_archive_and_native_source_hashes(self):
+        previous = PINS("preflight")
+        current = PINS("atlas")
+        expected = {"expandeddelight", "farmersdelight", "toms_storage"}
+        self.assertEqual(len(current), 119)
+        self.assertEqual(current.keys(), previous.keys())
+        self.assertEqual({key for key in current if current[key] != previous[key]}, expected)
+        for key in expected:
+            self.assertEqual(current[key]["version"], previous[key]["version"])
+            self.assertEqual(current[key]["kind"], "native-mod")
+        prior_sources = TOOL["native_sources"]("preflight")
+        current_sources = TOOL["native_sources"]("atlas")
+        self.assertEqual(current_sources.keys(), prior_sources.keys())
+        self.assertEqual({key for key in current_sources if current_sources[key] != prior_sources[key]}, expected)
+        self.assertEqual(TOOL["metadata"]("atlas")["version"], "0.1.0-experimental.119.8.4.atlas.1")
+        self.assertIn("atlas", TOOL["STOCK_TARGETS"])
+        self.assertIn("atlas", TOOL["REFERENCE_TARGETS"])
+
+    def test_unified_combines_only_atlas_and_flowers_package_changes(self):
+        base = PINS("preflight")
+        atlas = PINS("atlas")
+        flowers = PINS("flowers")
+        unified = PINS("unified")
+        self.assertEqual(len(unified), 119)
+        self.assertEqual(unified.keys(), base.keys())
+        self.assertEqual({key for key in unified if unified[key] != atlas[key]}, {"regions_unexplored"})
+        self.assertEqual(unified["regions_unexplored"], flowers["regions_unexplored"])
+        self.assertEqual({key for key in unified if unified[key] != flowers[key]}, TOOL["ATLAS_PROVIDERS"])
+        self.assertEqual(TOOL["native_sources"]("unified"), TOOL["native_sources"]("atlas"))
+        self.assertEqual(TOOL["metadata"]("unified")["version"], "0.1.0-experimental.119.8.5")
+        self.assertIn("unified", TOOL["STOCK_TARGETS"])
+
+    def test_atlas_rejects_unreviewed_provider_set_version_or_overlay(self):
+        row = TOOL["LOCK"]["atlas"]
+        replacements = row["replace"]
+        for bad in (dict(replacements, jei_hzn=PINS("preflight")["jei_hzn"]),
+                    replacements | {"farmersdelight": dict(replacements["farmersdelight"], version="0.0.1")}):
+            with patch.dict(row, replace=bad), self.assertRaisesRegex(ValueError, "three public native atlas"):
+                PINS("atlas")
+        with patch.dict(row["native_sources"], farmersdelight="bad"):
+            with self.assertRaisesRegex(ValueError, "Invalid native atlas source hash"):
+                TOOL["native_sources"]("atlas")
+        with self.assertRaisesRegex(ValueError, "Changed Max atlas overlay"):
+            TOOL["atlas_overlay"](b"not the reviewed input")
+
     def test_native_receipt_rejects_partial_build_or_a_changed_source(self):
         pins = PINS("cold")
         native = TOOL["LOCK"]["native_sources"]

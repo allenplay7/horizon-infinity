@@ -19,13 +19,17 @@ LOCK = json.loads((ROOT / "registry/max-tab.json").read_bytes())
 PACK_ID = "horizon_infinity_max"
 WORLD_PREFIX = "overrides/new-world-datapacks/"
 RESOURCE_PREFIX = "overrides/resourcepacks/"
+ATLAS_OVERLAY = RESOURCE_PREFIX + "infinity-layers.zip"
+ATLAS_PROVIDERS = {"farmersdelight", "expandeddelight", "toms_storage"}
 
 PLACEMENT_FEATURES = {
     "repurposed_structures": ("huge_crimson_fungus", "huge_warped_fungus"),
     "regions_unexplored": ("mineral_pool", "moss_patch_with_water", "moss_patch_with_water_rare",
                           "moss_patch_with_water_uncommon"),
 }
-PREFLIGHT_TARGETS = ("preflight", "flowers")
+FLOWERS_TARGETS = ("flowers", "unified")
+ATLAS_TARGETS = ("atlas", "unified")
+PREFLIGHT_TARGETS = ("preflight", "flowers", "atlas", "unified")
 REFERENCE_TARGETS = ("references", *PREFLIGHT_TARGETS)
 HYACINTH_TARGETS = ("hyacinth", *REFERENCE_TARGETS)
 ART_TARGETS = ("art", *HYACINTH_TARGETS)
@@ -126,12 +130,19 @@ def pins(target):
                 or patch["jei_hzn"]["version"] != "0.10.12+foundry.17.4"):
             raise ValueError("Only the JEI station preflight release can change in this trial")
         native = native | patch
-    if target == "flowers":
-        patch = LOCK[target]["replace"]
+    if target in FLOWERS_TARGETS:
+        patch = LOCK["flowers"]["replace"]
         if (patch.keys() != {"regions_unexplored"}
                 or patch["regions_unexplored"]["version"] != "0.5.12+infinity.offset.hyacinth.flowers.2"):
             raise ValueError("Only the strict Regions Unexplored flower release can change in this trial")
         content = content | patch
+    if target in ATLAS_TARGETS:
+        patch = LOCK["atlas"]["replace"]
+        if (patch.keys() != ATLAS_PROVIDERS or not ATLAS_PROVIDERS <= native.keys()
+                or any(pin["version"] != native[key]["version"] or pin["sha256"] == native[key]["sha256"]
+                       for key, pin in patch.items())):
+            raise ValueError("Expected only the three public native atlas archive replacements")
+        native = native | patch
     result = {}
     for key, pin in sorted((content | native).items()):
         if (set(pin) != {"version", "sha256"} or not pin["version"]
@@ -185,7 +196,34 @@ def blockers(expected, index):
     return result
 
 
-def overlays(source, worlds, *, art=False):
+def atlas_overlay(raw):
+    """Replace the five moved atlas sources while retaining the other overlay members."""
+    expected = LOCK["atlas"]["overlay_sha256"]
+    if sha256(raw).hexdigest() == expected:
+        return raw
+    if sha256(raw).hexdigest() != LOCK["full"]["overrides"][ATLAS_OVERLAY]:
+        raise ValueError("Changed Max atlas overlay")
+    blocks = "assets/minecraft/atlases/blocks.json"
+    items = "assets/minecraft/atlases/items.json"
+    with ZipFile(BytesIO(raw)) as archive:
+        files = {name: archive.read(name) for name in archive.namelist()}
+    sources = json.loads(files[blocks])["sources"]
+    retained = [entry for entry in sources if entry["type"].split(":", 1)[0] not in ATLAS_PROVIDERS]
+    files[blocks] = (json.dumps({"sources": retained}, indent=2, sort_keys=True) + "\n").encode()
+    del files[items]
+    buffer = BytesIO()
+    with ZipFile(buffer, "w") as archive:
+        for name, blob in sorted(files.items()):
+            info = ZipInfo(name)
+            info.create_system = 0
+            archive.writestr(info, blob)
+    result = buffer.getvalue()
+    if sha256(result).hexdigest() != expected:
+        raise ValueError("Rebuilt atlas overlay differs from reviewed archive")
+    return result
+
+
+def overlays(source, worlds, *, art=False, atlas=False):
     row = LOCK["full"]
     removed = LOCK["art"]["removed_zip"] if art else None
     for name, expected in row["overrides"].items():
@@ -206,7 +244,9 @@ def overlays(source, worlds, *, art=False):
             else:
                 raise ValueError(f"Unknown override type {name}")
             raw = (folder / filename).read_bytes()
-        if sha256(raw).hexdigest() != expected:
+        if atlas and name == ATLAS_OVERLAY:
+            raw = atlas_overlay(raw)
+        elif sha256(raw).hexdigest() != expected:
             raise ValueError(f"Changed Max override {name}")
         if art and name == "overrides/options.txt":
             packs = json.loads(raw.decode().removeprefix("resourcePacks:"))
@@ -231,6 +271,13 @@ def native_sources(target):
         if not re.fullmatch("[a-f0-9]{64}", digest):
             raise ValueError("Invalid JEI station source hash")
         result["jei_hzn"] = digest
+    if target in ATLAS_TARGETS:
+        hashes = LOCK["atlas"]["native_sources"]
+        if (hashes.keys() != ATLAS_PROVIDERS
+                or any(not re.fullmatch("[a-f0-9]{64}", digest) or digest == result[key]
+                       for key, digest in hashes.items())):
+            raise ValueError("Invalid native atlas source hash")
+        result.update(hashes)
     return result
 
 
@@ -268,7 +315,8 @@ def build(target, source=None):
     if target != "viewers":
         if source is None:
             raise ValueError("Supply the verified Max 119 profile for the private asset pins")
-        files.update(overlays(source, target in ("worlds", "seeded"), art=target in ART_TARGETS))
+        files.update(overlays(source, target in ("worlds", "seeded"), art=target in ART_TARGETS,
+                              atlas=target in ATLAS_TARGETS))
         if target in ART_TARGETS:
             files.pop(LOCK["art"]["removed_zip"], None)
     buf = BytesIO()

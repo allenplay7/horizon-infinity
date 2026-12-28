@@ -1,0 +1,205 @@
+{
+  "verified": true,
+  "target": "flowers",
+  "version": "0.1.0-experimental.119.8.4.flowers.2",
+  "pack_sha256": "f45c4a5c245a88471e717016cf3c6548dbfc0d3044e3e2abe76af6359c5ddbec",
+  "sdk": "0ee5716f88bfaa425dfff7755b64244b5e99f17d",
+  "provider_sha256": "72877fe890bc00b0c0767c156b15118d8c3c98933ce3a375b3a84dd7ed72b711",
+  "world": "FlatFlowerFields",
+  "seed": 1,
+  "generator": {
+    "settings": {
+      "biome": "regions_unexplored:flower_fields",
+      "features": 1,
+      "lakes": 0,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "minecraft:stone",
+          "height": 59
+        },
+        {
+          "block": "minecraft:dirt",
+          "height": 3
+        },
+        {
+          "block": "minecraft:grass_block",
+          "height": 1
+        }
+      ],
+      "structure_overrides": []
+    },
+    "type": "minecraft:flat"
+  },
+  "biome": "regions_unexplored:flower_fields",
+  "session_log_sha256": [
+    "3f20883cfc572ce91974ac2ccb04a69ed68f95eb9818f1edcea5131d83888759",
+    "d0d944b4b948eed3f392e577b5a2218e1ff9b03f3ee4fda87851d966b4deaac7"
+  ],
+  "server": {
+    "mods": 104,
+    "archives": 71,
+    "wasm": 15,
+    "saved": true,
+    "placements_verified": 6,
+    "hyacinth_verified": true,
+    "registrations": {
+      "originals": 4,
+      "definitions": 98,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+      "bound": 98
+    },
+    "tall_flowers": {
+      "verified": true,
+      "cache": "a5b38e33fcf04047",
+      "configured": "regions_unexplored:patch_tall_flowers",
+      "placed": "regions_unexplored:tall_flowers",
+      "provider_sha256": "72877fe890bc00b0c0767c156b15118d8c3c98933ce3a375b3a84dd7ed72b711"
+    }
+  },
+  "full_chunks": 256,
+  "flower_fields_chunks": 256,
+  "marker_chunks": 61,
+  "paired_flowers": {
+    "regions_unexplored:tassel": 74,
+    "regions_unexplored:day_lily": 68,
+    "regions_unexplored:meadow_sage": 140,
+    "minecraft:peony": 117,
+    "minecraft:rose_bush": 44,
+    "minecraft:lilac": 51
+  },
+  "single_flowers": {
+    "minecraft:lily_of_the_valley": 124
+  },
+  "paired_total": 494,
+  "invalid_halves": 0,
+  "examples": {
+    "regions_unexplored:tassel": {
+      "lower": [
+        -119,
+        0,
+        -124
+      ],
+      "upper": [
+        -119,
+        1,
+        -124
+      ],
+      "biome": "regions_unexplored:flower_fields",
+      "chunk": [
+        -8,
+        -8
+      ]
+    },
+    "regions_unexplored:day_lily": {
+      "lower": [
+        -70,
+        0,
+        -120
+      ],
+      "upper": [
+        -70,
+        1,
+        -120
+      ],
+      "biome": "regions_unexplored:flower_fields",
+      "chunk": [
+        -5,
+        -8
+      ]
+    },
+    "regions_unexplored:meadow_sage": {
+      "lower": [
+        -10,
+        0,
+        -128
+      ],
+      "upper": [
+        -10,
+        1,
+        -128
+      ],
+      "biome": "regions_unexplored:flower_fields",
+      "chunk": [
+        -1,
+        -8
+      ]
+    },
+    "minecraft:lily_of_the_valley": {
+      "position": [
+        -128,
+        0,
+        -96
+      ],
+      "biome": "regions_unexplored:flower_fields",
+      "chunk": [
+        -8,
+        -6
+      ]
+    },
+    "minecraft:peony": {
+      "lower": [
+        -51,
+        0,
+        -84
+      ],
+      "upper": [
+        -51,
+        1,
+        -84
+      ],
+      "biome": "regions_unexplored:flower_fields",
+      "chunk": [
+        -4,
+        -6
+      ]
+    },
+    "minecraft:rose_bush": {
+      "lower": [
+        -92,
+        0,
+        1
+      ],
+      "upper": [
+        -92,
+        1,
+        1
+      ],
+      "biome": "regions_unexplored:flower_fields",
+      "chunk": [
+        -6,
+        0
+      ]
+    },
+    "minecraft:lilac": {
+      "lower": [
+        -115,
+        0,
+        78
+      ],
+      "upper": [
+        -115,
+        1,
+        78
+      ],
+      "biome": "regions_unexplored:flower_fields",
+      "chunk": [
+        -8,
+        4
+      ]
+    }
+  },
+  "sample_chunk_sha256": {
+    "(-8, -8)": "cc60a7475f329ad3173741b7771e8831c738ce72ffc06ee43b6ea5745d803d99",
+    "(-5, -8)": "3c23049f70dbab34e1cab5187cf1823d63674c93077e10273e55f488d09782db",
+    "(-1, -8)": "57df7442ec7719537d29239f628d92ef10c6b8f52a5285115523ae486aec0f9d",
+    "(-8, -6)": "236b4074e7f1214649b6e7ea2d5705e5879072968f2379817f467e4103b4b6fa",
+    "(-4, -6)": "0ff4859599c6ece9773d81b21eb0ae8dda4375b436f9bae30f28ee64aa250964",
+    "(-6, 0)": "3f8e5b27cfda9337d31113260f0c7389f0b82ad122757c112e78a85616f3b68d",
+    "(-8, 4)": "5ba3ac3ee119a03223cb78219e0e079f4786f0b015f369a83e65547c5dfc4137"
+  },
+  "scope": "Controlled fixed-biome Flat generation with no connected players or placement commands in the recorded sessions. Default normal-climate reachability was not tested by this fixture."
+}

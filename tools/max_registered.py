@@ -186,7 +186,7 @@ def check_server(home, expected, server, log, *, target="registered", server_jar
     if target in TAB["REFERENCE_TARGETS"]:
         result["registrations"] = TAB["references"](
             server, expected, store=server_jars, cache=server / ".horizon-cache/mod-content" / key, log=log)
-    if target == "flowers":
+    if target in TAB["FLOWERS_TARGETS"]:
         flowers = runpy.run_path(str(HERE / "max_tall_flowers.py"))
         provider = NATIVE["regular"](folder / "regions_unexplored.hmod")
         result["tall_flowers"] = flowers["check_bound"](
