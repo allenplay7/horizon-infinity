@@ -236,7 +236,13 @@ class WorkshopEconomyTests(unittest.TestCase):
     def test_stopped_regions_archives_match_reviewed_upgrade(self):
         qa = Path(QA)
         relative = Path("InfinityHarvest/datapacks") / PIN["file"]
-        original = (qa / "workshop-compact011/server" / relative).read_bytes()
+        # The paired host and guest were staged from the same verified ZIP.
+        # An archived host world can leave only the unstarted guest fixture.
+        compact = qa / "workshop-compact011"
+        source = compact / "server" / relative
+        if not source.exists():
+            source = compact / "guest/saves" / relative
+        original = source.read_bytes()
         self.assertEqual(hashlib.sha256(original).hexdigest(), PIN["silver_anchors"])
         upgraded = SILVER["payload"](original)
         self.assertEqual(hashlib.sha256(upgraded).hexdigest(), PIN["sha256"])

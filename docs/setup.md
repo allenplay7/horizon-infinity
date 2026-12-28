@@ -1,5 +1,7 @@
 # Install Horizon Infinity
 
+**For all 119 mods**, follow the [Max setup for Horizon Launcher](max.md) using the development snapshot. This option creates its own instance and includes the seed and quarry repairs.
+
 ## Install on Windows
 
 For the 49-mod edition, use [Horizon Launcher’s Modpacks tab](https://github.com/allenplay7/horizon-infinity/tree/main/registry#install-with-horizon-launcher) or the [Windows shortcut](https://github.com/allenplay7/horizon-infinity/tree/main/registry#windows-shortcut). [Host an RC4 server](https://github.com/allenplay7/horizon-infinity/tree/main/registry#host-an-rc4-server) with the same versions. The steps below install the larger editions.

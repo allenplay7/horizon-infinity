@@ -21,6 +21,10 @@ def parse_args(argv=None):
     parser.add_argument("--native-jei", action="store_true", help="Build the reviewed native JEI in this new Outlands instance")
     parser.add_argument("--trust-native-code", action="store_true",
                         help="Acknowledge that native code runs with your account permissions. The launcher remembers trust.")
+    parser.add_argument("--max", action="store_true",
+                        help="Build the 119-mod Max launcher instance with the safe quarry and ATM seed fixes")
+    parser.add_argument("--check-max", action="store_true",
+                        help="Check Max 119, its native build and both sets of 14 world packs")
     parser.add_argument("--workshop", action="store_true",
                         help="Install Outlands with Workshop, Harvest and Automation, including the local server")
     parser.add_argument("--atm-seeds", action="store_true",
@@ -30,9 +34,23 @@ def parse_args(argv=None):
     parser.add_argument("--mek-upgrades", type=Path, metavar="HMOD",
                         help="Use the reviewed local Mekanism port and seed multiplier 16 on a fresh Workshop pair")
     parser.add_argument("--sdk", type=Path, help="Workshop SDK folder if stored separately")
+    parser.add_argument("--warship-jar", type=Path, help="Original Illager Warship jar for a fresh Max or Workshop setup")
     parser.add_argument("--reuse-structures", type=Path, help="Folder with both converted Workshop structure ZIPs")
     parser.add_argument("--check-workshop", action="store_true", help="Check the installed Workshop pair without changes")
     args = parser.parse_args(argv)
+    if args.max or args.check_max:
+        if args.workshop or args.check_workshop or (args.max and args.check_max):
+            parser.error("choose one install or check for either Max or Workshop")
+        if args.mek_upgrades:
+            parser.error("Max uses the reviewed standard Mekanism build. Omit --mek-upgrades")
+        if args.max and not args.trust_native_code:
+            parser.error("installing Max requires --trust-native-code after reviewing the native mods")
+        args.workshop = args.max
+        args.check_workshop = args.check_max
+        if args.max:
+            args.safe_quarry = args.atm_seeds = True
+    if args.warship_jar and (not args.workshop or args.check_workshop or args.reuse_structures):
+        parser.error("--warship-jar is for a fresh --max or --workshop install without --reuse-structures")
     if args.atm_seeds and (not args.workshop or args.check_workshop):
         parser.error("--atm-seeds requires a fresh --workshop installation")
     if args.mek_upgrades is not None and (not args.workshop or args.check_workshop):

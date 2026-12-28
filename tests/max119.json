@@ -1,0 +1,1253 @@
+{
+  "date": "2026-12-28",
+  "launcher": "0.2.147",
+  "game": "26.4.1",
+  "base": "0342a42",
+  "profile": "horizon-infinity-max-119",
+  "method": "Stock launcher CLI registered the instance and pinned a previously trusted native build. The isolated launcher had no account. Its pinned client ran directly offscreen twice. Survival with supplied materials and a placed table. No dedicated server launch.",
+  "limitations": "Item presence checks do not exercise every mechanic. A fresh compilation followed a rejected cache copy. On reopen Horizon built its own cache. One late disconnect notice. The typed Storage Delight command worked despite the completion warning.",
+  "craft": {
+    "chunks": 117,
+    "world": "InfinityHarvest",
+    "block_pos": [
+      160,
+      78,
+      160
+    ],
+    "gamemode": "survival",
+    "table": [
+      161,
+      78,
+      160
+    ],
+    "items": {
+      "computercraft:computer_normal": 1,
+      "cratedelight:apple_crate": 1,
+      "farmersdelight:tomato": 1,
+      "infinity_core:infinity_core": 1,
+      "mekanism:ingot_osmium": 1
+    },
+    "frames": 4368
+  },
+  "reopen": {
+    "chunks": 117,
+    "world": "InfinityHarvest",
+    "block_pos": [
+      160,
+      78,
+      160
+    ],
+    "gamemode": "survival",
+    "table": [
+      161,
+      78,
+      160
+    ],
+    "items": {
+      "computercraft:computer_normal": 1,
+      "cratedelight:apple_crate": 1,
+      "farmersdelight:tomato": 1,
+      "infinity_core:infinity_core": 1,
+      "mekanism:ingot_osmium": 1
+    },
+    "frames": 620
+  },
+  "world": {
+    "block_loot_tables": 508,
+    "cached_items": 8164,
+    "checked_recipes": 122,
+    "enabled_mods": 119,
+    "excluded_commands": [
+      "storagedelight client"
+    ],
+    "fungus_placements_fixed": 2,
+    "ignored_worldgen_files": {
+      "nullscape.zip": 4,
+      "structory-towers.zip": 2,
+      "structory.zip": 3,
+      "towns-and-towers.zip": 4
+    },
+    "noises": 2,
+    "ore_features": 28,
+    "oversized_pools_fixed": 62,
+    "recipe_pass_files": 17872,
+    "server_mods": 104,
+    "world_packs": 14
+  },
+  "overworld": {
+    "seed": 1,
+    "full_chunks": 169,
+    "mod_ore_blocks": {
+      "bigreactors": 6679,
+      "expandeddelight": 1259,
+      "mekanism": 42971,
+      "occultism": 2390,
+      "powah": 1662,
+      "silentgems": 10275,
+      "things": 175,
+      "vastdepths": 2507,
+      "vastores": 129271
+    }
+  },
+  "mods": {
+    "additional_lights": {
+      "package": "data",
+      "version": "3.1.5",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one additional_lights:al_lamp_stone"
+      ]
+    },
+    "ae2_horizon": {
+      "package": "wasm",
+      "version": "0.8.7-preview.12.1+infinity.4",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "compiled_wasm",
+        "item_registered",
+        "give_and_remove_one ae2:engineering_processor"
+      ]
+    },
+    "appleskin_plus": {
+      "package": "wasm",
+      "version": "2.0.1",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "autopickup": {
+      "package": "wasm",
+      "version": "1.4.21",
+      "side": "server",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "betterdeserttemples": {
+      "package": "data",
+      "version": "0.2.4",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "structure_registered"
+      ]
+    },
+    "betterendisland": {
+      "package": "data",
+      "version": "0.2.2",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "block_tag_registered"
+      ]
+    },
+    "betterfortresses": {
+      "package": "data",
+      "version": "0.2.4",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "structure_registered"
+      ]
+    },
+    "betterjungletemples": {
+      "package": "data",
+      "version": "0.2.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "structure_registered"
+      ]
+    },
+    "betteroceanmonuments": {
+      "package": "data",
+      "version": "0.2.2",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "structure_registered"
+      ]
+    },
+    "betterpingdisplay": {
+      "package": "wasm",
+      "version": "1.0.2",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "betterstrongholds": {
+      "package": "data",
+      "version": "0.2.6",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "structure_registered"
+      ]
+    },
+    "betterwitchhuts": {
+      "package": "data",
+      "version": "0.2.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "structure_registered"
+      ]
+    },
+    "bigreactors": {
+      "package": "native",
+      "version": "0.2.38",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one bigreactors:cyanite_ingot"
+      ]
+    },
+    "blockmeter": {
+      "package": "wasm",
+      "version": "0.1.0",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "boatiview": {
+      "package": "wasm",
+      "version": "1.0.3",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "carryon": {
+      "package": "native",
+      "version": "0.3.2",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt"
+      ]
+    },
+    "chunkmap": {
+      "package": "wasm",
+      "version": "0.3.0+infinity.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "clickthrough": {
+      "package": "wasm",
+      "version": "0.3.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "clumps": {
+      "package": "wasm",
+      "version": "26.3.2",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "compact_blocks": {
+      "package": "data",
+      "version": "0.1.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one compact_blocks:compact_dirt"
+      ]
+    },
+    "computercraft": {
+      "package": "native",
+      "version": "0.2.88",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "already_in_inventory computercraft:computer_normal"
+      ]
+    },
+    "craftingpad": {
+      "package": "native",
+      "version": "0.4.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one craftingpad:craftingpad"
+      ]
+    },
+    "cratedelight": {
+      "package": "data",
+      "version": "26.7.1-horizon.3",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "already_in_inventory cratedelight:apple_crate",
+        "crafted and retained on reopen"
+      ]
+    },
+    "crystalix": {
+      "package": "data",
+      "version": "0.2.3",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one crystalix:crystalix_wand"
+      ]
+    },
+    "day_counter": {
+      "package": "data",
+      "version": "1.0.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "saved objective daycounter"
+      ]
+    },
+    "dimstorage": {
+      "package": "native",
+      "version": "0.2.37",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one dimstorage:dim_core"
+      ]
+    },
+    "durabilityviewer": {
+      "package": "wasm",
+      "version": "1.13.1+infinity.1",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "easymagic": {
+      "package": "native",
+      "version": "0.4.3",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt"
+      ]
+    },
+    "elevatorid": {
+      "package": "native",
+      "version": "0.2.19",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one elevatorid:elevator_red"
+      ]
+    },
+    "ench_desc": {
+      "package": "wasm",
+      "version": "1.0.5",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "enderstorage": {
+      "package": "native",
+      "version": "0.2.26",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one enderstorage:ender_pouch"
+      ]
+    },
+    "ends_delight": {
+      "package": "data",
+      "version": "2.5-horizon.5",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one ends_delight:bubble_tea"
+      ]
+    },
+    "expandeddelight": {
+      "package": "native",
+      "version": "0.6.2",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one expandeddelight:peanut"
+      ]
+    },
+    "factory_blocks": {
+      "package": "data",
+      "version": "1.4.2",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one factory_blocks:fan"
+      ]
+    },
+    "farmersdelight": {
+      "package": "native",
+      "version": "0.5.6",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one farmersdelight:cabbage_rolls"
+      ]
+    },
+    "flesh_to_leather": {
+      "package": "data",
+      "version": "1.0.0",
+      "side": "both",
+      "evidence": [
+        "enabled"
+      ]
+    },
+    "fps_overlay": {
+      "package": "wasm",
+      "version": "3.0.4",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "functionalstorage": {
+      "package": "native",
+      "version": "0.2.31",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one functionalstorage:storage_controller"
+      ]
+    },
+    "gateways": {
+      "package": "native",
+      "version": "0.2.37",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one gateways:gate_pearl"
+      ]
+    },
+    "gearbox_veinminer": {
+      "package": "wasm",
+      "version": "0.1.3",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "gearbox_waila": {
+      "package": "wasm",
+      "version": "0.1.2+infinity.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "grindenchantments": {
+      "package": "native",
+      "version": "0.4.2",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt"
+      ]
+    },
+    "infinity_core": {
+      "package": "data",
+      "version": "0.1.0+infinity.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "already_in_inventory infinity_core:infinity_core",
+        "crafted and retained on reopen"
+      ]
+    },
+    "infinity_expedition": {
+      "package": "data",
+      "version": "0.1.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "earned infinity_expedition:root"
+      ]
+    },
+    "infinity_expedition_core": {
+      "package": "data",
+      "version": "0.1.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "earned infinity_expedition_core:infinity_core"
+      ]
+    },
+    "infinity_expedition_frontier": {
+      "package": "data",
+      "version": "0.1.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "earned infinity_expedition_frontier:foundry_upgrade"
+      ]
+    },
+    "infinity_expedition_harvest": {
+      "package": "data",
+      "version": "0.1.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "earned infinity_expedition_harvest:road_rations"
+      ]
+    },
+    "infinity_expedition_mechanical": {
+      "package": "data",
+      "version": "0.1.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "earned infinity_expedition_mechanical:uranium_sample"
+      ]
+    },
+    "infinity_local_world_registrations": {
+      "package": "data",
+      "version": "0.1.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "structure_registered"
+      ]
+    },
+    "infinity_materials": {
+      "package": "data",
+      "version": "0.1.1-atm8.8",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one infinity_materials:silver_ingot"
+      ]
+    },
+    "infinity_nexus_core": {
+      "package": "wasm",
+      "version": "1.0.1+infinity.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "compiled_wasm",
+        "item_registered",
+        "give_and_remove_one infinity_nexus_core:advanced_component"
+      ]
+    },
+    "infinity_nexus_miner": {
+      "package": "wasm",
+      "version": "1.0.2+infinity.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "compiled_wasm",
+        "item_registered",
+        "give_and_remove_one infinity_nexus_miner:compact_miner"
+      ]
+    },
+    "infinity_occultism_dusts": {
+      "package": "data",
+      "version": "0.1.0",
+      "side": "both",
+      "evidence": [
+        "enabled"
+      ]
+    },
+    "infinity_power": {
+      "package": "data",
+      "version": "0.1.0",
+      "side": "both",
+      "evidence": [
+        "enabled"
+      ]
+    },
+    "infinity_workshop": {
+      "package": "data",
+      "version": "0.1.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one infinity_workshop:refined_glowstone_ingot"
+      ]
+    },
+    "infinity_workshop_capstone": {
+      "package": "data",
+      "version": "0.1.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one infinity_workshop_capstone:frontier_beacon_core"
+      ]
+    },
+    "integrateddynamics": {
+      "package": "native",
+      "version": "0.2.49",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one integrateddynamics:variable"
+      ]
+    },
+    "inventory_hud_next": {
+      "package": "wasm",
+      "version": "1.0.0",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "ironfurnaces_foundry": {
+      "package": "native",
+      "version": "0.3.5-dev.17",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one ironfurnaces:iron_furnace"
+      ]
+    },
+    "item_scroller": {
+      "package": "wasm",
+      "version": "0.5.1",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "jei_hzn": {
+      "package": "native",
+      "version": "0.10.12+foundry.17.2",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt"
+      ]
+    },
+    "karak_house": {
+      "package": "data",
+      "version": "0.2.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one karak_house:karak_tea"
+      ]
+    },
+    "kotost_gems": {
+      "package": "data",
+      "version": "0.2.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one kotost_gems:jade_0"
+      ]
+    },
+    "kotost_mage_items": {
+      "package": "data",
+      "version": "0.6.2",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one kotost_mage_items:mage_hat"
+      ]
+    },
+    "librarian_filter": {
+      "package": "wasm",
+      "version": "0.1.0",
+      "side": "server",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "lootr": {
+      "package": "native",
+      "version": "0.4.7+hz.0342a42",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one lootr:lootr_chest"
+      ]
+    },
+    "mcwdoors": {
+      "package": "data",
+      "version": "0.1.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one mcwdoors:print_oak"
+      ]
+    },
+    "mcwfences": {
+      "package": "data",
+      "version": "1.0.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one mcwfences:oak_hedge"
+      ]
+    },
+    "mcwpaths": {
+      "package": "data",
+      "version": "0.1.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one mcwpaths:oak_planks_path"
+      ]
+    },
+    "mcwtrpdoors": {
+      "package": "data",
+      "version": "1.1.5",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one mcwtrpdoors:print_paper"
+      ]
+    },
+    "mekanism": {
+      "package": "native",
+      "version": "0.4.0+hz.0342a42",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one mekanism:ingot_uranium"
+      ]
+    },
+    "mekanismtools": {
+      "package": "native",
+      "version": "0.2.9",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one mekanismtools:steel_axe"
+      ]
+    },
+    "mininggadgets": {
+      "package": "native",
+      "version": "0.2.25",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one mininggadgets:mininggadget"
+      ]
+    },
+    "mostructures": {
+      "package": "data",
+      "version": "0.1.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "structure_registered"
+      ]
+    },
+    "mvs": {
+      "package": "data",
+      "version": "0.1.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "structure_registered"
+      ]
+    },
+    "mysticalagriculture": {
+      "package": "native",
+      "version": "0.2.46",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one mysticalagriculture:inferium_essence"
+      ]
+    },
+    "nethersdelight": {
+      "package": "data",
+      "version": "4.1.1-horizon.5",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one nethersdelight:hoglin_ear"
+      ]
+    },
+    "netherstarrecipe": {
+      "package": "data",
+      "version": "1.0.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one netherstarrecipe:netherstar_shard"
+      ]
+    },
+    "nismos_better_double_doors": {
+      "package": "wasm",
+      "version": "1.0.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "occultism_horizon": {
+      "package": "native",
+      "version": "0.14.0-alpha.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one occultism:afrit_essence"
+      ]
+    },
+    "oceansdelight": {
+      "package": "data",
+      "version": "1.0.2-horizon.4",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one oceansdelight:guardian"
+      ]
+    },
+    "papillon_combat": {
+      "package": "wasm",
+      "version": "1.0.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "papillon_compass": {
+      "package": "wasm",
+      "version": "1.0.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "particlerain": {
+      "package": "wasm",
+      "version": "0.1.0",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "powah": {
+      "package": "native",
+      "version": "0.2.78",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one powah:uraninite"
+      ]
+    },
+    "radiantgear": {
+      "package": "native",
+      "version": "0.4.2",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt"
+      ]
+    },
+    "refined_storage_horizon": {
+      "package": "wasm",
+      "version": "2.1.9+infinity.3",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "compiled_wasm",
+        "item_registered",
+        "give_and_remove_one refined_storage_horizon:disco_1k"
+      ]
+    },
+    "regions_unexplored": {
+      "package": "data",
+      "version": "0.5.12",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one regions_unexplored:ruby"
+      ]
+    },
+    "repurposed_structures": {
+      "package": "data",
+      "version": "0.1.11",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "structure_registered"
+      ]
+    },
+    "rftoolsbase": {
+      "package": "native",
+      "version": "0.2.34",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one rftoolsbase:smartwrench"
+      ]
+    },
+    "rftoolsbuilder": {
+      "package": "native",
+      "version": "0.2.39",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one rftoolsbuilder:builder"
+      ]
+    },
+    "right_click_crops": {
+      "package": "wasm",
+      "version": "2.0.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "salvage": {
+      "package": "data",
+      "version": "1.2.0",
+      "side": "both",
+      "evidence": [
+        "enabled"
+      ]
+    },
+    "shulkerboxtooltip_hzn": {
+      "package": "wasm",
+      "version": "1.0.3",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "silentgems": {
+      "package": "data",
+      "version": "5.2.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one silentgems:opal"
+      ]
+    },
+    "silk_spawners": {
+      "package": "data",
+      "version": "1.3.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "saved objective ss_mined"
+      ]
+    },
+    "simplylight": {
+      "package": "data",
+      "version": "0.2.3",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one simplylight:edge_light"
+      ]
+    },
+    "smooth_swapping": {
+      "package": "wasm",
+      "version": "1.0.0",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "snaplook": {
+      "package": "wasm",
+      "version": "0.1.1",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "storagedelight": {
+      "package": "native",
+      "version": "0.2.7",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one storagedelight:oak_drawer",
+        "client command returned tab, tabs and search"
+      ]
+    },
+    "things": {
+      "package": "native",
+      "version": "0.4.3",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one things:socks"
+      ]
+    },
+    "toms_storage": {
+      "package": "native",
+      "version": "0.4.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one toms_storage:ts.crafting_terminal"
+      ]
+    },
+    "totemcounter": {
+      "package": "wasm",
+      "version": "1.1.8",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    },
+    "trinketlantern": {
+      "package": "data",
+      "version": "1.0.1-horizon.3",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one trinketlantern:carry_lantern"
+      ]
+    },
+    "trinkets": {
+      "package": "native",
+      "version": "0.4.4",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one trinkets:slot_head_hat"
+      ]
+    },
+    "underground_villages": {
+      "package": "data",
+      "version": "0.1.2",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "structure_registered"
+      ]
+    },
+    "universalbonemeal": {
+      "package": "native",
+      "version": "0.4.2",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt"
+      ]
+    },
+    "useful_armory": {
+      "package": "data",
+      "version": "0.1.6",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one useful_armory:lapisaxe"
+      ]
+    },
+    "vastcompressed": {
+      "package": "data",
+      "version": "0.1.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one vastcompressed:cobblestone_1"
+      ]
+    },
+    "vastdepths": {
+      "package": "data",
+      "version": "0.4.2",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one vastdepths:raw_voidium"
+      ]
+    },
+    "vastores": {
+      "package": "data",
+      "version": "0.4.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one vastores:ruby"
+      ]
+    },
+    "vaststar": {
+      "package": "data",
+      "version": "0.1.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one vaststar:vast_star"
+      ]
+    },
+    "vastunify": {
+      "package": "data",
+      "version": "0.1.0",
+      "side": "both",
+      "evidence": [
+        "enabled"
+      ]
+    },
+    "villages": {
+      "package": "data",
+      "version": "1.0.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "structure_registered"
+      ]
+    },
+    "wildruins": {
+      "package": "data",
+      "version": "1.0.0",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "structure_registered"
+      ]
+    },
+    "xnet": {
+      "package": "native",
+      "version": "0.2.51",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt",
+        "item_registered",
+        "give_and_remove_one xnet:controller"
+      ]
+    },
+    "xtonesreworked": {
+      "package": "data",
+      "version": "1.1.1-1.21.1",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "item_registered",
+        "give_and_remove_one xtonesreworked:agon_block_0"
+      ]
+    },
+    "yungsbridges": {
+      "package": "native",
+      "version": "0.4.2",
+      "side": "both",
+      "evidence": [
+        "enabled",
+        "native_build_receipt"
+      ]
+    },
+    "zoom": {
+      "package": "wasm",
+      "version": "3.0.5",
+      "side": "client",
+      "evidence": [
+        "enabled",
+        "compiled_wasm"
+      ]
+    }
+  }
+}

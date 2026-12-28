@@ -3,7 +3,7 @@
   "game": "26.4.1",
   "platform": "Windows",
   "date": "2026-12-28",
-  "method": "Stock launcher command line. Outlands used the public catalog. All three also installed side by side into a clean game folder from a local candidate index. The launcher verified dependencies and registered three different pack folders. Play used a signed-in launcher with offscreen rendering.",
+  "method": "Stock launcher command line. Outlands used the public catalog. All three also installed side by side into a clean game folder from a local candidate index. The launcher verified dependencies and registered three different pack folders. Play used a signed-in launcher with offscreen rendering. After the review merged, the stock client also imported Plus and Max from the public Horizon source into a clean game folder. All archive hashes, enabled mods, and six display settings matched.",
   "editions": {
     "horizon_infinity": {
       "sha256": "33b4f2502db2bfc56bfb4464e182230e38179df8b42f741198458115ea68bf87",

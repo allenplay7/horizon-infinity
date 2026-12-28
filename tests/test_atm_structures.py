@@ -78,6 +78,19 @@ class ATMStructureTests(unittest.TestCase):
             self.assertEqual([(c[0], c[1]) for c in worker.mock_calls],
                              [("nether", (b"JAR",)), ("read", (None,)), ("warship", (b"warship jar",))])
 
+    def test_local_warship_input_and_failure_hint(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            jar = Path(temporary) / "local.jar"
+            jar.write_bytes(b"JAR")
+            nether = {"SOURCE": {"size": 3}, "convert": Mock(return_value=b"nether")}
+            warship = {"read_source": Mock(side_effect=OSError("missing")), "convert": Mock()}
+            loader = Mock(side_effect=[nether, warship])
+            with patch.dict(WORLD["preflight_structures"].__globals__, {"runpy": SimpleNamespace(run_path=loader)}):
+                with self.assertRaisesRegex(ValueError, "Illager Warship.*--warship-jar"):
+                    WORLD["preflight_structures"](jar, warship_jar=jar)
+            warship["read_source"].assert_called_once_with(jar)
+            warship["convert"].assert_not_called()
+
     def test_publisher_download_checks_endpoint_and_bounds_read(self):
         source = WORLD["read_nether_source"]
         endpoint = Mock()

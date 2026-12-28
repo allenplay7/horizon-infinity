@@ -28,7 +28,7 @@ def read_nether_source(jar, size):
         return stream.read(size + 1)
 
 
-def preflight_structures(jar=None):
+def preflight_structures(jar=None, *, warship_jar=None):
     """Verify and convert Nether Trials before requesting the Warship source."""
     nether = runpy.run_path(str(ROOT / "tools/build-nether-trials-local.py"))
     try:
@@ -40,7 +40,13 @@ def preflight_structures(jar=None):
             "Retry or supply the exact file with --atm-structures PATH."
         ) from error
     warship = runpy.run_path(str(ROOT / "tools/stage-warship.py"))
-    warship_payload = warship["convert"](warship["read_source"](None))
+    try:
+        warship_payload = warship["convert"](warship["read_source"](warship_jar))
+    except (OSError, ValueError, BadZipFile) as error:
+        raise ValueError(
+            f"Illager Warship could not be prepared: {error}. "
+            "Retry the download. For Max and Workshop you can supply --warship-jar PATH."
+        ) from error
     return warship_payload, nether_payload
 
 

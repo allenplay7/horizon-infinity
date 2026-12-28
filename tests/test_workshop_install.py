@@ -85,9 +85,88 @@ class TestWorkshopInstall(unittest.TestCase):
             (path / "client/options.txt").write_text("resourcePacks:[]")
             (path / "server").mkdir()
             (path / "native-source").mkdir()
-            return {"native_sources": {k: v["sha256"] for k, v in WORKSHOP["projects"]().items()}}
+            receipt = {"native_sources": {k: v["sha256"] for k, v in WORKSHOP["projects"]().items()}}
+            (path / "combined.json").write_text(json.dumps(receipt))
+            return receipt
 
         self.stack.enter_context(patch.dict(WORKSHOP["STAGE"], stage=prepare))
+
+    def test_max_default_install_keeps_other_profiles_and_checks_exact_native_build(self):
+        self.arrange()
+        for ident, name in (("workshop", WORKSHOP["NAME"]), ("pack:horizon_infinity_max", "Horizon Infinity: Max")):
+            home = self.client.root / ident.split(":")[-1]
+            (home / "saves").mkdir(parents=True)
+            self.client.rows.append(dict(id=ident, name=name, home=str(home), selected=False, version="old"))
+        previous = self.client.query("instance", "list")
+        for rule in (WORKSHOP["SEEDS"], WORKSHOP["QUARRY"]):
+            self.stack.enter_context(patch.dict(rule, patch_project=Mock()))
+        # Exercise the default structure conversion path without fetching a jar.
+        preflight = Mock(return_value=(b"first", b"second"))
+        self.stub("tool", side_effect=lambda name: ({"preflight_structures": preflight}
+                                                   if name == "outlands-world" else WORKSHOP["tool"](name)))
+        result = self.install(self.client, self.versions, PARSE(["--max", "--trust-native-code"]))
+        preflight.assert_called_once()
+        self.assertEqual(result["name"], "Horizon Infinity Max 119")
+        self.assertEqual(self.client.rows[:-1], previous)
+        for row in previous[1:]:
+            self.assertTrue((Path(row["home"]) / "saves").is_dir())
+        self.assertEqual(self.client.builds, 0)
+        expected = WORKSHOP["projects"](atm_seeds=True, safe_quarry=True)
+        self.reuse.assert_called_once_with(self.versions, expected)
+        pair = self.home / "Workshop"
+        hashes = json.loads((pair / "combined.json").read_bytes())["native_sources"]
+        self.assertEqual(hashes, {key: pin["sha256"] for key, pin in expected.items()})
+        self.assertEqual(hashes[WORKSHOP["MEK"]["MOD"]], WORKSHOP["MEK"]["STOCK"])
+
+        (pair / WORKSHOP["PAIR"]["RECEIPT"]).write_text(json.dumps({"resources": {}}))
+        before = self.client.query("instance", "list")
+        check = PARSE(["--check-max"])
+        self.assertEqual(self.install(self.client, self.versions, check)["id"], result["id"])
+        self.verifier.assert_called_with(before[-1], self.versions)
+        # check_home owns both the engine and the installed source audit.
+        self.verifier.side_effect = ValueError("wrong native build")
+        with self.assertRaisesRegex(ValueError, "wrong native build"):
+            self.install(self.client, self.versions, check)
+        self.assertEqual(self.client.rows, before)
+
+    def test_max_rejects_invalid_converted_structure_before_build(self):
+        self.arrange()
+        preflight = Mock(return_value=(b"first", b"second"))
+        self.stub("tool", side_effect=lambda name: ({"preflight_structures": preflight}
+                                                   if name == "outlands-world" else WORKSHOP["tool"](name)))
+        verify = WORKSHOP["PAIR"]["verified_structures"]
+        verify.side_effect = ValueError("Unexpected converted archive")
+        opts = PARSE(["--max", "--trust-native-code", "--warship-jar", "local.jar"])
+        with patch.dict(WORKSHOP["STAGE"], stage=Mock()) as stage:
+            with self.assertRaisesRegex(ValueError, "Unexpected converted"):
+                self.install(self.client, self.versions, opts)
+            stage["stage"].assert_not_called()
+        preflight.assert_called_once_with(None, warship_jar=Path("local.jar"))
+        self.assertEqual(len(self.client.rows), 1)
+        self.assertEqual(self.client.builds, 0)
+
+    def test_max_requires_its_own_unique_instance_and_pending_marker(self):
+        self.arrange()
+        check = PARSE(["--check-max"])
+        install = PARSE(["--max", "--trust-native-code"])
+        self.client.rows[0]["name"] = WORKSHOP["NAME"]
+        with self.assertRaisesRegex(ValueError, "Horizon Infinity Max 119"):
+            self.install(self.client, self.versions, check)
+        self.home.mkdir()
+        row = dict(id="fresh", name=WORKSHOP["MAX_NAME"], home=str(self.home), selected=False, version=BUILD)
+        self.client.rows.append(row)
+        marker = self.home / WORKSHOP["PENDING"]
+        marker.write_text("someone-else")
+        with self.assertRaisesRegex(ValueError, "--check-max"):
+            self.install(self.client, self.versions, install)
+        self.assertEqual(marker.read_text(), "someone-else")
+        self.client.rows.append(row | {"name": row["name"].lower(), "id": "duplicate"})
+        for mode in (install, check):
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                self.install(self.client, self.versions, mode)
+        self.verifier.assert_not_called()
+        self.reuse.assert_not_called()
+        self.assertEqual(self.client.builds, 0)
 
     def test_reuse_restores_selection_and_never_compiles(self):
         self.arrange()

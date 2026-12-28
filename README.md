@@ -8,6 +8,8 @@ Open **Mods → Horizon → Modpacks**, search for **Horizon Infinity**, and cho
 
 ![Infinity Core, Resonance Relay, silver ingot, refined glowstone ingot and Frontier Beacon Core](integrations/textures/infinity-items.png)
 
+**[Install all 119 mods in Horizon Launcher](docs/max.md)** · Separate Windows instance with Workshop, Harvest and Automation. The public Max entry currently has 56 mods.
+
 **[Download RC3 for full Outlands and Workshop](https://github.com/allenplay7/horizon-infinity/releases/download/v0.1.0-rc.3/Horizon-Infinity-0.1.0-rc.3.zip)** · [What changed and how to update](docs/rc3.md) · [Windows setup](docs/setup.md)
 
 [Development snapshot](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip) · [Browse the mod list](https://allenplay7.github.io/horizon-infinity/)

@@ -6,13 +6,13 @@ Explore villages, collect metals from Vast Ores and carry a quarry's worth of st
 
 ## Launcher editions
 
-We maintain three separate launcher IDs. Each edition gets its own settings and saves. The [Plus and Max release candidates](https://github.com/allenplay7/horizon-infinity/releases/tag/launcher-0.1.0-rc.1) are submitted in [registry PR #4284](https://github.com/horizon-rust/horizon-mods/pull/4284). Until Horizon publishes the updated catalog, only Outlands is available in search.
+We maintain three separate launcher IDs. Each edition gets its own settings and saves. The [Plus and Max release candidates](https://github.com/allenplay7/horizon-infinity/releases/tag/launcher-0.1.0-rc.1) are live alongside Outlands following [registry PR #4284](https://github.com/horizon-rust/horizon-mods/pull/4284). For the full set of 119, use the [separate Max installer](../docs/max.md) and keep its saves in the new instance.
 
 | Search for | Mods | Who should choose it |
 | --- | ---: | --- |
 | [Horizon Infinity: Outlands](https://playhorizon.dev/mods/horizon_infinity) | 49 | Our most tested launcher edition. Choose this one for a long-running world. |
-| Horizon Infinity: Plus | 52 | Outlands with food crates, Silk Touch spawners and craftable Nether Stars. |
-| Horizon Infinity: Max | 56 | Experimental. Plus with AE2 storage, Chunk Map, Infinity Nexus Core and Regions Unexplored. Try a new test world first. |
+| [Horizon Infinity: Plus](https://playhorizon.dev/mods/horizon_infinity_plus) | 52 | Outlands with food crates, Silk Touch spawners and craftable Nether Stars. |
+| [Horizon Infinity: Max](https://playhorizon.dev/mods/horizon_infinity_max) | 56 | Experimental. Plus with AE2 storage, Chunk Map, Infinity Nexus Core and Regions Unexplored. Try a new test world first. |
 
 The catalog requires published mod versions. [Why Max has fewer mods than Workshop](editions.md#coverage). For a server, match the edition, version and supported engine. The RC4 server instructions here apply only to Outlands.
 

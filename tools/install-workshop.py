@@ -1,4 +1,5 @@
 """Install the full Workshop pair in a new Horizon launcher instance on Windows."""
+from functools import partial
 import json
 import os
 from pathlib import Path
@@ -18,6 +19,7 @@ QUARRY = tool("workshop-quarry")
 MEK = tool("workshop-mekanism")
 BASE, COMMIT = NATIVE["VERSION"], NATIVE["SDK_COMMIT"]
 NAME = "Horizon Infinity Workshop"
+MAX_NAME = "Horizon Infinity Max 119"
 EXTRA = "Workshop"
 PENDING = ".infinity-workshop-pending"
 SDK = {
@@ -174,6 +176,9 @@ def check_home(instance, versions, *, legacy=False, prior_archive=False):
     hashes = json.loads(receipt.read_bytes())["native_sources"]
     atm_seeds, safe_quarry = native_options(hashes)
     mek_upgrades = mek_option(hashes)
+    full_max = instance.get("name", "").casefold() == MAX_NAME.casefold()
+    if full_max and (not atm_seeds or not safe_quarry or mek_upgrades):
+        raise ValueError("Max needs the reviewed quarry, seed and standard Mekanism configuration")
     if (atm_seeds or safe_quarry or mek_upgrades) and (legacy or prior_archive):
         raise ValueError("Native options require the current Workshop build")
     try:
@@ -198,7 +203,22 @@ def check_home(instance, versions, *, legacy=False, prior_archive=False):
                          "Stop both games and run python tools/repair-workshop.py --trust-native-code") from error
     if Path(settings["engine"]["path"]).resolve() != (build / "horizon-client.exe").resolve():
         raise ValueError("The server and launcher use different engines")
-    if legacy == "terminal":
+    if full_max:
+        icons = tool("infinity-icons")
+        icon_zip = home / "resourcepacks" / icons["NAME"]
+        options = home / "options.txt"
+        icons["ordinary"](icon_zip)
+        icons["ordinary"](options)
+        if not icon_zip.is_file() or icon_zip.read_bytes() != icons["load"]():
+            raise ValueError("Missing or changed Infinity item textures in Max")
+        if icons["read_options"](options.read_bytes())[3].count(icons["ENTRY"]) != 1:
+            raise ValueError("Enable the Infinity item textures exactly once in Max")
+        native = tool("max_native")
+        expected = installed_projects(hashes)
+        native["verify_libraries"](build, json.loads((build / "native-mods.json").read_bytes()), expected)
+        native["verify_trees"](build, hashes, expected)
+        tool("max_fungus")["check_max"](extra, home, PAIR)
+    elif legacy == "terminal":
         PAIR["check"](extra, client=home, previous_ae2=True)
     elif prior_archive:
         PAIR["check"](extra, client=home, prior_archive=True)
@@ -213,16 +233,18 @@ def upgrade_settings(home):
             "server": MEK["resolve_config"](home / EXTRA / "server", server=True)}
 
 
-def fresh_home(instance, before, *, pending=False):
+def fresh_home(instance, before, *, pending=False, name=NAME):
     home = Path(instance["home"]).absolute()
     PAIR["ordinary"](home)
-    if (instance["name"] != NAME or not home.is_dir()
+    if (instance["name"] != name or not home.is_dir()
             or any(instance["id"] == row["id"] or home == Path(row["home"]).resolve() for row in before)):
         raise ValueError("Expected a new Workshop instance")
     if pending:
         marker = home / PENDING
         if (not marker.is_file() or marker.is_symlink()
                 or marker.read_text("utf8") != instance["id"]):
+            if name == MAX_NAME:
+                raise ValueError("Existing Max 119 instance. Keep its saves. Use --check-max to verify it.")
             raise ValueError("Existing Workshop instance. Keep its saves. Use --check-workshop to verify it.")
     for path in home.iterdir():
         if pending and path.name == PENDING:
@@ -267,10 +289,12 @@ def publish(root, home, verify):
         raise
 
 
-def finish(stage, build, resources, cache, reuse):
+def finish(stage, build, resources, cache, reuse, *, full_max=False):
     tool("bind-combined")["bind"](stage, build, resources, outlands=True, apply=True)
     PAIR["complete"](stage, cache, reuse=reuse, apply=True)
     PAIR["check"](stage)
+    if full_max:
+        tool("max_fungus")["stage_max"](stage, PAIR)
 
 
 def stage_mek_upgrades(stage, receipt, archive):
@@ -319,12 +343,17 @@ def install(launcher, versions, args):
         raise ValueError("--safe-quarry requires a fresh Workshop installation")
     if archive is not None:
         MEK["verify_archive"](archive)
+    full_max = getattr(args, "max", False) or getattr(args, "check_max", False)
+    name = MAX_NAME if full_max else NAME
+    finish_pair = partial(finish, full_max=True) if full_max else finish
+    if full_max and not args.check_workshop and (not atm_seeds or not safe_quarry or archive is not None):
+        raise ValueError("Max needs the reviewed quarry, seed and standard Mekanism configuration")
     query = launcher.query
     before = query("instance", "list")
-    present = [x for x in before if x["name"].casefold() == NAME.casefold()]
+    present = [x for x in before if x["name"].casefold() == name.casefold()]
     if args.check_workshop:
         if len(present) != 1:
-            raise ValueError("Expected exactly one installed Workshop instance")
+            raise ValueError(f"Expected exactly one installed instance of {name}")
         check_home(present[0], versions)
         receipt = Path(present[0]["home"]) / EXTRA / PAIR["RECEIPT"]
         resources = json.loads(receipt.read_bytes())["resources"]
@@ -340,7 +369,7 @@ def install(launcher, versions, args):
     icons_payload = icons["load"]()
     other = [x for x in before if x not in present]
     if present:
-        fresh_home(present[0], other, pending=True)
+        fresh_home(present[0], other, pending=True, name=name)
     previous, = (row["id"] for row in before if row["selected"])
     resources = prepared_resources(versions)
     cache = Path(os.getenv("INFINITY_CACHE", ROOT / ".cache")).resolve()
@@ -358,14 +387,15 @@ def install(launcher, versions, args):
     with tempfile.TemporaryDirectory(prefix=".ws-", dir=cache) as tmp:
         stage = Path(tmp) / "pair"
         reuse = args.reuse_structures
-        if reuse is not None:
-            PAIR["verified_structures"](reuse)
-        else:
-            structures = tool("outlands-world")["preflight_structures"](args.atm_structures)
+        if reuse is None:
+            warship = getattr(args, "warship_jar", None)
+            options = {"warship_jar": warship} if warship else {}
+            structures = tool("outlands-world")["preflight_structures"](args.atm_structures, **options)
             reuse = Path(tmp) / "structures"
             reuse.mkdir()
-            for name, payload in zip(PAIR["STRUCTURES"], structures, strict=True):
-                (reuse / name).write_bytes(payload)
+            for filename, payload in zip(PAIR["STRUCTURES"], structures, strict=True):
+                (reuse / filename).write_bytes(payload)
+        PAIR["verified_structures"](reuse)
         print("Preparing the Workshop client and server together...", flush=True)
         receipt = STAGE["stage"](stage, sdk, outlands=True)
         if receipt["native_sources"] != {k: v["sha256"] for k, v in stock.items()}:
@@ -377,11 +407,11 @@ def install(launcher, versions, args):
         if archive is not None:
             stage_mek_upgrades(stage, receipt, archive)
         if build:
-            finish(stage, build, resources, cache, reuse)
+            finish_pair(stage, build, resources, cache, reuse)
         try:
-            fresh = present[0] if present else query("instance", "create", NAME)
+            fresh = present[0] if present else query("instance", "create", name)
             ident = fresh["id"]
-            home = fresh_home(fresh, other, pending=bool(present))
+            home = fresh_home(fresh, other, pending=bool(present), name=name)
             if not present:
                 with (home / PENDING).open("x", encoding="utf8") as marker:
                     marker.write(ident)
@@ -394,13 +424,13 @@ def install(launcher, versions, args):
                 launcher.build(stage / "native-source", ident)
                 selected = next(x for x in query("instance", "list") if x["id"] == ident)
                 build = verify_engine(versions, selected["version"], expected)
-                finish(stage, build, resources, cache, reuse)
+                finish_pair(stage, build, resources, cache, reuse)
             if archive is not None:
                 MEK["seed_fallback"](stage / "client")
                 MEK["seed_fallback"](stage / "server", server=True)
             icons["stage"](stage / "client", icons_payload)
             current = next(x for x in query("instance", "list") if x["id"] == ident)
-            if fresh_home(current, other, pending=True) != home or current["version"] != build.name:
+            if fresh_home(current, other, pending=True, name=name) != home or current["version"] != build.name:
                 raise ValueError("Launcher did not keep the verified Workshop version")
             publish(stage, home, lambda: check_home(current, versions))
             (home / PENDING).unlink()
@@ -415,11 +445,11 @@ def main(args):
         Path(os.environ["LOCALAPPDATA"]) / "Programs/Horizon Launcher/horizon-launcher.exe")
     versions = NATIVE["launcher_data_folder"]().resolve() / "versions"
     instance = install(NATIVE["Launcher"](executable), versions, args)
-    print("Verified 119 client packages, 104 server packages and 13 world ZIPs per side.")
     receipt = Path(instance["home"]) / EXTRA / "combined.json"
     hashes = json.loads(receipt.read_bytes())["native_sources"]
     source = hashes[SEEDS["MOD"]]
     installed = json.loads((receipt.parent / PAIR["RECEIPT"]).read_bytes())
+    print(f"Verified 119 client packages, 104 server packages and {len(installed['world'])} world ZIPs per side.")
     silver = PAIR["read"]("pack/workshop-silver.json")
     if installed["world"].get(silver["file"]) == silver["sha256"]:
         print("Workshop salt ore tag installed.")
@@ -454,4 +484,5 @@ def main(args):
     print("Server directory:", Path(instance["home"]) / EXTRA / "server")
     print("Start solo from PowerShell:")
     version = instance["version"]
-    print(f'& "{executable}" play --instance "{NAME}" --version "{version}" --world InfinityHarvest')
+    name = MAX_NAME if getattr(args, "max", False) or getattr(args, "check_max", False) else NAME
+    print(f'& "{executable}" play --instance "{name}" --version "{version}" --world InfinityHarvest')

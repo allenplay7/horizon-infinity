@@ -1,5 +1,8 @@
 # Unreleased
 
+- [Max 119](docs/max.md) installs all 86 client archives and 33 native projects into a new Horizon Launcher instance. The installer enables the quarry and ATM seed fixes and preserves existing launcher saves.
+- Plus and Max are now available alongside Outlands in [Horizon’s public catalog](registry/README.md#launcher-editions). The catalog editions contain 49, 52 and 56 mods.
+
 ## Outlands registry RC4 · 28 December 2026
 
 - RC4 is live in Horizon’s catalog. The [Windows shortcut](registry/README.md#windows-shortcut) installs or checks it and selects the verified instance for Play. The verifier now names missing, extra, disabled and changed packages together.

@@ -19,7 +19,6 @@ class WorkshopLauncherCliTests(unittest.TestCase):
     def test_check_identifies_installed_job_controls_even_with_native_options(self):
         pair = WORKSHOP["PAIR"]
         stock = pair["read"]("pack/workshop-terminal.json")["ae2"]
-        options = PARSE(["fixture-launcher.exe", "--check-workshop"])
         with TemporaryDirectory() as directory:
             home = Path(directory)
             root = home / "Workshop"
@@ -28,7 +27,12 @@ class WorkshopLauncherCliTests(unittest.TestCase):
             (root / "combined.json").write_text(json.dumps({"native_sources": sources}))
             native = {"launcher_data_folder": lambda: home, "Launcher": Mock()}
             installed = {"home": str(home), "version": "temporary"}
-            for pin, label in ((stock, "standard"), (pair["controls_pin"](stock), "job controls")):
+            for pin, label, mode, name in (
+                (stock, "standard", "--check-workshop", WORKSHOP["NAME"]),
+                (pair["controls_pin"](stock), "job controls", "--check-workshop", WORKSHOP["NAME"]),
+                (stock, "standard", "--check-max", WORKSHOP["MAX_NAME"]),
+            ):
+                options = PARSE(["fixture-launcher.exe", mode])
                 record = {side: {"ae2_horizon": pin["sha256"]} for side in pair["SIDES"]}
                 silver = pair["read"]("pack/workshop-silver.json")
                 current = label == "standard"
@@ -43,6 +47,34 @@ class WorkshopLauncherCliTests(unittest.TestCase):
                 self.assertIn("Workshop salt ore tag " + expected, out.getvalue())
                 self.assertIn("extra seeds disabled", out.getvalue())
                 self.assertIn("verified output rollback", out.getvalue())
+                self.assertIn(f'play --instance "{name}" --version "temporary"', out.getvalue())
+
+    def test_max_installs_reviewed_variants_and_check_needs_no_trust_or_build_inputs(self):
+        args = PARSE(["fixture-launcher.exe", "--max", "--trust-native-code",
+                      "--sdk", "sdk folder", "--reuse-structures", "world packs"])
+        self.assertTrue(args.max and args.workshop and args.outlands and args.trust_native_code)
+        self.assertTrue(args.atm_seeds and args.safe_quarry)
+        self.assertFalse(args.check_max or args.check_workshop)
+        self.assertIsNone(args.mek_upgrades)
+        self.assertEqual(args.sdk, Path("sdk folder"))
+        self.assertEqual(args.reuse_structures, Path("world packs"))
+        args = PARSE(["--check-max"])
+        self.assertTrue(args.check_max and args.check_workshop and args.outlands)
+        self.assertFalse(args.max or args.workshop or args.trust_native_code or args.atm_seeds or args.safe_quarry)
+
+    def test_max_rejects_conflicting_modes_and_variant_overrides(self):
+        install = ("--max", "--trust-native-code")
+        cases = (
+            ("--max",), (*install, "--check-max"), (*install, "--workshop"), (*install, "--check-workshop"),
+            ("--check-max", "--workshop"), ("--check-max", "--check-workshop"),
+            (*install, "--mek-upgrades", "other.zip"), ("--check-max", "--mek-upgrades", "other.zip"),
+            (*install, "--frontier"), (*install, "--no-expedition"), ("--check-max", "--sdk", "sdk"),
+            ("--check-max", "--trust-native-code"), ("--check-max", "--safe-quarry"), ("--check-max", "--atm-seeds"),
+        )
+        for flags in cases:
+            with self.subTest(flags=flags), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+                PARSE(flags)
+            self.assertEqual(error.exception.code, 2)
 
     def test_workshop_install_and_check_are_distinct_explicit_modes(self):
         for prefix in ([], ["--outlands"]):
