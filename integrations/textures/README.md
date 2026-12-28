@@ -2,6 +2,14 @@
 
 These fixes target Horizon Nightly `0342a42`. The Workshop client needs the resource packs. A dedicated server can keep its original files.
 
+## Infinity items
+
+![The five item sprites](infinity-items.png)
+
+The [RC3 client pack](../../docs/rc3.md) maps each of the five pack-defined items to its own generated item model and 32×32 RGBA sprite. To reproduce the ZIP and digest from the [original sprites](infinity-items/), run `python integrations/textures/build-infinity-items.py`. Add `--check` for a read-only verification.
+
+The Windows Workshop check used a new Creative world, 86 packaged mods, 33 native projects and 13 world ZIPs. All five appeared together in the hotbar. The Core also appeared in hand. The Core, Relay and Beacon Core advancement notifications used the new artwork. The stopped player save held exactly one of each item. The test used commands and did not exercise the recipes.
+
 ## XNet antenna and redstone proxies
 
 The five original XNet 0.2.51 block definitions reference connection properties that these blocks lack. The current Workshop installer with `--outlands` generates `infinity-xnet.zip` alongside the ElevatorID texture fix. Its models use existing XNet and Minecraft textures. They replace the visuals for the antenna base, mast, dish and two redstone proxies. Network logic, recipes and collision boxes are unchanged. Five exact filters in `pack.mcmeta` remove the lower-priority blockstates before the renderer binds their invalid properties. All 20 asset files are identical to the original pack. Fresh builds store these small files without compression for a consistent ZIP hash across platforms. All 21 entries, including the metadata, match the contents of the compressed Windows trial. The [placement test](../../docs/workshop-checks.md#cinnamon-saplings-and-xnet-blocks) found zero XNet property warnings after restart. [Reviewed resource hashes](../../pack/workshop-xnet-models.json)

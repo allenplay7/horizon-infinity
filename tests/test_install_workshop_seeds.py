@@ -113,7 +113,7 @@ class InstallWorkshopSeedsTests(unittest.TestCase):
 
                 def stage(root, sdk, *, outlands):
                     self.assertTrue(outlands)
-                    root.mkdir()
+                    (root / "client").mkdir(parents=True)
                     return {"native_sources": stock.copy()}
 
                 patches = Mock()
@@ -125,6 +125,11 @@ class InstallWorkshopSeedsTests(unittest.TestCase):
                         patches.assert_called_once_with(stage, {"native_sources": stock})
                     else:
                         patches.assert_not_called()
+
+                def publish(stage, destination, verify):
+                    icons = INSTALL["tool"]("infinity-icons")
+                    self.assertEqual((stage / "client/resourcepacks" / icons["NAME"]).read_bytes(), icons["load"]())
+                    self.assertFalse((stage / "server/resourcepacks").exists())
 
                 launcher = Mock()
                 launcher.query.side_effect = query
@@ -140,7 +145,7 @@ class InstallWorkshopSeedsTests(unittest.TestCase):
                     "STAGE": {"stage": stage},
                     "PAIR": PAIR | {"verified_structures": Mock()},
                     "finish": finish,
-                    "publish": Mock(),
+                    "publish": publish,
                 }):
                     self.assertEqual(install(launcher, folder, args), instance)
                 reuse_engine.assert_called_once_with(folder, expected)

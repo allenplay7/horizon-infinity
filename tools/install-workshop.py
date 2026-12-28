@@ -239,6 +239,9 @@ def publish(root, home, verify):
     if old.exists():
         lines = [s for s in old.read_text("utf-8-sig").splitlines() if not s.startswith("resourcePacks:")]
         options = client / "options.txt"
+        icons = tool("infinity-icons")
+        if (client / "resourcepacks" / icons["NAME"]).is_file():
+            options.write_bytes(icons["merge_selection"](options.read_bytes(), old.read_bytes()))
         if lines:
             options.write_bytes(("\n".join(lines) + "\n").encode() + options.read_bytes())
     moved = []
@@ -333,6 +336,8 @@ def install(launcher, versions, args):
         raise ValueError("Workshop requires explicit --trust-native-code")
     if len(present) > 1:
         raise ValueError("Ambiguous Workshop instances")
+    icons = tool("infinity-icons")
+    icons_payload = icons["load"]()
     other = [x for x in before if x not in present]
     if present:
         fresh_home(present[0], other, pending=True)
@@ -393,6 +398,7 @@ def install(launcher, versions, args):
             if archive is not None:
                 MEK["seed_fallback"](stage / "client")
                 MEK["seed_fallback"](stage / "server", server=True)
+            icons["stage"](stage / "client", icons_payload)
             current = next(x for x in query("instance", "list") if x["id"] == ident)
             if fresh_home(current, other, pending=True) != home or current["version"] != build.name:
                 raise ValueError("Launcher did not keep the verified Workshop version")

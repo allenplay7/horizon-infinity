@@ -5,13 +5,15 @@
 For the 54-mod edition, follow the [Outlands RC2 registry instructions](https://github.com/allenplay7/horizon-infinity/tree/main/registry#install-rc2-on-windows). [Host an RC2 server](https://github.com/allenplay7/horizon-infinity/tree/main/registry#host-an-rc2-server) with the same versions. The steps below install the larger editions.
 
 1. Prepare Horizon Nightly **2026-12-25 `0342a42`** for Minecraft **26.4.1** using your own Minecraft installation and sign in to the launcher.
-2. Download and extract the [current installer ZIP](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip). Open PowerShell in the extracted project folder with Python 3.11 or later and curl on your PATH.
+2. Download and extract the [RC3 installer ZIP](https://github.com/allenplay7/horizon-infinity/releases/download/v0.1.0-rc.3/Horizon-Infinity-0.1.0-rc.3.zip). Open PowerShell in the extracted project folder with Python 3.11 or later and curl on your PATH.
 3. Choose [Workshop with Outlands](#install-workshop-with-outlands) for the combined Windows pack or use the commands below for regular Outlands. Keep the project cache and launcher profile on the same drive for hard links.
 
 ```powershell
 python tools/install.py --outlands
 & "$env:LOCALAPPDATA/Programs/Horizon Launcher/horizon-launcher.exe" play --instance "Horizon Infinity Experimental 4" --world InfinityOutlandsPlus
 ```
+
+Fresh installs include [Infinity item textures](rc3.md#five-new-item-textures). Existing clients can add them separately without changing the world or server.
 
 Fresh full installs include [block drop and Miner fixes](outlands-drops.md). Use matching versions on both sides.
 

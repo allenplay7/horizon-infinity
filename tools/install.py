@@ -6,6 +6,7 @@ root=Path(__file__).resolve().parents[1]
 tools=root/'tools'
 
 
+ICONS = runpy.run_path(str(tools / "infinity-icons.py"))
 OPTIONS = runpy.run_path(str(Path(__file__).with_name("outlands-options.py")))
 
 
@@ -115,6 +116,8 @@ def install(args):
     if getattr(args, "workshop", False) or getattr(args, "check_workshop", False):
         return runpy.run_path(str(tools / "install-workshop.py"))["main"](args)
     quests = OPTIONS["read_outlands_quests"](Path(__file__).resolve().parents[1]) if args.expedition else ()
+    icons = ICONS if args.outlands and quests else None
+    icons_payload = icons["load"]() if icons else None
     cache = Path(os.getenv("INFINITY_CACHE", root / ".cache"))
     world_worker = None
     structures = None
@@ -197,6 +200,8 @@ def install(args):
             print(f"Installed client extras: {', '.join(installed)}")
         if compression is not None:
             compression["stage"](home, compression_payload)
+        if icons is not None:
+            icons["stage"](home, icons_payload)
         if args.native_jei:
             build = install_native_viewer(launcher, instance["id"])
             print(f"Verified native JEI for the new Outlands instance at {build}.")
