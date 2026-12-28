@@ -39,6 +39,18 @@ class RegistryPackTests(unittest.TestCase):
         self.assertEqual(PROOF["instance"], "pack:" + pack["id"])
         self.assertGreater(PROOF["reinstall_unchanged_world_files"], 0)
 
+    def test_rc4_guest_rejoined_the_saved_world(self):
+        host = PROOF["dedicated"]
+        self.assertEqual((host["client"], host["server"]), (49, 36))
+        self.assertTrue(host["exact_slots"] and host["marker"]["loaded"])
+        self.assertEqual(host["marker"]["block"], "vastcompressed:cobblestone_1")
+        self.assertEqual(host["inventory"], {"vastcompressed:cobblestone_1": 1})
+        self.assertEqual(host["xp"], 4)
+        self.assertEqual(len(host["joins"]), 2)
+        for session in host["joins"]:
+            self.assertGreater(session["chunks"], 0)
+            self.assertEqual((session["decode_errors"], session["guest_exit"], session["server_exit"]), (0, 0, 0))
+
     def test_original_rc2_receipt(self):
         path = ROOT / "dist" / (RC2["id"] + "-" + RC2["version"] + ".hpack")
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), RC2["sha256"])

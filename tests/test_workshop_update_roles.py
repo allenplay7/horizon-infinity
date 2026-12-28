@@ -1,6 +1,7 @@
 """Verify the workshop manifest lock and client/server update candidates."""
 from hashlib import sha256
 from io import StringIO
+import json
 import os
 from pathlib import Path
 import runpy
@@ -17,6 +18,7 @@ updates = runpy.run_path(str(TOOLS / "check-updates.py"))
 WORKSHOP = os.getenv("INFINITY_WORKSHOP_INSTANCE")
 OUTLANDS = os.getenv("INFINITY_OUTLANDS_CPU_DIR")
 CURRENT_OUTLANDS = os.getenv("INFINITY_OUTLANDS_CURRENT_INSTANCE")
+CURRENT_REGISTRY = os.getenv("INFINITY_REGISTRY_CURRENT_INSTANCE")
 
 
 class WorkshopUpdateTests(unittest.TestCase):
@@ -147,7 +149,7 @@ class WorkshopUpdateTests(unittest.TestCase):
             for edition in ("Full Outlands", "Workshop"):
                 staged = self.editions[edition][role][key]
                 self.assertEqual((staged["version"], staged["sha256"]), (repaired["version"], repaired["sha256"]))
-            self.assertNotIn(key, self.editions["Outlands RC2"][role])
+            self.assertNotIn(key, self.editions["Outlands RC4"][role])
         self.assertEqual(lock["verify"](lock["legacy_core_rows"](rows), legacy)[key]["sha256"], original["sha256"])
         with self.assertRaisesRegex(ValueError, "hashes changed"):
             lock["verify"](rows, legacy)
@@ -226,7 +228,7 @@ class WorkshopUpdateTests(unittest.TestCase):
             self.assertIn(f"{consumer} reports incompatible {key}", str(failure.exception))
             if key == "ae2_horizon":
                 self.assertIn("Full Outlands server", str(failure.exception))
-                self.assertNotIn("Outlands RC2", str(failure.exception))
+                self.assertNotIn("Outlands RC4", str(failure.exception))
 
     def test_unchanged_consumers_get_conflict_checks_but_replaced_ones_use_new_rules(self):
         key = "provider"
@@ -273,11 +275,34 @@ class WorkshopUpdateTests(unittest.TestCase):
                 self.assertEqual(actual.get(field, {}), expected.get(field, {}), (edition, key, field))
         self.assertEqual(seen, set(pins))
 
-    @unittest.skipUnless(OUTLANDS, "Set INFINITY_OUTLANDS_CPU_DIR for the other stopped profiles")
-    def test_every_reused_rule_matches_the_installed_archive(self):
-        root = Path(OUTLANDS)
-        self.assert_installed_rules("Outlands RC2", root / "prepared/horizon-packs/horizon_infinity/home")
-        self.assert_installed_rules("Full Outlands", root / "jei-04/client", legacy_core=True)
+    @unittest.skipUnless(OUTLANDS, "Set INFINITY_OUTLANDS_CPU_DIR for the historical stopped profiles")
+    def test_installed_rc2_matches_its_published_archive_pins(self):
+        report = json.loads((TOOLS.parent / "tests/registry-listed.json").read_bytes())
+        archive_path = TOOLS.parent / "dist/horizon_infinity-0.1.0-rc.2.hpack"
+        self.assertEqual(sha256(archive_path.read_bytes()).hexdigest(), report["sha256"])
+        with ZipFile(archive_path) as archive:
+            manifest = tomllib.loads(archive.read("horizon-modpack.toml").decode())
+        self.assertEqual(manifest["version"], report["version"])
+        expected = {pin["id"]: (pin["version"], pin["sha256"]) for pin in manifest["mods"]}
+        home = Path(OUTLANDS) / "prepared/horizon-packs/horizon_infinity/home"
+        actual, server_count = {}, 0
+        for file in (home / "horizon-mods").glob("*.hmod"):
+            with ZipFile(file) as archive:
+                mod = tomllib.loads(archive.read("horizon-mod.toml").decode())
+            self.assertNotIn(mod["id"], actual)
+            self.assertIn(mod["side"], ("both", "client", "server"))
+            actual[mod["id"]] = (mod["version"], sha256(file.read_bytes()).hexdigest())
+            server_count += mod["side"] != "client"
+        self.assertEqual(actual, expected)
+        self.assertEqual((len(actual), server_count), (report["client_packages"], report["server_packages"]))
+
+    @unittest.skipUnless(CURRENT_REGISTRY, "Set INFINITY_REGISTRY_CURRENT_INSTANCE for a stopped RC4 install")
+    def test_installed_rc4_matches_the_active_registry_rules(self):
+        self.assert_installed_rules("Outlands RC4", Path(CURRENT_REGISTRY))
+
+    @unittest.skipUnless(OUTLANDS, "Set INFINITY_OUTLANDS_CPU_DIR for the historical stopped profiles")
+    def test_every_full_outlands_reused_rule_matches_the_installed_archive(self):
+        self.assert_installed_rules("Full Outlands", Path(OUTLANDS) / "jei-04/client", legacy_core=True)
 
     @unittest.skipUnless(CURRENT_OUTLANDS, "Set INFINITY_OUTLANDS_CURRENT_INSTANCE for a stopped Core-patched install")
     def test_installed_outlands_core_matches_the_current_archive_rules(self):

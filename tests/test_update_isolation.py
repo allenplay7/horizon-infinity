@@ -199,7 +199,10 @@ class IsolationTests(unittest.TestCase):
         self.assertNotIn("librarian_filter", full["client"])
         listed = tomllib.loads((TOOLS.parent / "registry/horizon-modpack.toml").read_text("utf8"))["mods"]
         sides = env["load"]("registry/sides.json")
-        for role, pins in profiles["Outlands RC2"].items():
+        rc4 = profiles["Outlands RC4"]
+        self.assertEqual((len(rc4["client"] | rc4["server"]), len(rc4["server"])), (49, 36))
+        self.assertNotIn("Outlands RC2", profiles)
+        for role, pins in rc4.items():
             self.assertDictEqual(pins, {p["id"]: p | {"side": sides[p["id"]]} for p in listed
                                         if sides[p["id"]] in (role, "both")})
 
@@ -213,7 +216,7 @@ class IsolationTests(unittest.TestCase):
         ports = {key: {"versions": [release]}}
         trials = [(dict(fps_overlay="*"), "Static checks failed", "Full Outlands server: missing fps_overlay"),
                   ({"fps_overlay": {"version": "*", "optional": True}}, "Requires gameplay review", "Full Outlands server"),
-                  ({"infinity_core": "=0.1.0"}, "Static checks failed", "Outlands RC2 server: missing infinity_core")]
+                  ({"infinity_core": "=0.1.0"}, "Static checks failed", "Outlands RC4 server: missing infinity_core")]
         for dependencies, status, text in trials:
             with self.subTest(dependencies=dependencies), patch.dict(env["builder"], registry_file=Mock()), patch.dict(
                 env["audit"], inspect=lambda *_: (manifest | {"dependencies": dependencies}, [], None, None),

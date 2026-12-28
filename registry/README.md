@@ -6,7 +6,7 @@ Explore villages, collect metals from Vast Ores and carry a quarry's worth of st
 
 ## Install with Horizon Launcher
 
-1. Open **Mods → Horizon → Modpacks**. Choose **Horizon Infinity: Outlands** and check the version. While the [official listing](https://github.com/horizon-rust/horizon-mods/blob/main/mods/horizon_infinity.toml) still shows RC2, follow the RC2 instructions below.
+1. Open **Mods → Horizon → Modpacks**. Choose **Horizon Infinity: Outlands** and check the version. While [the RC4 update](https://github.com/horizon-rust/horizon-mods/pull/4272) is pending and the [official listing](https://github.com/horizon-rust/horizon-mods/blob/main/mods/horizon_infinity.toml) still shows RC2, follow the RC2 instructions below.
 2. Choose **Import as an instance** once. On Launcher 0.2.146 the catalog button stays visible even after installation. Scroll down the **Modpacks** page to the installed packs and find **Horizon Infinity: Outlands**. Its sidebar icon can take you straight back to this page.
 3. Choose **Play** on the installed row. The Home button can still start the previously selected instance. Use a prepared **Minecraft 26.4.1** with **Horizon Nightly 2026-12-25** (`0342a42`) for the tested setup. Start a new world and keep saves from other editions separate.
 
@@ -68,6 +68,10 @@ Launch RC4 and connect to `127.0.0.1` with the port you chose. Press **Ctrl+C** 
 ## What passed
 
 **RC4.** Launchers 0.2.146 and 0.2.147 accepted a clean install without a prepared engine. Launcher 0.2.146 accepted the new archive through a local test index with the official mod files on an existing RC2 profile as well. Reinstalling left one instance and all 24 saved-world files unchanged. In Survival on build `0342a42`, we mined nine cobblestone, cleared a leaf blocking the table, compressed the stone, saved and reopened the world, then recovered all nine. Two sessions logged a late disconnect notice. [Test record](../tests/registry-rc4.json)
+
+**Dedicated restart.** One allowlisted Survival guest placed a supplied compressed block. After both host and client restarted, the block, exact inventory slots, four XP and position persisted. Both connections recorded zero decode errors. This was a local loopback check.
+
+The [launcher fix](https://github.com/horizon-rust/horizon/pull/30575) addresses the separate selection problem. It needs to reach a launcher release before the sidebar behavior changes.
 
 ### RC2 results
 

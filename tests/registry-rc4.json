@@ -58,5 +58,47 @@
       "late_leave_notice": true
     }
   },
-  "launcher_0.2.147": "New engine-less launcher and game homes installed the same 49 packages. The default instance remained selected. A separate reinstall also passed verification."
+  "launcher_0.2.147": "New engine-less launcher and game homes installed the same 49 packages. The default instance remained selected. A separate reinstall also passed verification.",
+  "dedicated": {
+    "mode": "Survival, one allowlisted non-op guest on loopback with full host and guest restart",
+    "assistance": "Test platform, teleport, two supplied blocks and four XP. The guest placed one block.",
+    "world": "InfinityRC4Pair",
+    "client": 49,
+    "server": 36,
+    "marker": {
+      "block": "vastcompressed:cobblestone_1",
+      "loaded": true,
+      "pos": [
+        162,
+        225,
+        160
+      ],
+      "state": "vastcompressed:cobblestone_1"
+    },
+    "position": [
+      160.5,
+      225,
+      160.5
+    ],
+    "xp": 4,
+    "inventory": {
+      "vastcompressed:cobblestone_1": 1
+    },
+    "exact_slots": true,
+    "joins": [
+      {
+        "chunks": 41,
+        "decode_errors": 0,
+        "guest_exit": 0,
+        "server_exit": 0
+      },
+      {
+        "chunks": 20,
+        "decode_errors": 0,
+        "guest_exit": 0,
+        "server_exit": 0
+      }
+    ],
+    "scope": "Second status was sampled during chunk streaming. The later block read reported loaded. No public or authenticated join tested."
+  }
 }

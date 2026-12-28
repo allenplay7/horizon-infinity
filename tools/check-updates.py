@@ -73,6 +73,11 @@ def role_pins(pins):
             for role in ("client", "server")}
 
 
+def listed_profile_label(version):
+    candidate = re.fullmatch(r"\d+\.\d+\.\d+-rc\.(\d+)", version)
+    return f"Outlands RC{candidate[1]}" if candidate else f"Outlands {version}"
+
+
 def staged_profiles(root=ROOT, *, native_caches=()):
     def read(path):
         return json.loads((root / path).read_bytes())
@@ -144,7 +149,8 @@ def staged_profiles(root=ROOT, *, native_caches=()):
             issues = dependency_issues(pin, packages)
             if issues:
                 raise ValueError(f"Workshop {side} {key}: {', '.join(issues)}")
-    return {"Full Outlands": role_pins(outlands), "Outlands RC2": role_pins(listed), "Workshop": sides}
+    return {"Full Outlands": role_pins(outlands), listed_profile_label(manifest["version"]): role_pins(listed),
+            "Workshop": sides}
 
 
 def matches(pin, old):
