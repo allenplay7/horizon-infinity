@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install published RC2 and play Survival across a restart
+      - name: Install the listed pack without an engine, verify the instance and restart Survival
         if: inputs.edition == 'registry'
         shell: pwsh
         run: |

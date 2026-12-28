@@ -83,7 +83,7 @@ The [launcher fix](https://github.com/horizon-rust/horizon/pull/30575) addresses
 
 ### Repeat the Survival test once RC4 is listed
 
-Run the [Windows workflow](../.github/workflows/windows.yml) with `registry` selected, or use the command below on a prepared Windows PC. Substitute the installed nightly folder and a new test folder. The [runner](../tools/smoke-registry.py) downloads the listed pack in isolation and uses the stock client twice. It saves the world, logs and a `survival.json` summary locally. Never point it at a live profile.
+Run the [Windows workflow](../.github/workflows/windows.yml) with `registry` selected, or use the command below on a prepared Windows PC. Substitute the installed nightly folder and a new test folder. The [runner](../tools/smoke-registry.py) downloads the listed pack into fresh game and launcher folders without a prepared engine. It checks for exactly one matching entry in the launcher, records whether it was selected, then uses the prepared stock client twice. It saves the world, logs and a `survival.json` summary locally. Never point it at a live profile.
 
 ```powershell
 python tools/smoke-registry.py "D:\Horizon\versions\nightly-2026-12-25-0342a42" ".\RC4-Survival"

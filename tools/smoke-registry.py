@@ -178,6 +178,33 @@ def gather(ctl):
     return inventory
 
 
+def require_instance(rows, pack, profile):
+    instance = "pack:" + pack["id"]
+    found = [row for row in rows if row["id"] == instance]
+    require(len(found) == 1, f"Expected one launcher instance for {instance}, got {len(found)}")
+    entry = found[0]
+    require(entry["kind"] == "pack" and Path(entry["home"]).samefile(profile / "home"),
+            "Launcher registered the wrong pack folder")
+    return {"id": instance, "selected_after_install": entry["selected"]}
+
+
+def clean_install(launcher, root, pack, data):
+    # A prepared engine can mask removed WebAssembly imports during installation.
+    # Only the later gameplay trial should have access to that build.
+    scratch = root / "launcher-test"
+    scratch.mkdir()
+    env = dict(os.environ, HORIZON_HOME=str(root), HORIZON_LAUNCHER_HOME=str(scratch / "launcher"),
+               HORIZON_LAUNCHER_LOCATION_FILE=str(scratch / "location.json"),
+               HORIZON_LAUNCHER_NO_SELF_UPDATE="1", HORIZON_NO_AUDIO="1")
+    for key in ("HORIZON_LAUNCHER_TRASH", "HORIZON_LAUNCHER_CLIPBOARD", "HORIZON_LAUNCHER_DESKTOP",
+                "XDG_CONFIG_HOME", "XDG_DATA_HOME"):
+        env[key] = str(scratch / key)
+    env.pop("HORIZON_MOD_INDEX", None)
+    INSTALL["install"](launcher, root, pack, data, launcher_env=env)
+    rows = json.loads(subprocess.check_output([str(launcher), "instance", "list", "--json"], env=env))
+    return require_instance(rows, pack, root / "horizon-packs" / pack["id"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game", type=Path, help="Prepared nightly-2026-12-25-0342a42 directory")
@@ -191,11 +218,11 @@ def main():
             and (game / ".local/horizon-client/26.4.1").is_dir(), "Expected the prepared pinned nightly")
     pack, data = INSTALL["release"]()
     root.mkdir(parents=True, exist_ok=False)
-    INSTALL["install"](args.launcher.resolve(), root, pack, data)
+    instance = clean_install(args.launcher.resolve(), root, pack, data)
     profile = root / "horizon-packs" / pack["id"]
     home = profile / "home"
     require(not (home / "saves" / WORLD).exists(), "Refusing an existing world")
-    result = {"version": pack["version"], "sha256": sha256(data).hexdigest(), "seed": 1}
+    result = {"instance": instance, "version": pack["version"], "sha256": sha256(data).hexdigest(), "seed": 1}
     with client(game, home, "fresh", result) as ctl:
         saved = result["saved"] = gather(ctl)
         ctl("save")

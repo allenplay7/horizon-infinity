@@ -1,9 +1,11 @@
 """Guard the registry Survival test and its separate post-publication results."""
 import json
+import os
 from pathlib import Path
 import runpy
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SMOKE = runpy.run_path(str(ROOT / "tools/smoke-registry.py"))
@@ -47,6 +49,51 @@ class RegistrySurvivalTests(unittest.TestCase):
         for stage in ("before-stop", "rejoined", "end"):
             self.assertEqual(pair["checkpoints"][stage], {
                 "sender": sender, "recipient": {stack["item"]: stack["count"]}})
+
+    def test_empty_engine_install_and_listing_share_only_the_trial_home(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pack = {"id": "horizon_infinity"}
+            profile = root / "horizon-packs" / pack["id"] / "home"
+            seen = {}
+
+            def install(launcher, game, manifest, data, *, launcher_env):
+                self.assertEqual(game, root)
+                self.assertNotIn("HORIZON_MOD_INDEX", launcher_env)
+                self.assertEqual(Path(launcher_env["HORIZON_HOME"]), root)
+                engine = Path(launcher_env["HORIZON_LAUNCHER_HOME"])
+                self.assertTrue(engine.is_relative_to(root))
+                self.assertFalse(engine.exists())
+                self.assertTrue(Path(launcher_env["HORIZON_LAUNCHER_LOCATION_FILE"]).is_relative_to(root))
+                profile.mkdir(parents=True)
+                seen.update(launcher_env)
+
+            def listing(command, *, env):
+                self.assertEqual(env, seen)
+                return json.dumps([{"id": "pack:horizon_infinity", "kind": "pack",
+                                    "home": str(profile), "selected": True}])
+
+            with patch.dict(os.environ, HORIZON_MOD_INDEX="parent", HORIZON_HOME="player"), \
+                    patch.dict(SMOKE["INSTALL"], install=install), \
+                    patch("subprocess.check_output", side_effect=listing):
+                info = SMOKE["clean_install"]("launcher", root, pack, b"")
+                self.assertTrue(info["selected_after_install"])
+                self.assertEqual(os.environ["HORIZON_HOME"], "player")
+                self.assertEqual(os.environ["HORIZON_MOD_INDEX"], "parent")
+
+    def test_registered_instance_must_be_unique_and_point_to_the_new_home(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            profile = Path(tmp)
+            (profile / "home").mkdir()
+            pack = {"id": "horizon_infinity"}
+            row = {"id": "pack:horizon_infinity", "kind": "pack",
+                   "home": str(profile / "home"), "selected": False}
+            check = SMOKE["require_instance"]
+            self.assertEqual(check([row], pack, profile),
+                             {"id": "pack:horizon_infinity", "selected_after_install": False})
+            for invalid in ([], [row, row], [dict(row, kind="port")], [dict(row, home=str(profile))]):
+                with self.subTest(rows=invalid), self.assertRaises(ValueError):
+                    check(invalid, pack, profile)
 
     def test_healthy_frames_do_not_mask_a_failed_hook_or_missing_mod(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -93,7 +93,7 @@ def verify(profile, pack, data, *, fresh=False):
                     raise ValueError("Setting was not installed: " + key)
 
 
-def install(launcher, root, pack, data):
+def install(launcher, root, pack, data, *, launcher_env=None):
     profile = root / "horizon-packs" / pack["id"]
     if os.path.lexists(profile):
         raise ValueError(f"Existing profile left untouched at {profile}. Use --check to verify it.")
@@ -101,7 +101,8 @@ def install(launcher, root, pack, data):
     with TemporaryDirectory(prefix="infinity-registry-") as tmp:
         candidate = Path(tmp) / "index.json"
         candidate.write_bytes(json.dumps(index).encode())
-        env = dict(os.environ, HORIZON_MOD_INDEX=str(candidate), HORIZON_HOME=str(root))
+        env = dict(os.environ if launcher_env is None else launcher_env,
+                   HORIZON_MOD_INDEX=str(candidate), HORIZON_HOME=str(root))
         print(f"Installing {len(pack['mods'])} pinned packages in {profile}. This can take several minutes.", flush=True)
         subprocess.run([str(launcher), "mods", "install", pack["id"], "--source", "horizon", "--json"],
                        env=env, stdout=subprocess.DEVNULL, check=True)
