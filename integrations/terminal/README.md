@@ -64,6 +64,33 @@ cargo horizon-mod build --wasm
 
 The [incremental patch](ae2-controls.patch) starts from the `patch_base` digest. The [binary delta](ae2-controls.delta) instead starts from the **original registry archive**, including when upgrading a repaired profile. It reuses 3,861 compressed members including all 2,201 assets. The same license and notices apply. The intermediate `+infinity.5` build in the test record was a private experiment.
 
+## Loaded CPU trial
+
+The [AE2 fork](https://github.com/allenplay7/ae2-horizon/commit/9727abcca12c401f6f2465da2d297fb48e4bc020) checks the block carrying a crafting job before the game removes it. The fork targets Preview 13.1. The [Workshop backport](ae2-controls-guard.patch) applies to Preview 12.1 `+infinity.7`. Only the backport ran on the dedicated server. Both changes use the AE2 license above. The normal installer and repair options are unchanged.
+
+To reproduce the trial, start from a separate extraction of the [verified controls archive](../../pack/outlands-controls.json). Exclude its generated `uses.json` and `mod.wasm`. Apply the patch from that folder with the same SDK and Rust toolchain used above.
+
+```powershell
+git -c core.autocrlf=false apply PATH_TO/ae2-controls-guard.patch
+cargo test --locked --lib --offline
+cargo horizon-mod build --wasm
+cargo horizon-mod check target/horizon-mod/ae2_horizon.hmod
+```
+
+The [trial digest](../../tests/workshop-cpu-guard.json) covers the result of running [reuse_members](repack.py) on the stock registry archive and the build. Only the manifests, lockfile, two Rust sources, usage report and WASM changed from `+infinity.7`. Keep all test clients and the dedicated host on the same archive in an isolated profile. Do not replace files inside a managed install.
+
+The server checks the main inventory and hotbar. It tries an item in a seemingly empty slot inside a transaction that always rolls back. This avoids counting unreadable items as free space. The guard leaves idle CPU blocks alone.
+
+| Dedicated server test | Result |
+| --- | --- |
+| Paused job, all 36 slots occupied | Job and tool durability unchanged. No drop. |
+| One free slot, bare hand, Creative or block drops disabled, tested separately | Same job still in place after each attempt. |
+| One free slot, Survival, stone pickaxe, automatic pickup on | One CPU collected. Reinstallation returned 15 logs and four planks once. |
+| Idle storage, full inventory | One ordinary drop. The guest collected it and rebuilt the CPU. |
+| Running order, full inventory | Mining refused. After an 800-tick sprint, the eight chests were in the drive. |
+
+The [save checks](../../tests/test_workshop_cpu_guard.py) counted the original 69 chests and eight new ones after restoring the profile. The check runs before player mining. It does not reserve the resulting item, assign an owner, prevent explosions or restrict who can control shared orders. Automatic pickup was enabled. Repeat with two guests, competing listeners and automatic pickup disabled before adoption.
+
 ## Foundry JEI
 
 The [Foundry repository](https://github.com/allenplay7/iron-furnaces-horizon/blob/ffb64b0eb97d6df365501d387eaa6bff9b5b77c4/tools/stage_jei_ae2_transfer.py) maintains the JEI companion change under MIT. The Workshop installer applies [three exact substitutions](jei.json) to the verified dev.17 companion or the previous .17.1 companion before compilation. The .17.2 viewer adds the standard, compact and tall wireless crafting menus. Storage-only menus stay excluded. The changes cover the crafting menu list, manifest version and notice. The full source must match the expected digest before and after patching. Recipe placement stays with AE2's existing server handler.

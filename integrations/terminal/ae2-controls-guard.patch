@@ -1,0 +1,126 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -4,7 +4,7 @@
+ 
+ [[package]]
+ name = "ae2-horizon-drive"
+-version = "0.8.7-preview.12.1+infinity.7"
++version = "0.8.7-preview.12.1+infinity.8"
+ dependencies = [
+  "horizon-mod-api",
+ ]
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "ae2-horizon-drive"
+-version = "0.8.7-preview.12.1+infinity.7"
++version = "0.8.7-preview.12.1+infinity.8"
+ edition = "2024"
+ license = "LGPL-3.0-or-later"
+ publish = false
+--- a/horizon-mod.toml
++++ b/horizon-mod.toml
+@@ -1,7 +1,7 @@
+ id = "ae2_horizon"
+ namespaces = ["ae2"]
+ name = "Applied Energistics 2 (Horizon preview)"
+-version = "0.8.7-preview.12.1+infinity.7"
++version = "0.8.7-preview.12.1+infinity.8"
+ description = "ME storage, automation, wireless terminals, portable cells, P2P tunnels and quantum network bridges."
+ authors = ["TeamAppliedEnergistics", "Joeypc6"]
+ api = "0.2"
+@@ -11,5 +11,5 @@
+ credits = "Unofficial Horizon port based on Applied Energistics 2 by TeamAppliedEnergistics and AlgorithmX2 et al. and the Rust port by Joeypc6. Textures and models by Ridanisaurus Rid and AlgorithmX2 et al., including the Inscriber model by Sea_Kerman. See NOTICE."
+ 
+ [wasm]
+-sha512 = "c15bd8a6e64bf2857120cdd0e8f186caaa1fa703bfa48ef6909af433ad26fd75c603b8670a2f35628d41f812fb104111b06dc7efb620f5b67a5720c6b69c7e90"
++sha512 = "d491bb6904beb1a4db8e5e00dd85dcfd50ebc8d303884dd7fea1dce68efffc3bf242b078adaa75196fcc37c8e1067a71328b1a0b07c1ba0860483ae457437976"
+ toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
+--- a/src/autocrafting.rs
++++ b/src/autocrafting.rs
+@@ -1468,6 +1468,70 @@
+     *event.reply = BlockEntityTickReply::Changed;
+ }
+ 
++// A loaded CPU is a unique stack. Its job is only attached during block_drops,
++// when it is too late to veto the break. Do not depend on a formed network.
++pub(crate) fn guard_cpu_break(host: &mut dyn ServerHost, event: &BreakBlockEvent<'_>) -> Flow {
++    if event.cancelled { return Flow::Continue; }
++    let Some(state) = host.block_state_string(event.state) else { return Flow::Continue; };
++    let id = state.split('[').next().unwrap_or_default();
++    if !CPU_BLOCKS.contains(&id) { return Flow::Continue; }
++    let Some(player) = host.players().acting_player() else { return Flow::Continue; };
++    let Some(level) = player.level(host) else { return Flow::Cancel; };
++    let Some(data) = host.block_entity(level, event.pos).and_then(|be| be.data(host))
++        else { return Flow::Continue; };
++    if !data.contains_key(&JOB_DATA.into()) { return Flow::Continue; }
++
++    let message = if player.is_creative(host) != Some(false) {
++        "Finish or cancel this crafting job before removing its CPU in Creative."
++    } else if player.has_correct_tool_for_drops(host, event.state) != Some(true) {
++        "Use a suitable pickaxe to recover this crafting job."
++    } else if !matches!(level.game_rule(host, "minecraft:block_drops"), Ok(Some(GameRuleValue::Bool(true)))) {
++        "Block drops must be enabled to recover this crafting job."
++    } else if !room_for_cpu(host, player, id) {
++        "Free an inventory slot before mining a CPU with a crafting job."
++    } else {
++        return Flow::Continue;
++    };
++    let _ = player.action_bar(host, Text::literal(message));
++    Flow::Cancel
++}
++
++fn room_for_cpu(host: &mut dyn ServerHost, player: PlayerRef, id: &str) -> bool {
++    let Some(slots) = player.inventory_slots(host) else { return false; };
++    let Some(probe) = storage::item_stack(host, id, 1) else { return false; };
++    has_writable_gap(slots.iter().map(|(slot, _)| *slot), |slot| {
++        // inventory_slots omits unconvertible items. A non-empty write refuses
++        // those slots. Always abort the probe, including on success.
++        let attempt: Result<(), bool> = host.transaction(|h, _| {
++            Err(player.set_inventory_slot(h, slot, Some(probe.clone())).is_ok())
++        });
++        matches!(attempt, Err(true))
++    })
++}
++
++fn has_writable_gap(occupied: impl Iterator<Item = u32>, mut writable: impl FnMut(u32) -> bool) -> bool {
++    let mut used = [false; 36];
++    for slot in occupied {
++        if let Some(at) = used.get_mut(slot as usize) { *at = true; }
++    }
++    (0..36).any(|slot| !used[slot as usize] && writable(slot))
++}
++
++#[test]
++fn loaded_cpu_needs_a_writable_main_slot() {
++    assert!(!has_writable_gap(0..36, |_| panic!("occupied slot probed")));
++    for gap in [0, 8, 9, 35] {
++        assert!(has_writable_gap((0..43).filter(|&i| i != gap), |slot| slot == gap));
++    }
++    assert!(!has_writable_gap(1..36, |_| false));
++    let mut probes = Vec::new();
++    assert!(has_writable_gap(1..35, |slot| {
++        probes.push(slot);
++        slot == 35
++    }));
++    assert_eq!(probes, [0, 35]);
++}
++
+ pub(crate) fn drop_job(level: &dyn LevelHost, event: &mut BlockDropsEvent<'_>) {
+     let Some(id) = level.state_block(event.state).filter(|id| CPU_BLOCKS.contains(id)) else { return; };
+     let Some(mut data) = event.block_entity.and_then(|entity| level.block_entity_data(entity)) else { return; };
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -416,6 +416,11 @@
+         quantum::explosion(host, event.entities);
+     }
+ 
++    #[listener(priority = 100)]
++    fn break_block(&self, host: &mut dyn ServerHost, event: &mut BreakBlockEvent<'_>) -> Flow {
++        autocrafting::guard_cpu_break(host, event)
++    }
++
+     fn left_click_block(&self, host: &mut dyn ServerHost, event: &mut LeftClickBlockEvent) -> Flow {
+         // ConversionMonitorPart.onClicked: a left click takes items instead of digging.
+         if parts::left_click(host, event.pos, event.face) { Flow::Cancel } else { Flow::Continue }

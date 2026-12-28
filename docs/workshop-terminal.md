@@ -159,6 +159,10 @@ For a stopped world, [locate a dropped CPU](outlands-terminal.md#check-a-saved-c
 
 This [dedicated server run](../tests/workshop-cpu-drop.json) used the same 1k CPU, supplied wood and temporary inventory filler. We changed the tick rate to time the breaks and finish crafting, then restored 20 ticks per second. The [save checks](../tests/test_workshop_cpu_drop.py) accounted for all 69 chests including the original 61. This covers one short restart. Drops can still despawn.
 
+#### Loaded CPU trial
+
+A [separate test build](../integrations/terminal/README.md#loaded-cpu-trial) kept a loaded CPU in place when the miner had no free slot. With one free slot, the right tool and automatic pickup enabled, mining returned the CPU to the guest. The test covered one guest on a dedicated server. Current installs and the optional `--job-controls` repair still need a free slot. Neither option locks drops to a player.
+
 ### When cancelled items stay in the CPU
 
 **Restore a writable cell and check the CPU.** On `+infinity.4`, if you know a teammate already cancelled this order and the CPU says *Crafting job paused*, press **Resume** once. Verify the materials in the terminal before ordering again. Resume on an unfinished order continues crafting.

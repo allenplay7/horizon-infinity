@@ -32,3 +32,18 @@ python -m unittest discover -s integrations/worldgen -v
 ```
 
 Install the new ZIP in the disposable world's `datapacks` directory and enable it last. If you manage order in the server console, use `datapack enable "file/desert-compat.zip" last` after making the archive available. Leave the source packs enabled. Load-order changes affect future generation and leave existing structures in place.
+
+## Regions Unexplored noise trial
+
+The Workshop host running Horizon `0342a42` skipped both Regions Unexplored noise definitions because their legacy JSON lacked `base_octave`. The [offline builder](build-regions-noise.py) accepts the pinned 0.5.12 archive and writes a separate `0.5.12+infinity.1` trial. It converts `shield` and `weighted` using the [Horizon parity calculation](https://github.com/horizon-rust/horizon/blob/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/crates/horizon-port-pack/src/upgrade/noise.rs). The amplitude terms preserve the old normalization. All other resources stay intact.
+
+Run from the repository root with a new output path outside the managed profile.
+
+```powershell
+python integrations/worldgen/build-regions-noise.py .cache/regions_unexplored.hmod regions-trial.hmod
+cargo horizon-mod check regions-trial.hmod
+```
+
+The [dedicated server check](test_regions_noise.py) covered three starts with all 13 Workshop datapacks enabled. The stock archive logged the rejection once. The trial loaded without it. Restoring stock brought the warning back. The same saved drive held 77 chests on both reloads. The host and both guest folders were staged together. No guest joined during the noise trial.
+
+This change supplies no TerraBlender routing. Natural placement of the 71 biome definitions remains unverified. The pack still installs the stock archive. Keep world generation experiments on test saves.

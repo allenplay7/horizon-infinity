@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-28",
+  "setup": "Windows, Workshop Core Pair on Horizon 0342a42, one guest on a dedicated server. AE2 +infinity.8 on the host and guest, automatic pickup enabled.",
+  "port": "9727abcca12c401f6f2465da2d297fb48e4bc020",
+  "source": "0.8.7-preview.12.1+infinity.7",
+  "version": "0.8.7-preview.12.1+infinity.8",
+  "sha256": "922e1d283363dcc696aafeccdf5ed7d6a0f780fcbd4f2ad8c1582d0eb95600f3",
+  "patch_sha256": "697d04926fe96952cc323c28c53bd7e2e8d4062c14cd82db68d5e1ba2d39ba7d",
+  "start": {"chest": 69},
+  "supplied": {"oak_log": 16},
+  "temporary_filler": "minecraft:blue_wool",
+  "paused_sequence": 165328,
+  "refused": ["full inventory", "bare hand", "Creative", "block drops disabled"],
+  "recovered": {"oak_log": 15, "oak_planks": 4},
+  "running_sequence": 168076,
+  "running": "A full inventory prevented the break. The job finished during an 800-tick sprint.",
+  "idle": "With a full inventory, idle storage still dropped once. The guest collected it and put it back.",
+  "crafted": {"chest": 8},
+  "finish": {"chest": 77},
+  "limits": "No owner lock. A slot check cannot reserve the drop, prevent all later pickup or protect against explosions. Other guests can still control shared jobs."
+}
