@@ -220,5 +220,171 @@
     "jade": "95512642b89ef18b1f516f5eac16578146c3010d6a2fe7dcdb4d979aaf3cb4a7",
     "off": "de2e01c675538b63426e8309c9aabb132724920915bb2f75b21c094022dd0994",
     "restored": "9b92f37c36eadafeb40d5db20cf48d7608b7245753f0ab30e386fa46f0e4d353"
+  },
+  "upgrades": {
+    "stock": {
+      "public": {
+        "version": "0.1.0-experimental.119.8.8",
+        "record_matches": true,
+        "expected": 119,
+        "verified": 119,
+        "mismatches": {},
+        "defaults": {
+          "missing": [
+            "options.txt",
+            "resourcepacks/elevator-chunkmap.zip",
+            "resourcepacks/infinity-layers.zip",
+            "resourcepacks/infinity-xnet.zip"
+          ],
+          "changed": [],
+          "resource_packs_match": false,
+          "resource_selection": {
+            "matches": false,
+            "expected": [
+              "file/elevator-chunkmap.zip",
+              "file/infinity-xnet.zip",
+              "file/infinity-layers.zip"
+            ],
+            "selected": [],
+            "inactive": [
+              "file/elevator-chunkmap.zip",
+              "file/infinity-xnet.zip",
+              "file/infinity-layers.zip"
+            ]
+          }
+        },
+        "start": "public",
+        "save_preserved": true,
+        "enabled_before": 56,
+        "enabled_after": 86,
+        "selected": true,
+        "original_options_present": false
+      },
+      "nightly": {
+        "version": "0.1.0-experimental.119.8.8",
+        "record_matches": true,
+        "expected": 119,
+        "verified": 118,
+        "mismatches": {
+          "vaststar": {
+            "version_matches": true,
+            "ledger_matches": false,
+            "expected": "65fad9ffe488b425dd5ee1ac02c86e5edafb784a57ca2b3fa5f396ae178b6c7c",
+            "installed": "92ff0a911696ec57fb987fbda48d44d06e5453024ca7aa516446873d25b4130f"
+          }
+        },
+        "defaults": {
+          "missing": [],
+          "changed": [],
+          "resource_packs_match": true,
+          "resource_selection": {
+            "matches": true,
+            "expected": [
+              "file/elevator-chunkmap.zip",
+              "file/infinity-xnet.zip",
+              "file/infinity-layers.zip"
+            ],
+            "selected": [
+              "file/elevator-chunkmap.zip",
+              "file/infinity-xnet.zip",
+              "file/infinity-layers.zip"
+            ],
+            "inactive": []
+          }
+        },
+        "start": "nightly",
+        "save_preserved": true,
+        "original_options_preserved": true,
+        "enabled_before": 86,
+        "enabled_after": 86,
+        "selected": true
+      }
+    },
+    "prototype": {
+      "public": {
+        "version": "0.1.0-experimental.119.8.8",
+        "record_matches": true,
+        "expected": 119,
+        "verified": 119,
+        "mismatches": {},
+        "defaults": {
+          "missing": [],
+          "changed": [],
+          "resource_packs_match": true,
+          "resource_selection": {
+            "matches": true,
+            "expected": [
+              "file/elevator-chunkmap.zip",
+              "file/infinity-xnet.zip",
+              "file/infinity-layers.zip"
+            ],
+            "selected": [
+              "file/elevator-chunkmap.zip",
+              "file/infinity-xnet.zip",
+              "file/infinity-layers.zip"
+            ],
+            "inactive": []
+          }
+        },
+        "start": "public",
+        "settings": true,
+        "save_marker": true,
+        "custom_file": true,
+        "enabled": 86,
+        "selected_in_stock": true,
+        "progress_after_record": true
+      },
+      "nightly": {
+        "version": "0.1.0-experimental.119.8.8",
+        "record_matches": true,
+        "expected": 119,
+        "verified": 119,
+        "mismatches": {},
+        "defaults": {
+          "missing": [],
+          "changed": [],
+          "resource_packs_match": true,
+          "resource_selection": {
+            "matches": true,
+            "expected": [
+              "file/elevator-chunkmap.zip",
+              "file/infinity-xnet.zip",
+              "file/infinity-layers.zip"
+            ],
+            "selected": [
+              "file/elevator-chunkmap.zip",
+              "file/infinity-xnet.zip",
+              "file/infinity-layers.zip"
+            ],
+            "inactive": []
+          }
+        },
+        "start": "nightly",
+        "settings": true,
+        "save_marker": true,
+        "custom_file": true,
+        "enabled": 86,
+        "selected_in_stock": true,
+        "progress_after_record": true
+      }
+    },
+    "starting_versions": {
+      "public": "0.1.0-rc.1",
+      "nightly": "0.1.0-experimental.119.8.7"
+    },
+    "fresh_selection": {
+      "matches": true,
+      "expected": [
+        "file/elevator-chunkmap.zip",
+        "file/infinity-xnet.zip",
+        "file/infinity-layers.zip"
+      ],
+      "selected": [
+        "file/elevator-chunkmap.zip",
+        "file/infinity-xnet.zip",
+        "file/infinity-layers.zip"
+      ],
+      "inactive": []
+    }
   }
 }

@@ -6,6 +6,7 @@ external-source build, an enabled-mod count, or a historical import warning.
 """
 import argparse
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -227,6 +228,38 @@ def check_server(home, expected, server, log, *, target="registered", server_jar
     return result
 
 
+def selected_resources(data):
+    """Read a single vanilla resourcePacks line. Do not infer activation from ZIPs."""
+    rows = [line.removeprefix("resourcePacks:") for line in data.decode("utf-8-sig").splitlines()
+            if line.startswith("resourcePacks:")]
+    if not rows:
+        return []
+    if len(rows) != 1:
+        raise ValueError("Multiple resourcePacks entries")
+    names = json.loads(rows[0])
+    if not isinstance(names, list) or not all(isinstance(name, str) for name in names):
+        raise ValueError("Invalid resourcePacks entries")
+    return names
+
+
+def check_selection(home, data):
+    """Compare only the Max packs, leaving custom packs and preferences alone."""
+    with ZipFile(BytesIO(data)) as pack:
+        if "overrides/options.txt" not in pack.namelist():
+            return None
+        expected = selected_resources(pack.read("overrides/options.txt"))
+    if not expected:
+        return None
+    options = home / "options.txt"
+    try:
+        active = selected_resources(NATIVE["regular"](options).read_bytes()) if options.exists() else []
+    except (ValueError, RecursionError):
+        return {"matches": False, "error": "Cannot verify resourcePacks in options.txt"}
+    selected = [name for name in active if name in expected]
+    return {"matches": selected == expected, "expected": expected, "selected": selected,
+            "inactive": [name for name in expected if name not in selected]}
+
+
 def check_overrides(home, row, *, require_resources=False):
     """Report first-install defaults separately from a successful mod build."""
     filename = f"{PACK}-{row['version']}.hpack"
@@ -239,7 +272,14 @@ def check_overrides(home, row, *, require_resources=False):
     if resources and require_resources:
         raise ValueError("Missing or changed Max resource packs: " + ", ".join(sorted(resources))
                          + ". Check a fresh instance before using this profile as a baseline.")
-    return dict(differences, resource_packs_match=not resources)
+    result = dict(differences, resource_packs_match=not resources)
+    selection = check_selection(home, data)
+    if selection is not None:
+        result["resource_selection"] = selection
+        if not selection["matches"] and require_resources:
+            detail = selection.get("error") or ", ".join(selection["inactive"]) or "unexpected order or duplicates"
+            raise ValueError("Check Max resource pack selection in options.txt: " + detail)
+    return result
 
 
 def verify(home, versions, instances, log=None, server=None, *, target="registered", server_jars=None,
@@ -291,7 +331,7 @@ if __name__ == "__main__":
     parser.add_argument("instances", type=Path, help="Launcher instance list JSON")
     parser.add_argument("--log", type=Path, help="Also check the client log, cached mod IDs and side declarations")
     parser.add_argument("--require-resources", action="store_true",
-                        help="Fail if the pack's default resource ZIPs are absent or changed")
+                        help="Require unchanged Max ZIPs and their selection in the packaged order")
     parser.add_argument("--server-jars", type=Path, help="Dedicated HORIZON_HOME/jars for the reference trial")
     parser.add_argument("--server", nargs=2, type=Path, metavar=("FOLDER", "LOG"),
                         help="Check the separate dedicated server folder and console log")

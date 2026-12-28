@@ -156,6 +156,42 @@ class RegisteredTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "reviewed Max version"):
                 check(home, row)
 
+    def test_upgrade_detects_inactive_resource_packs_without_changing_options(self):
+        with TemporaryDirectory() as scratch:
+            home = Path(scratch) / "home"
+            resources = home / "resourcepacks"
+            resources.mkdir(parents=True)
+            archive = home.parent / "horizon_infinity_max-fixture.hpack"
+            with ZipFile(archive, "w") as z:
+                for name in ("first.zip", "second.zip"):
+                    z.writestr("overrides/resourcepacks/" + name, b"pinned")
+                    (resources / name).write_bytes(b"pinned")
+                z.writestr("overrides/options.txt", b'resourcePacks:["file/first.zip","file/second.zip"]\n')
+            row = dict(version="fixture", sha256=sha256(archive.read_bytes()).hexdigest())
+            settings = home / "options.txt"
+            check = CHECK["check_overrides"]
+            report = check(home, row)
+            self.assertTrue(report["resource_packs_match"])
+            self.assertEqual(report["resource_selection"]["inactive"], ["file/first.zip", "file/second.zip"])
+            self.assertFalse(settings.exists())
+            for raw in (b"resourcePacks:[]", b"resourcePacks:null", b"resourcePacks:bad",
+                        b"resourcePacks:[]\nresourcePacks:[]", b"resourcePacks:[1]", b"sound:0.5",
+                        b'resourcePacks:["file/first.zip","file/first.zip","file/second.zip"]',
+                        b'resourcePacks:["file/second.zip","file/first.zip"]'):
+                with self.subTest(raw=raw):
+                    settings.write_bytes(raw)
+                    self.assertFalse(check(home, row)["resource_selection"]["matches"])
+                    with self.assertRaisesRegex(ValueError, "resource pack selection"):
+                        check(home, row, require_resources=True)
+                    self.assertEqual(settings.read_bytes(), raw)
+            custom = (b'sound:0.6\r\nresourcePacks:["vanilla","file/first.zip","file/mine.zip",'
+                      b'"file/second.zip"]\r\nincompatibleResourcePacks:[]\r\n')
+            settings.write_bytes(custom)
+            result = check(home, row, require_resources=True)
+            self.assertTrue(result["resource_selection"]["matches"])
+            self.assertEqual(result["changed"], ["options.txt"])
+            self.assertEqual(settings.read_bytes(), custom)
+
     def test_two_active_players_keep_independent_claims_and_one_payout(self):
         run = json.loads((ROOT / "tests/max-together.json").read_bytes())
         self.assertTrue(run["shutdown_seen"])

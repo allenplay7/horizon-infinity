@@ -68,7 +68,9 @@ def main():
     except (KeyError, ValueError, TypeError, OSError, BadZipFile) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2))
-    return int(bool(result["mismatches"]) or not result["defaults"]["resource_packs_match"])
+    defaults = result["defaults"]
+    return int(bool(result["mismatches"]) or not defaults["resource_packs_match"]
+               or not defaults.get("resource_selection", {}).get("matches", True))
 
 
 if __name__ == "__main__":

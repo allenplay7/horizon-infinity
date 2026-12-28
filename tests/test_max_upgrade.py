@@ -14,6 +14,30 @@ class LauncherReceipts(unittest.TestCase):
         self.data = json.loads(Path(__file__).with_name("max-atlas.json").read_bytes())
         self.tab = TOOL["TAB"]
 
+    def test_valor_upgrades_verify_bytes_and_the_active_pack_selection(self):
+        data = json.loads(Path(__file__).with_name("max-valor.json").read_bytes())
+        replay = data["upgrades"]
+        self.assertEqual(data["launcher_ui"]["sha256"], self.tab["metadata"]("valor")["sha256"])
+        public = replay["stock"]["public"]
+        self.assertEqual(public["verified"], 119)
+        self.assertFalse(public["defaults"]["resource_packs_match"])
+        selection = public["defaults"]["resource_selection"]
+        self.assertEqual(selection["inactive"], replay["fresh_selection"]["expected"])
+        self.assertEqual(len(selection["inactive"]), 3)
+        old = replay["stock"]["nightly"]
+        self.assertEqual(old["verified"], 118)
+        problem = old["mismatches"]["vaststar"]
+        self.assertTrue(problem["version_matches"])
+        for key, target in (("installed", "nightly"), ("expected", "valor")):
+            self.assertEqual(problem[key], self.tab["pins"](target)["vaststar"]["sha256"])
+        for start in ("public", "nightly"):
+            row = replay["prototype"][start]
+            self.assertEqual((row["verified"], row["enabled"]), (119, 86))
+            self.assertTrue(row["defaults"]["resource_packs_match"])
+            self.assertEqual(row["defaults"]["resource_selection"], replay["fresh_selection"])
+            for flag in ("settings", "save_marker", "custom_file", "progress_after_record", "selected_in_stock"):
+                self.assertTrue(row[flag])
+
     def test_upgrade_does_not_trust_an_updated_version_record(self):
         trial = self.data["upgrade"]
         before = self.tab["pins"]("preflight")

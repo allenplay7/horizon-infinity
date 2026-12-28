@@ -57,6 +57,17 @@ A separate [Flower Fields trial](../tests/max-decoration.json) used a flat world
 
 ## Upgrading an existing instance
 
+**Use a fresh 119.8.8 profile.** The stock 0.2.151 installer reported 119.8.8 for both of these CLI upgrades even though neither profile matched a clean install. The selected instance and a save marker survived both attempts. The tests used isolated profiles without native approvals.
+
+| Starting version | Mod archives that matched | What the installer left behind |
+| --- | ---: | --- |
+| Public RC1, 56 mods, never played | 119/119 | No options file and none of the three required resource ZIPs |
+| Private 119.8.7 | 118/119 | The earlier Vast Star 0.1.1 archive with the wrong hash |
+
+For 119.8.8 check that **elevator-chunkmap.zip**, **infinity-xnet.zip** and **infinity-layers.zip** are present and enabled. The [upgrade audit](../tools/max_upgrade.py) checks both the ZIP contents and their selection in `options.txt`. It reads the saved settings without changing them. Additional player packs are allowed. The check cannot tell whether a player pack overrides an individual model or texture.
+
+A [local launcher fix](../tests/max-valor.json) repeated both upgrades on clean copies. All 119 archives, all three active ZIPs and the previous selection passed verification in each case. The launcher retained the custom ZIP and save marker, preserved the existing options file where present and left native projects off. RC1 had never been played and had no options file. A played RC1 profile can keep previous preferences with the new ZIPs inactive. The fix remains outside the released launcher.
+
 On 0.2.151, updating from 119.8.4 to the Atlas trial wrote the new pack record and retained three old same-version archives plus the previous `infinity-layers.zip`. Only **116 of 119** files matched. A local launcher prototype compared archive hashes and replaced a resource ZIP only after verifying that the installed file still matched its previous packaged copy. The [post-install audit](../tools/max_upgrade.py) counted 119 matches and verified the resource defaults. The replay separately checked that preferences, the custom ZIP, the save marker and 33 disabled native projects stayed intact. The prototype is separate from the stock launcher. A profile already marked as upgraded may lack the old record needed to verify ownership.
 
 ## Why the engine changed
