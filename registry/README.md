@@ -26,12 +26,18 @@ These steps are for troubleshooting. With the game closed, run the following in 
 
 ```powershell
 $launcher = "$env:LOCALAPPDATA/Programs/Horizon Launcher/horizon-launcher.exe"
-& $launcher instance list
-& $launcher instance version "pack:horizon_infinity" nightly-2026-12-25-0342a42
-& $launcher instance select "pack:horizon_infinity"
+$rows = & $launcher instance list --json | ConvertFrom-Json
+$rows | Select-Object id, selected, home
+$packs = @($rows | Where-Object { $_.id -eq "pack:horizon_infinity" })
+if ($packs.Count -eq 1 -and $packs[0].kind -eq "pack") {
+    & $launcher instance version "pack:horizon_infinity" nightly-2026-12-25-0342a42
+    & $launcher instance select "pack:horizon_infinity"
+} else {
+    Write-Warning "Expected one Outlands instance. Check installed packs in Modpacks."
+}
 ```
 
-Once RC4 is listed, [download and extract the project ZIP](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip). With Python 3.11 or later, run `python tools/install-registry.py --check` in the project folder to verify the installed RC4 files offline. Append `--select` to make that verified profile the active instance. On a fresh profile, omit `--check` to install from the official registry. The installer refuses to overwrite an existing profile.
+Once RC4 is listed, [download and extract the project ZIP](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip). With Python 3.11 or later, run `python tools/install-registry.py --check` in the project folder to verify the installed RC4 files offline. Append `--select` to make that verified profile the active instance. The tool checks the folder before and after selection. If two copies share the same ID, keep both saves and use **Play** on the intended installed row in Modpacks. On a fresh profile, omit `--check` to install from the official registry. The installer refuses to overwrite an existing profile.
 
 ## Host an RC4 server
 

@@ -73,15 +73,37 @@ class RegistryInstallerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing from"):
             self.pinned()
 
+    def registry_row(self):
+        home = self.profile / "home"
+        home.mkdir(parents=True)
+        return {"id": "pack:" + self.name, "kind": "pack", "home": str(home), "selected": False}
+
     def test_selects_exact_registry_instance_and_checks_the_result(self):
-        row = {"id": "pack:horizon_infinity", "selected": True}
+        row = self.registry_row()
         with patch("subprocess.run") as run, patch("subprocess.check_output") as output:
-            output.return_value = json.dumps([row])
-            TOOL["select_instance"]("launcher", self.pack)
+            output.side_effect = [json.dumps([row]), json.dumps([dict(row, selected=True)])]
+            TOOL["select_instance"]("launcher", self.pack, self.profile)
             self.assertEqual(run.call_args.args[0], ["launcher", "instance", "select", row["id"], "--json"])
-            output.return_value = json.dumps([dict(row, id="horizon")])
+            output.side_effect = [json.dumps([row])] * 2
             with self.assertRaisesRegex(ValueError, "did not select"):
-                TOOL["select_instance"]("launcher", self.pack)
+                TOOL["select_instance"]("launcher", self.pack, self.profile)
+
+    def test_wrong_or_duplicate_pack_stops_before_changing_selection(self):
+        row = self.registry_row()
+        for rows in ([], [row, row], [dict(row, kind="port")], [dict(row, home=str(self.root))]):
+            with self.subTest(rows=rows), patch("subprocess.run") as run, \
+                    patch("subprocess.check_output", return_value=json.dumps(rows)):
+                with self.assertRaises(ValueError):
+                    TOOL["select_instance"]("launcher", self.pack, self.profile)
+                run.assert_not_called()
+
+    def test_copy_appearing_during_selection_cannot_pass_as_the_verified_pack(self):
+        row = self.registry_row()
+        copy = dict(row, home=str(self.root), selected=True)
+        with patch("subprocess.run"), patch("subprocess.check_output") as output:
+            output.side_effect = [json.dumps([row]), json.dumps([copy])]
+            with self.assertRaisesRegex(ValueError, "folder"):
+                TOOL["select_instance"]("launcher", self.pack, self.profile)
 
     def test_existing_profile_refused_before_network_or_launcher(self):
         self.profile.mkdir(parents=True)

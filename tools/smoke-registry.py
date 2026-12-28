@@ -179,13 +179,8 @@ def gather(ctl):
 
 
 def require_instance(rows, pack, profile):
-    instance = "pack:" + pack["id"]
-    found = [row for row in rows if row["id"] == instance]
-    require(len(found) == 1, f"Expected one launcher instance for {instance}, got {len(found)}")
-    entry = found[0]
-    require(entry["kind"] == "pack" and Path(entry["home"]).samefile(profile / "home"),
-            "Launcher registered the wrong pack folder")
-    return {"id": instance, "selected_after_install": entry["selected"]}
+    entry = INSTALL["require_instance"](rows, pack, profile)
+    return {"id": entry["id"], "selected_after_install": entry["selected"]}
 
 
 def clean_install(launcher, root, pack, data):

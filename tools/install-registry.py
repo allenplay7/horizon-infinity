@@ -119,12 +119,28 @@ def release():
     return pack, data
 
 
-def select_instance(launcher, pack):
+def require_instance(rows, pack, profile):
     instance = "pack:" + pack["id"]
-    subprocess.run([str(launcher), "instance", "select", instance, "--json"],
+    found = [row for row in rows if row["id"] == instance]
+    if len(found) != 1:
+        raise ValueError(f"Expected one launcher instance for {instance}, got {len(found)}")
+    entry = found[0]
+    if entry["kind"] != "pack" or not Path(entry["home"]).samefile(profile / "home"):
+        raise ValueError("Launcher registered the wrong pack folder")
+    return entry
+
+
+def select_instance(launcher, pack, profile):
+    def checked_rows():
+        rows = json.loads(subprocess.check_output([str(launcher), "instance", "list", "--json"]))
+        return require_instance(rows, pack, profile), rows
+
+    # Stock launchers select by ID alone. A copied folder can have the same ID.
+    target, _ = checked_rows()
+    subprocess.run([str(launcher), "instance", "select", target["id"], "--json"],
                    check=True, stdout=subprocess.DEVNULL)
-    rows = json.loads(subprocess.check_output([str(launcher), "instance", "list", "--json"]))
-    if [row["id"] for row in rows if row["selected"]] != [instance]:
+    target, rows = checked_rows()
+    if [row for row in rows if row["selected"]] != [target]:
         raise ValueError("Horizon did not select the installed Outlands instance")
     print(f"Selected {pack['name']} for Play. Reopen the launcher if Home still shows another instance.")
 
@@ -150,7 +166,7 @@ def main():
             install(launcher, root, pack, data)
         print(f"Verified {pack['name']} {pack['version']} with {len(pack['mods'])} mod packages.")
         if args.select:
-            select_instance(launcher, pack)
+            select_instance(launcher, pack, root / "horizon-packs" / pack["id"])
         print(f'& "{launcher}" modpack play {pack["id"]} --version nightly-2026-12-25-0342a42')
     except (ValueError, KeyError, OSError, subprocess.CalledProcessError, StopIteration) as error:
         parser.exit(1, f"{error}\n")
