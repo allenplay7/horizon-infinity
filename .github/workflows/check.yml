@@ -23,11 +23,13 @@ jobs:
           python tools/discover-ports.py
           python tools/watch.py
           python tools/watch-content.py
+          python tools/watch-max.py
           python tools/check-updates.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: |
           python tools/build-registry.py --check
+          python tools/max_modules.py
           python tools/verify-workshop.py
           python tools/build-expanded.py
           python tools/build-frontier.py
@@ -91,7 +93,7 @@ jobs:
         with:
           branch: automation/inventory
           title: Refresh ATM10 inventory and review available port releases
-          body: "Inspect database/watch.json and the compatibility diff. Existing pins were rebuilt. Candidate versions need isolated runtime tests."
+          body: "Inspect database/watch.json, database/max-registry.json and the compatibility diff. Existing pins were rebuilt. Candidate versions need isolated runtime tests."
           add-paths: |
             README.md
             database

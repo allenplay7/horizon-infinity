@@ -1,0 +1,108 @@
+"""Rebuild and verify Max's Infinity content modules without publishing them."""
+
+import argparse
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import runpy
+from tempfile import TemporaryDirectory
+import tomllib
+from zipfile import BadZipFile, ZipFile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MODULES = {
+    "infinity_core",
+    "infinity_expedition",
+    "infinity_expedition_core",
+    "infinity_expedition_frontier",
+    "infinity_expedition_harvest",
+    "infinity_expedition_mechanical",
+    "infinity_materials",
+    "infinity_occultism_dusts",
+    "infinity_power",
+    "infinity_workshop",
+    "infinity_workshop_capstone",
+}
+WORLD_REGISTRATIONS = "infinity_local_world_registrations"
+
+
+def load_tool(path):
+    return runpy.run_path(str(ROOT / path))
+
+
+def build_modules(scratch):
+    original = load_tool("tools/core.py")["payload"]()
+    yield load_tool("tools/ae2-harvest.py")["payload"](original)
+
+    quests = load_tool("tools/quests.py")
+    for path in quests["build_addons"](quests["load_catalog"](), scratch):
+        yield path.read_bytes()
+
+    for script, filename in (
+        ("progression/build-harvest-quests.py", "harvest.hmod"),
+        ("integrations/materials/build-workshop.py", "workshop.hmod"),
+    ):
+        path = scratch / filename
+        load_tool(script)["build"](path)
+        yield path.read_bytes()
+
+    capstone = scratch / "inputs" / "capstone.hmod"
+    capstone.parent.mkdir()
+    load_tool("progression/endgame/build-capstone.py")["build"](capstone)
+    for path in load_tool("tools/align-ores.py")["build_replacements"](scratch, capstone).values():
+        yield path.read_bytes()
+
+    recipes = load_tool("tools/stage-recipes.py")
+    for source in recipes["SOURCES"]:
+        yield recipes["package"](ROOT / "integrations" / source)
+
+
+def verify(world_packs=None):
+    """Return the checked ID, version and SHA-256 records keyed by package ID."""
+    pins = load_tool("tools/max_tab.py")["pins"]("registered")
+    expected = MODULES | ({WORLD_REGISTRATIONS} if world_packs is not None else set())
+    with TemporaryDirectory(prefix="infinity-modules-") as scratch:
+        payloads = list(build_modules(Path(scratch)))
+    if world_packs is not None:
+        world = load_tool("tools/world-registrations.py")
+        lock = json.loads((ROOT / "pack/world-packs.json").read_bytes())
+        # The builder validates size, SHA-256, SHA-512 and pack format before extracting definitions.
+        payload, _ = world["prepare_reviewed"](Path(world_packs), lock)
+        payloads.append(payload)
+
+    verified = {}
+    for payload in payloads:
+        with ZipFile(BytesIO(payload)) as archive:
+            manifest = tomllib.loads(archive.read("horizon-mod.toml").decode("utf-8"))
+        key = manifest["id"]
+        if key not in expected or key in verified:
+            raise ValueError(f"Unexpected or duplicate rebuilt package {key}")
+        checksum = sha256(payload).hexdigest()
+        pin = pins[key]
+        if (pin["kind"] != "mod" or manifest["version"] != pin["version"]
+                or checksum != pin["sha256"]):
+            raise ValueError(f"Rebuilt package does not match the registered Max pin for {key}")
+        verified[key] = {"version": manifest["version"], "sha256": checksum}
+    if verified.keys() != expected:
+        raise ValueError(f"Missing rebuilt packages: {', '.join(sorted(expected - verified.keys()))}")
+    return dict(sorted(verified.items()))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--world-packs", type=Path,
+                        help="Directory of the five locked local world ZIPs for verifying the companion")
+    args = parser.parse_args()
+    try:
+        checked = verify(args.world_packs)
+    except (OSError, ValueError, BadZipFile, KeyError) as exc:
+        parser.exit(1, f"{exc}\n")
+    for key, pin in checked.items():
+        print(key, pin["version"], pin["sha256"])
+    print(f"Verified {len(checked)} Infinity modules")
+
+
+if __name__ == "__main__":
+    main()

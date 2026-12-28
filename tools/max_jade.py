@@ -55,14 +55,18 @@ def verify_archive(path, expected):
         return version
 
 
-def session(home, log, expected=JADE):
+def session_cache(home, log):
     keys = re.findall(r"content from \d+ mod\(s\) in .*[/\\]mod-content[/\\]([0-9a-f]{16})$", log, re.M)
     if len(keys) != 1 or "Horizon: first frame" not in log:
         raise ValueError("Expected one client launch with a rendered frame")
     if re.search(r"(?im)^.*(?:jade_horizon|gearbox_waila|jei_h(?:orizon|zn)|wasm).*"
                  r"(?:trapped|timed out|not loaded|stopped (?:its )?group|epoch deadline|failed to load)", log):
         raise ValueError("Review mod load or execution errors in the client log")
-    cache = home / ".horizon-cache/mod-content" / keys[0]
+    return home / ".horizon-cache/mod-content" / keys[0]
+
+
+def session(home, log, expected=JADE):
+    cache = session_cache(home, log)
     enabled = json.loads((cache / "horizon-enabled-mods.json").read_bytes())
     viewer = providers(enabled, expected)
     flags = (home / "horizon-mods.txt").read_text(encoding="utf-8-sig").splitlines()

@@ -42,12 +42,23 @@ def pins(target):
         for key, record in (content | native).items():
             if key != "jade_horizon" and original[key]["version"] != record["version"]:
                 raise ValueError(f"Unreviewed Max version for {key}")
-    if target == "cold":
+    if target in ("cold", "registered", "seeded"):
         repairs = LOCK["cold"]["replace"]
         if set(repairs) != {"clickthrough", "clumps", "item_scroller",
                             "nismos_better_double_doors", "right_click_crops"}:
             raise ValueError("Unexpected cold install rebuilds")
         content = content | repairs
+    if target in ("registered", "seeded"):
+        hooks = LOCK["registered"]["ports"]
+        if set(hooks) != {"craftingpad", "easymagic", "grindenchantments", "ironfurnaces_foundry",
+                          "radiantgear", "things", "trinkets", "universalbonemeal", "yungsbridges"}:
+            raise ValueError("Unexpected set of native hook ports")
+        native = native.copy()
+        for key, update in hooks.items():
+            if (update["version"] != native[key]["version"] + "+hz.0ee5716"
+                    or not re.fullmatch("[0-9a-f]{64}", update["source_sha256"])):
+                raise ValueError(f"Unexpected native port {key}")
+            native[key] = dict(version=update["version"], sha256=update["sha256"])
     result = {}
     for key, pin in sorted((content | native).items()):
         if (set(pin) != {"version", "sha256"} or not pin["version"]
@@ -107,7 +118,18 @@ def overlays(source, worlds):
         yield name, raw
 
 
+def native_sources(target):
+    result = LOCK["native_sources"].copy()
+    if target in ("registered", "seeded"):
+        result.update({k: p["source_sha256"] for k, p in LOCK["registered"]["ports"].items()})
+    return result
+
+
 def metadata(target):
+    if target == "seeded":
+        return LOCK["registered"] | LOCK["seeded"]
+    if target == "registered":
+        return LOCK[target]
     if target == "cold":
         return LOCK["full"] | LOCK["cold"]
     return LOCK["viewers" if target == "viewers" else "full"]
@@ -134,7 +156,7 @@ def build(target, source=None):
     if target != "viewers":
         if source is None:
             raise ValueError("Supply the verified Max 119 profile for the private asset pins")
-        files.update(overlays(source, target == "worlds"))
+        files.update(overlays(source, target in ("worlds", "seeded")))
     buf = BytesIO()
     with ZipFile(buf, "w") as z:
         for name, raw in sorted(files.items()):
@@ -198,7 +220,7 @@ def runtime_files(home, cache, receipt, target):
     native = {k for k, pin in expected.items() if pin["kind"] == "native-mod"}
     built = {m["id"]: m["sha256"] for m in receipt["mods"]}
     if (receipt["left_out"] or len(receipt["mods"]) != len(native)
-            or built.keys() != native or built != LOCK["native_sources"]
+            or built.keys() != native or built != native_sources(target)
             or any(m["version"] != expected[m["id"]]["version"] for m in receipt["mods"])):
         raise ValueError("Incomplete or different native build")
     files = {p.stem: p for p in (home / "horizon-mods").glob("*.hmod")}
@@ -212,7 +234,7 @@ def runtime_files(home, cache, receipt, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("target", choices=["viewers", "full", "worlds", "cold"])
+    parser.add_argument("target", choices=["viewers", "full", "worlds", "cold", "registered", "seeded"])
     parser.add_argument("--source", type=Path, help="Verified Max 119 profile containing the asset ZIPs")
     parser.add_argument("--index", type=Path, help="Audit catalog pins, failing on absent or mismatched versions")
     parser.add_argument("--output", type=Path, help="Save the reviewed .hpack in this directory")

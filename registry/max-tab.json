@@ -582,5 +582,64 @@
     "universalbonemeal": "ade0adbeb211c5ff9d808a4a8041f2487f8abb0d8bba4a82d2d71c47f3a9b0d4",
     "xnet": "a0e536f6ac32164275f08f029b8cbdf1dd477088b41d1e7e3c2dace9a41e268e",
     "yungsbridges": "109350747d150c79ab3eeba3e9dd8eb3f889dcd9b8c45243b5f7e27cdea1803c"
+  },
+  "registered": {
+    "version": "0.1.0-rc.119.2",
+    "description": "Private Max 119 trial with Jade and native JEI on Nightly 0ee5716. Build all 33 native mods before Play. Use only a fresh test world.",
+    "sdk": "0ee5716f88bfaa425dfff7755b64244b5e99f17d",
+    "mixins": "4b21053b491513f3991272cca1898e39889de06c",
+    "sha256": "fc1a5536ff2bbe898462f15f4e1aa2d1afd8f8f44f0875d0746efb696bd067c0",
+    "ports": {
+      "craftingpad": {
+        "version": "0.4.1+hz.0ee5716",
+        "sha256": "175af3d8da36facf46ccbb0a486c9979e6251bd0f20397438fc004616e288735",
+        "source_sha256": "582d6e0fd0d4068b10c78fb5ee8001b4d9181b17119fc438b9e50480b4f4c46d"
+      },
+      "easymagic": {
+        "version": "0.4.3+hz.0ee5716",
+        "sha256": "8e2ee3ea00b32d830ac7fde77d39a99bbef12ce0644dc14499fbe096794630fc",
+        "source_sha256": "fd32545384d356de0e5725ae8d6e8343faf71be40c3488cd87345998c6cdf3d4"
+      },
+      "grindenchantments": {
+        "version": "0.4.2+hz.0ee5716",
+        "sha256": "5c8094d03c1e4926f07e80b8eeaa8fbfea0debab7256945852281cc3425a2c03",
+        "source_sha256": "20c3832fa6131b767bb7552559cf54dee2c9db8ab63a7ab48d45163f4972adbd"
+      },
+      "ironfurnaces_foundry": {
+        "version": "0.3.5-dev.17+hz.0ee5716",
+        "sha256": "ac6e63ec635ee905a1f9c54ab2dbda24fbe30bc380b72e03ff1940a1044886d7",
+        "source_sha256": "209de59d34fa2a84f31c80c9ef614ac07eff65623e4b5251ffd8370c414eed65"
+      },
+      "radiantgear": {
+        "version": "0.4.2+hz.0ee5716",
+        "sha256": "8de8990fedd0604afca2436a764f5357b8c550dcb87b48926ea5aa33c1211231",
+        "source_sha256": "69226d4f5826327cbb48e483bf7cf7940ebfb4bc992a736379edbb0617873ab6"
+      },
+      "things": {
+        "version": "0.4.3+hz.0ee5716",
+        "sha256": "ef2fd6630a416ffdb7f6e3669417843cac18626ddf07da0dfaed3bfcc28b2fe3",
+        "source_sha256": "6936d929ec3a5678c1388a3743723ff321d677b1d1d1ac72457355ef68ed6d66"
+      },
+      "trinkets": {
+        "version": "0.4.4+hz.0ee5716",
+        "sha256": "9460d5d0c34f0cf031f55c1fa3c497fa5b8766670c909229386a7fc1ffa7c299",
+        "source_sha256": "fb420cb6b08a11101d0241b4a760c90b3887b5c9f6f073792b65b31313794cab"
+      },
+      "universalbonemeal": {
+        "version": "0.4.2+hz.0ee5716",
+        "sha256": "6fb43bd45d37e56149a46cdb1bd6fd3e94a7fdc13e531f3e2e596bad9dd96405",
+        "source_sha256": "c28be3dd2db618b5819fddc2afed56e8654d48bae33becf13e9201ac325fd0b6"
+      },
+      "yungsbridges": {
+        "version": "0.4.2+hz.0ee5716",
+        "sha256": "ec7927e9c01623db6218b819d6df477631cb4c4974843f861dbc16c923a85e91",
+        "source_sha256": "7eff8a58f69ab306facc544e918053cc2f3a0ac0554f9d24fbdc522e3084fb7f"
+      }
+    },
+    "base": "nightly-2026-12-28-0ee5716"
+  },
+  "seeded": {
+    "version": "0.1.0-rc.119.3",
+    "sha256": "81334f4250d893cf22cc672a8db5065f1a4ebac35d2a3d6e7a913451c8910964"
   }
 }

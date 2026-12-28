@@ -1,0 +1,218 @@
+{
+  "launcher": "0.2.147",
+  "game": "26.4.1",
+  "base": "nightly-2026-12-28-0ee5716",
+  "public_max": "0.1.0-rc.1",
+  "catalog": "private, local registry via stock launcher CLI",
+  "previous": {
+    "version": "0.1.0-rc.119.1",
+    "old_base": "0342a42",
+    "fresh_build": "release list missing source pin for 0342a42",
+    "new_engine": "native-0ee5716-1eb4f78be793",
+    "selected_by_launcher": true,
+    "compiled": 24,
+    "excluded": [
+      "craftingpad",
+      "easymagic",
+      "grindenchantments",
+      "ironfurnaces_foundry",
+      "radiantgear",
+      "things",
+      "trinkets",
+      "universalbonemeal",
+      "yungsbridges"
+    ],
+    "played": false
+  },
+  "install": {
+    "version": "0.1.0-rc.119.2",
+    "sha256": "fc1a5536ff2bbe898462f15f4e1aa2d1afd8f8f44f0875d0746efb696bd067c0",
+    "projects": 119,
+    "enabled_before_approval": 86,
+    "native_held": 33
+  },
+  "world_override_proposal": {
+    "version": "0.1.0-rc.119.3",
+    "sha256": "81334f4250d893cf22cc672a8db5065f1a4ebac35d2a3d6e7a913451c8910964",
+    "archives": 14,
+    "source_checks": 3,
+    "upgrade_checks": 4,
+    "public_support": false
+  },
+  "fresh_profile": {
+    "launcher_versions_installed": 0,
+    "search": "mods search --source horizon --kind modpack",
+    "matches": 1,
+    "command": "mods install --source horizon horizon_infinity_max",
+    "instance": "pack:horizon_infinity_max",
+    "selected_on_import": false,
+    "selected_after_explicit_choice": true
+  },
+  "installed_build": {
+    "version": "0.1.0-rc.119.2",
+    "engine": "native-0ee5716-1c30ab0b16eb",
+    "base": "nightly-2026-12-28-0ee5716",
+    "enabled": 119,
+    "compiled": 33,
+    "libraries": 35,
+    "excluded": [],
+    "external_source": false,
+    "route": "prebuilt",
+    "profile": "optimized",
+    "target": "client",
+    "runtime": {
+      "enabled_mods": 119,
+      "tooltip": "jade_horizon",
+      "toggle": "key.keyboard.keypad.0",
+      "recipe_viewer": "jei_hzn",
+      "verified_wasm_archives": {
+        "jade_horizon": "0.1.4"
+      },
+      "server_set": 104,
+      "client_only": 15
+    },
+    "dedicated": {
+      "mods": 104,
+      "archives": 71,
+      "wasm": 15,
+      "saved": true
+    }
+  },
+  "dedicated": {
+    "world": "MaxRelay",
+    "network": "loopback",
+    "server_mods": 104,
+    "content_archives": 71,
+    "compiled_native": 33,
+    "wasm": 15,
+    "world_archives": 0,
+    "omitted_structure_pools": 10,
+    "players": 0,
+    "saved_dimensions": [
+      "overworld",
+      "the_nether",
+      "the_end"
+    ],
+    "exit_code": 0
+  },
+  "viewer_tests": {
+    "MaxShelf": {
+      "mode": "direct registered client, assisted Survival",
+      "player": [
+        160,
+        78,
+        160
+      ],
+      "crafting_table": [
+        162,
+        79,
+        160
+      ],
+      "provided": {
+        "cratedelight:apple_crate": 1,
+        "minecraft:apple": 9
+      },
+      "jade_toggle": {
+        "size": [
+          1280,
+          720
+        ],
+        "title_pixels": 1386,
+        "mod_name_pixels": 936,
+        "panel_pixels": 19920
+      },
+      "jei_filled": 9,
+      "first": {
+        "chunks": 117,
+        "frames": 2262,
+        "wasm": 30,
+        "module_ms": 186715,
+        "items": {
+          "cratedelight:apple_crate": 2
+        }
+      },
+      "reopen": {
+        "chunks": 117,
+        "frames": 228,
+        "wasm": 30,
+        "module_ms": 49656,
+        "items": {
+          "cratedelight:apple_crate": 2
+        }
+      }
+    },
+    "MaxFoundry": {
+      "mode": "direct registered client, assisted Survival",
+      "player": [
+        160,
+        78,
+        160
+      ],
+      "crafting_table": [
+        162,
+        79,
+        160
+      ],
+      "provided": {
+        "cratedelight:apple_crate": 1,
+        "minecraft:apple": 9
+      },
+      "jade_toggle": {
+        "size": [
+          1280,
+          720
+        ],
+        "title_pixels": 1386,
+        "mod_name_pixels": 936,
+        "panel_pixels": 19926
+      },
+      "jei_filled": 9,
+      "first": {
+        "chunks": 117,
+        "frames": 2467,
+        "wasm": 30,
+        "module_ms": 45089,
+        "items": {
+          "cratedelight:apple_crate": 2
+        }
+      },
+      "reopen": {
+        "chunks": 117,
+        "frames": 270,
+        "wasm": 30,
+        "module_ms": 50537,
+        "items": {
+          "cratedelight:apple_crate": 2
+        }
+      }
+    }
+  },
+  "tested_world_defaults": {
+    "receipt": "rc.119.2 retained",
+    "method": "isolated launcher override routine with the rc.119.3 archive, before creating MaxFoundry",
+    "earlier_world": "MaxShelf",
+    "files_unchanged": 27,
+    "audit_after_restart": {
+      "block_loot_tables": 508,
+      "cached_items": 8164,
+      "checked_recipes": 122,
+      "enabled_mods": 119,
+      "excluded_commands": [
+        "storagedelight client"
+      ],
+      "fungus_placements_fixed": 2,
+      "ignored_worldgen_files": {
+        "nullscape.zip": 4,
+        "structory-towers.zip": 2,
+        "structory.zip": 3,
+        "towns-and-towers.zip": 4
+      },
+      "noises": 2,
+      "ore_features": 28,
+      "oversized_pools_fixed": 62,
+      "recipe_pass_files": 17872,
+      "server_mods": 104,
+      "world_packs": 14
+    }
+  }
+}

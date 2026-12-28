@@ -1,0 +1,341 @@
+{
+  "id": "horizon_infinity_max",
+  "candidate": "0.1.0-rc.119.2",
+  "base": "nightly-2026-12-28-0ee5716",
+  "public_version": "0.1.0-rc.1",
+  "listed": false,
+  "expected": 119,
+  "matched": 76,
+  "counts": {
+    "mod": {
+      "expected": 86,
+      "matched": 62
+    },
+    "native-mod": {
+      "expected": 33,
+      "matched": 14
+    }
+  },
+  "gaps": {
+    "ae2_horizon": {
+      "reason": "version",
+      "required": "0.8.7-preview.12.1+infinity.4",
+      "current": "0.8.7-preview.13.2",
+      "owners": [
+        "gtlux34"
+      ]
+    },
+    "chunkmap": {
+      "reason": "version",
+      "required": "0.3.0+infinity.1",
+      "current": "0.3.0",
+      "owners": [
+        "HerculeWu"
+      ]
+    },
+    "clickthrough": {
+      "reason": "version",
+      "required": "0.3.1+infinity.1",
+      "current": "0.3.1",
+      "owners": [
+        "RaggedyBlueBox"
+      ]
+    },
+    "clumps": {
+      "reason": "version",
+      "required": "26.3.2+infinity.1",
+      "current": "26.3.2",
+      "owners": [
+        "GoldenRose01"
+      ]
+    },
+    "craftingpad": {
+      "reason": "version",
+      "required": "0.4.1+hz.0ee5716",
+      "current": "0.4.1",
+      "owners": [
+        "lavoide"
+      ]
+    },
+    "dimstorage": {
+      "reason": "sha256",
+      "required": "0.2.37",
+      "current": "0.2.37",
+      "owners": [
+        "AdLf0208"
+      ]
+    },
+    "durabilityviewer": {
+      "reason": "version",
+      "required": "1.13.1+infinity.1",
+      "current": "1.13.1",
+      "owners": [
+        "GoldenRose01"
+      ]
+    },
+    "easymagic": {
+      "reason": "version",
+      "required": "0.4.3+hz.0ee5716",
+      "current": "0.4.3",
+      "owners": [
+        "lavoide"
+      ]
+    },
+    "expandeddelight": {
+      "reason": "sha256",
+      "required": "0.6.2",
+      "current": "0.6.2",
+      "owners": [
+        "lavoide"
+      ]
+    },
+    "farmersdelight": {
+      "reason": "sha256",
+      "required": "0.5.6",
+      "current": "0.5.6",
+      "owners": [
+        "lavoide"
+      ]
+    },
+    "grindenchantments": {
+      "reason": "version",
+      "required": "0.4.2+hz.0ee5716",
+      "current": "0.4.2",
+      "owners": [
+        "lavoide"
+      ]
+    },
+    "infinity_core": {
+      "reason": "unlisted",
+      "required": "0.1.0+infinity.1",
+      "current": null,
+      "owners": []
+    },
+    "infinity_expedition": {
+      "reason": "unlisted",
+      "required": "0.1.0",
+      "current": null,
+      "owners": []
+    },
+    "infinity_expedition_core": {
+      "reason": "unlisted",
+      "required": "0.1.0",
+      "current": null,
+      "owners": []
+    },
+    "infinity_expedition_frontier": {
+      "reason": "unlisted",
+      "required": "0.1.1",
+      "current": null,
+      "owners": []
+    },
+    "infinity_expedition_harvest": {
+      "reason": "unlisted",
+      "required": "0.1.0",
+      "current": null,
+      "owners": []
+    },
+    "infinity_expedition_mechanical": {
+      "reason": "unlisted",
+      "required": "0.1.0",
+      "current": null,
+      "owners": []
+    },
+    "infinity_local_world_registrations": {
+      "reason": "unlisted",
+      "required": "0.1.0",
+      "current": null,
+      "owners": []
+    },
+    "infinity_materials": {
+      "reason": "unlisted",
+      "required": "0.1.1-atm8.8",
+      "current": null,
+      "owners": []
+    },
+    "infinity_nexus_core": {
+      "reason": "version",
+      "required": "1.0.1+infinity.1",
+      "current": "1.0.2",
+      "owners": [
+        "Reaviik"
+      ]
+    },
+    "infinity_nexus_miner": {
+      "reason": "version",
+      "required": "1.0.2+infinity.1",
+      "current": "1.0.3",
+      "owners": [
+        "Reaviik"
+      ]
+    },
+    "infinity_occultism_dusts": {
+      "reason": "unlisted",
+      "required": "0.1.0",
+      "current": null,
+      "owners": []
+    },
+    "infinity_power": {
+      "reason": "unlisted",
+      "required": "0.1.0",
+      "current": null,
+      "owners": []
+    },
+    "infinity_workshop": {
+      "reason": "unlisted",
+      "required": "0.1.0",
+      "current": null,
+      "owners": []
+    },
+    "infinity_workshop_capstone": {
+      "reason": "unlisted",
+      "required": "0.1.0",
+      "current": null,
+      "owners": []
+    },
+    "ironfurnaces_foundry": {
+      "reason": "version",
+      "required": "0.3.5-dev.17+hz.0ee5716",
+      "current": "0.3.4",
+      "owners": [
+        "allenplay7"
+      ]
+    },
+    "item_scroller": {
+      "reason": "version",
+      "required": "0.5.1+infinity.1",
+      "current": "0.5.1",
+      "owners": [
+        "caskh"
+      ]
+    },
+    "jei_hzn": {
+      "reason": "version",
+      "required": "0.10.12+foundry.17.2",
+      "current": "0.10.12",
+      "owners": [
+        "HippedPainter68"
+      ]
+    },
+    "lootr": {
+      "reason": "version",
+      "required": "0.4.7+hz.0342a42",
+      "current": "0.4.7",
+      "owners": [
+        "allenplay7"
+      ]
+    },
+    "mekanism": {
+      "reason": "version",
+      "required": "0.4.0+hz.0342a42",
+      "current": "0.2.69",
+      "owners": [
+        "AdLf0208"
+      ]
+    },
+    "mysticalagriculture": {
+      "reason": "sha256",
+      "required": "0.2.46",
+      "current": "0.2.46",
+      "owners": [
+        "AdLf0208"
+      ]
+    },
+    "nismos_better_double_doors": {
+      "reason": "version",
+      "required": "1.0.1+infinity.1",
+      "current": "1.0.1",
+      "owners": [
+        "anthonykour"
+      ]
+    },
+    "occultism_horizon": {
+      "reason": "version",
+      "required": "0.14.0-alpha.1",
+      "current": "0.12.2-alpha.1",
+      "owners": [
+        "Dawnforger"
+      ]
+    },
+    "radiantgear": {
+      "reason": "version",
+      "required": "0.4.2+hz.0ee5716",
+      "current": "0.4.2",
+      "owners": [
+        "lavoide"
+      ]
+    },
+    "refined_storage_horizon": {
+      "reason": "version",
+      "required": "2.1.9+infinity.3",
+      "current": "2.1.9",
+      "owners": [
+        "redere1234"
+      ]
+    },
+    "rftoolsbuilder": {
+      "reason": "sha256",
+      "required": "0.2.39",
+      "current": "0.2.39",
+      "owners": [
+        "AdLf0208"
+      ]
+    },
+    "right_click_crops": {
+      "reason": "version",
+      "required": "2.0.1+infinity.1",
+      "current": "2.0.1",
+      "owners": [
+        "AyanoKaito"
+      ]
+    },
+    "things": {
+      "reason": "version",
+      "required": "0.4.3+hz.0ee5716",
+      "current": "0.4.3",
+      "owners": [
+        "lavoide"
+      ]
+    },
+    "toms_storage": {
+      "reason": "sha256",
+      "required": "0.4.1",
+      "current": "0.4.1",
+      "owners": [
+        "lavoide"
+      ]
+    },
+    "trinkets": {
+      "reason": "version",
+      "required": "0.4.4+hz.0ee5716",
+      "current": "0.4.4",
+      "owners": [
+        "lavoide"
+      ]
+    },
+    "universalbonemeal": {
+      "reason": "version",
+      "required": "0.4.2+hz.0ee5716",
+      "current": "0.4.2",
+      "owners": [
+        "lavoide"
+      ]
+    },
+    "vaststar": {
+      "reason": "sha256",
+      "required": "0.1.1",
+      "current": "0.1.1",
+      "owners": [
+        "voltzz900"
+      ]
+    },
+    "yungsbridges": {
+      "reason": "version",
+      "required": "0.4.2+hz.0ee5716",
+      "current": "0.4.2",
+      "owners": [
+        "lavoide"
+      ]
+    }
+  }
+}

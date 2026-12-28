@@ -1,0 +1,185 @@
+"""Check a stopped, launcher-built Max profile without granting or changing trust.
+
+Supply the JSON output of "horizon-launcher instance list --json" from the
+same profile. Validate the exact selected installed build, not a nearby
+external-source build, an enabled-mod count, or a historical import warning.
+"""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import runpy
+import tomllib
+from zipfile import BadZipFile, ZipFile
+
+HERE = Path(__file__).resolve().parent
+TAB = runpy.run_path(str(HERE / "max_tab.py"))
+NATIVE = runpy.run_path(str(HERE / "max_native.py"))
+PACK = TAB["PACK_ID"]
+LOCK = TAB["LOCK"]
+
+
+def read(path):
+    return json.loads(NATIVE["regular"](path).read_bytes())
+
+
+def selected(instances, home, sdk):
+    rows = [i for i in instances if i["id"] == "pack:" + PACK]
+    if len(rows) != 1 or rows[0]["kind"] != "pack" or not home.samefile(rows[0]["home"]):
+        raise ValueError("Expected one registered Max instance with the requested home")
+    tag = rows[0].get("version")
+    if (not isinstance(tag, str) or rows[0].get("pinned") != tag
+            or not re.fullmatch("native-" + sdk[:7] + "-[0-9a-f]{12}", tag)):
+        raise ValueError("Max is not using the reviewed native engine")
+    return tag
+
+
+def check_receipt(receipt, row, pins):
+    if (receipt.get("external_source") is not False or receipt["target"] != "client"
+            or receipt["base"] != row["base"] or receipt["horizon"] != row["sdk"]
+            or receipt["horizon_mixins"] != row["mixins"] or receipt["profile"] != "optimized"
+            or receipt["route"] != "prebuilt"):
+        raise ValueError("Wrong native build origin, target or engine")
+    actual = {m["id"]: (m["version"], m["sha256"]) for m in receipt["mods"]}
+    if (receipt["left_out"] or len(actual) != len(receipt["mods"]) or actual != pins):
+        omitted = sorted(pins.keys() - actual.keys())
+        raise ValueError(f"Incomplete or changed native build. Missing {omitted}")
+
+
+def check_profile(home, expected, record, row):
+    """After activation, held_off records what happened at import, not live state."""
+    if (record["id"] != PACK or record["version"] != row["version"]
+            or record["sha256"] != row["sha256"]
+            or sorted(record["mods"]) != sorted(k + " " + v["version"] for k, v in expected.items())):
+        raise ValueError("Unexpected pack version or project set")
+    flags = NATIVE["regular"](home / "horizon-mods.txt").read_text(encoding="utf-8-sig").splitlines()
+    if sorted(flags) != sorted(f"mod.{key}:true" for key in expected):
+        raise ValueError("The exact Max mod set must be enabled once each")
+    for kind, folder in (("mod", "horizon-mods"), ("native-mod", "horizon-native-mods")):
+        archives = NATIVE["NATIVE"]["directory"](home / folder)
+        files = {p.name for p in archives.iterdir() if p.suffix.lower() == ".hmod"}
+        projects = {key for key, pin in expected.items() if pin["kind"] == kind}
+        if files != {key + ".hmod" for key in projects}:
+            raise ValueError(f"Unexpected {folder} archives")
+        for key in sorted(projects):
+            path = NATIVE["regular"](archives / (key + ".hmod"))
+            if sha256(path.read_bytes()).hexdigest() != expected[key]["sha256"]:
+                raise ValueError(f"Changed package {key}")
+
+
+def check_build(folder, receipt, pins, home):
+    NATIVE["verify_libraries"](folder, receipt, pins)
+    for item in receipt["libraries"]:
+        key = item["mod"]
+        version = pins[key][0] if item["kind"] == "mod" else "0"
+        if item["identity"] != f"{receipt['horizon']} {key} {version} {receipt['rust']}":
+            raise ValueError(f"Wrong library identity for {key}")
+        if NATIVE["NATIVE"]["sha"](folder / item["file"]) != item["sha256"]:
+            raise ValueError(f"Changed compiled library for {item['mod']}")
+    sources = NATIVE["NATIVE"]["directory"](folder / "horizon-native-mods")
+    if {p.name for p in sources.iterdir()} != pins.keys():
+        raise ValueError("Unexpected installed native source trees")
+    for key, (_, digest) in pins.items():
+        tree = NATIVE["NATIVE"]["directory"](sources / key)
+        if NATIVE["CHECK"]["source_hash"](tree) != digest:
+            raise ValueError(f"Changed source for {key}")
+        with ZipFile(home / "horizon-native-mods" / (key + ".hmod")) as z:
+            uses = z.read("uses.json") if "uses.json" in z.namelist() else None
+        table = tree / "uses.json"
+        installed = NATIVE["regular"](table).read_bytes() if table.exists() else None
+        if installed != uses:
+            raise ValueError(f"Changed SDK report for {key}")
+
+
+def declared_sides(home, expected):
+    sides = {}
+    for name, pin in expected.items():
+        folder = "horizon-native-mods" if pin["kind"] == "native-mod" else "horizon-mods"
+        with ZipFile(home / folder / (name + ".hmod")) as archive:
+            sides[name] = tomllib.loads(archive.read("horizon-mod.toml").decode())["side"]
+    return sides
+
+
+def check_session(home, log, receipt, expected):
+    jade = runpy.run_path(str(HERE / "max_jade.py"))
+    cache = jade["session_cache"](home, log)
+    viewer = jade["session"](home, log)
+    TAB["runtime_files"](home, cache, receipt, "registered")
+    sides = declared_sides(home, expected)
+    if read(cache / "horizon-enabled-mods.json") != sides:
+        raise ValueError("The game did not load the declared mod sides")
+    return dict(viewer, server_set=sum(v != "client" for v in sides.values()),
+                client_only=sum(v == "client" for v in sides.values()))
+
+
+def server_cache(log):
+    keys = re.findall(r"content from \d+ mod\(s\) in .*[/\\]mod-content[/\\]([a-f0-9]{16})$", log, re.M)
+    ready = "[Server thread/INFO]: Done ("
+    saved = "[Server thread/INFO]: Saving worlds"
+    if (len(keys) != 1 or log.count(ready) != 1 or log.find(saved) < log.index(ready)
+            or "wasm mods loaded (15):" not in log or "[Server thread/ERROR]" in log
+            or re.search(r"(?i)trapped|epoch deadline|stopped (?:its )?group|timed out", log)):
+        raise ValueError("Expected one clean dedicated startup and save")
+    return keys[0]
+
+
+def check_server(home, expected, server, log):
+    """Check cached server IDs and actual archives, without trusting paths in the log."""
+    key = server_cache(log)
+    ids = {k: v for k, v in declared_sides(home, expected).items() if v != "client"}
+    if (len(ids) != 104 or read(server / ".horizon-cache/mod-content" / key /
+                                "horizon-enabled-mods.json") != ids):
+        raise ValueError("Unexpected dedicated server mod set")
+    flags = NATIVE["regular"](server / "horizon-mods.txt").read_text(encoding="utf-8-sig").splitlines()
+    if sorted(flags) != sorted(f"mod.{k}:true" for k in ids):
+        raise ValueError("Server enablement differs from the shared mod set")
+    archives = {k + ".hmod": expected[k]["sha256"] for k in ids if expected[k]["kind"] == "mod"}
+    folder = NATIVE["NATIVE"]["directory"](server / "horizon-mods")
+    actual = {p.name: sha256(NATIVE["regular"](p).read_bytes()).hexdigest()
+              for p in folder.iterdir() if p.suffix.lower() == ".hmod"}
+    if actual != archives:
+        raise ValueError("Server packages differ from the reviewed client")
+    return dict(mods=len(ids), archives=len(archives), wasm=15, saved=True)
+
+
+def verify(home, versions, instances, log=None, server=None):
+    home = NATIVE["NATIVE"]["directory"](home.absolute())
+    versions = NATIVE["NATIVE"]["directory"](versions.absolute())
+    row = LOCK["registered"]
+    tag = selected(instances, home, row["sdk"])
+    expected = TAB["pins"]("registered")
+    hashes = TAB["native_sources"]("registered")
+    pins = {k: (p["version"], hashes[k]) for k, p in expected.items() if p["kind"] == "native-mod"}
+    folder = NATIVE["NATIVE"]["directory"](versions / tag)
+    receipt = read(folder / "native-mods.json")
+    check_receipt(receipt, row, pins)
+    for name in (".installed", "horizon-client.exe", "horizon-server.exe"):
+        NATIVE["regular"](folder / name)
+    check_profile(home, expected, read(home.parent / "pack.json"), row)
+    check_build(folder, receipt, pins, home)
+    if NATIVE["WORKSHOP"]["native_options"](hashes) != (True, True):
+        raise ValueError("Expected seed drops and safe quarry output")
+    result = dict(version=row["version"], engine=tag, base=row["base"], enabled=len(expected),
+                  compiled=len(pins), libraries=len(receipt["libraries"]), excluded=[])
+    if log is not None:
+        result["runtime"] = check_session(home, log.read_text(encoding="utf-8-sig"), receipt, expected)
+    if server is not None:
+        folder, output = server
+        result["dedicated"] = check_server(home, expected, folder, output.read_text(encoding="utf-8-sig"))
+    return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("home", type=Path)
+    parser.add_argument("versions", type=Path)
+    parser.add_argument("instances", type=Path, help="Launcher instance list JSON")
+    parser.add_argument("--log", type=Path, help="Also check the client log, cached mod IDs and side declarations")
+    parser.add_argument("--server", nargs=2, type=Path, metavar=("FOLDER", "LOG"),
+                        help="Check the separate dedicated server folder and console log")
+    args = parser.parse_args()
+    try:
+        print(json.dumps(verify(args.home, args.versions, read(args.instances), args.log, args.server), indent=2))
+    except (ValueError, KeyError, OSError, BadZipFile, TypeError) as exc:
+        parser.error(str(exc))

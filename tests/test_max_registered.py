@@ -1,0 +1,182 @@
+"""Modpacks registration, native builds and public registry drift are separate gates."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import runpy
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+CHECK = runpy.run_path(str(ROOT / "tools/max_registered.py"))
+WATCH = runpy.run_path(str(ROOT / "tools/watch-max.py"))
+TAB = CHECK["TAB"]
+ROW = CHECK["LOCK"]["registered"]
+PINS = TAB["pins"]("registered")
+SOURCES = TAB["native_sources"]("registered")
+NATIVE = {k: (PINS[k]["version"], digest) for k, digest in SOURCES.items()}
+
+
+class RegisteredTests(unittest.TestCase):
+    def test_registered_keeps_all_ids_and_only_nine_hook_ports_change(self):
+        previous = TAB["pins"]("cold")
+        self.assertEqual(previous.keys(), PINS.keys())
+        self.assertEqual(len(PINS), 119)
+        self.assertEqual({k for k, v in PINS.items() if v != previous[k]}, ROW["ports"].keys())
+        self.assertEqual({k for k, v in SOURCES.items() if v != CHECK["LOCK"]["native_sources"][k]},
+                         ROW["ports"].keys())
+        self.assertEqual(len(NATIVE), 33)
+        self.assertTrue(all(PINS[k]["kind"] == "native-mod" for k in ROW["ports"]))
+        self.assertEqual(PINS["jei_hzn"], previous["jei_hzn"])
+        self.assertEqual(PINS["jade_horizon"], previous["jade_horizon"])
+
+    def test_world_variant_only_changes_pack_metadata_and_overrides(self):
+        variant = TAB["metadata"]("seeded")
+        self.assertNotEqual(ROW["version"], variant["version"])
+        self.assertNotEqual(ROW["sha256"], variant["sha256"])
+        self.assertEqual(ROW["sdk"], variant["sdk"])
+        self.assertEqual(PINS, TAB["pins"]("seeded"))
+        self.assertEqual(SOURCES, TAB["native_sources"]("seeded"))
+        defaults = [path for path in CHECK["LOCK"]["full"]["overrides"]
+                    if path.startswith(TAB["WORLD_PREFIX"])]
+        self.assertEqual(len(defaults), 14)
+
+    def test_instance_list_requires_the_right_home_and_a_native_version(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp)
+            tag = "native-0ee5716-123456abcdef"
+            row = dict(id="pack:horizon_infinity_max", kind="pack", home=str(path), version=tag, pinned=tag)
+            self.assertEqual(CHECK["selected"]([row], path, ROW["sdk"]), tag)
+            for rows in ([], [row, row], [dict(row, home=str(path.parent))],
+                         [dict(row, pinned=None)], [dict(row, version=None)], [dict(row, pinned=ROW["base"])],
+                         [dict(row, version=ROW["base"], pinned=ROW["base"])],
+                         [dict(row, version="native-0342a42-123456abcdef")],
+                         [dict(row, id="horizon_infinity_max")]):
+                with self.assertRaises(ValueError):
+                    CHECK["selected"](rows, path, ROW["sdk"])
+
+    def test_24_of_33_is_an_incomplete_build_even_if_enabled(self):
+        mods = [dict(id=k, version=v, sha256=h) for k, (v, h) in NATIVE.items()]
+        receipt = dict(mods=mods, left_out=[], profile="optimized", target="client", route="prebuilt",
+                       external_source=False, horizon=ROW["sdk"], horizon_mixins=ROW["mixins"], base=ROW["base"])
+        CHECK["check_receipt"](receipt, ROW, NATIVE)
+        for patch in (dict(mods=[m for m in mods if m["id"] not in ROW["ports"]]),
+                      dict(mods=mods + mods[:1]), dict(left_out=["jei_hzn"]), dict(external_source=True),
+                      dict(target="server"), dict(horizon="0" * 40), dict(base="other"),
+                      dict(mods=mods[:-1] + [dict(mods[-1], sha256="1" * 64)])):
+            with self.assertRaises(ValueError):
+                CHECK["check_receipt"](receipt | patch, ROW, NATIVE)
+
+    def test_live_flags_and_bytes_after_enabling_previously_held_mods(self):
+        with TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            expected = {}
+            for key, kind, folder in (("jei_hzn", "native-mod", "horizon-native-mods"),
+                                      ("jade_horizon", "mod", "horizon-mods")):
+                expected[key] = dict(kind=kind, version="1", sha256=sha256(key.encode()).hexdigest())
+                (home / folder).mkdir()
+                (home / folder / (key + ".hmod")).write_bytes(key.encode())
+            record = dict(id=CHECK["PACK"], version=ROW["version"], sha256=ROW["sha256"],
+                          mods=["jei_hzn 1", "jade_horizon 1"], held_off=["JEI"])
+            flags = home / "horizon-mods.txt"
+            good = b"mod.jei_hzn:true\nmod.jade_horizon:true\n"
+            flags.write_bytes(good)
+            CHECK["check_profile"](home, expected, record, ROW)
+            for bad in (good.replace(b"true", b"false", 1), good + b"mod.jei_hzn:true\n", b""):
+                flags.write_bytes(bad)
+                with self.assertRaisesRegex(ValueError, "enabled"):
+                    CHECK["check_profile"](home, expected, record, ROW)
+            flags.write_bytes(good)
+            (home / "horizon-native-mods/jei_hzn.hmod").write_bytes(b"different")
+            with self.assertRaisesRegex(ValueError, "Changed package"):
+                CHECK["check_profile"](home, expected, record, ROW)
+
+    def test_catalog_requires_exact_pack_and_dependency_rows(self):
+        pins = [dict(id=k, version=p["version"], sha256=p["sha256"]) for k, p in PINS.items()]
+        projects = [dict(id=k, kind=p["kind"], versions=[
+            dict(version=p["version"], file=dict(sha256=p["sha256"]))]) for k, p in PINS.items()]
+        index = dict(projects=projects, schema=1, revoked=[])
+        report = WATCH["compare"](index)
+        self.assertEqual(report["matched"], 119)
+        self.assertFalse(report["listed"])
+        pack = dict(version=ROW["version"], file=dict(sha256=ROW["sha256"]), requires=pins)
+        projects.append(dict(id=CHECK["PACK"], kind="modpack", versions=[pack]))
+        self.assertTrue(WATCH["compare"](index)["listed"])
+        with self.assertRaisesRegex(ValueError, "duplicate project"):
+            WATCH["compare"](index | dict(projects=projects + [projects[-1]]))
+        with self.assertRaisesRegex(ValueError, "Listed Max"):
+            WATCH["compare"](index | dict(projects=projects[:-1] + [
+                dict(projects[-1], versions=[pack, pack])]))
+        with self.assertRaisesRegex(ValueError, "Listed Max"):
+            incorrect = pack | dict(file=dict(sha256="a" * 64))
+            WATCH["compare"](index | dict(projects=projects[:-1] + [
+                dict(projects[-1], versions=[incorrect])]))
+        missing = projects.pop(0)
+        self.assertEqual(WATCH["compare"](index)["gaps"][missing["id"]]["reason"], "unlisted")
+        projects[0]["versions"][0]["file"]["sha256"] = "0" * 64
+        self.assertEqual(WATCH["compare"](index)["gaps"][projects[0]["id"]]["reason"], "sha256")
+        index["revoked"] = [dict(id=CHECK["PACK"])]
+        with self.assertRaisesRegex(ValueError, "Revoked"):
+            WATCH["compare"](index)
+        index["revoked"] = []
+        pack["requires"] = pins[:-1]
+        with self.assertRaisesRegex(ValueError, "Listed Max"):
+            WATCH["compare"](index)
+
+    def test_original_module_verifier_rejects_missing_duplicate_and_changed_archives(self):
+        verifier = runpy.run_path(str(ROOT / "tools/max_modules.py"))
+        verify = verifier["verify"]
+        with TemporaryDirectory() as root:
+            first = next(verifier["build_modules"](Path(root)))
+        for copies, message in (([first], "Missing"), ([first, first], "duplicate"),
+                                ([first + b"changed"], "does not match")):
+            with patch.dict(verify.__globals__, build_modules=lambda path: iter(copies)):
+                with self.assertRaisesRegex(ValueError, message):
+                    verify()
+
+    def test_dedicated_log_requires_one_run_and_saved_worlds(self):
+        rows = ["Horizon: wasm mods loaded (15): initialized",
+                "Horizon: content from 105 mod(s) in lab/mod-content/1234567890abcdef",
+                "[Server thread/INFO]: Done (88s)!",
+                "[Server thread/INFO]: Saving worlds"]
+        log = "\n".join(rows)
+        self.assertEqual(CHECK["server_cache"](log), "1234567890abcdef")
+        for invalid in (log.replace("1234567890abcdef", "../bad"), log.replace("(15)", "(14)"),
+                        log + "\n" + log, log + "\nwasm trapped", log + "\n[Server thread/ERROR]",
+                        "\n".join(rows[:3]), "\n".join(rows[:2] + rows[2:][::-1])):
+            with self.assertRaises(ValueError):
+                CHECK["server_cache"](invalid)
+
+    def test_launch_evidence_covers_the_rejected_control_and_replacement(self):
+        evidence = json.loads((ROOT / "tests/max-registered.json").read_bytes())
+        old = evidence["previous"]
+        self.assertEqual(old["compiled"] + len(old["excluded"]), len(NATIVE))
+        self.assertEqual(sorted(ROW["ports"]), sorted(old["excluded"]))
+        self.assertFalse(old["played"])
+        self.assertEqual(evidence["install"]["sha256"], ROW["sha256"])
+        self.assertEqual(evidence["install"]["native_held"], len(NATIVE))
+        built = evidence["installed_build"]
+        self.assertEqual(built["enabled"], len(PINS))
+        self.assertEqual(built["compiled"], len(NATIVE))
+        self.assertEqual(built["excluded"], [])
+        self.assertEqual(built["libraries"], len(NATIVE) + 2)
+        self.assertEqual(evidence["dedicated"]["server_mods"], 104)
+        self.assertEqual(built["runtime"]["recipe_viewer"], "jei_hzn")
+        self.assertEqual(built["runtime"]["tooltip"], "jade_horizon")
+        self.assertEqual(evidence["tested_world_defaults"]["audit_after_restart"]["world_packs"], 14)
+        for world in ("MaxShelf", "MaxFoundry"):
+            record = evidence["viewer_tests"][world]
+            self.assertEqual(record["jei_filled"], 9)
+            self.assertEqual(record["first"]["items"], {"cratedelight:apple_crate": 2})
+            self.assertEqual(record["reopen"]["items"], record["first"]["items"])
+        self.assertEqual(evidence["world_override_proposal"]["sha256"], TAB["metadata"]("seeded")["sha256"])
+
+    def test_committed_report_accounts_for_every_project(self):
+        report = json.loads((ROOT / "database/max-registry.json").read_bytes())
+        self.assertEqual(report["candidate"], ROW["version"])
+        self.assertEqual(report["matched"] + len(report["gaps"]), len(PINS))
+        for kind, info in report["counts"].items():
+            keys = {k for k, p in PINS.items() if p["kind"] == kind}
+            self.assertEqual(info, dict(expected=len(keys), matched=len(keys - report["gaps"].keys())))
+        for key, item in report["gaps"].items():
+            self.assertEqual(item["required"], PINS[key]["version"])
