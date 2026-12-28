@@ -113,6 +113,12 @@ Both guests then had their original inventories and positions restored for the f
 
 [XP replay](../../tests/test_workshop_mining_xp.py) · [Harvest, hopper and job replay](../../tests/test_workshop_mining_compat.py)
 
+### Single-player furnace output
+
+In a separate Workshop test world, we switched only AutoPickup from 1.4.21 to .4 and accepted Horizon’s **Back Up and Open** prompt. The owner kept all five Infinity items from the Creative art check. We switched to Survival and supplied four raw gold and one coal in a furnace, then accelerated the smelt. Shift-clicking the output gave four ingots and raised XP from 83 to 87. The recipe counter cleared. Reopening the empty furnace left XP at 87.
+
+After removing the temporary furnace and ingots and returning to Creative, we compared the saved player with Horizon’s backup. The inventory, location and mode matched, with four extra XP. This [replay](../../tests/test_workshop_furnace_owner.py) checks an owner alone. Horizon’s local menu bypasses the guest extraction event, so simultaneous mining by a guest on a locally hosted world still needs testing.
+
 ## Build from source
 
 Use a clean checkout of [Lukarbonite/AutoPickup at 9d61cc9](https://github.com/Lukarbonite/AutoPickup/tree/9d61cc9145d2ec675a8d52500f702b72b4e0aec1/horizon) with LF endings. The release tag for the Java mod lacks the Horizon folder. From the repository root with Horizon SDK 0342a42 and the Rust 1.99.1 toolchain available, run

@@ -12,11 +12,11 @@
 
 **Already using AutoPickup `+infinity.2`?** Run `python tools/install.py --check-workshop` to confirm the installed versions. [Restore the original pair](#restore-the-previous-versions) before installing `.4`. Existing `.2` pairs still pass verification and ordinary repair preserves them. The installer rejects mixed versions and new `.2` installs. For a separate `.2` metadata check, use `--legacy-mining-trial` in place of `--mining-trial` with `workshop-update-lock.py`.
 
-The [two-guest trials](../integrations/autopickup/README.md#results-with-and-without-clumps) covered furnace output with and without Clumps, a player standing on a slab, a thrown bottle’s existing XP orb, wheat, disabled block drops and loaded CPUs. Single-player furnace output, simultaneous bottle impact and mining, large farms and independent powered networks still need testing. Finish crafting orders before moving machines. A loose unit can despawn or reach a collector after the check.
+The [two-guest trials](../integrations/autopickup/README.md#results-with-and-without-clumps) covered furnace output with and without Clumps, a player standing on a slab, a thrown bottle’s existing XP orb, wheat, disabled block drops and loaded CPUs. The [single-player furnace check](../integrations/autopickup/README.md#single-player-furnace-output) also paid once. A local host mining alongside a guest, simultaneous bottle impact and mining, large farms and independent powered networks still need testing. Finish crafting orders before moving machines. A loose unit can despawn or reach a collector after the check.
 
 ## Switch a stopped test profile
 
-1. Finish orders and collect loose items. Stop the client and server on every computer. Back up the test saves.
+1. Finish orders and collect loose items. Stop the client and server on every computer. Back up the test saves. If Horizon shows a version-change warning on reopening, compare the listed changes to the expected trial versions. Choose **Back Up and Open** only when they match.
 2. From the pack source folder, run the [standard repair](workshop-terminal.md#update-workshop) first. The trial accepts current Workshop with standard AE2 `+infinity.4` or job controls `+infinity.7`. Apply native options separately.
 3. Set `$mods` to the folder with the three [exact archives](../pack/workshop-mining.json). Use this order on each computer.
 
