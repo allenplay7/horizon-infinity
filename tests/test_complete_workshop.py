@@ -424,7 +424,7 @@ class CompleteWorkshopTests(unittest.TestCase):
         record = TOOL["read"]("pack/workshop-outlands.json")
         pin = TOOL["read"]("pack/workshop-silver.json")
         TOOL["verify_lock"](record)
-        for revision in ("silver_only", "sha256"):
+        for revision in ("silver_only", "silver_anchors", "sha256"):
             record["world"][pin["file"]] = pin[revision]
             TOOL["verify_lock"](record)
         record["world"][pin["file"]] = "0" * 64

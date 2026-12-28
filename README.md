@@ -8,7 +8,7 @@ An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage 
 
 Use **Minecraft 26.4.1** and **Horizon Nightly `0342a42`**. Open **InfinityOutlandsPlus** for regular Outlands or **InfinityHarvest** for [Workshop](docs/setup.md#install-workshop-with-outlands). Keep existing saves on their original setup. [Recipe viewer fix and tests](docs/outlands-smoke.md) · [Map loading and recovery](docs/map-recovery.md)
 
-**Already using Workshop?** [Update the installed profile](docs/workshop-terminal.md#update-workshop) for [AE2 Name Press crafting](docs/workshop-anchors.md), [silver recipes](docs/workshop-silver.md), [shared crafting CPUs](docs/workshop-terminal.md#keep-the-cpu-display-in-sync) and [cinnamon saplings](docs/workshop-checks.md#cinnamon-saplings-and-xnet-blocks). The same repair [protects DimStorage chests](docs/workshop-dimensional.md) from item loss and duplication across dimensions.
+**Already using Workshop?** [Update the installed profile](docs/workshop-terminal.md#update-workshop) for [AE2 Name Press crafting](docs/workshop-anchors.md), [silver recipes](docs/workshop-silver.md), [salt ore support](docs/workshop-salt.md), [shared crafting CPUs](docs/workshop-terminal.md#keep-the-cpu-display-in-sync) and [cinnamon saplings](docs/workshop-checks.md#cinnamon-saplings-and-xnet-blocks). The same repair [protects DimStorage chests](docs/workshop-dimensional.md) from item loss and duplication across dimensions.
 
 **Running a Workshop quarry?** Apply the [Builder repair](docs/workshop-full.md#prevent-duplicate-quarry-drops) on the host and every client first. The standard build can duplicate drops when storage fills up.
 

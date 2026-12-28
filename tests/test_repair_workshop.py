@@ -96,6 +96,7 @@ class TestWorkshopRepair(unittest.TestCase):
         self.silver_name = "zz_infinity_regions_recipes.zip"
         self.stock_silver_digest = sha256(b"stock silver").hexdigest()
         self.previous_silver_digest = sha256(b"silver only").hexdigest()
+        self.silver_anchors_digest = sha256(b"silver and anchors").hexdigest()
         self.silver_digest = sha256(b"fixed silver").hexdigest()
         world_name = GLOBALS["PAIR"]["WORLD"]
         self.silver = tuple(
@@ -123,7 +124,8 @@ class TestWorkshopRepair(unittest.TestCase):
         self.pins = {
             "pack/workshop-silver.json": {
                 "file": self.silver_name, "original": self.stock_silver_digest,
-                "silver_only": self.previous_silver_digest, "sha256": self.silver_digest,
+                "silver_only": self.previous_silver_digest, "silver_anchors": self.silver_anchors_digest,
+                "sha256": self.silver_digest,
             },
             "pack/tool-wear.json": {
                 "id": "durabilityviewer", "file": self.wear.name, "sha256": self.wear_digest,
@@ -867,6 +869,19 @@ class TestWorkshopRepair(unittest.TestCase):
         self.reuse.assert_not_called()
         self.patch_silver.assert_called_once_with(b"silver only")
         self.assertEqual(self.launcher.rows[1]["version"], NEW)
+        self.assertEqual(self.launcher.builds, 1)
+        self.assertEqual([path.read_bytes() for path in self.silver], [b"fixed silver"] * 2)
+        self.assertEqual(json.loads(self.receipt.read_bytes())["world"][self.silver_name], self.silver_digest)
+
+    def test_salt_tag_repair_updates_both_worlds_without_a_native_build(self):
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.set_silver_revision(b"silver and anchors")
+        self.reuse.reset_mock()
+
+        self.assertTrue(REPAIR(self.launcher, self.versions)[1])
+        self.assertFalse(REPAIR(self.launcher, self.versions)[1])
+        self.reuse.assert_not_called()
+        self.patch_silver.assert_called_once_with(b"silver and anchors")
         self.assertEqual(self.launcher.builds, 1)
         self.assertEqual([path.read_bytes() for path in self.silver], [b"fixed silver"] * 2)
         self.assertEqual(json.loads(self.receipt.read_bytes())["world"][self.silver_name], self.silver_digest)

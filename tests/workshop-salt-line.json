@@ -1,0 +1,66 @@
+{
+  "assistance": [
+    "Located the vein by coordinates, opened a passage and teleported the players.",
+    "Supplied a crafting table, three cobblestone, one stick, equipment, power and a calibration input.",
+    "Stepped server ticks and supplied each ore type separately for the Miner."
+  ],
+  "processing": {
+    "guests": 2,
+    "ticks_per_salt": 141,
+    "fe_per_tick": 320,
+    "calibration_salt": 1,
+    "mined_batch": {"brine_mb": 30, "oxidizer_fe": 16000, "crystallizer_fe": 90240, "salt": 2},
+    "reprocessing": {"consumed": 1, "returned": 1, "total_fe": 53120},
+    "saved": {"barrel": 5, "crystallizer": 1, "miner": 2}
+  },
+  "mining": {
+    "seed": 4242,
+    "deposit": [600, 40, -181],
+    "observed_ore_blocks": 5,
+    "ore": "expandeddelight:salt_ore",
+    "rock": "expandeddelight:salt_rock",
+    "rocks_mined": 1,
+    "pickaxe": "minecraft:stone_pickaxe",
+    "damage_before_after": [9, 10]
+  },
+  "mortar": {
+    "item": "expandeddelight:mortar_and_pestle",
+    "grid": {"100": "minecraft:cobblestone", "101": "minecraft:stick", "102": "minecraft:cobblestone", "104": "minecraft:cobblestone"},
+    "ground_salt": "expandeddelight:ground_salt",
+    "ground_salt_yield": 2
+  },
+  "oxidizer": {
+    "input_supplied_by_command": {"expandeddelight:ground_salt": 1, "minecraft:redstone": 2},
+    "recipe": "mekanism:oxidizing/brine",
+    "ticks": 100,
+    "fe_per_tick": 80,
+    "fe_per_redstone": 4000,
+    "transfer_ticks": 2,
+    "brine_mb": 15
+  },
+  "crystallizer": {
+    "recipe": "mekanism:crystallizing/salt",
+    "profile_multiplier": 10,
+    "world_multiplier": 16,
+    "speed_upgrades": 1,
+    "energy_supplied_by_command_fe": 2240,
+    "paid_ticks": 7,
+    "starved_ticks": 5,
+    "remaining_brine_mb": 15,
+    "existing_barrel_salt": 3
+  },
+  "tag": {
+    "id": "c:ores/salt",
+    "member": "data/c/tags/block/ores/salt.json",
+    "ores": ["expandeddelight:salt_ore", "expandeddelight:deepslate_salt_ore"],
+    "before_sha256": "91c80323a5105588895682e0b29fce6481dc84334355d44855ee2c5ca13ee323",
+    "after_sha256": "2ebf88cb1b411f668476679d1633f18eb27cfb9b6a6879fb20ea74b12009c35d"
+  },
+  "miner": {
+    "assembly_blocks_used": 52,
+    "max_progress": 30,
+    "output": "mekanism:salt",
+    "outputs_after_each_ore": [1, 2],
+    "component_damage_after_each_ore": [1, 2]
+  }
+}

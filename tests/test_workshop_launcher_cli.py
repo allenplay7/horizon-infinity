@@ -30,12 +30,17 @@ class WorkshopLauncherCliTests(unittest.TestCase):
             installed = {"home": str(home), "version": "temporary"}
             for pin, label in ((stock, "standard"), (pair["controls_pin"](stock), "job controls")):
                 record = {side: {"ae2_horizon": pin["sha256"]} for side in pair["SIDES"]}
+                silver = pair["read"]("pack/workshop-silver.json")
+                current = label == "standard"
+                record["world"] = {silver["file"]: silver["sha256" if current else "silver_anchors"]}
                 (root / pair["RECEIPT"]).write_text(json.dumps(record))
                 out = io.StringIO()
                 with patch.dict(WORKSHOP["main"].__globals__, NATIVE=native, install=Mock(return_value=installed)):
                     with redirect_stdout(out):
                         WORKSHOP["main"](options)
                 self.assertIn(f"Workshop AE2 {pin['version']} ({label})", out.getvalue())
+                expected = "installed." if current else "missing. Run the Workshop repair"
+                self.assertIn("Workshop salt ore tag " + expected, out.getvalue())
                 self.assertIn("extra seeds disabled", out.getvalue())
                 self.assertIn("verified output rollback", out.getvalue())
 

@@ -48,12 +48,12 @@ class ExclusionAuditTests(unittest.TestCase):
         for name in AUDIT["EXCLUDED"]:
             self.assertTrue(pins[name]["reason"])
 
-    def test_checked_report_tracks_current_pins(self):
+    def test_checked_report_tracks_recorded_pins(self):
         report = json.loads((ROOT / "tests/supplement-exclusions.json").read_bytes())
         world = json.loads((ROOT / "pack/workshop-outlands.json").read_bytes())["world"]
         self.assertEqual(report["baseline"]["workshop_world_zips"], sorted(world))
         silver = json.loads((ROOT / "pack/workshop-silver.json").read_bytes())
-        self.assertEqual(report["baseline"]["recipes_sha256"], silver["sha256"])
+        self.assertEqual(report["baseline"]["recipes_sha256"], silver["silver_anchors"])
         self.assertEqual(report["baseline"]["client"], {"native": 33, "resources": 3, "wasm": 86})
         pins = AUDIT["STAGE"]["read_lock"]()
         for name in AUDIT["EXCLUDED"]:

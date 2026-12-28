@@ -18,6 +18,7 @@ REPORT = json.loads((ROOT / "tests/workshop-economy.json").read_bytes())
 CACHE = Path(os.getenv("INFINITY_CACHE", ROOT / ".cache"))
 REGIONS = CACHE / "regions_unexplored.hmod"
 ORES = CACHE / "vastores-0.4.1.hmod"
+QA = os.getenv("INFINITY_OUTLANDS_CPU_DIR")
 
 
 def parsed(name, inputs, pattern=None):
@@ -185,6 +186,23 @@ class WorkshopEconomyTests(unittest.TestCase):
             path = "data/m/recipe/part.json"
             TOOL["layer_world"]([("a", path, {}), ("b", path, {"result": "other"})], [])
 
+    def test_salt_upgrade_appends_only_the_block_tag(self):
+        encoded = b'{"replace": false, "values": ["expandeddelight:salt_ore", "expandeddelight:deepslate_salt_ore"]}'
+        original = BytesIO()
+        with ZipFile(original, "w") as archive:
+            archive.writestr("pack.mcmeta", b"existing metadata")
+            archive.writestr("data/c/tags/item/ores/salt.json", encoded)
+        after = SILVER["_append_salt_tag"](original.getvalue())
+        with ZipFile(original) as old, ZipFile(BytesIO(after)) as new:
+            self.assertEqual(new.namelist(), old.namelist() + [SILVER["SALT_TAG"]])
+            self.assertEqual(after[:old.start_dir], original.getvalue()[:old.start_dir])
+            for name in old.namelist():
+                self.assertEqual(new.read(name), old.read(name))
+            self.assertEqual(new.read(SILVER["SALT_TAG"]), encoded)
+            self.assertEqual(new.getinfo(SILVER["SALT_TAG"]).create_system, 0)
+        with self.assertRaisesRegex(ValueError, "already has the salt ore block tag"):
+            SILVER["_append_salt_tag"](after)
+
     @unittest.skipUnless(REGIONS.is_file() and ORES.is_file(), "needs the two pinned archive inputs")
     def test_stock_and_silver_upgrade_preserve_regions_recipes(self):
         generate = runpy.run_path(str(ROOT / "integrations/recipes/resolve-regions.py"))
@@ -196,10 +214,14 @@ class WorkshopEconomyTests(unittest.TestCase):
         after = SILVER["payload"](before)
         middle = SILVER["build"](before, anchors=False)
         self.assertEqual(hashlib.sha256(middle).hexdigest(), PIN["silver_only"])
+        previous = SILVER["build"](before)
+        self.assertEqual(hashlib.sha256(previous).hexdigest(), PIN["silver_anchors"])
+        self.assertEqual(after, SILVER["payload"](previous))
         self.assertEqual(after, SILVER["payload"](middle))
         self.assertEqual(hashlib.sha256(after).hexdigest(), PIN["sha256"])
         with ZipFile(BytesIO(before)) as old, ZipFile(BytesIO(after)) as new:
-            self.assertEqual(set(new.namelist()) - set(old.namelist()), set(SILVER["recipes"]() | SILVER["anchor_changes"]()))
+            changes = set(SILVER["recipes"]() | SILVER["anchor_changes"]()) | {SILVER["SALT_TAG"]}
+            self.assertEqual(set(new.namelist()) - set(old.namelist()), changes)
             anchor = json.loads(new.read(SILVER["ANCHOR_RECIPE"]))
             self.assertEqual(anchor["ingredients"][0], "#ae2:knife")
             self.assertEqual(len(anchor["ingredients"][1]), 6)
@@ -209,6 +231,22 @@ class WorkshopEconomyTests(unittest.TestCase):
                 self.assertEqual(new.read(path), old.read(path))
         with self.assertRaises(ValueError):
             SILVER["payload"](after)
+
+    @unittest.skipUnless(QA, "needs the local Workshop Regions ZIP fixtures")
+    def test_stopped_regions_archives_match_reviewed_upgrade(self):
+        qa = Path(QA)
+        relative = Path("InfinityHarvest/datapacks") / PIN["file"]
+        original = (qa / "workshop-compact011/server" / relative).read_bytes()
+        self.assertEqual(hashlib.sha256(original).hexdigest(), PIN["silver_anchors"])
+        upgraded = SILVER["payload"](original)
+        self.assertEqual(hashlib.sha256(upgraded).hexdigest(), PIN["sha256"])
+        west = qa / "workshop-core-pair/west"
+        for directory in (west / "saves", west / "Workshop/server"):
+            with self.subTest(world=directory.name):
+                observed = (directory / relative).read_bytes()
+                if hashlib.sha256(observed).hexdigest() == PIN["silver_anchors"]:
+                    observed = SILVER["payload"](observed)
+                self.assertEqual(observed, upgraded)
 
     @unittest.skipUnless(all(os.getenv(k) for k in ("INFINITY_WORKSHOP_INSTANCE", "INFINITY_ECONOMY_JAR",
                                                    "INFINITY_ECONOMY_TAGS")), "needs stopped Workshop and vanilla inputs")
@@ -220,7 +258,7 @@ class WorkshopEconomyTests(unittest.TestCase):
     def test_every_knife_and_ingot_combination_returned_the_tool(self):
         evidence = json.loads((ROOT / "tests/workshop-anchors.json").read_bytes())
         self.assertEqual(evidence["before_zip"], PIN["silver_only"])
-        self.assertEqual(evidence["after_zip"], PIN["sha256"])
+        self.assertEqual(evidence["after_zip"], PIN["silver_anchors"])
         knives = {"ae2:certus_quartz_cutting_knife", "ae2:nether_quartz_cutting_knife"}
         iron = "minecraft:iron_ingot"
         non_iron = set(evidence["previous_metal_tag"]) - {iron}
@@ -237,8 +275,8 @@ class WorkshopEconomyTests(unittest.TestCase):
                 self.assertEqual(row["inventory_change"], {metal: -1, expected[0]: expected[1]})
                 self.assertEqual(row["remainder"], [row["knife"], 1])
 
-    def test_report_matches_world_revision(self):
-        self.assertEqual(REPORT["world_packs"][PIN["file"]], PIN["sha256"])
+    def test_report_preserves_measured_world_revision(self):
+        self.assertEqual(REPORT["world_packs"][PIN["file"]], PIN["silver_anchors"])
         self.assertEqual(REPORT["filters"]["swap_rules"], 260)
         self.assertFalse(REPORT["filters"]["skipped_rules"])
         self.assertFalse(REPORT["conversion_check"]["positive_gain_circuits"])

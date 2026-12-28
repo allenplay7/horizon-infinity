@@ -50,6 +50,10 @@ python tools/complete-workshop.py .\trial --check
 
 Fresh installations use AE2 `+infinity.4`. The [optional controls repair](workshop-terminal.md#try-job-specific-controls) adds job-specific CPU buttons and recovery for a cancelled order that stayed paused. Match the version on every computer.
 
+## Salt and brine
+
+[Turn one mined salt rock into two Mekanism salt](workshop-salt.md). The Workshop repair also adds the block tag for both salt ore variants used by the Nexus Miner.
+
 ## Mekanism upgrade settings
 
 The standard Workshop multiplier is **10**. An optional local build supports ATM10’s **16** on the host. With one Speed Upgrade, an Enrichment Chamber takes 141 powered ticks instead of 149. [Machine costs and two-player test](atm-settings.md#enrichment-chamber-test)

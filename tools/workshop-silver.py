@@ -1,4 +1,4 @@
-"""Repair Workshop silver conversions and separate AE2 cable anchors from name presses."""
+"""Repair Workshop silver recipes, AE2 cable anchors and the salt ore block tag."""
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -12,6 +12,8 @@ INGOT = "#c:ingots/silver"
 DUST = "#c:dusts/silver"
 RAW = "#c:raw_materials/silver"
 LITERAL = {INGOT: "vastores:silver_ingot", DUST: "vastores:silver_dust", RAW: "vastores:raw_silver"}
+SALT_TAG = "data/c/tags/block/ores/salt.json"
+SALT_ORES = ("expandeddelight:salt_ore", "expandeddelight:deepslate_salt_ore")
 
 
 def recipes():
@@ -112,11 +114,25 @@ def build(original, *, anchors=True):
     return output.getvalue()
 
 
+def _append_salt_tag(base):
+    output = BytesIO(base)
+    with ZipFile(output, "a") as archive:
+        if SALT_TAG in archive.namelist():
+            raise ValueError("Workshop Regions recipe ZIP already has the salt ore block tag")
+        member = ZipInfo(SALT_TAG)
+        member.create_system = 0
+        archive.writestr(member, json.dumps({"replace": False, "values": SALT_ORES}, sort_keys=True).encode())
+    return output.getvalue()
+
+
 def payload(original: bytes) -> bytes:
     pin = json.loads((ROOT / "pack/workshop-silver.json").read_bytes())
     if pin["file"] != NAME or pin["original"] != BASE["world"][NAME]:
         raise ValueError("Unexpected Workshop silver upgrade input")
-    data = build(original)
+    base = original if sha256(original).hexdigest() == pin["silver_anchors"] else build(original)
+    if sha256(base).hexdigest() != pin["silver_anchors"]:
+        raise ValueError("Unexpected Workshop silver and anchors ZIP")
+    data = _append_salt_tag(base)
     if sha256(data).hexdigest() != pin["sha256"]:
         raise ValueError("Unexpected Workshop silver upgrade output")
     return data

@@ -1,6 +1,7 @@
 """Exercise the optional Mekanism archive with the cached Workshop pair."""
 
 from contextlib import redirect_stderr
+from hashlib import sha256
 from io import StringIO
 import json
 import os
@@ -121,6 +122,11 @@ class MekRepairIntegrationTests(unittest.TestCase):
             archive = Path(ARCHIVE)
             before = {path: path.read_bytes() for path in (root / "combined.json", root / "workshop-outlands.json",
                                                             server / "server.toml")}
+            pair = INSTALL["PAIR"]
+            pin = pair["read"]("pack/workshop-silver.json")
+            packs = pair["silver_paths"](root, home, pin)
+            before.update({path: path.read_bytes() for path in packs})
+            self.assertEqual({sha256(before[path]).hexdigest() for path in packs}, {pin["silver_anchors"]})
             configs = [profile / "config" / MEK["CONFIG"] for profile in (home, server)]
             project = root / "native-source/mekanism"
             original_check = INSTALL["check_home"]
@@ -149,6 +155,7 @@ class MekRepairIntegrationTests(unittest.TestCase):
             installed, changed = repair(launcher, versions, mek_upgrades=archive)
             self.assertTrue(changed)
             self.assertNotEqual(installed["version"], initial)
+            self.assertEqual({sha256(path.read_bytes()).hexdigest() for path in packs}, {pin["sha256"]})
             self.assertEqual(MEK["verify_source"](project), MEK["CANDIDATE"])
             self.assertEqual([p.read_bytes() for p in configs], [MEK["CONFIG_BYTES"]] * 2)
             runpy.run_path(str(TOOLS / "workshop-update-lock.py"))["main"]([str(home), "--mek-upgrades"])

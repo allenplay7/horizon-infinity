@@ -219,7 +219,8 @@ def repair(launcher, versions, *, safe_quarry=False, atm_seeds=False, mek_upgrad
     update_wear = recorded["client"].get(wear["id"]) == wear["source"]["sha256"]
     silver_before = recorded["world"].get(silver["file"])
     update_silver = bool(silver_before and silver_before != silver["sha256"]
-                         and silver_before in (silver["original"], silver.get("silver_only")))
+                         and silver_before in (silver["original"], silver.get("silver_only"),
+                                               silver.get("silver_anchors")))
     update_native = combined != new_hashes
     if not update_native:
         archive_before = PAIR["repair_archive_digest"](recorded, ae2)

@@ -414,6 +414,11 @@ def main(args):
     hashes = json.loads(receipt.read_bytes())["native_sources"]
     source = hashes[SEEDS["MOD"]]
     installed = json.loads((receipt.parent / PAIR["RECEIPT"]).read_bytes())
+    silver = PAIR["read"]("pack/workshop-silver.json")
+    if installed["world"].get(silver["file"]) == silver["sha256"]:
+        print("Workshop salt ore tag installed.")
+    else:
+        print("Workshop salt ore tag missing. Run the Workshop repair to update both world packs.")
     ae2 = PAIR["read"]("pack/workshop-terminal.json")["ae2"]
     digest = installed["client"]["ae2_horizon"]
     if digest == ae2["sha256"]:

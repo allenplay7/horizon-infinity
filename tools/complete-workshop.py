@@ -262,7 +262,7 @@ def silver_paths(root, client, pin):
 
 
 def silver_payload(originals, pin, *, expected):
-    if (expected not in (pin["original"], pin.get("silver_only"))
+    if (expected not in (pin["original"], pin.get("silver_only"), pin.get("silver_anchors"))
             or any(hashlib.sha256(original).hexdigest() != expected for original in originals)):
         raise ValueError("Unexpected original Workshop silver datapack")
     patched = tool("workshop-silver")["payload"](originals[0])
@@ -489,7 +489,7 @@ def verify_lock(record, *, previous_ae2=False, prior_archive=False):
     if name != "zz_infinity_regions_recipes.zip" or pins["world"][name] != silver["original"]:
         raise ValueError("Unexpected Workshop silver datapack pin")
     silver_digest = record["world"].get(name)
-    if silver_digest and silver_digest in (silver["sha256"], silver.get("silver_only")):
+    if silver_digest and silver_digest in (silver["sha256"], silver.get("silver_only"), silver.get("silver_anchors")):
         pins["world"][name] = silver_digest
     wear = read("pack/tool-wear.json")
     key = wear["id"]
