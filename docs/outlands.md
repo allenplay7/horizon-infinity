@@ -74,7 +74,17 @@ In a [separate Survival copy](../tests/outlands-exploration.json) we put the fir
 | Nether fortress near `-96, 61, 144` | A blaze dropped three rods. The spawner at `-98, 61, 183` reset its delay and a new blaze appeared. |
 | Wither on a test platform | A batch of 38 summoned Wither skeletons yielded three skulls. We mined four soul sand, built the Wither and collected one Nether Star after nine damaging sword hits. |
 
-**The second Core used the gathered star and four of the five shards.** We supplied two Engineering Processors and two Resonance Relays already tested in the first run. The inventory matched after reopening, including one shard and the new Core. XP stayed at 781 through the craft and reload. The original four items were still in the Ender Chest.
+We also checked the [same eight chests](../tests/outlands-city-return.json) in the assisted InfinityBlaze campaign on seed 1 with AE2 +infinity.7 and JEI .3. We used coordinate travel, resistance and night vision in Survival. All eight matched the earlier run by slot, item and count. These three held the five shards.
+
+| Chest coordinates | Echo shards |
+| --- | ---: |
+| `-1856, -49, 1188` | 1 |
+| `-1891, -50, 1203` | 2 |
+| `-1833, -49, 1294` | 2 |
+
+The [saved-world check](../tests/test_outlands_city_return.py) found all 89 remaining chest stacks in their expected slots. The five shards came back to camp in the player’s inventory. The trophy chest still held the first Core and the supplied shell and dragon’s breath. XP stayed at 275 and all 15 reward records were unchanged.
+
+**The second Core in the earlier exploration run used the gathered star and four of the five shards.** We supplied two Engineering Processors and two Resonance Relays already tested in the first run. The inventory matched after reopening, including one shard and the new Core. XP stayed at 781 through the craft and reload. The original four items were still in the Ender Chest.
 
 We used coordinates, teleports, protective effects, Strength, a Looting III sword and supplied equipment. We raised the target to 55–64 ticks per second for the breath, spawner and skeleton tests, returning to 20 after each. This checks the sources and crafting recipe. It leaves travel, gearing, unassisted combat and multiplayer exploration open.
 
