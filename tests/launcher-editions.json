@@ -1,0 +1,141 @@
+{
+  "launcher": "0.2.147",
+  "game": "26.4.1",
+  "platform": "Windows",
+  "date": "2026-12-28",
+  "method": "Stock launcher command line. Outlands used the public catalog. All three also installed side by side into a clean game folder from a local candidate index. The launcher verified dependencies and registered three different pack folders. Play used a signed-in launcher with offscreen rendering.",
+  "editions": {
+    "horizon_infinity": {
+      "sha256": "33b4f2502db2bfc56bfb4464e182230e38179df8b42f741198458115ea68bf87",
+      "mods": 49,
+      "version": "0.1.0-rc.4",
+      "0342a42": {
+        "chunks": 117,
+        "frames": 7525,
+        "meshed_sections": 1862,
+        "error": null,
+        "player": [
+          160.5,
+          78.0,
+          160.5
+        ]
+      },
+      "0ee5716": {
+        "chunks": 117,
+        "frames": 6720,
+        "meshed_sections": 1872,
+        "error": null,
+        "player": [
+          160.5,
+          78.0,
+          160.5
+        ]
+      }
+    },
+    "horizon_infinity_plus": {
+      "sha256": "84010c9efb094a49b33e536dc5eb0607cef392e5901b8545f23eb2a68cb21f34",
+      "mods": 52,
+      "version": "0.1.0-rc.1",
+      "build": "0ee5716",
+      "craft": {
+        "tier": "plus",
+        "stage": "craft",
+        "chunks": 117,
+        "world": "InfinityPlus",
+        "block_pos": [
+          160,
+          78,
+          160
+        ],
+        "gamemode": "survival",
+        "table": [
+          161,
+          78,
+          160
+        ],
+        "items": {
+          "cratedelight:apple_crate": 1
+        },
+        "frames": 990,
+        "late_leave_notice": true
+      },
+      "reopen": {
+        "tier": "plus",
+        "stage": "reopen",
+        "chunks": 117,
+        "world": "InfinityPlus",
+        "block_pos": [
+          160,
+          78,
+          160
+        ],
+        "gamemode": "survival",
+        "table": [
+          161,
+          78,
+          160
+        ],
+        "items": {
+          "cratedelight:apple_crate": 1
+        },
+        "frames": 581,
+        "late_leave_notice": true
+      }
+    },
+    "horizon_infinity_max": {
+      "sha256": "cc908c2aaf38029c7620e5b527a024a7020612d7bcf3b85c9fd052caeaa4a127",
+      "mods": 56,
+      "version": "0.1.0-rc.1",
+      "build": "0ee5716",
+      "craft": {
+        "tier": "max",
+        "stage": "craft",
+        "chunks": 117,
+        "world": "InfinityMax",
+        "block_pos": [
+          160,
+          78,
+          160
+        ],
+        "gamemode": "survival",
+        "table": [
+          161,
+          78,
+          160
+        ],
+        "items": {
+          "ae2:certus_quartz_crystal": 1,
+          "cratedelight:apple_crate": 1,
+          "infinity_nexus_core:advanced_component": 1
+        },
+        "frames": 892,
+        "late_leave_notice": true
+      },
+      "reopen": {
+        "tier": "max",
+        "stage": "reopen",
+        "chunks": 117,
+        "world": "InfinityMax",
+        "block_pos": [
+          160,
+          78,
+          160
+        ],
+        "gamemode": "survival",
+        "table": [
+          161,
+          78,
+          160
+        ],
+        "items": {
+          "ae2:certus_quartz_crystal": 1,
+          "cratedelight:apple_crate": 1,
+          "infinity_nexus_core:advanced_component": 1
+        },
+        "frames": 424,
+        "late_leave_notice": true
+      }
+    }
+  },
+  "scope": "Assisted Survival. Supplied nine apples and a table to test crafting and restart. On Max two additional items were supplied for persistence checks. No automation, multiplayer, GUI clicks or full progression tested in these new editions."
+}

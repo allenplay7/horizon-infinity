@@ -2,11 +2,13 @@
 
 An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage network, explore new structures or start a factory.
 
-**[Download RC3 for full Outlands and Workshop](https://github.com/allenplay7/horizon-infinity/releases/download/v0.1.0-rc.3/Horizon-Infinity-0.1.0-rc.3.zip)** · [What changed and how to update](docs/rc3.md) · [Windows setup](docs/setup.md)
+**[Install with Horizon Launcher](registry/README.md#install-with-horizon-launcher)** · [Choose a launcher edition](registry/README.md#launcher-editions) · [Outlands mod list](registry/README.md#included-mods)
+
+Open **Mods → Horizon → Modpacks**, search for **Horizon Infinity**, and choose **Import as an instance** once. Scroll down to the installed packs and use **Play** beside your edition. Launcher 0.2.147 can leave Home on the previous instance.
 
 ![Infinity Core, Resonance Relay, silver ingot, refined glowstone ingot and Frontier Beacon Core](integrations/textures/infinity-items.png)
 
-**[Install Outlands in Horizon Launcher](registry/README.md#install-with-horizon-launcher)** · [RC4 mod list](registry/README.md#included-mods) · [Windows install and selection helper](registry/README.md#windows-shortcut). After import, scroll down **Modpacks** and choose **Play** beside the installed pack. The launcher may leave the previous instance selected. The registry edition focuses on exploration and building.
+**[Download RC3 for full Outlands and Workshop](https://github.com/allenplay7/horizon-infinity/releases/download/v0.1.0-rc.3/Horizon-Infinity-0.1.0-rc.3.zip)** · [What changed and how to update](docs/rc3.md) · [Windows setup](docs/setup.md)
 
 [Development snapshot](https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip) · [Browse the mod list](https://allenplay7.github.io/horizon-infinity/)
 

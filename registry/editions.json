@@ -1,0 +1,43 @@
+{
+  "baseline_sha256": "33b4f2502db2bfc56bfb4464e182230e38179df8b42f741198458115ea68bf87",
+  "plus": {
+    "version": "0.1.0-rc.1",
+    "description": "Keep the Outlands exploration pack and add food crates, Silk Touch spawners and craftable Nether Stars. Start a fresh world.",
+    "add": {
+      "cratedelight": {
+        "version": "26.7.1-horizon.3",
+        "sha256": "1c4089becedfde7fc6bd3123c1f00deef25c622f87c3ce5e90c5638c502f9160"
+      },
+      "netherstarrecipe": {
+        "version": "1.0.0",
+        "sha256": "8ce5770dc39156b64f872938e810e6cc037b8d711a82374eaf4e228adda9b266"
+      },
+      "silk_spawners": {
+        "version": "1.3.0",
+        "sha256": "8e5299ed7459298290303d44cb5f45407f21c0e7fd995a8980457468c55b6f82"
+      }
+    }
+  },
+  "max": {
+    "version": "0.1.0-rc.1",
+    "description": "Experimental. Plus with Regions Unexplored, AE2 storage, Chunk Map and Infinity Nexus Core. Use a new test world and avoid busy crafting CPUs.",
+    "add": {
+      "ae2_horizon": {
+        "version": "0.8.7-preview.12.1",
+        "sha256": "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952"
+      },
+      "chunkmap": {
+        "version": "0.3.0",
+        "sha256": "6742347f25ee2a6e34dfbfc1f8c9b1054f675a56ebc1a969ffad61fd52f4b4f0"
+      },
+      "infinity_nexus_core": {
+        "version": "1.0.2",
+        "sha256": "015f388ae694bba7ca30123d6a6e6a059b5ec66462af0b53877322ab273f8a3f"
+      },
+      "regions_unexplored": {
+        "version": "0.5.12",
+        "sha256": "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e"
+      }
+    }
+  }
+}

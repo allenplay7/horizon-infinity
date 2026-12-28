@@ -4,13 +4,25 @@
 
 Explore villages, collect metals from Vast Ores and carry a quarry's worth of stone home in compressed blocks. This standalone edition has 49 pinned packages and six display settings. It needs no native compiler. For machines, quests, Infinity items and world packs, use the separate [full RC3 installer](../docs/setup.md).
 
+## Launcher editions
+
+We maintain three separate launcher IDs. Each edition gets its own settings and saves. The Plus and Max builds below are local release candidates awaiting public submission. Only Outlands is currently listed.
+
+| Search for | Mods | Who should choose it |
+| --- | ---: | --- |
+| [Horizon Infinity: Outlands](https://playhorizon.dev/mods/horizon_infinity) | 49 | Our most tested launcher edition. Choose this one for a long-running world. |
+| Horizon Infinity: Plus | 52 | Outlands with food crates, Silk Touch spawners and craftable Nether Stars. |
+| Horizon Infinity: Max | 56 | Experimental. Plus with AE2 storage, Chunk Map, Infinity Nexus Core and Regions Unexplored. Try a new test world first. |
+
+The catalog requires published mod versions. [Why Max has fewer mods than Workshop](editions.md#coverage). For a server, match the edition, version and supported engine. The RC4 server instructions here apply only to Outlands.
+
 ## Install with Horizon Launcher
 
-1. Open **Mods → Horizon → Modpacks**. Choose **Horizon Infinity: Outlands**. The [official listing](https://github.com/horizon-rust/horizon-mods/blob/main/mods/horizon_infinity.toml) now offers **0.1.0-rc.4**. If you see RC2, check whether you are looking at an existing installation. Read [Updating RC2 to RC4](#updating-rc2-to-rc4) before importing over it.
-2. Choose **Import as an instance** once. The catalog can still show Import at 100%. Scroll down the **Modpacks** page to the installed packs and find **Horizon Infinity: Outlands**. Its sidebar icon can take you straight back to this page.
-3. Choose **Play** on the installed row. The Home button can still start the previously selected instance. Use a prepared **Minecraft 26.4.1** with **Horizon Nightly 2026-12-25** (`0342a42`) for the tested setup. Start a new world and keep saves from other editions separate.
+1. Open **Mods → Horizon → Modpacks**. Search for **Horizon Infinity**. Choose **Horizon Infinity: Outlands** for the most tested build. The [official listing](https://github.com/horizon-rust/horizon-mods/blob/main/mods/horizon_infinity.toml) now offers **0.1.0-rc.4**. If you see RC2, check whether you are looking at an existing installation. Read [Updating RC2 to RC4](#updating-rc2-to-rc4) before importing over it.
+2. Choose **Import as an instance** once. The catalog can still show Import at 100%. Scroll down the **Modpacks** page to the installed packs and find the edition you imported. Its sidebar icon can take you straight back to this page.
+3. Choose **Play** on the installed row. The Home button can still start the previously selected instance. Use **Minecraft 26.4.1**. Outlands launched on **2026-12-25** (`0342a42`) and **2026-12-28** (`0ee5716`). We tested Plus and Max on the latter build. Start a new world and keep saves from other editions separate.
 
-A downloaded `.hpack` is a registry archive. The launcher's **Import a pack file** picker accepts different formats.
+No Python, script, ZIP or separate installer is needed for a listed pack. A downloaded `.hpack` is a registry archive. The launcher's **Import a pack file** picker accepts different formats.
 
 ## Install RC2 on Windows
 
@@ -80,6 +92,8 @@ Launch RC4 and connect to `127.0.0.1` with the port you chose. Press **Ctrl+C** 
 - Press **I** to toggle equipment details. Inventory HUD shows equipment wear. The totem count sits near the upper left.
 
 ## What passed
+
+**Launcher Play.** With a signed-in Windows launcher we started Outlands from its own instance on both tested builds. Both rendered 117 chunks and saved a new world. The Plus and Max candidates passed an [assisted crafting and restart test](editions.md#testing). [Recorded results](../tests/launcher-editions.json)
 
 **Public RC4 install.** After [registry update #4272](https://github.com/horizon-rust/horizon-mods/pull/4272), stock Windows Launcher 0.2.147 selected RC4 from its public catalog in a clean folder with no prepared engine. Its terminal installer verified 49 archives and applied six settings. The launcher registered one Outlands instance but kept Horizon selected. The shortcut installed and selected a fresh profile and worked again on that profile. A separate reinstall preserved all 23 save files. The server staging tool verified all 36 server packages.
 
