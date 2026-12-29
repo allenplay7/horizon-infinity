@@ -108,9 +108,13 @@ def check_session(home, log, receipt, expected, target="registered", *, server_l
     cache = jade["session_cache"](home, log)
     viewer = jade["session"](home, log)
     TAB["runtime_files"](home, cache, receipt, target)
+    if target == "world-gems" and "wasm mods loaded (31):" not in log:
+        raise ValueError("Missing world-gems client WASM startup count")
     sides = declared_sides(home, expected)
     if read(cache / "horizon-enabled-mods.json") != sides:
         raise ValueError("The game did not load the declared mod sides")
+    if target in TAB["NIGHTLY_TARGETS"]:
+        viewer["terrain"] = check_terrain(home, cache, log, expected)
     if target in TAB["PLACEMENT_TARGETS"]:
         viewer["placements_verified"] = check_placement_session(home, cache, log)
     if target in TAB["HYACINTH_TARGETS"]:
@@ -154,6 +158,15 @@ def check_layer_sources(home, log, target):
     return dict(providers=sorted(suppliers), fallback=target not in TAB["NIGHTLY_TARGETS"], declarations=6)
 
 
+def check_terrain(home, cache, log, expected):
+    """Check the active 28 ore definitions, their placements and the two noise repairs."""
+    terrain = runpy.run_path(str(HERE / "max_terrain.py"))
+    if expected["silentgems"]["sha256"] == LOCK["world-gems"]["replace"]["silentgems"]["sha256"]:
+        return {"source": "embedded pack and cached placements",
+                "definitions": terrain["verify_gem_pack"](home, cache, log, expected)}
+    return terrain["verify"](home, cache, log, expected)["silent_gems"]
+
+
 def check_placement_session(home, cache, log):
     docs = TAB["placement_records"](TAB["placement_archives"](home))
     placed = read(cache / "worldgen/placed_features.json")
@@ -185,20 +198,37 @@ def check_hyacinth(home, cache, log):
     return True
 
 
-def server_cache(log):
+def server_cache(log, *, wasm=15):
     keys = re.findall(r"content from \d+ mod\(s\) in .*[/\\]mod-content[/\\]([a-f0-9]{16})$", log, re.M)
     ready = "[Server thread/INFO]: Done ("
     saved = "[Server thread/INFO]: Saving worlds"
     if (len(keys) != 1 or log.count(ready) != 1 or log.find(saved) < log.index(ready)
-            or "wasm mods loaded (15):" not in log or "[Server thread/ERROR]" in log
+            or f"wasm mods loaded ({wasm}):" not in log or "[Server thread/ERROR]" in log
+            or re.search(r"(?im)^(?:Horizon: )?wasm mod \S+ refused:", log)
             or re.search(r"(?i)trapped|epoch deadline|stopped (?:its )?group|timed out", log)):
         raise ValueError("Expected one clean dedicated startup and save")
     return keys[0]
 
 
+def enabled_gem_pack(log):
+    """The base worldgen cache predates required packs. Check the final server command reply."""
+    refs = runpy.run_path(str(HERE / "max_references.py"))
+    pack = "mod/" + refs["PROVIDER"] + ":" + refs["GEM_ROOT"].rstrip("/")
+    session = log.partition("[Server thread/INFO]: Done (")[2].partition("[Server thread/INFO]: Saving worlds")[0]
+    reports = re.findall(
+        r"(?m)^(?:\[\d\d:\d\d:\d\d\] )?\[Server thread/INFO\]: System chat: "
+        r"There (?:is|are) \d+ data pack\(s\) enabled: ([^\r\n]*)", session)
+    if not reports or f"[{pack} (built-in)]" not in reports[-1].split(", "):
+        raise ValueError("Run datapack list enabled before stopping the server to verify the Silent Gems pack")
+    return pack
+
+
 def check_server(home, expected, server, log, *, target="registered", server_jars=None):
     """Check cached server IDs and actual archives, without trusting paths in the log."""
-    key = server_cache(log)
+    wasm = 16 if target == "world-gems" else 15
+    key = server_cache(log, wasm=wasm)
+    if target == "world-gems":
+        enabled_gem_pack(log)
     ids = {k: v for k, v in declared_sides(home, expected).items() if v != "client"}
     if (len(ids) != 104 or read(server / ".horizon-cache/mod-content" / key /
                                 "horizon-enabled-mods.json") != ids):
@@ -212,7 +242,9 @@ def check_server(home, expected, server, log, *, target="registered", server_jar
               for p in folder.iterdir() if p.suffix.lower() == ".hmod"}
     if actual != archives:
         raise ValueError("Server packages differ from the reviewed client")
-    result = dict(mods=len(ids), archives=len(archives), wasm=15, saved=True)
+    result = dict(mods=len(ids), archives=len(archives), wasm=wasm, saved=True)
+    if target in TAB["NIGHTLY_TARGETS"]:
+        result["terrain"] = check_terrain(server, server / ".horizon-cache/mod-content" / key, log, expected)
     if target in TAB["PLACEMENT_TARGETS"]:
         result["placements_verified"] = check_placement_session(
             server, server / ".horizon-cache/mod-content" / key, log)

@@ -81,7 +81,7 @@ def underground(biome):
     return steps[SLOT] if len(steps) > SLOT else []
 
 
-def check_bound(inputs, worldgen, saved):
+def check_bound(inputs, worldgen, saved, *, embedded=None):
     source = inputs[SILENT]
     configs = source["worldgen/feature"]
     placements = source["worldgen/placed_feature"]
@@ -91,10 +91,11 @@ def check_bound(inputs, worldgen, saved):
     require(len(configs) == len(placements) == 28 and configs.keys() == placements.keys(),
             "Expected 28 paired Silent Gems ore definitions")
     require(set(noises) == NOISES, "Expected both Regions Unexplored noises")
-    for source_data, bundle in ((configs, "features"), (placements, "placed_features"),
-                                (noises, "noises")):
+    sources = {"features": configs, "placed_features": placements, "noises": noises}
+    for bundle, source_data in sources.items():
+        active = embedded if bundle == "features" and embedded is not None else worldgen[bundle]
         for key, data in source_data.items():
-            require(decode(worldgen[bundle].get(key)) == data, f"{bundle}: missing or different {key}")
+            require(decode(active.get(key)) == data, f"{bundle}: missing or different {key}")
     require(all(data["type"] == "minecraft:ore" for data in configs.values()), "Non-ore configured feature")
     require(all(data["feature"] == key for key, data in placements.items()), "Mismatched placed feature reference")
     cached_modifiers = {SILENT + ":" + filename.rsplit("/", 1)[1].removesuffix(".json"): decode(data)
@@ -132,6 +133,36 @@ def targeted_diagnostics(log):
         or re.search(r"unknown feature reference:? silentgems:", line)
         or ("mod regions_unexplored:" in line and "noises and density functions are left out:" in line)
     )))
+
+
+def verify_gem_pack(home, cache, log, pins):
+    """Check the required feature pack separately from the base mod-content cache."""
+    refs = runpy.run_path(str(Path(__file__).with_name("max_references.py")))
+    key = refs["PROVIDER"]
+    path = home / "horizon-mods" / f"{key}.hmod"
+    require(sha256(path.read_bytes()).hexdigest() == pins[key]["sha256"] == refs["GEM_PROVIDER"],
+            "Changed World Registrations package")
+    with ZipFile(path) as archive:
+        manifest = tomllib.loads(archive.read("horizon-mod.toml").decode())
+        features = refs["verify_gems"](home, archive, manifest)
+    # The base loader still skips 28 legacy configured_feature files. The pack
+    # finder supplies their equivalents during world creation, after caching.
+    require(not re.search(r"unknown feature reference:? silentgems:|wasm mod \S+ refused:", log),
+            "Silent Gems feature resolution or WASM loading failed")
+    inputs = installed(home, pins)
+    configs = {f"{SILENT}:{p.removesuffix('.json')}": json.loads(data) for p, data in features.items()}
+    require(not inputs[SILENT]["worldgen/feature"], "Unexpected duplicate feature source")
+    original_prefix = f"data/{SILENT}/worldgen/configured_feature/"
+    with ZipFile(home / "horizon-mods" / f"{SILENT}.hmod") as original:
+        inputs[SILENT]["worldgen/feature"] = {
+            f"{SILENT}:{name[len(original_prefix):-5]}": json.loads(original.read(name))
+            for name in original.namelist() if name.startswith(original_prefix) and name.endswith(".json")
+        }
+    names = ("placed_features", "noises", "biomes", "biome_tags")
+    tables = {name: load(cache / "worldgen" / f"{name}.json") for name in names}
+    # Validate the reference graph against the two sources. Natural generation
+    # requires a separate check of the saved level, including its enabled packs.
+    return check_bound(inputs, tables, load(cache / "biome-modifiers.json"), embedded=configs)
 
 
 def verify(home, cache, log, pins):

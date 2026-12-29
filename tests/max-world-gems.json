@@ -1,0 +1,758 @@
+{
+  "install": {
+    "embedded_assets_verified": 15,
+    "enabled": 86,
+    "held_native": [
+      "bigreactors",
+      "carryon",
+      "computercraft",
+      "craftingpad",
+      "dimstorage",
+      "easymagic",
+      "elevatorid",
+      "enderstorage",
+      "expandeddelight",
+      "farmersdelight",
+      "functionalstorage",
+      "gateways",
+      "grindenchantments",
+      "integrateddynamics",
+      "ironfurnaces_foundry",
+      "jei_hzn",
+      "lootr",
+      "mekanism",
+      "mekanismtools",
+      "mininggadgets",
+      "mysticalagriculture",
+      "occultism_horizon",
+      "powah",
+      "radiantgear",
+      "rftoolsbase",
+      "rftoolsbuilder",
+      "storagedelight",
+      "things",
+      "toms_storage",
+      "trinkets",
+      "universalbonemeal",
+      "xnet",
+      "yungsbridges"
+    ],
+    "official_files": 90,
+    "pack_sha256": "84a95db4cc345bfb9de9dc56f8cb825e9186815ab3945373eda010a11982ef8c",
+    "publisher_signatures": 11,
+    "registrations": {
+      "definitions": 98,
+      "originals": 4,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    },
+    "selected": true,
+    "verified": 119,
+    "version": "0.1.0-experimental.119.8.12.gems.2"
+  },
+  "registered": {
+    "archives": 71,
+    "hyacinth_verified": true,
+    "mods": 104,
+    "placements_verified": 6,
+    "registrations": {
+      "bound": 98,
+      "definitions": 98,
+      "originals": 4,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    },
+    "saved": true,
+    "tall_flowers": {
+      "cache": "23ba0048c3e92ecf",
+      "configured": "regions_unexplored:patch_tall_flowers",
+      "placed": "regions_unexplored:tall_flowers",
+      "provider_sha256": "72877fe890bc00b0c0767c156b15118d8c3c98933ce3a375b3a84dd7ed72b711",
+      "verified": true
+    },
+    "terrain": {
+      "definitions": {
+        "overworld": {
+          "matched_biomes": 123,
+          "ore_features": 11,
+          "original_reference_features": 29,
+          "reference_biome": "minecraft:plains"
+        },
+        "the_end": {
+          "matched_biomes": 5,
+          "ore_features": 9,
+          "original_reference_features": 0,
+          "reference_biome": "minecraft:the_end"
+        },
+        "the_nether": {
+          "matched_biomes": 10,
+          "ore_features": 8,
+          "original_reference_features": 0,
+          "reference_biome": "minecraft:nether_wastes"
+        }
+      },
+      "source": "embedded pack and cached placements"
+    },
+    "wasm": 16
+  },
+  "registry_sha256": "e5b07ac836aa675e02d832782e69cb804907fc8c5016c4451ba14940a96055d7",
+  "resume": {
+    "checks": {
+      "reopen": {
+        "clean_exit": true,
+        "pack_console": true,
+        "unresolved_silent_gems": []
+      },
+      "start": {
+        "clean_exit": true,
+        "pack_console": true,
+        "unresolved_silent_gems": []
+      }
+    },
+    "coordinates_checked": 35,
+    "embedded_pack_persisted": true,
+    "expected_families": 28,
+    "missing_families": [],
+    "observed_families": 28,
+    "ok": true,
+    "ore_counts_unchanged": true,
+    "same_registered_mod_lists": true,
+    "unexpected_families": []
+  },
+  "server_logs": {
+    "reopen": "3a457ed857e4ee440878c58e9aadfed8cff05631d96cbedb33ca05fd247bb55b",
+    "start": "9366faf38849eb46b784056a282fe76d51b78b40e89b76abedbcaaeb00acda9f"
+  },
+  "solo": {
+    "client_only": 15,
+    "enabled_mods": 119,
+    "hyacinth_verified": true,
+    "identical_after_reopen": true,
+    "inspection": {
+      "exact_runtime_ids": 119,
+      "extra": [],
+      "missing_from_save": [],
+      "natural_overworld": {
+        "examples": {
+          "silentgems:aquamarine_ore": [
+            73,
+            10,
+            44
+          ],
+          "silentgems:deepslate_alexandrite_ore": [
+            76,
+            -42,
+            36
+          ],
+          "silentgems:deepslate_aquamarine_ore": [
+            35,
+            -60,
+            38
+          ],
+          "silentgems:deepslate_garnet_ore": [
+            63,
+            -61,
+            35
+          ],
+          "silentgems:deepslate_heliodor_ore": [
+            38,
+            -50,
+            41
+          ],
+          "silentgems:deepslate_iolite_ore": [
+            51,
+            -54,
+            33
+          ],
+          "silentgems:deepslate_opal_ore": [
+            68,
+            -29,
+            41
+          ],
+          "silentgems:deepslate_peridot_ore": [
+            42,
+            -2,
+            45
+          ],
+          "silentgems:deepslate_ruby_ore": [
+            62,
+            -22,
+            38
+          ],
+          "silentgems:deepslate_sapphire_ore": [
+            42,
+            0,
+            36
+          ],
+          "silentgems:deepslate_topaz_ore": [
+            43,
+            -30,
+            34
+          ],
+          "silentgems:deepslate_turquoise_ore": [
+            43,
+            -40,
+            36
+          ],
+          "silentgems:garnet_ore": [
+            45,
+            5,
+            32
+          ],
+          "silentgems:opal_ore": [
+            103,
+            -1,
+            89
+          ],
+          "silentgems:peridot_ore": [
+            47,
+            21,
+            46
+          ],
+          "silentgems:ruby_ore": [
+            42,
+            19,
+            32
+          ],
+          "silentgems:sapphire_ore": [
+            43,
+            0,
+            35
+          ],
+          "silentgems:topaz_ore": [
+            94,
+            38,
+            34
+          ]
+        },
+        "full_chunks": 196,
+        "ore_count": {
+          "silentgems:aquamarine_ore": 521,
+          "silentgems:deepslate_alexandrite_ore": 390,
+          "silentgems:deepslate_aquamarine_ore": 861,
+          "silentgems:deepslate_garnet_ore": 875,
+          "silentgems:deepslate_heliodor_ore": 419,
+          "silentgems:deepslate_iolite_ore": 357,
+          "silentgems:deepslate_opal_ore": 485,
+          "silentgems:deepslate_peridot_ore": 1060,
+          "silentgems:deepslate_ruby_ore": 1304,
+          "silentgems:deepslate_sapphire_ore": 1018,
+          "silentgems:deepslate_topaz_ore": 1140,
+          "silentgems:deepslate_turquoise_ore": 390,
+          "silentgems:garnet_ore": 457,
+          "silentgems:opal_ore": 1,
+          "silentgems:peridot_ore": 796,
+          "silentgems:ruby_ore": 549,
+          "silentgems:sapphire_ore": 496,
+          "silentgems:topaz_ore": 702
+        }
+      },
+      "packs": [
+        "mod/infinity_local_world_registrations:data/infinity_local_world_registrations/datapacks/silent_gems_features",
+        "vanilla"
+      ],
+      "wasm_failure_diagnostics": [],
+      "world_name": "MaxGemsSolo"
+    },
+    "jade": {
+      "block": "ironfurnaces:iron_furnace",
+      "pos": [
+        160,
+        110,
+        162
+      ],
+      "second_toggle_confirmed": false,
+      "toggle_observed_in": "probe"
+    },
+    "jei": {
+      "collected": false,
+      "grid": 2,
+      "slots": [
+        {
+          "count": 1,
+          "item": "minecraft:oak_planks",
+          "slot": 100
+        },
+        {
+          "count": 1,
+          "item": "minecraft:oak_planks",
+          "slot": 101
+        },
+        {
+          "count": 1,
+          "item": "minecraft:oak_planks",
+          "slot": 102
+        },
+        {
+          "count": 1,
+          "item": "minecraft:oak_planks",
+          "slot": 103
+        },
+        {
+          "count": 1,
+          "item": "minecraft:crafting_table",
+          "slot": 200
+        }
+      ]
+    },
+    "placements_verified": 6,
+    "recipe_viewer": "jei_hzn",
+    "registrations": {
+      "bound": 98,
+      "definitions": 98,
+      "originals": 4,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    },
+    "server_set": 104,
+    "sessions": {
+      "probe": {
+        "exit": 0,
+        "log_sha256": "ca54b1a70e5c99e460c96e33ad98975f474933aaa4b0ae23acb73a499cbc6cce"
+      },
+      "reopen": {
+        "exit": 0,
+        "log_sha256": "cec9c11ce57e8a33d12b2d8d3e95cb36990a1e3db732003865bf9a269d06cf61"
+      }
+    },
+    "terrain": {
+      "definitions": {
+        "overworld": {
+          "matched_biomes": 123,
+          "ore_features": 11,
+          "original_reference_features": 29,
+          "reference_biome": "minecraft:plains"
+        },
+        "the_end": {
+          "matched_biomes": 5,
+          "ore_features": 9,
+          "original_reference_features": 0,
+          "reference_biome": "minecraft:the_end"
+        },
+        "the_nether": {
+          "matched_biomes": 10,
+          "ore_features": 8,
+          "original_reference_features": 0,
+          "reference_biome": "minecraft:nether_wastes"
+        }
+      },
+      "source": "embedded pack and cached placements"
+    },
+    "texture_layers": {
+      "declarations": 6,
+      "fallback": false,
+      "providers": [
+        "expandeddelight",
+        "farmersdelight",
+        "things",
+        "toms_storage"
+      ]
+    },
+    "toggle": "key.keyboard.keypad.0",
+    "tooltip": "jade_horizon",
+    "verified_wasm_archives": {
+      "jade_horizon": "0.1.4"
+    },
+    "versions_match": true,
+    "wasm": 31
+  },
+  "stock_search": {
+    "all-fourteen": {
+      "max": [],
+      "mod_files_added": 14,
+      "other_editions": [
+        "horizon_infinity",
+        "horizon_infinity_plus"
+      ],
+      "rc1": false,
+      "status": 0
+    },
+    "except-signed": {
+      "max": [],
+      "mod_files_added": 28,
+      "other_editions": [
+        "horizon_infinity",
+        "horizon_infinity_plus"
+      ],
+      "rc1": false,
+      "status": 0
+    },
+    "except-three-and-signed": {
+      "max": [],
+      "mod_files_added": 25,
+      "other_editions": [
+        "horizon_infinity",
+        "horizon_infinity_plus"
+      ],
+      "rc1": false,
+      "status": 0
+    },
+    "pack-only": {
+      "max": [],
+      "mod_files_added": 0,
+      "other_editions": [
+        "horizon_infinity",
+        "horizon_infinity_plus"
+      ],
+      "rc1": false,
+      "status": 0
+    },
+    "private-control": {
+      "max": [
+        [
+          "Works",
+          null
+        ]
+      ],
+      "mod_files_added": 29,
+      "other_editions": [
+        "horizon_infinity",
+        "horizon_infinity_plus"
+      ],
+      "rc1": false,
+      "status": 0
+    },
+    "twelve-only": {
+      "max": [],
+      "mod_files_added": 12,
+      "other_editions": [
+        "horizon_infinity",
+        "horizon_infinity_plus"
+      ],
+      "rc1": false,
+      "status": 0
+    },
+    "two-ports": {
+      "max": [],
+      "mod_files_added": 2,
+      "other_editions": [
+        "horizon_infinity",
+        "horizon_infinity_plus"
+      ],
+      "rc1": false,
+      "status": 0
+    },
+    "unmodified": {
+      "max": [
+        [
+          "Works",
+          null
+        ]
+      ],
+      "mod_files_added": 0,
+      "other_editions": [
+        "horizon_infinity",
+        "horizon_infinity_plus"
+      ],
+      "rc1": true,
+      "status": 0
+    },
+    "unsigned-new-versions": {
+      "max": [],
+      "mod_files_added": 13,
+      "other_editions": [
+        "horizon_infinity",
+        "horizon_infinity_plus"
+      ],
+      "rc1": false,
+      "status": 0
+    },
+    "with-rc1": {
+      "max": [
+        [
+          "Works",
+          null
+        ]
+      ],
+      "mod_files_added": 0,
+      "other_editions": [
+        "horizon_infinity",
+        "horizon_infinity_plus"
+      ],
+      "rc1": true,
+      "status": 0
+    }
+  },
+  "target": "world-gems",
+  "ui": {
+    "desktop_clicks": false,
+    "launcher": "0.2.151",
+    "sha256": "84a95db4cc345bfb9de9dc56f8cb825e9186815ab3945373eda010a11982ef8c",
+    "signed_in": false,
+    "source": "ec103f73863e7c82b0de8d8499a990bf75b0d7a1",
+    "target": "0.1.0-experimental.119.8.12.gems.2",
+    "theme_flags": {
+      "blocky": {
+        "enabled": 86,
+        "held_native": 33,
+        "home_selected": true,
+        "log_sha256": "dd446c2ae674215377a8ec9397e7dff57cefff24a5d679d98db0152105124ce2",
+        "originals": 4,
+        "public_downloads": 90,
+        "record_at_100": true,
+        "search": "Max 119",
+        "selected_in_stock_cli": true,
+        "sidebar_handler": true,
+        "signed_files": 11,
+        "single_installable_result": true,
+        "verified": 119
+      },
+      "glass": {
+        "enabled": 86,
+        "held_native": 33,
+        "home_selected": true,
+        "log_sha256": "70a1ada59527df7420babcb75dcc4d7d514ee4788300eaff296537b03b3f5757",
+        "originals": 4,
+        "public_downloads": 90,
+        "record_at_100": true,
+        "search": "Max 119",
+        "selected_in_stock_cli": true,
+        "sidebar_handler": true,
+        "signed_files": 11,
+        "single_installable_result": true,
+        "verified": 119
+      }
+    },
+    "window": "GPUI TestAppContext"
+  },
+  "world": {
+    "added_world_data_packs": false,
+    "dimension_ore": {
+      "overworld": {
+        "first_coordinate": {
+          "silentgems:aquamarine_ore": [
+            73,
+            10,
+            44
+          ],
+          "silentgems:deepslate_alexandrite_ore": [
+            76,
+            -42,
+            36
+          ],
+          "silentgems:deepslate_aquamarine_ore": [
+            35,
+            -60,
+            38
+          ],
+          "silentgems:deepslate_garnet_ore": [
+            63,
+            -61,
+            35
+          ],
+          "silentgems:deepslate_heliodor_ore": [
+            38,
+            -50,
+            41
+          ],
+          "silentgems:deepslate_iolite_ore": [
+            51,
+            -54,
+            33
+          ],
+          "silentgems:deepslate_opal_ore": [
+            68,
+            -29,
+            41
+          ],
+          "silentgems:deepslate_peridot_ore": [
+            42,
+            -2,
+            45
+          ],
+          "silentgems:deepslate_ruby_ore": [
+            62,
+            -22,
+            38
+          ],
+          "silentgems:deepslate_sapphire_ore": [
+            42,
+            0,
+            36
+          ],
+          "silentgems:deepslate_topaz_ore": [
+            43,
+            -30,
+            34
+          ],
+          "silentgems:deepslate_turquoise_ore": [
+            43,
+            -40,
+            36
+          ],
+          "silentgems:garnet_ore": [
+            45,
+            5,
+            32
+          ],
+          "silentgems:opal_ore": [
+            103,
+            -1,
+            89
+          ],
+          "silentgems:peridot_ore": [
+            47,
+            21,
+            46
+          ],
+          "silentgems:ruby_ore": [
+            42,
+            19,
+            32
+          ],
+          "silentgems:sapphire_ore": [
+            43,
+            0,
+            35
+          ],
+          "silentgems:topaz_ore": [
+            94,
+            38,
+            34
+          ]
+        },
+        "full_chunks": 81,
+        "ore_counts": {
+          "silentgems:aquamarine_ore": 258,
+          "silentgems:deepslate_alexandrite_ore": 158,
+          "silentgems:deepslate_aquamarine_ore": 323,
+          "silentgems:deepslate_garnet_ore": 349,
+          "silentgems:deepslate_heliodor_ore": 171,
+          "silentgems:deepslate_iolite_ore": 145,
+          "silentgems:deepslate_opal_ore": 218,
+          "silentgems:deepslate_peridot_ore": 376,
+          "silentgems:deepslate_ruby_ore": 511,
+          "silentgems:deepslate_sapphire_ore": 432,
+          "silentgems:deepslate_topaz_ore": 462,
+          "silentgems:deepslate_turquoise_ore": 141,
+          "silentgems:garnet_ore": 213,
+          "silentgems:opal_ore": 1,
+          "silentgems:peridot_ore": 373,
+          "silentgems:ruby_ore": 244,
+          "silentgems:sapphire_ore": 184,
+          "silentgems:topaz_ore": 316
+        }
+      },
+      "the_end": {
+        "first_coordinate": {
+          "silentgems:end_ammolite_ore": [
+            -53,
+            26,
+            -51
+          ],
+          "silentgems:end_garnet_ore": [
+            -43,
+            42,
+            -63
+          ],
+          "silentgems:end_heliodor_ore": [
+            -52,
+            45,
+            -64
+          ],
+          "silentgems:end_kyanite_ore": [
+            -47,
+            41,
+            -59
+          ],
+          "silentgems:end_opal_ore": [
+            -49,
+            47,
+            -57
+          ],
+          "silentgems:end_pearl_ore": [
+            -64,
+            22,
+            -52
+          ],
+          "silentgems:end_rose_quartz_ore": [
+            -50,
+            28,
+            -54
+          ],
+          "silentgems:end_turquoise_ore": [
+            -51,
+            41,
+            -52
+          ],
+          "silentgems:end_white_diamond_ore": [
+            -64,
+            30,
+            -61
+          ]
+        },
+        "full_chunks": 81,
+        "ore_counts": {
+          "silentgems:end_ammolite_ore": 390,
+          "silentgems:end_garnet_ore": 213,
+          "silentgems:end_heliodor_ore": 456,
+          "silentgems:end_kyanite_ore": 432,
+          "silentgems:end_opal_ore": 491,
+          "silentgems:end_pearl_ore": 518,
+          "silentgems:end_rose_quartz_ore": 426,
+          "silentgems:end_turquoise_ore": 460,
+          "silentgems:end_white_diamond_ore": 329
+        }
+      },
+      "the_nether": {
+        "first_coordinate": {
+          "silentgems:nether_alexandrite_ore": [
+            63,
+            18,
+            41
+          ],
+          "silentgems:nether_black_diamond_ore": [
+            35,
+            33,
+            34
+          ],
+          "silentgems:nether_carnelian_ore": [
+            56,
+            37,
+            34
+          ],
+          "silentgems:nether_citrine_ore": [
+            54,
+            22,
+            44
+          ],
+          "silentgems:nether_iolite_ore": [
+            77,
+            32,
+            38
+          ],
+          "silentgems:nether_moldavite_ore": [
+            60,
+            40,
+            34
+          ],
+          "silentgems:nether_pearl_ore": [
+            45,
+            20,
+            39
+          ],
+          "silentgems:nether_tanzanite_ore": [
+            36,
+            88,
+            38
+          ]
+        },
+        "full_chunks": 64,
+        "ore_counts": {
+          "silentgems:nether_alexandrite_ore": 269,
+          "silentgems:nether_black_diamond_ore": 352,
+          "silentgems:nether_carnelian_ore": 249,
+          "silentgems:nether_citrine_ore": 298,
+          "silentgems:nether_iolite_ore": 239,
+          "silentgems:nether_moldavite_ore": 300,
+          "silentgems:nether_pearl_ore": 139,
+          "silentgems:nether_tanzanite_ore": 334
+        }
+      }
+    },
+    "packs": [
+      "mod/infinity_local_world_registrations:data/infinity_local_world_registrations/datapacks/silent_gems_features",
+      "vanilla"
+    ],
+    "registered_mod_count": 104,
+    "seed": 1,
+    "supplied_ore": 0
+  }
+}

@@ -125,14 +125,52 @@ def check_bindings(cache, jars, definitions):
     return len(definitions)
 
 
+GEM_PROVIDER = "261fa1db1c655ee1761e49b31ca29774ead5e4bc1cfdbcbee2ff650867b7b901"
+GEM_NOTICE = "6631036b78a061c83487a3009768cb6c8c02dbf23f8d466dccb20741073fe638"
+GEM_ROOT = f"data/{PROVIDER}/datapacks/silent_gems_features/"
+
+
+def gem_features(package, manifest):
+    """Validate the optional reviewed pack finder independently of the JAR downloads."""
+    extra = {"horizon-mod.toml", "mod.wasm", "uses.json", "src/lib.rs", "Cargo.lock", "Cargo.toml",
+             GEM_ROOT + "pack.mcmeta", GEM_ROOT + "license-silent-gems.txt"}
+    with ZipFile(BytesIO(build_references())) as old:
+        originals = tomllib.loads(old.read("horizon-mod.toml").decode())["jar"]
+    if (manifest["id"] != PROVIDER or manifest["version"] != "0.1.2" or manifest.get("dependencies")
+            or manifest["jar"] != originals or manifest["capabilities"] != ["registries"]
+            or sha512(package.read("mod.wasm")).hexdigest() != manifest["wasm"]["sha512"]
+            or sha256(package.read(GEM_ROOT + "license-silent-gems.txt")).hexdigest() != GEM_NOTICE):
+        raise ValueError("Changed World Registrations code, references or licensing")
+    files = set(package.namelist()) - extra
+    prefix = GEM_ROOT + "data/silentgems/worldgen/feature/"
+    if (len(files) != 28 or len(package.namelist()) != 28 + len(extra)
+            or not extra <= set(package.namelist())
+            or any(not f.startswith(prefix) or not f.endswith(".json") for f in files)):
+        raise ValueError("Expected exactly 28 embedded Silent Gems definitions")
+    return {name[len(prefix):]: package.read(name) for name in files}
+
+
+def verify_gems(home, package, manifest):
+    features = gem_features(package, manifest)
+    prefix = "data/silentgems/worldgen/configured_feature/"
+    with ZipFile(home / "horizon-mods/silentgems.hmod") as gems:
+        original = {path[len(prefix):]: gems.read(path) for path in gems.namelist()
+                    if path.startswith(prefix) and path.endswith(".json")}
+    if original != features:
+        raise ValueError("Embedded ore definitions differ from the installed Silent Gems release")
+    return features
+
+
 def verify(home, pin, *, store=None, cache=None, log="", server_log=None):
     path = home / "horizon-mods" / (PROVIDER + ".hmod")
     if sha256(path.read_bytes()).hexdigest() != pin["sha256"]:
         raise ValueError("Unreviewed reference provider")
     with ZipFile(path) as package:
-        if package.namelist() != ["horizon-mod.toml"]:
-            raise ValueError("Expected a manifest-only registration provider")
         manifest = tomllib.loads(package.read("horizon-mod.toml").decode())
+        if pin["sha256"] == GEM_PROVIDER:
+            verify_gems(home, package, manifest)
+        elif package.namelist() != ["horizon-mod.toml"]:
+            raise ValueError("Expected a manifest-only registration provider")
     if manifest["id"] != PROVIDER or manifest["version"] != pin["version"]:
         raise ValueError("Unexpected reference provider ID or version")
     return verify_selection(manifest, Path(store) if store else home / "jars",

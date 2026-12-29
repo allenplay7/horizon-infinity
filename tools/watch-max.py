@@ -103,7 +103,7 @@ def main():
     parser.add_argument("--index", type=Path, help="Use a saved Horizon catalog")
     parser.add_argument("--output", type=Path, help="Save a report to this path instead of database/")
     parser.add_argument("--target", choices=TAB["STOCK_TARGETS"], default="registered",
-                        help="Use official-five for 119.8.12, grid for 119.8.11 or intake for 119.8.10")
+                        help="Use world-gems for 119.8.12.gems.2, official-five for 119.8.12")
     parser.add_argument("--require-listed", action="store_true", help="Require all exact pins and the Max entry")
     parser.add_argument("--owner-plan", type=Path,
                         help="Write unresolved files, version rules and signing requirements by registry owner")

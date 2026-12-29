@@ -29,7 +29,11 @@ def checked_dependencies(key, pin, payload, receipt):
     report = receipt["report"]
     expected = dict(id=key, kind="mod", version=pin["version"], sha256=pin["sha256"],
                     api=manifest["api"], side=manifest["side"], capabilities=manifest["capabilities"],
-                    wasm=False, requires=[], size=len(payload))
+                    wasm="wasm" in manifest, requires=[], size=len(payload))
+    if expected["wasm"]:
+        provider = runpy.run_path(str(HERE / "max_references.py"))
+        if key != provider["PROVIDER"] or pin["sha256"] != provider["GEM_PROVIDER"]:
+            raise ValueError(f"Unexpected executable content for {key}")
     if (receipt.get("ok") is not True or any(report.get(k) != v for k, v in expected.items())
             or report.get("game") not in (None, "26.4.1")
             or manifest["id"] != key or manifest["version"] != pin["version"]):

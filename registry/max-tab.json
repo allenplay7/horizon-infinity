@@ -1115,5 +1115,23 @@
     },
     "version": "0.1.0-experimental.119.8.12",
     "sha256": "c5e53202c9c8d1ddbe033892bd9cb651cc270c6bd247d5a931ea059983cd7bc9"
+  },
+  "world-gems": {
+    "base": "nightly-2026-12-28-a397cae",
+    "description": "Private Max 119 for Horizon Nightly 2026-12-28 (a397cae), Minecraft 26.4.1. Build all 33 native mods before Play.",
+    "overlay_sha256": "c659ff12d9954db94313a36fe8321ded68beb118bc836107579311874c7fedcd",
+    "sdk": "a397caeaceaf33013856fcc42e439022effa5edb",
+    "replace": {
+      "infinity_local_world_registrations": {
+        "version": "0.1.2",
+        "sha256": "261fa1db1c655ee1761e49b31ca29774ead5e4bc1cfdbcbee2ff650867b7b901"
+      },
+      "silentgems": {
+        "version": "5.2.0",
+        "sha256": "cd47ec932c984e81ce5b9450a65eeec8ac3b3c48206cc468a63d9979eee0343b"
+      }
+    },
+    "version": "0.1.0-experimental.119.8.12.gems.2",
+    "sha256": "84a95db4cc345bfb9de9dc56f8cb825e9186815ab3945373eda010a11982ef8c"
   }
 }

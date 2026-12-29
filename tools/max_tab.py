@@ -32,7 +32,8 @@ PLACEMENT_FEATURES = {
 }
 JEI_TRIALS = {"plain-jei": "0.10.13", "grid": "0.10.14"}
 PUBLIC_WASM = {"clickthrough", "clumps", "item_scroller", "nismos_better_double_doors", "right_click_crops"}
-INTAKE_TARGETS = ("intake", "process", *JEI_TRIALS, "official-five")
+PUBLIC_WASM_TARGETS = ("official-five", "world-gems")
+INTAKE_TARGETS = ("intake", "process", *JEI_TRIALS, *PUBLIC_WASM_TARGETS)
 FEEDBACK_TARGETS = ("feedback", *INTAKE_TARGETS)
 PROCESS_MODULES = {"infinity_expedition_mechanical", "infinity_materials", "infinity_workshop",
                    "infinity_workshop_capstone"}
@@ -196,20 +197,28 @@ def pins(target):
             raise ValueError("Expected eight Infinity modules and two native releases with plain versions")
         native.update({k: patch[k] for k in INTAKE_PORTS})
         content.update({k: patch[k] for k in INTAKE_MODULES})
-    jei = "grid" if target == "official-five" else target
+    jei = "grid" if target in PUBLIC_WASM_TARGETS else target
     if jei in JEI_TRIALS:
         patch = LOCK[jei]["replace"]
         if (patch.keys() != {"jei_hzn"} or patch["jei_hzn"]["version"] != JEI_TRIALS[jei]
                 or patch["jei_hzn"]["sha256"] == native["jei_hzn"]["sha256"]):
             raise ValueError("Expected only the local plain-version JEI trial")
         native.update(patch)
-    if target == "official-five":
-        patch = LOCK[target]["replace"]
+    if target in PUBLIC_WASM_TARGETS:
+        patch = LOCK["official-five"]["replace"]
         if (patch.keys() != PUBLIC_WASM or not PUBLIC_WASM <= content.keys()
                 or any(not registry_version(p["version"]) or p["sha256"] == content[k]["sha256"]
                        or content[k]["version"].split("+", 1)[0] != p["version"]
                        for k, p in patch.items())):
             raise ValueError("Expected five original WASM releases matching the private version lines")
+        content.update(patch)
+    if target == "world-gems":
+        patch = LOCK[target]["replace"]
+        if (patch.keys() != {"silentgems", "infinity_local_world_registrations"}
+                or patch["silentgems"]["version"] != "5.2.0"
+                or patch["infinity_local_world_registrations"]["version"] != "0.1.2"
+                or any(p["sha256"] == content[k]["sha256"] for k, p in patch.items())):
+            raise ValueError("Expected the public Silent Gems and World Registrations pair")
         content.update(patch)
     if target == "process":
         patch = LOCK[target]["replace"]
@@ -398,7 +407,7 @@ def native_sources(target):
             if digest == LOCK["feedback"]["jei_source"]:
                 raise ValueError("Expected updated JEI feedback sources")
             digest = LOCK["feedback"]["jei_source"]
-        jei = "grid" if target == "official-five" else target
+        jei = "grid" if target in PUBLIC_WASM_TARGETS else target
         if jei in JEI_TRIALS:
             if digest == LOCK[jei]["jei_source"]:
                 raise ValueError("Expected distinct JEI sources for the plain-version trial")
@@ -567,6 +576,28 @@ def verify_art(archives):
 def art_archives(home):
     return {provider: home / "horizon-mods" / f"{provider}.hmod" for provider in ART_PROVIDERS}
 
+def check_wasm_dependencies(home, expected):
+    """a397cae resolves WASM dependencies only against executable peers.
+
+    Data packages still count toward the pack and its data dependency rules.
+    They cannot satisfy a WASM module's loader graph.
+    """
+    executable = {key for key, pin in expected.items() if pin["kind"] == "native-mod"}
+    dependencies = {}
+    for key in expected.keys() - executable:
+        with ZipFile(home / "horizon-mods" / f"{key}.hmod") as archive:
+            manifest = tomllib.loads(archive.read("horizon-mod.toml").decode())
+        if manifest["id"] != key:
+            raise ValueError(f"Unexpected module identity for {key}")
+        if "wasm" in manifest:
+            dependencies[key] = set(manifest.get("dependencies", {}))
+    executable.update(dependencies)
+    for key, required in sorted(dependencies.items()):
+        missing = required - executable
+        if missing:
+            raise ValueError(f"{key}: missing WASM or native providers: {', '.join(sorted(missing))}")
+
+
 def verify_install(home, target, data):
     """Read back the registry receipt, downloaded packages, flags and fresh overrides."""
     expected = pins(target)
@@ -599,6 +630,8 @@ def verify_install(home, target, data):
             held.append(key)
     if Counter(entries[k]["title"] for k in held) != Counter(record.get("held_off", [])):
         raise ValueError("Native hold list disagrees with activation flags")
+    if target in NIGHTLY_TARGETS:
+        check_wasm_dependencies(home, expected)
     differences = override_differences(home, data)
     if any(differences.values()):
         raise ValueError(f"Max overrides differ from a fresh installation: {differences}")
@@ -640,6 +673,8 @@ def runtime_files(home, cache, receipt, target):
     for key, path in files.items():
         if sha256(path.read_bytes()).hexdigest() != expected[key]["sha256"]:
             raise ValueError(f"Runtime package differs for {key}")
+    if target in NIGHTLY_TARGETS:
+        check_wasm_dependencies(home, expected)
     return files
 
 

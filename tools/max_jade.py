@@ -59,6 +59,8 @@ def session_cache(home, log):
     keys = re.findall(r"content from \d+ mod\(s\) in .*[/\\]mod-content[/\\]([0-9a-f]{16})$", log, re.M)
     if len(keys) != 1 or "Horizon: first frame" not in log:
         raise ValueError("Expected one client launch with a rendered frame")
+    if re.search(r"(?im)^(?:Horizon: )?wasm mod \S+ refused:", log):
+        raise ValueError("Client refused a WASM module")
     if re.search(r"(?im)^.*(?:jade_horizon|gearbox_waila|jei_h(?:orizon|zn)|wasm).*"
                  r"(?:trapped|timed out|not loaded|stopped (?:its )?group|epoch deadline|failed to load)", log):
         raise ValueError("Review mod load or execution errors in the client log")

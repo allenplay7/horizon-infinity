@@ -195,8 +195,8 @@ def select_nightly(command, tag):
 def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_index=None, nightly=None):
     if target not in TARGETS:
         raise ValueError("Expected a stock Max target")
-    if target == "official-five" and nightly is None:
-        raise ValueError("The official-five target needs --nightly for Horizon's WASM compatibility check")
+    if target in TAB["PUBLIC_WASM_TARGETS"] and nightly is None:
+        raise ValueError(f"The {target} target needs --nightly for Horizon's WASM compatibility check")
     launcher = Path(launcher).resolve(strict=True)
     index_path = Path(index_path).resolve(strict=True)
     output = Path(output).absolute()

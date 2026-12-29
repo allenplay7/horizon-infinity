@@ -1,0 +1,80 @@
+{
+  "preview": {
+    "client": 119,
+    "client_log_sha256": "e3eb291c3d4cc74a6a3fa6e3b68c00a71f4e2c17abfa267a572bc9b65919ec1b",
+    "dedicated_log_sha256": "ecf9061576db5c67841824e2b2baea3c0d9d237f1126bc0a54169addf6e2c120",
+    "engine": "native-a397cae-6b9bec872f73",
+    "server": 104,
+    "terrain_both": {
+      "overworld": {
+        "matched_biomes": 123,
+        "ore_features": 11,
+        "original_reference_features": 29,
+        "reference_biome": "minecraft:plains"
+      },
+      "the_end": {
+        "matched_biomes": 5,
+        "ore_features": 9,
+        "original_reference_features": 0,
+        "reference_biome": "minecraft:the_end"
+      },
+      "the_nether": {
+        "matched_biomes": 10,
+        "ore_features": 8,
+        "original_reference_features": 0,
+        "reference_biome": "minecraft:nether_wastes"
+      }
+    },
+    "version": "0.1.0-experimental.119.8.12"
+  },
+  "trial": {
+    "added_world_data_packs": false,
+    "dependency_error": "infinity_workshop_capstone: missing WASM or native providers: infinity_expedition, infinity_materials, infinity_workshop, silentgems, vaststar",
+    "dimension_ore": {
+      "overworld": {
+        "first_coordinate": {},
+        "full_chunks": 81,
+        "ore_counts": {}
+      },
+      "the_end": {
+        "first_coordinate": {},
+        "full_chunks": 64,
+        "ore_counts": {}
+      },
+      "the_nether": {
+        "first_coordinate": {},
+        "full_chunks": 64,
+        "ore_counts": {}
+      }
+    },
+    "exit": 0,
+    "missing_mods": [
+      "infinity_workshop_capstone"
+    ],
+    "official_files": 90,
+    "pack_sha256": "52fe2433b9bd1a3cb0d89a23dd9c011a43e16363a65d707acc9cb7ef3e4c566b",
+    "packs": [
+      "vanilla"
+    ],
+    "refusal": "wasm mod infinity_workshop_capstone refused: needs infinity_expedition =0.1.0, which isn't installed: install infinity_expedition, or remove this mod",
+    "registered_mod_count": 103,
+    "replacements": {
+      "infinity_workshop_capstone": {
+        "kind": "mod",
+        "sha256": "044d5006d6af885824d0d812077b1fb5eafec431b1fe4a65222774775b8ab533",
+        "version": "0.1.5"
+      },
+      "silentgems": {
+        "kind": "mod",
+        "sha256": "cd47ec932c984e81ce5b9450a65eeec8ac3b3c48206cc468a63d9979eee0343b",
+        "version": "5.2.0"
+      }
+    },
+    "seed": 1,
+    "server_log_sha256": "1584d8aafc1fcd0acc35cf4352cd79d55af613724d4225148935dec5a2fe63bc",
+    "supplied_ore": 0,
+    "unresolved": 28,
+    "verified_archives": 119,
+    "version": "0.1.0-experimental.119.8.12.gems.1"
+  }
+}
