@@ -8,6 +8,7 @@ import argparse
 from hashlib import sha256
 from io import BytesIO
 import json
+from os.path import lexists
 from pathlib import Path
 import re
 import runpy
@@ -263,7 +264,14 @@ def check_selection(home, data):
 def check_overrides(home, row, *, require_resources=False):
     """Report first-install defaults separately from a successful mod build."""
     filename = f"{PACK}-{row['version']}.hpack"
-    data = NATIVE["regular"](home.parent / filename).read_bytes()
+    path = home.parent / filename
+    # The local Process pilot used a short Windows name. Never use this
+    # fallback to mask a damaged file, a link or a different pack version.
+    pilot = TAB["LOCK"]["process"]
+    if (row["version"] == pilot["version"] and row["sha256"] == pilot["sha256"]
+            and not lexists(path)):
+        path = home.parent / "max-process.hpack"
+    data = NATIVE["regular"](path).read_bytes()
     if sha256(data).hexdigest() != row["sha256"]:
         raise ValueError("Installed pack archive differs from the reviewed Max version")
     differences = TAB["override_differences"](home, data)

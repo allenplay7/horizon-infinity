@@ -14,7 +14,12 @@ NATIVE = REGISTERED["NATIVE"]
 
 def check_files(home, rows, pins):
     """Derive paths from the reviewed lock. Never follow a file name from the local ledger."""
-    if Counter(row["project"] for row in rows) != Counter(pins.keys()):
+    projects = Counter(row["project"] for row in rows)
+    if ("mekanism_process" in pins and "mekanism" not in pins
+            and projects["mekanism"] and projects["mekanism_process"]):
+        raise ValueError("Horizon retained both Mekanism providers. Use a fresh Process instance. "
+                         "Keep existing saves and config files with the original instance.")
+    if projects != Counter(pins.keys()):
         raise ValueError("Expected one local mod browser entry per project")
     entries = {row["project"]: row for row in rows}
     problems = {}

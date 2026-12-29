@@ -153,8 +153,8 @@ def with_valor(payload):
     return stream.getvalue()
 
 
-def for_intake(payload, pins):
-    """Retag our eight preview archives and their exact sibling requirements.
+def retag_module(payload, pins, *, process=False):
+    """Update a module release and the exact requirements that changed with it.
 
     Keep all third-party references, including the four original download
     versions in [[jar]], verbatim. Only normalize our own dependency ranges.
@@ -169,15 +169,19 @@ def for_intake(payload, pins):
         version = pins[key]["version"]
         if manifest["version"] == version:
             return payload
-        changes = {"version": (manifest["version"], version)}
+        changes = {"version": ("version", manifest["version"], version)}
         for provider, rule in manifest.get("dependencies", {}).items():
-            if provider in MODULES | {"lootr", "ironfurnaces_foundry"} and rule.startswith("="):
-                changes[provider] = (rule, "=" + pins[provider]["version"])
-        for field, (old, new) in changes.items():
+            if process and provider == "mekanism":
+                if rule != "=0.4.0+hz.0342a42":
+                    raise ValueError(f"Unexpected Mekanism dependency for {key}")
+                changes[provider] = ("mekanism_process", rule, "=" + pins["mekanism_process"]["version"])
+            elif provider in MODULES | {"lootr", "ironfurnaces_foundry"} and rule.startswith("="):
+                changes[provider] = (provider, rule, "=" + pins[provider]["version"])
+        for field, (replacement, old, new) in changes.items():
             source = f'{field} = "{old}"'
             if text.splitlines().count(source) != 1 or text.count(source) != 1:
                 raise ValueError(f"Ambiguous release field {field} in {key}")
-            text = text.replace(source, f'{field} = "{new}"')
+            text = text.replace(source, f'{replacement} = "{new}"')
         stream = BytesIO()
         with ZipFile(stream, "w") as rebuilt:
             rebuilt.comment = original.comment
@@ -187,7 +191,7 @@ def for_intake(payload, pins):
         return stream.getvalue()
 
 
-REFERENCE_TARGETS = ("unified", "nightly", "valor", "feedback", "intake")
+REFERENCE_TARGETS = ("unified", "nightly", "valor", "feedback", "intake", "process")
 TARGETS = ("registered", "loot", "art", *REFERENCE_TARGETS)
 
 
@@ -224,9 +228,12 @@ def verify(world_packs=None, *, target="registered", output=None):
             payloads = [with_valor(raw) for raw in payloads]
     if references:
         payloads.append(load_tool("tools/max_references.py")["build_references"]())
-    if target == "intake":
+    if target in tab["INTAKE_TARGETS"]:
         with locked_compression():
-            payloads = [for_intake(raw, pins) for raw in payloads]
+            intake = tab["pins"]("intake")
+            payloads = [retag_module(raw, intake) for raw in payloads]
+            if target == "process":
+                payloads = [retag_module(raw, pins, process=True) for raw in payloads]
     if world_packs is not None:
         world = load_tool("tools/world-registrations.py")
         lock = json.loads((ROOT / "pack/world-packs.json").read_bytes())

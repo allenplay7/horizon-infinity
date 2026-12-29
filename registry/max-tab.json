@@ -1024,5 +1024,36 @@
     "sdk": "a397caeaceaf33013856fcc42e439022effa5edb",
     "sha256": "c92bc6f8003d0a41673b0140b8ab4e9ec85c5b3eb26d351b30184ad8699d3cb5",
     "version": "0.1.0-experimental.119.8.10"
+  },
+  "process": {
+    "base": "nightly-2026-12-28-a397cae",
+    "description": "Private Max 119 for Horizon Nightly 2026-12-28 (a397cae), Minecraft 26.4.1. Build all 33 native mods before Play.",
+    "overlay_sha256": "c659ff12d9954db94313a36fe8321ded68beb118bc836107579311874c7fedcd",
+    "replace": {
+      "infinity_expedition_mechanical": {
+        "version": "0.1.4",
+        "sha256": "0a4f472ce70bcea99b0f2424f51da9990f86197955b4ec36f9dff60dcffdd4cb"
+      },
+      "infinity_materials": {
+        "version": "0.1.4",
+        "sha256": "2f31b8f6f5ff921067f0e6e076b42a8427649e709a84b4cb4f22854e9d5997d3"
+      },
+      "infinity_workshop": {
+        "version": "0.1.4",
+        "sha256": "3e208ffabd9b3a3a14972c614741c7c0e27a024def6c9677a1611f68d93ad2e5"
+      },
+      "infinity_workshop_capstone": {
+        "version": "0.1.4",
+        "sha256": "30075d9e920a2b30e2fe35a5f1bc5ee0172fcde381c0189b6e9740d899af875a"
+      },
+      "mekanism_process": {
+        "version": "0.4.1",
+        "sha256": "fd3ecf656cb1e1402c1c48aa2bbd81a3a22ee82ceaecb0d26f0917c7f4320244"
+      }
+    },
+    "sdk": "a397caeaceaf33013856fcc42e439022effa5edb",
+    "sha256": "6d3533f05e7108463591f430c4388127dcac2de18b1784d94d192b6bdbe9020c",
+    "version": "0.1.0-experimental.119.8.10.process.2",
+    "process_source": "1cb0111b9a7e684a09a9508a4a9c23e82df1838b04c3819a592c3d8b6044ccea"
   }
 }

@@ -1,0 +1,275 @@
+{
+  "version": "0.1.0-experimental.119.8.10.process.2",
+  "sha256": "6d3533f05e7108463591f430c4388127dcac2de18b1784d94d192b6bdbe9020c",
+  "private": true,
+  "publicly_listed": false,
+  "launcher": "0.2.151",
+  "base": "nightly-2026-12-28-a397cae",
+  "windows_client_sdk": "a397caeaceaf33013856fcc42e439022effa5edb",
+  "owner_candidate": {
+    "source": "https://github.com/allenplay7/mekanism-horizon",
+    "project": "mekanism_process",
+    "version": "0.4.1",
+    "archive_sha256": "fd3ecf656cb1e1402c1c48aa2bbd81a3a22ee82ceaecb0d26f0917c7f4320244",
+    "native_source_sha256": "1cb0111b9a7e684a09a9508a4a9c23e82df1838b04c3819a592c3d8b6044ccea",
+    "config_file": "mekanism_process/heat-generator.json",
+    "content_namespaces": [
+      "mekanism",
+      "mekanismgenerators"
+    ],
+    "changed_files": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "horizon-mod.toml",
+      "src/heat_generator.rs"
+    ]
+  },
+  "offline_build": {
+    "projects": 30,
+    "modules": [
+      "infinity_core",
+      "infinity_expedition",
+      "infinity_expedition_core",
+      "infinity_expedition_frontier",
+      "infinity_expedition_harvest",
+      "infinity_expedition_mechanical",
+      "infinity_local_world_registrations",
+      "infinity_materials",
+      "infinity_occultism_dusts",
+      "infinity_power",
+      "infinity_workshop",
+      "infinity_workshop_capstone"
+    ],
+    "changed_modules": [
+      "infinity_expedition_mechanical",
+      "infinity_materials",
+      "infinity_workshop",
+      "infinity_workshop_capstone"
+    ],
+    "occultism_sha256": "9580efd43fee20be96be400ad2077acc6c00819d6e43015bbcad0c57a0ff1029",
+    "provider_releases_pending": true
+  },
+  "stock_import": {
+    "verified": 119,
+    "unchanged": 114,
+    "public": 84,
+    "local": 35,
+    "signatures": 8,
+    "native_held": 33
+  },
+  "prior_id_upgrade": {
+    "before": {
+      "version": "0.1.0-experimental.119.8.10",
+      "record": 119,
+      "archives": 119,
+      "browser_entries": 119,
+      "projects": {
+        "mekanism": {
+          "archive": true,
+          "enabled": false,
+          "tracked": true
+        },
+        "mekanism_process": {
+          "archive": false,
+          "enabled": false,
+          "tracked": false
+        }
+      }
+    },
+    "after": {
+      "version": "0.1.0-experimental.119.8.10.process.2",
+      "record": 119,
+      "archives": 120,
+      "browser_entries": 120,
+      "projects": {
+        "mekanism": {
+          "archive": true,
+          "enabled": false,
+          "tracked": true
+        },
+        "mekanism_process": {
+          "archive": true,
+          "enabled": false,
+          "tracked": true
+        }
+      }
+    },
+    "upgrade_exit": 0,
+    "audit": {
+      "passed": false,
+      "reason": "Expected one local mod browser entry per project"
+    },
+    "save_marker_retained": true,
+    "after_explicit_removal": 119
+  },
+  "scope": "Private QA only. No automatic migration or old config import.",
+  "approved_client": {
+    "version": "0.1.0-experimental.119.8.10.process.2",
+    "engine": "native-a397cae-a0f9e1d87a23",
+    "base": "nightly-2026-12-28-a397cae",
+    "enabled": 119,
+    "compiled": 33,
+    "libraries": 35,
+    "excluded": [],
+    "defaults": {
+      "missing": [],
+      "changed": [],
+      "resource_packs_match": true,
+      "resource_selection": {
+        "matches": true,
+        "expected": [
+          "file/elevator-chunkmap.zip",
+          "file/infinity-xnet.zip",
+          "file/infinity-layers.zip"
+        ],
+        "selected": [
+          "file/elevator-chunkmap.zip",
+          "file/infinity-xnet.zip",
+          "file/infinity-layers.zip"
+        ],
+        "inactive": []
+      }
+    },
+    "embedded_assets_verified": 15,
+    "registrations": {
+      "originals": 4,
+      "definitions": 98,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    }
+  },
+  "prior_config": {
+    "energy_before": 772,
+    "energy_after_120_ticks": 965,
+    "server_config": {
+      "heatGeneration": 0,
+      "heatGenerationLava": 0,
+      "heatGenerationNether": 0,
+      "heatGenerationFluidRate": 10
+    },
+    "world_config_effective": false,
+    "original_provider_profile_config_exists": true,
+    "process_profile_default_config_exists": false,
+    "version": "0.4.0"
+  },
+  "window_tests": {
+    "launcher": "0.2.151",
+    "source": "ec103f73863e7c82b0de8d8499a990bf75b0d7a1",
+    "target": "0.1.0-experimental.119.8.10.process.2",
+    "sha256": "6d3533f05e7108463591f430c4388127dcac2de18b1784d94d192b6bdbe9020c",
+    "window": "GPUI TestAppContext",
+    "signed_in": false,
+    "desktop_clicks": false,
+    "theme_flags": {
+      "glass": {
+        "search": "Max 119",
+        "single_installable_result": true,
+        "record_at_100": true,
+        "home_selected": true,
+        "sidebar_handler": true,
+        "selected_in_stock_cli": true,
+        "verified": 119,
+        "enabled": 86,
+        "held_native": 33,
+        "originals": 4,
+        "log_sha256": "8a2b48c23c443b34153e5cf88d20e4f576169cbcde0c3e0478b9fd7a519b2a3e"
+      },
+      "blocky": {
+        "search": "Max 119",
+        "single_installable_result": true,
+        "record_at_100": true,
+        "home_selected": true,
+        "sidebar_handler": true,
+        "selected_in_stock_cli": true,
+        "verified": 119,
+        "enabled": 86,
+        "held_native": 33,
+        "originals": 4,
+        "log_sha256": "be22f7004cfbe580cdc2688e064894e22af352e1c4634e39f33818805ca47e0d"
+      }
+    }
+  },
+  "config_test": {
+    "version": "0.4.1",
+    "world": "MaxProcess",
+    "copy": true,
+    "original_unchanged": true,
+    "backup_before_open": true,
+    "ticks_per_sample": 120,
+    "defaults": {
+      "inventory": {
+        "mekanism:enrichment_chamber": 1,
+        "mekanismgenerators:heat_generator": 1
+      },
+      "chamber": [
+        null,
+        {
+          "count": 2,
+          "item": "mekanism:dust_iron"
+        },
+        null,
+        null,
+        null
+      ],
+      "position": [
+        160.5,
+        110.0,
+        160.5
+      ],
+      "default": {
+        "heatGeneration": 200,
+        "heatGenerationLava": 30,
+        "heatGenerationNether": 100,
+        "heatGenerationFluidRate": 10
+      },
+      "default_sha256": "9788f4b50ee204e109e44ae2c3d44cdf7788cc8af238021442c4f9eeee483fd5",
+      "override": null,
+      "start": 1546,
+      "end": 1740
+    },
+    "world_override": {
+      "inventory": {
+        "mekanism:enrichment_chamber": 1,
+        "mekanismgenerators:heat_generator": 1
+      },
+      "chamber": [
+        null,
+        {
+          "count": 2,
+          "item": "mekanism:dust_iron"
+        },
+        null,
+        null,
+        null
+      ],
+      "position": [
+        160.5,
+        110.0,
+        160.5
+      ],
+      "default": {
+        "heatGeneration": 200,
+        "heatGenerationLava": 30,
+        "heatGenerationNether": 100,
+        "heatGenerationFluidRate": 10
+      },
+      "default_sha256": "9788f4b50ee204e109e44ae2c3d44cdf7788cc8af238021442c4f9eeee483fd5",
+      "override": {
+        "heatGeneration": 0,
+        "heatGenerationLava": 0,
+        "heatGenerationNether": 0,
+        "heatGenerationFluidRate": 10
+      },
+      "start": 1746,
+      "end": 1746
+    },
+    "exit_codes": [
+      0,
+      0
+    ],
+    "jade_on_reopen": {
+      "block": "Heat Generator",
+      "energy": "1.7k / 64k",
+      "face": "North"
+    }
+  }
+}

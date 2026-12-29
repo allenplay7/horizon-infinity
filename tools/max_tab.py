@@ -30,7 +30,10 @@ PLACEMENT_FEATURES = {
     "regions_unexplored": ("mineral_pool", "moss_patch_with_water", "moss_patch_with_water_rare",
                           "moss_patch_with_water_uncommon"),
 }
-FEEDBACK_TARGETS = ("feedback", "intake")
+INTAKE_TARGETS = ("intake", "process")
+FEEDBACK_TARGETS = ("feedback", *INTAKE_TARGETS)
+PROCESS_MODULES = {"infinity_expedition_mechanical", "infinity_materials", "infinity_workshop",
+                   "infinity_workshop_capstone"}
 VALOR_TARGETS = ("valor", *FEEDBACK_TARGETS)
 INTAKE_PORTS = {"ironfurnaces_foundry", "lootr"}
 NIGHTLY_TARGETS = ("nightly", *VALOR_TARGETS)
@@ -180,8 +183,8 @@ def pins(target):
                 or any(patch["jei_hzn"][f] == native["jei_hzn"][f] for f in ("version", "sha256"))):
             raise ValueError("Expected a new native JEI version and archive only")
         native = native | patch
-    if target == "intake":
-        patch = LOCK[target]["replace"]
+    if target in INTAKE_TARGETS:
+        patch = LOCK["intake"]["replace"]
         prior = native | content
         updated = INTAKE_PORTS | INTAKE_MODULES
         if (patch.keys() != updated or not INTAKE_PORTS <= native.keys()
@@ -191,6 +194,19 @@ def pins(target):
             raise ValueError("Expected eight Infinity modules and two native releases with plain versions")
         native.update({k: patch[k] for k in INTAKE_PORTS})
         content.update({k: patch[k] for k in INTAKE_MODULES})
+    if target == "process":
+        patch = LOCK[target]["replace"]
+        if (patch.keys() != PROCESS_MODULES | {"mekanism_process"}
+                or "mekanism" not in native or "mekanism_process" in native | content
+                or not PROCESS_MODULES <= content.keys()
+                or any(not registry_version(p["version"]) for p in patch.values())
+                or any(patch[k]["version"] == content[k]["version"]
+                       or patch[k]["sha256"] == content[k]["sha256"] for k in PROCESS_MODULES)
+                or patch["mekanism_process"]["sha256"] == native["mekanism"]["sha256"]):
+            raise ValueError("Expected Process Edition and four relocked modules")
+        del native["mekanism"]
+        native["mekanism_process"] = patch["mekanism_process"]
+        content.update({k: patch[k] for k in PROCESS_MODULES})
     result = {}
     for key, pin in sorted((content | native).items()):
         if (set(pin) != {"version", "sha256"} or not pin["version"]
@@ -382,13 +398,19 @@ def native_sources(target):
                        for key, digest in hashes.items())):
             raise ValueError("Invalid Nightly native source hash")
         result.update(hashes)
-    if target == "intake":
-        hashes = LOCK[target]["native_sources"]
+    if target in INTAKE_TARGETS:
+        hashes = LOCK["intake"]["native_sources"]
         if (hashes.keys() != INTAKE_PORTS
                 or any(not re.fullmatch("[a-f0-9]{64}", digest) or digest == result[key]
                        for key, digest in hashes.items())):
             raise ValueError("Expected new Foundry and Lootr sources")
         result.update(hashes)
+    if target == "process":
+        digest = LOCK[target]["process_source"]
+        if not re.fullmatch("[a-f0-9]{64}", digest) or digest == result["mekanism"]:
+            raise ValueError("Expected a distinct Process Edition source")
+        del result["mekanism"]
+        result["mekanism_process"] = digest
     return result
 
 
