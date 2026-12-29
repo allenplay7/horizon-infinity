@@ -163,7 +163,7 @@ class MaxTabTests(unittest.TestCase):
 
     def test_catalog_checks_hash_kind_version_ambiguity_and_revocation(self):
         expected = PINS("full")
-        projects = [dict(id=k, kind=p["kind"], versions=[dict(version=p["version"], file={"sha256": p["sha256"]})])
+        projects = [dict(id=k, kind=p["kind"], versions=[dict(version=p["version"], game="26.4.1", file={"sha256": p["sha256"]})])
                     for k, p in expected.items()]
         index = dict(schema=1, projects=projects, revoked=[])
         self.assertEqual(BLOCKERS(expected, index), {})

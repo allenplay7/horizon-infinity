@@ -265,6 +265,14 @@ For 119.8.1 and later, `max_registered.py` reports missing and changed defaults 
 - A proposed Play check detects partial native builds, changed archive contents and missing installed projects while preserving optional disables. The checks used isolated Rust tests. A full graphical build and clean approved walkthrough are still needed.
 - Startup and crafting checks do not cover every machine or multiplayer interaction. Keep client and server builds matched.
 
+## When Max shows up but installs the wrong version
+
+Check the **installed version and mod count**. A search result can refer to an older release. In a [stock launcher test](../tests/max-fallback.json), the 119-mod entry came first but 35 required files were unavailable. With only that version present, Horizon hid Max. Leaving RC1 alongside it produced one Max result. Importing that result registered **0.1.0-rc.1 with 56 mods**. The public catalog itself currently lists only RC1. This fallback test used a separate local copy.
+
+We also deliberately changed the game or API shown for Jade and the game shown for JEI in three copies of the working catalog. Each search still labeled Max as working. Installation rejected all three before registering the instance. Changing the pack’s own game version hid it in search. The unchanged 119-mod catalog installed successfully. These are separate from the earlier sidebar selection problem.
+
+For Minecraft 26.4.1, stock 0.2.151 also accepts 26.3 and 26.4 content mods with API 0.2. This matters for Jade and 45 other Max packages. The public comparison checks the game target before counting a match. A native project still needs a working build.
+
 ## Registry readiness for the 12 Infinity projects
 
 All 12 rebuilt archives [passed Horizon’s package checker](../tests/max-module-admission.json). The world registration archive references four originals and selects 98 definitions. Horizon removes build suffixes from seven dependency ranges. A fresh stock 0.2.151 CLI import with those normalized ranges verified the same 119 locked files, selected Max twice and left the 33 native projects off for review. This was a private catalog test.
@@ -280,9 +288,12 @@ python tools/max_modules.py --target feedback --output $newModuleFolder
 python tools/max_catalog.py --public $snapshot --local $privateIndex --target feedback --compact --output $combinedIndex
 python tools/max_import.py --launcher $launcher --index $combinedIndex --public-index $snapshot --target feedback --output $newShortFolder
 python tools/max_upgrade.py $homeDir --target feedback
+python tools/watch-max.py --target feedback --index $combinedIndex --installed-home $homeDir --output $importReport
 python tools/max_registered.py $homeDir $versions $instances --target feedback --require-resources --log $clientLog --server $serverFolder $serverLog --server-jars $serverJars
 python tools/watch-max.py --target feedback --require-listed
 ```
+
+Use the registered instance’s `home` directory for `--installed-home`. This checks the version Horizon actually installed, the pack archive, the 119 files and the required resource packs against the supplied catalog and lock. Run the runtime check separately after native approval. `--require-listed` on its own checks catalog data only.
 
 To check the 12 exports, use a new folder for the raw reports. Horizon’s checker can fetch the four originals to verify them. Use a separately verified public index for the readiness check. The commands below only read the archives and write local reports.
 

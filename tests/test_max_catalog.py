@@ -21,7 +21,7 @@ class CatalogTests(unittest.TestCase):
         name = key + (".hpack" if kind == "modpack" else ".hmod")
         base = CAT["RELEASES"] + key + "/" if remote else "file:///local/"
         file = dict(url=base + name, name=name, sha256=pin["sha256"], size=100)
-        return dict(id=key, kind=kind, versions=[dict(version=pin["version"], file=file)])
+        return dict(id=key, kind=kind, versions=[dict(version=pin["version"], game="26.4.1", file=file)])
 
     def setUp(self):
         pins = TAB["pins"]("nightly")

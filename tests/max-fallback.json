@@ -1,0 +1,151 @@
+{
+  "launcher": "0.2.151",
+  "checker_revision": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+  "pack_sha256": "456da47a6727e7c4438114e3a121de4eddc17f8c28af9d478d95696273cc449c",
+  "checker_requirements": 119,
+  "catalog_sha256": "4b113a293aa1d717fb6ff2538b24a99127624e9ac20fa988704e136831dacbfe",
+  "owner_signed_gaps": [
+    "chunkmap",
+    "clickthrough",
+    "item_scroller",
+    "right_click_crops"
+  ],
+  "private_game_26_3": 46,
+  "public_game_26_3": 43,
+  "search_tests": [
+    {
+      "case": "unmodified",
+      "added": 0,
+      "rc1": true,
+      "max_results": 1
+    },
+    {
+      "case": "pack-only",
+      "added": 0,
+      "rc1": false,
+      "max_results": 0
+    },
+    {
+      "case": "with-rc1",
+      "added": 0,
+      "rc1": true,
+      "max_results": 1
+    },
+    {
+      "case": "twelve-only",
+      "added": 12,
+      "rc1": false,
+      "max_results": 0
+    },
+    {
+      "case": "unsigned-new-versions",
+      "added": 16,
+      "rc1": false,
+      "max_results": 0
+    },
+    {
+      "case": "except-three-and-signed",
+      "added": 28,
+      "rc1": false,
+      "max_results": 0
+    },
+    {
+      "case": "except-signed",
+      "added": 31,
+      "rc1": false,
+      "max_results": 0
+    },
+    {
+      "case": "private-control",
+      "added": 35,
+      "rc1": false,
+      "max_results": 1
+    }
+  ],
+  "fallback": {
+    "source": "Local read-only byte cache of 56 public downloads and RC1, pinned hashes and signatures retained",
+    "launcher": "0.2.151",
+    "versions_in_order": [
+      "0.1.0-experimental.119.8.9",
+      "0.1.0-rc.1"
+    ],
+    "missing_for_first": 35,
+    "found_once": true,
+    "registered": "pack:horizon_infinity_max",
+    "installed": "0.1.0-rc.1",
+    "verified": 56,
+    "sha256": "cc908c2aaf38029c7620e5b527a024a7020612d7bcf3b85c9fd052caeaa4a127"
+  },
+  "deliberately_incompatible": [
+    {
+      "project": "jade_horizon",
+      "changes": {
+        "game": "26.5"
+      },
+      "stock": [
+        [
+          "Works",
+          null
+        ]
+      ],
+      "watch": "game",
+      "exit": 1,
+      "registered": false,
+      "message": "error: Jade for Horizon has no version for 26.4.1 to install."
+    },
+    {
+      "project": "jade_horizon",
+      "changes": {
+        "api": "0.1"
+      },
+      "stock": [
+        [
+          "Works",
+          null
+        ]
+      ],
+      "watch": "game",
+      "exit": 1,
+      "registered": false,
+      "message": "error: Jade for Horizon has no version for 26.4.1 to install."
+    },
+    {
+      "project": "horizon_infinity_max",
+      "changes": {
+        "game": "26.3"
+      },
+      "stock": [],
+      "watch": "Listed Max candidate does not target Minecraft 26.4.1",
+      "exit": 1,
+      "registered": false,
+      "message": "error: Horizon Infinity: Max has no version for 26.4.1 to install."
+    },
+    {
+      "project": "jei_hzn",
+      "changes": {
+        "game": "26.5"
+      },
+      "stock": [
+        [
+          "Works",
+          null
+        ]
+      ],
+      "watch": "game",
+      "exit": 1,
+      "registered": false,
+      "message": "error: Hippeds JEI + Foundry Item Guide (local) has no version for 26.4.1 to install."
+    }
+  ],
+  "installed_home_checks": {
+    "fresh": {
+      "version": "0.1.0-experimental.119.8.9",
+      "verified": 119
+    },
+    "played": {
+      "version": "0.1.0-experimental.119.8.9",
+      "verified": 119
+    },
+    "fallback_rejected": true
+  }
+}

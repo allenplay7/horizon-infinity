@@ -8,6 +8,7 @@ from collections import Counter
 import json
 from pathlib import Path
 import runpy
+from zipfile import BadZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 VERIFY = runpy.run_path(str(ROOT / "tools/verify-registry-release.py"))
@@ -31,6 +32,8 @@ def compare(index, target="registered"):
             or sorted((m["id"], m["version"], m["sha256"]) for m in matches[0]["requires"])
             != sorted((k, p["version"], p["sha256"]) for k, p in expected.items()))):
         raise ValueError("Listed Max candidate differs from its reviewed archive or requirements")
+    if matches and not TAB["targets_game"]("modpack", matches[0]):
+        raise ValueError("Listed Max candidate does not target Minecraft 26.4.1")
     result = {}
     for kind in ("mod", "native-mod"):
         keys = {k for k, p in expected.items() if p["kind"] == kind}
@@ -59,6 +62,15 @@ def summarize_trial(baseline, trial):
                 changed_gaps={key: row for key, row in gaps.items() if row != original.get(key)})
 
 
+def verify_import(home, target):
+    """Check which version Horizon actually installed when a listing has multiple releases."""
+    upgrade = runpy.run_path(str(ROOT / "tools/max_upgrade.py"))
+    result = upgrade["audit"](home, target)
+    if not upgrade["ready"](result):
+        raise ValueError("Local mod files or resource packs differ. Run max_upgrade.py for details.")
+    return {"version": result["version"], "verified": result["verified"]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, help="Use a saved Horizon catalog")
@@ -66,10 +78,21 @@ def main():
     parser.add_argument("--target", choices=TAB["STOCK_TARGETS"], default="registered",
                         help="Use feedback for the 119.8.9 trial or valor for 119.8.8")
     parser.add_argument("--require-listed", action="store_true", help="Require all exact pins and the Max entry")
+    parser.add_argument("--installed-home", type=Path,
+                        help="Also verify a launcher import against the catalog and all installed files")
     args = parser.parse_args()
+    if args.installed_home and args.target not in TAB["PREFLIGHT_TARGETS"]:
+        parser.error("--installed-home needs a supported target such as --target feedback")
     data = args.index.read_bytes() if args.index else VERIFY["download"](VERIFY["INDEX"], 32 * 1024 * 1024)
     catalog = json.loads(data)
     report = compare(catalog, args.target)
+    if args.installed_home:
+        try:
+            report["installed"] = verify_import(args.installed_home, args.target)
+        except (OSError, ValueError, KeyError, TypeError, BadZipFile) as error:
+            parser.error(str(error))
+        if not report["listed"] or report["gaps"]:
+            parser.error("The installed files passed but this catalog does not supply the complete release")
     if args.target == "registered":
         for target in TAB["REPAIRED"]:
             section = "experimental" if target == "repaired" else target
@@ -88,6 +111,8 @@ def main():
             detail = report[target]
             print(f"Max {detail['candidate']} matches {detail['matched']}/{report['expected']}. "
                   f"Candidate listed: {detail['listed']}. Remaining gaps: {detail['reasons']}")
+    if "installed" in report:
+        print(f"Verified installed Max {report['installed']['version']} with {report['installed']['verified']} mods.")
     for key, gap in report["gaps"].items():
         if gap["reason"] == "dependency":
             print(f"{key} requires a different dependency in this catalog. Check its exact version and hash.")

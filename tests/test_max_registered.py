@@ -373,7 +373,7 @@ class RegisteredTests(unittest.TestCase):
         pins = TAB["pins"]("feedback")
         addon = "ends_delight"
         dep = dict(id="farmersdelight", version="^0.5", sha256="")
-        row = dict(version=pins[addon]["version"], file=dict(sha256=pins[addon]["sha256"]),
+        row = dict(version=pins[addon]["version"], game="26.4.1", file=dict(sha256=pins[addon]["sha256"]),
                    dependencies=[dep])
         project = dict(id=addon, kind="mod", versions=[row])
         index = dict(projects=[project], schema=1, revoked=[])
@@ -395,6 +395,29 @@ class RegisteredTests(unittest.TestCase):
             dep["id"] = "not_in_max"
             self.assertEqual(gaps()[addon]["reason"], "dependency")
             dep["id"] = "farmersdelight"
+
+    def test_registry_preserves_jade_game_fallback_and_rejects_incompatible_metadata(self):
+        key = "jade_horizon"
+        pin = TAB["pins"]("feedback")[key]
+        row = dict(version=pin["version"], file=dict(sha256=pin["sha256"]), api="0.2")
+        index = dict(schema=1, projects=[dict(id=key, kind="mod", versions=[row])], revoked=[])
+        for game in ("26.3", "26.4", "26.4.1"):
+            row["game"] = game
+            self.assertNotIn(key, WATCH["compare"](index, "feedback")["gaps"])
+        for game, api in (("26.5", "0.2"), ("26.2", "0.2"), ("26.3", "0.1"), (None, "0.2")):
+            row.update(game=game, api=api)
+            self.assertEqual(WATCH["compare"](index, "feedback")["gaps"][key]["reason"], "game")
+        self.assertTrue(TAB["targets_game"]("native-mod", dict(game="26.3")))
+        self.assertFalse(TAB["targets_game"]("modpack", dict(game="26.4")))
+
+    def test_import_check_identifies_a_registered_older_max_fallback(self):
+        with TemporaryDirectory() as tmp:
+            home = Path(tmp) / "home"
+            home.mkdir()
+            record = dict(id=TAB["PACK_ID"], version="0.1.0-rc.1", mods=["old"] * 56)
+            (home.parent / "pack.json").write_text(json.dumps(record), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, r"rc\.1 \(56 mods\).*119\.8\.9 \(119 mods\)"):
+                WATCH["verify_import"](home, "feedback")
 
     def test_dependency_file_requires_the_same_build_and_digest(self):
         pins = TAB["pins"]("feedback")
@@ -420,7 +443,7 @@ class RegisteredTests(unittest.TestCase):
         self.assertEqual({k for k, v in TAB["native_sources"]("loot").items()
                           if TAB["native_sources"]("terrain")[k] != v}, {"lootr"})
         project = dict(id=frontier, kind="mod", versions=[dict(
-            version=pins[frontier]["version"], file=dict(sha256=pins[frontier]["sha256"]))])
+            version=pins[frontier]["version"], game="26.4.1", file=dict(sha256=pins[frontier]["sha256"]))])
         row = project["versions"][0]
         index = dict(projects=[project], schema=1, revoked=[])
         row["dependencies"] = [dict(id="lootr", version="=" + terrain["lootr"]["version"], sha256="")]
@@ -617,14 +640,18 @@ class RegisteredTests(unittest.TestCase):
     def test_catalog_requires_exact_pack_and_dependency_rows(self):
         pins = [dict(id=k, version=p["version"], sha256=p["sha256"]) for k, p in PINS.items()]
         projects = [dict(id=k, kind=p["kind"], versions=[
-            dict(version=p["version"], file=dict(sha256=p["sha256"]))]) for k, p in PINS.items()]
+            dict(version=p["version"], game="26.4.1", file=dict(sha256=p["sha256"]))]) for k, p in PINS.items()]
         index = dict(projects=projects, schema=1, revoked=[])
         report = WATCH["compare"](index)
         self.assertEqual(report["matched"], 119)
         self.assertFalse(report["listed"])
-        pack = dict(version=ROW["version"], file=dict(sha256=ROW["sha256"]), requires=pins)
+        pack = dict(version=ROW["version"], game="26.4.1", file=dict(sha256=ROW["sha256"]), requires=pins)
         projects.append(dict(id=CHECK["PACK"], kind="modpack", versions=[pack]))
         self.assertTrue(WATCH["compare"](index)["listed"])
+        pack["game"] = "26.3"
+        with self.assertRaisesRegex(ValueError, "does not target"):
+            WATCH["compare"](index)
+        pack["game"] = "26.4.1"
         with self.assertRaisesRegex(ValueError, "duplicate project"):
             WATCH["compare"](index | dict(projects=projects + [projects[-1]]))
         with self.assertRaisesRegex(ValueError, "Listed Max"):

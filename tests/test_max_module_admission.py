@@ -80,7 +80,7 @@ class ModuleAdmission(unittest.TestCase):
         deps = {"base": {"provider": "^1"}, "chapter": {"base": "=1.0.0"},
                 "final": {"chapter": "=1.0.0"}, "free": {}, "extra": {}, "small": {}}
         pins = {key: dict(kind="mod", version="1.0.0", sha256="a" * 64) for key in [*deps, "provider"]}
-        release = dict(version="1.0.0", file=dict(sha256="b" * 64))
+        release = dict(version="1.0.0", game="26.4.1", file=dict(sha256="b" * 64))
         index = dict(schema=1, projects=[dict(id="provider", kind="mod", versions=[release])], revoked=[])
         plan = GATE["plan"](deps, pins, index)
         self.assertEqual(plan["modules"]["base"]["no_public_version_in_range"], [])

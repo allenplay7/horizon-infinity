@@ -204,6 +204,16 @@ def dependency_fits(dep, expected):
         return False
 
 
+def targets_game(kind, release):
+    """Horizon 0.2.151 Version::targets for Max's Minecraft 26.4.1 builds."""
+    game = release.get("game")
+    if game == "26.4.1":
+        return True
+    if game not in {"26.3", "26.4"}:
+        return False
+    return kind == "native-mod" or (kind == "mod" and release.get("api") == "0.2")
+
+
 def blockers(expected, index):
     """Return every missing or mismatched pin. Reject ambiguous or revoked data."""
     projects = {p["id"]: p for p in index["projects"]}
@@ -227,6 +237,8 @@ def blockers(expected, index):
             result[key] = "version"
         elif versions[0]["file"]["sha256"] != pin["sha256"]:
             result[key] = "sha256"
+        elif not targets_game(pin["kind"], versions[0]):
+            result[key] = "game"
         elif pin["kind"] in {"mod", "native-mod"}:
             # The launcher falls back to requires when dependencies is empty.
             # A range satisfied only by another installed edition cannot satisfy Max.

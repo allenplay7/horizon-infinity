@@ -167,10 +167,10 @@ class ImportSmokeTests(unittest.TestCase):
             archive.writestr("horizon-modpack.toml", text)
         self.meta = {"version": self.version, "sha256": sha256(pack.read_bytes()).hexdigest()}
         projects = [{"id": key, "kind": pin["kind"], "versions": [
-            {"version": pin["version"], "file": {"sha256": pin["sha256"]}},
+            {"version": pin["version"], "game": "26.4.1", "file": {"sha256": pin["sha256"]}},
         ]} for key, pin in self.pins.items()]
         projects.append({"id": TOOL["PACK"], "kind": "modpack", "versions": [{
-            "version": self.version, "requires": self.requires,
+            "version": self.version, "game": "26.4.1", "requires": self.requires,
             "file": {"sha256": self.meta["sha256"], "size": pack.stat().st_size, "url": pack.as_uri()},
         }]})
         self.catalog = {"schema": 1, "projects": projects, "revoked": []}

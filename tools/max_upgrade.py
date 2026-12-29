@@ -69,8 +69,11 @@ def audit(home, target):
     pins = TAB["pins"](target)
     pack = TAB["metadata"](target)
     record = REGISTERED["read"](home.parent / "pack.json")
-    if (record["id"] != TAB["PACK_ID"] or record["version"] != pack["version"]
-            or record["sha256"] != pack["sha256"]
+    if record["id"] == TAB["PACK_ID"] and record["version"] != pack["version"]:
+        raise ValueError(f"Horizon installed Max {record['version']} ({len(record['mods'])} mods), "
+                         f"expected {pack['version']} ({len(pins)} mods). "
+                         "Check the catalog for missing releases or an older fallback.")
+    if (record["id"] != TAB["PACK_ID"] or record["sha256"] != pack["sha256"]
             or sorted(record["mods"]) != sorted(k + " " + p["version"] for k, p in pins.items())):
         raise ValueError("Installed pack record does not match the requested release")
     defaults = REGISTERED["check_overrides"](home, pack)
@@ -78,6 +81,12 @@ def audit(home, target):
     return {"version": pack["version"], "record_matches": True, "expected": len(pins),
             "verified": len(pins) - len(problems), "mismatches": problems, "defaults": defaults,
             "activation": activation(home, pins, record)}
+
+
+def ready(result):
+    defaults = result["defaults"]
+    return (not result["mismatches"] and defaults["resource_packs_match"]
+            and defaults.get("resource_selection", {}).get("matches", True))
 
 
 def main():
@@ -90,9 +99,7 @@ def main():
     except (KeyError, ValueError, TypeError, OSError, BadZipFile) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2))
-    defaults = result["defaults"]
-    return int(bool(result["mismatches"]) or not defaults["resource_packs_match"]
-               or not defaults.get("resource_selection", {}).get("matches", True))
+    return int(not ready(result))
 
 
 if __name__ == "__main__":
