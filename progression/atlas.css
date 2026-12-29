@@ -113,6 +113,7 @@ aside,#journal,#content{scrollbar-width:thin;scrollbar-color:#3d4e60 transparent
 .item{background:#19273a;border:1px solid #2c3d54;border-radius:7px;gap:11px;padding:6px 11px;margin:6px 0;min-height:41px;font-size:13px;font-weight:600;color:#eef2f7}
 .item .pixel{width:24px;height:24px}
 .item b{margin-left:auto;color:#cbd8e8;font-weight:500}
+#details .caution{margin-top:14px;border-left:2px solid var(--gold);padding:7px 11px;color:#ffe3ac;background:#e6b05510;font-size:13px}
 .steps{display:grid;gap:12px;font-size:13.5px}
 .steps label{display:flex;align-items:flex-start;gap:11px;line-height:1.5;color:#dbe4ee}
 .steps label:hover{color:white}
@@ -156,6 +157,19 @@ dialog h2{font:26px var(--serif)}
 @media(min-width:1051px) and (max-width:1210px){
   :root{--l:203px;--r:296px;--pad:16px}
   .row{gap:9px;padding:7px}.row .pixel{width:26px;height:26px}
+}
+@media(min-width:801px) and (max-height:960px){
+  #details .body{padding-top:16px;padding-bottom:14px}
+  #details .eyebrow{margin:18px 0 10px}
+  #details h2{margin:7px 0}
+  #details .item{padding-block:5px}
+  #details .steps{gap:9px}
+  #details details{margin-top:12px;padding:10px}
+  #details .foot{padding-block:12px}
+}
+@media(min-width:801px){
+  #details .body{min-height:0;overflow:auto}
+  #details .foot{flex:none}
 }
 @media(max-height:800px){
   #bar{height:62px}main{height:calc(100dvh - 62px);min-height:570px}
@@ -285,5 +299,7 @@ dialog h2{font:26px var(--serif)}
   #recipeBar .pixel{width:26px;height:26px}
   .materials{grid-template-columns:1fr}
   #recipeCard h3:first-child{font-size:23px}
-  .craftLine{padding:10px 0}
+  dialog:has(#recipeCard){max-height:93dvh}
+  #content:has(#recipeCard){max-height:calc(93dvh - 76px);padding:14px}
+  .craftLine{margin:12px 0 15px;padding:10px 0}
 }

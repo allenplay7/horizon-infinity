@@ -20,8 +20,10 @@ BASE_VERSION = "0.1.8"
 SOURCE_FILES = ("Cargo.toml", "Cargo.lock", "src/lib.rs", "src/world.rs")
 MANIFEST = "horizon-mod.toml"
 LEGACY_VERSION = "0.1.9"
+MEKANISM_STAGE_VERSION = "0.1.11"
 DRAWER_PACK = f"assets/{MOD_ID}/resourcepacks/drawers"
 DRAWER_TITLE = "Max Functional Storage drawer models"
+POWAH_LOOT_PACK = f"data/{MOD_ID}/datapacks/powah_ore_loot"
 
 
 def verify_parent(pack, baseline):
@@ -75,11 +77,14 @@ def copy_payload(archive, destination):
     return len(copied)
 
 
-def source_bytes(path, version, *, drawers):
+def source_bytes(path, source_version, stage_version, *, drawers):
     text = (SOURCE / path).read_text(encoding="utf-8")
-    if path in {"Cargo.toml", "Cargo.lock"} and not drawers:
+    if path in {"Cargo.toml", "Cargo.lock"} and stage_version != source_version:
         name = 'name = "infinity-expedition-atlas"\n'
-        text = text.replace(f'{name}version = "{version}"', f'{name}version = "{LEGACY_VERSION}"', 1)
+        current = f'{name}version = "{source_version}"'
+        if text.count(current) != 1:
+            raise ValueError(f"Expected one Atlas package version in {path}")
+        text = text.replace(current, f'{name}version = "{stage_version}"', 1)
     if path == "Cargo.lock":
         return text.encode("utf-8")
     if path == "src/world.rs":
@@ -109,13 +114,37 @@ def stage_drawers(project, storage, pins):
         target.write(json.dumps(metadata).encode("utf-8"))
 
 
-def stage(pack, baseline, destination, *, storage=None):
+def stage_mekanism(project, mekanism, pins):
+    from mekanism_drops import declarations as loot_declarations
+
+    matches = [row for row in pins if row["id"] == "mekanism"]
+    if len(matches) != 1 or matches[0]["sha256"] != sha256(mekanism):
+        raise ValueError("The Max parent requires its pinned Mekanism archive")
+    pack = project / POWAH_LOOT_PACK
+    if not (pack / "pack.mcmeta").is_file():
+        raise ValueError("The World Registrations payload is missing the Powah ore loot pack")
+    additions = loot_declarations(mekanism)
+    for path, data in additions.items():
+        if path == "pack.mcmeta":
+            continue
+        table = pack / path
+        table.parent.mkdir(parents=True, exist_ok=True)
+        with table.open("xb") as target:
+            target.write(data)
+
+
+def stage(pack, baseline, destination, *, storage=None, mekanism=None):
+    if mekanism is not None and storage is None:
+        raise ValueError("--mekanism requires --drawers")
     pins = verify_parent(pack, baseline)
     if destination.exists() or destination.is_symlink():
         raise FileExistsError(f"Choose a new staging directory: {destination}")
 
     cargo = tomllib.loads((SOURCE / "Cargo.toml").read_text(encoding="utf-8"))
-    version = cargo["package"]["version"]
+    source_version = cargo["package"]["version"]
+    stage_version = source_version if storage is not None else LEGACY_VERSION
+    if mekanism is not None:
+        stage_version = MEKANISM_STAGE_VERSION
     quests = render()
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".atlas-stage-", dir=destination.parent) as temporary:
@@ -124,17 +153,18 @@ def stage(pack, baseline, destination, *, storage=None):
 
         with ZipFile(baseline) as archive:
             original = archive.read(MANIFEST).decode("utf-8")
-            manifest_version = version if storage is not None else LEGACY_VERSION
-            (project / MANIFEST).write_bytes(source_manifest(original, manifest_version).encode("utf-8"))
+            (project / MANIFEST).write_bytes(source_manifest(original, stage_version).encode("utf-8"))
             payload_count = copy_payload(archive, project)
 
         if storage is not None:
             stage_drawers(project, storage, pins)
+        if mekanism is not None:
+            stage_mekanism(project, mekanism, pins)
 
         # These sources are included in the .hmod. Reproduce the Windows build
         # bytes from a Git checkout or an LF-normalized source archive.
         for path in SOURCE_FILES:
-            (project / path).write_bytes(source_bytes(path, version, drawers=storage is not None))
+            (project / path).write_bytes(source_bytes(path, source_version, stage_version, drawers=storage is not None))
         (project / "src/quests.rs").write_bytes(quests)
         project.rename(destination)
     return payload_count
@@ -147,9 +177,11 @@ def main():
     parser.add_argument("destination", type=Path, help="New local build directory")
     parser.add_argument("--drawers", type=Path, metavar="HMOD",
                         help="Pinned Functional Storage archive for the Atlas 0.1.10 build")
+    parser.add_argument("--mekanism", type=Path, metavar="HMOD",
+                        help="Pinned Mekanism archive for the Atlas 0.1.11 build with --drawers")
     args = parser.parse_args()
     try:
-        count = stage(args.pack, args.baseline, args.destination, storage=args.drawers)
+        count = stage(args.pack, args.baseline, args.destination, storage=args.drawers, mekanism=args.mekanism)
     except (OSError, BadZipFile, KeyError, ValueError) as error:
         parser.exit(1, f"{error}\n")
     print(f"Staged Atlas sources and {count} pinned World Registrations files in {args.destination}")

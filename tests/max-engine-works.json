@@ -1,0 +1,167 @@
+{
+  "version": "0.1.0-experimental.119.8.30",
+  "sha256": "49bcc096802d728da6a0c4224bd207d23dbb4504507dc997f3dc2390514e2d6d",
+  "engine": "a397cae",
+  "stock_cli": {
+    "launcher": "0.2.161",
+    "selection_checks": 2,
+    "instance_pin": "nightly-2026-12-28-a397cae",
+    "verified": 119,
+    "enabled": 86,
+    "cached_mods": 119,
+    "public_matches": 93,
+    "public_signatures_verified": 11,
+    "namespaces_verified": 126,
+    "native_held": 33
+  },
+  "upgrade": {
+    "from_version": "0.1.0-experimental.119.8.29",
+    "installed": 119,
+    "pin": "nightly-2026-12-28-a397cae",
+    "result": "pass",
+    "changed_pin": {
+      "kind": "mod",
+      "version": "0.1.11",
+      "sha256": "5957da4671015e64e4679d0a4acc270e8bbbbd57bc784ee30d9d27d4c490948c"
+    },
+    "defaults_match": true
+  },
+  "harvest": {
+    "saved_mods": 119,
+    "registrations": "0.1.10",
+    "xp": 75,
+    "completed": [
+      "infinity_expedition:camp_kit",
+      "infinity_expedition:conductors",
+      "infinity_expedition:field_trial",
+      "infinity_expedition:workshop",
+      "infinity_expedition_frontier:foundry_upgrade",
+      "infinity_expedition_harvest:bulk_workshop",
+      "infinity_expedition_harvest:pack_the_bench",
+      "infinity_expedition_harvest:road_rations",
+      "infinity_expedition_harvest:supper_station"
+    ]
+  },
+  "workshop": {
+    "saved_mods": 119,
+    "registrations": "0.1.10",
+    "xp": 117,
+    "completed": [
+      "infinity_expedition:camp_kit",
+      "infinity_expedition:conductors",
+      "infinity_expedition:field_trial",
+      "infinity_expedition:local_power",
+      "infinity_expedition:workshop",
+      "infinity_expedition_frontier:foundry_upgrade",
+      "infinity_expedition_harvest:bulk_workshop",
+      "infinity_expedition_harvest:pack_the_bench",
+      "infinity_expedition_harvest:road_rations",
+      "infinity_expedition_harvest:supper_station",
+      "infinity_expedition_mechanical:enrich_and_smelter",
+      "infinity_expedition_mechanical:heat_power"
+    ]
+  },
+  "after_reload": {
+    "saved_mods": 119,
+    "registrations": "0.1.11",
+    "xp": 129,
+    "completed": [
+      "infinity_expedition:camp_kit",
+      "infinity_expedition:conductors",
+      "infinity_expedition:field_trial",
+      "infinity_expedition:local_power",
+      "infinity_expedition:workshop",
+      "infinity_expedition_frontier:foundry_upgrade",
+      "infinity_expedition_harvest:bulk_workshop",
+      "infinity_expedition_harvest:pack_the_bench",
+      "infinity_expedition_harvest:road_rations",
+      "infinity_expedition_harvest:supper_station",
+      "infinity_expedition_mechanical:enrich_and_smelter",
+      "infinity_expedition_mechanical:first_alloy",
+      "infinity_expedition_mechanical:heat_power"
+    ]
+  },
+  "processing": {
+    "raw_iron": 3,
+    "chamber_output": {
+      "count": 4,
+      "item": "mekanism:dust_iron",
+      "slot": 301
+    },
+    "smelter_input": {
+      "count": 4,
+      "item": "mekanism:dust_iron",
+      "slot": 300
+    },
+    "smelter_output": {
+      "count": 4,
+      "item": "minecraft:iron_ingot",
+      "slot": 301
+    },
+    "coal_batches": [
+      48,
+      48
+    ],
+    "cube_sample_before_load": 8473
+  },
+  "steady_supply": {
+    "sand": 64,
+    "coal": 8,
+    "output": {
+      "count": 64,
+      "item": "minecraft:glass",
+      "slot": 300
+    }
+  },
+  "workshop_power": {
+    "coal": 10,
+    "energy_cell_fullness_before": 0,
+    "energy_cell_fullness_after": 1
+  },
+  "old_pickaxe_test": {
+    "mekanism:metallurgic_infuser": {}
+  },
+  "new_pickaxe_test": {
+    "mekanism:metallurgic_infuser": {
+      "mekanism:metallurgic_infuser": 1
+    },
+    "mekanismgenerators:heat_generator": {
+      "mekanismgenerators:heat_generator": 1
+    },
+    "mekanism:basic_universal_cable": {
+      "mekanism:basic_universal_cable": 1
+    }
+  },
+  "drop_tables_checked_twice": [
+    "mekanism:blocks/advanced_logistical_transporter",
+    "mekanism:blocks/advanced_universal_cable",
+    "mekanism:blocks/basic_logistical_transporter",
+    "mekanism:blocks/basic_universal_cable",
+    "mekanism:blocks/block_bio_fuel",
+    "mekanism:blocks/block_charcoal",
+    "mekanism:blocks/elite_logistical_transporter",
+    "mekanism:blocks/elite_universal_cable",
+    "mekanism:blocks/metallurgic_infuser",
+    "mekanism:blocks/ultimate_logistical_transporter",
+    "mekanism:blocks/ultimate_universal_cable",
+    "mekanismgenerators:blocks/heat_generator"
+  ],
+  "crafting": [
+    "ae2:vibration_chamber",
+    "ae2:energy_cell",
+    "mekanism:metallurgic_infuser",
+    "mekanismgenerators:heat_generator",
+    "mekanism:basic_universal_cable",
+    "mekanism:steel_casing",
+    "mekanism:energy_tablet",
+    "mekanism:basic_energy_cube",
+    "mekanism:enrichment_chamber",
+    "mekanism:energized_smelter"
+  ],
+  "scope": [
+    "Assisted Survival on a copy of Harvest. Supplied the ingredients, workshop platform, crafting table, containers and hopper furnace fixture. Crafted all ten recipe outputs in .29. Used coal for the generator and stacked the AE2 cell directly above its chamber. Restored 20 ticks per second.",
+    "Three new automatic milestones in .29. Steady supply is a journal task. Breaking the original Infuser with an iron pickaxe yielded nothing. Saved a fresh replacement in the workshop.",
+    "Copied that stopped save into .30 and ran the Infuser again. Recovered the block and alloy for First alloy. Tested twelve loot tables with commands and mined three blocks by hand with an iron pickaxe.",
+    "Stock CLI import used the local catalog with 33 native mods still disabled. The two game sessions used the existing reviewed native build."
+  ]
+}

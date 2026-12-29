@@ -16,6 +16,45 @@ import build_atlas_game
 
 
 class AtlasTests(unittest.TestCase):
+    def test_engine_works_upgrade_power_line_and_infuser_recovery(self):
+        report = json.loads((ROOT / "tests/max-engine-works.json").read_bytes())
+        lock = json.loads((ROOT / "registry/max-atlas-drops-trial.json").read_bytes())
+        self.assertEqual(report["sha256"], lock["sha256"])
+        self.assertEqual(report["version"], lock["version"])
+        self.assertEqual(report["upgrade"]["changed_pin"], lock["world_registrations"])
+        self.assertTrue(report["upgrade"]["defaults_match"])
+        self.assertEqual(report["stock_cli"]["verified"], 119)
+        self.assertEqual(report["stock_cli"]["native_held"], 33)
+        start, workshop, final = (report[k] for k in ("harvest", "workshop", "after_reload"))
+        self.assertEqual([s["saved_mods"] for s in (start, workshop, final)], [119] * 3)
+        self.assertEqual(final["registrations"], lock["world_registrations"]["version"])
+        chapter = build_atlas.catalog()[2]["nodes"]
+        awards = {g["advancement"]: g["xp"] for g in chapter if "advancement" in g}
+        self.assertEqual(len(awards), 5)
+        self.assertTrue(awards.keys() <= set(final["completed"]))
+        self.assertEqual(set(final["completed"]) - set(workshop["completed"]),
+                         {"infinity_expedition_mechanical:first_alloy"})
+        for before, after in ((start, workshop), (workshop, final)):
+            additions = set(after["completed"]) - set(before["completed"])
+            self.assertTrue(set(before["completed"]) < set(after["completed"]))
+            self.assertEqual(after["xp"] - before["xp"], sum(awards[k] for k in additions))
+        recipes = {r["result"] for g in chapter for r in g.get("recipes", ())}
+        self.assertTrue(set(report["crafting"]) <= recipes)
+        self.assertEqual(len(set(report["crafting"])), 10)
+        ore = report["processing"]
+        self.assertGreater(ore["cube_sample_before_load"], 0)
+        self.assertEqual(ore["raw_iron"], 3)
+        for k in ("chamber_output", "smelter_input"):
+            self.assertEqual((ore[k]["item"], ore[k]["count"]), ("mekanism:dust_iron", 4))
+        self.assertEqual(ore["smelter_output"], dict(count=4, item="minecraft:iron_ingot", slot=301))
+        self.assertEqual(report["steady_supply"]["output"], dict(count=64, item="minecraft:glass", slot=300))
+        self.assertEqual(report["old_pickaxe_test"]["mekanism:metallurgic_infuser"], {})
+        self.assertEqual(len(report["drop_tables_checked_twice"]), 12)
+        for block in ("mekanism:metallurgic_infuser", "mekanism:basic_universal_cable",
+                      "mekanismgenerators:heat_generator"):
+            self.assertEqual(report["new_pickaxe_test"][block], {block: 1})
+            self.assertIn(block.replace(":", ":blocks/"), report["drop_tables_checked_twice"])
+
     def test_route_coverage_and_rewards(self):
         chapters = build_atlas.catalog()
         self.assertEqual([len(chapter["nodes"]) for chapter in chapters], [6] * 8)
@@ -163,7 +202,108 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(pot["grid"][4], "minecraft:water_bucket")
         self.assertEqual(pot["grid"].count("minecraft:iron_ingot"), 5)
         self.assertEqual(recipes["camp_kit"]["minecraft:torch"]["yield"], 4)
-        self.assertEqual(len(set().union(*recipes.values())), 19)
+        self.assertEqual(len(set().union(*recipes.values())), 29)
+
+    def test_power_recipes_keep_exact_results_yields_and_slots(self):
+        iron = "minecraft:iron_ingot"
+        copper = "minecraft:copper_ingot"
+        furnace = "minecraft:furnace"
+        redstone = "minecraft:redstone"
+        glass = "minecraft:glass"
+        planks = "minecraft:oak_planks"
+        gold = "minecraft:gold_ingot"
+        certus = "ae2:certus_quartz_crystal"
+        fluix_dust = "ae2:fluix_dust"
+        osmium = "mekanism:ingot_osmium"
+        steel = "mekanism:ingot_steel"
+        alloy = "mekanism:alloy_infused"
+        tablet = "mekanism:energy_tablet"
+        casing = "mekanism:steel_casing"
+        circuit = "mekanism:basic_control_circuit"
+        expected = {
+            "local_power": {
+                "ae2:vibration_chamber": (1, [
+                    copper, "ae2:fluix_crystal", copper,
+                    iron, furnace, iron,
+                    iron, "ae2:energy_acceptor", iron,
+                ]),
+                "ae2:energy_cell": (1, [
+                    certus, fluix_dust, certus,
+                    fluix_dust, "ae2:quartz_glass", fluix_dust,
+                    certus, fluix_dust, certus,
+                ]),
+            },
+            "first_alloy": {
+                "mekanism:metallurgic_infuser": (1, [
+                    iron, furnace, iron,
+                    redstone, osmium, redstone,
+                    iron, furnace, iron,
+                ]),
+            },
+            "heat_power": {
+                "mekanismgenerators:heat_generator": (1, [
+                    iron, iron, iron,
+                    planks, osmium, planks,
+                    copper, furnace, copper,
+                ]),
+                "mekanism:basic_universal_cable": (8, [
+                    steel, redstone, steel,
+                    None, None, None,
+                    None, None, None,
+                ]),
+                casing: (1, [
+                    steel, glass, steel,
+                    glass, osmium, glass,
+                    steel, glass, steel,
+                ]),
+                tablet: (1, [
+                    redstone, gold, redstone,
+                    alloy, gold, alloy,
+                    redstone, gold, redstone,
+                ]),
+                "mekanism:basic_energy_cube": (1, [
+                    redstone, tablet, redstone,
+                    iron, casing, iron,
+                    redstone, tablet, redstone,
+                ]),
+            },
+            "enrich_and_smelter": {
+                "mekanism:enrichment_chamber": (1, [
+                    redstone, circuit, redstone,
+                    iron, casing, iron,
+                    redstone, circuit, redstone,
+                ]),
+                "mekanism:energized_smelter": (1, [
+                    redstone, circuit, redstone,
+                    glass, casing, glass,
+                    redstone, circuit, redstone,
+                ]),
+            },
+        }
+        quests = {node["id"]: node for chapter in build_atlas.catalog() for node in chapter["nodes"]}
+        for quest, recipes in expected.items():
+            with self.subTest(quest=quest):
+                actual = {r["result"]: (r["yield"], r["grid"]) for r in quests[quest]["recipes"]}
+                self.assertEqual(actual, recipes)
+
+    def test_power_recipe_results_and_ingredients_have_atlas_icons(self):
+        page = build_atlas.render().decode("utf-8")
+        item_map = re.search(r"const items\s*=\s*\{(.*?)\n\}", page, re.DOTALL)[1]
+        aliases = dict(re.findall(r"""([a-z0-9_]+)\s*:\s*['"]([a-z0-9_]+)['"]""", item_map))
+        sprite_keys = set(re.findall(r"^\s*([a-z0-9_]+)\s*:\s*\[", page, re.MULTILINE))
+        quests = {node["id"]: node for chapter in build_atlas.catalog() for node in chapter["nodes"]}
+        groups = ("local_power", "first_alloy", "heat_power", "enrich_and_smelter")
+        results = set()
+        for quest in groups:
+            for recipe in quests[quest]["recipes"]:
+                result = recipe["result"].split(":", 1)[1]
+                results.add(aliases.get(result, result))
+                for item in (recipe["result"], *filter(None, recipe["grid"])):
+                    with self.subTest(recipe=recipe["result"], item=item):
+                        name = item.split(":", 1)[1]
+                        self.assertIn(aliases.get(name, name), sprite_keys)
+        self.assertEqual(len(results), 10)
+        self.assertFalse(results & {"bolt", "circuit", "fire", "furnace", "gear"})
 
     def test_bad_recipe_or_unreachable_group_is_rejected(self):
         recipe = build_atlas.read("atlas-recipes.json")["camp_kit"][0]

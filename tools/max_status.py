@@ -26,6 +26,7 @@ IMPORT_HINTS = {
     "quest-atlas": "Open the isolated launcher with the private Quest Atlas test catalog.",
     "drawers": "Open the isolated launcher with the private drawer test catalog.",
     "atlas-resources": "Open the isolated launcher with the private Atlas resource catalog.",
+    "atlas-drops": "Open the isolated launcher with the private Atlas block drops catalog.",
 }
 VERSION = TRIAL["TRIAL"]["panels"]["version"]
 PACK = TAB["PACK_ID"]

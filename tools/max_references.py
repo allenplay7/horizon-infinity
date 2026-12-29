@@ -147,16 +147,21 @@ ATLAS_RESOURCES = json.loads(
 )
 RESOURCE_VERSION = ATLAS_RESOURCES["world_registrations"]["version"]
 RESOURCE_PROVIDER = ATLAS_RESOURCES["world_registrations"]["sha256"]
-PATCH_VERSIONS = (PATCH_VERSION, ATLAS_VERSION, RESOURCE_VERSION)
+ATLAS_DROPS = json.loads(
+    (Path(__file__).resolve().parents[1] / "registry/max-atlas-drops-trial.json").read_bytes()
+)
+DROPS_VERSION = ATLAS_DROPS["world_registrations"]["version"]
+DROPS_PROVIDER = ATLAS_DROPS["world_registrations"]["sha256"]
+PATCH_VERSIONS = (PATCH_VERSION, ATLAS_VERSION, RESOURCE_VERSION, DROPS_VERSION)
 APIARY_VERSIONS = (APIARY_VERSION, *PATCH_VERSIONS)
 TOP_POWAH_VERSIONS = (ORCHARD_VERSION, *APIARY_VERSIONS)
 ORCHARD_BASE_MEMBERS = "4d175e205e93e91094b709ed9fb91d56dcc948e6500db6fcdab9a6238c8f05aa"
-GARDEN_PROVIDERS = (GARDEN_PROVIDER, ORCHARD_PROVIDER, APIARY_PROVIDER, PATCH_PROVIDER, ATLAS_PROVIDER, RESOURCE_PROVIDER)
+GARDEN_PROVIDERS = (GARDEN_PROVIDER, ORCHARD_PROVIDER, APIARY_PROVIDER, PATCH_PROVIDER, ATLAS_PROVIDER, RESOURCE_PROVIDER, DROPS_PROVIDER)
 STRUCTURE_PROVIDERS = (STRUCTURE_PROVIDER, *GARDEN_PROVIDERS)
 GEM_PROVIDERS = {
     GEM_PROVIDER: "0.1.2", STRUCTURE_PROVIDER: "0.1.3", GARDEN_PROVIDER: "0.1.5",
     ORCHARD_PROVIDER: ORCHARD_VERSION, APIARY_PROVIDER: APIARY_VERSION, PATCH_PROVIDER: PATCH_VERSION,
-    ATLAS_PROVIDER: ATLAS_VERSION, RESOURCE_PROVIDER: RESOURCE_VERSION,
+    ATLAS_PROVIDER: ATLAS_VERSION, RESOURCE_PROVIDER: RESOURCE_VERSION, DROPS_PROVIDER: DROPS_VERSION,
 }
 REGIONS = "regions_unexplored"
 SIGNED_REGIONS = "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e"
@@ -373,12 +378,16 @@ def gem_features(package, manifest):
         raise ValueError("Changed World Registrations code, references or licensing")
     names = set(package.namelist())
     version = manifest["version"]
-    if version == RESOURCE_VERSION:
+    if version == DROPS_VERSION:
+        drops = runpy.run_path(str(Path(__file__).with_name("mekanism_drops.py")))
+        extra.update(f"{POWAH_ROOT}data/{namespace}/loot_table/blocks/{block}.json"
+                     for namespace, blocks in drops["BLOCKS"].items() for block in blocks)
+    if version in (RESOURCE_VERSION, DROPS_VERSION):
         prefix = f"assets/{PROVIDER}/resourcepacks/drawers/"
         models = runpy.run_path(str(Path(__file__).with_name("functional_drawer_models.py")))
         extra.add(prefix + "pack.mcmeta")
         extra.update(prefix + f"assets/functionalstorage/items/{item}.json" for item in models["DRAWER_IDS"])
-    if version in (ATLAS_VERSION, RESOURCE_VERSION):
+    if version in (ATLAS_VERSION, RESOURCE_VERSION, DROPS_VERSION):
         extra.update(("src/quests.rs", "src/world.rs"))
     garden = version in (GEM_PROVIDERS[GARDEN_PROVIDER], *TOP_POWAH_VERSIONS)
     added = apiary_additions(package) if version in APIARY_VERSIONS else set()
@@ -401,6 +410,8 @@ def gem_features(package, manifest):
         base = QUEST_ATLAS["base_members_sha256"]
     elif version == RESOURCE_VERSION:
         base = ATLAS_RESOURCES["base_members_sha256"]
+    elif version == DROPS_VERSION:
+        base = ATLAS_DROPS["base_members_sha256"]
     if member_checksum(package, names - added - {"horizon-mod.toml"}) != base:
         raise ValueError("Changed original World Registrations payload")
     return {name[len(prefix):]: package.read(name) for name in files}

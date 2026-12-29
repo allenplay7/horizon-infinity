@@ -106,6 +106,124 @@
       "note": "Use your spare furnace after completing Workshop Fittings."
     }
   ],
+  "local_power": [
+    {
+      "title": "Vibration Chamber",
+      "result": "ae2:vibration_chamber",
+      "yield": 1,
+      "grid": [
+        "minecraft:copper_ingot", "ae2:fluix_crystal", "minecraft:copper_ingot",
+        "minecraft:iron_ingot", "minecraft:furnace", "minecraft:iron_ingot",
+        "minecraft:iron_ingot", "ae2:energy_acceptor", "minecraft:iron_ingot"
+      ],
+      "note": "Place an Energy Cell directly on top or connect it with ME cable. Feed the chamber coal or charcoal."
+    },
+    {
+      "title": "Energy Cell",
+      "result": "ae2:energy_cell",
+      "yield": 1,
+      "grid": [
+        "ae2:certus_quartz_crystal", "ae2:fluix_dust", "ae2:certus_quartz_crystal",
+        "ae2:fluix_dust", "ae2:quartz_glass", "ae2:fluix_dust",
+        "ae2:certus_quartz_crystal", "ae2:fluix_dust", "ae2:certus_quartz_crystal"
+      ],
+      "note": "The corners accept either regular or charged Certus Quartz Crystals."
+    }
+  ],
+  "first_alloy": [
+    {
+      "title": "Metallurgic Infuser",
+      "result": "mekanism:metallurgic_infuser",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "minecraft:furnace", "minecraft:iron_ingot",
+        "minecraft:redstone", "mekanism:ingot_osmium", "minecraft:redstone",
+        "minecraft:iron_ingot", "minecraft:furnace", "minecraft:iron_ingot"
+      ],
+      "note": "Use the Infuser to make Infused Alloy, Basic Control Circuits and steel dust."
+    }
+  ],
+  "heat_power": [
+    {
+      "title": "Heat Generator",
+      "result": "mekanismgenerators:heat_generator",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "minecraft:iron_ingot", "minecraft:iron_ingot",
+        "minecraft:oak_planks", "mekanism:ingot_osmium", "minecraft:oak_planks",
+        "minecraft:copper_ingot", "minecraft:furnace", "minecraft:copper_ingot"
+      ],
+      "note": "Put coal in the fuel slot and connect cable to the generator's front face."
+    },
+    {
+      "title": "Basic Universal Cable",
+      "result": "mekanism:basic_universal_cable",
+      "yield": 8,
+      "grid": [
+        "mekanism:ingot_steel", "minecraft:redstone", "mekanism:ingot_steel",
+        null, null, null,
+        null, null, null
+      ],
+      "note": "Smelt steel dust into ingots. Use the cable to connect the generator and Energy Cube."
+    },
+    {
+      "title": "Steel Casing",
+      "result": "mekanism:steel_casing",
+      "yield": 1,
+      "grid": [
+        "mekanism:ingot_steel", "minecraft:glass", "mekanism:ingot_steel",
+        "minecraft:glass", "mekanism:ingot_osmium", "minecraft:glass",
+        "mekanism:ingot_steel", "minecraft:glass", "mekanism:ingot_steel"
+      ],
+      "note": "Make one casing for the cube. Set aside two more for the ore-processing machines."
+    },
+    {
+      "title": "Energy Tablet",
+      "result": "mekanism:energy_tablet",
+      "yield": 1,
+      "grid": [
+        "minecraft:redstone", "minecraft:gold_ingot", "minecraft:redstone",
+        "mekanism:alloy_infused", "minecraft:gold_ingot", "mekanism:alloy_infused",
+        "minecraft:redstone", "minecraft:gold_ingot", "minecraft:redstone"
+      ],
+      "note": "Craft two tablets for the cube. Each needs two Infused Alloys."
+    },
+    {
+      "title": "Basic Energy Cube",
+      "result": "mekanism:basic_energy_cube",
+      "yield": 1,
+      "grid": [
+        "minecraft:redstone", "mekanism:energy_tablet", "minecraft:redstone",
+        "minecraft:iron_ingot", "mekanism:steel_casing", "minecraft:iron_ingot",
+        "minecraft:redstone", "mekanism:energy_tablet", "minecraft:redstone"
+      ],
+      "note": "Redstone dust works in the corners. Check for stored energy before connecting a machine."
+    }
+  ],
+  "enrich_and_smelter": [
+    {
+      "title": "Enrichment Chamber",
+      "result": "mekanism:enrichment_chamber",
+      "yield": 1,
+      "grid": [
+        "minecraft:redstone", "mekanism:basic_control_circuit", "minecraft:redstone",
+        "minecraft:iron_ingot", "mekanism:steel_casing", "minecraft:iron_ingot",
+        "minecraft:redstone", "mekanism:basic_control_circuit", "minecraft:redstone"
+      ],
+      "note": "Redstone dust works in the corners. Run three raw iron through the chamber for four iron dust."
+    },
+    {
+      "title": "Energized Smelter",
+      "result": "mekanism:energized_smelter",
+      "yield": 1,
+      "grid": [
+        "minecraft:redstone", "mekanism:basic_control_circuit", "minecraft:redstone",
+        "minecraft:glass", "mekanism:steel_casing", "minecraft:glass",
+        "minecraft:redstone", "mekanism:basic_control_circuit", "minecraft:redstone"
+      ],
+      "note": "Redstone dust works in the corners. Smelt the iron dust to recover four ingots."
+    }
+  ],
   "pack_the_bench": [
     {
       "title": "Crafting Pad",

@@ -103,6 +103,38 @@ class TestRegistryTrial(unittest.TestCase):
             self.assertEqual([path for path in before.namelist()
                               if before.read(path) != after.read(path)], ["horizon-modpack.toml"])
 
+    def test_atlas_drops_only_updates_world_registrations(self):
+        key = TOOL["WORLD_REGISTRATIONS"]
+        previous = TAB["pins"]("atlas-resources")
+        lock = TOOL["ATLAS_DROPS"]
+        self.assertEqual(TAB["pins"]("atlas-drops"), previous | {key: lock["world_registrations"]})
+        self.assertEqual(lock["world_registrations"]["version"], "0.1.11")
+        self.assertEqual(TAB["native_sources"]("atlas-drops"), TAB["native_sources"]("atlas-resources"))
+        parent = TAB["metadata"]("atlas-resources")
+        self.assertEqual(lock["parent_sha256"], parent["sha256"])
+        self.assertEqual(TAB["metadata"]("atlas-drops"),
+                         parent | {field: lock[field] for field in ("version", "sha256")})
+        with self.assertRaisesRegex(ValueError, "exact Atlas resource pack"):
+            TOOL["build"](b"wrong archive", atlas_drops=True)
+        with self.assertRaisesRegex(ValueError, "one generation"):
+            TOOL["build"](b"", atlas_drops=True, atlas_resources=True)
+
+    def test_atlas_drops_rebuild_if_private_parent_is_available(self):
+        parent = Path(__file__).resolve().parents[2] / "Max119-Preview/119.8.29/files/042.hpack"
+        if not parent.is_file():
+            self.skipTest("Private .29 preview is not installed")
+        data = TOOL["build"](parent.read_bytes(), atlas_drops=True)
+        self.assertEqual(sha256(data).hexdigest(), TOOL["ATLAS_DROPS"]["sha256"])
+        with ZipFile(parent) as before, ZipFile(BytesIO(data)) as after:
+            self.assertEqual(before.namelist(), after.namelist())
+            self.assertEqual([path for path in before.namelist()
+                              if before.read(path) != after.read(path)], ["horizon-modpack.toml"])
+            manifest = tomllib.loads(after.read("horizon-modpack.toml").decode())
+            self.assertEqual(manifest["version"], TOOL["ATLAS_DROPS"]["version"])
+            self.assertEqual({row["id"]: (row["version"], row["sha256"]) for row in manifest["mods"]},
+                             {key: (row["version"], row["sha256"])
+                              for key, row in TAB["pins"]("atlas-drops").items()})
+
     def test_preserves_the_project_set(self):
         old = TAB["pins"]("apiary")
         new = TOOL["pins"]()

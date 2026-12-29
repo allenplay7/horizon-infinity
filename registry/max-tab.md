@@ -2,19 +2,39 @@
 
 **30 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
 
+## Engines and power in Max 119.8.30
+
+**[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [Engine test results](../tests/max-engine-works.json) · [Pack hashes](max-atlas-drops-trial.json)
+
+Press **J** in the private preview and select **Engines & power**. The five milestones award XP when you hold the required items together. **Steady supply** is a field challenge you check off in the browser. The graph suggests an order, so you can start with the machine you want to build. In the [browser guide](https://allenplay7.github.io/horizon-infinity/atlas.html) open **Crafting recipes**. Choose a result and select an ingredient to highlight the slots. The 29 illustrated recipes cover 12 quest groups.
+
+1. For **Workshop power**, place an AE2 Energy Cell on top of a Vibration Chamber. Feed the chamber coal. In our test the first segment lit after the cell had been charging for a while.
+2. For **Furnace upgrade**, craft an Iron Furnace with eight iron ingots around a furnace. For **Steady supply** we used a regular furnace, eight coal in a side hopper and 64 sand in a top hopper. A hopper below sent 64 glass into a chest.
+3. For **Heat into power**, place an east-facing Heat Generator, a Basic Universal Cable and an east-facing Basic Energy Cube in a row. Fuel the generator and check that the empty cube gains charge. Connect two cables on the cube’s output side. Give each machine a cable connection.
+4. For **First alloy**, put a copper ingot in the Infuser’s processing slot. Add one redstone dust on the left for infusion and another on the right for power. In .30 you can collect the alloy and mine the empty Infuser with an iron pickaxe to complete the milestone. **Leave the Infuser placed on .29.** It can disappear when mined there.
+5. For **Ore processing**, face both machines south. Put the Enrichment Chamber west of the Energized Smelter, with power behind each. Set the chamber’s Right item port to Out and the smelter’s Left to In. Feed the chamber three raw iron. Turn on Eject to send the iron dust to the smelter and collect four iron ingots.
+
+### Opening the private preview
+
+On the QA computer use **Open Max 119.8.30 test**. Choose Max in Modpacks, confirm .30 and import once. Select the instance in Home. Check Installed mods 119. Pin Nightly **a397cae** before reviewing and building the 33 native projects. Start in the separate Max1830 profile. The [Atlas controls](#quest-atlas-in-max-119829) still apply. The companion shortcut prefers readable Max1830 saves.
+
+Stock 0.2.161 passed fresh and same-instance .29 upgrade checks via the CLI. Both used the private catalog and left the native projects disabled. Graphical import and a fresh build remain unverified for .30. The game test used a copy of the .29 workshop and the existing native build. It kept 119 saved mod versions, 13 earned milestones and 129 XP on restart.
+
+World Registrations 0.1.11 corrects a legacy loot condition in 12 Mekanism tables. The .30 test checked all 12 twice and recovered the Infuser, Heat Generator and Basic Universal Cable with an iron pickaxe. The [staging tool](../tools/stage_atlas.py) generates the fixes from the pinned archive. No separate datapack is needed.
+
 ## Quest Atlas in Max 119.8.29
 
 **[Explore the map](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [Harvest walkthrough](#harvest-and-storage-in-max-119827) · [Install and restart results](../tests/max-atlas-resources.json)
 
 Press **J** in play. Pick an item to see its objective and XP, then use the small arrows to turn the guide pages. The left and right keys change chapters. Press **J** or **Esc** to return. The eight chapters contain 36 automatic milestones, 11 field challenges you can check off in your journal and one planned quest. Start with **First light → Camp kit**.
 
-In the browser, pin a quest and open **Journal → Packing list**. Select **Crafting recipes** on a supported quest to explore the 19 illustrated recipes. In game, hover over an item and press **R** for JEI recipes or **U** for uses. **Numpad 0** toggles Jade.
+In the browser, pin a quest and open **Journal → Packing list**. Select **Crafting recipes** on a supported quest to explore the 29 illustrated recipes. In game, hover over an item and press **R** for JEI recipes or **U** for uses. **Numpad 0** toggles Jade.
 
 **Private preview on the QA computer**
 
 1. Open **Open Max 119.8.29 test**. In Horizon’s Modpacks tab, confirm **119.8.29** and choose **Import as an instance** once. Check Home for Max with 119 installed mods. This uses the separate Max1829 profile.
 2. In Installation select Nightly **a397cae** for 26.4.1. Horizon starts with 86 enabled mods. Review the 33 native projects before enabling and building them. Keep the matching build selected. Start a new world.
-3. After saving, open **Open Infinity Quest Atlas** for a local snapshot. It checks Max1829, Max1827 and Max1826 in order and uses the first with readable progress. You can also drop a world folder onto the shortcut. Reopen to refresh.
+3. After saving, open **Open Infinity Quest Atlas** for a local snapshot. It checks Max1830, Max1829, Max1827 and Max1826 in order and uses the first with readable progress. You can also drop a world folder onto the shortcut. Reopen to refresh.
 
 **Which saves were tested?** A separate full game test used the existing native build and a copy of a .26 world. Horizon showed one changed mod. We chose **Back Up and Open**. The save kept 119 versions, nine milestones, 75 XP, inventory counts and linked quartz after restart. All 56 storage icons rendered. JEI showed the drawer recipe and Jade showed the drawer contents.
 
@@ -26,7 +46,7 @@ World Registrations 0.1.10 supplies 39 drawer item models as an always-active cl
 
 **[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [Harvest test results](../tests/max-harvest.json) · [Pack and resource hashes](max-drawer-trial.json)
 
-Start with **First light → Camp kit → Crafting recipes**. Choose a result, then select an ingredient to see where it goes. The browser guide has 19 illustrated recipes across eight quests. It works on desktop and mobile. Search by name or item ID. The two Oak Drawers have different recipes. Pack the bench uses Storage Delight. Bulk workshop uses Functional Storage.
+Start with **First light → Camp kit → Crafting recipes**. Choose a result, then select an ingredient to see where it goes. The browser guide has 29 illustrated recipes across 12 quest groups. It works on desktop and mobile. Search by name or item ID. The two Oak Drawers have different recipes. Pack the bench uses Storage Delight. Bulk workshop uses Functional Storage.
 
 In **Harvest & home**, grow wheat, a carrot and a potato. Keep them together until Field trial registers. Cook a cabbage and a carrot in a pot over magma for Road rations. For Compost loop, stack a chest, downward hopper, composter and another downward hopper in that order. Feed spare seeds into the top. Mark the challenge in your journal once you collect bone meal below.
 

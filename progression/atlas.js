@@ -124,15 +124,16 @@ const items={
   furnace:'furnace',hopper:'hopper',chest:'chest',craftingpad:'craftingpad',oak_drawer:'oak_drawer',wheat:'wheat',carrot:'carrot',potato:'potato',
   cutting_board:'cutting_board',cooking_pot:'cooking_pot',storage_controller:'storage_controller',simple_compacting_drawer:'simple_compacting_drawer',
   iron_furnace:'iron_furnace',cabbage_rolls:'cabbage_rolls',composter:'composter',
-  vibration_chamber:'gear',energy_cell:'bolt',heat_generator:'fire',basic_universal_cable:'circuit',basic_energy_cube:'bolt',
-  metallurgic_infuser:'furnace',alloy_infused:'alloy',enrichment_chamber:'gear',energized_smelter:'furnace',
+  vibration_chamber:'vibration_chamber',energy_cell:'energy_cell',heat_generator:'heat_generator',
+  basic_universal_cable:'basic_universal_cable',basic_energy_cube:'basic_energy_cube',
+  metallurgic_infuser:'metallurgic_infuser',alloy_infused:'alloy',enrichment_chamber:'enrichment_chamber',energized_smelter:'energized_smelter',
   drive:'drive',terminal:'terminal',item_storage_cell_1k:'chip',pattern_provider:'terminal',molecular_assembler:'gear',
   '1k_crafting_storage':'drive',item_storage_cell_16k:'chip',enchanting_table:'book',lapis_lazuli:'crystal',
   quartz:'quartz',blaze_rod:'rod',dimensional_chest:'ender',dragon_breath:'potion',shulker_shell:'shard',
   electrolytic_separator:'gear',basic_chemical_tank:'water',computer_advanced:'terminal',elevator_white:'gear',
   netherite_ingot:'ingot',engineering_processor:'chip',echo_shard:'shard',nether_star:'core'
 }
-const itemNames={drive:'ME Drive',terminal:'ME Terminal',oak_drawer:'Oak Drawer',oak_1:'Oak Drawer',quartz:'Nether Quartz',quartz_block:'Block of Quartz',craftingpad:'Crafting Pad', 'ts.crafting_terminal':'Crafting Terminal',computer_advanced:'Advanced Computer',ingot_uranium:'Uranium Ingot',alloy_infused:'Infused Alloy',elevator_white:'White Elevator',item_storage_cell_1k:'1k ME Item Storage Cell',item_storage_cell_16k:'16k ME Item Storage Cell',pattern_provider:'ME Pattern Provider',relay:'Resonance Relay',dragon_breath:"Dragon’s Breath"}
+const itemNames={drive:'ME Drive',terminal:'ME Terminal',oak_drawer:'Oak Drawer',oak_1:'Oak Drawer',quartz:'Nether Quartz',quartz_block:'Block of Quartz',craftingpad:'Crafting Pad', 'ts.crafting_terminal':'Crafting Terminal',computer_advanced:'Advanced Computer',ingot_uranium:'Uranium Ingot',alloy_infused:'Infused Alloy',ingot_osmium:'Osmium Ingot',ingot_steel:'Steel Ingot',elevator_white:'White Elevator',item_storage_cell_1k:'1k ME Item Storage Cell',item_storage_cell_16k:'16k ME Item Storage Cell',pattern_provider:'ME Pattern Provider',relay:'Resonance Relay',dragon_breath:"Dragon’s Breath"}
 // Older in-game labels remain searchable in the browser.
 const aliases={oak_drawer:'Oak Kitchen Drawer'}
 function itemName(key){
@@ -146,7 +147,8 @@ const heading=t=>'<h3 class="eyebrow">'+t+'</h3>'
 function showRecipes(g){
   const group=g.recipes
   const sources={minecraft:'Minecraft',functionalstorage:'Functional Storage',storagedelight:'Storage Delight',
-    craftingpad:'Crafting Pad',farmersdelight:'Farmer’s Delight',ironfurnaces:'Iron Furnaces'}
+    craftingpad:'Crafting Pad',farmersdelight:'Farmer’s Delight',ironfurnaces:'Iron Furnaces',
+    ae2:'Applied Energistics 2',mekanism:'Mekanism',mekanismgenerators:'Mekanism Generators'}
   const art=id=>{
     const name=id.split(':')[1]
     return pixel(items[name]||name)
@@ -189,13 +191,14 @@ function detail(){
   const recipes=g.recipes?'<button id="recipes" aria-haspopup="dialog">'+pixel('crafting_table')+'Crafting recipes <b>'+g.recipes.length+'</b>'+icon('right')+'</button>':''
   const pinText=pinned(g)?'Unpin quest':'Pin quest'
   const steps=g.steps.map((s,i)=>'<label><input type="checkbox" data-step="'+i+'" '+(state.steps.includes(g.id+'/'+i)?'checked':'')+'><span>'+html(s)+'</span></label>').join('')
+  const caution=g.caution?'<p class="caution">'+html(g.caution)+'</p>':''
   const extra=g.extra?'<details><summary>'+html(g.extra.title)+'</summary><ol>'+g.extra.steps.map(s=>'<li>'+html(s)+'</li>').join('')+'</ol></details>':''
   const reward=g.xp?'<span id="reward">'+pixel('core')+' +'+g.xp+' XP '+(imported(g)?'earned':'in game')+'</span>':''
   const forward=done(g)||g.gate
   const action=forward?(live.every(done)?'Review journal':'Next open quest'):'Mark complete'
   const caption=imported(g)?'Confirmed by your loaded save.':g.gate?'Excluded from completion.':done(g)?'Recorded in your journal.':'Journal only. Rewards come from play.'
   $('details').innerHTML='<div class="body"><div class="line"><small>'+icon(done(g)?'check':g.gate?'lock':'star')+status+'</small><button class="square" aria-label="'+pinText+'" title="'+pinText+'" id="pin" aria-pressed="'+pinned(g)+'">'+icon('pin')+'</button></div>'+
-    '<h2>'+html(g.title)+'</h2><p>'+html(g.intro)+'</p>'+reward+requirement+recipes+heading(g.gate?'Preparation':'Walkthrough')+
+    '<h2>'+html(g.title)+'</h2><p>'+html(g.intro)+'</p>'+reward+requirement+recipes+caution+heading(g.gate?'Preparation':'Walkthrough')+
     '<div class="steps">'+steps+'</div><details><summary>Field tip</summary><p>'+html(g.tip)+'</p></details>'+extra+
     '<button id="back">'+icon('map')+'Back to map</button></div><div class="foot"><button class="cta" id="complete">'+icon(forward?'right':'check')+action+'</button><p>'+caption+'</p>'+
     (state.manual.includes(g.id)&&!imported(g)?'<button id="undo" class="undo">Undo completion</button>':'')+'</div>'
@@ -323,7 +326,7 @@ function search(){
     const text=query.split(/\s+/)
     const found=goals.filter(g=>{
       const crafts=(g.recipes||[]).flatMap(r=>[r.title,r.result,r.note,...r.grid,...r.grid.filter(Boolean).map(k=>itemName(k.split(':')[1]))])
-      const source=[...crafts,g.title,g.name,g.id,g.advancement,g.intro,g.tip,g.manual,...g.items,...g.items.map(key=>itemName(key.split(':')[1])),...g.items.map(key=>aliases[key.split(':')[1]]),...g.steps,g.extra?.title,...(g.extra?.steps||[]),chapters[g.c].name].join(' ').toLowerCase()
+      const source=[...crafts,g.title,g.name,g.id,g.advancement,g.intro,g.tip,g.caution,g.manual,...g.items,...g.items.map(key=>itemName(key.split(':')[1])),...g.items.map(key=>aliases[key.split(':')[1]]),...g.steps,g.extra?.title,...(g.extra?.steps||[]),chapters[g.c].name].join(' ').toLowerCase()
       return text.every(t=>source.includes(t))
     })
     // Exact titles come before incidental matches in another quest's walkthrough.

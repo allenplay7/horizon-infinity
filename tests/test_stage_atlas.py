@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import tomllib
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -37,7 +38,7 @@ take = ["data/fixture/worldgen/feature/example.json"]
 sha512 = "obsolete"
 """
 
-    def write_pack(self, entries, storage=None):
+    def write_pack(self, entries, storage=None, mekanism=None):
         with ZipFile(self.baseline, "w") as archive:
             for name, content in entries.items():
                 archive.writestr(name, content)
@@ -48,12 +49,14 @@ id = "{stage_atlas.MOD_ID}"
 version = "{stage_atlas.BASE_VERSION}"
 sha256 = "{stage_atlas.sha256(self.baseline)}"
 """
-        if storage is not None:
+        for key, version, path in ((NAMESPACE, VERSION, storage), ("mekanism", "0.4.1", mekanism)):
+            if path is None:
+                continue
             manifest += f"""
 [[mods]]
-id = "{NAMESPACE}"
-version = "{VERSION}"
-sha256 = "{stage_atlas.sha256(storage)}"
+id = "{key}"
+version = "{version}"
+sha256 = "{stage_atlas.sha256(path)}"
 """
         with ZipFile(self.pack, "w") as archive:
             archive.writestr("horizon-modpack.toml", manifest)
@@ -90,7 +93,7 @@ sha256 = "{stage_atlas.sha256(storage)}"
         expected["version"] = stage_atlas.LEGACY_VERSION
         self.assertEqual(tomllib.loads((self.output / stage_atlas.MANIFEST).read_text("utf-8")), expected)
 
-    def test_drawers_are_nested_and_client_only(self):
+    def write_storage(self):
         storage = self.work / "storage.hmod"
         with ZipFile(storage, "w") as archive:
             archive.writestr("horizon-mod.toml", f'id = "{NAMESPACE}"\nversion = "{VERSION}"\n')
@@ -103,6 +106,10 @@ sha256 = "{stage_atlas.sha256(storage)}"
                 archive.writestr(f"{ASSETS}/models/item/{item}.json", json.dumps({
                     "parent": f"{NAMESPACE}:block/{item}"
                 }))
+        return storage
+
+    def test_drawers_are_nested_and_client_only(self):
+        storage = self.write_storage()
         with self.write_pack({stage_atlas.MANIFEST: self.manifest}, storage), (
             self.assertRaisesRegex(ValueError, "pinned Functional Storage")
         ):
@@ -124,6 +131,44 @@ sha256 = "{stage_atlas.sha256(storage)}"
         manifest = tomllib.loads((self.output / stage_atlas.MANIFEST).read_text("utf-8"))
         self.assertEqual(manifest["version"], "0.1.10")
         self.assertNotIn("namespaces", manifest)
+
+    def test_mekanism_adds_only_loot_and_version_changes(self):
+        storage = self.write_storage()
+        mekanism = self.work / "mekanism.hmod"
+        mekanism.write_bytes(b"pinned Mekanism fixture")
+        current = self.work / "drawers"
+        powah = f"{stage_atlas.POWAH_LOOT_PACK}/pack.mcmeta"
+        table = "data/mekanism/loot_table/blocks/osmium_ore.json"
+        generate = SimpleNamespace(declarations=lambda _: {table: b'{"pools":[]}', "pack.mcmeta": b"unused"})
+        entries = {stage_atlas.MANIFEST: self.manifest, powah: b"original Powah metadata"}
+        with self.write_pack(entries, storage, mekanism), patch.dict(sys.modules, {"mekanism_drops": generate}):
+            stage_atlas.stage(self.pack, self.baseline, current, storage=storage)
+            stage_atlas.stage(self.pack, self.baseline, self.output, storage=storage, mekanism=mekanism)
+
+        new_table = f"{stage_atlas.POWAH_LOOT_PACK}/{table}"
+        old_paths = {p.relative_to(current).as_posix() for p in current.rglob("*") if p.is_file()}
+        new_paths = {p.relative_to(self.output).as_posix() for p in self.output.rglob("*") if p.is_file()}
+        self.assertEqual(new_paths - old_paths, {new_table})
+        self.assertEqual((self.output / new_table).read_bytes(), b'{"pools":[]}')
+        for path in old_paths:
+            before = (current / path).read_bytes()
+            after = (self.output / path).read_bytes()
+            if path in {"Cargo.toml", "Cargo.lock", stage_atlas.MANIFEST}:
+                before = before.replace(b'version = "0.1.10"', b'version = "0.1.11"')
+            self.assertEqual(before, after, path)
+
+    def test_mekanism_requires_drawers_and_exact_pin(self):
+        storage = self.write_storage()
+        mekanism = self.work / "mekanism.hmod"
+        mekanism.write_bytes(b"pinned Mekanism fixture")
+        with self.assertRaisesRegex(ValueError, "--mekanism requires --drawers"):
+            stage_atlas.stage(self.pack, self.baseline, self.output, mekanism=mekanism)
+        with self.write_pack({stage_atlas.MANIFEST: self.manifest}, storage, mekanism):
+            mekanism.write_bytes(b"different Mekanism bytes")
+            with patch.dict(sys.modules, {"mekanism_drops": SimpleNamespace(declarations=None)}):
+                with self.assertRaisesRegex(ValueError, "pinned Mekanism"):
+                    stage_atlas.stage(self.pack, self.baseline, self.output, storage=storage, mekanism=mekanism)
+        self.assertFalse(self.output.exists())
 
     def test_stage_rejects_different_parent_or_baseline(self):
         pin = self.write_pack({stage_atlas.MANIFEST: self.manifest})

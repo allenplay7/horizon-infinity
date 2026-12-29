@@ -102,13 +102,22 @@
     }
   },
   "first_alloy": {
+    "caution": "Mining the Infuser can destroy it in Max 119.8.29. Use 119.8.30 for this step, or leave it placed and craft a spare.",
     "intro": "A little redstone infusion opens up Mekanism's next set of machines.",
     "steps": [
       "Craft a Metallurgic Infuser. Put one copper ingot in its processing input.",
       "Put one redstone dust in the infusion slot on the left and one in the energy slot on the right.",
       "Collect the Infused Alloy. Pick up the Infuser too so you carry both at once."
     ],
-    "tip": "One dust supplies 10 mB of infusion. The other powers the first run without a generator."
+    "tip": "One dust supplies 10 mB of infusion. The other powers the first run without a generator.",
+    "extra": {
+      "title": "Keep your Infuser",
+      "steps": [
+        "In Max 119.8.30, empty the Infuser first. Carry the alloy while mining it with an iron pickaxe. Place it back after the milestone appears.",
+        "One osmium ingot and 20 mB of redstone infusion make a Basic Control Circuit. Keep power supplied separately.",
+        "For steel, clear the redstone and add charcoal. Infuse iron once for Enriched Iron, then again for steel dust. Smelt the dust."
+      ]
+    }
   },
   "local_power": {
     "intro": "The Vibration Chamber can run a small AE2 network on solid fuel.",
@@ -117,7 +126,15 @@
       "Connect both with ME cable and load coal or charcoal into the chamber.",
       "Let the cell charge before adding the drive and terminal."
     ],
-    "tip": "Keep fuel near the chamber so a long crafting job can finish."
+    "tip": "Keep fuel near the chamber so a long crafting job can finish.",
+    "extra": {
+      "title": "Read the cell",
+      "steps": [
+        "Place the Energy Cell directly on top of the Vibration Chamber. No cable is needed when they touch.",
+        "Ten coal lit the first segment in our test. The cell can still look empty while the first segment charges.",
+        "To make four Fluix ME Glass Cables, combine one Quartz Fiber with two Fluix Crystals in any order."
+      ]
+    }
   },
   "heat_power": {
     "intro": "Store some power before sharing a line among several machines.",
@@ -126,7 +143,15 @@
       "Connect it to the energy cube with Basic Universal Cable.",
       "Supply fuel or arrange lava safely, then check the cube for input."
     ],
-    "tip": "An empty cube makes a convenient gauge when setting up a new generator."
+    "tip": "An empty cube makes a convenient gauge when setting up a new generator.",
+    "extra": {
+      "title": "Wire a test line",
+      "steps": [
+        "In a straight row, place a Heat Generator facing east, one Basic Universal Cable and a Basic Energy Cube facing east.",
+        "Add coal to the generator. Wait until the empty cube has a charge before adding the outgoing cables.",
+        "Run two more cables east from the cube. Put each machine beside its own cable. Machines do not relay power to one another."
+      ]
+    }
   },
   "steady_supply": {
     "intro": "A simple furnace line can run while you sort your inventory.",
@@ -135,7 +160,15 @@
       "Place the output hopper beneath the furnace and load fuel through the side.",
       "Insert a full stack through the top and check the chest afterward."
     ],
-    "tip": "Sneak while placing a hopper against a container so it faces the right way."
+    "tip": "Sneak while placing a hopper against a container so it faces the right way.",
+    "extra": {
+      "title": "Try a stack of glass",
+      "steps": [
+        "Place a chest and point a hopper into its side. Put a regular furnace on that hopper.",
+        "Feed eight coal through a side hopper and 64 sand through a top hopper. Let the furnace finish.",
+        "Check the chest for 64 glass and tick this challenge in the journal. It has no automatic XP award."
+      ]
+    }
   },
   "enrich_and_smelter": {
     "intro": "Process a small batch before sending a whole haul through Mekanism.",
@@ -144,7 +177,15 @@
       "Feed three raw iron to the Enrichment Chamber for four iron dust.",
       "Run the dust through the Energized Smelter and collect four iron ingots."
     ],
-    "tip": "Configure output and input on the two touching faces before enabling auto-eject."
+    "tip": "Configure output and input on the two touching faces before enabling auto-eject.",
+    "extra": {
+      "title": "Send dust automatically",
+      "steps": [
+        "Place the Enrichment Chamber west of the Energized Smelter. Face both south, with power cables behind them.",
+        "Set the chamber’s Right item port to Out and the smelter’s Left port to In. Keep the back FE inputs on.",
+        "Leave Eject off to see the four dust. Turn it on to send them across. If smelting stalls, check the power supply before adding more ore."
+      ]
+    }
   },
   "storage_kit": {
     "intro": "A starter drive is enough for components and frequently used materials.",
