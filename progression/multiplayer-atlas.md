@@ -16,6 +16,19 @@ Pick a player for A and B. **One player** shows what a friend could help you cat
 
 Pin unfinished item quests and open **Journal → Packing list**. Each required stack appears once, with a link back to every pinned quest that uses it. For example, the same Echo Shard can count for Dark archive and Engineering stock. Checking it off is a personal reminder. The game awards progress when you meet the actual conditions.
 
+## Track personal loot
+
+[Open The treasure trail](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/lootr_claim_1). Look for a chest in a village house. When you see **Personal Loot**, you can leave everything inside. Opening the chest counts once per player. A friend can claim the same chest independently.
+
+1. Save the world. Choose **Load progress** in the browser. Give each player and world a distinct journal name.
+2. Select a player’s file from `players/advancements`. For the exact Lootr count, choose the file with the same name under `players/stats` in the same save. The local Atlas command reads both automatically.
+3. Select a chest or the crown to jump to an award. The bar tracks progress from the last award to the next. At 49 claims, one more new chest unlocks the fourth award.
+4. After playing, reload both files under the same journal name. If the numbers disagree, check that both files came from the same save and player. Only earned advancements confirm awards. Loading just advancements clears the old counter.
+
+**Compare progress** shows each player’s total when available. **Share quest** gives you a public link to the selected step without including your files or progress.
+
+The [Max .32 Treasure trail check](../tests/max-treasure-trail.json) used one natural village chest and 99 seeded test chests. All five milestones survived a restart. These milestones award no XP.
+
 ## Show names from the server whitelist
 
 Pass `--roster` with the server's `whitelist.json` to display names for matching players. Players absent from the roster or with ambiguous names keep their pseudonyms. Renaming a player in the roster preserves that player's journal identity.
@@ -24,7 +37,7 @@ Pass `--roster` with the server's `whitelist.json` to display names for matching
 python tools/open_atlas.py --world "C:\HorizonServer\MaxClaim" --roster "C:\HorizonServer\whitelist.json"
 ```
 
-The local HTML contains the world folder name, player labels, and completed Atlas milestone IDs. With `--roster` it includes matched player names. Keep the file private if those names or progress are private. Account caches, inventories, positions, and raw UUIDs are outside the export.
+The local HTML contains the world folder name, player labels, completed Atlas milestone IDs and personal Lootr totals when available. With `--roster` it includes matched player names. Keep the file private if those names or progress are private. Account caches, inventories, positions, and raw UUIDs are outside the export.
 
 ## Open progress for one player
 
@@ -56,4 +69,4 @@ playwright-cli -s=atlas-check run-code --filename tests/browser/atlas.js
 playwright-cli -s=atlas-check close
 ```
 
-The test uses a temporary browser context with three synthetic advancement files. It checks player isolation, refreshing a snapshot, the keyboard controls, comparisons and a packing list at four widths. It also checks the recipe grids, shapeless labels and links between ingredients and recipes. Stop the local server with Ctrl+C.
+The test uses a temporary browser context with synthetic advancements and stats. It checks player isolation, refreshing a snapshot, the keyboard controls, comparisons and a packing list at four widths. It also checks private quest links, counters, recipe grids, shapeless labels and links between ingredients and recipes. Stop the local server with Ctrl+C.

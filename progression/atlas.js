@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id)
 const svgPaths={
+  link:'M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 1 0 7 7l2-2',
   check:'M5 12l4 4L20 5',right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',down:'M6 9l6 6 6-6',
   close:'M6 6l12 12M6 18L18 6',search:'M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0M15 15l6 6',
   map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15M15 6v15',
@@ -38,7 +39,7 @@ function toggle(list,key){
   if(list.includes(key)) list.splice(list.indexOf(key),1)
   else list.push(key)
 }
-const snapshots=local.map(v=>({label:v.world+' · '+v.player,player:v.player,world:v.world,scope:'world/'+JSON.stringify([v.world,v.scope||v.player]),completed:v.completed}))
+const snapshots=local.map(v=>({label:v.world+' · '+v.player,player:v.player,world:v.world,scope:'world/'+JSON.stringify([v.world,v.scope||v.player]),completed:v.completed,claims:v.claims}))
 const profiles=[{label:'Personal journal',scope:'personal'},...snapshots]
 const saved=read(prefix+'imports',[])
 if(known(saved)) for(const file of saved){
@@ -46,7 +47,7 @@ if(known(saved)) for(const file of saved){
 }
 let profile,state,selected,journal=false,filter='Pinned'
 const memory=new Map()
-function activate(next){
+function activate(next,link){
   profile=next
   const old=read('infinity-expedition-2',{}),legacy=read('infinity-expedition-1',[])
   const current=memory.get(next.scope)||read(prefix+next.scope,{})
@@ -60,7 +61,7 @@ function activate(next){
   }
   if(next.completed)state.imported=live.filter(g=>g.advancement&&next.completed.includes(g.advancement)).map(g=>g.id)
   state.imported=state.imported.filter(k=>live.some(g=>g.advancement&&g.id===k))
-  selected=goals.find(g=>g.id===current.selected)||live.find(g=>!done(g))||goals[0]
+  selected=link||goals.find(g=>g.id===current.selected)||live.find(g=>!done(g))||goals[0]
   journal=false
   write(prefix+'scope',next.scope)
   render()
@@ -81,6 +82,27 @@ function progress(items){
 function chapterRow(c){
   const a=chapters[c],p=progress(a.nodes)
   return '<button class="row" data-chapter="'+c+'" aria-current="'+(selected.c===c)+'">'+pixel(a.icon)+'<span class="name">'+html(a.name)+p.bar+'</span><em>'+p.count+'/'+p.possible+'</em></button>'
+}
+function linkedQuest(){
+  return goals.find(g=>location.hash==='#quest/'+g.id)
+}
+function shareQuest(g){
+  const url='https://allenplay7.github.io/horizon-infinity/atlas.html#quest/'+g.id
+  dialog('Share quest','<p>Open <strong>'+html(g.title)+'</strong> in the public Atlas. This link contains only the quest ID. Your world, player and progress stay private.</p>'+
+    '<label>Quest link<input readonly type="text" id="questLink"></label>'+
+    '<button class="cta" id="copyLink">'+icon('link')+'Copy link</button><p id="copyState" role="status"></p>')
+  const input=$('questLink'),status=$('copyState')
+  input.value=url
+  input.select()
+  $('copyLink').onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(url)
+      status.textContent='Copied quest link.'
+    }catch{
+      input.select()
+      status.textContent='Copy the selected link using your device’s Copy command.'
+    }
+  }
 }
 function choose(g,detail=false){
   selected=g
@@ -201,6 +223,35 @@ function showRecipes(g,start=0,trail=[]){
   draw(start)
   $('recipeBar').querySelector('[aria-pressed=true]').focus({preventScroll:true})
 }
+function claimCount(p){
+  return Number.isInteger(p.claims)&&p.claims>=0&&p.claims<=2147483647?p.claims:null
+}
+function claimLabel(p){
+  const n=claimCount(p)
+  return n===null?'':n+' Lootr claim'+(n===1?'':'s')
+}
+function trailMeter(g){
+  const tiers=chapters[g.c].nodes.filter(q=>q.claims)
+  if(!tiers.length)return ''
+  const n=claimCount(profile),earned=tiers.filter(imported)
+  const next=tiers.find(t=>!imported(t))
+  const target=next?.claims
+  const mismatch=n!==null&&tiers.some(t=>imported(t)!==(n>=t.claims))
+  const caption=mismatch?'Stats and awards differ. Refresh both files from the same save.':
+    !next?'All five milestones earned.':n===null?'Load matching player stats for an exact count.':
+    (target-n)+' more to reach '+target+' claim'+(target===1?'':'s')
+  const total=n===null?earned.length+' / '+tiers.length+' awards':claimLabel(profile)
+  const steps=tiers.map(t=>{
+    const color=imported(t)?'earned':t===next?'next':''
+    const label=t.title+(imported(t)?', earned':t===next?', next milestone':', unearned')
+    return '<button class="'+color+'" data-quest="'+t.id+'" aria-current="'+(t===g)+'" aria-label="'+html(label)+'">'+
+      pixel(t.icon)+'<b>'+t.claims+'</b></button>'
+  })
+  const last=earned.at(-1)?.claims||0
+  const bar=n===null||mismatch||!next?'':'<span class="bar" aria-hidden="true"><u style="width:'+100*(n-last)/(target-last)+'%"></u></span>'
+  return '<section id="trailMeter" aria-label="Treasure milestones"><div class="line"><small>Treasure trail</small><b>'+total+'</b></div>'+
+    '<div class="tiers">'+steps.join('')+'</div>'+bar+'<div class="trailHint">'+caption+'</div></section>'
+}
 function detail(){
   const g=selected
   const status=g.gate?'Planned':imported(g)?'Complete in save':done(g)?'Marked complete':g.advancement?'In-game quest':'Field challenge'
@@ -215,12 +266,14 @@ function detail(){
   const forward=done(g)||g.gate
   const action=forward?(live.every(done)?'Review journal':'Next open quest'):'Mark complete'
   const caption=imported(g)?'Confirmed by your loaded save.':g.gate?'Excluded from completion.':done(g)?'Recorded in your journal.':'Journal only. Rewards come from play.'
-  $('details').innerHTML='<div class="body"><div class="line"><small>'+icon(done(g)?'check':g.gate?'lock':'star')+status+'</small><button class="square" aria-label="'+pinText+'" title="'+pinText+'" id="pin" aria-pressed="'+pinned(g)+'">'+icon('pin')+'</button></div>'+
-    '<h2>'+html(g.title)+'</h2><p>'+html(g.intro)+'</p>'+reward+requirement+recipes+caution+heading(g.gate?'Preparation':'Walkthrough')+
+  $('details').innerHTML='<div class="body"><div class="line"><small>'+icon(done(g)?'check':g.gate?'lock':'star')+status+'</small>'+
+    '<button class="square" id="share" aria-label="Share quest" title="Share quest">'+icon('link')+'</button><button class="square" aria-label="'+pinText+'" title="'+pinText+'" id="pin" aria-pressed="'+pinned(g)+'">'+icon('pin')+'</button></div>'+
+    '<h2>'+html(g.title)+'</h2><p>'+html(g.intro)+'</p>'+trailMeter(g)+reward+requirement+recipes+caution+heading(g.gate?'Preparation':'Walkthrough')+
     '<div class="steps">'+steps+'</div><details><summary>Field tip</summary><p>'+html(g.tip)+'</p></details>'+extra+
     '<button id="back">'+icon('map')+'Back to map</button></div><div class="foot"><button class="cta" id="complete">'+icon(forward?'right':'check')+action+'</button><p>'+caption+'</p>'+
     (state.manual.includes(g.id)&&!imported(g)?'<button id="undo" class="undo">Undo completion</button>':'')+'</div>'
   $('details').scrollTop=0
+  $('share').onclick=()=>shareQuest(g)
   if(g.recipes)$('recipes').onclick=()=>showRecipes(g)
   $('back').onclick=()=>scrollTo(0,0)
   $('pin').onclick=()=>{
@@ -316,6 +369,9 @@ function drawJournal(){
     (packing?packingList():visible.map(result).join('')||'<p>'+(filter==='Pinned'?'Use the pin on a quest to keep it here.':'No quests in this view yet.')+'</p>')
 }
 function render(){
+  if(linkedQuest()&&linkedQuest()!==selected){
+    try{history.replaceState(null,'','#quest/'+selected.id)}catch{}
+  }
   save()
   $('list').innerHTML=chapters.map((a,c)=>chapterRow(c)).join('')
   const p=progress(live)
@@ -384,7 +440,8 @@ function compareSaves(){
       const credits=goals.filter(g=>current.completed.includes(g.advancement))
       const xp=credits.reduce((total,g)=>total+g.xp,0)
       $(el.id+'Label').innerHTML=current.player?html(current.player)+'<small>'+html(current.world)+'</small>':html(current.label)
-      $(el.id+'Score').innerHTML='<strong>'+credits.length+' / '+goals.length+'</strong> · '+xp+' XP'
+      $(el.id+'Score').innerHTML='<strong>'+credits.length+' / '+goals.length+'</strong> · '+xp+' XP'+
+        (claimLabel(current)?'<div class="playerClaims">'+claimLabel(current)+'</div>':'')
       return new Set(credits)
     })
     if(a.value===b.value){
@@ -424,46 +481,64 @@ function compareSaves(){
   refresh()
   a.focus({preventScroll:true})
 }
+async function readStats(file,stats){
+  if(!stats)return null
+  if(stats.name.toLowerCase()!==file.name.toLowerCase())throw Error('Choose matching filenames from advancements and stats.')
+  if(stats.size>4194304)throw Error('Choose a stats file up to 4 MB.')
+  const {stats:counters}=JSON.parse(await stats.text())||{}
+  const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)
+  if(!object(counters))throw Error('Choose a player file from the stats folder.')
+  const custom=counters['minecraft:custom']
+  if(custom===undefined)return 0
+  if(!object(custom))throw Error('Invalid custom statistics.')
+  const n=custom['lootr:looted']
+  if(n===undefined)return 0
+  if(claimCount({claims:n})===null)throw Error('Invalid Lootr claim count.')
+  return n
+}
 function loadProgress(){
   function savedCount(p){
     if(!known(p.completed))return 'Manual tracking'
     const n=live.filter(g=>g.advancement&&p.completed.includes(g.advancement)).length
-    return n+' saved milestone'+(n===1?'':'s')
+    return n+' saved milestone'+(n===1?'':'s')+(claimLabel(p)?' · '+claimLabel(p):'')
   }
   dialog('Load progress','<p>Select a journal or load a player’s advancement file. Each journal keeps separate pins and checklists on this device.</p>'+
     (profiles.length>=3?'<button id="compare" class="cta">'+icon('book')+'Compare progress</button>':'')+
     profiles.map((p,i)=>'<button class="questRow" data-profile="'+i+'" aria-current="'+(p===profile)+'">'+icon(p===profile?'check':'book')+'<span>'+html(p.label)+'<em>'+savedCount(p)+'</em></span></button>').join('')+
     heading('Import a snapshot')+'<p>Choose a player JSON file in your world’s <code>players/advancements</code> folder. Give it the same journal name to refresh this player’s progress.</p>'+
     '<label>Journal name<input id="label" type="text" maxlength="64" placeholder="World and player"></label><label>Advancements file<input type="file" accept=".json,application/json" id="source"></label>'+
-    '<p>Files stay on this device. This page never changes the game or awards XP.</p><div role="alert" id="error"></div><button id="import" class="cta">Load file</button>'+
+    '<label>Stats file (optional)<input type="file" accept=".json,application/json" id="statsFile"></label>'+
+    '<p>For a Lootr count, add the same filename from <code>players/stats</code> in that world. Files stay on this device.</p><div role="alert" id="error"></div><button id="import" class="cta">Load file</button>'+
     (state.imported.length&&profile===profiles[0]?'<button id="clear" class="undo">Clear old log import</button>':''))
   if($('compare'))$('compare').onclick=compareSaves
   if($('clear'))$('clear').onclick=()=>{state.imported=[];render();$('modal').close()}
   $('import').onclick=async()=>{
+    const loadButton=$('import')
     try{
-      const file=$('source').files[0],label=$('label').value.trim()
+      const file=$('source').files[0],stats=$('statsFile').files[0],label=$('label').value.trim()
       if(!label)throw Error('Name the journal first.')
-      const loadButton=$('import')
       loadButton.disabled=true
       loadButton.textContent='Reading file…'
       if(!file||file.size>4194304)throw Error('Choose a player JSON file up to 4 MB.')
       const saved=JSON.parse(await file.text())
+      if(!Number.isInteger(saved?.DataVersion)||saved.DataVersion<0||'stats' in saved)throw Error('Choose a player file from the advancements folder.')
+      const claims=await readStats(file,stats)
       if(!$('modal').open||loadButton!==$('import'))return
-      if(!Number.isInteger(saved?.DataVersion)||saved.DataVersion<0)throw Error('This is not a player advancements file.')
       const completed=live.filter(g=>g.advancement&&saved[g.advancement]?.done===true).map(g=>g.advancement)
       const scope='file/'+label
       const prev=profiles.find(x=>x.scope===scope)
       const next=prev||{label,scope}
       next.completed=completed
+      next.claims=claims
       if(!prev)profiles.push(next)
       write(prefix+'imports',profiles.filter(p=>p.scope.startsWith('file/')))
       $('modal').close()
       activate(next)
       notice('Loaded '+completed.length+' saved milestones')
     }catch(err){
-      if($('error'))$('error').textContent=err instanceof SyntaxError?'Choose a valid JSON file.':err.message
+      if(loadButton===$('import')&&$('error'))$('error').textContent=err instanceof SyntaxError?'Choose a valid JSON file.':err.message
     }finally{
-      if($('import')){
+      if(loadButton===$('import')){
         $('import').disabled=false
         $('import').textContent='Load file'
       }
@@ -496,4 +571,10 @@ $('info').onclick=()=>dialog('Using the atlas',
 document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!$('modal').open){e.preventDefault();search()}
 })
-activate(profiles.find(p=>p.scope===read(prefix+'scope',null))||snapshots[0]||profiles[0])
+const initialLink=linkedQuest()
+activate(profiles.find(p=>p.scope===read(prefix+'scope',null))||snapshots[0]||profiles[0],initialLink)
+if(initialLink&&matchMedia('(max-width:800px)').matches)$('details').scrollIntoView({block:'start'})
+window.addEventListener('hashchange',()=>{
+  const target=linkedQuest()
+  if(target)choose(target,true)
+})

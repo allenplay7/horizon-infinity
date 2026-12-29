@@ -16,6 +16,32 @@ import build_atlas_game
 
 
 class AtlasTests(unittest.TestCase):
+    def test_treasure_milestones_at_the_saved_claim_boundaries(self):
+        report = json.loads((ROOT / "tests/max-treasure-trail.json").read_bytes())
+        lock = json.loads((ROOT / "registry/max-atlas-terminal-trial.json").read_bytes())
+        self.assertEqual((report["sha256"], report["version"]), (lock["sha256"], lock["version"]))
+        self.assertEqual(report["saved_mods"], 119)
+        self.assertEqual(report["natural"]["table"], "minecraft:chests/village/village_plains_house")
+        self.assertEqual(report["fixtures"], {"table": "minecraft:chests/simple_dungeon", "count": 99})
+        nodes = [node for chapter in build_atlas.catalog() for node in chapter["nodes"] if "claims" in node]
+        tiers = [node["claims"] for node in nodes]
+        self.assertEqual(tiers, report["thresholds"])
+        self.assertEqual([1, 10, 25, 50, 100], tiers)
+        self.assertEqual(report["repeat_before_restart"], [1, 9, 24, 49, 99])
+        self.assertEqual(report["repeat_after_restart"], sorted(tiers + [2, 9, 24, 49, 99]))
+        rows = {label: (stat, earned) for label, stat, earned in report["checkpoints"]}
+        self.assertEqual(rows["before"], (0, 0))
+        self.assertEqual(rows["one"], rows["repeat-one"])
+        self.assertEqual(rows["one"], (1, 1))
+        for index, threshold in enumerate(tiers[1:], 1):
+            for label in [f"total-{threshold-1}", f"repeat-{threshold-1}", f"prepared-{threshold}"]:
+                self.assertEqual(rows[label], (threshold - 1, index))
+            self.assertEqual(rows[f"total-{threshold}"], (threshold, index + 1))
+        start, end = report["before"], report["after_restart"]
+        self.assertEqual((start["claims"], end["claims"]), (0, 100))
+        self.assertEqual(end["milestones"] - start["milestones"], len(nodes))
+        self.assertEqual(end["milestone_xp"] - start["milestone_xp"], sum(n["xp"] for n in nodes))
+
     def test_two_player_handoff_and_personal_claims_survive_restart(self):
         report = json.loads((ROOT / "tests/max-shift-change.json").read_bytes())
         lock = json.loads((ROOT / "registry/max-atlas-terminal-trial.json").read_bytes())

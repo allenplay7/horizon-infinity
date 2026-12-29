@@ -103,6 +103,7 @@ aside,#journal,#content{scrollbar-width:thin;scrollbar-color:#3d4e60 transparent
 #details{border-left:1px solid #334055;display:flex;flex-direction:column;overflow:auto;background:linear-gradient(180deg,#162234 0%,#101a29 41%,#0f1826)}
 .body{padding:clamp(17px,2.7vh,36px) var(--pad) 20px;flex:1}
 #details .line small{display:flex;gap:7px;align-items:center;font-size:10px}
+#share{margin-left:auto}
 #details h2{font:normal clamp(29px,2.3vw,41px)/1.1 var(--serif);margin:12px 0 10px}
 #details p,#content p{color:#bdc9d8;line-height:1.58}
 #details .eyebrow{margin:clamp(18px,3vh,32px) 0 12px}
@@ -247,6 +248,21 @@ dialog h2{font:26px var(--serif)}
 .picker span,#content p{overflow-wrap:anywhere}
 .visuallyHidden{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 .player strong{color:var(--mint);font-size:14px}
+.playerClaims{color:var(--gold);overflow-wrap:anywhere}
+#trailMeter{margin-top:18px;padding:13px 12px 12px;border:1px solid #465264;border-radius:10px;background:linear-gradient(140deg,#203045,#101b2b 65%);font-size:12px}
+#trailMeter .line{flex-wrap:wrap;gap:4px 10px}
+#trailMeter .line b{font-weight:600;color:var(--mint)}
+#trailMeter small{font-size:10px}
+.tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:12px 0;background:linear-gradient(#465469,#465469) center 15px/80% 2px no-repeat}
+.tiers button{flex-direction:column;gap:3px;color:var(--sub);border:1px solid transparent;border-radius:6px;padding:3px 0;min-height:53px}
+.tiers .pixel{width:26px;height:26px;filter:grayscale(.75) brightness(.78);background:#182539}
+.tiers .earned{color:var(--mint)}
+.tiers .next,.tiers button:hover{color:var(--gold)}
+.tiers .earned .pixel,.tiers .next .pixel,.tiers button:hover .pixel{filter:drop-shadow(0 1px 4px #0a1524)}
+.tiers [aria-current=true]{border-color:var(--gold);box-shadow:0 0 9px #f0ad293b;background:#3d3026;color:#ffe3ac}
+.tiers [aria-current=true] .pixel{background:none;filter:none}
+#trailMeter .bar{height:5px;background:#3b4758;margin:9px 0}
+.trailHint{line-height:1.4;color:#d7e1ee}
 #breakdown{grid-template-columns:repeat(3,1fr);margin:14px 0 8px;gap:5px}
 #breakdown button{font-size:12px;color:#d5e2ef;padding:7px 3px;background:#1b2a3e;border-bottom:2px solid transparent;border-radius:5px 5px 0 0}
 #breakdown button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#3d332d}

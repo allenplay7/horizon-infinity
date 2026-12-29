@@ -375,7 +375,15 @@
       "Open it yourself and take anything you want for the trip home.",
       "Mark the entrance so you can distinguish this ruin from new ones."
     ],
-    "tip": "Personal claims belong to the player who opens the container."
+    "tip": "Personal claims belong to the player who opens the container.",
+    "extra": {
+      "title": "Find your first village chest",
+      "steps": [
+        "Check the houses in a village. Look for the Personal Loot title when you open a chest.",
+        "You can leave every stack in place. Opening the chest once is enough. A friend can open it for their own roll.",
+        "Save, then load the journal again. First claim should have a check mark. Opening the same chest again leaves the count unchanged."
+      ]
+    }
   },
   "lootr_claim_10": {
     "intro": "Make a short circuit through several nearby structures.",
@@ -393,7 +401,15 @@
       "Check side rooms and upper floors before leaving each newly found site.",
       "Mark places that still have rooms to search for a return trip."
     ],
-    "tip": "Track your own claims in Statistics when exploring with friends."
+    "tip": "Track your own claims in Statistics when exploring with friends.",
+    "extra": {
+      "title": "Read the counter with friends",
+      "steps": [
+        "Save the world. Under Load progress, select your player file from players/advancements and its matching file from players/stats.",
+        "Use a different journal name for each player and world. Compare progress shows each player’s personal total.",
+        "The gold outline follows the quest you select. The bar tracks the distance from the last saved award to the next."
+      ]
+    }
   },
   "lootr_claim_50": {
     "intro": "Turn a distant outpost into a base for repeat expeditions.",

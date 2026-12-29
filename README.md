@@ -4,7 +4,12 @@ An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage 
 
 **[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [How to use it](registry/max-tab.md#jei-and-me-terminals-in-max-119832)
 
-Travel from your first camp to the Infinity Core across eight chapters. Search for a machine, pin your next craft or check which ingredients to keep together. Open **Camp kit → Crafting recipes** to see the grid. Select an ingredient to highlight its slots. Follow the links to craft ingredients, then return to the original grid. There are 43 illustrated recipes across 16 quest groups. In private Max 119.8.32, press **J** in the world to see your milestones and turn through the guide. Pin unfinished quests in the browser and open **Journal → Packing list** to see what to carry. [Compare two players’ progress](progression/multiplayer-atlas.md) after a co-op session.
+Press **J** in private Max 119.8.32 to follow eight chapters from your first camp to the Infinity Core. The browser Atlas includes 43 illustrated crafting recipes across 16 quest groups.
+
+- Open [Camp kit](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/camp_kit) and choose **Crafting recipes**. Select an ingredient to highlight its slots or open its recipe.
+- Pin a quest and open **Journal → Packing list** to check what you need to carry.
+- Open [The treasure trail](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/lootr_claim_1) and [load saved player stats](progression/multiplayer-atlas.md#track-personal-loot) to see how many chests remain until your next award.
+- Use **Share quest** to send a friend the same step. The link includes only the quest ID.
 
 **[Install with Horizon Launcher](registry/README.md#install-with-horizon-launcher)** · [Choose a launcher edition](registry/README.md#launcher-editions) · [Outlands mod list](registry/README.md#included-mods)
 

@@ -89,6 +89,49 @@ def display_player(path):
     return stem if len(stem) <= 16 else f"{stem[:12]}…{stem[-3:]}"
 
 
+def saved_claims(advancements):
+    if not PLAYER_UUID.fullmatch(advancements.stem):
+        return None
+    folder = advancements.parent.parent / "stats"
+    if not plain_path(folder, stat.S_ISDIR):
+        return None
+    path = folder / advancements.name
+    if not plain_path(path, stat.S_ISREG):
+        return None
+    try:
+        before = path.lstat()
+        flags = getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+        with open(path, "rb", opener=lambda name, mode: os.open(name, mode | flags)) as source:
+            current = os.fstat(source.fileno())
+            if (
+                not stat.S_ISREG(current.st_mode)
+                or current.st_nlink != 1
+                or current.st_size > MAX_SAVE_BYTES
+                or not os.path.samestat(before, current)
+                or not plain_path(folder, stat.S_ISDIR)
+                or not plain_path(path, stat.S_ISREG)
+            ):
+                return None
+            raw = source.read(MAX_SAVE_BYTES + 1)
+        if len(raw) > MAX_SAVE_BYTES:
+            return None
+        saved = json.loads(raw)
+    except (OSError, ValueError, RecursionError):
+        return None
+    counters = saved.get("stats") if isinstance(saved, dict) else None
+    custom = counters.get("minecraft:custom", {}) if isinstance(counters, dict) else None
+    claims = custom.get("lootr:looted", 0) if isinstance(custom, dict) else None
+    return claims if type(claims) is int and 0 <= claims <= 2_147_483_647 else None
+
+
+def player_snapshot(world, label, advancements, completed):
+    snapshot = {"world": world, "player": label, "completed": completed}
+    claims = saved_claims(advancements)
+    if claims is not None:
+        snapshot["claims"] = claims
+    return snapshot
+
+
 def snapshots(home):
     saves = home / "saves"
     count = 0
@@ -106,7 +149,7 @@ def snapshots(home):
             completed = saved_milestones(file)
             if completed is None:
                 continue
-            yield {"world": world.name, "player": display_player(file), "completed": completed}
+            yield player_snapshot(world.name, display_player(file), file, completed)
             count += 1
             if count == MAX_SNAPSHOTS:
                 return
@@ -212,7 +255,7 @@ def dedicated_snapshots(world, player=None, roster=None):
         if label in seen:
             raise ValueError("Two advancement files match a player profile. Select a world with distinct player files.")
         seen.add(label)
-        snapshot = {"world": world_name, "player": label, "completed": completed}
+        snapshot = player_snapshot(world_name, label, file, completed)
         if roster is not None and identity in roster:
             snapshot.update(player=roster[identity], scope=label)
         results.append(snapshot)

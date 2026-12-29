@@ -30,7 +30,7 @@ async page => {
       await modal.getByRole('heading', { name: 'Load progress' }).waitFor()
     }
 
-    async function importPlayer(name, milestones) {
+    async function importPlayer(name, milestones, claims) {
       await openLoad()
       await modal.getByLabel('Journal name').fill(name)
       const snapshot = { DataVersion: 5000 }
@@ -42,7 +42,8 @@ async page => {
         mimeType: 'application/json',
         buffer: Buffer.from(JSON.stringify(snapshot)),
       })
-      await button('Load file', modal).click()
+      if (claims !== undefined) await submit('player.json', claims)
+      else await button('Load file', modal).click()
       await modal.waitFor({ state: 'hidden' })
     }
 
@@ -286,7 +287,60 @@ async page => {
     assert(await details.locator('h2').innerText() === 'Bulk workshop', 'Search by recipe')
     assert(errors.length === 0, 'Browser errors in recipes')
 
-    return 'Verified player comparisons, journal isolation, snapshot refresh, packing list, recipe links and crafting grids.'
+    const tiers = [1, 10, 25, 50, 100].map(n => 'infinity_expedition_frontier:lootr_claim_' + n)
+    const meter = details.locator('#trailMeter')
+    const submit = async (filename, value) => {
+      await modal.locator('#statsFile').setInputFiles({
+        name: filename,
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify({ DataVersion: 5000, stats: { 'minecraft:custom': { 'lootr:looted': value } } })),
+      })
+      await button('Load file', modal).click()
+    }
+    await importPlayer('Private trail', tiers.slice(0, 3), 49)
+    await atlas.goto(new URL('atlas.html#quest/lootr_claim_50', origin).href)
+    await details.getByRole('heading', { name: '50 claims', exact: true }).waitFor()
+    const expectText = async text => assert((await meter.innerText()).includes(text), 'Missing counter text ' + text)
+    await expectText('1 more to reach 50 claims')
+    assert(await meter.locator('.earned').count() === 3, 'Only completed advancements count as awards')
+    await button('100 claims, unearned', meter).click()
+    await button('Share quest', details).click()
+    const shared = await modal.locator('#questLink').inputValue()
+    assert(shared === 'https://allenplay7.github.io/horizon-infinity/atlas.html#quest/lootr_claim_100', 'Share only the public quest URL')
+    await atlas.keyboard.press('Escape')
+    await atlas.reload()
+    await expectText('49 Lootr claims')
+    assert(await details.locator('h2').innerText() === '100 claims', 'Shared target on page load')
+    await openLoad()
+    await modal.getByLabel('Journal name').fill('Private trail')
+    await modal.getByLabel('Advancements file').setInputFiles({
+      name: 'player.json', mimeType: 'application/json', buffer: Buffer.from('{"DataVersion":5000}'),
+    })
+    await submit('other.json', 50)
+    await modal.getByText(/matching filenames/).waitFor()
+    await submit('player.json', -1)
+    await modal.getByText(/Invalid Lootr claim count/).waitFor()
+    await atlas.keyboard.press('Escape')
+    await expectText('49 Lootr claims')
+    await importPlayer('Private trail', tiers.slice(0, 3), 100)
+    await expectText('Stats and awards differ')
+    assert(await meter.locator('.earned').count() === 3, 'Inconsistent stats granted progress')
+    await importPlayer('Private trail', tiers, 101)
+    await expectText('101 Lootr claims')
+    await expectText('All five milestones earned')
+    await importPlayer('Private trail', tiers.slice(0, 2))
+    await expectText('2 / 5 awards')
+    assert(!(await meter.innerText()).includes('101 Lootr claims'), 'Stale stats after refreshing without counter')
+    await importPlayer('Private trail', [], 0)
+    await expectText('1 more to reach 1 claim')
+    await importPlayer('Private trail', [lootr], 1)
+    await openCompare()
+    await chooseCompared('A', 'Private trail')
+    await chooseCompared('B', nameB)
+    assert(await modal.locator('#leftPlayerScore .playerClaims').innerText() === '1 Lootr claim', 'Compare personal claims')
+    assert(await modal.locator('#rightPlayerScore .playerClaims').count() === 0, 'Claim count leaked between players')
+    assert(errors.length === 0, 'Browser errors in Treasure trail')
+    return 'Verified comparisons, journals, refresh, packing list, recipe links, crafting grids, Treasure stats and private quest links.'
   } finally {
     await context.close()
   }
