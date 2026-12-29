@@ -1,7 +1,7 @@
 """Maintainer smoke test for Max discovery, installation and selection on stock Horizon."""
 import argparse
 from collections import Counter
-from hashlib import sha256
+from hashlib import sha256, sha512
 from io import BytesIO
 import json
 import os
@@ -37,12 +37,35 @@ def local_archive(url):
     return path.read_bytes()
 
 
+def check_wasm_metadata(key, release, manifest, archive):
+    """A listed SDK describes the guest archive, independently of the selected game."""
+    if "wasm" not in release:
+        # The stock launcher also accepts older rows with no SDK declaration.
+        return
+    build = release["wasm"]
+    sdk = build.get("sdk") if isinstance(build, dict) else None
+    if (not isinstance(sdk, str) or len(sdk) != 40
+            or any(c not in "0123456789abcdef" for c in sdk)):
+        raise ValueError(f"Invalid catalog WASM SDK: {key}")
+    wasm = manifest.get("wasm")
+    if (not isinstance(wasm, dict) or archive.namelist().count("mod.wasm") != 1
+            or archive.namelist().count("uses.json") != 1):
+        raise ValueError(f"Missing or ambiguous WASM metadata: {key}")
+    if sha512(archive.read("mod.wasm")).hexdigest() != wasm.get("sha512"):
+        raise ValueError(f"WASM payload differs from the manifest: {key}")
+    uses = json.loads(archive.read("uses.json"))
+    if not isinstance(uses, dict) or uses.get("made_for") != sdk:
+        raise ValueError(f"Local WASM SDK differs from the catalog: {key}")
+
+
 def check_local_format(key, kind, release, payload):
     """Match the local archive's declared format to its own registry row."""
     with ZipFile(BytesIO(payload)) as archive:
         if archive.namelist().count("horizon-mod.toml") != 1:
             raise ValueError(f"Expected one mod manifest: {key}")
         manifest = tomllib.loads(archive.read("horizon-mod.toml").decode("utf-8"))
+        if kind == "mod":
+            check_wasm_metadata(key, release, manifest, archive)
     if manifest.get("id") != key or manifest.get("version") != release["version"]:
         raise ValueError(f"Local manifest ID or version differs from the catalog: {key}")
     native = manifest.get("native")

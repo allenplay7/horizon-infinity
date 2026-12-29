@@ -1,0 +1,179 @@
+{
+  "kind": "isolated server candidate",
+  "base_target": "apiary",
+  "base_version": "0.1.0-experimental.119.8.18",
+  "base_pack_sha256": "10205de9ce93ee904e0e5bf233516c8eb54fe8176c9ec550709a4de1c9e4b375",
+  "engine": "native-a397cae-b722a5a7d7a0",
+  "trial_sha256": "cb6860b04a28a0bf460ae2dd06f09e885668fe8beee42d359960a030b722e186",
+  "overlay_members": 15,
+  "phases": {
+    "stage": {
+      "mods": 104,
+      "wasm": 16,
+      "before": 76,
+      "after": 68,
+      "removed": [
+        [
+          "repurposed_structures:brown_mushroom_normal",
+          "minecraft:patch_brown_mushroom"
+        ],
+        [
+          "repurposed_structures:dense_dead_bush",
+          "minecraft:patch_dead_bush"
+        ],
+        [
+          "repurposed_structures:patch_cactus_decorated",
+          "minecraft:patch_cactus"
+        ],
+        [
+          "repurposed_structures:patch_crimson_roots",
+          "minecraft:patch_crimson_roots"
+        ],
+        [
+          "repurposed_structures:patch_dead_bush",
+          "minecraft:patch_dead_bush"
+        ],
+        [
+          "repurposed_structures:patch_grass_taiga",
+          "minecraft:patch_taiga_grass"
+        ],
+        [
+          "repurposed_structures:patch_large_fern",
+          "minecraft:patch_large_fern"
+        ],
+        [
+          "repurposed_structures:red_mushroom_normal",
+          "minecraft:patch_red_mushroom"
+        ]
+      ],
+      "added": [],
+      "beds": [
+        {"placed": "repurposed_structures:brown_mushroom_normal", "mode": "open", "ground": "mycelium", "xyz": [48, 201, 48], "attempts": 2, "soils": {"mycelium": 289}, "plants": {"brown_mushroom": 27}, "heights": {"1": 27}},
+        {"placed": "repurposed_structures:dense_dead_bush", "mode": "open", "ground": "sand", "xyz": [88, 201, 48], "attempts": 4, "soils": {"air": 289}, "plants": {}, "heights": {}},
+        {"placed": "repurposed_structures:patch_cactus_decorated", "mode": "open", "ground": "sand", "xyz": [128, 201, 48], "attempts": 4, "soils": {"air": 289}, "plants": {}, "heights": {}},
+        {"placed": "repurposed_structures:patch_crimson_roots", "mode": "open", "ground": "crimson_nylium", "xyz": [168, 201, 48], "attempts": 1, "soils": {"crimson_nylium": 289}, "plants": {"crimson_roots": 81}, "heights": {"1": 81}},
+        {"placed": "repurposed_structures:patch_dead_bush", "mode": "open", "ground": "sand", "xyz": [48, 201, 96], "attempts": 18, "soils": {"air": 289}, "plants": {}, "heights": {}},
+        {"placed": "repurposed_structures:patch_grass_taiga", "mode": "open", "ground": "grass_block", "xyz": [88, 201, 96], "attempts": 1, "soils": {"grass_block": 289}, "plants": {"fern": 41, "short_grass": 5}, "heights": {"1": 46}},
+        {"placed": "repurposed_structures:patch_large_fern", "mode": "open", "ground": "grass_block", "xyz": [128, 201, 96], "attempts": 3, "soils": {"grass_block": 289}, "plants": {"large_fern": 59}, "heights": {"2": 59}},
+        {"placed": "repurposed_structures:red_mushroom_normal", "mode": "open", "ground": "mycelium", "xyz": [168, 201, 96], "attempts": 2, "soils": {"mycelium": 289}, "plants": {"red_mushroom": 46}, "heights": {"1": 46}},
+        {"placed": "repurposed_structures:patch_large_fern", "mode": "roof", "ground": "grass_block", "xyz": [48, 201, 136], "attempts": 3, "soils": {"grass_block": 289}, "plants": {}, "heights": {}},
+        {"placed": "repurposed_structures:patch_cactus_decorated", "mode": "stone", "ground": "stone", "xyz": [88, 201, 136], "attempts": 4, "soils": {"stone": 289}, "plants": {}, "heights": {}},
+        {"placed": "repurposed_structures:patch_dead_bush", "mode": "stone", "ground": "stone", "xyz": [128, 201, 136], "attempts": 12, "soils": {"stone": 289}, "plants": {}, "heights": {}},
+        {"placed": "repurposed_structures:patch_grass_taiga", "mode": "stone", "ground": "stone", "xyz": [168, 201, 136], "attempts": 1, "soils": {"stone": 289}, "plants": {}, "heights": {}}
+      ],
+      "exit": 0
+    },
+    "repeat": {
+      "mods": 104,
+      "wasm": 16,
+      "before": 76,
+      "after": 68,
+      "removed": [
+        [
+          "repurposed_structures:brown_mushroom_normal",
+          "minecraft:patch_brown_mushroom"
+        ],
+        [
+          "repurposed_structures:dense_dead_bush",
+          "minecraft:patch_dead_bush"
+        ],
+        [
+          "repurposed_structures:patch_cactus_decorated",
+          "minecraft:patch_cactus"
+        ],
+        [
+          "repurposed_structures:patch_crimson_roots",
+          "minecraft:patch_crimson_roots"
+        ],
+        [
+          "repurposed_structures:patch_dead_bush",
+          "minecraft:patch_dead_bush"
+        ],
+        [
+          "repurposed_structures:patch_grass_taiga",
+          "minecraft:patch_taiga_grass"
+        ],
+        [
+          "repurposed_structures:patch_large_fern",
+          "minecraft:patch_large_fern"
+        ],
+        [
+          "repurposed_structures:red_mushroom_normal",
+          "minecraft:patch_red_mushroom"
+        ]
+      ],
+      "added": [],
+      "beds": [
+        {"placed": "repurposed_structures:brown_mushroom_normal", "mode": "open", "ground": "mycelium", "xyz": [48, 201, 48], "attempts": 2, "soils": {"mycelium": 289}, "plants": {"brown_mushroom": 27}, "heights": {"1": 27}},
+        {"placed": "repurposed_structures:dense_dead_bush", "mode": "open", "ground": "sand", "xyz": [88, 201, 48], "attempts": 4, "soils": {"sand": 289}, "plants": {"dead_bush": 35}, "heights": {"1": 35}},
+        {"placed": "repurposed_structures:patch_cactus_decorated", "mode": "open", "ground": "sand", "xyz": [128, 201, 48], "attempts": 4, "soils": {"sand": 289}, "plants": {"cactus": 8}, "heights": {"1": 3, "2": 3, "3": 2}},
+        {"placed": "repurposed_structures:patch_crimson_roots", "mode": "open", "ground": "crimson_nylium", "xyz": [168, 201, 48], "attempts": 1, "soils": {"crimson_nylium": 289}, "plants": {"crimson_roots": 81}, "heights": {"1": 81}},
+        {"placed": "repurposed_structures:patch_dead_bush", "mode": "open", "ground": "sand", "xyz": [48, 201, 96], "attempts": 18, "soils": {"sand": 289}, "plants": {"dead_bush": 15}, "heights": {"1": 15}},
+        {"placed": "repurposed_structures:patch_grass_taiga", "mode": "open", "ground": "grass_block", "xyz": [88, 201, 96], "attempts": 1, "soils": {"grass_block": 289}, "plants": {"fern": 41, "short_grass": 5}, "heights": {"1": 46}},
+        {"placed": "repurposed_structures:patch_large_fern", "mode": "open", "ground": "grass_block", "xyz": [128, 201, 96], "attempts": 3, "soils": {"grass_block": 289}, "plants": {"large_fern": 59}, "heights": {"2": 59}},
+        {"placed": "repurposed_structures:red_mushroom_normal", "mode": "open", "ground": "mycelium", "xyz": [168, 201, 96], "attempts": 2, "soils": {"mycelium": 289}, "plants": {"red_mushroom": 46}, "heights": {"1": 46}},
+        {"placed": "repurposed_structures:patch_large_fern", "mode": "roof", "ground": "grass_block", "xyz": [48, 201, 136], "attempts": 3, "soils": {"grass_block": 289}, "plants": {}, "heights": {}},
+        {"placed": "repurposed_structures:patch_cactus_decorated", "mode": "stone", "ground": "stone", "xyz": [88, 201, 136], "attempts": 4, "soils": {"stone": 289}, "plants": {}, "heights": {}},
+        {"placed": "repurposed_structures:patch_dead_bush", "mode": "stone", "ground": "stone", "xyz": [128, 201, 136], "attempts": 12, "soils": {"stone": 289}, "plants": {}, "heights": {}},
+        {"placed": "repurposed_structures:patch_grass_taiga", "mode": "stone", "ground": "stone", "xyz": [168, 201, 136], "attempts": 1, "soils": {"stone": 289}, "plants": {}, "heights": {}}
+      ],
+      "exit": 0
+    },
+    "reopen": {
+      "mods": 104,
+      "wasm": 16,
+      "before": 76,
+      "after": 68,
+      "removed": [
+        [
+          "repurposed_structures:brown_mushroom_normal",
+          "minecraft:patch_brown_mushroom"
+        ],
+        [
+          "repurposed_structures:dense_dead_bush",
+          "minecraft:patch_dead_bush"
+        ],
+        [
+          "repurposed_structures:patch_cactus_decorated",
+          "minecraft:patch_cactus"
+        ],
+        [
+          "repurposed_structures:patch_crimson_roots",
+          "minecraft:patch_crimson_roots"
+        ],
+        [
+          "repurposed_structures:patch_dead_bush",
+          "minecraft:patch_dead_bush"
+        ],
+        [
+          "repurposed_structures:patch_grass_taiga",
+          "minecraft:patch_taiga_grass"
+        ],
+        [
+          "repurposed_structures:patch_large_fern",
+          "minecraft:patch_large_fern"
+        ],
+        [
+          "repurposed_structures:red_mushroom_normal",
+          "minecraft:patch_red_mushroom"
+        ]
+      ],
+      "added": [],
+      "beds": [
+        {"placed": "repurposed_structures:brown_mushroom_normal", "mode": "open", "ground": "mycelium", "xyz": [48, 201, 48], "attempts": 2, "soils": {"mycelium": 289}, "plants": {"brown_mushroom": 27}, "heights": {"1": 27}},
+        {"placed": "repurposed_structures:dense_dead_bush", "mode": "open", "ground": "sand", "xyz": [88, 201, 48], "attempts": 4, "soils": {"sand": 289}, "plants": {"dead_bush": 35}, "heights": {"1": 35}},
+        {"placed": "repurposed_structures:patch_cactus_decorated", "mode": "open", "ground": "sand", "xyz": [128, 201, 48], "attempts": 4, "soils": {"sand": 289}, "plants": {"cactus": 8}, "heights": {"1": 3, "2": 3, "3": 2}},
+        {"placed": "repurposed_structures:patch_crimson_roots", "mode": "open", "ground": "crimson_nylium", "xyz": [168, 201, 48], "attempts": 1, "soils": {"crimson_nylium": 289}, "plants": {"crimson_roots": 81}, "heights": {"1": 81}},
+        {"placed": "repurposed_structures:patch_dead_bush", "mode": "open", "ground": "sand", "xyz": [48, 201, 96], "attempts": 18, "soils": {"sand": 289}, "plants": {"dead_bush": 15}, "heights": {"1": 15}},
+        {"placed": "repurposed_structures:patch_grass_taiga", "mode": "open", "ground": "grass_block", "xyz": [88, 201, 96], "attempts": 1, "soils": {"grass_block": 289}, "plants": {"fern": 41, "short_grass": 5}, "heights": {"1": 46}},
+        {"placed": "repurposed_structures:patch_large_fern", "mode": "open", "ground": "grass_block", "xyz": [128, 201, 96], "attempts": 3, "soils": {"grass_block": 289}, "plants": {"large_fern": 59}, "heights": {"2": 59}},
+        {"placed": "repurposed_structures:red_mushroom_normal", "mode": "open", "ground": "mycelium", "xyz": [168, 201, 96], "attempts": 2, "soils": {"mycelium": 289}, "plants": {"red_mushroom": 46}, "heights": {"1": 46}},
+        {"placed": "repurposed_structures:patch_large_fern", "mode": "roof", "ground": "grass_block", "xyz": [48, 201, 136], "attempts": 3, "soils": {"grass_block": 289}, "plants": {}, "heights": {}},
+        {"placed": "repurposed_structures:patch_cactus_decorated", "mode": "stone", "ground": "stone", "xyz": [88, 201, 136], "attempts": 4, "soils": {"stone": 289}, "plants": {}, "heights": {}},
+        {"placed": "repurposed_structures:patch_dead_bush", "mode": "stone", "ground": "stone", "xyz": [128, 201, 136], "attempts": 12, "soils": {"stone": 289}, "plants": {}, "heights": {}},
+        {"placed": "repurposed_structures:patch_grass_taiga", "mode": "stone", "ground": "stone", "xyz": [168, 201, 136], "attempts": 1, "soils": {"stone": 289}, "plants": {}, "heights": {}}
+      ],
+      "exit": 0
+    }
+  }
+}

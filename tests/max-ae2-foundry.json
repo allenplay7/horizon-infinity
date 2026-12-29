@@ -1,0 +1,64 @@
+{
+  "pack": {
+    "version": "0.1.0-experimental.119.8.19",
+    "sha256": "585faaa8b1ce2f18b9a576174f340ca6f8feb600e1179c6a7e92dd8148e4101f"
+  },
+  "ae2": {
+    "version": "0.8.7-preview.13.3",
+    "sdk": "a397caeaceaf33013856fcc42e439022effa5edb",
+    "base_sha256": "e59727172ba0e78b1485a800f57bfc94beb6c7e72cea38a3c349c199c1f18445",
+    "sha256": "815e6a4014c5950042eb19b4ba126bfc0e868237e40a344f56b65acc0dd1d447"
+  },
+  "server_mods": 104,
+  "server_wasm": 16,
+  "clean_stops": 3,
+  "initial_cell": {
+    "minecraft:raw_iron": 2
+  },
+  "ticks": {
+    "configured": 155,
+    "waiting": 635,
+    "restarted": 832,
+    "delivered": 1152,
+    "confirmed": 1586
+  },
+  "unchanged_waiting_jobs": 2,
+  "stages": {
+    "waiting": {
+      "furnace": 2,
+      "pending": [
+        1,
+        1
+      ],
+      "chests": [
+        0,
+        0
+      ],
+      "chunk_sha256": "8939e37a580fe1d09449bca76cfcfe69f6dc4161c3fcbef8e3fb7db7465b43e1"
+    },
+    "delivered": {
+      "furnace": 0,
+      "pending": [
+        0,
+        0
+      ],
+      "chests": [
+        1,
+        1
+      ],
+      "chunk_sha256": "bffd6c2a6866a93f7d175cf43306822ae2bb8373a88aaba3ef2a99c2887bc935"
+    },
+    "confirmed": {
+      "furnace": 0,
+      "pending": [
+        0,
+        0
+      ],
+      "chests": [
+        1,
+        1
+      ],
+      "chunk_sha256": "6a76c9d62f616a8ba7f3596e9b595d74bc0a93f6f72cfba182a3ffd83b83c54e"
+    }
+  }
+}

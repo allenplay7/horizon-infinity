@@ -1,5 +1,5 @@
 """Exercise the Max maintainer smoke workflow without running a launcher."""
-from hashlib import sha256
+from hashlib import sha256, sha512
 from io import BytesIO
 import json
 from pathlib import Path
@@ -26,6 +26,40 @@ class LocalArchiveFormatTests(unittest.TestCase):
         with ZipFile(output, "w") as archive:
             archive.writestr("horizon-mod.toml", doc)
         return output.getvalue()
+
+    def wasm_package(self, *, made_for="a" * 40, body=b"sample"):
+        output = BytesIO()
+        with ZipFile(output, "w") as archive:
+            archive.writestr("horizon-mod.toml", (
+                'id = "viewer"\nversion = "1.0.0"\napi = "0.2"\n'
+                f'[wasm]\nsha512 = "{sha512(b"sample").hexdigest()}"\n'
+            ))
+            archive.writestr("mod.wasm", body)
+            if made_for is not None:
+                archive.writestr("uses.json", json.dumps({"made_for": made_for}))
+        return output.getvalue()
+
+    def test_wasm_sdk_is_checked_against_build_not_selected_engine(self):
+        check = TOOL["check_local_format"]
+        row = dict(self.row, api="0.2", wasm={"sdk": "a" * 40})
+        check("viewer", "mod", row, self.wasm_package())
+        with self.assertRaisesRegex(ValueError, "WASM SDK differs"):
+            check("viewer", "mod", row, self.wasm_package(made_for="b" * 40))
+        # The same archive may have a legacy listing without an SDK.
+        del row["wasm"]
+        check("viewer", "mod", row, self.wasm_package())
+
+    def test_wasm_row_needs_a_verifiable_guest(self):
+        check = TOOL["check_local_format"]
+        row = dict(self.row, api="0.2", wasm={"sdk": "a" * 40})
+        for body in (self.package(False), self.wasm_package(made_for=None)):
+            with self.assertRaisesRegex(ValueError, "WASM metadata"):
+                check("viewer", "mod", row, body)
+        with self.assertRaisesRegex(ValueError, "WASM payload"):
+            check("viewer", "mod", row, self.wasm_package(body=b"changed"))
+        for bad in (None, [], {}, {"sdk": "a397cae"}, {"sdk": "x" * 40}):
+            with self.assertRaisesRegex(ValueError, "Invalid catalog WASM SDK"):
+                check("viewer", "mod", dict(row, wasm=bad), self.wasm_package())
 
     def test_matching_native_and_data_rows(self):
         TOOL["check_local_format"]("viewer", "native-mod", self.row, self.package())

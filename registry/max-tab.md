@@ -24,6 +24,38 @@ Maintainers can check the registered instance after approval with `python tools/
 
 For public distribution, [26 dependencies](../database/max-registry.json) still need matching releases. These include the tested native JEI build. Jade already matches the public catalog. The private files stay outside this repository.
 
+## AE2 and plant compatibility trials
+
+These separate experiments leave the player shortcut on 119.8.18. Public Max still requires 26 matching releases to install the 119-mod configuration.
+
+### AE2 on a397cae
+
+Horizon rejected the signed AE2 0.8.7-preview.13.2 on this Nightly because the WASM interface changed. A [local rebuild](../tests/max-ae2-rebuild.json) of that source as 0.8.7-preview.13.3 passed the package and SDK checks. All 4,257 paths matched. The only changes were the package manifest, Cargo version and SDK inputs, compiled WASM and generated usage data. Rust tests passed 129 cases and skipped two manual benchmarks. This trial version is private. An offline registry review and index build retained the 13.2 listing and generated a 13.3 record with the correct SDK. The owner has not published this build.
+
+The 119.8.19 test pack changed AE2 and seven dependent Infinity manifests. Source, recipes and assets in those seven modules were identical. The first test catalog retained the previous SDK in the AE2 record. Horizon rejected the import. [The importer](../tools/max_import.py) now checks a listed WASM SDK against the embedded usage record and checks the module digest before the launcher starts. The corrected cached import passed with 119 files, four originals, 86 enabled and 33 native projects held for review. In a separate approved test, Horizon reused all 33 native projects.
+
+Both Glass and Blocky registered the instance before reaching 100% in automated offscreen Modpacks windows. Each test used cached mod files, fetched all four original JARs and checked the ten overrides. The sidebar selected Max, and the stock launcher still had it selected in a new process. The stock launcher command line also installed the same pack into an empty profile from a mixed catalog, downloading 93 exact public releases and using 26 local mods. A second Glass run used that mixed catalog with no mod files or JARs in the profile. Horizon downloaded and registered the same 119 files, verified the 11 signed public releases and selected Max. All three Modpacks runs left native approval unchanged.
+
+The client backed up a copy of a 119.8.18 kitchen save and reopened it with all 119 versions. JEI showed the apple juice recipe and bottle uses, and Jade identified the Juicer. The inventory matched after both sessions. Both solo sessions logged a dropped leave notification during shutdown and exited successfully. On a [dedicated server](../tests/max-ae2-foundry.json), two crafting CPUs requested one iron ingot each from a shared Iron Furnace. Both jobs persisted across the first restart. Each chest received one ingot. Both jobs stayed clear and both chest counts held through the second restart. Multiple providers, fluid combinations and remote multiplayer remain unverified for this build.
+
+A follow-up at the crafting table used **R** on a supplied Inscriber sample and **+** on its recipe. JEI placed five iron ingots, two pistons and one copper ingot in the correct eight slots. Taking the result added one Inscriber. Commands placed a test machine and restored the original inventory. Jade identified the Inscriber and showed its energy and connection side. **Numpad 0** hid and restored the overlay before and after reopening. At 1280 × 720 the movement tutorial overlapped part of the tooltip. The second visit temporarily disabled that hint in the test profile.
+
+### Repurposed Structures on Apiary
+
+A separate [server trial](../tests/max-patch-plots.json) changed only World Registrations to 0.1.8. It restored eight placements for mushrooms, dead bushes, cactus, crimson roots, taiga grass and large fern. The server reported 68 missing feature references, down from 76. Sand fell through the first three unsupported beds. After adding supports, all eight positive plots succeeded, all four controls stayed empty and the results survived a restart. This covers commanded placements on prepared plots. Natural structure frequency still needs testing.
+
+### Checking the trials
+
+Use the original private archives and stopped test worlds. The AE2 comparison needs the exact signed source release, the local rebuild and the two installed profiles to check the dependent modules. The plant builder takes a vanilla archive with the seven reviewed 1.21.1 definition hashes, the signed Repurposed Structures package and the prepared game feature directory. The comparison tools publish no game files.
+
+```powershell
+python tools/max_ae2_rebuild.py $publicAE2 $rebuiltAE2 --baseline-home $apiaryHome --installed-home $trialHome --index $trialIndex
+python tools/max_ae2_foundry.py --world $foundryWorld --waiting-chunk $pendingChunk --delivered-chunk $settledChunk
+python tools/max_patch_features.py build --baseline $apiaryArchive --rs $structuresArchive --vanilla $vanillaArchive --prepared $features --output $patchArchive
+python tools/max_patch_features.py verify --baseline $apiaryArchive --candidate $patchArchive
+python tools/max_patch_plots.py --world $plotWorld
+```
+
 ## What changed in 119.8.17
 
 The [new test](../tests/max-orchard.json) retains the same 119 IDs. The launcher downloads 68 of the 86 content mods and 25 of the 33 native mods from Horizon. The other 26 files are local. The [signed registry check](../database/max-registry.json) found 12 unlisted IDs, 11 missing versions and three file mismatches. Seven version names are also incompatible with registry submission. The repository contains checks and metadata. It does not distribute the private archives.
@@ -427,7 +459,7 @@ For 119.8.1 and later, `max_registered.py` reports missing and changed defaults 
 
 ## What still needs to ship
 
-The [29 December 07:07 UTC snapshot](https://dl.playhorizon.dev/mods/objects/a1a8ded944bf88f1e6cf240d895584da3eedfb095ce726436b680493eca803d5) matches **93 of 119** files in **119.8.18**, up from 91 in 119.8.14. Of the [26 remaining files](../database/max-registry.json), 12 are unlisted Infinity projects. The other 14 span nine owners. Eleven need a different version and three require an archive with a different hash. Seven version names also need changes before submission.
+The [29 December 08:04 UTC snapshot](https://dl.playhorizon.dev/mods/objects/fe5fe6b4022373b86d99102db305d29f86caead0cf9515985ad483d0fb5fc509) matches **93 of 119** files in **119.8.18**, up from 91 in 119.8.14. Of the [26 remaining files](../database/max-registry.json), 12 are unlisted Infinity projects. The other 14 span nine owners. Eleven need a different version and three require an archive with a different hash. Seven version names also need changes before submission.
 
 Before submitting a pack update, use a verified public index in the following check. It writes both reports even when the result is blocked. The owner plan includes the required file hashes, current releases, signing-key status and invalid version names. An empty owners list means the catalog supplied no owner. It grants no rights.
 

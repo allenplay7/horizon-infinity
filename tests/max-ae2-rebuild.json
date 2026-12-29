@@ -1,0 +1,342 @@
+{
+  "kind": "private cached launcher experiment",
+  "baseline_sha256": "e59727172ba0e78b1485a800f57bfc94beb6c7e72cea38a3c349c199c1f18445",
+  "candidate_sha256": "815e6a4014c5950042eb19b4ba126bfc0e868237e40a344f56b65acc0dd1d447",
+  "candidate_version": "0.8.7-preview.13.3",
+  "candidate_sdk": "a397caeaceaf33013856fcc42e439022effa5edb",
+  "member_count": 4257,
+  "changed": {
+    "Cargo.lock": {
+      "public_sha256": "5b33f8ca6d3bfcea14ab1563dc141ca77df45c4e5a2425a32f27a23a2815c2c2",
+      "candidate_sha256": "8935b7e35d6772b19bb39effee3596d39fb62088d5f105f187379947005a33b2"
+    },
+    "Cargo.toml": {
+      "public_sha256": "c8b0fd351656e170a70ad69cacf0025c42914cae442c9ef59a82641c34d21839",
+      "candidate_sha256": "a0e5745f51bd9b99b80754afcb7ee8f304015aa13bfc7487282dc6ccb2545dff"
+    },
+    "horizon-mod.toml": {
+      "public_sha256": "f12ab7822d2490a64b6559d23abc76027af4f82b3f42f745fe242eb8566070e1",
+      "candidate_sha256": "9e66314fb7432e52fb66be1c396287854347d4fdca0d557bc19f1d4f086495ad"
+    },
+    "mod.wasm": {
+      "public_sha256": "2ff9767fabf64199feeee3984f4123ce2b3dee838932d8241ac2ad8657ebba2c",
+      "candidate_sha256": "b48fc2843f5864b50cb729a706579264611443552f3cfa7aa2e4668ccb858ce9"
+    },
+    "uses.json": {
+      "public_sha256": "40f554e7d37f2ffb909285b2c8fab853122840c78fc98c15e12235add56d0cdb",
+      "candidate_sha256": "5dcd14438b24577e85f04f64aa6e2679e2bb18c5c2edbeb4428bc36948145587"
+    }
+  },
+  "lock": {
+    "sha256": "8935b7e35d6772b19bb39effee3596d39fb62088d5f105f187379947005a33b2",
+    "dependency_graph_changed": false
+  },
+  "wasm_sha512": "a11e3ceb932a2399d06d233e54f641e2aef2dd4b0fbcfbb1d120d090a86b2ac85ecf2210100b3947e786c3bb483bc5e3a60b23ded37aa775440cec073e368fe3",
+  "installed": {
+    "version": "0.1.0-experimental.119.8.19",
+    "pack_sha256": "585faaa8b1ce2f18b9a576174f340ca6f8feb600e1179c6a7e92dd8148e4101f",
+    "verified_mods": 119,
+    "unchanged_native": 33,
+    "changed_from_apiary": [
+      "ae2_horizon",
+      "infinity_core",
+      "infinity_expedition",
+      "infinity_expedition_core",
+      "infinity_expedition_frontier",
+      "infinity_expedition_harvest",
+      "infinity_expedition_mechanical",
+      "infinity_workshop_capstone"
+    ],
+    "consumer_payloads_compared": 7,
+    "catalog_checked": true
+  },
+  "checks": {
+    "rust_passed": 129,
+    "manual_benchmarks_skipped": 2,
+    "check": true,
+    "sdk_fit": true,
+    "stale_catalog_rejected": true
+  },
+  "import_result": {
+    "verified": 119,
+    "enabled": 86,
+    "held": 33,
+    "originals": 4,
+    "selection_checks": 2,
+    "trust_modified": false
+  },
+  "activated": {
+    "launcher": "0.2.151",
+    "verified": 119,
+    "enabled": 119,
+    "compiled": 33,
+    "left_out": [],
+    "engine": "native-a397cae-b722a5a7d7a0",
+    "native_libraries": 35,
+    "reused": true
+  },
+  "solo": {
+    "original_unchanged": true,
+    "backup_files": 32,
+    "changed_mods": [
+      "ae2_horizon",
+      "infinity_core",
+      "infinity_expedition",
+      "infinity_expedition_core",
+      "infinity_expedition_frontier",
+      "infinity_expedition_harvest",
+      "infinity_expedition_mechanical",
+      "infinity_workshop_capstone"
+    ],
+    "shutdown_disconnect_warning": true,
+    "visits": {
+      "play": {
+        "wasm": 31,
+        "saved_versions": 119,
+        "unresolved_structure_references": 76,
+        "exit_code": 0,
+        "inventory_unchanged": true,
+        "jade": {
+          "": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 567,
+            "mod_name_pixels": 1773,
+            "panel_pixels": 44522
+          },
+          "-back": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 567,
+            "mod_name_pixels": 1773,
+            "panel_pixels": 41351
+          }
+        },
+        "screenshots": {
+          "jei-apple-juice-steady": "8041d70435e8744e01414132ede3e12881802d9d875117f93465f6d20c91da8c",
+          "jei-bottle-steady": "8dc1f8308a8c2fc688a61bb5ad2dfd8f9ba16c62c1e74ac1707d0086ac5a1559",
+          "jade-juicer": "4bf82ed6c0badc11f88bc3bae9223117b2c182c7c34f6f256eb1f1a8e4c06958",
+          "jade-juicer-off": "d969947dbbafde0d9d12ffedca9dadcfbc260dc0551da8fc86df5b200c187f9c",
+          "jade-juicer-back": "41b70ef993ff2c4a1bb33b2fdb7edf0e586798daf1e66be225d32c7bd5cfb024",
+          "juicer-reloaded": "ad8649a5b9e102275f10fc60c8573865cb0c51163150c1132ae80a6105d8bca3"
+        }
+      },
+      "again": {
+        "wasm": 31,
+        "saved_versions": 119,
+        "unresolved_structure_references": 76,
+        "exit_code": 0,
+        "inventory_unchanged": true,
+        "jade": {
+          "": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 567,
+            "mod_name_pixels": 1773,
+            "panel_pixels": 44523
+          },
+          "-back": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 567,
+            "mod_name_pixels": 1773,
+            "panel_pixels": 41351
+          }
+        },
+        "screenshots": {
+          "jei-apple-juice-steady": "a1fe940e51fbf501dcf8e7d4b255643c6469b77fe363547dd754268199101e50",
+          "jei-bottle-steady": "207ca05eaf9aacf9747c73f9b7f5c82ad3b0595be02d135ecc3544cb170bdeed",
+          "jade-juicer": "8e1d7a04b8eb2e503c56d90e3dc92afba7b681dbc96845154f2ddc105302492a",
+          "jade-juicer-off": "fcd0add6bc667358bad908525e1eeccf051cd638e83d7c8fbb1361b709970fa2",
+          "jade-juicer-back": "172d515e58e8df72d0db3c4a8418ea4f6acc26ff4c262690cd4b365cecc0433a",
+          "juicer-reloaded": "eed144101ec202f51c440d7dfe090fb3a4e014d4f9daa143e71bcaf8c196ff10"
+        }
+      }
+    }
+  },
+  "registry_fixture": {
+    "offline_owner_fixture": true,
+    "published": false,
+    "owner_authorization": false,
+    "registry_source_commit": "7f9491ccc4065590e541fdc7489ed7fb95395a04",
+    "checks": [
+      "archive",
+      "SDK fit",
+      "review",
+      "staged check",
+      "index build"
+    ]
+  },
+  "modpacks": {
+    "window": "GPUI TestAppContext",
+    "launcher": "0.2.151",
+    "desktop_clicks": false,
+    "game_launched": false,
+    "profiles": {
+      "glass": {
+        "verified": 119,
+        "enabled": 86,
+        "held": 33,
+        "trust_modified": false,
+        "record_at_100": true,
+        "sidebar_handler": true,
+        "selected_in_stock_cli": true,
+        "exact_screen_flags_and_options": true,
+        "local_downloads": 119,
+        "originals": 4,
+        "overrides": 10
+      },
+      "blocky": {
+        "verified": 119,
+        "enabled": 86,
+        "held": 33,
+        "trust_modified": false,
+        "record_at_100": true,
+        "sidebar_handler": true,
+        "selected_in_stock_cli": true,
+        "exact_screen_flags_and_options": true,
+        "local_downloads": 119,
+        "originals": 4,
+        "overrides": 10
+      }
+    },
+    "mixed_import": {
+      "theme": "glass",
+      "verified": 119,
+      "enabled": 86,
+      "held": 33,
+      "trust_modified": false,
+      "record_at_100": true,
+      "sidebar_handler": true,
+      "selected_in_stock_cli": true,
+      "exact_screen_flags_and_options": true,
+      "public_downloads": 93,
+      "local_downloads": 26,
+      "signatures_verified": 11,
+      "originals": 4,
+      "overrides": 10
+    }
+  },
+  "mixed_import": {
+    "verified": 119,
+    "enabled": 86,
+    "held": 33,
+    "originals": 4,
+    "selection_checks": 2,
+    "game_launched": false,
+    "trust_modified": false,
+    "counts": {
+      "local_mod": 18,
+      "local_native-mod": 8,
+      "public_mod": 68,
+      "public_native-mod": 25
+    },
+    "signed_registry_sequence": 1798531457,
+    "signed_source_index_sha256": "fe5fe6b4022373b86d99102db305d29f86caead0cf9515985ad483d0fb5fc509"
+  },
+  "inscriber": {
+    "ingredients": {
+      "minecraft:iron_ingot": 5,
+      "minecraft:piston": 2,
+      "minecraft:copper_ingot": 1
+    },
+    "output": "ae2:inscriber",
+    "net_crafted": 1,
+    "lookup_sample": 1,
+    "slots": [
+      "minecraft:iron_ingot",
+      "minecraft:piston",
+      "minecraft:iron_ingot",
+      "minecraft:copper_ingot",
+      null,
+      "minecraft:iron_ingot",
+      "minecraft:iron_ingot",
+      "minecraft:piston",
+      "minecraft:iron_ingot"
+    ],
+    "station_via_command": true,
+    "position": [
+      158,
+      110,
+      158
+    ],
+    "visits": {
+      "retry": {
+        "exit": 0,
+        "versions": 119,
+        "original_inventory": true,
+        "jade": {
+          "": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 1026,
+            "mod_name_pixels": 441,
+            "panel_pixels": 67149
+          },
+          "-back": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 1026,
+            "mod_name_pixels": 441,
+            "panel_pixels": 67161
+          }
+        },
+        "images": {
+          "jade-inscriber-back.png": "3ad28ffdd08d35672de382239420742054360ab3d00062165c04bce37689ab7e",
+          "jade-inscriber-off.png": "d43e1de29f15514558872987a97d78827f820a2339b8cb78676a7e32425a590c",
+          "jade-inscriber.png": "241c914bf73f796de4a95c15f114d047cc7a46fe3519d40bd9f46453e4c4a91c",
+          "jei-inscriber-filled.png": "b607c6466cafabd6f42bcff1b4c5cbca295a68f125ebbebe18d73f8600c5838e",
+          "jei-inscriber.png": "61f32fe706ddb701790650fb5631ae0afab7e6a5c8a1f3f238037299ed4eb095",
+          "transfer-hover.png": "b4e51f9e64b9a6385187382b64fd128f14a3c8d1d779eb6d384b157fce79de98"
+        }
+      },
+      "inspect": {
+        "exit": 0,
+        "versions": 119,
+        "original_inventory": true,
+        "jade": {
+          "": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 1026,
+            "mod_name_pixels": 441,
+            "panel_pixels": 77067
+          },
+          "-back": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 1026,
+            "mod_name_pixels": 441,
+            "panel_pixels": 77067
+          }
+        },
+        "images": {
+          "jade-inscriber-back.png": "f0ec21f3cd01cf9abea260fed9e42f7f5bb46cecc1f186b7f4493190dcbe78a2",
+          "jade-inscriber-off.png": "5329d92774eaa29a1154f91808f0c6a4243357f9ed686242ae9d0751454060f5",
+          "jade-inscriber.png": "1c0f1b5bf74e6e5b9e09e97a6bf29f96ab9036f2e39096ae12a90861b3803178"
+        }
+      }
+    },
+    "tutorial_hint": {
+      "retry": "movement",
+      "inspect": "none",
+      "setting_restored": true
+    }
+  }
+}
