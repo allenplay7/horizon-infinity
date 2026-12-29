@@ -1,0 +1,100 @@
+{
+  "kind": "isolated server candidate",
+  "base_target": "orchard",
+  "base_version": "0.1.0-experimental.119.8.17",
+  "base_pack_sha256": "5c154ba5aad3db584404b71ecc1c45f125471afa48618d45e8c027a9d83b622c",
+  "engine": "native-a397cae-b722a5a7d7a0",
+  "world_registrations": {
+    "base_sha256": "27768d4450f1dcc0e49b9c2cb5633a87ff3063a821c21491c6d97e7f98da0e03",
+    "candidate_version": "0.1.7",
+    "candidate_sha256": "7b461a7023b0e48bae3f65daffe122567b05f859f45e1a3f1b34ca052325f167"
+  },
+  "phases": {
+    "stage": {
+      "warnings_from": 78,
+      "warnings_to": 76,
+      "removed": [
+        [
+          "repurposed_structures:azalea_bees_05",
+          "repurposed_structures:azalea_bees_05"
+        ],
+        [
+          "repurposed_structures:cherry_bees_05",
+          "repurposed_structures:cherry_bees_05"
+        ]
+      ],
+      "added": [],
+      "plots": [
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [48, 201, 48], "ground": "grass_block", "counts": {"flowering_azalea_leaves": 52, "azalea_leaves": 12, "oak_log": 6}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": []},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [64, 201, 48], "ground": "grass_block", "counts": {"flowering_azalea_leaves": 55, "azalea_leaves": 10, "oak_log": 6, "bee_nest": 1}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": [{"at": [63, 202, 48], "bees": 3}]},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [80, 201, 48], "ground": "grass_block", "counts": {"flowering_azalea_leaves": 91, "azalea_leaves": 23, "oak_log": 9, "bee_nest": 1}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": [{"at": [81, 202, 48], "bees": 0}]},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [96, 201, 48], "ground": "grass_block", "counts": {"azalea_leaves": 19, "flowering_azalea_leaves": 90, "oak_log": 9, "bee_nest": 1}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": [{"at": [96, 202, 49], "bees": 1}]},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [112, 201, 48], "ground": "grass_block", "counts": {"flowering_azalea_leaves": 85, "azalea_leaves": 13, "oak_log": 8}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": []},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [128, 201, 48], "ground": "grass_block", "counts": {"flowering_azalea_leaves": 70, "azalea_leaves": 14, "oak_log": 7}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": []},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [144, 201, 48], "ground": "grass_block", "counts": {"flowering_azalea_leaves": 76, "azalea_leaves": 12, "oak_log": 7, "bee_nest": 1}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": [{"at": [145, 202, 48], "bees": 1}]},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [160, 201, 48], "ground": "grass_block", "counts": {"bee_nest": 1, "flowering_azalea_leaves": 66, "azalea_leaves": 16, "oak_log": 7}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": [{"at": [159, 202, 48], "bees": 1}]},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [176, 201, 48], "ground": "stone", "counts": {}, "after_soil": "stone", "base": null, "nests": []},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [48, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 355, "cherry_log": 22}, "after_soil": "dirt", "base": "cherry_log", "nests": []},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [64, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 356, "cherry_log": 22, "bee_nest": 1}, "after_soil": "dirt", "base": "cherry_log", "nests": [{"at": [62, 203, 97], "bees": 1}]},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [80, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 142, "cherry_log": 9}, "after_soil": "dirt", "base": "cherry_log", "nests": []},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [96, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 149, "cherry_log": 11}, "after_soil": "dirt", "base": "cherry_log", "nests": []},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [112, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 368, "cherry_log": 22}, "after_soil": "dirt", "base": "cherry_log", "nests": []},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [128, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 143, "cherry_log": 10, "bee_nest": 1}, "after_soil": "dirt", "base": "cherry_log", "nests": [{"at": [129, 204, 96], "bees": 2}]},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [144, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 144, "cherry_log": 9, "bee_nest": 1}, "after_soil": "dirt", "base": "cherry_log", "nests": [{"at": [144, 203, 97], "bees": 3}]},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [160, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 337, "cherry_log": 21}, "after_soil": "dirt", "base": "cherry_log", "nests": []},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [176, 201, 96], "ground": "stone", "counts": {}, "after_soil": "stone", "base": null, "nests": []}
+      ],
+      "packs": [
+        "mod/infinity_local_world_registrations:data/infinity_local_world_registrations/datapacks/silent_gems_features",
+        "vanilla",
+        "mod/infinity_local_world_registrations:data/infinity_local_world_registrations/datapacks/powah_ore_loot"
+      ],
+      "enabled": 104,
+      "wasm": 16,
+      "exit": 0
+    },
+    "reopen": {
+      "warnings_from": 78,
+      "warnings_to": 76,
+      "removed": [
+        [
+          "repurposed_structures:azalea_bees_05",
+          "repurposed_structures:azalea_bees_05"
+        ],
+        [
+          "repurposed_structures:cherry_bees_05",
+          "repurposed_structures:cherry_bees_05"
+        ]
+      ],
+      "added": [],
+      "plots": [
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [48, 201, 48], "ground": "grass_block", "counts": {"flowering_azalea_leaves": 52, "azalea_leaves": 11, "oak_log": 6}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": []},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [64, 201, 48], "ground": "grass_block", "counts": {"flowering_azalea_leaves": 55, "azalea_leaves": 10, "oak_log": 6, "bee_nest": 1}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": [{"at": [63, 202, 48], "bees": 3}]},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [80, 201, 48], "ground": "grass_block", "counts": {"flowering_azalea_leaves": 91, "azalea_leaves": 23, "oak_log": 9, "bee_nest": 1}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": [{"at": [81, 202, 48], "bees": 0}]},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [96, 201, 48], "ground": "grass_block", "counts": {"azalea_leaves": 19, "flowering_azalea_leaves": 90, "oak_log": 9, "bee_nest": 1}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": [{"at": [96, 202, 49], "bees": 1}]},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [112, 201, 48], "ground": "grass_block", "counts": {"flowering_azalea_leaves": 85, "azalea_leaves": 13, "oak_log": 8}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": []},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [128, 201, 48], "ground": "grass_block", "counts": {"flowering_azalea_leaves": 70, "azalea_leaves": 14, "oak_log": 7}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": []},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [144, 201, 48], "ground": "grass_block", "counts": {"flowering_azalea_leaves": 76, "azalea_leaves": 12, "oak_log": 7, "bee_nest": 1}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": [{"at": [145, 202, 48], "bees": 0}]},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [160, 201, 48], "ground": "grass_block", "counts": {"bee_nest": 1, "flowering_azalea_leaves": 65, "azalea_leaves": 16, "oak_log": 7}, "after_soil": "rooted_dirt", "base": "oak_log", "nests": [{"at": [159, 202, 48], "bees": 1}]},
+        {"tree": "repurposed_structures:azalea_bees_05", "xyz": [176, 201, 48], "ground": "stone", "counts": {}, "after_soil": "stone", "base": null, "nests": []},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [48, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 355, "cherry_log": 22}, "after_soil": "dirt", "base": "cherry_log", "nests": []},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [64, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 356, "cherry_log": 22, "bee_nest": 1}, "after_soil": "dirt", "base": "cherry_log", "nests": [{"at": [62, 203, 97], "bees": 1}]},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [80, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 142, "cherry_log": 9}, "after_soil": "dirt", "base": "cherry_log", "nests": []},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [96, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 149, "cherry_log": 11}, "after_soil": "dirt", "base": "cherry_log", "nests": []},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [112, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 368, "cherry_log": 22}, "after_soil": "dirt", "base": "cherry_log", "nests": []},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [128, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 143, "cherry_log": 10, "bee_nest": 1}, "after_soil": "dirt", "base": "cherry_log", "nests": [{"at": [129, 204, 96], "bees": 0}]},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [144, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 144, "cherry_log": 9, "bee_nest": 1}, "after_soil": "dirt", "base": "cherry_log", "nests": [{"at": [144, 203, 97], "bees": 3}]},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [160, 201, 96], "ground": "grass_block", "counts": {"cherry_leaves": 337, "cherry_log": 21}, "after_soil": "dirt", "base": "cherry_log", "nests": []},
+        {"tree": "repurposed_structures:cherry_bees_05", "xyz": [176, 201, 96], "ground": "stone", "counts": {}, "after_soil": "stone", "base": null, "nests": []}
+      ],
+      "packs": [
+        "mod/infinity_local_world_registrations:data/infinity_local_world_registrations/datapacks/silent_gems_features",
+        "vanilla",
+        "mod/infinity_local_world_registrations:data/infinity_local_world_registrations/datapacks/powah_ore_loot"
+      ],
+      "enabled": 104,
+      "wasm": 16,
+      "exit": 0
+    }
+  }
+}

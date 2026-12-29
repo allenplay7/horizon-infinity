@@ -167,6 +167,32 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(actual, {"enabled": 1, "native_enabled": 1, "native_disabled": [],
                                   "content_disabled": ["data"], "withheld_at_last_install": 1})
 
+    def test_post_review_checks_current_switches_without_changing_them(self):
+        flags = self.home / "horizon-mods.txt"
+        pins = {"jei_hzn": {"kind": "native-mod"}, "jade_horizon": {"kind": "mod"}}
+        for jei, jade, active in (("true", "true", True), ("false", "true", False),
+                                  ("true", "false", False), (None, "true", False)):
+            with self.subTest(jei=jei, jade=jade):
+                state = f"mod.jade_horizon:{jade}\n"
+                if jei:
+                    state += f"mod.jei_hzn:{jei}\n"
+                flags.write_bytes(state.encode())
+                # The receipt continues to say JEI was withheld at install after a later approval.
+                switches = TOOL["activation"](self.home, pins, {"held_off": ["JEI"]})
+                result = dict(expected=2, mismatches={}, activation=switches,
+                              defaults={"resource_packs_match": True})
+                self.assertTrue(TOOL["ready"](result))
+                self.assertEqual(TOOL["ready"](result, require_enabled=True), active)
+                self.assertEqual(flags.read_bytes(), state.encode())
+
+    def test_enabling_everything_cannot_hide_archive_or_resource_mismatches(self):
+        result = dict(expected=1, activation=dict(enabled=1, native_disabled=[], content_disabled=[]),
+                      defaults={"resource_packs_match": True}, mismatches={"test": {}})
+        self.assertFalse(TOOL["ready"](result, require_enabled=True))
+        result["mismatches"] = {}
+        result["defaults"]["resource_selection"] = {"matches": False}
+        self.assertFalse(TOOL["ready"](result, require_enabled=True))
+
     def test_upgrade_rejects_ambiguous_switches(self):
         for line in ("mod.test:true\nmod.test:false", "mod.unknown:true", "test:true", "mod.test:yes"):
             (self.home / "horizon-mods.txt").write_text(line)

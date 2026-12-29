@@ -1,4 +1,4 @@
-"""Audit a registered Max upgrade before native activation, including same-version replacements."""
+"""Audit a registered Max installation before or after enabling mods."""
 from argparse import ArgumentParser
 from collections import Counter
 from hashlib import sha256
@@ -88,7 +88,12 @@ def audit(home, target):
             "activation": activation(home, pins, record)}
 
 
-def ready(result):
+def ready(result, *, require_enabled=False):
+    if require_enabled:
+        state = result["activation"]
+        if (state["enabled"] != result["expected"]
+                or state["native_disabled"] or state["content_disabled"]):
+            return False
     defaults = result["defaults"]
     return (not result["mismatches"] and defaults["resource_packs_match"]
             and defaults.get("resource_selection", {}).get("matches", True))
@@ -98,13 +103,15 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("home", type=Path)
     parser.add_argument("--target", required=True, choices=TAB["PREFLIGHT_TARGETS"])
+    parser.add_argument("--require-enabled", action="store_true",
+                        help="Also fail if any expected mod is off. Does not verify a native build.")
     args = parser.parse_args()
     try:
         result = audit(args.home, args.target)
     except (KeyError, ValueError, TypeError, OSError, BadZipFile) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2))
-    return int(not ready(result))
+    return int(not ready(result, require_enabled=args.require_enabled))
 
 
 if __name__ == "__main__":
