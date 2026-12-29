@@ -1,0 +1,96 @@
+{
+  "version": "0.1.0-experimental.119.8.26",
+  "sha256": "0fbd1e425367a4f1e6714589c0bbc7c8a2bc7d00d21b51f1e6fc99df498e6f2f",
+  "game": "26.4.1",
+  "engine": "a397cae",
+  "stock_cli": {
+    "launcher": "0.2.159",
+    "verified": 119,
+    "enabled": 86,
+    "native_held": 33,
+    "selections": 2,
+    "pin": "nightly-2026-12-28-a397cae",
+    "cached": 119,
+    "signatures": 11,
+    "public_matches": 93,
+    "originals": 4,
+    "definitions": 98
+  },
+  "dedicated": {
+    "launcher": "0.2.158",
+    "guest_mods": 119,
+    "saved_server_mods": 104,
+    "sessions": 2,
+    "decode_errors": 0,
+    "clean_exits": 6,
+    "quest_screens_checked": 20,
+    "guests": [
+      {
+        "guest": "PanelWatcher",
+        "before": {
+          "xp": 5,
+          "claims": 1,
+          "completed": [
+            "infinity_expedition_frontier:lootr_claim_1"
+          ]
+        },
+        "after_reload": {
+          "xp": 10,
+          "claims": 2,
+          "completed": [
+            "infinity_expedition:camp_kit",
+            "infinity_expedition_frontier:lootr_claim_1"
+          ]
+        },
+        "repeated_item": "minecraft:torch",
+        "repeated_xp_gain": 0,
+        "personal_chest": {
+          "stacks_before": 8,
+          "taken": "minecraft:name_tag",
+          "stacks_after_reload": 7
+        }
+      },
+      {
+        "guest": "PressWitness",
+        "before": {
+          "xp": 0,
+          "claims": 1,
+          "completed": [
+            "infinity_expedition_frontier:lootr_claim_1"
+          ]
+        },
+        "after_reload": {
+          "xp": 8,
+          "claims": 2,
+          "completed": [
+            "infinity_expedition:conductors",
+            "infinity_expedition_frontier:lootr_claim_1"
+          ]
+        },
+        "repeated_item": "minecraft:copper_ingot",
+        "repeated_xp_gain": 0,
+        "personal_chest": {
+          "stacks_before": 10,
+          "taken": "minecraft:enchanted_book",
+          "stacks_after_reload": 9
+        }
+      }
+    ]
+  },
+  "browser": {
+    "earned_by_one": 2,
+    "earned_by_both": 1,
+    "earned_by_neither": 33,
+    "widths": [
+      1366,
+      390,
+      320
+    ]
+  },
+  "scope": [
+    "Two offscreen guests joined the same loopback server before and after a save. The game reused the reviewed native build.",
+    "The server supplied items separately with both Atlas screens open. PanelWatcher started with five XP from earlier testing.",
+    "Both guests took one stack each from the same seeded Lootr chest. Every remaining slot was compared after restart. The field challenge stays manual.",
+    "The graphical launcher and the private catalog CLI are separate tests. The .159 CLI imported cached files in a clean isolated profile."
+  ]
+}

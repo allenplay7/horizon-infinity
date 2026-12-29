@@ -1,6 +1,7 @@
 """Open a local Expedition atlas with snapshots of saved player milestones."""
 
 import argparse
+from hashlib import sha256
 import html
 import json
 import os
@@ -15,8 +16,10 @@ PACK_HOME = Path("game/horizon-packs/horizon_infinity_max/home")
 SAVE_TOKEN = "<!-- LOCAL_SAVES -->"
 MAX_SAVE_BYTES = 4 * 1024 * 1024
 MAX_SNAPSHOTS = 200
+PLAYER_NAME = re.compile(r"[A-Za-z0-9_]{1,16}")
+PLAYER_UUID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", re.IGNORECASE | re.ASCII)
 
-# Milestone IDs in the reviewed Max 119.8.25 advancement modules.
+# Milestone IDs in the reviewed Max 119.8.26 advancement modules.
 MILESTONES = {
     "infinity_expedition": (
         "bulk_grid", "camp_kit", "conductors", "dark_archive", "enchanting_basics",
@@ -81,7 +84,7 @@ def saved_milestones(path):
 
 def display_player(path):
     stem = path.stem
-    if re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", stem):
+    if PLAYER_UUID.fullmatch(stem):
         return f"{stem[:8]}…{stem[-4:]}"
     return stem if len(stem) <= 16 else f"{stem[:12]}…{stem[-3:]}"
 
@@ -107,6 +110,108 @@ def snapshots(home):
             count += 1
             if count == MAX_SNAPSHOTS:
                 return
+
+
+def world_key(world):
+    local_path = os.path.normcase(os.fspath(world.resolve()))
+    return sha256(os.fsencode(local_path)).hexdigest()
+
+
+def player_label(scope, identity):
+    alias = sha256(f"{scope}/{identity}".encode("ascii")).hexdigest()[:16]
+    return f"Player {alias}"
+
+
+def read_roster(path):
+    if not plain_path(path, stat.S_ISREG):
+        raise ValueError("Choose a regular server whitelist JSON file for the roster.")
+    with path.open("rb") as source:
+        raw = source.read(MAX_SAVE_BYTES + 1)
+    if len(raw) > MAX_SAVE_BYTES:
+        raise ValueError("The roster file is too large.")
+    try:
+        entries = json.loads(raw)
+    except (ValueError, RecursionError) as error:
+        raise ValueError("The roster must be a server whitelist JSON array.") from error
+    if not isinstance(entries, list):
+        raise ValueError("The roster must be a server whitelist JSON array.")
+
+    names_by_id = {}
+    ids_by_name = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        identity, name = entry.get("uuid"), entry.get("name")
+        if not isinstance(identity, str) or not PLAYER_UUID.fullmatch(identity):
+            continue
+        if not isinstance(name, str) or not PLAYER_NAME.fullmatch(name):
+            continue
+        identity = identity.lower()
+        names_by_id.setdefault(identity, set()).add(name)
+        ids_by_name.setdefault(name.casefold(), set()).add(identity)
+
+    names = {}
+    for identity, labels in names_by_id.items():
+        if len(labels) == 1:
+            name = next(iter(labels))
+            if len(ids_by_name[name.casefold()]) == 1:
+                names[identity] = name
+    return names
+
+
+def dedicated_snapshots(world, player=None, roster=None):
+    if not plain_path(world, stat.S_ISDIR) or not plain_path(world / "level.dat", stat.S_ISREG):
+        raise ValueError("Choose a dedicated world directory containing level.dat.")
+    players = world / "players"
+    folder = players / "advancements"
+    for path in (players, folder):
+        if (path.exists() or path.is_symlink()) and not plain_path(path, stat.S_ISDIR):
+            raise ValueError("The world's player advancement folder must be a regular directory.")
+    scope = world_key(world)
+    world_name = world.resolve().name
+    seen = set()
+    results = []
+    for file in children(folder):
+        if file.suffix.lower() != ".json" or not PLAYER_UUID.fullmatch(file.stem):
+            continue
+        identity = file.stem.lower()
+        if player is not None and identity != player:
+            continue
+        completed = saved_milestones(file)
+        if completed is None:
+            continue
+        label = player_label(scope, identity)
+        if label in seen:
+            raise ValueError("Two advancement files match a player profile. Select a world with distinct player files.")
+        seen.add(label)
+        snapshot = {"world": world_name, "player": label, "completed": completed}
+        if roster is not None and identity in roster:
+            snapshot.update(player=roster[identity], scope=label)
+        results.append(snapshot)
+        if len(results) == MAX_SNAPSHOTS:
+            break
+    if player is not None and not results:
+        raise ValueError("The selected player has no readable advancement file in this world.")
+    return results
+
+
+def validate_output(output, input_root):
+    resolved = output.resolve()
+    if output.suffix.lower() != ".html" or resolved == ATLAS.resolve():
+        raise ValueError("Choose an HTML output file separate from the atlas template.")
+    if output.is_symlink() or (output.exists() and not plain_path(output, stat.S_ISREG)):
+        raise ValueError("Choose a regular HTML output file.")
+    if resolved.is_relative_to(input_root.resolve()):
+        raise ValueError("Choose an HTML output file outside game data.")
+    # Also protect a server directory containing the selected world, and any other
+    # world or Horizon game root reached through the output path.
+    if any(
+        (parent / "level.dat").is_file()
+        or (parent / "server.properties").is_file()
+        or (parent / "horizon-packs").is_dir()
+        for parent in (*output.parents, *resolved.parents)
+    ):
+        raise ValueError("Choose an HTML output file outside game data.")
 
 
 def render(template, local_saves):
@@ -142,19 +247,39 @@ def main(argv=None):
     local_app_data = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData/Local")
     profile = Path.home() / "HorizonInfinity/Max1826"
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--home", type=Path, default=profile / PACK_HOME,
-                        help="Max instance home containing the saves directory")
-    parser.add_argument("--output", type=Path, default=local_app_data / "HorizonInfinity/Max1826/atlas.html",
-                        help="Destination for the generated local atlas HTML")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--home", type=Path, help="Max instance home containing the saves directory (default)")
+    source.add_argument("--world", type=Path, help="A specific stopped Horizon dedicated world containing level.dat")
+    parser.add_argument("--player", help="Read only this UUID's advancement file (requires --world)")
+    parser.add_argument("--roster", type=Path, help="Use player names from this server whitelist (requires --world)")
+    parser.add_argument("--output", type=Path, help="Destination for the generated local atlas HTML")
     parser.add_argument("--no-browser", action="store_true", help="Generate the atlas without launching a browser")
     args = parser.parse_args(argv)
-    output = args.output.absolute()
+    if args.player is not None and (args.world is None or not PLAYER_UUID.fullmatch(args.player)):
+        parser.error("--player requires --world and a UUID with hyphens.")
+    if args.roster is not None and args.world is None:
+        parser.error("--roster requires --world.")
+    player = args.player.lower() if args.player is not None else None
+    home = args.home or profile / PACK_HOME
+    input_root = args.world or home
     try:
-        resolved = output.resolve()
-        if output.suffix.lower() != ".html" or resolved == ATLAS or resolved.is_relative_to(args.home.resolve()):
-            raise ValueError("Choose an HTML output file outside the game home and separate from the atlas template.")
-        write_atlas(output, render(ATLAS, list(snapshots(args.home))))
-    except (OSError, ValueError) as error:
+        output = args.output
+        if output is None:
+            local_atlas = local_app_data / "HorizonInfinity/Max1826"
+            if args.world:
+                scope = world_key(args.world)
+                suffix = f"-{player_label(scope, player).removeprefix('Player ')}" if player is not None else ""
+                output = local_atlas / "worlds" / f"{scope[:16]}{suffix}.html"
+            else:
+                output = local_atlas / "atlas.html"
+        output = output.absolute()
+        validate_output(output, input_root)
+        if args.roster is not None and args.roster.resolve() == output.resolve():
+            raise ValueError("Choose an output file separate from the roster.")
+        roster = read_roster(args.roster) if args.roster is not None else None
+        local_saves = dedicated_snapshots(args.world, player, roster) if args.world else list(snapshots(home))
+        write_atlas(output, render(ATLAS, local_saves))
+    except (OSError, ValueError, RuntimeError) as error:
         parser.exit(1, f"Could not create the local atlas. {error}\n")
     if not args.no_browser:
         webbrowser.open(output.as_uri())

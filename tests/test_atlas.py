@@ -66,6 +66,40 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(guest["quest_cards_opened"], len(quests))
         self.assertEqual(guest["saved_lootr_goals"], sum("claims" in node for node in quests))
 
+    def test_multiplayer_receipt_matches_catalog_and_scope(self):
+        receipt = json.loads((ROOT / "tests/max-atlas-multiplayer.json").read_bytes())
+        solo = json.loads((ROOT / "tests/max-quest-atlas.json").read_bytes())
+        for field in ("version", "sha256", "engine", "game"):
+            self.assertEqual(receipt[field], solo[field])
+        cli = receipt["stock_cli"]
+        server = receipt["dedicated"]
+        self.assertEqual(cli["enabled"] + cli["native_held"], cli["verified"])
+        self.assertEqual(cli["verified"], server["guest_mods"])
+        self.assertEqual(cli["pin"], solo["stock_cli"]["instance_pin"])
+        self.assertEqual(server["saved_server_mods"], 104)
+        self.assertEqual(server["decode_errors"], 0)
+        self.assertEqual(server["clean_exits"], (1 + len(server["guests"])) * server["sessions"])
+        goals = {g["advancement"]: g for chapter in build_atlas.catalog()
+                 for g in chapter["nodes"] if "advancement" in g}
+        pairs = []
+        for guest in server["guests"]:
+            before, after = guest["before"], guest["after_reload"]
+            earned = set(after["completed"]) - set(before["completed"])
+            self.assertEqual(len(earned), 1)
+            goal = goals[earned.pop()]
+            self.assertIn(guest["repeated_item"], goal["items"])
+            self.assertEqual(after["xp"] - before["xp"], goal["xp"])
+            self.assertEqual(guest["repeated_xp_gain"], 0)
+            self.assertEqual(after["claims"], before["claims"] + 1)
+            chest = guest["personal_chest"]
+            self.assertEqual(chest["stacks_after_reload"], chest["stacks_before"] - 1)
+            self.assertTrue(set(before["completed"]) < set(after["completed"]) <= goals.keys())
+            pairs.append(set(after["completed"]))
+        a, b = pairs
+        self.assertEqual(receipt["browser"]["earned_by_one"], len(a ^ b))
+        self.assertEqual(receipt["browser"]["earned_by_both"], len(a & b))
+        self.assertEqual(receipt["browser"]["earned_by_neither"], len(goals.keys() - (a | b)))
+
     def test_browser_output_matches_catalog(self):
         rendered = build_atlas.render()
         self.assertEqual(build_atlas.PAGE.read_bytes(), rendered)

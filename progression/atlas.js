@@ -38,7 +38,7 @@ function toggle(list,key){
   if(list.includes(key)) list.splice(list.indexOf(key),1)
   else list.push(key)
 }
-const snapshots=local.map(v=>({label:v.world+' · '+v.player,scope:'world/'+JSON.stringify([v.world,v.player]),completed:v.completed}))
+const snapshots=local.map(v=>({label:v.world+' · '+v.player,player:v.player,world:v.world,scope:'world/'+JSON.stringify([v.world,v.scope||v.player]),completed:v.completed}))
 const profiles=[{label:'Personal journal',scope:'personal'},...snapshots]
 const saved=read(prefix+'imports',[])
 if(known(saved)) for(const file of saved){
@@ -54,7 +54,7 @@ function activate(next){
     current.manual=known(old.manual)?old.manual:live.filter(g=>Number.isInteger(g.legacy)&&legacy[g.legacy]===true).map(g=>g.id)
     if(known(old.imported))current.imported=old.imported
   }
-  state={manual:[],pinned:[],steps:[],imported:[]}
+  state={manual:[],pinned:[],steps:[],imported:[],packed:[]}
   for(const key of Object.keys(state)){
     if(known(current[key]))state[key]=current[key].filter(v=>typeof v==='string')
   }
@@ -193,13 +193,63 @@ function openJournal(f=filter){
   render()
   if(matchMedia('(max-width:800px)').matches)scrollTo(0,0)
 }
+// Pinned milestones check what players carry, so one stack can cover several goals.
+function packingList(){
+  const needed=new Map()
+  for(const g of live.filter(g=>pinned(g)&&!done(g))){
+    for(const key of g.items){
+      const row=needed.get(key)||{key,goals:[],count:0}
+      row.count=Math.max(row.count,g.counts[key].min)
+      row.goals.push(g)
+      needed.set(key,row)
+    }
+  }
+  if(!needed.size){
+    const ideas=live.filter(g=>g.items.length&&!done(g)).slice(0,3)
+    return ideas.length?'<p>Pin an unfinished item quest to start your packing list.</p>'+ideas.map(result).join(''):
+      '<p>All your item quests are complete. Check the Open tab for other challenges.</p>'
+  }
+  const rows=Array.from(needed.values())
+  const packed=rows.filter(x=>state.packed.includes(x.key)).length
+  const cards=rows.map(({key,goals,count})=>{
+    const short=key.split(':')[1],checked=state.packed.includes(key)
+    const links=goals.map(g=>'<button data-quest="'+g.id+'">'+html(g.title)+icon('right')+'</button>').join('')
+    return '<div class="supply"><label title="'+html(key)+'"><input type="checkbox" data-material="'+html(key)+'" '+(checked?'checked':'')+'>'+
+      pixel(items[short]||goals[0].icon)+'<span>'+html(itemName(short))+'</span><b>× '+count+'</b></label><div>'+links+'</div></div>'
+  })
+  return '<div class="packTitle"><strong id="packedCount" role="status">'+packed+' of '+rows.length+' packed</strong>'+
+    '<button class="undo" id="clearPacked" '+(packed?'':'disabled')+'>Uncheck all</button></div>'+
+    '<p class="hint">Carry each quest’s items together. Shared items count once. These checks are personal notes.</p>'+
+    '<div class="supplies">'+cards.join('')+'</div>'
+}
+function updatePacked(){
+  const fields=[...$('journal').querySelectorAll('[data-material]')]
+  const checked=fields.filter(el=>el.checked).length
+  $('packedCount').textContent=checked+' of '+fields.length+' packed'
+  $('clearPacked').disabled=checked===0
+  save()
+}
+$('journal').onchange=e=>{
+  if(!e.target.matches('[data-material]'))return
+  toggle(state.packed,e.target.dataset.material)
+  updatePacked()
+}
+$('journal').onclick=e=>{
+  if(!e.target.closest('#clearPacked'))return
+  for(const el of $('journal').querySelectorAll('[data-material]:checked')){
+    el.checked=false
+    toggle(state.packed,el.dataset.material)
+  }
+  updatePacked()
+}
 function drawJournal(){
   const tabs={Pinned:pinned,Open:g=>!done(g)&&!g.gate,Complete:done,All:()=>true}
-  const visible=goals.filter(tabs[filter])
+  const packing=filter==='Packing list'
+  const visible=packing?[]:goals.filter(tabs[filter])
   const xp=live.reduce((n,g)=>n+(imported(g)?g.xp:0),0)
-  $('journal').innerHTML='<small>'+live.filter(done).length+' / '+live.length+' complete · '+xp+' XP in save</small><h2>Quest journal</h2><div class="filters">'+
-    Object.keys(tabs).map(t=>'<button aria-pressed="'+(filter===t)+'" data-filter="'+t+'">'+t+'</button>').join('')+'</div>'+
-    (visible.map(result).join('')||'<p>'+(filter==='Pinned'?'Use the pin on a quest to keep it here.':'No quests in this view yet.')+'</p>')
+  $('journal').innerHTML='<small>'+live.filter(done).length+' / '+live.length+' complete · '+xp+' milestone XP</small><h2>Quest journal</h2><div class="filters">'+
+    [...Object.keys(tabs),'Packing list'].map(t=>'<button aria-pressed="'+(filter===t)+'" data-filter="'+t+'">'+t+'</button>').join('')+'</div>'+
+    (packing?packingList():visible.map(result).join('')||'<p>'+(filter==='Pinned'?'Use the pin on a quest to keep it here.':'No quests in this view yet.')+'</p>')
 }
 function render(){
   save()
@@ -228,22 +278,97 @@ function search(){
   $('terms').oninput=()=>{
     const text=$('terms').value.toLowerCase().trim().split(/\s+/)
     const found=goals.filter(g=>{
-      const source=[g.title,g.name,g.id,g.advancement,g.intro,g.tip,g.manual,...g.items,...g.steps,chapters[g.c].name].join(' ').toLowerCase()
+      const source=[g.title,g.name,g.id,g.advancement,g.intro,g.tip,g.manual,...g.items,...g.items.map(key=>itemName(key.split(':')[1])),...g.steps,chapters[g.c].name].join(' ').toLowerCase()
       return text.every(t=>source.includes(t))
     })
     $('results').innerHTML=found.map(result).join('')||'<p>No quests match that search.</p>'
   }
   $('terms').oninput()
-  $('terms').onkeydown=e=>{if(e.key==='Enter')$('results').querySelector('button')?.click()}
+  $('terms').onkeydown=e=>{
+    if(e.key!=='Enter'||e.isComposing)return
+    // Closing the search restores the last focused control. Never activate it with this same keystroke.
+    e.preventDefault()
+    $('results').querySelector('button')?.click()
+  }
   $('terms').focus()
 }
+// Compare only awards actually present in two files. Checklists stay per journal.
+function compareSaves(){
+  const slots=profiles.filter(p=>known(p.completed))
+  if(slots.length<2)return
+  const goals=live.filter(g=>g.advancement)
+  const options=slots.map((p,i)=>'<option value="'+i+'">'+html(p.player?p.player+' · '+p.world:p.label)+'</option>').join('')
+  const player=(id,letter)=>'<div class="player"><label for="'+id+'"><b aria-hidden="true">'+letter+'</b> Player '+letter+'</label>'+
+    '<div class="picker"><span aria-hidden="true" id="'+id+'Label"></span>'+icon('down')+
+    '<select id="'+id+'">'+options+'</select></div><div id="'+id+'Score"></div></div>'
+  let view='different'
+  $('modal').close()
+  dialog('Compare progress','<p>Only saved milestones and their XP count here. Select a quest to open it in <strong>'+html(profile.label)+'</strong>.</p>'+
+    '<div class="players">'+player('leftPlayer','A')+player('rightPlayer','B')+'</div>'+
+    '<div id="breakdown"></div><div class="visuallyHidden" id="summary" role="status"></div><div id="comparison"></div><button class="undo" id="returnLoad">Back to saved players</button>')
+  const [a,b]=[$('leftPlayer'),$('rightPlayer')]
+  a.selectedIndex=Math.max(slots.indexOf(profile),0)
+  b.selectedIndex=a.selectedIndex===0?1:0
+  function refresh(){
+    const found=[a,b].map(el=>{
+      const current=slots[el.selectedIndex]
+      const credits=goals.filter(g=>current.completed.includes(g.advancement))
+      const xp=credits.reduce((total,g)=>total+g.xp,0)
+      $(el.id+'Label').innerHTML=current.player?html(current.player)+'<small>'+html(current.world)+'</small>':html(current.label)
+      $(el.id+'Score').innerHTML='<strong>'+credits.length+' / '+goals.length+'</strong> · '+xp+' XP'
+      return new Set(credits)
+    })
+    if(a.value===b.value){
+      $('breakdown').innerHTML=''
+      $('summary').textContent='Choose two different saves.'
+      $('comparison').innerHTML='<p>Choose two different saves.</p>'
+      return
+    }
+    const [first,second]=found
+    const groups={
+      different:goals.filter(g=>first.has(g)!==second.has(g)),
+      shared:goals.filter(g=>first.has(g)&&second.has(g)),
+      open:goals.filter(g=>!first.has(g)&&!second.has(g))
+    }
+    const names={different:'One player',shared:'Both',open:'Neither'}
+    $('breakdown').innerHTML=Object.entries(groups).map(([key,group])=>
+      '<button data-group="'+key+'" aria-pressed="'+(key===view)+'"><b>'+group.length+'</b>'+names[key]+'</button>').join('')
+    $('summary').textContent=names[view]+' · '+groups[view].length+(groups[view].length===1?' milestone':' milestones')
+    function badge(i,g){
+      const earned=found[i].has(g),letter=i?'B':'A'
+      return '<b aria-hidden="true" class="award '+(earned?'earned':'')+'">'+letter+(earned?icon('check'):' −')+
+        '</b><span class="visuallyHidden">Player '+letter+(earned?' earned':' missing')+'</span>'
+    }
+    $('comparison').innerHTML=groups[view].map(g=>'<button class="questRow" data-quest="'+g.id+'">'+pixel(g.icon)+'<span>'+
+      html(g.title)+'<em>'+html(chapters[g.c].name)+'</em></span>'+badge(0,g)+badge(1,g)+'</button>').join('')||
+      '<p>'+(view==='different'?'Both saves have the same milestones.':view==='open'?'At least one player has each milestone.':'No shared milestones yet.')+'</p>'
+  }
+  a.onchange=b.onchange=refresh
+  $('breakdown').onclick=e=>{
+    const button=e.target.closest('[data-group]')
+    if(!button)return
+    view=button.dataset.group
+    refresh()
+    $('breakdown').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  }
+  $('returnLoad').onclick=()=>{$('modal').close();loadProgress()}
+  refresh()
+  a.focus({preventScroll:true})
+}
 function loadProgress(){
+  function savedCount(p){
+    if(!known(p.completed))return 'Manual tracking'
+    const n=live.filter(g=>g.advancement&&p.completed.includes(g.advancement)).length
+    return n+' saved milestone'+(n===1?'':'s')
+  }
   dialog('Load progress','<p>Select a journal or load a player’s advancement file. Each journal keeps separate pins and checklists on this device.</p>'+
-    profiles.map((p,i)=>'<button class="questRow" data-profile="'+i+'">'+icon(p===profile?'check':'book')+'<span>'+html(p.label)+'<em>'+(i?(p.completed.filter(k=>live.some(g=>g.advancement===k)).length+' saved milestones'):'Manual tracking')+'</em></span></button>').join('')+
+    (profiles.length>=3?'<button id="compare" class="cta">'+icon('book')+'Compare progress</button>':'')+
+    profiles.map((p,i)=>'<button class="questRow" data-profile="'+i+'" aria-current="'+(p===profile)+'">'+icon(p===profile?'check':'book')+'<span>'+html(p.label)+'<em>'+savedCount(p)+'</em></span></button>').join('')+
     heading('Import a snapshot')+'<p>Choose a player JSON file in your world’s <code>players/advancements</code> folder. Give it the same journal name to refresh this player’s progress.</p>'+
     '<label>Journal name<input id="label" type="text" maxlength="64" placeholder="World and player"></label><label>Advancements file<input type="file" accept=".json,application/json" id="source"></label>'+
     '<p>Files stay on this device. This page never changes the game or awards XP.</p><div role="alert" id="error"></div><button id="import" class="cta">Load file</button>'+
     (state.imported.length&&profile===profiles[0]?'<button id="clear" class="undo">Clear old log import</button>':''))
+  if($('compare'))$('compare').onclick=compareSaves
   if($('clear'))$('clear').onclick=()=>{state.imported=[];render();$('modal').close()}
   $('import').onclick=async()=>{
     try{
@@ -294,10 +419,10 @@ $('dismiss').onclick=()=>$('modal').close()
 $('search').onclick=search
 $('load').onclick=loadProgress
 $('info').onclick=()=>dialog('Using the atlas',
-  '<p>Follow the dotted paths for a suggested order, or jump to any chapter. A pin keeps a quest in the Journal. Check each step as you go.</p>'+
+  '<p>Follow the dotted paths for a suggested order, or jump to any chapter. Pin item quests to build a packing list in your Journal. Check each item as you collect it.</p>'+
   '<p>Max has 36 automatic milestones worth up to 439 XP. For item goals, keep the whole list in your inventory at once. Lootr goals count personal claims and grant no XP.</p>'+
   '<p>There are 11 additional challenges you can mark yourself. The planned fission plant is outside the 47 playable goals.</p>'+
-  '<p>Marking complete here only changes the journal. Load a player file to confirm actual milestones after playing. A loaded file is a snapshot.</p>'+
+  '<p>Marking complete here only changes the journal. Load a player file to confirm actual milestones after playing. Compare progress with a second file to see which goals you share. XP totals show milestone rewards only.</p>'+
   '<p>Press / to search. Use the arrows beside the title to browse chapters.</p><a href="quests.html">Open the classic Expedition log</a>')
 document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!$('modal').open){e.preventDefault();search()}

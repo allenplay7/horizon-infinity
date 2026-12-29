@@ -4,7 +4,7 @@ An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage 
 
 **[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [How to use it](registry/max-tab.md#quest-atlas-in-max-119826)
 
-Travel from your first camp to the Infinity Core across eight chapters. Search for a machine, pin your next craft or check which ingredients to keep together. In private Max 119.8.26, press **J** in the world to see your milestones and turn through the guide.
+Travel from your first camp to the Infinity Core across eight chapters. Search for a machine, pin your next craft or check which ingredients to keep together. In private Max 119.8.26, press **J** in the world to see your milestones and turn through the guide. Pin unfinished quests in the browser and open **Journal → Packing list** to see what to carry. [Compare two players’ progress](progression/multiplayer-atlas.md) after a co-op session.
 
 **[Install with Horizon Launcher](registry/README.md#install-with-horizon-launcher)** · [Choose a launcher edition](registry/README.md#launcher-editions) · [Outlands mod list](registry/README.md#included-mods)
 
