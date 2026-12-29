@@ -1,17 +1,28 @@
 # Max 119 in Horizon Modpacks
 
-**29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). The private **119.8.17** catalog offers all 119 through the same Max entry in Horizon Launcher 0.2.151. Horizon handles installation. Use a fresh profile because [an upgrade can leave old files in place](#upgrading-an-existing-instance).
+**29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). The private **119.8.18** catalog offers all 119 through the same Max entry in Horizon Launcher 0.2.151. Horizon handles installation. Use a fresh profile because [an upgrade can leave old files in place](#upgrading-an-existing-instance).
 
 ## Installing the private test
 
 The private catalog needs the Max pack and **26 local mod files**. The other 93 come from official Horizon registry releases. On the test PC, **Open Max 119 preview** starts stock Horizon with the private index in an isolated profile. It leaves installation, privacy choices and native approval to the player. The [maintainer checks](#maintainer-checks) describe how to reproduce the setup.
 
 1. In **Versions**, install and select Nightly **2026-12-28** (`a397cae`) for Minecraft **26.4.1**. Let the releases refresh before opening Modpacks. The preview profile on the test PC already has this Nightly. If Horizon says ClickThrough needs a rebuild, confirm that the selected game is installed, refresh Versions and reopen Modpacks.
-2. Go to **Mods → Horizon → Modpacks** and search for **Max 119**. Confirm **Horizon Infinity: Max 0.1.0-experimental.119.8.17** and choose **Import as an instance**. If you see **0.1.0-rc.1**, that is the public 56-mod release. Horizon also downloads four original files from Modrinth. Use a short game directory on Windows. On 0.2.151 a 95-character test root failed while staging Regions Unexplored. The new catalog shortens local download names. All 119 passed in a 99-character test root. Public download names and other nested paths can still exceed the Windows limit.
+2. Go to **Mods → Horizon → Modpacks** and search for **Max 119**. Confirm **Horizon Infinity: Max 0.1.0-experimental.119.8.18** and choose **Import as an instance**. If you see **0.1.0-rc.1**, that is the public 56-mod release. Horizon also downloads four original files from Modrinth. Use a short game directory on Windows. On 0.2.151 a 95-character test root failed while staging Regions Unexplored. The new catalog shortens local download names. All 119 passed in a 99-character test root. Public download names and other nested paths can still exceed the Windows limit.
 3. Select **Max** in the instance list. The command-line installer can leave the previous instance selected. Both sidebar themes in the 0.2.151 test window opened the newly registered pack on Home with [#30575](https://github.com/horizon-rust/horizon/pull/30575). Review the 33 native projects in **Mods**. They run with your account's permissions. Only enable and build them if you trust them. The other 86 mods start enabled.
 4. Check for **33 compiled and zero left out**. Horizon can select a partially successful build. Stop if the engine, counts or version differ. Check the enabled count again after reinstalling. Use a fresh test world and keep previous saves on the build that created them.
 
-Maintainers can check the registered instance after approval with `python tools/max_upgrade.py "$homeDir" --target orchard --require-enabled`, where `$homeDir` is the instance’s `home` folder. This read-only check fails if JEI, Jade or any other expected mod is still off. `withheld_at_last_install` is historical. Check `native_disabled` and `content_disabled` for the current list. Verify the native build separately.
+Maintainers can check the registered instance after approval with `python tools/max_upgrade.py "$homeDir" --target apiary --require-enabled`, where `$homeDir` is the instance’s `home` folder. This read-only check fails if JEI, Jade or any other expected mod is still off. `withheld_at_last_install` is historical. Check `native_disabled` and `content_disabled` for the current list. Verify the native build separately.
+
+## What changed in 119.8.18
+
+[Apiary](../tests/max-apiary.json) keeps all 119 IDs. Only World Registrations changed, from 0.1.6 to 0.1.7. The private shortcut requests the Modpacks tab on startup. Search for **Max 119** and import once. The shortcut itself installs nothing.
+
+- **Installation.** In automated Glass and Blocky windows, stock 0.2.151 registered Max at 100% and opened the new instance. A separate launcher process still showed it selected. Both profiles verified 119 archives, four original downloads and ten overrides. Horizon enabled 86 mods and held the 33 native mods for review. The final catalog also passed a fresh CLI import and two instance selections.
+- **Play.** Separate approved tests ran 119 mods with all 33 native projects compiled and none excluded. The two solo sessions and the dedicated server bound all 98 registrations. JEI 0.10.15 showed the apple juice recipe and uses for a glass bottle. Jade 0.1.4 identified the Juicer before and after reload. Use **R** for recipes, **U** for uses and **Numpad 0** for Jade. The Cooking Pot and Juicer still require manual loading.
+- **Multiplayer.** [Two local players](../tests/max-shared-furnace-apiary.json) saw the same eight ingots in an Iron Furnace. Their pickup commands overlapped. One received eight ingots and 5 XP, the other received neither. A second attempt, menu reopen and dedicated restart gave no duplicate payout. One player used JEI while the other kept the furnace open. Switching Jade off and on left the other player's overlay unchanged. This covers a loopback server with 104 mods.
+- **World generation.** The [18-plot test](../tests/max-bee-trees.json) covers restored azalea and cherry tree definitions and their survival checks. Both players inspected bee nests in the test world. The eight nests were still in place after restart. Repurposed Structures now reports 76 unresolved feature references, down from 78. This test used prepared plots.
+
+For public distribution, [26 dependencies](../database/max-registry.json) still need matching releases. These include the tested native JEI build. Jade already matches the public catalog. The private files stay outside this repository.
 
 ## What changed in 119.8.17
 
@@ -150,7 +161,7 @@ Jade remains the public 0.1.4 file. The trial still has 35 unresolved files, inc
 
 ## Process Edition test
 
-Use a **fresh instance** for this separate test. The shortcut points to 119.8.17. The `process` target is a private candidate with 119 projects. It tests a distinct project ID for the owner's Mekanism port. `mekanism_process` replaces `mekanism` and retains the `mekanism` and `mekanismgenerators` content namespaces. Mechanical, Materials and Workshop require the new provider. Capstone pins the updated modules. The other **114 packages** match 119.8.10 exactly, including JEI and Jade.
+Use a **fresh instance** for this separate test. The shortcut points to 119.8.18. The `process` target is a private candidate with 119 projects. It tests a distinct project ID for the owner's Mekanism port. `mekanism_process` replaces `mekanism` and retains the `mekanism` and `mekanismgenerators` content namespaces. Mechanical, Materials and Workshop require the new provider. Capstone pins the updated modules. The other **114 packages** match 119.8.10 exactly, including JEI and Jade.
 
 A stock launcher upgrade reproduced a problem. Horizon reported 119 mods, kept both providers and stored **120 archives**. Both were disabled in the test. The [audit](../tools/max_upgrade.py) now flags this state explicitly. Removing the retired project with Horizon restored 119 exact files on a disposable profile. The save check in that experiment was a marker. Keep existing worlds on their original profiles. Never enable the two providers together.
 
@@ -278,6 +289,7 @@ A fresh native build on `0342a42` stopped when Horizon's release list no longer 
 | experimental.119.8.14 on a397cae | 91/119 | 119 | 86 |
 | experimental.119.8.15 on a397cae (withheld, mining failed) | 93/119 | 119 | 86 |
 | experimental.119.8.17 on a397cae | 93/119 | 119 | 86 |
+| experimental.119.8.18 on a397cae | 93/119 | 119 | 86 |
 
 Before testing a selected a397cae Nightly, the fresh installer rejected ClickThrough because its older SDK imported retired clipboard functions. Rebuilding ClickThrough, Clumps, Item Scroller, Nismo's Better Double Doors and Right-Click Crops against `0342a42` removed ten unused imports. Rust sources and capabilities stayed the same. The [two sets of archive hashes](max-tab.json) keep the variants separate. All 30 WASM modules in the revised build passed the import check.
 
@@ -415,12 +427,12 @@ For 119.8.1 and later, `max_registered.py` reports missing and changed defaults 
 
 ## What still needs to ship
 
-The [29 December 05:17 UTC snapshot](https://dl.playhorizon.dev/mods/objects/a4279593c9254fb105779455ad1bd4405b8161edd6d5448513079061403720f2) matches **93 of 119** files in **119.8.17**, up from 91 in 119.8.14. Of the [26 remaining files](../database/max-registry.json), 12 are unlisted Infinity projects. The other 14 span nine owners. Eleven need a different version and three require an archive with a different hash. Seven version names also need changes before submission.
+The [29 December 07:07 UTC snapshot](https://dl.playhorizon.dev/mods/objects/a1a8ded944bf88f1e6cf240d895584da3eedfb095ce726436b680493eca803d5) matches **93 of 119** files in **119.8.18**, up from 91 in 119.8.14. Of the [26 remaining files](../database/max-registry.json), 12 are unlisted Infinity projects. The other 14 span nine owners. Eleven need a different version and three require an archive with a different hash. Seven version names also need changes before submission.
 
 Before submitting a pack update, use a verified public index in the following check. It writes both reports even when the result is blocked. The owner plan includes the required file hashes, current releases, signing-key status and invalid version names. An empty owners list means the catalog supplied no owner. It grants no rights.
 
 ```powershell
-python tools/watch-max.py --target orchard --index $verifiedPublicIndex --owner-plan $ownerReport --output $comparison --require-packages
+python tools/watch-max.py --target apiary --index $verifiedPublicIndex --owner-plan $ownerReport --output $comparison --require-packages
 ```
 
 This check can pass before the pack is listed. It checks catalog records and version syntax. It does not authenticate the input, download files or check gameplay. Verify the actual downloads and signatures separately. Once the pack is listed, also run the installed-home check under [Maintainer checks](#maintainer-checks).
@@ -448,16 +460,27 @@ The public check now tests ranges against the provider pinned in Max, including 
 
 ## Maintainer checks
 
-Start with the [reviewed registry snapshot](https://dl.playhorizon.dev/mods/objects/67278d76374d9bbc2ccda2aff8087569da51f65523e714c2fdb2cbf65207fa9f) and the private index containing local file URLs for Max and its 26 unresolved projects. Set `$nightly` to an installed Windows `nightly-2026-12-28-a397cae` directory. The QA import reuses release files in an isolated profile, refreshes the version list and checks selection before import. Use an unused path for the new index and a fresh, short folder for the CLI import. Set `$worldModule` to the reviewed World Registrations 0.1.6 archive. The command rebuilds eleven data modules, checks the supplied WebAssembly module and exports all twelve after verifying their hashes. The registration module includes [download references](../pack/world-originals.json) and two built-in data packs for loot, ore and structure repairs. It contains no original JARs. The catalog tool verifies the snapshot hash and keeps each public URL and signature. It also checks the ID, version, mod kind and API in each private archive against the listing. A correct SHA-256 alone missed a stale JEI SDK revision in the first trial. The check now rejects that input before the launcher creates an instance. In a graphical session, set `HORIZON_MOD_INDEX` to the resulting index in an isolated launcher profile. The import test below drives the stock CLI separately. Keep private files local. The last command fails until the public registry lists the exact pack and all its requirements.
+The Apiary [rebuild tool](../tools/max_bee_references.py) takes the exact 0.1.6 archive and six [hash-checked external inputs](../tools/max_references.py), including the license and provenance. Reproduce the 0.1.7 archive with CPython 3.14 and zlib-ng 2.2.4. The 3.12 test environment with zlib-ng 2.2.5 produced a different archive hash. Players use Horizon directly.
 
 ```powershell
-python tools/max_modules.py --target orchard --world-module $worldModule --output $newModuleFolder
-python tools/max_catalog.py --public $snapshot --local $privateIndex --target orchard --compact --output $combinedIndex
-python tools/max_import.py --launcher $launcher --index $combinedIndex --public-index $snapshot --target orchard --nightly $nightly --output $newShortFolder
-python tools/max_upgrade.py $homeDir --target orchard
-python tools/watch-max.py --target orchard --index $combinedIndex --installed-home $homeDir --output $importReport
-python tools/max_registered.py $homeDir $versions $instances --target orchard --require-resources --log $clientLog --server $serverFolder $serverLog --server-jars $serverJars
-python tools/watch-max.py --target orchard --require-listed
+python tools/max_bee_references.py build --baseline $orchardArchive --inputs $reviewedInputs --output $worldModule
+python tools/max_bee_references.py verify --home $homeDir
+python tools/max_shared_furnace.py tests/max-shared-furnace-apiary.json --world $closedApiaryTestWorld
+python tools/max_bee_trees.py --world $closedApiaryTestWorld
+```
+
+The last three commands need the installed instance and the stopped two-player test world. Omit `--world` to check just the anonymous reports.
+
+Start with the [reviewed registry snapshot](https://dl.playhorizon.dev/mods/objects/67278d76374d9bbc2ccda2aff8087569da51f65523e714c2fdb2cbf65207fa9f) and the private index containing local file URLs for Max and its 26 unresolved projects. Set `$nightly` to an installed Windows `nightly-2026-12-28-a397cae` directory. The QA import reuses release files in an isolated profile, refreshes the version list and checks selection before import. Use an unused path for the new index and a fresh, short folder for the CLI import. Set `$worldModule` to the reviewed World Registrations 0.1.7 archive. The command rebuilds eleven data modules, checks the supplied WebAssembly module and exports all twelve after verifying their hashes. The registration module includes [download references](../pack/world-originals.json) and two built-in data packs for loot, ore and structure repairs. It contains no original JARs. The catalog tool verifies the snapshot hash and keeps each public URL and signature. It also checks the ID, version, mod kind and API in each private archive against the listing. A correct SHA-256 alone missed a stale JEI SDK revision in the first trial. The check now rejects that input before the launcher creates an instance. In a graphical session, set `HORIZON_MOD_INDEX` to the resulting index in an isolated launcher profile. The import test below drives the stock CLI separately. Keep private files local. The last command fails until the public registry lists the exact pack and all its requirements.
+
+```powershell
+python tools/max_modules.py --target apiary --world-module $worldModule --output $newModuleFolder
+python tools/max_catalog.py --public $snapshot --local $privateIndex --target apiary --compact --output $combinedIndex
+python tools/max_import.py --launcher $launcher --index $combinedIndex --public-index $snapshot --target apiary --nightly $nightly --output $newShortFolder
+python tools/max_upgrade.py $homeDir --target apiary
+python tools/watch-max.py --target apiary --index $combinedIndex --installed-home $homeDir --output $importReport
+python tools/max_registered.py $homeDir $versions $instances --target apiary --require-resources --log $clientLog --server $serverFolder $serverLog --server-jars $serverJars
+python tools/watch-max.py --target apiary --require-listed
 ```
 
 Use the registered instance’s `home` directory for `--installed-home`. This checks the version Horizon actually installed, the pack archive, the 119 files and the required resource packs against the supplied catalog and lock. Run the runtime check separately after native approval. `--require-listed` on its own checks catalog data only.
@@ -471,7 +494,7 @@ foreach ($mod in Get-ChildItem -LiteralPath $newModuleFolder -Filter *.hmod) {
     if ($LASTEXITCODE) { throw "Failed to check $($mod.Name)" }
     $report | Set-Content -LiteralPath (Join-Path $checks ($mod.BaseName + '.json')) -Encoding utf8NoBOM
 }
-python tools/max_module_admission.py --target orchard --modules $newModuleFolder --checks $checks --index $publicIndex
+python tools/max_module_admission.py --target apiary --modules $newModuleFolder --checks $checks --index $publicIndex
 ```
 
 To count generated plants, use the stopped fixed-biome Flowers world and logs from both runs.
@@ -527,4 +550,4 @@ python tools/max_overlays.py $freshPackHome $clientLog --world MaxFoundry --tab-
 
 ### Checking Powah drops
 
-Use only a disposable world. The emitted console commands replace blocks and two chests in the Overworld at Y 202. Load the area with `forceload add 48 128 112 143` and let the chunks finish loading. Print the test commands with `python tools/max_powah.py`. Run them on the isolated server, stop it cleanly, then run `python tools/max_powah.py --world $savedWorld --target orchard` on the saved world folder. The check reads the mounted packs, saved versions, source blocks, both chest inventories and a stone control. Test real Survival pickup separately.
+Use only a disposable world. The emitted console commands replace blocks and two chests in the Overworld at Y 202. Load the area with `forceload add 48 128 112 143` and let the chunks finish loading. Print the test commands with `python tools/max_powah.py`. Run them on the isolated server, stop it cleanly, then run `python tools/max_powah.py --world $savedWorld --target apiary` on the saved world folder. The check reads the mounted packs, saved versions, source blocks, both chest inventories and a stone control. Test real Survival pickup separately.

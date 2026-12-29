@@ -29,6 +29,25 @@ class SharedFurnaceTests(unittest.TestCase):
             self.a["saved"][key], self.b["saved"][key] = self.b["saved"][key], self.a["saved"][key]
         self.assertEqual(M["check_report"](self.data), 1)
 
+    def test_apiary_requires_its_own_locked_version_and_archive(self):
+        tab = M["TAB"]
+        apiary = tab["metadata"]("apiary")
+        self.data["target"] = "apiary"
+        self.reject("reviewed launcher archive")
+        self.data["version"] = apiary["version"]
+        self.reject("reviewed launcher archive")
+        self.data = json.loads((ROOT / "tests/max-shared-furnace-apiary.json").read_bytes())
+        self.assertEqual(self.data["pack_sha256"], apiary["sha256"])
+        self.assertEqual(M["check_report"](self.data), 1)
+        self.assertEqual(self.data["guests"][1]["saved"]["xp"], 5)
+        self.data["version"] = REPORT["version"]
+        self.reject("reviewed launcher archive")
+
+    def test_other_max_target_is_not_accepted_by_relabeling(self):
+        meta = M["TAB"]["metadata"]("garden")
+        self.data.update(target="garden", version=meta["version"], pack_sha256=meta["sha256"])
+        self.reject("unsupported shared-furnace release")
+
     def test_one_guest_dropped(self):
         self.b["states"]["before"]["roster"] = 1
         self.reject("player missing")

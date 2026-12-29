@@ -1,0 +1,291 @@
+{
+  "version": "0.1.0-experimental.119.8.18",
+  "target": "apiary",
+  "pack_sha256": "10205de9ce93ee904e0e5bf233516c8eb54fe8176c9ec550709a4de1c9e4b375",
+  "engine": "native-a397cae-b722a5a7d7a0",
+  "transport": "loopback",
+  "simultaneous": true,
+  "source_files": 30,
+  "source_world_unchanged": true,
+  "solo_unchanged": true,
+  "server_properties_restored": true,
+  "server": {
+    "loaded": 104,
+    "wasm": 16,
+    "ids_sha256": "d31a0803214a217fd864f977e70dbf1a929dd04acc78a01e2b38b628e109aba8",
+    "exit": 0
+  },
+  "fixture": {
+    "furnace": [
+      160,
+      110,
+      162
+    ],
+    "block": "ironfurnaces:iron_furnace",
+    "input": {
+      "minecraft:raw_iron": 8,
+      "minecraft:coal": 1
+    }
+  },
+  "guests": [
+    {
+      "runtime": {
+        "loaded": 119,
+        "wasm": 31,
+        "ids_sha256": "b61406e6d4c2b42c5d94447c389a33e9f47070fba461bfce1df337c623459106",
+        "exit": 0
+      },
+      "position": [
+        159.5,
+        110.0,
+        160.5
+      ],
+      "entity_id": 363,
+      "states": {
+        "empty": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {
+            "minecraft:coal": 1,
+            "minecraft:raw_iron": 8
+          },
+          "xp": 0
+        },
+        "ignition": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {
+            "300": [
+              "minecraft:raw_iron",
+              8
+            ]
+          },
+          "inventory": {},
+          "xp": 0
+        },
+        "before": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {
+            "302": [
+              "minecraft:iron_ingot",
+              8
+            ]
+          },
+          "inventory": {},
+          "xp": 0
+        },
+        "after": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {},
+          "xp": 0
+        },
+        "retry": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {},
+          "xp": 0
+        },
+        "rechecked": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {},
+          "xp": 0
+        },
+        "final-both": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {},
+          "xp": 0
+        }
+      },
+      "saved": {
+        "xp": 0,
+        "inventory": {},
+        "position": [
+          159.5,
+          110.0,
+          160.5
+        ],
+        "gamemode": 0
+      },
+      "jade_shown_sha256": "a45cc54fd3e58e251e7432a06453bbcc2d491d26ef7fdc4916b8c4aa272162d8"
+    },
+    {
+      "runtime": {
+        "loaded": 119,
+        "wasm": 31,
+        "ids_sha256": "b61406e6d4c2b42c5d94447c389a33e9f47070fba461bfce1df337c623459106",
+        "exit": 0
+      },
+      "position": [
+        161.5,
+        110.0,
+        160.5
+      ],
+      "entity_id": 1,
+      "states": {
+        "empty": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {},
+          "xp": 0
+        },
+        "ignition": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {
+            "300": [
+              "minecraft:raw_iron",
+              8
+            ]
+          },
+          "inventory": {},
+          "xp": 0
+        },
+        "before": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {
+            "302": [
+              "minecraft:iron_ingot",
+              8
+            ]
+          },
+          "inventory": {},
+          "xp": 0
+        },
+        "after": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {
+            "minecraft:iron_ingot": 8
+          },
+          "xp": 5
+        },
+        "retry": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {
+            "minecraft:iron_ingot": 8
+          },
+          "xp": 5
+        },
+        "rechecked": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {
+            "minecraft:iron_ingot": 8
+          },
+          "xp": 5
+        },
+        "final-both": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {
+            "minecraft:iron_ingot": 8
+          },
+          "xp": 5
+        }
+      },
+      "saved": {
+        "xp": 5,
+        "inventory": {
+          "minecraft:iron_ingot": 8
+        },
+        "position": [
+          161.5,
+          110.0,
+          160.5
+        ],
+        "gamemode": 0
+      },
+      "jade_shown_sha256": "dce3fc8520945c8bc8f67f9d355eb0532e14f1b6fc54eab154d0fb6f69a0d6f2"
+    }
+  ],
+  "commands": {
+    "take": {
+      "start_gap_ns": 66900,
+      "overlap_ns": 25492700
+    },
+    "repeat": {
+      "start_gap_ns": 76300,
+      "overlap_ns": 17558500
+    }
+  },
+  "saved_furnace": {
+    "items": [],
+    "recipes_used": {}
+  },
+  "jei_u": {
+    "key": "u",
+    "item": "minecraft:iron_ingot",
+    "screen_sha256": "21408dcd95b4c094e33fb1ef18704e7ef46e77c253e634d03b99f505bc8dc11d",
+    "other_screen": "Iron Furnace",
+    "other_sha256": "49a78dd506054753843032d589f04ea21dc88eddf5780a2403a74abbba87adc2"
+  },
+  "jei_r": {
+    "key": "r",
+    "item": "minecraft:iron_ingot",
+    "screen_sha256": "958e1238f856efa95a5d9b89ad45070497b3850de9cad15508f8266a79829e08",
+    "other_screen": "Iron Furnace",
+    "other_sha256": "ed4c98001fa5091fc23be87eb907a752db7d1f5a2f73b02807a6a47b75379a9f"
+  },
+  "jade_toggle": {
+    "quiet": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1216,
+      "mod_name_pixels": 1269,
+      "panel_pixels": 90141
+    },
+    "restored": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1216,
+      "mod_name_pixels": 1269,
+      "panel_pixels": 90141
+    }
+  },
+  "other_hud": {
+    "pixels": 102627,
+    "matching": 102627,
+    "blue_text": [
+      1269,
+      1269,
+      1269
+    ]
+  },
+  "client_only": [
+    "appleskin_plus",
+    "betterpingdisplay",
+    "blockmeter",
+    "boatiview",
+    "durabilityviewer",
+    "ench_desc",
+    "fps_overlay",
+    "inventory_hud_next",
+    "item_scroller",
+    "particlerain",
+    "shulkerboxtooltip_hzn",
+    "smooth_swapping",
+    "snaplook",
+    "totemcounter",
+    "zoom"
+  ]
+}

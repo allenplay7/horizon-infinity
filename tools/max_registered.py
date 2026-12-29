@@ -246,7 +246,7 @@ def check_server(home, expected, server, log, *, target="registered", server_jar
     wasm = 16 if target in TAB["GEM_TARGETS"] else 15
     key = server_cache(log, wasm=wasm)
     if target in TAB["GEM_TARGETS"]:
-        enabled_gem_pack(log, require_ore_loot=target == "orchard")
+        enabled_gem_pack(log, require_ore_loot=target in TAB["ORE_LOOT_TARGETS"])
     ids = {k: v for k, v in declared_sides(home, expected).items() if v != "client"}
     if (len(ids) != 104 or read(server / ".horizon-cache/mod-content" / key /
                                 "horizon-enabled-mods.json") != ids):

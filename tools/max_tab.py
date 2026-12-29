@@ -32,7 +32,8 @@ PLACEMENT_FEATURES = {
 }
 JEI_TRIALS = {"plain-jei": "0.10.13", "grid": "0.10.14"}
 PUBLIC_WASM = {"clickthrough", "clumps", "item_scroller", "nismos_better_double_doors", "right_click_crops"}
-REGIONS_TARGETS = ("garden", "orchard")
+ORE_LOOT_TARGETS = ("orchard", "apiary")
+REGIONS_TARGETS = ("garden", *ORE_LOOT_TARGETS)
 KITCHEN_TARGETS = ("kitchen", "juicer", *REGIONS_TARGETS)
 GEM_TARGETS = ("world-gems", *KITCHEN_TARGETS)
 PUBLIC_WASM_TARGETS = ("official-five", *GEM_TARGETS)
@@ -234,7 +235,7 @@ def pins(target):
         content.update({k: v for k, v in patch.items() if k in content})
         native["jei_hzn"] = patch["jei_hzn"]
     if target in REGIONS_TARGETS:
-        patch = LOCK[target]["replace"]
+        patch = LOCK["orchard" if target == "apiary" else target]["replace"]
         world = "infinity_local_world_registrations"
         regions = "regions_unexplored"
         version = "0.1.5" if target == "garden" else "0.1.6"
@@ -247,6 +248,12 @@ def pins(target):
             raise ValueError("Unexpected public donors or World Registrations version")
         content.update({k: patch[k] for k in (world, regions)})
         native["powah"] = patch["powah"]
+        if target == "apiary":
+            apiary = LOCK[target]["replace"]
+            if (apiary.keys() != {world} or apiary[world]["version"] != "0.1.7"
+                    or apiary[world]["sha256"] == content[world]["sha256"]):
+                raise ValueError("Expected only the Apiary World Registrations update")
+            content.update(apiary)
     if target == "process":
         patch = LOCK[target]["replace"]
         if (patch.keys() != PROCESS_MODULES | {"mekanism_process"}
@@ -498,6 +505,8 @@ def juicer_overlay(raw):
 
 
 def metadata(target):
+    if target == "apiary":
+        return metadata("orchard") | LOCK[target]
     if target in REGIONS_TARGETS:
         return metadata("juicer") | LOCK[target]
     if target == "juicer":

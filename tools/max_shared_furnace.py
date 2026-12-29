@@ -33,6 +33,7 @@ def id_hash(ids):
 def check_report(report):
     """Verify synchronization, ownership, empty retries and independent HUDs."""
     target = report["target"]
+    require(target in TAB["ORE_LOOT_TARGETS"], "unsupported shared-furnace release")
     meta = TAB["metadata"](target)
     pins = TAB["pins"](target)
     require((report["version"], report["pack_sha256"]) == (meta["version"], meta["sha256"]),

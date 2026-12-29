@@ -1,5 +1,6 @@
 """Audit the four original downloads and the 98 world registrations in Max."""
 
+from copy import copy
 from hashlib import sha256, sha512
 from io import BytesIO
 import json
@@ -7,7 +8,7 @@ from pathlib import Path
 import re
 import runpy
 import tomllib
-from zipfile import ZipFile, ZipInfo
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 PROVIDER = "infinity_local_world_registrations"
 COUNTS = {"nullscape": 4, "structory": 15, "structory_towers": 21, "t_and_t": 58}
@@ -131,12 +132,15 @@ STRUCTURE_PROVIDER = "dc9dacac9ce61aaf836a2b3b498a4a695629781bfffff48fba411c85d7
 GARDEN_PROVIDER = "9ec26261be1bd34cbdb99671f9901819df012ac2d14bd5530aaf42c3ce6ab9ee"
 ORCHARD_PROVIDER = "27768d4450f1dcc0e49b9c2cb5633a87ff3063a821c21491c6d97e7f98da0e03"
 ORCHARD_VERSION = "0.1.6"
+APIARY_VERSION = "0.1.7"
+APIARY_PROVIDER = "7b461a7023b0e48bae3f65daffe122567b05f859f45e1a3f1b34ca052325f167"
+TOP_POWAH_VERSIONS = (ORCHARD_VERSION, APIARY_VERSION)
 ORCHARD_BASE_MEMBERS = "4d175e205e93e91094b709ed9fb91d56dcc948e6500db6fcdab9a6238c8f05aa"
-GARDEN_PROVIDERS = (GARDEN_PROVIDER, ORCHARD_PROVIDER)
+GARDEN_PROVIDERS = (GARDEN_PROVIDER, ORCHARD_PROVIDER, APIARY_PROVIDER)
 STRUCTURE_PROVIDERS = (STRUCTURE_PROVIDER, *GARDEN_PROVIDERS)
 GEM_PROVIDERS = {
     GEM_PROVIDER: "0.1.2", STRUCTURE_PROVIDER: "0.1.3", GARDEN_PROVIDER: "0.1.5",
-    ORCHARD_PROVIDER: ORCHARD_VERSION,
+    ORCHARD_PROVIDER: ORCHARD_VERSION, APIARY_PROVIDER: APIARY_VERSION,
 }
 REGIONS = "regions_unexplored"
 SIGNED_REGIONS = "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e"
@@ -198,6 +202,88 @@ GARDEN_ADDITIONS = {
 }
 
 
+# Exact external additions from the isolated Apiary trial. No source data is stored here.
+APIARY_ADDITIONS = {
+    "data/repurposed_structures/worldgen/feature/azalea_bees_05.json":
+        "2609079909481224192329fb55d1fddfef6f87c6eee52484e49c96bca5c1e422",
+    "data/repurposed_structures/worldgen/feature/cherry_bees_05.json":
+        "75dca4c8c824f634905285acaf71256eac10143f68c2ace7fb3023433fdb3a30",
+    "data/repurposed_structures/worldgen/placed_feature/azalea_bees_05.json":
+        "0c1de52e8c9082c4749f5c5f5b757456204076b2fbcf21a06f10f35e876bee5f",
+    "data/repurposed_structures/worldgen/placed_feature/cherry_bees_05.json":
+        "e8fa952e00445c5af24e6485bde7ec1915a1e0a684e19ae98b3323803038213a",
+    "notices/repurposed_structures/bee-tree-license":
+        "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+    "notices/repurposed_structures/bee-tree-provenance.md":
+        "57c7a4d48e22686c2f6930629df92291701c011fbed91db9fc911f4749e5b69e",
+}
+
+
+def check_apiary_member(path, data):
+    if sha256(data).hexdigest() != APIARY_ADDITIONS[path]:
+        raise ValueError(f"Changed Apiary input {path}")
+    return data
+
+
+def apiary_additions(package):
+    """Validate the six new files at their effective worldgen pack paths."""
+    names = package.namelist()
+    for path in APIARY_ADDITIONS:
+        member = GEM_ROOT + path
+        if names.count(member) != 1:
+            raise ValueError(f"Missing or duplicate Apiary member {path}")
+        check_apiary_member(path, package.read(member))
+    return {GEM_ROOT + path for path in APIARY_ADDITIONS}
+
+
+def apiary_input(directory, name):
+    """Read an allowlisted regular file below the given external input directory."""
+    if name not in APIARY_ADDITIONS:
+        raise ValueError(f"Unexpected Apiary input path: {name}")
+    parts = Path(name).parts
+    path = directory
+    for part in parts:
+        if path.is_symlink() or path.is_junction() or not path.is_dir():
+            raise ValueError(f"Invalid Apiary input directory for {name}")
+        path = path / part
+    if path.is_symlink() or path.is_junction() or not path.is_file():
+        raise ValueError(f"Missing or invalid Apiary input {name}")
+    with path.open("rb") as file:
+        data = file.read(65537)
+    if len(data) > 65536:
+        raise ValueError(f"Apiary input too large: {name}")
+    return check_apiary_member(name, data)
+
+
+def build_apiary(baseline, external_dir):
+    """Reproduce the private World Registrations 0.1.7 archive from external inputs."""
+    if sha256(baseline).hexdigest() != ORCHARD_PROVIDER:
+        raise ValueError("Expected exact Orchard 0.1.6 World Registrations baseline")
+    verify_gem_provider(baseline)
+    additions = {name: apiary_input(Path(external_dir), name) for name in APIARY_ADDITIONS}
+    compressor = runpy.run_path(str(Path(__file__).with_name("locked_compression.py")))["locked_compression"]
+    staged = BytesIO()
+    with compressor(), ZipFile(BytesIO(baseline)) as original, ZipFile(staged, "w") as package:
+        for member in original.infolist():
+            data = original.read(member)
+            if member.filename == "horizon-mod.toml":
+                old = f'version = "{ORCHARD_VERSION}"'.encode()
+                if data.count(old) != 1:
+                    raise ValueError("Ambiguous Orchard manifest version")
+                data = data.replace(old, f'version = "{APIARY_VERSION}"'.encode(), 1)
+            package.writestr(copy(member), data)
+        for name, data in sorted(additions.items()):
+            member = ZipInfo(GEM_ROOT + name, date_time=(2026, 12, 29, 0, 0, 0))
+            member.compress_type = ZIP_DEFLATED
+            member.external_attr = 0o100644 << 16
+            package.writestr(member, data)
+    result = staged.getvalue()
+    if sha256(result).hexdigest() != APIARY_PROVIDER:
+        raise ValueError("Apiary output digest differs. Use matching CPython 3.14 and zlib-ng 2.2.4.")
+    verify_gem_provider(result)
+    return result
+
+
 def member_checksum(package, names):
     hashes = {name: sha256(package.read(name)).hexdigest() for name in names}
     return sha256(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
@@ -218,8 +304,8 @@ def garden_layout(version):
     """Map effective paths to reviewed archive member paths."""
     if version == GEM_PROVIDERS[GARDEN_PROVIDER]:
         return {path: GEM_ROOT + path for path in GARDEN_ADDITIONS}
-    if version != ORCHARD_VERSION:
-        raise ValueError("Unreviewed Garden or Orchard layout")
+    if version not in TOP_POWAH_VERSIONS:
+        raise ValueError("Unreviewed Garden, Orchard or Apiary layout")
     members = {}
     for path in GARDEN_ADDITIONS:
         powah = path.startswith(("data/powah/", "notices/powah/"))
@@ -240,7 +326,7 @@ def garden_additions(package, *, version=None):
             raise ValueError(f"Changed or missing Garden member {path}")
         if path.startswith("data/"):
             additions[path] = json.loads(package.read(name))
-    if version == ORCHARD_VERSION:
+    if version in TOP_POWAH_VERSIONS:
         metadata = POWAH_ROOT + "pack.mcmeta"
         if names.count(metadata) != 1 or package.read(metadata) != package.read(GEM_ROOT + "pack.mcmeta"):
             raise ValueError("Changed or missing Orchard Powah pack metadata")
@@ -260,12 +346,12 @@ def gem_features(package, manifest):
         raise ValueError("Changed World Registrations code, references or licensing")
     names = set(package.namelist())
     version = manifest["version"]
-    garden = version in (GEM_PROVIDERS[GARDEN_PROVIDER], ORCHARD_VERSION)
-    added = set()
+    garden = version in (GEM_PROVIDERS[GARDEN_PROVIDER], *TOP_POWAH_VERSIONS)
+    added = apiary_additions(package) if version == APIARY_VERSION else set()
     if garden:
         garden_additions(package, version=version)
         added.update(garden_layout(version).values())
-        if version == ORCHARD_VERSION:
+        if version in TOP_POWAH_VERSIONS:
             added.add(POWAH_ROOT + "pack.mcmeta")
     if garden or manifest["version"] == GEM_PROVIDERS[STRUCTURE_PROVIDER]:
         added.update(GEM_ROOT + name for name in structure_members(package, excluded=added))
@@ -274,7 +360,7 @@ def gem_features(package, manifest):
     if (len(files) != 28 or len(package.namelist()) != len(names) or not extra <= names
             or any(not f.startswith(prefix) or not f.endswith(".json") for f in files)):
         raise ValueError("Expected exactly 28 embedded Silent Gems definitions")
-    base = ORCHARD_BASE_MEMBERS if version == ORCHARD_VERSION else GEM_MEMBERS
+    base = ORCHARD_BASE_MEMBERS if version in TOP_POWAH_VERSIONS else GEM_MEMBERS
     if member_checksum(package, names - added - {"horizon-mod.toml"}) != base:
         raise ValueError("Changed original World Registrations payload")
     return {name[len(prefix):]: package.read(name) for name in files}
@@ -294,7 +380,10 @@ def verify_gem_provider(payload):
 
 def normalize_placements(original, package, *, garden=False, version="0.1.5"):
     """Compare every overlay record to its source-derived repair."""
-    excluded = garden_layout(version).values() if garden else ()
+    excluded = set(garden_layout(version).values()) if garden else set()
+    if version == APIARY_VERSION:
+        excluded.update(apiary_additions(package))
+        verify_apiary_placements(original, package)
     members = structure_members(package, excluded=excluded)
     paths = {name: name for name in original.namelist() if not name.endswith("/")}
     features = runpy.run_path(str(Path(__file__).resolve().parents[1]
@@ -326,6 +415,29 @@ def normalize_placements(original, package, *, garden=False, version="0.1.5"):
     return placements
 
 
+def verify_apiary_placements(original, package):
+    """Prove the Apiary placed entries repair the same signed survival predicates."""
+    base = f"data/{STRUCTURES}/worldgen/"
+    for tree, state in {
+        "azalea_bees_05": {"Name": "minecraft:flowering_azalea"},
+        "cherry_bees_05": {"Name": "minecraft:cherry_sapling", "Properties": {"stage": "0"}},
+    }.items():
+        path = base + f"placed_feature/{tree}.json"
+        original_record = {"feature": f"{STRUCTURES}:{tree}", "placement": [{
+            "type": "minecraft:block_predicate_filter",
+            "predicate": {"type": "minecraft:would_survive", "state": state},
+        }]}
+        if (base + f"feature/{tree}.json" in original.namelist()
+                or json.loads(original.read(path)) != original_record):
+            raise ValueError(f"Changed signed bee-tree inputs for {tree}")
+        predicate = original_record["placement"][0]["predicate"]
+        predicate["state"] = {"id": state["Name"]}
+        if "Properties" in state:
+            predicate["state"]["properties"] = state["Properties"]
+        if json.loads(package.read(GEM_ROOT + path)) != original_record:
+            raise ValueError(f"Changed Apiary survival predicate for {tree}")
+
+
 def structure_placements(home):
     """Read placed fungi from the reviewed overlay over the exact signed archive."""
     mods = home / "horizon-mods"
@@ -333,7 +445,7 @@ def structure_placements(home):
     original = (mods / f"{STRUCTURES}.hmod").read_bytes()
     digest = sha256(provider).hexdigest()
     if digest not in STRUCTURE_PROVIDERS:
-        raise ValueError("Expected reviewed World Registrations 0.1.3, 0.1.5 or 0.1.6")
+        raise ValueError("Expected reviewed World Registrations 0.1.3, 0.1.5, 0.1.6 or 0.1.7")
     if sha256(original).hexdigest() != SIGNED_STRUCTURES:
         raise ValueError("Changed signed Repurposed Structures archive")
     verify_gem_provider(provider)
@@ -386,7 +498,7 @@ def verify_garden_originals(home, package, records, *, native_home=None, version
                     raw = original.read(path)
                     if loot["repair"](json.loads(raw), ore, count) != records[path]:
                         raise ValueError(f"Changed Garden Powah loot behavior for {ore}")
-                folder = POWAH_ROOT if version == ORCHARD_VERSION else GEM_ROOT
+                folder = POWAH_ROOT if version in TOP_POWAH_VERSIONS else GEM_ROOT
                 for notice in ("LICENSE", "LICENSE-NOTICE.md"):
                     if package.read(folder + f"notices/{key}/{notice.lower()}") != original.read(notice):
                         raise ValueError(f"Changed Garden Powah notice {notice}")

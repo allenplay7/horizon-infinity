@@ -1198,5 +1198,15 @@
     },
     "sha256": "5c154ba5aad3db584404b71ecc1c45f125471afa48618d45e8c027a9d83b622c",
     "version": "0.1.0-experimental.119.8.17"
+  },
+  "apiary": {
+    "replace": {
+      "infinity_local_world_registrations": {
+        "sha256": "7b461a7023b0e48bae3f65daffe122567b05f859f45e1a3f1b34ca052325f167",
+        "version": "0.1.7"
+      }
+    },
+    "sha256": "10205de9ce93ee904e0e5bf233516c8eb54fe8176c9ec550709a4de1c9e4b375",
+    "version": "0.1.0-experimental.119.8.18"
   }
 }

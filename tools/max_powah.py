@@ -10,6 +10,7 @@ from pathlib import Path
 import runpy
 
 ROOT = Path(__file__).resolve().parents[1]
+TAB = runpy.run_path(str(ROOT / "tools/max_tab.py"))
 OVERWORLD = "minecraft:overworld"
 Y = 202
 Z = 128
@@ -100,15 +101,14 @@ def verify(world, target):
             key, version = row["ModId"], row["ModVersion"]
             require(key not in versions or versions[key] == version, f"Conflicting saved version for {key}")
             versions[key] = version
-    tab = runpy.run_path(str(ROOT / "tools/max_tab.py"))
-    pins = tab["pins"](target)
+    pins = TAB["pins"](target)
     provider = "infinity_local_world_registrations"
     expected_versions = {k: pins[k]["version"] for k in ("powah", provider)}
     require(all(versions.get(k) == v for k, v in expected_versions.items()), "Wrong saved mod versions")
     packs = nbt["world_packs"](world)
     root = f"mod/{provider}:data/{provider}/datapacks/"
     require(root + "silent_gems_features" in packs, "Missing required world data pack")
-    if expected_versions[provider] == "0.1.6":
+    if target in TAB["ORE_LOOT_TARGETS"]:
         require(root + "powah_ore_loot" in packs, "Missing required high-priority Powah data pack")
     cached = {}
     for loc, ore in {**POSITIONS, CONTROL: "minecraft:stone"}.items():
@@ -130,7 +130,7 @@ def verify(world, target):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--world", type=Path, help="Stopped and saved disposable dedicated world")
-    parser.add_argument("--target", choices=("garden", "juicer", "orchard"), default="orchard")
+    parser.add_argument("--target", choices=("garden", "juicer", *TAB["ORE_LOOT_TARGETS"]), default="orchard")
     args = parser.parse_args()
     if args.world:
         try:
