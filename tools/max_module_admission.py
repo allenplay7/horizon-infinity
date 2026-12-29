@@ -1,11 +1,11 @@
 """Read-only registry readiness check for Max's twelve Infinity projects.
 
-Use the exact exported .hmod files, one raw Horizon checker JSON per ID and
+Use exact exported or cached .hmod files, one raw Horizon checker JSON per ID and
 a verified public index. A plan describes ordering, never grants or licenses.
 """
 import argparse
 from graphlib import TopologicalSorter
-from hashlib import sha256
+from hashlib import file_digest, sha256
 from io import BytesIO
 import json
 from pathlib import Path
@@ -18,6 +18,30 @@ HERE = Path(__file__).resolve().parent
 TAB = runpy.run_path(str(HERE / "max_tab.py"))
 MODULES = runpy.run_path(str(HERE / "max_modules.py"))
 IDS = MODULES["MODULES"] | {MODULES["WORLD_REGISTRATIONS"]}
+TARGETS = (*MODULES["REFERENCE_TARGETS"], *TAB["TRIAL_TARGETS"])
+
+
+def cached_modules(cache, pins):
+    """Select the twelve module archives by digest from an exact Max cache."""
+    by_hash = {pin["sha256"]: key for key, pin in pins.items()}
+    if len(by_hash) != len(pins):
+        raise ValueError("Max lock has ambiguous archive digests")
+    archives = {}
+    for path in sorted(cache.iterdir()):
+        if path.suffix.lower() != ".hmod":
+            continue
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"Expected a regular cached archive: {path.name}")
+        with path.open("rb") as stream:
+            key = by_hash.get(file_digest(stream, "sha256").hexdigest())
+        if key is None:
+            raise ValueError(f"Cached archive does not match any selected Max pin: {path.name}")
+        if key in archives:
+            raise ValueError(f"Duplicate cached archives for {key}: {archives[key].name}, {path.name}")
+        archives[key] = path
+    if missing := IDS - archives.keys():
+        raise ValueError(f"Missing exact cached modules: {', '.join(sorted(missing))}")
+    return {key: archives[key] for key in sorted(IDS)}
 
 
 def checked_dependencies(key, pin, payload, receipt):
@@ -117,17 +141,26 @@ def plan(dependencies, pins, index):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target", choices=MODULES["REFERENCE_TARGETS"], default="intake")
-    parser.add_argument("--modules", type=Path, required=True, help="Fresh max_modules.py export")
+    parser.add_argument("--target", choices=TARGETS, default="intake")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--modules", type=Path, help="Fresh max_modules.py export with <id>.hmod names")
+    source.add_argument("--cache", type=Path, help="Directory of exact Max .hmod files with any filenames")
     parser.add_argument("--checks", type=Path, required=True, help="Raw checker outputs named <id>.json")
     parser.add_argument("--index", type=Path, required=True, help="Previously verified public Horizon index")
     args = parser.parse_args()
     pins = TAB["pins"](args.target)
+    if args.cache is None:
+        archives = {key: args.modules / f"{key}.hmod" for key in sorted(IDS)}
+    else:
+        try:
+            archives = cached_modules(args.cache, pins)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
     raw = args.index.read_bytes()
     dependencies = {
-        key: checked_dependencies(key, pins[key], (args.modules / (key + ".hmod")).read_bytes(),
-                                  json.loads((args.checks / (key + ".json")).read_bytes()))
-        for key in sorted(IDS)
+        key: checked_dependencies(key, pins[key], path.read_bytes(),
+                                  json.loads((args.checks / f"{key}.json").read_bytes()))
+        for key, path in archives.items()
     }
     result = plan(dependencies, pins, json.loads(raw))
     print(json.dumps(dict(version=TAB["metadata"](args.target)["version"],

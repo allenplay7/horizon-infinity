@@ -309,6 +309,20 @@ dialog h2{font:26px var(--serif)}
 .craftLine i{color:var(--gold)}
 .craftLine i svg{width:25px;height:25px}
 .craftResult{width:calc(var(--tile)*1.3);height:calc(var(--tile)*1.3);border-color:#e6b055;background:radial-gradient(#574438,#292a31);box-shadow:0 0 24px #ffd56312;position:relative}
+.craftBatch,.craftBatch>div{display:flex;align-items:center;gap:6px}
+.craftBatch{justify-content:space-between;flex-wrap:wrap;margin:-4px 0 13px;font-size:14px}
+.craftBatch>div{gap:0;border:1px solid #405874;border-radius:7px;background:#0b1625}
+.craftBatch button{width:34px;height:34px;color:var(--gold);font-size:19px;border-radius:6px;background:#203146}
+.craftBatch button:hover{background:#304763}
+.craftBatch button:disabled{opacity:.42;cursor:default}
+#craftRuns{font:inherit;font-variant-numeric:tabular-nums;color:inherit;text-align:center;width:52px;background:none;border:0;appearance:textfield}
+#craftRuns::-webkit-inner-spin-button,#craftRuns::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#craftRuns:invalid{color:#ffb493}
+.craftBatch output{font-weight:600;color:var(--mint)}
+#ingredientRecipe small{display:block;font-size:12px;color:var(--light);margin-top:3px;letter-spacing:normal;text-transform:none;font-weight:400}
+#recipeCard .materials button span{overflow-wrap:anywhere}
+#recipeCard .materials button .pixel{flex:none}
+@media(max-width:365px){.craftBatch{font-size:13px}.craftBatch button{width:32px}#craftRuns{width:43px}}
 .craftResult b{position:absolute;right:3px;bottom:1px;text-shadow:0 2px 2px black,0 0 4px black}
 .materials{display:grid;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
 #recipeCard .materials button{gap:7px;padding:6px 9px;background:#1a2a3d;border:1px solid transparent;border-radius:6px;font-size:13px;text-align:left;line-height:1.25}

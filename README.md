@@ -9,7 +9,7 @@ Press **J** in private Max 119.8.37. Use **1–8** to jump between chapters and 
 The browser Atlas has 56 illustrated recipes across 18 quest groups. Open [Arcane network](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network) and choose **Foliot ritual guide** to mark the floor as you build. In our [saved test](tests/max-foliot.json), the Janitor delivered an amethyst shard and returned after a restart to collect an emerald.
 
 - Open [Item routing](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/routing_test) and choose **XNet build guide**. Click a block for placement help. **Operator setup** calculates both connector commands from your controller coordinates.
-- Open [Camp kit](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/camp_kit) and choose **Crafting recipes**. Select an ingredient to highlight its slots or open its recipe.
+- Open [Camp kit](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/camp_kit) and choose **Crafting recipes**. Set **Crafts** to 5 on the torch recipe to plan 20 torches. Select the stick to see how two crafts supply all five sticks with three left over.
 - Pin a quest and open **Journal → Packing list** to check what you need to carry.
 - Open [The treasure trail](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/lootr_claim_1) and [load saved player stats](progression/multiplayer-atlas.md#track-personal-loot) to see how many chests remain until your next award.
 - Use **Share quest** to send a friend the same step. The link includes only the quest ID.

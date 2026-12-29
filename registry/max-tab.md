@@ -14,6 +14,16 @@ Press **J**, choose a chapter with **1–8** and click a quest to see what to ga
 
 To see the XNet icons from .35, hover over a diamond and press **U** in JEI. Look for gold bands on the advanced XNet connectors. We [checked 16 new item models](../tests/max-xnet-items.json) alongside two original blue items in a barrel, saved and reopened the world. The [updated resource pack](max-xnet-items-trial.json) changes inventory models. All 119 mod files and the existing blockstates stayed the same. The [item routing test](../tests/max-xnet-route.json) below covers a single blue channel.
 
+### Check the twelve Infinity modules
+
+Horizon’s package checker accepted the 12 exact .37 modules and verified four original downloads. An exact public dependency is still missing for nine modules, counting indirect dependencies. The other three are World Registrations, Occultism Dusts and Power. The module listings and permissions for distribution are still outstanding.
+
+For a local audit, use the numbered files from the private preview and the raw Horizon checker reports named `<id>.json`. Supply a separately verified public index. The tool matches each archive by SHA-256 and checks the receipts without changing the kit.
+
+```powershell
+python tools/max_module_admission.py --target atlas-ritual --cache ../Max119-Preview/119.8.37/files --checks $checks --index $publicIndex
+```
+
 ### Build a Foliot circle
 
 Open [Beyond the portal → Arcane network](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network) in the browser Atlas. **Foliot ritual guide** shows a 9 × 9 top view. Use **Prepare** to make Spirit Fire and follow any of the seven recipe cards. **Draw** shows the four candles and 24 chalk marks. Mark one square at a time or use the group buttons. The layout belongs to the active journal and survives a reload when browser storage is available.

@@ -2,6 +2,8 @@
 
 The Atlas runs inside `infinity_local_world_registrations` 0.1.14 for Max 119.8.37, 0.1.13 for Max 119.8.33 through 119.8.36, 0.1.12 for Max 119.8.31 and 119.8.32, 0.1.11 for Max 119.8.30, 0.1.10 for Max 119.8.29 and 0.1.9 for Max 119.8.26 and 119.8.27. The interactive crafting grids and expanded field notes are specific to the browser companion. Its Rust UI lives under `progression/game/src`. The browser and game both use the progression catalog in `progression/`. Make milestone and guide changes there, then regenerate the browser page and stage the game build.
 
+For the exact wording packaged in .37, use [the tested source](https://github.com/allenplay7/horizon-infinity/tree/7103ac6b9795ecf3d55d5700026573940a29d81d). The shared catalog now clarifies the summoner and calling book steps for the browser and the next game build.
+
 Use Python 3.11 or newer and the local Max 119.8.25 archives. The preview cache labels the pack `042.hpack` and World Registrations `049.hmod`. Staging verifies the pack's SHA-256, then verifies the World Registrations archive against the pin inside that pack. The step layers the Rust sources and generated quest table over the original registration payload in a new local working directory. Keep that directory outside the checkout.
 
 From the pack root, with the preview cache beside it, run the following commands.

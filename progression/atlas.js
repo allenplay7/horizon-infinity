@@ -164,8 +164,9 @@ const itemNames={drive:'ME Drive',terminal:'ME Terminal',oak_drawer:'Oak Drawer'
   cell_component_1k:'1k ME Storage Component',cell_component_4k:'4k ME Storage Component',cell_component_16k:'16k ME Storage Component',
   semi_dark_monitor:'Illuminated Panel',controller:'XNet Controller',machine_frame:'RFTools Machine Frame',
   connector_blue:'Blue Connector',netcable_blue:'Blue Network Cable',
+  datura_seeds:'Demon’s Dream Seeds',golden_sacrificial_bowl:'Golden Ritual Bowl',
   chalk_white_impure:'Impure White Chalk',dictionary_of_spirits:'Dictionary of Spirits',brush:'Chalk Brush',
-  book_of_binding_foliot:'Foliot Binding Book',book_of_binding_bound_foliot:'Bound Foliot Book'}
+  book_of_binding_foliot:'Book of Binding: Foliot',book_of_binding_bound_foliot:'Book of Binding: Foliot (Bound)'}
 // Older in-game labels remain searchable in the browser.
 const aliases={oak_drawer:'Oak Kitchen Drawer'}
 function itemName(key){
@@ -176,7 +177,16 @@ function item(key,g){
   return '<div class="item" title="'+html(key)+'">'+pixel(items[short]||g.icon)+html(itemName(short))+'<b>× '+min+'</b></div>'
 }
 const heading=t=>'<h3 class="eyebrow">'+t+'</h3>'
-function showRecipes(g,start=0,trail=[],guide=null){
+function craftPlan(recipe,runs){
+  const counts=new Map()
+  for(const key of recipe.grid)if(key)counts.set(key,(counts.get(key)||0)+runs)
+  return {counts,made:recipe.yield*runs}
+}
+function craftsNeeded(recipe,needed){
+  const runs=Math.ceil(needed/recipe.yield)
+  return {runs,extra:runs*recipe.yield-needed}
+}
+function showRecipes(g,start=0,trail=[],guide=null,batches=new Map()){
   const group=g.recipes
   const sources={minecraft:'Minecraft',functionalstorage:'Functional Storage',storagedelight:'Storage Delight',
     craftingpad:'Crafting Pad',farmersdelight:'Farmer’s Delight',ironfurnaces:'Iron Furnaces',
@@ -193,11 +203,11 @@ function showRecipes(g,start=0,trail=[],guide=null){
   dialog('Crafting recipes',back+'<div id="recipeBar" role="group" aria-label="Choose a recipe">'+
     group.map((r,i)=>'<button type="button" data-recipe="'+i+'" aria-controls="recipeCard" aria-label="'+html(r.title)+'" title="'+html(r.title)+'">'+art(r.result)+'</button>').join('')+
     '<small id="recipeCount"></small></div><div id="recipeCard" aria-live="polite"></div>')
-  if(parent)$('recipeBack').onclick=()=>showRecipes(parent.quest,parent.index,trail.slice(0,-1),guide)
+  if(parent)$('recipeBack').onclick=()=>showRecipes(parent.quest,parent.index,trail.slice(0,-1),guide,parent.batches)
   else if(guide)$('recipeBack').onclick=guide.open
   function draw(i){
-    const r=group[i],counts=new Map()
-    for(const key of r.grid)if(key)counts.set(key,(counts.get(key)||0)+1)
+    const r=group[i]
+    const counts=craftPlan(r,1).counts
     const mod=r.result.split(':')[0]
     $('recipeCount').textContent=(i+1)+' / '+group.length
     $('recipeBar').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
@@ -206,19 +216,50 @@ function showRecipes(g,start=0,trail=[],guide=null){
     $('recipeCard').innerHTML='<h3>'+html(r.title)+'</h3><div class="recipeSource">'+html(sources[mod]||mod)+(r.shapeless?' · Any order':'')+'</div>'+
       '<div class="craftLine"><div class="craftGrid">'+cells.join('')+'</div>'+icon('right')+
       '<div class="craftResult" title="'+html(r.result)+'">'+art(r.result)+'<b>× '+r.yield+'</b></div></div>'+
-      heading('Select an ingredient to highlight')+'<div class="materials">'+ingredients.join('')+'</div><div id="ingredientRecipe"></div><p>'+html(r.note)+'</p>'
-    const card=$('recipeCard')
-    for(const b of card.querySelectorAll('[data-ingredient]'))b.onclick=()=>{
-      const active=b.getAttribute('aria-pressed')==='false'?b.dataset.ingredient:null
-      for(const button of card.querySelectorAll('[data-ingredient]'))button.setAttribute('aria-pressed',button.dataset.ingredient===active)
-      for(const cell of card.querySelectorAll('[data-cell]'))cell.classList.toggle('highlight',cell.dataset.cell===active)
+      '<div class="craftBatch"><label for="craftRuns">Crafts</label><div><button id="fewer" aria-label="One fewer craft">−</button>'+
+      '<input id="craftRuns" type="number" required min="1" inputmode="numeric" step="1" aria-describedby="craftTotal">'+
+      '<button id="more" aria-label="One more craft">+</button></div><output id="craftTotal" for="craftRuns"></output></div>'+
+      heading('Total ingredients · Tap to highlight')+'<div class="materials">'+ingredients.join('')+'</div><div id="ingredientRecipe"></div><p>'+html(r.note)+'</p>'
+    const card=$('recipeCard'),field=$('craftRuns')
+    const initial=batches.get(i)||1,limit=Math.max(9999,initial)
+    field.max=limit
+    const controls=Array.from(card.querySelectorAll('[data-ingredient]'))
+    let active=null
+    function updateLink(){
       const link=$('ingredientRecipe')
       link.replaceChildren()
       const target=active&&goals.find(q=>q.recipes?.some(recipe=>recipe.result===active))
       if(!target||active===r.result||trail.some(entry=>entry.recipe.result===active))return
       const index=target.recipes.findIndex(recipe=>recipe.result===active)
-      link.innerHTML='<button>'+icon('book')+'View '+html(target.recipes[index].title)+' recipe'+icon('right')+'</button>'
-      link.firstChild.onclick=()=>showRecipes(target,index,[...trail,{quest:g,index:i,recipe:r}],guide)
+      const sub=target.recipes[index]
+      const needed=counts.get(active)*batches.get(i)
+      const {runs,extra}=craftsNeeded(sub,needed)
+      link.innerHTML='<button>'+icon('book')+'<span>View '+html(sub.title)+' recipe<small>'+
+        runs+' craft'+(runs===1?'':'s')+' for '+needed+(extra?' · '+extra+' spare':'')+'</small></span>'+icon('right')+'</button>'
+      link.firstChild.onclick=()=>showRecipes(target,index,[...trail,{quest:g,index:i,recipe:r,batches}],guide,new Map([[index,runs]]))
+    }
+    function recalculate(runs,format=true){
+      if(format)field.value=runs
+      batches.set(i,runs)
+      $('fewer').disabled=runs<=1
+      $('more').disabled=runs>=limit
+      const plan=craftPlan(r,runs)
+      $('craftTotal').textContent='Makes '+plan.made
+      for(const b of controls)b.querySelector('b').textContent='× '+plan.counts.get(b.dataset.ingredient)
+      updateLink()
+    }
+    recalculate(initial)
+    field.oninput=()=>{
+      if(field.validity.valid&&Number.isInteger(field.valueAsNumber))recalculate(field.valueAsNumber,false)
+    }
+    field.onchange=field.onblur=()=>recalculate(batches.get(i))
+    $('fewer').onclick=()=>recalculate(batches.get(i)-1)
+    $('more').onclick=()=>recalculate(batches.get(i)+1)
+    for(const b of controls)b.onclick=()=>{
+      active=b.getAttribute('aria-pressed')==='false'?b.dataset.ingredient:null
+      for(const button of controls)button.setAttribute('aria-pressed',button.dataset.ingredient===active)
+      for(const cell of card.querySelectorAll('[data-cell]'))cell.classList.toggle('highlight',cell.dataset.cell===active)
+      updateLink()
     }
     $('content').scrollTop=0
   }
@@ -577,6 +618,7 @@ $('info').onclick=()=>dialog('Using the atlas',
   '<p>Max has 36 automatic milestones worth up to 439 XP. For item goals, keep the whole list in your inventory at once. Lootr goals count personal claims and grant no XP.</p>'+
   '<p>There are 11 additional challenges you can mark yourself. The planned fission plant is outside the 47 playable goals.</p>'+
   '<p>Marking complete here only changes the journal. Load a player file to confirm actual milestones after playing. Compare progress with a second file to see which goals you share. XP totals show milestone rewards only.</p>'+
+  '<p>In Crafting recipes, set Crafts to the number of times you want to make the recipe. The grid shows one craft. The ingredient totals cover the whole batch. Select an ingredient to see its recipe and any spares.</p>'+
   '<p>Press / to search. Use the arrows beside the title to browse chapters.</p><a href="quests.html">Open the classic Expedition log</a>')
 document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!$('modal').open){e.preventDefault();search()}

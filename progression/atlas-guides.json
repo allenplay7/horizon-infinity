@@ -334,13 +334,13 @@
     "tip": "Leave an open block of space between the table and nearby bookshelves."
   },
   "arcane_network": {
-    "intro": "Grow Datura and craft the Dictionary of Spirits before preparing the ritual.",
+    "intro": "Grow Demon's Dream (Datura) and craft the Dictionary of Spirits.",
     "steps": [
       "Purify Impure White Chalk in Spirit Fire and follow the Dictionary's Foliot pattern.",
-      "Offer a Chalk Brush, chest, dispenser and hopper in separate Sacrificial Bowls.",
-      "Bind the Foliot book with the Dictionary and activate the Golden Sacrificial Bowl."
+      "The summoner must offer a Chalk Brush, chest, dispenser and hopper in four bowls.",
+      "Bind the Foliot book with the Dictionary and activate the Golden Ritual Bowl."
     ],
-    "tip": "Cycle the Book of Calling in the air. Sneak-use it to set the base and deposit chest, then drop an item nearby."
+    "tip": "Sneak-use the new Book of Calling on the ground. Use it in the air to switch to Set Deposit, then sneak-use it on a chest. Drop an item near the base."
   },
   "nether_samples": {
     "intro": "Make the return trip easy before leaving the portal.",

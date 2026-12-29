@@ -604,7 +604,7 @@
       "note": "Make five bowls from 25 Otherstone. Throw andesite into Spirit Fire to make Otherstone."
     },
     {
-      "title": "Golden Sacrificial Bowl",
+      "title": "Golden Ritual Bowl",
       "result": "occultism:golden_sacrificial_bowl",
       "yield": 1,
       "grid": [
@@ -637,7 +637,7 @@
       "note": "Place the brush in one of the four outer bowls. The Foliot takes it as an offering."
     },
     {
-      "title": "Foliot Binding Book",
+      "title": "Book of Binding: Foliot",
       "result": "occultism:book_of_binding_foliot",
       "yield": 1,
       "grid": [
@@ -648,7 +648,7 @@
       "note": "Drop a book, black dye and a feather into Spirit Fire separately to get the Taboo Book, Purified Ink and Awakened Feather."
     },
     {
-      "title": "Bound Foliot Book",
+      "title": "Book of Binding: Foliot (Bound)",
       "result": "occultism:book_of_binding_bound_foliot",
       "yield": 1,
       "grid": [

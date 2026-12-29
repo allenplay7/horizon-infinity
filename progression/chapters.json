@@ -42,10 +42,10 @@
     {"title":"Magic","goals":[
       {"id":"enchanting_basics","title":"Enchanter's bench","text":"Acquire an enchanting table, lapis lazuli and a book. Enchant the book and use an anvil to apply it to a suitable item.","items":["minecraft:enchanting_table","minecraft:lapis_lazuli","minecraft:book"],"xp":12},
       {"id":"arcane_network","title":"Arcane network","text":"Summon a Foliot Janitor in the Occultism native trial and have it deliver an item to your chest.","pack":"occultism","guide":"Ritual steps","steps":[
-        "Craft a Dictionary of Spirits from a book and Datura Seeds. Use Spirit Fire to purify Impure White Chalk.",
-        "Follow the Dictionary's Foliot summoning pattern with White Chalk and the Golden Sacrificial Bowl. Craft a Book of Binding: Foliot and combine it with the Dictionary to bind it.",
-        "Offer a Chalk Brush, chest, dispenser and hopper in separate Sacrificial Bowls near the circle. Activate the Golden Sacrificial Bowl with the bound Foliot book.",
-        "With the Janitor's Book of Calling, use it in the air to cycle modes. Sneak-use it to set a base and then to set a chest as its deposit target. Drop an item near that base and check that the Janitor puts it in the chest."
+        "Craft a Dictionary of Spirits from a book and Demon's Dream Seeds (Datura). Use Spirit Fire to purify Impure White Chalk.",
+        "Follow the Dictionary's Foliot summoning pattern with White Chalk and the Golden Ritual Bowl. Craft a Book of Binding: Foliot and combine it with the Dictionary to bind it.",
+        "Put a Chalk Brush, chest, dispenser and hopper in separate Sacrificial Bowls. The player who fills all four must activate the Golden Ritual Bowl with the bound book.",
+        "A new Book of Calling starts in Set Base Location. Sneak-use it on the ground, then stand and use it in the air to switch to Set Deposit. Sneak-use it on the delivery chest and drop an item near the base. Check the chest for the item."
       ]}
     ]},
     {"title":"Exploration and dimensions","goals":[

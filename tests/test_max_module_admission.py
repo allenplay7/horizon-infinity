@@ -5,7 +5,9 @@ from io import BytesIO
 import json
 from pathlib import Path
 import runpy
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 
@@ -52,6 +54,37 @@ class ModuleAdmission(unittest.TestCase):
         self.assertEqual(cli["public_downloads"], receipt["matched"])
         self.assertEqual((cli["verified"], cli["enabled"], cli["held_native"]), (119, 86, 33))
         self.assertEqual(cli["selection_checks"], 2)
+
+    def test_cache_selects_numbered_archives_by_digest(self):
+        pin, payload, _ = fixture()
+        other = b"another locked Max archive"
+        pins = {"chapter": pin, "other": dict(pin, sha256=sha256(other).hexdigest())}
+        resolve = GATE["cached_modules"]
+        with TemporaryDirectory() as directory, patch.dict(resolve.__globals__, IDS={"chapter"}):
+            cache = Path(directory)
+            chapter = cache / "043.hmod"
+            chapter.write_bytes(payload)
+            (cache / "044.HMOD").write_bytes(other)
+            (cache / "042.hpack").write_bytes(b"ignored")
+            self.assertEqual(resolve(cache, pins), {"chapter": chapter})
+
+    def test_cache_rejects_missing_duplicate_and_changed_archives(self):
+        pin, payload, _ = fixture()
+        resolve = GATE["cached_modules"]
+        with TemporaryDirectory() as directory, patch.dict(resolve.__globals__, IDS={"chapter"}):
+            cache = Path(directory)
+            pins = {"chapter": pin}
+            with self.assertRaisesRegex(ValueError, "Missing exact cached modules: chapter"):
+                resolve(cache, pins)
+            chapter = cache / "043.hmod"
+            chapter.write_bytes(payload)
+            duplicate = cache / "044.hmod"
+            duplicate.write_bytes(payload)
+            with self.assertRaisesRegex(ValueError, "Duplicate cached archives for chapter"):
+                resolve(cache, pins)
+            duplicate.write_bytes(payload + b"changed")
+            with self.assertRaisesRegex(ValueError, "does not match any selected Max pin: 044.hmod"):
+                resolve(cache, pins)
 
     def test_normalized_ranges_do_not_relax_the_archive_lock(self):
         pin, payload, report = fixture()

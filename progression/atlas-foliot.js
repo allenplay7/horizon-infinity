@@ -80,19 +80,19 @@ function showFoliot(stage=1){
     stage=next
     filters.forEach((b,i)=>b.setAttribute('aria-pressed',i===stage))
     const sections=[
-      '<h3>Kindle Spirit Fire</h3><p>Break grass or ferns without shears for Datura Seeds. Keep one for the Dictionary. Plant another on farmland and harvest the ripe fruit.</p>'+
+      '<h3>Kindle Spirit Fire</h3><p>Break grass or ferns without shears for Demon’s Dream Seeds (Datura). Keep one for the Dictionary. Plant another on farmland and harvest the ripe Demon’s Dream Fruit.</p>'+
       '<p>Drop the fruit on stone. Use flint and steel on that face, then toss these materials into the blue fire one at a time.</p>'+
       '<dl><dt>Andesite</dt><dd>Otherstone</dd><dt>Oak sapling</dt><dd>Otherworld sapling</dd><dt>Otherworld log</dt><dd>Otherworld Ashes</dd><dt>Impure White Chalk</dt><dd>White Chalk</dd></dl><p>Grow the new sapling for Otherworld logs.</p>'+
       links('dictionary_of_spirits','chalk_white_impure'),
-      '<h3>Draw the circle</h3><p>Choose a flat 9 × 9 space. Put the Golden Sacrificial Bowl at the center and a candle on each diagonal next to it.</p>'+
+      '<h3>Draw the circle</h3><p>Choose a flat 9 × 9 space. Put the Golden Ritual Bowl at the center and a candle on each diagonal next to it.</p>'+
       checklist(groups[0])+'<p>Use purified White Chalk on the top of a solid block for each diamond shown. One fresh stick of chalk covers all 24 marks. Tap each square as you go, or mark a whole group above.</p>'+
       links('golden_sacrificial_bowl','chalk_white_impure'),
       '<h3>Set four offerings</h3><p>Place a Sacrificial Bowl at each outer icon. The player who will summon the Janitor must put one item in each bowl. Keep a second chest for the delivery test.</p>'+
-      checklist(groups[1])+'<p>These four positions are suggestions. Keep all four bowls close to the center and clear of the chalk.</p>'+
+      checklist(groups[1])+'<p>These four positions are suggestions. Keep them level with the golden bowl and clear of the chalk. Stay within eight blocks of the center on each horizontal axis.</p>'+
       links('sacrificial_bowl','brush','hopper'),
       '<h3>Call the Janitor</h3><p>Combine the Foliot book with the Dictionary. Use the bound book on the golden bowl. Wait about 40 seconds while the offerings disappear.</p>'+
       links('book_of_binding_foliot','book_of_binding_bound_foliot')+
-      '<h3>Check the delivery</h3><p>Stand and use the Book of Calling in the air to select Set Base. Sneak-use it on the ground. Stand and cycle to Set Deposit, then sneak-use it on a chest face.</p>'+
+      '<h3>Check the delivery</h3><p>A new Book of Calling starts in <b>Set Base Location</b>. Sneak-use it on the ground where the Janitor should work. Stand and use it in the air to switch to <b>Set Deposit</b>, then sneak-use it on the delivery chest.</p>'+
       '<p>Drop a single item near the base. Mark this quest complete in your journal once the item reaches the chest.</p>'
     ]
     $('riteText').innerHTML=sections[stage]+(stage<3?'<button id="riteNext">Next · '+phases[stage+1]+icon('right')+'</button>':'')
