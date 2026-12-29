@@ -6,7 +6,13 @@
 
 The [Inscriber trial](max-inscriber-trial.json) keeps the same 119 IDs as 119.8.22. JEI changes from 0.10.15 to 0.10.16. The other 118 archives and all ten overrides stay identical. The private catalog has three entries, Outlands RC4 (49), Plus RC1 (52) and Max (119). The default Horizon catalog still offers Max RC1 (56).
 
-**Stock launcher 0.2.154.** The [fresh import results](../tests/max-inscriber-import.json) cover 119 cached mod files and a second test with 93 public downloads plus 26 local files. Each used the stock CLI, verified all 119 hashes and 11 publisher signatures, checked four original downloads and 98 registrations, and selected the installed instance twice. Both left the 33 native projects off. The graphical import check below is for .22.
+**Stock launcher 0.2.154.** The [fresh import results](../tests/max-inscriber-import.json) cover 119 cached mod files and a second test with 93 public downloads plus 26 local files. Each used the stock CLI, verified all 119 hashes and 11 publisher signatures, checked four original downloads and 98 registrations, and selected the installed instance twice. Both left the 33 native projects off. The graphical checks below use the same three-edition cached catalog as the first CLI test.
+
+**Graphical import on 119.8.23.** The [window and gameplay checks](../tests/max-inscriber-game.json) cover two separate imports on stock 0.2.154. In each, Horizon opened the Max details page in Modpacks. Selecting **Import** opened Home with a populated **Installed mods** list. The fresh test retained the selection after the launcher closed and reopened. The upgrade test kept its existing pin to Nightly `a397cae`. Both had one Max instance, 119 verified files, 11 verified signatures, all ten overrides, and 33 native projects still off. The existing Outlands instance stayed unchanged.
+
+**Using the local preview.** The **Open Max 119.8.23 test** shortcut on the test PC selects the private catalog for one process. It opens Max first and returns to Home once the matching pack is registered. **Back to results** shows all three editions. Complete any first-run prompts. Horizon allows **Not now** on its sign-in prompt while browsing. Select **Import** on Max details or **Import as an instance** on its card. After registration, use **Home → Max → Installed mods**. The catalog can still show Import.
+
+A fresh import selects the Nightly channel without pinning a specific version. Under **Instance settings → Installation**, select the tested Nightly `a397cae` for Minecraft 26.4.1 before the first native build. Review each native project before enabling it in **Mods**. These projects run with your account’s permissions. Check **Build** for 33 compiled, none excluded and 119 active mods before Play. Keep the matching native build selected and use a new world. Avoid **Update all** during this test. The three editions can require different versions of a shared mod.
 
 **Updating in place.** A separate CLI test used an isolated profile with no saves or native approval. It pinned Nightly a397cae, imported .23 over .22 and repeated the .23 import. One Max instance remained selected. The .22 pack archive stayed on disk. Its JEI file was replaced correctly. The historical hold count fell from 33 to zero while all 33 native mods remained disabled. Check **Mods** and **Build** before Play. A switch alone cannot validate the compiled JEI version. The earlier .22 native build has a different source hash.
 
@@ -21,6 +27,14 @@ python tools/max_status.py $instanceHome $launcherHome --target inscriber
 ```
 
 The private test catalog contains machine-specific locations. Keep these files local. The tested 0.10.16 requires a release from [JEI’s publisher](https://github.com/HippedPainter68/hippeds-jei/pull/2) before this build can go through the default catalog. The exact public count remains 93. Chunk Map 0.3.1 still requires its owner’s signature in a full local registry rehearsal. The signed 0.3.0 diagnostic control passes and lacks the newer paging and HUD changes.
+
+### JEI and Jade on 119.8.23
+
+The separate QA build enabled 119 mods and compiled all 33 native projects. **R** on a Logic Processor and **U** on its printed circuit now open the Inscriber recipe in JEI 0.10.16. All 15 fixed outputs displayed in a reloaded single-player world. Eight recipes label the reusable press. Load the machine manually. The dynamic Name Press is outside these 15 recipes. A normal crafting-table transfer still filled the eight ingredients for the Inscriber block.
+
+**Numpad 0** toggled Jade 0.1.4 in solo play and on a dedicated server before and after restart. Jade displays the Inscriber’s local energy buffer. A connected AE2 grid can supply the machine directly while that buffer reads zero. At 1280 × 720 the opening movement tutorial can cover part of the panel.
+
+The dedicated test used one guest per session and the 104 server-side projects. With supplied ingredients and a Creative Energy Cell, the machine produced one Logic Processor. Retrying collection produced no duplicate. Two processors including the inherited one, an empty Inscriber and the adjacent cell persisted through reconnect. Both source worlds remained unchanged. The solo save recorded all 119 versions. Each world load still logged 68 unresolved feature references for Repurposed Structures 0.1.11. The test did not cover every structure or recipe.
 
 ## Max 119.8.22 on the test PC
 

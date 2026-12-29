@@ -1,0 +1,226 @@
+{
+  "version": "0.1.0-experimental.119.8.23",
+  "pack_sha256": "05f5e61d8004e997fcab3a1c4b493001f885fb1671a139bbea168e06853a8970",
+  "private": true,
+  "window": {
+    "stock": "0.2.154",
+    "action": "Modpacks > Max > Import",
+    "editions": 3,
+    "max_details_on_open": true,
+    "home_after_import": true,
+    "installed_list_populated": true,
+    "selected_on_fresh_restart": true,
+    "fresh": {
+      "all_overrides_match": true,
+      "catalog_sha256": "373832620345fe4668640bdf045dd510e520d95ee0a36385642ceaca790395c9",
+      "channel": "nightly",
+      "disabled": 33,
+      "enabled": 86,
+      "held": 33,
+      "instances": 1,
+      "old_pack_unchanged": true,
+      "originals": 4,
+      "pack_sha256": "05f5e61d8004e997fcab3a1c4b493001f885fb1671a139bbea168e06853a8970",
+      "pin": null,
+      "selected": true,
+      "selectors": 98,
+      "signatures": 11,
+      "stock_sha256": "2aae1e17f62d07b4d6a1982017678ba9257cb733e52ab5e104bcf579043638fc",
+      "trust_changes": false,
+      "verified": 119,
+      "version": "0.1.0-experimental.119.8.23"
+    },
+    "upgrade": {
+      "all_overrides_match": true,
+      "catalog_sha256": "373832620345fe4668640bdf045dd510e520d95ee0a36385642ceaca790395c9",
+      "channel": "nightly",
+      "disabled": 33,
+      "enabled": 86,
+      "held": 0,
+      "instances": 1,
+      "old_pack_unchanged": true,
+      "originals": 4,
+      "pack_sha256": "05f5e61d8004e997fcab3a1c4b493001f885fb1671a139bbea168e06853a8970",
+      "pin": "nightly-2026-12-28-a397cae",
+      "selected": true,
+      "selectors": 98,
+      "signatures": 11,
+      "stock_sha256": "2aae1e17f62d07b4d6a1982017678ba9257cb733e52ab5e104bcf579043638fc",
+      "trust_changes": false,
+      "verified": 119,
+      "version": "0.1.0-experimental.119.8.23"
+    }
+  },
+  "build": {
+    "engine": "native-a397cae-5f450557d0b5",
+    "verified": 119,
+    "enabled": 119,
+    "signatures": 11,
+    "compiled": 33,
+    "native_enabled": 33,
+    "excluded": [],
+    "libraries": 35,
+    "originals": 4,
+    "original_definitions": 98,
+    "jei_archive": "5db10b9deb66beeb6303c1e7138feb152dd8222200bc39dda008999b45e3106c",
+    "jei_source": "c5a437f70e2b8409431a6f6fdf14170272ca6fbc66d222e034ad92f6679e7607",
+    "qa_only": true
+  },
+  "mods": {
+    "jei_hzn": "0.10.16",
+    "ae2_horizon": "0.8.7-preview.13.3",
+    "jade_horizon": "0.1.4",
+    "repurposed_structures": "0.1.11"
+  },
+  "solo": {
+    "first": {
+      "lookups_preserved_slots": [
+        "r ae2:logic_processor",
+        "u ae2:printed_logic_processor",
+        "r ae2:logic_processor"
+      ],
+      "jade_vs_off": [
+        [
+          1026,
+          441
+        ],
+        [
+          1026,
+          441
+        ]
+      ],
+      "unknown_structure_features": 68,
+      "category": "Machine(5) block.ae2.inscriber type=ae2:inscriber recipes=15",
+      "exit": 0,
+      "saved_versions": 119,
+      "source_unchanged": true,
+      "backup_members": 34
+    },
+    "reload": {
+      "lookups_preserved_slots": [
+        "r ae2:logic_processor",
+        "u ae2:printed_logic_processor",
+        "r ae2:logic_processor"
+      ],
+      "jade_vs_off": [
+        [
+          1026,
+          441
+        ],
+        [
+          1026,
+          441
+        ]
+      ],
+      "unknown_structure_features": 68,
+      "category": "Machine(5) block.ae2.inscriber type=ae2:inscriber recipes=15",
+      "exit": 0,
+      "saved_versions": 119,
+      "source_unchanged": true,
+      "backup_members": 0
+    }
+  },
+  "dedicated": {
+    "first": {
+      "lookups_preserved_slots": [
+        "r ae2:logic_processor",
+        "u ae2:printed_logic_processor",
+        "r ae2:logic_processor"
+      ],
+      "jade_vs_off": [
+        [
+          1026,
+          441
+        ],
+        [
+          1026,
+          441
+        ]
+      ],
+      "unknown_structure_features": 68,
+      "category": "Machine(5) block.ae2.inscriber type=ae2:inscriber recipes=15",
+      "exit": 0,
+      "server_exit": 0,
+      "saved_versions": 104,
+      "source_unchanged": true,
+      "joined_processors": 1,
+      "saved_processors": 2,
+      "empty_machine": true,
+      "decode_errors": 0
+    },
+    "reload": {
+      "lookups_preserved_slots": [
+        "r ae2:logic_processor",
+        "u ae2:printed_logic_processor",
+        "r ae2:logic_processor"
+      ],
+      "jade_vs_off": [
+        [
+          1026,
+          441
+        ],
+        [
+          1026,
+          441
+        ]
+      ],
+      "unknown_structure_features": 68,
+      "category": "Machine(5) block.ae2.inscriber type=ae2:inscriber recipes=15",
+      "exit": 0,
+      "server_exit": 0,
+      "saved_versions": 104,
+      "source_unchanged": true,
+      "joined_processors": 2,
+      "saved_processors": 2,
+      "empty_machine": true,
+      "decode_errors": 0
+    }
+  },
+  "observed_layout": {
+    "four_print": 4,
+    "three_assemble": 3,
+    "four_press_duplicate": 4,
+    "four_dust": 4,
+    "retained_press_text": 8,
+    "transfer_controls_visible": 0
+  },
+  "reviewed_outputs": [
+    "ae2:printed_logic_processor",
+    "ae2:printed_calculation_processor",
+    "ae2:printed_engineering_processor",
+    "ae2:printed_silicon",
+    "ae2:logic_processor",
+    "ae2:calculation_processor",
+    "ae2:engineering_processor",
+    "ae2:logic_processor_press",
+    "ae2:calculation_processor_press",
+    "ae2:engineering_processor_press",
+    "ae2:silicon_press",
+    "ae2:certus_quartz_dust",
+    "ae2:fluix_dust",
+    "ae2:ender_dust",
+    "ae2:sky_dust"
+  ],
+  "scope": "1280x720, English, assisted items. One guest per dedicated session. No dynamic Name Press or machine recipe transfer.",
+  "table_transfer": {
+    "grid": [
+      "minecraft:iron_ingot",
+      "minecraft:piston",
+      "minecraft:iron_ingot",
+      "minecraft:copper_ingot",
+      null,
+      "minecraft:iron_ingot",
+      "minecraft:iron_ingot",
+      "minecraft:piston",
+      "minecraft:iron_ingot"
+    ],
+    "output": "ae2:inscriber",
+    "collected": 1
+  },
+  "production": {
+    "offered": 1,
+    "item": "ae2:logic_processor",
+    "inputs_cleared": true,
+    "after_retry": 2
+  }
+}
