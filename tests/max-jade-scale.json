@@ -141,5 +141,23 @@
         "printed-u.png": "014db943516ee09c404afab23e56342b9af2ce3721aef3311208bea226a330b3"
       }
     }
+  },
+  "modpacks_upgrade": {
+    "before": "0.1.0-experimental.119.8.24",
+    "after": "0.1.0-experimental.119.8.25",
+    "via": "Modpacks",
+    "action": "Import",
+    "returned_to": "Home",
+    "instances": 1,
+    "archives": 2,
+    "selected": true,
+    "pin": "nightly-2026-12-28-a397cae",
+    "verified": 119,
+    "enabled": 86,
+    "native_enabled": 0,
+    "native_disabled": 33,
+    "newly_held": 0,
+    "scale": "1.2",
+    "settings_and_marker_preserved": true
   }
 }

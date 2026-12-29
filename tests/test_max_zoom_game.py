@@ -136,6 +136,17 @@ class TestZoomGame(unittest.TestCase):
                 "lootr:root", "lootr:1chest", "infinity_expedition_frontier:lootr_claim_1"})
         self.assertEqual(len(set(a["screenshots"] + b["screenshots"])), 4)
 
+    def test_modpacks_upgrade_keeps_one_selected_instance_and_native_choices(self):
+        proof = json.loads(Path(__file__).with_name("max-jade-scale.json").read_bytes())
+        gui = proof["modpacks_upgrade"]
+        self.assertEqual((gui["before"], gui["after"]), (RESULTS["version"], proof["version"]))
+        self.assertEqual((gui["via"], gui["action"], gui["returned_to"]), ("Modpacks", "Import", "Home"))
+        self.assertEqual((gui["instances"], gui["archives"], gui["verified"]), (1, 2, 119))
+        self.assertTrue(gui["selected"] and gui["settings_and_marker_preserved"])
+        self.assertEqual((gui["pin"], gui["scale"]), (proof["private_cli"]["instance_pin"], "1.2"))
+        self.assertEqual((gui["enabled"], gui["native_enabled"]), (86, 0))
+        self.assertEqual((gui["native_disabled"], gui["newly_held"]), (33, 0))
+
     def test_compact_jade_defaults_only_on_a_new_install(self):
         proof = json.loads(Path(__file__).with_name("max-jade-scale.json").read_bytes())
         meta = TAB["metadata"]("jade")
