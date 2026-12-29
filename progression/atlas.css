@@ -376,3 +376,53 @@ dialog:has(#network){width:min(570px,94vw)}
   #netOutput>div{flex-wrap:wrap}
   #recipeBar{gap:4px;flex-wrap:wrap}
 }
+
+/* Occultism field guide */
+#foliot{width:100%;padding:9px 10px;border-radius:7px;border:1px solid #8d79b5;color:#ebd7ff;background:linear-gradient(120deg,#48376c,#262747);font-weight:600}
+#foliot .pixel{width:28px;height:28px}
+#foliot i,.riteBooks i,.riteTiles b{margin-left:auto}
+#foliot:hover{border-color:#dbb3ff}
+dialog:has(#ritual){width:min(820px,94vw);background:radial-gradient(ellipse at 18% 20%,#34294b,#101b2b 63%);border-color:#66557a}
+#ritual{display:grid;grid-template-columns:1.1fr 1fr;gap:23px;align-items:start}
+.riteMain{min-width:0}
+#circle{display:grid;grid-template:repeat(9,1fr) / repeat(9,1fr);aspect-ratio:1;isolation:isolate;position:relative;padding:4px;gap:2px;border:1px solid #54486e;border-radius:10px;background:radial-gradient(#47315880,transparent 70%),#100e23}
+#circle:before{content:"";position:absolute;inset:3px;z-index:-1;background:linear-gradient(#9674ca25 1px,transparent 1px),linear-gradient(90deg,#9674ca25 1px,transparent 1px);background-size:calc(100% / 9) calc(100% / 9)}
+#circle button{position:relative;border:1px solid #7665ae;border-radius:5px;min-width:0;min-height:0;background:linear-gradient(#514381,#342956)}
+#circle button[data-piece=C],#circle button[data-piece=G]{border-color:#b47c46;background:linear-gradient(#80572d,#3e2920)}
+#circle button:is([data-piece=B],[data-piece=T],[data-piece=D],[data-piece=H]){border-color:#6b95c7;background:linear-gradient(#385583,#1a2d4b)}
+#circle button.muted{opacity:.68}
+#circle .pixel{width:86%;height:86%;position:absolute}
+#circle button[aria-pressed=true]{opacity:1;border-color:#63ebc8;background:linear-gradient(#206965,#123e40)}
+#circle button[aria-pressed=true]:after{content:"";position:absolute;right:2px;bottom:4px;border:solid #94ffdf;border-width:0 2px 2px 0;transform:rotate(45deg);width:4px;height:8px;filter:drop-shadow(0 1px 1px #011)}
+#circle button:hover,#circle button:focus-visible{border-color:#ffe4a8;box-shadow:0 0 12px #ffcf6b60;opacity:1}
+#riteReadout{text-align:center;font-size:13px;color:#e1ceff;margin:10px 0}
+.riteProgress{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12px;color:var(--mint)}
+#riteReset{font-size:12px;color:var(--sub);min-height:28px}
+#riteReset:hover{color:var(--gold)}
+.riteMeter{border-radius:3px;background:#313151;overflow:hidden}
+.riteMeter span{display:block;height:4px;background:linear-gradient(90deg,#ac8ffd,#66efcf)}
+#ritual .netTabs{margin:0 0 14px}
+#ritual .netTabs button{font-size:13px;min-height:33px}
+#riteText h3{font:22px var(--serif);color:#f8eada;margin:12px 0 7px}
+#content #riteText p{font-size:13px;margin:0 0 10px}
+#riteText dl{display:grid;grid-template-columns:1fr 1fr;row-gap:6px;font-size:13px;color:#d3e5ff}
+#riteText dd{margin:0;color:var(--mint)}
+#riteText dd:before{content:"→ ";color:#738aab}
+.riteTiles,.riteBooks{display:grid;gap:4px;margin:10px 0 13px}
+.riteTiles button,.riteBooks button{justify-content:start;min-height:36px;padding:3px 10px;font-size:13px;border-radius:5px;text-align:left}
+.riteTiles button{background:#1c2b40;border:1px solid #374861}
+.riteTiles button[aria-pressed=true]{border-color:#417f7f;background:#183c40}
+.riteTiles button:hover{border-color:var(--gold)}
+.riteTiles b{font-variant-numeric:tabular-nums;color:var(--mint)}
+.riteTiles .pixel,.riteBooks .pixel{width:26px;height:26px}
+.riteBooks button{color:#dccaff;background:#b89dff0e}
+.riteBooks button:hover{background:#b89dff24}
+#riteNext{color:var(--gold);font-weight:600;font-size:13px;min-height:30px;float:right}
+@media(max-width:760px){
+  dialog:has(#ritual){width:min(444px,94vw);max-height:95dvh}
+  #content:has(#ritual){padding:12px;max-height:calc(95dvh - 76px)}
+  #ritual{grid-template-columns:100%;gap:12px}
+  #circle{gap:1px}
+  #ritual .netTabs{position:sticky;top:-12px;background:#111b2d;z-index:1}
+  #ritual .netTabs button{font-size:12px}
+}

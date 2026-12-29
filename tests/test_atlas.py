@@ -324,7 +324,7 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(pot["grid"][4], "minecraft:water_bucket")
         self.assertEqual(pot["grid"].count("minecraft:iron_ingot"), 5)
         self.assertEqual(recipes["camp_kit"]["minecraft:torch"]["yield"], 4)
-        self.assertEqual(len(set().union(*recipes.values())), 49)
+        self.assertEqual(len(set().union(*recipes.values())), 56)
 
     def test_item_routing_keeps_import_bus_and_exact_xnet_recipes(self):
         card = next(node for chapter in build_atlas.catalog() for node in chapter["nodes"]
@@ -488,7 +488,8 @@ class AtlasTests(unittest.TestCase):
             re.DOTALL,
         )
         self.assertIn(build_atlas.catalog(), [json.loads(payload) for payload in payloads])
-        for marker in ("DATA", "atlas.css", "atlas-icons.js", "atlas-machines.js", "atlas-farm-icons.js", "atlas.js"):
+        for marker in ("DATA", "atlas.css", "atlas-icons.js", "atlas-machines.js", "atlas-farm-icons.js",
+                       "atlas-arcane-icons.js", "atlas-xnet.js", "atlas-foliot.js", "atlas.js"):
             self.assertNotIn(f"<!-- {marker} -->".encode(), rendered)
 
     def test_rust_table_uses_same_catalog_and_links(self):

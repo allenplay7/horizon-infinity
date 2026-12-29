@@ -102,7 +102,8 @@ def render():
     doc = (SRC / "atlas.html").read_text(encoding="utf8")
     data = json.dumps(catalog(), ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     for key, value in [("DATA", data), *[(name, (SRC / name).read_text(encoding="utf8"))
-                                         for name in ("atlas.css", "atlas-icons.js", "atlas-machines.js", "atlas-farm-icons.js", "atlas-xnet.js", "atlas.js")]]:
+                                         for name in ("atlas.css", "atlas-icons.js", "atlas-machines.js", "atlas-farm-icons.js",
+                                                      "atlas-arcane-icons.js", "atlas-xnet.js", "atlas-foliot.js", "atlas.js")]]:
         marker = "<!-- " + key + " -->"
         if doc.count(marker) != 1:
             raise ValueError(f"Invalid marker {key}")

@@ -163,7 +163,9 @@ const itemNames={drive:'ME Drive',terminal:'ME Terminal',oak_drawer:'Oak Drawer'
   import_bus:'ME Import Bus','1k_crafting_storage':'1k Crafting Storage','4k_crafting_storage':'4k Crafting Storage',
   cell_component_1k:'1k ME Storage Component',cell_component_4k:'4k ME Storage Component',cell_component_16k:'16k ME Storage Component',
   semi_dark_monitor:'Illuminated Panel',controller:'XNet Controller',machine_frame:'RFTools Machine Frame',
-  connector_blue:'Blue Connector',netcable_blue:'Blue Network Cable'}
+  connector_blue:'Blue Connector',netcable_blue:'Blue Network Cable',
+  chalk_white_impure:'Impure White Chalk',dictionary_of_spirits:'Dictionary of Spirits',brush:'Chalk Brush',
+  book_of_binding_foliot:'Foliot Binding Book',book_of_binding_bound_foliot:'Bound Foliot Book'}
 // Older in-game labels remain searchable in the browser.
 const aliases={oak_drawer:'Oak Kitchen Drawer'}
 function itemName(key){
@@ -179,20 +181,20 @@ function showRecipes(g,start=0,trail=[],guide=null){
   const sources={minecraft:'Minecraft',functionalstorage:'Functional Storage',storagedelight:'Storage Delight',
     craftingpad:'Crafting Pad',farmersdelight:'Farmer’s Delight',ironfurnaces:'Iron Furnaces',
     ae2:'Applied Energistics 2',mekanism:'Mekanism',mekanismgenerators:'Mekanism Generators',
-    xnet:'XNet',rftoolsbase:'RFTools Base'}
+    xnet:'XNet',rftoolsbase:'RFTools Base',occultism:'Occultism'}
   const art=id=>{
     const name=id.split(':')[1]
     return pixel(items[name]||name)
   }
   const label=id=>html(itemName(id.split(':')[1]))
   const parent=trail.at(-1)
-  const backLabel=parent?parent.recipe.title:guide?'XNet item line':''
+  const backLabel=parent?parent.recipe.title:guide?.title||''
   const back=backLabel?'<button id="recipeBack">'+icon('left')+'Back to '+html(backLabel)+'</button>':''
   dialog('Crafting recipes',back+'<div id="recipeBar" role="group" aria-label="Choose a recipe">'+
     group.map((r,i)=>'<button type="button" data-recipe="'+i+'" aria-controls="recipeCard" aria-label="'+html(r.title)+'" title="'+html(r.title)+'">'+art(r.result)+'</button>').join('')+
     '<small id="recipeCount"></small></div><div id="recipeCard" aria-live="polite"></div>')
   if(parent)$('recipeBack').onclick=()=>showRecipes(parent.quest,parent.index,trail.slice(0,-1),guide)
-  else if(guide)$('recipeBack').onclick=guide
+  else if(guide)$('recipeBack').onclick=guide.open
   function draw(i){
     const r=group[i],counts=new Map()
     for(const key of r.grid)if(key)counts.set(key,(counts.get(key)||0)+1)
@@ -263,6 +265,7 @@ function detail(){
     heading(g.gate?'Availability':'Objective')+'<p>'+html(g.gate||g.manual||('Open '+g.claims+' personal Lootr '+(g.claims===1?'container.':'containers.')))+'</p>'
   const recipes=g.recipes?'<button id="recipes" aria-haspopup="dialog">'+pixel('crafting_table')+'Crafting recipes <b>'+g.recipes.length+'</b>'+icon('right')+'</button>':''
   const network=g.id==='routing_test'?'<button id="xnet" aria-haspopup="dialog">'+pixel('controller')+'XNet build guide'+icon('right')+'</button>':''
+  const ritual=g.id==='arcane_network'?'<button id="foliot" aria-haspopup="dialog">'+pixel('golden_sacrificial_bowl')+'Foliot ritual guide'+icon('right')+'</button>':''
   const pinText=pinned(g)?'Unpin quest':'Pin quest'
   const steps=g.steps.map((s,i)=>'<label><input type="checkbox" data-step="'+i+'" '+(state.steps.includes(g.id+'/'+i)?'checked':'')+'><span>'+html(s)+'</span></label>').join('')
   const caution=g.caution?'<p class="caution">'+html(g.caution)+'</p>':''
@@ -273,7 +276,7 @@ function detail(){
   const caption=imported(g)?'Confirmed by your loaded save.':g.gate?'Excluded from completion.':done(g)?'Recorded in your journal.':'Journal only. Rewards come from play.'
   $('details').innerHTML='<div class="body"><div class="line"><small>'+icon(done(g)?'check':g.gate?'lock':'star')+status+'</small>'+
     '<button class="square" id="share" aria-label="Share quest" title="Share quest">'+icon('link')+'</button><button class="square" aria-label="'+pinText+'" title="'+pinText+'" id="pin" aria-pressed="'+pinned(g)+'">'+icon('pin')+'</button></div>'+
-    '<h2>'+html(g.title)+'</h2><p>'+html(g.intro)+'</p>'+trailMeter(g)+reward+requirement+recipes+network+caution+heading(g.gate?'Preparation':'Walkthrough')+
+    '<h2>'+html(g.title)+'</h2><p>'+html(g.intro)+'</p>'+trailMeter(g)+reward+requirement+ritual+recipes+network+caution+heading(g.gate?'Preparation':'Walkthrough')+
     '<div class="steps">'+steps+'</div><details><summary>Field tip</summary><p>'+html(g.tip)+'</p></details>'+extra+
     '<button id="back">'+icon('map')+'Back to map</button></div><div class="foot"><button class="cta" id="complete">'+icon(forward?'right':'check')+action+'</button><p>'+caption+'</p>'+
     (state.manual.includes(g.id)&&!imported(g)?'<button id="undo" class="undo">Undo completion</button>':'')+'</div>'
@@ -281,6 +284,7 @@ function detail(){
   $('share').onclick=()=>shareQuest(g)
   if(g.recipes)$('recipes').onclick=()=>showRecipes(g)
   if(network)$('xnet').onclick=()=>showNetwork()
+  if(ritual)$('foliot').onclick=()=>showFoliot()
   $('back').onclick=()=>scrollTo(0,0)
   $('pin').onclick=()=>{
     toggle(state.pinned,g.id)

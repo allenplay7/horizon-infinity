@@ -578,5 +578,86 @@
       ],
       "note": "Add the cell to the drive to store more items. Crafting Storage handles jobs separately."
     }
+  ],
+  "arcane_network": [
+    {
+      "title": "Dictionary of Spirits",
+      "result": "occultism:dictionary_of_spirits",
+      "yield": 1,
+      "grid": [
+        "occultism:datura_seeds", "minecraft:book", null,
+        null, null, null,
+        null, null, null
+      ],
+      "note": "Keep a second seed for planting. Open the Dictionary to inspect the Foliot pattern.",
+      "shapeless": true
+    },
+    {
+      "title": "Sacrificial Bowl",
+      "result": "occultism:sacrificial_bowl",
+      "yield": 1,
+      "grid": [
+        "occultism:otherstone", null, "occultism:otherstone",
+        "occultism:otherstone", "occultism:otherstone", "occultism:otherstone",
+        null, null, null
+      ],
+      "note": "Make five bowls from 25 Otherstone. Throw andesite into Spirit Fire to make Otherstone."
+    },
+    {
+      "title": "Golden Sacrificial Bowl",
+      "result": "occultism:golden_sacrificial_bowl",
+      "yield": 1,
+      "grid": [
+        "minecraft:gold_ingot", "minecraft:gold_ingot", "minecraft:gold_ingot",
+        "minecraft:gold_ingot", "occultism:sacrificial_bowl", "minecraft:gold_ingot",
+        "minecraft:gold_ingot", "minecraft:gold_ingot", "minecraft:gold_ingot"
+      ],
+      "note": "Upgrade one of the five bowls. Place this one in the center and keep the other four for offerings."
+    },
+    {
+      "title": "Impure White Chalk",
+      "result": "occultism:chalk_white_impure",
+      "yield": 1,
+      "grid": [
+        "occultism:burnt_otherstone", "occultism:otherworld_ashes", null,
+        "occultism:burnt_otherstone", "occultism:otherworld_ashes", null,
+        "occultism:burnt_otherstone", "occultism:otherworld_ashes", null
+      ],
+      "note": "Smelt Otherstone twice for Burnt Otherstone. Use Spirit Fire on Otherworld logs for ashes, then on the finished chalk to purify it."
+    },
+    {
+      "title": "Chalk Brush",
+      "result": "occultism:brush",
+      "yield": 1,
+      "grid": [
+        "minecraft:oak_planks", "minecraft:oak_planks", "minecraft:oak_planks",
+        "minecraft:white_wool", "minecraft:white_wool", "minecraft:string",
+        null, null, null
+      ],
+      "note": "Place the brush in one of the four outer bowls. The Foliot takes it as an offering."
+    },
+    {
+      "title": "Foliot Binding Book",
+      "result": "occultism:book_of_binding_foliot",
+      "yield": 1,
+      "grid": [
+        "occultism:purified_ink", "minecraft:blue_dye", "occultism:awakened_feather",
+        "minecraft:blue_dye", "occultism:taboo_book", "minecraft:blue_dye",
+        null, "minecraft:blue_dye", null
+      ],
+      "note": "Drop a book, black dye and a feather into Spirit Fire separately to get the Taboo Book, Purified Ink and Awakened Feather."
+    },
+    {
+      "title": "Bound Foliot Book",
+      "result": "occultism:book_of_binding_bound_foliot",
+      "yield": 1,
+      "grid": [
+        "occultism:book_of_binding_foliot", "occultism:dictionary_of_spirits", null,
+        null, null, null,
+        null, null, null
+      ],
+      "note": "Use this book on the golden bowl after placing the candles, drawing the chalk marks and filling all four offering bowls.",
+      "shapeless": true
+    }
   ]
 }

@@ -12,6 +12,12 @@ Press **J**, choose a chapter with **1–8** and click a quest to see what to ga
 
 To see the new icons, hover over a diamond and press **U** in JEI. Look for gold bands on the advanced XNet connectors. We [checked 16 new item models](../tests/max-xnet-items.json) alongside two original blue items in a barrel, saved and reopened the world. The [updated resource pack](max-xnet-items-trial.json) changes inventory models. All 119 mod files and the existing blockstates stayed the same. The [item routing test](../tests/max-xnet-route.json) below covers a single blue channel.
 
+### Build a Foliot circle
+
+Open [Beyond the portal → Arcane network](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network) in the browser Atlas. **Foliot ritual guide** shows a 9 × 9 top view. Use **Prepare** to make Spirit Fire and follow any of the seven recipe cards. **Draw** shows the four candles and 24 chalk marks. Mark one square at a time or use the group buttons. The layout belongs to the active journal and survives a reload when browser storage is available.
+
+Under **Offer**, the summoning player should fill all four bowls. Follow **Summon** to bind the book and set a delivery chest. Test the delivery in game before marking the challenge complete. Resetting the layout only clears the 33 tile marks. The in-game J guide has text instructions.
+
 ### Try a filtered XNet line
 
 Open [Digital storage → Item routing](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/routing_test) in the browser Atlas. Choose **XNet build guide** and select any of the eight blocks to see where it belongs. The guide includes the RFTools Machine Frame, controller, connector and cable recipes. **Operator setup** calculates two commands for this layout. You need an operator to create the barrel connections in this port. Enter your controller’s block coordinates and use a fresh item channel 0. The guide never sends commands to a server.
@@ -74,7 +80,7 @@ Use **Open Max 119.8.32 test** on the QA computer. Choose Max .32 in Modpacks an
 
 Press **J** and go to chapter 4. **Storage kit**, **Pattern workshop** and **Bulk grid** give a total of 58 XP when you hold the listed parts together. Keep your 1k Crafting Storage until the first two milestones register. **First signal**, **Item routing** and **Shift change** are manual challenges. Save the last one for a teammate.
 
-The browser companion has 49 illustrated recipes in 17 groups. Open **Pattern workshop → Crafting recipes**, select the ME Crafting Terminal ingredient and use **View ME Crafting Terminal recipe**. You can keep following ingredients and go back one recipe at a time. **Any order** means you can put those ingredients anywhere in the grid.
+The browser companion has 56 illustrated recipes in 18 groups. Open **Pattern workshop → Crafting recipes**, select the ME Crafting Terminal ingredient and use **View ME Crafting Terminal recipe**. You can keep following ingredients and go back one recipe at a time. **Any order** means you can put those ingredients anywhere in the grid.
 
 1. Power the drive and insert an item cell. Deposit 22 diamonds through the ME Terminal and right-click to take 11 back.
 2. Empty the furnace buffer chest. Attach an Import Bus to it and bring the cable to the back of the bus. Our hopper line smelted eight raw gold on one coal. All eight ingots appeared in storage.

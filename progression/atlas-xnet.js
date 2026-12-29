@@ -56,7 +56,7 @@ function showNetwork(saved){
     if(quest)$('netRecipe').onclick=()=>{
       const previous={part,values:inputs.map(f=>f.value),setup:!$('netSetup').hidden}
       const index=quest.recipes.findIndex(r=>r.result.split(':')[1]===key)
-      showRecipes(quest,index,[],()=>showNetwork(previous))
+      showRecipes(quest,index,[],{title:'XNet item line',open:()=>showNetwork(previous)})
     }
   }
   buttons.forEach((b,i)=>b.onclick=()=>{part=i;draw()})
