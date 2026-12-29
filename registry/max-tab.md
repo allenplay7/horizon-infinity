@@ -2,6 +2,20 @@
 
 **30 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
 
+## Max 119.8.34 in the private catalog
+
+On the QA computer, open **Max 119.8.34 test**. Import the .34 card in Modpacks into the new **Max1834** profile. Select Nightly **a397cae** from Dec 28 and review the 33 native projects before enabling them. Use a new world or a backup copy. If the card says RC1, you're looking at public Max.
+
+Press **J** for the eight chapters. Try **6** for the [live Enchantment checklist](#live-quest-checklists-in-max-119833) or **5** to check the five personal Treasure trail awards. The companion journal checks saved progress in Max1834 first. Local saves remain separate between profiles.
+
+### Keeping storage out of the furnace
+
+AE2 0.8.7-preview.13.5 removes the fuel property that ten devices inherited from barrels and seven tools inherited from sticks. JEI **R** still shows the 1k Crafting Storage recipe. **U** no longer suggests burning it. Jade identifies the enchanting table and the tool requirement. Some XNet connector recipes still show missing icons when you check diamond uses. The XNet archive includes only the blue connector item model.
+
+We [checked an empty furnace](../tests/max-ae2-fuel.json) in a copy of the .33 workshop. It rejected all 17 items and a diamond, and accepted coal, planks, a stick and a barrel. We recovered every stack and repeated five checks after restarting. The ME drive contents, 22 earned milestones, 100 personal claims and Smite I sword survived. The previous .33 warning below still applies to that build.
+
+The [eight updated files](max-ae2-fuel-trial.json) include AE2 and seven dependent manifests. The other 111 pins and the Atlas are unchanged. Fresh and upgrade tests used the stock 0.2.161 CLI and private catalog. Gameplay used the existing reviewed native build. These checks leave the public Modpacks screen and a fresh native build unverified.
+
 ## Live quest checklists in Max 119.8.33
 
 Open **Max 119.8.33 test** on the QA computer. Import Max from Modpacks into the separate Max1833 profile. Select the Dec 28 build **a397cae** and review the 33 native projects. Check that you trust each project before enabling it. The [private import and game check](../tests/max-trail-guide.json) covered a fresh CLI import and a .32 upgrade. Both retained all 119 projects.

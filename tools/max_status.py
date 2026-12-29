@@ -30,6 +30,7 @@ IMPORT_HINTS = {
     "atlas-storage": "Open the isolated launcher with the private Atlas storage catalog.",
     "atlas-terminal": "Open the isolated launcher with the private Atlas terminal catalog.",
     "atlas-trail": "Open the isolated launcher with the private Atlas Trail catalog.",
+    "ae2-fuel": "Open the isolated launcher with the private AE2 fuel catalog.",
 }
 VERSION = TRIAL["TRIAL"]["panels"]["version"]
 PACK = TAB["PACK_ID"]

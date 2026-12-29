@@ -2,9 +2,9 @@
 
 An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage network, explore new structures or start a factory.
 
-**[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [How to use it](registry/max-tab.md#live-quest-checklists-in-max-119833)
+**[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [How to use it](registry/max-tab.md#max-119834-in-the-private-catalog)
 
-Press **J** in private Max 119.8.33. Use **1–8** to jump between chapters and **↑ / ↓** to page through each guide. The item checklist updates as you gather materials. Try [Enchantment](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/enchanting_basics) in chapter 6. The browser Atlas includes 45 illustrated recipes across 17 quest groups.
+Press **J** in private Max 119.8.34. Use **1–8** to jump between chapters and **↑ / ↓** to page through each guide. The item checklist updates as you gather materials. Try [Enchantment](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/enchanting_basics) in chapter 6. The browser Atlas includes 45 illustrated recipes across 17 quest groups.
 
 - Open [Camp kit](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/camp_kit) and choose **Crafting recipes**. Select an ingredient to highlight its slots or open its recipe.
 - Pin a quest and open **Journal → Packing list** to check what you need to carry.

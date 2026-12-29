@@ -44,7 +44,7 @@ PROCESS_MODULES = {"infinity_expedition_mechanical", "infinity_materials", "infi
 VALOR_TARGETS = ("valor", *FEEDBACK_TARGETS)
 INTAKE_PORTS = {"ironfurnaces_foundry", "lootr"}
 NIGHTLY_TARGETS = ("nightly", *VALOR_TARGETS)
-TRIAL_TARGETS = ("panels", "inscriber", "zoom", "jade", "quest-atlas", "drawers", "atlas-resources", "atlas-drops", "atlas-storage", "atlas-terminal", "atlas-trail")
+TRIAL_TARGETS = ("panels", "inscriber", "zoom", "jade", "quest-atlas", "drawers", "atlas-resources", "atlas-drops", "atlas-storage", "atlas-terminal", "atlas-trail", "ae2-fuel")
 FLOWERS_TARGETS = ("flowers", "unified", *NIGHTLY_TARGETS)
 ATLAS_TARGETS = ("atlas", "unified", *NIGHTLY_TARGETS)
 PREFLIGHT_TARGETS = ("preflight", "flowers", "atlas", "unified", *NIGHTLY_TARGETS)
@@ -434,7 +434,7 @@ def overlays(source, worlds, *, art=False, atlas=False, nightly=False):
 
 
 def native_sources(target):
-    if target in ("inscriber", "zoom", "jade", "quest-atlas", "drawers", "atlas-resources", "atlas-drops", "atlas-storage", "atlas-terminal", "atlas-trail"):
+    if target in ("inscriber", "zoom", "jade", "quest-atlas", "drawers", "atlas-resources", "atlas-drops", "atlas-storage", "atlas-terminal", "atlas-trail", "ae2-fuel"):
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))
         return trial["inscriber_sources"]()
     result = LOCK["native_sources"].copy()
@@ -519,6 +519,9 @@ def drawer_trial():
 
 
 def metadata(target):
+    if target == "ae2-fuel":
+        trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["ae2_fuel_lock"]()
+        return metadata("atlas-trail") | {key: trial[key] for key in ("version", "sha256")}
     if target == "atlas-trail":
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["atlas_trail_lock"]()
         return metadata("atlas-terminal") | {key: trial[key] for key in ("version", "sha256")}

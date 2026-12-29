@@ -1,0 +1,47 @@
+{
+  "version": "0.1.0-experimental.119.8.34",
+  "sha256": "189b340f9f25d6db4cde817fc9a7b023253312a7c67a4055e4084f585f83fcce",
+  "parent_sha256": "b83141fccead9ae52c4f4158986623798f666c15bd4d9d72d797e9fbfbe3c26d",
+  "ae2": {
+    "kind": "mod",
+    "version": "0.8.7-preview.13.5",
+    "sha256": "5171e4ee7296af8c3247ef24bff2090061bf2255a7f9de60dc24dfb5731edee8"
+  },
+  "consumers": {
+    "infinity_core": {
+      "kind": "mod",
+      "version": "0.1.2-ae2qa.3",
+      "sha256": "7653a35a7d4248a46c7cf37506c3db6e23479fbc361fe2b68dee79f99f72cdb7"
+    },
+    "infinity_expedition": {
+      "kind": "mod",
+      "version": "0.1.1-ae2qa.3",
+      "sha256": "59934ea1d0c2092bd25aee901e428ba6062269c033d5d5a8f0c636cee4f94f4c"
+    },
+    "infinity_expedition_core": {
+      "kind": "mod",
+      "version": "0.1.2-ae2qa.3",
+      "sha256": "ff1af239c744521155242b60cfe1a9d0222a4e7bbf0fd836c4359be697bfd3b5"
+    },
+    "infinity_expedition_frontier": {
+      "kind": "mod",
+      "version": "0.1.3-ae2qa.3",
+      "sha256": "a12f49828ee5a1207a838ba14d28ac8fbb8755273d26f42cc93c173f56022873"
+    },
+    "infinity_expedition_harvest": {
+      "kind": "mod",
+      "version": "0.1.2-ae2qa.3",
+      "sha256": "6f5df33f1c3163964dfe59bed5a122adb9932bc4b03ce73e9cba7341d376bf18"
+    },
+    "infinity_expedition_mechanical": {
+      "kind": "mod",
+      "version": "0.1.1-ae2qa.3",
+      "sha256": "bde02ca92d492642bb1e8d8fee4b03fcc7993d685a5186881c45ba782fdb8767"
+    },
+    "infinity_workshop_capstone": {
+      "kind": "mod",
+      "version": "0.1.2-ae2qa.3",
+      "sha256": "7a5a5afdd7d7fd96d1ade977c55955126480632d2db9a8d0575a3d47d53e7298"
+    }
+  }
+}

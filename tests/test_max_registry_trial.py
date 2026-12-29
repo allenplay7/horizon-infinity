@@ -285,6 +285,76 @@ class TestRegistryTrial(unittest.TestCase):
                         "mods": [{"id": provider, "version": "0.1.13", "sha256": "2" * 64}]}
             self.assertEqual(tomllib.loads(archive.read("horizon-modpack.toml").decode()), expected)
 
+    def test_ae2_fuel_updates_only_the_reviewed_definitions(self):
+        members = TOOL["AE2_FUEL_MEMBERS"]
+        self.assertEqual(list(members.values()).count("minecraft:barrel"), 10)
+        self.assertEqual(list(members.values()).count("minecraft:stick"), 7)
+        before = {name: {"template": template, "components": {"test:retained": 1}}
+                  for name, template in members.items()}
+        after = deepcopy(before)
+        for row in after.values():
+            row["components"]["!minecraft:cooking_fuel"] = {}
+        TOOL["check_ae2_fuel_data"](before, after)
+        key = next(iter(before))
+        altered = deepcopy(after)
+        altered[key]["components"]["test:retained"] = 2
+        with self.assertRaisesRegex(ValueError, "changed beyond the component removal"):
+            TOOL["check_ae2_fuel_data"](before, altered)
+        with self.assertRaisesRegex(ValueError, "exact seventeen"):
+            TOOL["check_ae2_fuel_data"](before, {name: row for name, row in after.items() if name != key})
+
+    def test_ae2_fuel_relocks_only_data_consumer_metadata(self):
+        key, ae2 = "infinity_core", TOOL["AE2"]
+        version, target = "0.1.2-ae2qa.2", "0.1.2-ae2qa.3"
+        parent_ae2, target_ae2 = "0.8.7-preview.13.4", TOOL["AE2_FUEL_MOD_VERSION"]
+        source = BytesIO()
+        manifest = "\n".join((f'id = "{key}"', f'version = "{version}"', "",
+                              "[dependencies]", f'{ae2} = "={parent_ae2}"', 'infinity_nexus_core = "^1"'))
+        with ZipFile(source, "w") as original:
+            original.comment = b"reviewed"
+            original.writestr("horizon-mod.toml", manifest)
+            original.writestr("data/infinity_core/example.json", b"original bytes")
+        actual = TOOL["relock_fuel_consumer"](
+            key, source.getvalue(), {key: {"version": version}, ae2: {"version": parent_ae2}},
+            {key: target, ae2: target_ae2}, (ae2,),
+        )
+        with ZipFile(BytesIO(actual)) as updated:
+            self.assertEqual(updated.comment, b"reviewed")
+            self.assertEqual(updated.namelist(), ["horizon-mod.toml", "data/infinity_core/example.json"])
+            self.assertEqual(updated.read("data/infinity_core/example.json"), b"original bytes")
+            self.assertEqual(tomllib.loads(updated.read("horizon-mod.toml").decode()), {
+                "id": key, "version": target,
+                "dependencies": {ae2: "=" + target_ae2, "infinity_nexus_core": "^1"},
+            })
+
+    def test_ae2_fuel_lock_keeps_every_other_atlas_trail_pin(self):
+        rebuild = runpy.run_path(str(TOOL["ROOT"] / "tools/max_ae2_rebuild.py"))
+        ae2 = TOOL["AE2"]
+        provider = TOOL["WORLD_REGISTRATIONS"]
+        trail_lock = {
+            "version": TOOL["ATLAS_TRAIL_VERSION"], "parent_sha256": TOOL["ATLAS_TERMINAL"]["sha256"],
+            "sha256": "a" * 64, "base_members_sha256": "b" * 64,
+            "world_registrations": {"kind": "mod", "version": "0.1.13", "sha256": "c" * 64},
+        }
+        pins = TOOL["ae2_fuel_pins"]
+        with patch.dict(pins.__globals__, atlas_trail_lock=lambda trial=None: trail_lock):
+            previous = TOOL["atlas_trail_pins"]()
+            changes = {key: {"kind": "mod", "version": previous[key]["version"].removesuffix("-ae2qa.2") + "-ae2qa.3",
+                             "sha256": f"{i:064x}"} for i, key in enumerate(rebuild["CONSUMERS"], 1)}
+            ae2_pin = {"kind": "mod", "version": TOOL["AE2_FUEL_MOD_VERSION"], "sha256": "e" * 64}
+            lock = {"version": TOOL["AE2_FUEL_VERSION"], "parent_sha256": trail_lock["sha256"], "sha256": "d" * 64,
+                    "ae2": ae2_pin, "consumers": changes}
+            actual = pins(lock)
+            self.assertEqual(actual, previous | {ae2: ae2_pin} | changes)
+            self.assertEqual(actual[provider], trail_lock["world_registrations"])
+            self.assertEqual({key for key in actual if actual[key] != previous[key]}, {ae2, *changes})
+            with self.assertRaisesRegex(ValueError, "consumer set"):
+                pins(lock | {"consumers": {}})
+            with self.assertRaisesRegex(ValueError, "Invalid AE2 fuel package lock"):
+                pins(lock | {"parent_sha256": "0" * 64})
+        with self.assertRaisesRegex(ValueError, "one generation"):
+            TOOL["build"](b"", atlas_trail=True, ae2_fuel=True)
+
     def test_preserves_the_project_set(self):
         old = TAB["pins"]("apiary")
         new = TOOL["pins"]()

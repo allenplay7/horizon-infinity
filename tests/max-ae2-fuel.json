@@ -1,0 +1,198 @@
+{
+  "version": "0.1.0-experimental.119.8.34",
+  "sha256": "189b340f9f25d6db4cde817fc9a7b023253312a7c67a4055e4084f585f83fcce",
+  "unchanged_pins": 111,
+  "ae2": "0.8.7-preview.13.5",
+  "engine": "a397cae",
+  "saved_mods": 119,
+  "stock_launcher": {
+    "version": "0.2.161",
+    "cached": 119,
+    "native_held": 33,
+    "verified": 119,
+    "reimported": 119,
+    "editions": [
+      "horizon_infinity",
+      "horizon_infinity_max",
+      "horizon_infinity_plus"
+    ]
+  },
+  "fuel": [
+    {
+      "item": "ae2:16k_crafting_storage",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:1k_crafting_storage",
+      "accepted": false,
+      "count": 2,
+      "returned": true
+    },
+    {
+      "item": "ae2:256k_crafting_storage",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:4k_crafting_storage",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:64k_crafting_storage",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:crafting_accelerator",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:crafting_monitor",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:crafting_unit",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:interface",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:pattern_provider",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:certus_quartz_cutting_knife",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:certus_quartz_wrench",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:charged_staff",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:entropy_manipulator",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:nether_quartz_cutting_knife",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:nether_quartz_wrench",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "ae2:network_tool",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "minecraft:diamond",
+      "accepted": false,
+      "count": 9,
+      "returned": true
+    },
+    {
+      "item": "minecraft:coal",
+      "accepted": true,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "minecraft:oak_planks",
+      "accepted": true,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "minecraft:stick",
+      "accepted": true,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "minecraft:barrel",
+      "accepted": true,
+      "count": 1,
+      "returned": true
+    }
+  ],
+  "after_restart": [
+    {
+      "item": "ae2:1k_crafting_storage",
+      "accepted": false,
+      "count": 2,
+      "returned": true
+    },
+    {
+      "item": "ae2:charged_staff",
+      "accepted": false,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "minecraft:diamond",
+      "accepted": false,
+      "count": 9,
+      "returned": true
+    },
+    {
+      "item": "minecraft:coal",
+      "accepted": true,
+      "count": 1,
+      "returned": true
+    },
+    {
+      "item": "minecraft:stick",
+      "accepted": true,
+      "count": 1,
+      "returned": true
+    }
+  ],
+  "level_after_restart": 9,
+  "milestones": 22,
+  "sword": {
+    "minecraft:smite": 1
+  },
+  "personal_claims": 100,
+  "scope": [
+    "Assisted solo Survival using a copy of the .33 library, the game backup prompt and previously reviewed native builds. Kept both original 1k units. Supplied 16 other AE2 samples and four control fuels.",
+    "Tested an empty furnace fuel slot. Removed every accepted stack and checked the returned counts. Kept all 20 supplied samples in a separate barrel and verified them after restart.",
+    "Compared personal claims, awards, XP, inventory counts and sword enchantment to the .33 save. Checked the crafting CPU, drive and enchantment table.",
+    "Used stock launcher CLI with the private three-edition catalog. Public Modpacks installation and fresh native compilation remain unverified."
+  ]
+}

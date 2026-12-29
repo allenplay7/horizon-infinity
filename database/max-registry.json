@@ -1,7 +1,7 @@
 {
   "current": {
     "id": "horizon_infinity_max",
-    "candidate": "0.1.0-experimental.119.8.33",
+    "candidate": "0.1.0-experimental.119.8.34",
     "base": "nightly-2026-12-28-a397cae",
     "public_version": "0.1.0-rc.1",
     "listed": false,
@@ -20,7 +20,7 @@
     "gaps": {
       "ae2_horizon": {
         "reason": "version",
-        "required": "0.8.7-preview.13.4",
+        "required": "0.8.7-preview.13.5",
         "current": "0.8.7-preview.13.2",
         "owners": [
           "gtlux34"
@@ -52,37 +52,37 @@
       },
       "infinity_core": {
         "reason": "unlisted",
-        "required": "0.1.2-ae2qa.2",
+        "required": "0.1.2-ae2qa.3",
         "current": null,
         "owners": []
       },
       "infinity_expedition": {
         "reason": "unlisted",
-        "required": "0.1.1-ae2qa.2",
+        "required": "0.1.1-ae2qa.3",
         "current": null,
         "owners": []
       },
       "infinity_expedition_core": {
         "reason": "unlisted",
-        "required": "0.1.2-ae2qa.2",
+        "required": "0.1.2-ae2qa.3",
         "current": null,
         "owners": []
       },
       "infinity_expedition_frontier": {
         "reason": "unlisted",
-        "required": "0.1.3-ae2qa.2",
+        "required": "0.1.3-ae2qa.3",
         "current": null,
         "owners": []
       },
       "infinity_expedition_harvest": {
         "reason": "unlisted",
-        "required": "0.1.2-ae2qa.2",
+        "required": "0.1.2-ae2qa.3",
         "current": null,
         "owners": []
       },
       "infinity_expedition_mechanical": {
         "reason": "unlisted",
-        "required": "0.1.1-ae2qa.2",
+        "required": "0.1.1-ae2qa.3",
         "current": null,
         "owners": []
       },
@@ -134,7 +134,7 @@
       },
       "infinity_workshop_capstone": {
         "reason": "unlisted",
-        "required": "0.1.2-ae2qa.2",
+        "required": "0.1.2-ae2qa.3",
         "current": null,
         "owners": []
       },
@@ -239,7 +239,7 @@
         "id": "ae2_horizon",
         "name": "Applied Energistics 2 (unofficial Horizon port)",
         "kind": "mod",
-        "required": "0.8.7-preview.13.4",
+        "required": "0.8.7-preview.13.5",
         "current": "0.8.7-preview.13.2",
         "reason": "version",
         "signing_key_registered": false
@@ -599,7 +599,7 @@
         "id": "infinity_core",
         "name": "infinity_core",
         "kind": "mod",
-        "required": "0.1.2-ae2qa.2",
+        "required": "0.1.2-ae2qa.3",
         "current": null,
         "reason": "unlisted",
         "signing_key_registered": false
@@ -608,7 +608,7 @@
         "id": "infinity_expedition",
         "name": "infinity_expedition",
         "kind": "mod",
-        "required": "0.1.1-ae2qa.2",
+        "required": "0.1.1-ae2qa.3",
         "current": null,
         "reason": "unlisted",
         "signing_key_registered": false
@@ -617,7 +617,7 @@
         "id": "infinity_expedition_core",
         "name": "infinity_expedition_core",
         "kind": "mod",
-        "required": "0.1.2-ae2qa.2",
+        "required": "0.1.2-ae2qa.3",
         "current": null,
         "reason": "unlisted",
         "signing_key_registered": false
@@ -626,7 +626,7 @@
         "id": "infinity_expedition_frontier",
         "name": "infinity_expedition_frontier",
         "kind": "mod",
-        "required": "0.1.3-ae2qa.2",
+        "required": "0.1.3-ae2qa.3",
         "current": null,
         "reason": "unlisted",
         "signing_key_registered": false
@@ -635,7 +635,7 @@
         "id": "infinity_expedition_harvest",
         "name": "infinity_expedition_harvest",
         "kind": "mod",
-        "required": "0.1.2-ae2qa.2",
+        "required": "0.1.2-ae2qa.3",
         "current": null,
         "reason": "unlisted",
         "signing_key_registered": false
@@ -644,7 +644,7 @@
         "id": "infinity_expedition_mechanical",
         "name": "infinity_expedition_mechanical",
         "kind": "mod",
-        "required": "0.1.1-ae2qa.2",
+        "required": "0.1.1-ae2qa.3",
         "current": null,
         "reason": "unlisted",
         "signing_key_registered": false
@@ -716,7 +716,7 @@
         "id": "infinity_workshop_capstone",
         "name": "infinity_workshop_capstone",
         "kind": "mod",
-        "required": "0.1.2-ae2qa.2",
+        "required": "0.1.2-ae2qa.3",
         "current": null,
         "reason": "unlisted",
         "signing_key_registered": false

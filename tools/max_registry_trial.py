@@ -1,10 +1,10 @@
-"""Reproduce the private 119.8.20–119.8.33 registration trials from reviewed Max archives.
+"""Reproduce the private 119.8.20–119.8.34 registration trials from reviewed Max archives.
 
 This writes only a pack manifest and reviewed overrides. Local or unpublished
 mod archives are never added to the pack. No network or launcher access.
 """
 import argparse
-from copy import copy
+from copy import copy, deepcopy
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -48,6 +48,22 @@ WORLD_REGISTRATIONS = "infinity_local_world_registrations"
 ATLAS_TRAIL_VERSION = "0.1.0-experimental.119.8.33"
 ATLAS_TRAIL_PROVIDER_VERSION = "0.1.13"
 ATLAS_TRAIL_LOCK = ROOT / "registry/max-atlas-trail-trial.json"
+AE2_FUEL_VERSION = "0.1.0-experimental.119.8.34"
+AE2_FUEL_MOD_VERSION = "0.8.7-preview.13.5"
+AE2_FUEL_LOCK = ROOT / "registry/max-ae2-fuel-trial.json"
+AE2_FUEL_BARRELS = (
+    "16k_crafting_storage", "1k_crafting_storage", "256k_crafting_storage", "4k_crafting_storage",
+    "64k_crafting_storage", "crafting_accelerator", "crafting_monitor", "crafting_unit", "interface", "pattern_provider",
+)
+AE2_FUEL_STICKS = (
+    "certus_quartz_cutting_knife", "certus_quartz_wrench", "charged_staff", "entropy_manipulator",
+    "nether_quartz_cutting_knife", "nether_quartz_wrench", "network_tool",
+)
+AE2_FUEL_MEMBERS = {
+    f"data/ae2/horizon/block/{name}.json": "minecraft:barrel" for name in AE2_FUEL_BARRELS
+} | {
+    f"data/ae2/horizon/item/{name}.json": "minecraft:stick" for name in AE2_FUEL_STICKS
+}
 
 
 def pins(trial=TRIAL):
@@ -289,10 +305,54 @@ def atlas_trail_pins(trial=None):
     return atlas_terminal_pins() | {WORLD_REGISTRATIONS: dict(candidate)}
 
 
-def quest_atlas_pack(parent, *, resources=False, drops=False, storage=False, terminal=False, trail=False):
+def ae2_fuel_lock(trial=None):
+    """Read the reviewed .34 lock and check it against the .33 pins."""
+    if trial is None:
+        require(AE2_FUEL_LOCK.is_file(), "Supply the reviewed Max .34 lock at registry/max-ae2-fuel-trial.json")
+        trial = json.loads(AE2_FUEL_LOCK.read_bytes())
+    require(isinstance(trial, dict) and trial.keys() == {"version", "sha256", "parent_sha256", "ae2", "consumers"},
+            "Invalid AE2 fuel lock fields")
+    parent = atlas_trail_lock()
+    previous = atlas_trail_pins(parent)
+    candidate = trial["ae2"]
+    require(trial["version"] == AE2_FUEL_VERSION and trial["parent_sha256"] == parent["sha256"]
+            and isinstance(trial["sha256"], str) and PLAN["SHA"].fullmatch(trial["sha256"])
+            and trial["sha256"] != parent["sha256"]
+            and previous[AE2]["version"] == "0.8.7-preview.13.4"
+            and fuel_pin(candidate, previous[AE2], AE2_FUEL_MOD_VERSION), "Invalid AE2 fuel package lock")
+    consumers = trial["consumers"]
+    rebuild = runpy.run_path(str(ROOT / "tools/max_ae2_rebuild.py"))
+    require(isinstance(consumers, dict) and consumers.keys() == rebuild["CONSUMERS"].keys(),
+            "Invalid AE2 fuel consumer set")
+    for project, replacement in consumers.items():
+        pin = previous[project]
+        version = pin["version"]
+        require(version.endswith("-ae2qa.2")
+                and fuel_pin(replacement, pin, version.removesuffix("-ae2qa.2") + "-ae2qa.3"),
+                f"Invalid AE2 fuel consumer lock: {project}")
+    return trial
+
+
+def fuel_pin(pin, previous, version):
+    return (isinstance(pin, dict) and pin.keys() == previous.keys()
+            and previous["kind"] == pin["kind"] == "mod" and pin["version"] == version
+            and isinstance(pin["sha256"], str) and PLAN["SHA"].fullmatch(pin["sha256"])
+            and pin["sha256"] != previous["sha256"])
+
+
+def ae2_fuel_pins(trial=None):
+    lock = ae2_fuel_lock(trial)
+    return atlas_trail_pins() | {AE2: dict(lock["ae2"])} | {key: dict(pin) for key, pin in lock["consumers"].items()}
+
+
+def quest_atlas_pack(parent, *, resources=False, drops=False, storage=False, terminal=False, trail=False, fuel=False):
     """Change the pack version and reviewed mod pins, preserving all overrides."""
-    require(sum((resources, drops, storage, terminal, trail)) <= 1, "Choose one generation")
-    if trail:
+    require(sum((resources, drops, storage, terminal, trail, fuel)) <= 1, "Choose one generation")
+    if fuel:
+        source_lock, target_lock = atlas_trail_lock(), ae2_fuel_lock()
+        source_pins, target_pins = atlas_trail_pins, lambda: ae2_fuel_pins(target_lock)
+        source_name = "Atlas Trail"
+    elif trail:
         source_lock, target_lock = ATLAS_TERMINAL, atlas_trail_lock()
         source_pins, target_pins = atlas_terminal_pins, atlas_trail_pins
         source_name = "Atlas terminal"
@@ -392,6 +452,111 @@ def prepare_atlas_trail(parent_pack, parent_provider, provider, expected_provide
     return result, atlas_trail_lock(lock)
 
 
+def check_ae2_fuel_data(before, after):
+    """Confirm that the reviewed definitions only remove the template's cooking fuel."""
+    require(set(before) == set(after) == AE2_FUEL_MEMBERS.keys(), "Expected the exact seventeen AE2 fuel definitions")
+    for name, template in AE2_FUEL_MEMBERS.items():
+        expected = deepcopy(before[name])
+        require(expected.get("template") == template, f"Unexpected AE2 fuel template: {name}")
+        components = expected.setdefault("components", {})
+        require(isinstance(components, dict) and "!minecraft:cooking_fuel" not in components,
+                f"Unexpected AE2 fuel components: {name}")
+        components["!minecraft:cooking_fuel"] = {}
+        require(after[name] == expected, f"AE2 fuel definition changed beyond the component removal: {name}")
+
+
+def check_ae2_fuel_archive(parent, candidate):
+    rebuild = runpy.run_path(str(ROOT / "tools/max_ae2_rebuild.py"))
+    sdk = TAB["metadata"]("atlas-trail")["sdk"]
+    old_version = "0.8.7-preview.13.4"
+    with ZipFile(BytesIO(parent)) as old, ZipFile(BytesIO(candidate)) as new:
+        previous = rebuild["member_digests"](old)
+        current = rebuild["member_digests"](new)
+        require(previous.keys() == current.keys() and new.testzip() is None, "AE2 fuel archive member set changed")
+        changed = {name for name in previous if previous[name] != current[name]}
+        data = set(AE2_FUEL_MEMBERS)
+        require(data | {"Cargo.toml", "Cargo.lock", "horizon-mod.toml"} <= changed
+                <= data | rebuild["REBUILD_FILES"], "Unexpected AE2 fuel archive changes")
+        check_ae2_fuel_data({name: json.loads(old.read(name)) for name in data},
+                            {name: json.loads(new.read(name)) for name in data})
+        require(rebuild["check_manifest"](old, old_version, sdk)
+                == rebuild["check_manifest"](new, AE2_FUEL_MOD_VERSION, sdk),
+                "Unexpected AE2 fuel manifest change")
+        require(rebuild["check_cargo"](old, old_version, sdk)
+                == rebuild["check_cargo"](new, AE2_FUEL_MOD_VERSION, sdk),
+                "Unexpected AE2 fuel Cargo.toml change")
+        before_lock = tomllib.loads(old.read("Cargo.lock").decode())
+        after_lock = tomllib.loads(new.read("Cargo.lock").decode())
+        package, = [row for row in before_lock["package"] if row["name"] == "ae2-horizon-drive"]
+        require(package["version"] == old_version, "Unexpected parent AE2 Cargo.lock version")
+        package["version"] = AE2_FUEL_MOD_VERSION
+        require(before_lock == after_lock, "Unexpected AE2 fuel Cargo.lock change")
+
+
+def relock_fuel_consumer(project, original, previous, versions, parents):
+    """Change only the exact reviewed dependency and version fields of a data-only package."""
+    with ZipFile(BytesIO(original)) as old:
+        names = old.namelist()
+        manifest = old.read("horizon-mod.toml").decode()
+        before = tomllib.loads(manifest)
+        require(len(names) == len(set(names)) and old.testzip() is None
+                and before["id"] == project and before["version"] == previous[project]["version"]
+                and not {"wasm", "native"} & before.keys() and "mod.wasm" not in names,
+                f"Invalid parent data-only AE2 fuel consumer: {project}")
+        dependencies = before["dependencies"]
+        require(set(dependencies) & versions.keys() == set(parents), f"Unexpected AE2 fuel dependencies: {project}")
+        token = f'version = "{before["version"]}"'
+        require(manifest.count(token) == 1, f"Ambiguous AE2 fuel consumer version: {project}")
+        updated = manifest.replace(token, f'version = "{versions[project]}"', 1)
+        for parent in parents:
+            wanted = "=" + previous[parent]["version"]
+            token = f'{parent} = "{wanted}"'
+            require(dependencies[parent] == wanted and updated.count(token) == 1,
+                    f"Unreviewed AE2 fuel dependency {project} on {parent}")
+            new_version = "=" + versions[parent]
+            updated = updated.replace(token, f'{parent} = "{new_version}"', 1)
+            dependencies[parent] = new_version
+        before["version"] = versions[project]
+        require(tomllib.loads(updated) == before, f"Unexpected AE2 fuel consumer metadata: {project}")
+        buffer = BytesIO()
+        with ZipFile(buffer, "w") as candidate:
+            candidate.comment = old.comment
+            for member in old.infolist():
+                data = updated.encode() if member.filename == "horizon-mod.toml" else old.read(member)
+                candidate.writestr(copy(member), data)
+    return buffer.getvalue()
+
+
+def prepare_ae2_fuel(parent_pack_bytes, parent_archives, candidate_ae2_bytes, expected_ae2_sha256):
+    """Return the proposed .34 .hpack, lock and eight changed archives without writing files."""
+    parent = atlas_trail_lock()
+    require(sha256(parent_pack_bytes).hexdigest() == parent["sha256"], "Supply the exact Atlas Trail pack")
+    previous = atlas_trail_pins(parent)
+    rebuild = runpy.run_path(str(ROOT / "tools/max_ae2_rebuild.py"))
+    consumers = rebuild["CONSUMERS"]
+    require(parent_archives.keys() == {AE2, *consumers}, "Supply the reviewed AE2 and seven consumer archives")
+    for project, original in parent_archives.items():
+        require(sha256(original).hexdigest() == previous[project]["sha256"],
+                f"Wrong Atlas Trail archive for {project}")
+    candidate_sha = sha256(candidate_ae2_bytes).hexdigest()
+    require(candidate_sha == expected_ae2_sha256, "AE2 fuel archive differs from its reviewed SHA-256")
+    check_ae2_fuel_archive(parent_archives[AE2], candidate_ae2_bytes)
+    versions = {AE2: AE2_FUEL_MOD_VERSION}
+    for project in consumers:
+        version = previous[project]["version"]
+        require(version.endswith("-ae2qa.2"), f"Unexpected Atlas Trail consumer suffix: {project}")
+        versions[project] = version.removesuffix("-ae2qa.2") + "-ae2qa.3"
+    archives = {AE2: candidate_ae2_bytes}
+    for project, (_, parents) in consumers.items():
+        archives[project] = relock_fuel_consumer(project, parent_archives[project], previous, versions, parents)
+    pins = {project: dict(kind="mod", version=versions[project], sha256=sha256(archive).hexdigest())
+            for project, archive in archives.items()}
+    pack = rewrite_atlas_pack(parent_pack_bytes, parent["version"], AE2_FUEL_VERSION, previous, previous | pins)
+    lock = dict(version=AE2_FUEL_VERSION, sha256=sha256(pack).hexdigest(), parent_sha256=parent["sha256"],
+                ae2=pins[AE2], consumers={project: pins[project] for project in consumers})
+    return pack, ae2_fuel_lock(lock), archives
+
+
 def jade_default(parent):
     """Add the first-import Jade setting to a verified .24 pack."""
     require(sha256(parent).hexdigest() == JADE["parent_sha256"], "Supply the exact Zoom pack")
@@ -422,9 +587,14 @@ def jade_default(parent):
 
 
 def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, jade=False, quest_atlas=False,
-          atlas_resources=False, atlas_drops=False, atlas_storage=False, atlas_terminal=False, atlas_trail=False):
+          atlas_resources=False, atlas_drops=False, atlas_storage=False, atlas_terminal=False, atlas_trail=False,
+          ae2_fuel=False):
     require(sum((aligned, panels, inscriber, zoom, jade, quest_atlas, atlas_resources, atlas_drops,
-                 atlas_storage, atlas_terminal, atlas_trail)) <= 1, "Choose one generation")
+                 atlas_storage, atlas_terminal, atlas_trail, ae2_fuel)) <= 1, "Choose one generation")
+    if ae2_fuel:
+        if sha256(archive).hexdigest() == TRIAL["parent_sha256"]:
+            archive = build(archive, atlas_trail=True)
+        return quest_atlas_pack(archive, fuel=True)
     if atlas_trail:
         if sha256(archive).hexdigest() == TRIAL["parent_sha256"]:
             archive = build(archive, atlas_terminal=True)
@@ -474,7 +644,7 @@ def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("parent", type=Path, help="Reviewed Apiary pack, .29 for --atlas-drops, .30 for --atlas-storage, .31 for --atlas-terminal, or .32 for --atlas-trail")
+    parser.add_argument("parent", type=Path, help="Reviewed Apiary pack, .29 for --atlas-drops, .30 for --atlas-storage, .31 for --atlas-terminal,  .32 for --atlas-trail, or .33 for --ae2-fuel")
     trial = parser.add_mutually_exclusive_group()
     trial.add_argument("--aligned", action="store_true", help="Use .21 with the five recompiled WASM guests")
     trial.add_argument("--panels", action="store_true", help="Use .22 with the paired Core and Miner builds")
@@ -487,19 +657,21 @@ if __name__ == "__main__":
     trial.add_argument("--atlas-storage", action="store_true", help="Use .31 with AE2 block drops")
     trial.add_argument("--atlas-terminal", action="store_true", help="Use .32 with the AE2 terminal update")
     trial.add_argument("--atlas-trail", action="store_true", help="Use .33 with the upgraded in-game Atlas")
+    trial.add_argument("--ae2-fuel", action="store_true", help="Use .34 with the AE2 fuel definitions repair")
     parser.add_argument("--output", type=Path, help="Optional new private .hpack file. Never overwrites.")
     parser.add_argument("--native-receipt", type=Path, help="Optional launcher native-mods.json after review")
     args = parser.parse_args()
     data = build(args.parent.read_bytes(), aligned=args.aligned, panels=args.panels,
                  inscriber=args.inscriber, zoom=args.zoom, jade=args.jade, quest_atlas=args.quest_atlas,
                  atlas_resources=args.atlas_resources, atlas_drops=args.atlas_drops,
-                 atlas_storage=args.atlas_storage, atlas_terminal=args.atlas_terminal, atlas_trail=args.atlas_trail)
+                 atlas_storage=args.atlas_storage, atlas_terminal=args.atlas_terminal, atlas_trail=args.atlas_trail,
+                 ae2_fuel=args.ae2_fuel)
     if args.native_receipt:
         receipt = json.loads(args.native_receipt.read_bytes())
         print("Native projects checked",
               check_engine(receipt, inscriber=args.inscriber,
                            zoom=(args.zoom or args.jade or args.quest_atlas or args.atlas_resources
-                                 or args.atlas_drops or args.atlas_storage or args.atlas_terminal or args.atlas_trail)))
+                                 or args.atlas_drops or args.atlas_storage or args.atlas_terminal or args.atlas_trail or args.ae2_fuel)))
     if args.output:
         with args.output.open("xb") as handle:
             handle.write(data)
