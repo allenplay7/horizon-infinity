@@ -74,6 +74,99 @@ def version_matches(requirement, version):
     return result and (current_pre[0] == 1 or permits_pre)
 
 
+STOCK_COMPARATOR = re.compile(
+    r"(\^|~|>=|<=|>|<|=)? *(0|[1-9][0-9]*)"
+    r"(?:\.([xX*]|0|[1-9][0-9]*)(?:\.([xX*]|0|[1-9][0-9]*))?)?"
+    r"(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"
+    r"(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"
+)
+
+
+def _stock_numbers(parts):
+    numbers = tuple(int(part) for part in parts)
+    if any(number >= 2**64 for number in numbers):
+        raise ValueError("SemVer numeric component exceeds u64")
+    return numbers
+
+
+def _stock_prerelease(value):
+    if not value:
+        return (1, ())
+    parts = value.split(".")
+    if any(not part or (part.isdigit() and len(part) > 1 and part.startswith("0"))
+           for part in parts):
+        raise ValueError("invalid SemVer prerelease")
+    # Numeric identifiers sort by magnitude, even beyond u64.
+    return (0, tuple((0, len(part), part) if part.isdigit() else (1, 0, part)
+                     for part in parts))
+
+
+def stock_version_matches(requirement, version):
+    """Match a registry range as Horizon does. A file pin must be checked separately."""
+    if requirement == "" or requirement.strip(" ") in {"*", "x", "X"}:
+        return True  # Horizon treats STAR as unrestricted, including prereleases.
+    match = VERSION.fullmatch(version)
+    if not match:
+        raise ValueError(f"invalid provider version {version!r}")
+    major, minor, patch, prerelease, build = match.groups()
+    if build is not None and any(not part for part in build.split(".")):
+        raise ValueError("invalid SemVer build metadata")
+    current = _stock_numbers((major, minor or "0", patch or "0"))
+    current_pre = _stock_prerelease(prerelease)
+
+    terms = requirement.split(",")
+    if len(terms) > 32:
+        raise ValueError("too many SemVer comparators")
+    matches = True
+    permits_pre = False
+    for term in terms:
+        comparator = STOCK_COMPARATOR.fullmatch(term.strip(" "))
+        if not comparator:
+            raise ValueError(f"invalid SemVer comparator {term!r}")
+        op, major, minor, patch, prerelease, build = comparator.groups()
+        wildcard = {"*", "x", "X"}
+        if minor in wildcard:
+            if patch is not None and patch not in wildcard:
+                raise ValueError("numeric patch after minor wildcard")
+            minor = patch = None
+            op = op or "="
+        elif patch in wildcard:
+            patch = None
+            op = op or "="
+        if patch is None and (prerelease is not None or build is not None):
+            raise ValueError("SemVer suffix needs a complete comparator version")
+        base = _stock_numbers(part for part in (major, minor, patch) if part is not None)
+        pre = _stock_prerelease(prerelease)
+        permits_pre |= current == base and prerelease is not None
+        matches &= _stock_compare(op or "^", current, current_pre, base, pre)
+    return matches and (current_pre[0] == 1 or permits_pre)
+
+
+def _stock_compare(op, current, current_pre, base, pre):
+    length = len(base)
+    prefix = current[:length]
+    if op == "=":
+        return prefix == base and current_pre == pre
+    if op in (">", ">=", "<", "<="):
+        if prefix != base:
+            return prefix > base if op.startswith(">") else prefix < base
+        if current_pre == pre:
+            return op.endswith("=")
+        return length == 3 and (current_pre > pre if op.startswith(">") else current_pre < pre)
+    if op == "~":
+        if prefix[:2] != base[:2]:
+            return False
+        return current_pre >= pre if prefix == base else prefix > base
+
+    # Cargo caret requirements keep components through the first nonzero component.
+    if length < 3:
+        if current[0] != base[0]:
+            return False
+        return length == 1 or (current[1] >= base[1] if base[0] else current[1] == base[1])
+    pivot = next((i for i, number in enumerate(base) if number), 2)
+    return current[:pivot + 1] == base[:pivot + 1] and (current, current_pre) >= (base, pre)
+
+
 def file_digest(path):
     with path.open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()

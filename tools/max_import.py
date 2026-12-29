@@ -72,7 +72,6 @@ def preflight(index, target, *, public_files=None):
     blockers = TAB["blockers"]({**expected, PACK: pack_pin}, index)
     if blockers:
         raise ValueError(f"Catalog disagrees with the Max lock: {blockers}")
-    match_version = runpy.run_path(str(Path(__file__).with_name("audit-native.py")))["version_matches"]
     for project in index["projects"]:
         key = project["id"]
         if key not in expected:
@@ -88,14 +87,6 @@ def preflight(index, target, *, public_files=None):
                 if len(payload) != file["size"] or sha256(payload).hexdigest() != expected[key]["sha256"]:
                     raise ValueError(f"Mod archive differs from the reviewed lock: {key}")
                 check_local_format(key, expected[key]["kind"], release, payload)
-        for dependency in release.get("dependencies", []):
-            rule = dependency["version"]
-            if rule.startswith("="):
-                continue  # Exact pins, including build metadata, are checked by blockers.
-            pinned = expected.get(dependency["id"])
-            if (not pinned or not match_version(rule, pinned["version"])
-                    or dependency.get("sha256") not in (None, "", pinned["sha256"])):
-                raise ValueError(f"Catalog dependency mismatch: {key} needs {dependency['id']} {rule}")
     project = next(row for row in index["projects"] if row["id"] == PACK)
     versions = project["versions"]
     # Search/install selects a catalog release, not a caller-supplied version.

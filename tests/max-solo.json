@@ -1,0 +1,163 @@
+{
+  "version": "0.1.0-experimental.119.8.9",
+  "engine": "native-a397cae-7cf095e19548",
+  "mods": 119,
+  "native": 33,
+  "excluded": [],
+  "mode": "Assisted Survival, integrated server",
+  "world": "MaxSoloViewer",
+  "position": [
+    160.5,
+    110.0,
+    160.5
+  ],
+  "stations": {
+    "minecraft:smithing_table": [
+      162,
+      110,
+      160
+    ],
+    "minecraft:crafting_table": [
+      158,
+      110,
+      160
+    ],
+    "ironfurnaces:iron_furnace": [
+      160,
+      110,
+      162
+    ]
+  },
+  "jei": "0.10.12+foundry.17.5",
+  "jade": "0.1.4",
+  "foundry": {
+    "initial": {
+      "minecraft:coal": 1,
+      "minecraft:iron_ingot": 1,
+      "minecraft:raw_iron": 8
+    },
+    "input_after_reopen": [
+      1,
+      8
+    ],
+    "smelted": 8,
+    "xp_before_taken_empty": [
+      0,
+      6,
+      6
+    ]
+  },
+  "crafting": {
+    "missing": "minecraft:totem_of_undying",
+    "unchanged": true,
+    "grid_by_slot": [
+      "minecraft:echo_shard",
+      "minecraft:dragon_breath",
+      "minecraft:echo_shard",
+      "minecraft:heart_of_the_sea",
+      "infinity_workshop_capstone:frontier_beacon_core",
+      "minecraft:heart_of_the_sea",
+      "minecraft:netherite_ingot",
+      "minecraft:totem_of_undying",
+      "minecraft:netherite_ingot"
+    ],
+    "after_valor": {
+      "minecraft:glass_bottle": 1,
+      "minecraft:iron_ingot": 9,
+      "vaststar:valor_core": 1
+    },
+    "shift_plus_per_cell": 2,
+    "blocks_by_click": [
+      0,
+      1,
+      2
+    ]
+  },
+  "restart": {
+    "saved_furnace": {
+      "Recipe": "minecraft:gold_ingot_from_smelting_raw_gold",
+      "BurnTime": 1195,
+      "CookTime": 86,
+      "credit_present": false,
+      "items": {
+        "0": [
+          "minecraft:raw_gold",
+          4
+        ]
+      },
+      "chunk_sha256": "1bf299cbe35cea9d87bf34f5826cda19630db3d9e8fee469ca50e925558c73dd"
+    },
+    "resumed_raw": 2,
+    "resumed_output": 2,
+    "xp_saved_resumed_taken_empty_before_exit_saved": [
+      39,
+      39,
+      43,
+      43,
+      43,
+      43
+    ],
+    "before": {
+      "minecraft:glass_bottle": 1,
+      "minecraft:iron_block": 2,
+      "vaststar:valor_core": 1
+    },
+    "after": {
+      "minecraft:glass_bottle": 1,
+      "minecraft:gold_ingot": 4,
+      "minecraft:iron_block": 2,
+      "vaststar:valor_core": 1
+    },
+    "final_furnace": {
+      "Recipe": "",
+      "BurnTime": 93,
+      "CookTime": 0,
+      "credit_present": false,
+      "items": {},
+      "chunk_sha256": "1be8397d1ad0ab1dd9be7e288419ca7f0b0653f82e8d682c545a307a937dc25f"
+    }
+  },
+  "first": {
+    "jade": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1369,
+      "mod_name_pixels": 1269,
+      "panel_pixels": 105199
+    },
+    "screenshot_sha256": {
+      "hidden": "af7c152f5cec41103c5e1eb803aae17a695e52615148364ec12e7fffc9cb34a6",
+      "restored": "06ebd6fc7d5481234789be556d0f6b7115b90f3e0b9750fd48c14fc094873bff",
+      "iron-r": "984aae1449b3def4bba8be58ffe8d99d266309d749db318d3e73f3bb92099ee0",
+      "foundry-tab": "8de8d2077d0383d04d35419dcb944b35d00f76b229d8852c651ec61fef45e205",
+      "foundry-raw": "8df56409716e93906b312e88d31a5afb4c73dd65372f2f66ed7cc48a2bb12e83",
+      "progress": "1bd2bd38a94ee840303e088d2695b45fc75788469b664520e1ee5f9d07910816",
+      "uses": "4eb9d43cf895be9693fd03f99d6719f4c4d748638445caeae70736b3423ffc8a",
+      "missing": "b11518a0dd5a2b480d9af96f68d7b8b807d326bbd8479f6269e6de6be4e75741",
+      "grid": "8b5cafa11b57625d246d6af08adb46c42e89bfe70097015454761df6c79f84d3",
+      "recipe": "229f1fdcb7475e90a018d2756e9c591c74362fd62b1fe05e18a8e0760bc29d3a",
+      "result-1": "35351b1c4ad2f45624e22fad6f8f68de62032a99ca481d819fede5505dea8dc3",
+      "result-2": "b86aaede62cba751ef3a952fabc12c1ebde10740832d8ee55cd1ec1c0b3e8248"
+    }
+  },
+  "reopened": {
+    "jade": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1386,
+      "mod_name_pixels": 936,
+      "panel_pixels": 19547
+    },
+    "screenshot_sha256": {
+      "resume": "b623f95f34ea6646f36953bff1ada87347eb7410dab971433033d2097000a676",
+      "gold-done": "bfcf5ad104892f883c76333a0a6c859df9528a9a9bea7c42eec0ce364f7086b3",
+      "hidden": "bb1ccfdba9ad7e4368a93b1c99dfd1c3bbb591ebd31c87eddb6dd7c0a65b670f",
+      "restored": "5db3f1ee0f126e60192a1003ca3fdba4e63076acbe168093aaec2297d9ad797c",
+      "recipe": "922e1bee0e6bb50bf2bce8a7f1faec535fbe5bdd9986c7e399b1655d6b865dc7"
+    }
+  }
+}

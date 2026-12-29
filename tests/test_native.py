@@ -116,6 +116,41 @@ class NativeAuditTests(unittest.TestCase):
         self.assertFalse(matches("^0.8", "0.8.7-preview.12.1"))
         self.assertTrue(matches("^0.8.7-preview.1", "0.8.7-preview.12.1"))
 
+    def test_stock_semver_matching(self):
+        matches = audit_native.stock_version_matches
+        for rule, version, expected in (
+            ("^26.3", "26.3", True),
+            ("=26.0", "26", True),
+            ("=0.10.12+foundry.17.4", "0.10.12+foundry.17.5", True),
+            ("", "1.0.0-alpha", True),
+            (" x ", "1.0.0-alpha", True),
+            ("X", "1.0.0-alpha", True),
+            ("1.*.*", "1.3.0", True),
+            (">1.*", "2.0.0", True),
+            (">1.*", "1.9.0", False),
+            (">=1.2, <1.4", "1.3", True),
+            ("^1.2, >1.2.0-alpha", "1.2-beta", True),
+            (">=1.2, >1.2.0-alpha", "1.2-beta", False),
+            ("~1.2, >1.2.0-alpha", "1.2-beta", False),
+            ("~1.2.0, >1.2.1-alpha", "1.2.1-beta", True),
+            ("^0.8", "0.8.7-preview.12.1", False),
+            ("^0.8.7-preview.1", "0.8.7-preview.12.1", True),
+        ):
+            with self.subTest(rule=rule, version=version):
+                self.assertIs(matches(rule, version), expected)
+
+    def test_stock_semver_rejects_malformed_ranges(self):
+        matches = audit_native.stock_version_matches
+        for rule in ("*, >=1", "=1.2-alpha", "1.*.2", "=01.2.0", "\t=1.2.0",
+                     "=1.2.0+first..second", "1.2.0-alpha.01", "1.2.0,",
+                     ", ".join(["1"] * 33), "18446744073709551616"):
+            with self.subTest(rule=rule), self.assertRaises(ValueError):
+                matches(rule, "1.2.0")
+        for version in ("1.2.0+first..second", "1.2.0-alpha.01", "01.2"):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                matches("^1", version)
+
+
 
 if __name__ == "__main__":
     unittest.main()

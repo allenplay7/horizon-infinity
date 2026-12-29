@@ -369,6 +369,49 @@ class RegisteredTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Changed package"):
                 CHECK["check_profile"](home, expected, record, ROW)
 
+    def test_watch_checks_ranges_against_the_locked_edition_and_legacy_requirements(self):
+        pins = TAB["pins"]("feedback")
+        addon = "ends_delight"
+        dep = dict(id="farmersdelight", version="^0.5", sha256="")
+        row = dict(version=pins[addon]["version"], file=dict(sha256=pins[addon]["sha256"]),
+                   dependencies=[dep])
+        project = dict(id=addon, kind="mod", versions=[row])
+        index = dict(projects=[project], schema=1, revoked=[])
+
+        def gaps():
+            return WATCH["compare"](index, "feedback")["gaps"]
+
+        self.assertNotIn(addon, gaps())
+        dep["version"] = "^0.6"
+        self.assertEqual(gaps()[addon]["reason"], "dependency")
+        row["requires"], row["dependencies"] = row["dependencies"], []
+        self.assertEqual(gaps()[addon]["reason"], "dependency")
+        row["dependencies"] = [dict(dep, version=">=0.5, <0.6")]
+        self.assertNotIn(addon, gaps())
+        row["dependencies"] = []
+        for rule in ("", "*"):
+            dep["version"] = rule
+            self.assertNotIn(addon, gaps())
+            dep["id"] = "not_in_max"
+            self.assertEqual(gaps()[addon]["reason"], "dependency")
+            dep["id"] = "farmersdelight"
+
+    def test_dependency_file_requires_the_same_build_and_digest(self):
+        pins = TAB["pins"]("feedback")
+        key = "jei_hzn"
+        pin = pins[key]
+        match = TAB["dependency_fits"]
+        dep = dict(id=key, version=pin["version"], sha256=pin["sha256"])
+        self.assertTrue(match(dep, pins))
+        self.assertFalse(match(dict(dep, sha256="0" * 64), pins))
+        self.assertFalse(match(dict(dep, version="0.10.12"), pins))
+        self.assertTrue(match(dict(dep, sha256="", version="=0.10.12+foundry.17.4"), pins))
+        self.assertFalse(match(dict(dep, version="0.10.12+foundry.17.4"), pins))
+        self.assertFalse(match(dict(dep, sha256=None), pins))
+        self.assertFalse(match(dict(id=key, version="*"), pins))
+        self.assertTrue(match(dict(dep, sha256="", version="=0.10.12"), pins))
+        self.assertFalse(match(dict(dep, sha256="", version="bad rule"), pins))
+
     def test_loot_catalog_rejects_a_stale_frontier_dependency(self):
         pins = TAB["pins"]("loot")
         frontier = "infinity_expedition_frontier"
@@ -380,14 +423,14 @@ class RegisteredTests(unittest.TestCase):
             version=pins[frontier]["version"], file=dict(sha256=pins[frontier]["sha256"]))])
         row = project["versions"][0]
         index = dict(projects=[project], schema=1, revoked=[])
-        row["dependencies"] = [dict(id="lootr", version="=" + terrain["lootr"]["version"])]
+        row["dependencies"] = [dict(id="lootr", version="=" + terrain["lootr"]["version"], sha256="")]
         self.assertEqual(WATCH["compare"](index, "loot")["gaps"][frontier]["reason"], "dependency")
         dep = row["dependencies"][0]
         dep["version"] = "=" + pins["lootr"]["version"]
         self.assertNotIn(frontier, WATCH["compare"](index, "loot")["gaps"])
         dep["sha256"] = "0" * 64
         self.assertIn(frontier, WATCH["compare"](index, "loot")["gaps"])
-        row["dependencies"] = [dict(id="ironfurnaces_foundry", version="=0.3.5-dev.17")]
+        row["dependencies"] = [dict(id="ironfurnaces_foundry", version="=0.3.5-dev.17", sha256="")]
         self.assertNotIn(frontier, WATCH["compare"](index, "loot")["gaps"])
 
     def test_placement_changes_only_two_data_packages_after_loot(self):
@@ -531,6 +574,45 @@ class RegisteredTests(unittest.TestCase):
         self.assertEqual(after["players"]["LootEast"]["inventory"],
                          east["inventory"] | {"minecraft:gunpowder": 2})
         self.assertEqual(after["players"]["LootEast"]["remaining_personal_slots"], [])
+
+    def test_solo_matches_the_dedicated_viewers_and_recipe(self):
+        solo = json.loads((ROOT / "tests/max-solo.json").read_bytes())
+        multiplayer = json.loads((ROOT / "tests/max-feedback.json").read_bytes())
+        runtime = multiplayer["runtime_check"]
+        pins = TAB["pins"]("feedback")
+        self.assertEqual(solo["version"], TAB["metadata"]("feedback")["version"])
+        self.assertEqual((solo["version"], solo["engine"]), (runtime["version"], runtime["engine"]))
+        self.assertEqual((solo["mods"], solo["native"], solo["excluded"]), (119, 33, []))
+        self.assertEqual(solo["jei"], pins["jei_hzn"]["version"])
+        self.assertEqual(solo["jade"], pins["jade_horizon"]["version"])
+        for stage in ("first", "reopened"):
+            for field in ("title_pixels", "mod_name_pixels", "panel_pixels"):
+                self.assertGreater(solo[stage]["jade"][field], 0)
+        craft = solo["crafting"]
+        for field in ("missing", "grid_by_slot"):
+            self.assertEqual(craft[field], multiplayer["jei"][field])
+        self.assertTrue(craft["unchanged"])
+        self.assertEqual(craft["after_valor"], {"minecraft:iron_ingot": 9, "minecraft:glass_bottle": 1,
+                                              "vaststar:valor_core": 1})
+        self.assertEqual(craft["shift_plus_per_cell"], multiplayer["jei"]["shift_plus"]["per_slot"])
+        self.assertEqual(craft["blocks_by_click"], [0, 1, 2])
+
+    def test_foundry_inventory_and_xp_across_a_solo_restart(self):
+        solo = json.loads((ROOT / "tests/max-solo.json").read_bytes())
+        iron, gold = solo["foundry"], solo["restart"]
+        self.assertEqual(iron["input_after_reopen"], [1, iron["initial"]["minecraft:raw_iron"]])
+        self.assertEqual(iron["smelted"], iron["input_after_reopen"][-1])
+        self.assertEqual(iron["xp_before_taken_empty"], [0, 6, 6])
+        partial = gold["saved_furnace"]
+        self.assertGreater(partial["CookTime"], 0)
+        self.assertGreater(partial["BurnTime"], 0)
+        self.assertEqual(partial["items"], {"0": ["minecraft:raw_gold", 4]})
+        self.assertEqual(gold["resumed_raw"] + gold["resumed_output"], 4)
+        self.assertEqual(gold["after"], gold["before"] | {"minecraft:gold_ingot": 4})
+        self.assertEqual(gold["xp_saved_resumed_taken_empty_before_exit_saved"], [39, 39, 43, 43, 43, 43])
+        self.assertFalse(gold["final_furnace"]["credit_present"])
+        self.assertEqual(gold["final_furnace"]["items"], {})
+        self.assertEqual(gold["final_furnace"]["CookTime"], 0)
 
     def test_catalog_requires_exact_pack_and_dependency_rows(self):
         pins = [dict(id=k, version=p["version"], sha256=p["sha256"]) for k, p in PINS.items()]

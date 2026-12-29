@@ -246,7 +246,7 @@ class ImportSmokeTests(unittest.TestCase):
         for rule in ("=2.0.0", "^2"):
             with self.subTest(rule=rule):
                 row = self.catalog["projects"][0]["versions"][0]
-                row["dependencies"] = [{"id": "mod_1", "version": rule}]
+                row["dependencies"] = [{"id": "mod_1", "version": rule, "sha256": ""}]
                 self.index.write_text(json.dumps(self.catalog), encoding="utf-8")
                 launch = Mock()
                 with self.assertRaisesRegex(ValueError, "[Dd]ependency"):

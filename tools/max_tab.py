@@ -181,6 +181,29 @@ def pins(target):
     return result
 
 
+matches_version = runpy.run_path(str(ROOT / "tools/audit-native.py"))["stock_version_matches"]
+
+
+def dependency_fits(dep, expected):
+    """Check a registry dependency against the release Max actually selects."""
+    fields = ("id", "version", "sha256")
+    if not isinstance(dep, dict) or any(not isinstance(dep.get(field), str) for field in fields):
+        return False
+    pin = expected.get(dep["id"])
+    if not pin or pin["kind"] not in {"mod", "native-mod"}:
+        return False
+    rule = dep["version"]
+    if dep["sha256"]:
+        # File requirements name a concrete version, including its build suffix.
+        return rule == pin["version"] and dep["sha256"] == pin["sha256"]
+    # Digestless ranges follow Horizon's SemVer rules. The pack's own
+    # 119 file requirements still lock every build suffix and byte digest.
+    try:
+        return matches_version(rule, pin["version"])
+    except ValueError:
+        return False
+
+
 def blockers(expected, index):
     """Return every missing or mismatched pin. Reject ambiguous or revoked data."""
     projects = {p["id"]: p for p in index["projects"]}
@@ -204,23 +227,13 @@ def blockers(expected, index):
             result[key] = "version"
         elif versions[0]["file"]["sha256"] != pin["sha256"]:
             result[key] = "sha256"
-        else:
-            # Horizon filters a pack from search when the catalog's exact
-            # dependency rows still point at an earlier version of a mod.
-            for dep in versions[0].get("dependencies", []):
-                required = dep["version"]
-                if not required.startswith("="):
-                    continue
-                pinned = expected.get(dep["id"])
-                # An exact release pin can carry build metadata in the pack.
-                wanted = required[1:]
-                actual = pinned["version"] if pinned else ""
-                if "+" not in wanted:
-                    actual = actual.partition("+")[0]
-                if (not pinned or wanted != actual
-                        or (dep.get("sha256") and dep["sha256"] != pinned["sha256"])):
-                    result[key] = "dependency"
-                    break
+        elif pin["kind"] in {"mod", "native-mod"}:
+            # The launcher falls back to requires when dependencies is empty.
+            # A range satisfied only by another installed edition cannot satisfy Max.
+            release = versions[0]
+            requirements = release.get("dependencies") or release.get("requires", [])
+            if any(not dependency_fits(dep, expected) for dep in requirements):
+                result[key] = "dependency"
     return result
 
 

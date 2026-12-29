@@ -22,7 +22,17 @@ After approval in a separate lab profile, Horizon compiled all 33 native project
 - **Smithing** left the template and diamond sword untouched while the netherite ingot was missing. The full transfer produced one netherite sword.
 - **Jade** labeled the crafting and smithing tables and their Minecraft source. **Numpad 0** hid and restored the panel.
 
-The crafting message refers to the last server check. An unlearned recipe, an ambiguous recipe or a click before the response can give a neutral reminder to check the menu. These were assisted Survival checks on a loopback server. Solo and Foundry transfers on this exact revision still need a separate test.
+The crafting message refers to the last server check. An unlearned recipe, an ambiguous recipe or a click before the response can give a neutral reminder to check the menu. These were assisted Survival checks on a loopback server.
+
+## 119.8.9 in solo Survival
+
+The [solo test](../tests/max-solo.json) used the same 119 mods and all 33 native builds as the multiplayer client. Both runs bound 98 definitions. The test used commands for materials, recipe unlocks and a work area. It followed one world across a full client restart.
+
+- **JEI and Iron Furnaces** · Open the Iron Furnace, press **R** over an iron ingot and choose the Foundry raw iron recipe. **+** moved one raw iron. **Shift +** filled the input with all eight. Both transfers survived closing and reopening the furnace. With one coal supplied separately, collecting eight ingots raised XP from 0 to 6. Reopening the empty output paid nothing.
+- **Crafting** · **U** on the Frontier Beacon Core led to the Valor Core recipe. Trying it without the totem left the inventory untouched. With the totem, the grid, result and empty bottle matched multiplayer. Shift transfer filled two crafts, and **each Shift-click collected one iron block**. The second click completed the batch.
+- **Save and reopen** · The world saved with four raw gold cooking. After restart the furnace finished all four. Collecting them raised XP from 39 to 43 and reopening the empty furnace paid nothing. Other progression rewards had raised XP between tests. The final save contained four gold ingots, the Valor Core, its bottle and two iron blocks. **Jade** showed the changing furnace contents. **Numpad 0** hid and restored the overlay in both sessions, and **R** still opened the Valor Core recipe after restart.
+
+Both solo exits logged a dropped guest leave message. The second session reopened the first save successfully. The final saved inventory, XP, station locations and empty furnace were checked on disk.
 
 ## 119.8.8 in multiplayer
 
@@ -255,6 +265,12 @@ For 119.8.1 and later, `max_registered.py` reports missing and changed defaults 
 - A proposed Play check detects partial native builds, changed archive contents and missing installed projects while preserving optional disables. The checks used isolated Rust tests. A full graphical build and clean approved walkthrough are still needed.
 - Startup and crafting checks do not cover every machine or multiplayer interaction. Keep client and server builds matched.
 
+## Registry readiness for the 12 Infinity projects
+
+All 12 rebuilt archives [passed Horizon’s package checker](../tests/max-module-admission.json). The world registration archive references four originals and selects 98 definitions. Horizon removes build suffixes from seven dependency ranges. A fresh stock 0.2.151 CLI import with those normalized ranges verified the same 119 locked files, selected Max twice and left the 33 native projects off for review. This was a private catalog test.
+
+The public check now tests ranges against the provider pinned in Max, including older listings that use `requires`. Supplying another edition’s version cannot clear a Max dependency. Each pack requirement still needs the exact version and SHA-256. The [module report](../tools/max_module_admission.py) separates public versions in range from the exact builds tested here, including prerequisites inherited from another Infinity project. Foundry, Lootr, Mekanism and Occultism still lack a public version in range for these modules. The proposed order assumes the necessary provider releases, rights and registry approvals.
+
 ## Maintainer checks
 
 Start with the [reviewed registry snapshot](https://dl.playhorizon.dev/mods/objects/28e09971b9ca235fc20c43dba70fc9ebc79ef31216fe30b2a1d3191a20b87988) and the private index containing local file URLs for Max and its 35 unresolved projects. Use an unused path for the new index and a fresh, short folder for the CLI import. The module command rebuilds 12 local packages and checks all their hashes before exporting them to a new directory. The registration module includes [download references](../pack/world-originals.json) only. The catalog tool verifies the snapshot hash and keeps each public URL and signature. It also checks the ID, version, mod kind and API in each private archive against the listing. A correct SHA-256 alone missed a stale JEI SDK revision in the first trial. The check now rejects that input before the launcher creates an instance. In a graphical session, set `HORIZON_MOD_INDEX` to the resulting index in an isolated launcher profile. The import test below drives the stock CLI separately. Keep private files local. The last command fails until the public registry lists the exact pack and all its requirements.
@@ -266,6 +282,18 @@ python tools/max_import.py --launcher $launcher --index $combinedIndex --public-
 python tools/max_upgrade.py $homeDir --target feedback
 python tools/max_registered.py $homeDir $versions $instances --target feedback --require-resources --log $clientLog --server $serverFolder $serverLog --server-jars $serverJars
 python tools/watch-max.py --target feedback --require-listed
+```
+
+To check the 12 exports, use a new folder for the raw reports. Horizon’s checker can fetch the four originals to verify them. Use a separately verified public index for the readiness check. The commands below only read the archives and write local reports.
+
+```powershell
+New-Item -ItemType Directory -Path $checks -ErrorAction Stop | Out-Null
+foreach ($mod in Get-ChildItem -LiteralPath $newModuleFolder -Filter *.hmod) {
+    $report = & $checker horizon-mod check $mod.FullName --kind mod --json
+    if ($LASTEXITCODE) { throw "Failed to check $($mod.Name)" }
+    $report | Set-Content -LiteralPath (Join-Path $checks ($mod.BaseName + '.json')) -Encoding utf8NoBOM
+}
+python tools/max_module_admission.py --target feedback --modules $newModuleFolder --checks $checks --index $publicIndex
 ```
 
 To count generated plants, use the stopped fixed-biome Flowers world and logs from both runs.

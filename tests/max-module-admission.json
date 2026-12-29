@@ -1,0 +1,209 @@
+{
+  "checker_sha256": "0a61f9c727709b7d3218e23b371fb91e9d864048ea09e5e45a8bde59d84063a7",
+  "checked_modules": 12,
+  "normalized_requirements": 7,
+  "original_downloads_verified": 4,
+  "definitions": 98,
+  "catalog": "private",
+  "import_snapshot_sha256": "28e09971b9ca235fc20c43dba70fc9ebc79ef31216fe30b2a1d3191a20b87988",
+  "stock_cli": {
+    "launcher": "0.2.151",
+    "instance": "pack:horizon_infinity_max",
+    "verified": 119,
+    "enabled": 86,
+    "selection_checks": 2,
+    "sha256": "456da47a6727e7c4438114e3a121de4eddc17f8c28af9d478d95696273cc449c",
+    "public_downloads": 84,
+    "public_signatures_verified": 8,
+    "discovered_editions": [
+      "horizon_infinity",
+      "horizon_infinity_max",
+      "horizon_infinity_plus"
+    ],
+    "held_native": 33
+  },
+  "version": "0.1.0-experimental.119.8.9",
+  "index_sha256": "4b113a293aa1d717fb6ff2538b24a99127624e9ac20fa988704e136831dacbfe",
+  "matched": 84,
+  "modules": {
+    "infinity_core": {
+      "catalog": "unlisted",
+      "modules": [],
+      "no_public_version_in_range": [],
+      "external_pin_gaps": [
+        "ae2_horizon",
+        "infinity_nexus_core"
+      ],
+      "including_inherited": [
+        "ae2_horizon",
+        "infinity_nexus_core"
+      ]
+    },
+    "infinity_expedition": {
+      "catalog": "unlisted",
+      "modules": [],
+      "no_public_version_in_range": [],
+      "external_pin_gaps": [
+        "ae2_horizon"
+      ],
+      "including_inherited": [
+        "ae2_horizon"
+      ]
+    },
+    "infinity_expedition_core": {
+      "catalog": "unlisted",
+      "modules": [
+        "infinity_core",
+        "infinity_expedition"
+      ],
+      "no_public_version_in_range": [],
+      "external_pin_gaps": [],
+      "including_inherited": [
+        "ae2_horizon",
+        "infinity_nexus_core"
+      ]
+    },
+    "infinity_expedition_frontier": {
+      "catalog": "unlisted",
+      "modules": [
+        "infinity_expedition"
+      ],
+      "no_public_version_in_range": [
+        "ironfurnaces_foundry",
+        "lootr"
+      ],
+      "external_pin_gaps": [
+        "ironfurnaces_foundry",
+        "lootr"
+      ],
+      "including_inherited": [
+        "ae2_horizon",
+        "ironfurnaces_foundry",
+        "lootr"
+      ]
+    },
+    "infinity_expedition_harvest": {
+      "catalog": "unlisted",
+      "modules": [
+        "infinity_expedition"
+      ],
+      "no_public_version_in_range": [],
+      "external_pin_gaps": [
+        "dimstorage"
+      ],
+      "including_inherited": [
+        "ae2_horizon",
+        "dimstorage"
+      ]
+    },
+    "infinity_expedition_mechanical": {
+      "catalog": "unlisted",
+      "modules": [
+        "infinity_expedition"
+      ],
+      "no_public_version_in_range": [
+        "mekanism"
+      ],
+      "external_pin_gaps": [
+        "mekanism"
+      ],
+      "including_inherited": [
+        "ae2_horizon",
+        "mekanism"
+      ]
+    },
+    "infinity_local_world_registrations": {
+      "catalog": "unlisted",
+      "modules": [],
+      "no_public_version_in_range": [],
+      "external_pin_gaps": [],
+      "including_inherited": []
+    },
+    "infinity_materials": {
+      "catalog": "unlisted",
+      "modules": [],
+      "no_public_version_in_range": [
+        "mekanism"
+      ],
+      "external_pin_gaps": [
+        "mekanism"
+      ],
+      "including_inherited": [
+        "mekanism"
+      ]
+    },
+    "infinity_occultism_dusts": {
+      "catalog": "unlisted",
+      "modules": [],
+      "no_public_version_in_range": [
+        "occultism_horizon"
+      ],
+      "external_pin_gaps": [
+        "occultism_horizon"
+      ],
+      "including_inherited": [
+        "occultism_horizon"
+      ]
+    },
+    "infinity_power": {
+      "catalog": "unlisted",
+      "modules": [],
+      "no_public_version_in_range": [],
+      "external_pin_gaps": [
+        "powah"
+      ],
+      "including_inherited": [
+        "powah"
+      ]
+    },
+    "infinity_workshop": {
+      "catalog": "unlisted",
+      "modules": [],
+      "no_public_version_in_range": [
+        "mekanism"
+      ],
+      "external_pin_gaps": [
+        "mekanism"
+      ],
+      "including_inherited": [
+        "mekanism"
+      ]
+    },
+    "infinity_workshop_capstone": {
+      "catalog": "unlisted",
+      "modules": [
+        "infinity_expedition",
+        "infinity_materials",
+        "infinity_workshop"
+      ],
+      "no_public_version_in_range": [],
+      "external_pin_gaps": [],
+      "including_inherited": [
+        "ae2_horizon",
+        "mekanism"
+      ]
+    }
+  },
+  "proposed_order_after_clearance": [
+    [
+      "infinity_expedition",
+      "infinity_core",
+      "infinity_materials"
+    ],
+    [
+      "infinity_workshop",
+      "infinity_expedition_core",
+      "infinity_expedition_frontier"
+    ],
+    [
+      "infinity_expedition_harvest",
+      "infinity_expedition_mechanical",
+      "infinity_local_world_registrations"
+    ],
+    [
+      "infinity_occultism_dusts",
+      "infinity_power",
+      "infinity_workshop_capstone"
+    ]
+  ]
+}

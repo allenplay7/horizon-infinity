@@ -8,7 +8,7 @@ Open **Mods → Horizon → Modpacks**, search for **Horizon Infinity**, and cho
 
 ![Infinity Core, Resonance Relay, silver ingot, refined glowstone ingot and Frontier Beacon Core](integrations/textures/infinity-items.png)
 
-**[Max 119 through Modpacks](registry/max-tab.md)** · Public Max still installs 56 mods. The [private 119.8.9 test](registry/max-tab.md#11989-in-multiplayer) installs 119 in stock Horizon Launcher 0.2.151 using 84 public releases and 35 local files. The launcher also downloads four originals for 98 structure and biome definitions. In multiplayer, JEI warned about missing ingredients and transferred complete crafting and smithing recipes. Jade identified both tables. Use a fresh profile and keep older worlds on their original versions.
+**[Max 119 through Modpacks](registry/max-tab.md)** · Public Max still installs 56 mods. The [private 119.8.9 test](registry/max-tab.md#11989-in-multiplayer) installs 119 in stock Horizon Launcher 0.2.151 using 84 public releases and 35 local files. The launcher also downloads four originals for 98 structure and biome definitions. JEI transferred crafting recipes in both modes, smithing in multiplayer and furnace inputs in [solo Survival](registry/max-tab.md#11989-in-solo-survival). Jade worked before and after a restart. Shift-click crafting outputs once per craft. Use a fresh profile and keep older worlds on their original versions.
 
 **[Download RC3 for full Outlands and Workshop](https://github.com/allenplay7/horizon-infinity/releases/download/v0.1.0-rc.3/Horizon-Infinity-0.1.0-rc.3.zip)** · [What changed and how to update](docs/rc3.md) · [Windows setup](docs/setup.md)
 
