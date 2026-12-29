@@ -214,7 +214,7 @@ def verify(world_packs=None, *, target="registered", output=None, world_module=N
     if target not in TARGETS:
         raise ValueError("Unknown Infinity module version")
     if (target in TAB["GEM_TARGETS"]) != (world_module is not None):
-        raise ValueError("Only world-gems, kitchen and juicer require and accept --world-module")
+        raise ValueError("Only world-gems, kitchen, juicer, garden and orchard require and accept --world-module")
     tab = TAB
     pins = tab["pins"](target)
     references = target in REFERENCE_TARGETS
@@ -276,11 +276,11 @@ def verify(world_packs=None, *, target="registered", output=None, world_module=N
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--world-module", type=Path, help="Reviewed World Registrations hmod for world-gems, kitchen or juicer")
+    parser.add_argument("--world-module", type=Path, help="Reviewed World Registrations hmod for world-gems, kitchen, juicer, garden or orchard")
     parser.add_argument("--world-packs", type=Path,
                         help="Directory of the five locked local world ZIPs for verifying the companion")
     parser.add_argument("--target", choices=TARGETS, default="registered",
-                        help="Use juicer for 119.8.14 or kitchen for 119.8.13")
+                        help="Use orchard for 119.8.17 or juicer for 119.8.14")
     parser.add_argument("--output", type=Path,
                         help="New directory for the 12 verified local modules in a reference-based target")
     args = parser.parse_args()

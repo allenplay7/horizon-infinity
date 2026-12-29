@@ -1,0 +1,458 @@
+{
+  "approved_qa_only": true,
+  "assistance": "Prepared kitchen, test platform, ingredients, tools and ores. Player crafted, cooked and mined in Survival.",
+  "backup_files": 32,
+  "catalog": "1102602e246c5c5fd84cfc8900f5ed6239be63ca013ec6b274c97d18b430c28d",
+  "changed": [
+    "infinity_local_world_registrations",
+    "powah",
+    "regions_unexplored"
+  ],
+  "compiled": 33,
+  "counts": {
+    "mod": {
+      "expected": 86,
+      "matched": 68
+    },
+    "native-mod": {
+      "expected": 33,
+      "matched": 25
+    }
+  },
+  "dedicated": {
+    "archives": 71,
+    "hyacinth_verified": true,
+    "mods": 104,
+    "placements_verified": 6,
+    "registrations": {
+      "bound": 98,
+      "definitions": 98,
+      "originals": 4,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    },
+    "saved": true,
+    "tall_flowers": {
+      "cache": "c15a264e97a8d554",
+      "configured": "regions_unexplored:patch_tall_flowers",
+      "placed": "regions_unexplored:tall_flowers",
+      "provider_sha256": "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e",
+      "verified": true
+    },
+    "terrain": {
+      "definitions": {
+        "overworld": {
+          "matched_biomes": 123,
+          "ore_features": 11,
+          "original_reference_features": 29,
+          "reference_biome": "minecraft:plains"
+        },
+        "the_end": {
+          "matched_biomes": 5,
+          "ore_features": 9,
+          "original_reference_features": 0,
+          "reference_biome": "minecraft:the_end"
+        },
+        "the_nether": {
+          "matched_biomes": 10,
+          "ore_features": 8,
+          "original_reference_features": 0,
+          "reference_biome": "minecraft:nether_wastes"
+        }
+      },
+      "source": "embedded pack and cached placements"
+    },
+    "wasm": 16
+  },
+  "enabled": 119,
+  "exact_save_ids": 119,
+  "excluded": [],
+  "install": {
+    "discovered_editions": [
+      "horizon_infinity",
+      "horizon_infinity_max",
+      "horizon_infinity_plus"
+    ],
+    "embedded_assets_verified": 15,
+    "enabled": 86,
+    "held_native": [
+      "bigreactors",
+      "carryon",
+      "computercraft",
+      "craftingpad",
+      "dimstorage",
+      "easymagic",
+      "elevatorid",
+      "enderstorage",
+      "expandeddelight",
+      "farmersdelight",
+      "functionalstorage",
+      "gateways",
+      "grindenchantments",
+      "integrateddynamics",
+      "ironfurnaces_foundry",
+      "jei_hzn",
+      "lootr",
+      "mekanism",
+      "mekanismtools",
+      "mininggadgets",
+      "mysticalagriculture",
+      "occultism_horizon",
+      "powah",
+      "radiantgear",
+      "rftoolsbase",
+      "rftoolsbuilder",
+      "storagedelight",
+      "things",
+      "toms_storage",
+      "trinkets",
+      "universalbonemeal",
+      "xnet",
+      "yungsbridges"
+    ],
+    "id": "horizon_infinity_max",
+    "instance": "pack:horizon_infinity_max",
+    "ok": true,
+    "public_downloads": 93,
+    "public_signatures_verified": 11,
+    "registrations": {
+      "definitions": 98,
+      "originals": 4,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    },
+    "selected_version": "nightly-2026-12-28-a397cae",
+    "selection_checks": 2,
+    "sha256": "5c154ba5aad3db584404b71ecc1c45f125471afa48618d45e8c027a9d83b622c",
+    "target": "orchard",
+    "verified": 119,
+    "version": "0.1.0-experimental.119.8.17"
+  },
+  "live_index": "a4279593c9254fb105779455ad1bd4405b8161edd6d5448513079061403720f2",
+  "local_files": 26,
+  "native_engine": "native-a397cae-b722a5a7d7a0",
+  "native_libraries": 35,
+  "powah_chests": {
+    "mods": {
+      "infinity_local_world_registrations": "0.1.6",
+      "powah": "0.2.78"
+    },
+    "ore_blocks": {
+      "48,202,128": "powah:uraninite_ore_poor",
+      "56,202,128": "powah:uraninite_ore",
+      "64,202,128": "powah:uraninite_ore_dense",
+      "72,202,128": "powah:deepslate_uraninite_ore_poor",
+      "80,202,128": "powah:deepslate_uraninite_ore",
+      "88,202,128": "powah:deepslate_uraninite_ore_dense"
+    },
+    "results": {
+      "ordinary": {
+        "chest": [
+          112,
+          202,
+          128
+        ],
+        "slots": {
+          "0": [
+            "powah:uraninite_raw",
+            1
+          ],
+          "1": [
+            "powah:uraninite_raw",
+            2
+          ],
+          "2": [
+            "powah:uraninite_raw",
+            4
+          ],
+          "3": [
+            "powah:uraninite_raw",
+            1
+          ],
+          "4": [
+            "powah:uraninite_raw",
+            2
+          ],
+          "5": [
+            "powah:uraninite_raw",
+            4
+          ],
+          "8": [
+            "minecraft:cobblestone",
+            1
+          ]
+        }
+      },
+      "silk_touch": {
+        "chest": [
+          112,
+          202,
+          136
+        ],
+        "slots": {
+          "0": [
+            "powah:uraninite_ore_poor",
+            1
+          ],
+          "1": [
+            "powah:uraninite_ore",
+            1
+          ],
+          "2": [
+            "powah:uraninite_ore_dense",
+            1
+          ],
+          "3": [
+            "powah:deepslate_uraninite_ore_poor",
+            1
+          ],
+          "4": [
+            "powah:deepslate_uraninite_ore",
+            1
+          ],
+          "5": [
+            "powah:deepslate_uraninite_ore_dense",
+            1
+          ],
+          "8": [
+            "minecraft:stone",
+            1
+          ]
+        }
+      }
+    },
+    "source_chunks_sha256": {
+      "3,8": "45ba15f35b19c482c5fd0b319e861454f5dfedc5ec13e3f62f03dd13c29fd201",
+      "4,8": "61896e1a31b9c68377e76e97f0054d26eab06f7f2f834414e51fabb2e61b4712",
+      "5,8": "2b9c6203937727928b940609a0136c2a292d03f0038d79b1fdb5bca917676b6e",
+      "6,8": "cc84dc2bd9e0e03ec212ef9535e5ef08a7b02685beb59f978be4a38c5696567a",
+      "7,8": "90df2d572e919836adc45832747d1459e3c3df10722fed182dec9c3b2355e74d"
+    },
+    "vanilla_control": [
+      96,
+      202,
+      128
+    ],
+    "verified": true,
+    "world": "MaxPowahTop",
+    "world_packs": [
+      "mod/infinity_local_world_registrations:data/infinity_local_world_registrations/datapacks/silent_gems_features",
+      "vanilla",
+      "mod/infinity_local_world_registrations:data/infinity_local_world_registrations/datapacks/powah_ore_loot"
+    ]
+  },
+  "powah_survival": [
+    {
+      "ore": "powah:uraninite_ore_poor",
+      "received": {
+        "powah:uraninite_raw": 1
+      },
+      "tool": "ordinary"
+    },
+    {
+      "ore": "powah:uraninite_ore",
+      "received": {
+        "powah:uraninite_raw": 2
+      },
+      "tool": "ordinary"
+    },
+    {
+      "ore": "powah:uraninite_ore_dense",
+      "received": {
+        "powah:uraninite_raw": 4
+      },
+      "tool": "ordinary"
+    },
+    {
+      "ore": "powah:deepslate_uraninite_ore_poor",
+      "received": {
+        "powah:uraninite_raw": 1
+      },
+      "tool": "ordinary"
+    },
+    {
+      "ore": "powah:deepslate_uraninite_ore",
+      "received": {
+        "powah:uraninite_raw": 2
+      },
+      "tool": "ordinary"
+    },
+    {
+      "ore": "powah:deepslate_uraninite_ore_dense",
+      "received": {
+        "powah:uraninite_raw": 4
+      },
+      "tool": "ordinary"
+    },
+    {
+      "ore": "powah:uraninite_ore_poor",
+      "received": {
+        "powah:uraninite_ore_poor": 1
+      },
+      "tool": "silk_touch"
+    },
+    {
+      "ore": "powah:uraninite_ore",
+      "received": {
+        "powah:uraninite_ore": 1
+      },
+      "tool": "silk_touch"
+    },
+    {
+      "ore": "powah:uraninite_ore_dense",
+      "received": {
+        "powah:uraninite_ore_dense": 1
+      },
+      "tool": "silk_touch"
+    },
+    {
+      "ore": "powah:deepslate_uraninite_ore_poor",
+      "received": {
+        "powah:deepslate_uraninite_ore_poor": 1
+      },
+      "tool": "silk_touch"
+    },
+    {
+      "ore": "powah:deepslate_uraninite_ore",
+      "received": {
+        "powah:deepslate_uraninite_ore": 1
+      },
+      "tool": "silk_touch"
+    },
+    {
+      "ore": "powah:deepslate_uraninite_ore_dense",
+      "received": {
+        "powah:deepslate_uraninite_ore_dense": 1
+      },
+      "tool": "silk_touch"
+    }
+  ],
+  "public_listing": false,
+  "registry_gaps": {
+    "sha256": 3,
+    "unlisted": 12,
+    "version": 11
+  },
+  "reopened": true,
+  "runtime": {
+    "client_only": 15,
+    "enabled_mods": 119,
+    "hyacinth_verified": true,
+    "placements_verified": 6,
+    "recipe_viewer": "jei_hzn",
+    "registrations": {
+      "bound": 98,
+      "definitions": 98,
+      "originals": 4,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    },
+    "server_set": 104,
+    "terrain": {
+      "definitions": {
+        "overworld": {
+          "matched_biomes": 123,
+          "ore_features": 11,
+          "original_reference_features": 29,
+          "reference_biome": "minecraft:plains"
+        },
+        "the_end": {
+          "matched_biomes": 5,
+          "ore_features": 9,
+          "original_reference_features": 0,
+          "reference_biome": "minecraft:the_end"
+        },
+        "the_nether": {
+          "matched_biomes": 10,
+          "ore_features": 8,
+          "original_reference_features": 0,
+          "reference_biome": "minecraft:nether_wastes"
+        }
+      },
+      "source": "embedded pack and cached placements"
+    },
+    "texture_layers": {
+      "declarations": 6,
+      "fallback": false,
+      "providers": [
+        "expandeddelight",
+        "farmersdelight",
+        "things",
+        "toms_storage"
+      ]
+    },
+    "toggle": "key.keyboard.keypad.0",
+    "tooltip": "jade_horizon"
+  },
+  "saved_inventory": {
+    "expandeddelight:apple_juice": 3,
+    "expandeddelight:cinnamon_apples": 3,
+    "expandeddelight:ground_cinnamon": 1,
+    "farmersdelight:stuffed_pumpkin": 1,
+    "farmersdelight:stuffed_pumpkin_block": 1,
+    "minecraft:bucket": 2,
+    "minecraft:crafting_table": 3,
+    "minecraft:diamond_pickaxe": 1,
+    "minecraft:glass_bottle": 1,
+    "minecraft:iron_block": 3,
+    "minecraft:netherite_pickaxe": 1,
+    "powah:deepslate_uraninite_ore": 1,
+    "powah:deepslate_uraninite_ore_dense": 1,
+    "powah:deepslate_uraninite_ore_poor": 1,
+    "powah:uraninite_ore": 1,
+    "powah:uraninite_ore_dense": 1,
+    "powah:uraninite_ore_poor": 1,
+    "powah:uraninite_raw": 14
+  },
+  "screenshots": {
+    "reopen/juicer-reloaded": "f19556115f5adbb248fa37883d3acb84e4e4aa0cca33561cd194a9ad401a3975",
+    "test/craft-iron-recipe": "ef2bdd3f6688c46038af65054f179f7c3795307983edbad85f9121ad97103b5e",
+    "test/craft-recipe": "ea92f01a48e9bce47207ffc5b24e661c4ed66211a6bc1ce32f25f9e7da462484",
+    "test/jade-juicer-back": "fa66cdbc3fd9a2060f34417466cd7d206ccb0d376651eb41b1e72167227093e0",
+    "test/jade-juicer-off": "c598f2ef0c24d5321ca5f7ef0c070b933d5605102e8e35d611dd1762833256e0",
+    "test/jei-apple-juice-steady": "ff8eb006fa6779123540fe1c6859e978377d7596fa909e428a0ad771c1da7792",
+    "test/jei-bottle-tab2": "7a0f9ba75e6a1debaf0baad984fd24ee17d2b801dfe3407c38a19e4e1ad4635e",
+    "test/stations-cinnamon-output": "e3d2076e67197aabc79295d82023a4fb6d91480ae2838fc50e6e0739350dc263",
+    "test/stations-juice-output": "77748ba67c85236bf2faee4194aa4365188ca566c18b234cc19016157dc0d66d"
+  },
+  "ui": {
+    "desktop_clicks": false,
+    "launcher": "0.2.151",
+    "sha256": "5c154ba5aad3db584404b71ecc1c45f125471afa48618d45e8c027a9d83b622c",
+    "signed_in": false,
+    "source": "ec103f73863e7c82b0de8d8499a990bf75b0d7a1",
+    "target": "0.1.0-experimental.119.8.17",
+    "theme_flags": {
+      "blocky": {
+        "enabled": 86,
+        "held_native": 33,
+        "home_selected": true,
+        "log_sha256": "b6f3e0f5d9a0d4fa5c864fe6717a44f4995a4543c68edaf7c8016fc2e2a01657",
+        "originals": 4,
+        "public_downloads": 93,
+        "record_at_100": true,
+        "search": "Max 119",
+        "selected_in_stock_cli": true,
+        "sidebar_handler": true,
+        "signed_files": 11,
+        "single_installable_result": true,
+        "verified": 119
+      },
+      "glass": {
+        "enabled": 86,
+        "held_native": 33,
+        "home_selected": true,
+        "log_sha256": "f518c8e3f39f2d9d30533aafc97495a116b30a5c85d4210a7473b6e70a3391d1",
+        "originals": 4,
+        "public_downloads": 93,
+        "record_at_100": true,
+        "search": "Max 119",
+        "selected_in_stock_cli": true,
+        "sidebar_handler": true,
+        "signed_files": 11,
+        "single_installable_result": true,
+        "verified": 119
+      }
+    },
+    "window": "GPUI TestAppContext"
+  },
+  "unchanged_files_from_juicer": 116,
+  "unchanged_ids": 119
+}

@@ -119,7 +119,7 @@ def check_session(home, log, receipt, expected, target="registered", *, server_l
     if target in TAB["PLACEMENT_TARGETS"]:
         viewer["placements_verified"] = check_placement_session(home, cache, log, target=target)
     if target in TAB["HYACINTH_TARGETS"]:
-        viewer["hyacinth_verified"] = check_hyacinth(home, cache, log)
+        viewer["hyacinth_verified"] = check_hyacinth(home, cache, log, target=target)
     if target in TAB["REFERENCE_TARGETS"]:
         viewer["registrations"] = TAB["references"](home, expected, cache=cache, log=log, server_log=server_log)
     if target in TAB["ATLAS_TARGETS"]:
@@ -181,12 +181,15 @@ def check_placement_session(home, cache, log, *, target="placement"):
             doc = deepcopy(doc)
             predicate = doc["placement"][0]["predicate"]
             predicate["state"] = {"Name": predicate["state"]}
+        if target in TAB["REGIONS_TARGETS"] and key.startswith("regions_unexplored:"):
+            doc = deepcopy(doc)
+            doc["placement"][-2] = {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": 1}
         if active != doc or f"placed feature {key} cannot be placed:" in log:
             raise ValueError(f"Targeted placement is missing or rejected: {key}")
     return len(docs)
 
 
-def check_hyacinth(home, cache, log):
+def check_hyacinth(home, cache, log, *, target=None):
     """Require both active definitions and fail if either one was rejected."""
     trial = runpy.run_path(str(HERE / "max_hyacinth.py"))
     key = trial["KEY"]
@@ -194,7 +197,11 @@ def check_hyacinth(home, cache, log):
     with ZipFile(provider) as archive:
         configured = json.loads(archive.read(trial["FEATURE"]))
         placed = json.loads(archive.read(trial["PLACED"]))
-    if configured != {"type": "minecraft:multiface_growth", **trial["SETTINGS"]} or placed["feature"] != key:
+    effective = configured
+    if target in TAB["REGIONS_TARGETS"]:
+        refs = runpy.run_path(str(HERE / "max_references.py"))
+        effective = refs["garden_records"](home)[trial["FEATURE"]]
+    if effective != {"type": "minecraft:multiface_growth", **trial["SETTINGS"]} or placed["feature"] != key:
         raise ValueError("Unexpected Hyacinth configuration or placement")
     for table, expected in (("features", configured), ("placed_features", placed)):
         active = read(cache / "worldgen" / f"{table}.json").get(key)
@@ -217,7 +224,7 @@ def server_cache(log, *, wasm=15):
     return keys[0]
 
 
-def enabled_gem_pack(log):
+def enabled_gem_pack(log, *, require_ore_loot=False):
     """The base worldgen cache predates required packs. Check the final server command reply."""
     refs = runpy.run_path(str(HERE / "max_references.py"))
     pack = "mod/" + refs["PROVIDER"] + ":" + refs["GEM_ROOT"].rstrip("/")
@@ -227,6 +234,10 @@ def enabled_gem_pack(log):
         r"There (?:is|are) \d+ data pack\(s\) enabled: ([^\r\n]*)", session)
     if not reports or f"[{pack} (built-in)]" not in reports[-1].split(", "):
         raise ValueError("Run datapack list enabled before stopping the server to verify the Silent Gems pack")
+    if require_ore_loot:
+        loot = refs["ORCHARD_POWAH_PACK_ID"]
+        if f"[{loot} (built-in)]" not in reports[-1].split(", "):
+            raise ValueError("Missing required Powah loot pack")
     return pack
 
 
@@ -235,7 +246,7 @@ def check_server(home, expected, server, log, *, target="registered", server_jar
     wasm = 16 if target in TAB["GEM_TARGETS"] else 15
     key = server_cache(log, wasm=wasm)
     if target in TAB["GEM_TARGETS"]:
-        enabled_gem_pack(log)
+        enabled_gem_pack(log, require_ore_loot=target == "orchard")
     ids = {k: v for k, v in declared_sides(home, expected).items() if v != "client"}
     if (len(ids) != 104 or read(server / ".horizon-cache/mod-content" / key /
                                 "horizon-enabled-mods.json") != ids):
@@ -250,21 +261,27 @@ def check_server(home, expected, server, log, *, target="registered", server_jar
     if actual != archives:
         raise ValueError("Server packages differ from the reviewed client")
     result = dict(mods=len(ids), archives=len(archives), wasm=wasm, saved=True)
+    # The content files above match by digest. Use the client for checks
+    # needing both the original native archive and these shared data files.
+    providers = home if target in TAB["REGIONS_TARGETS"] else server
     if target in TAB["NIGHTLY_TARGETS"]:
         result["terrain"] = check_terrain(server, server / ".horizon-cache/mod-content" / key, log, expected)
     if target in TAB["PLACEMENT_TARGETS"]:
         result["placements_verified"] = check_placement_session(
-            server, server / ".horizon-cache/mod-content" / key, log, target=target)
+            providers, server / ".horizon-cache/mod-content" / key, log, target=target)
     if target in TAB["HYACINTH_TARGETS"]:
-        result["hyacinth_verified"] = check_hyacinth(server, server / ".horizon-cache/mod-content" / key, log)
+        result["hyacinth_verified"] = check_hyacinth(
+            providers, server / ".horizon-cache/mod-content" / key, log, target=target)
     if target in TAB["REFERENCE_TARGETS"]:
         result["registrations"] = TAB["references"](
-            server, expected, store=server_jars, cache=server / ".horizon-cache/mod-content" / key, log=log)
+            server, expected, store=server_jars, cache=server / ".horizon-cache/mod-content" / key,
+            log=log, native_home=home)
     if target in TAB["FLOWERS_TARGETS"]:
         flowers = runpy.run_path(str(HERE / "max_tall_flowers.py"))
         provider = NATIVE["regular"](folder / "regions_unexplored.hmod")
         result["tall_flowers"] = flowers["check_bound"](
-            provider.read_bytes(), server / ".horizon-cache/mod-content" / key, log)
+            provider.read_bytes(), server / ".horizon-cache/mod-content" / key, log,
+            garden_home=providers if target in TAB["REGIONS_TARGETS"] else None)
     return result
 
 

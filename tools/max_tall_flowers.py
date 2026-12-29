@@ -115,8 +115,15 @@ def decode(value):
     return json.loads(value) if isinstance(value, str) else value
 
 
-def check_bound(candidate, cache, log):
-    ZIP["checked"](candidate, NEW_SHA, "Selected Regions provider")
+def check_bound(candidate, cache, log, *, garden_home=None):
+    digest = NEW_SHA
+    if garden_home is not None:
+        refs = runpy.run_path(str(Path(__file__).with_name("max_references.py")))
+        digest = refs["SIGNED_REGIONS"]
+        fixed = refs["garden_records"](garden_home)[FEATURE]
+        with ZipFile(BytesIO(candidate)) as archive:
+            need(migrate(json.loads(archive.read(FEATURE))) == fixed, "Wrong tall flower pack conversion")
+    ZIP["checked"](candidate, digest, "Selected Regions provider")
     keys = re.findall(r"content from \d+ mod\(s\) in .*[/\\]mod-content[/\\]([a-f0-9]{16})$", log, re.M)
     need(set(keys) == {cache.name}, "Server log does not identify the supplied mod-content cache")
     need("Preparing level" in log and "[Server thread/INFO]: Done (" in log,
@@ -135,7 +142,7 @@ def check_bound(candidate, cache, log):
     need(set(air["values"]) == {"minecraft:air", "minecraft:cave_air", "minecraft:void_air"},
          "The native upper-air tag has changed")
     return {"verified": True, "cache": cache.name, "configured": CONFIGURED, "placed": PLACED,
-            "provider_sha256": NEW_SHA}
+            "provider_sha256": digest}
 
 
 

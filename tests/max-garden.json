@@ -1,0 +1,166 @@
+{
+  "assisted": true,
+  "candidate": "0.1.0-experimental.119.8.15",
+  "catalog": "ff2feb212c73ce65cbbdc2ea8558c9da497ccd154cfeb4e4b503f2df2aeb43c3",
+  "client_only": 15,
+  "compiled": 33,
+  "craft_results": {
+    "expandeddelight:apple_juice": 3,
+    "expandeddelight:cinnamon_apples": 3,
+    "expandeddelight:ground_cinnamon": 1,
+    "farmersdelight:stuffed_pumpkin": 1,
+    "farmersdelight:stuffed_pumpkin_block": 1,
+    "minecraft:bucket": 2,
+    "minecraft:crafting_table": 3,
+    "minecraft:glass_bottle": 1,
+    "minecraft:iron_block": 3
+  },
+  "enabled": 119,
+  "engine": "native-a397cae-b722a5a7d7a0",
+  "excluded": [],
+  "field": {
+    "fern": 34,
+    "fern_blocked": 0,
+    "lily_under_glass": 51,
+    "pile": 27,
+    "tall_grass": 46,
+    "tall_grass_blocked": 0
+  },
+  "game_exits": [
+    0,
+    0,
+    0
+  ],
+  "hyacinths": {
+    "blocked": 0,
+    "eligible": 18
+  },
+  "local": 26,
+  "matched": 93,
+  "ore_parity": {
+    "overworld": {
+      "common": 196,
+      "garden_complete": 252,
+      "identical_common": 196,
+      "kitchen_complete": 196,
+      "non_identical_chunks": [],
+      "ore_counts": [
+        11494,
+        11494
+      ]
+    },
+    "the_end": {
+      "common": 81,
+      "garden_complete": 81,
+      "identical_common": 81,
+      "kitchen_complete": 81,
+      "non_identical_chunks": [],
+      "ore_counts": [
+        3715,
+        3715
+      ]
+    },
+    "the_nether": {
+      "common": 224,
+      "garden_complete": 224,
+      "identical_common": 224,
+      "kitchen_complete": 224,
+      "non_identical_chunks": [],
+      "ore_counts": [
+        7720,
+        7720
+      ]
+    }
+  },
+  "powah_attempts": 12,
+  "powah_matches": 0,
+  "private_only": true,
+  "reason": "Public Powah lost all 12 Survival ore drops with a low-priority correction pack.",
+  "registry": "fa41b6a562c2a98de73c57a5db9eac10f3abb6ab488eb742b410ceab5db4230e",
+  "server": 104,
+  "tall": {
+    "minecraft:lilac": 8,
+    "minecraft:lily_of_the_valley": 40,
+    "minecraft:peony": 53,
+    "minecraft:rose_bush": 2,
+    "regions_unexplored:day_lily": 6,
+    "regions_unexplored:meadow_sage": 38,
+    "regions_unexplored:tassel": 18
+  },
+  "ui": {
+    "desktop_clicks": false,
+    "launcher": "0.2.151",
+    "sha256": "0f9a1534ff4f22604d5a96efe396578462d2323567b9e54221bfd2b3da449230",
+    "signed_in": false,
+    "source": "ec103f73863e7c82b0de8d8499a990bf75b0d7a1",
+    "target": "0.1.0-experimental.119.8.15",
+    "theme_flags": {
+      "blocky": {
+        "enabled": 86,
+        "held_native": 33,
+        "home_selected": true,
+        "log_sha256": "2b3a5fe5c67a2d4428fa411b49627f61443d2733b064ac52c8be17f4a9e27622",
+        "originals": 4,
+        "public_downloads": 93,
+        "record_at_100": true,
+        "search": "Max 119",
+        "selected_in_stock_cli": true,
+        "sidebar_handler": true,
+        "signed_files": 11,
+        "single_installable_result": true,
+        "verified": 119
+      },
+      "glass": {
+        "enabled": 86,
+        "held_native": 33,
+        "home_selected": true,
+        "log_sha256": "0e40cc37e2112e5f243060cf7bb5a7b062e2958729b04567b1acd3944f1c942a",
+        "originals": 4,
+        "public_downloads": 93,
+        "record_at_100": true,
+        "search": "Max 119",
+        "selected_in_stock_cli": true,
+        "sidebar_handler": true,
+        "signed_files": 11,
+        "single_installable_result": true,
+        "verified": 119
+      }
+    },
+    "window": "GPUI TestAppContext"
+  },
+  "under_glass": {
+    "minecraft:lily_of_the_valley": 21
+  },
+  "viewers": {
+    "recipe_viewer": "jei_hzn",
+    "toggle": "key.keyboard.keypad.0",
+    "tooltip": "jade_horizon"
+  },
+  "warning_delta": {
+    "after": 78,
+    "before": 82,
+    "removed": [
+      [
+        "repurposed_structures:dense_large_fern",
+        "repurposed_structures:patch_large_fern_dense"
+      ],
+      [
+        "repurposed_structures:dense_tall_grass",
+        "repurposed_structures:patch_tall_grass_dense"
+      ],
+      [
+        "repurposed_structures:lily_of_the_valley",
+        "repurposed_structures:lily_of_the_valley"
+      ],
+      [
+        "repurposed_structures:pile_cobblestone",
+        "repurposed_structures:pile_cobblestone"
+      ]
+    ]
+  },
+  "wasm": {
+    "client": 31,
+    "server": 16
+  },
+  "withheld": true
+}

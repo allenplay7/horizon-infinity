@@ -1162,5 +1162,41 @@
     "sha256": "0f567384a4ff51b0ce5d05b3cd6728d2675a7e826105425445e9e2dff24a9af6",
     "sprite_sha256": "0bfb3c24aa81ad4173eb23448f6b541b9a5995fee4e789177495c2926a45dcdc",
     "overlay_sha256": "5e67045f8b30d63c5fe30cff3d289ddd3bde17533fd1cde9850a6df76a162e40"
+  },
+  "garden": {
+    "version": "0.1.0-experimental.119.8.15",
+    "sha256": "0f9a1534ff4f22604d5a96efe396578462d2323567b9e54221bfd2b3da449230",
+    "replace": {
+      "infinity_local_world_registrations": {
+        "version": "0.1.5",
+        "sha256": "9ec26261be1bd34cbdb99671f9901819df012ac2d14bd5530aaf42c3ce6ab9ee"
+      },
+      "powah": {
+        "version": "0.2.78",
+        "sha256": "9ef58f9f38b27c3cfcdd762659a700747e87c49cfbf19b5438a87726b69ab4a0"
+      },
+      "regions_unexplored": {
+        "version": "0.5.12",
+        "sha256": "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e"
+      }
+    }
+  },
+  "orchard": {
+    "replace": {
+      "infinity_local_world_registrations": {
+        "sha256": "27768d4450f1dcc0e49b9c2cb5633a87ff3063a821c21491c6d97e7f98da0e03",
+        "version": "0.1.6"
+      },
+      "powah": {
+        "sha256": "9ef58f9f38b27c3cfcdd762659a700747e87c49cfbf19b5438a87726b69ab4a0",
+        "version": "0.2.78"
+      },
+      "regions_unexplored": {
+        "sha256": "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e",
+        "version": "0.5.12"
+      }
+    },
+    "sha256": "5c154ba5aad3db584404b71ecc1c45f125471afa48618d45e8c027a9d83b622c",
+    "version": "0.1.0-experimental.119.8.17"
   }
 }

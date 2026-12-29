@@ -81,7 +81,21 @@ def underground(biome):
     return steps[SLOT] if len(steps) > SLOT else []
 
 
-def check_bound(inputs, worldgen, saved, *, embedded=None):
+def check_pack_noises(originals, cache, replacements):
+    """Match the two legacy inputs to the exact a397cae world-pack definitions."""
+    require(set(originals) == set(replacements) == NOISES, "Missing Regions noise")
+    require(not NOISES.intersection(cache), "Unexpected base noise cache")
+    expected_amplitudes = {"regions_unexplored:shield": 0.9381732587751008,
+                           "regions_unexplored:weighted": 0.955388882960065}
+    for name, original in originals.items():
+        expected = {"base_amplitude": expected_amplitudes[name], "base_octave": original["firstOctave"]}
+        count = len(original["amplitudes"])
+        if count > 1:
+            expected["octave_count"] = count
+        require(replacements[name] == expected, f"Regions noise conversion mismatch for {name}")
+
+
+def check_bound(inputs, worldgen, saved, *, embedded=None, pack_noises=None):
     source = inputs[SILENT]
     configs = source["worldgen/feature"]
     placements = source["worldgen/placed_feature"]
@@ -91,7 +105,11 @@ def check_bound(inputs, worldgen, saved, *, embedded=None):
     require(len(configs) == len(placements) == 28 and configs.keys() == placements.keys(),
             "Expected 28 paired Silent Gems ore definitions")
     require(set(noises) == NOISES, "Expected both Regions Unexplored noises")
-    sources = {"features": configs, "placed_features": placements, "noises": noises}
+    sources = {"features": configs, "placed_features": placements}
+    if pack_noises is None:
+        sources["noises"] = noises
+    else:
+        check_pack_noises(noises, worldgen["noises"], pack_noises)
     for bundle, source_data in sources.items():
         active = embedded if bundle == "features" and embedded is not None else worldgen[bundle]
         for key, data in source_data.items():
@@ -144,7 +162,7 @@ def verify_gem_pack(home, cache, log, pins):
     require(sha256(path.read_bytes()).hexdigest() == provider and provider in refs["GEM_PROVIDERS"]
             and pins[key]["version"] == refs["GEM_PROVIDERS"][provider],
             "Changed World Registrations package")
-    if provider == refs["STRUCTURE_PROVIDER"]:
+    if provider in refs["STRUCTURE_PROVIDERS"]:
         require(pins[refs["STRUCTURES"]]["sha256"] == refs["SIGNED_STRUCTURES"],
                 "Unexpected Repurposed Structures pin")
         refs["structure_placements"](home)
@@ -168,7 +186,17 @@ def verify_gem_pack(home, cache, log, pins):
     tables = {name: load(cache / "worldgen" / f"{name}.json") for name in names}
     # Validate the reference graph against the two sources. Natural generation
     # requires a separate check of the saved level, including its enabled packs.
-    return check_bound(inputs, tables, load(cache / "biome-modifiers.json"), embedded=configs)
+    pack_noises = None
+    if provider in refs["GARDEN_PROVIDERS"]:
+        require(pins[REGIONS]["sha256"] == refs["SIGNED_REGIONS"], "Unexpected Regions pin")
+        # The base loader skips both firstOctave definitions as a unit. Keep
+        # that observation separate from the required pack's corrected inputs.
+        with ZipFile(path) as archive:
+            records = refs["garden_additions"](archive)
+        prefix = f"data/{REGIONS}/worldgen/noise/"
+        pack_noises = {f"{REGIONS}:{k[len(prefix):-5]}": v for k, v in records.items() if k.startswith(prefix)}
+    return check_bound(inputs, tables, load(cache / "biome-modifiers.json"),
+                       embedded=configs, pack_noises=pack_noises)
 
 
 def verify(home, cache, log, pins):

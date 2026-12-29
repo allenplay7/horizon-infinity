@@ -106,7 +106,7 @@ class StructureProviderTests(unittest.TestCase):
             (mods / f"{STRUCTURES}.hmod").write_bytes(bad)
             with self.assertRaisesRegex(ValueError, "World Registrations 0.1.3"):
                 validate(home)
-            with patch.dict(validate.__globals__, {"STRUCTURE_PROVIDER": sha256(bad).hexdigest()}):
+            with patch.dict(validate.__globals__, {"STRUCTURE_PROVIDERS": (sha256(bad).hexdigest(),)}):
                 with self.assertRaisesRegex(ValueError, "Changed signed Repurposed Structures"):
                     validate(home)
 

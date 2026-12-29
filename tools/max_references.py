@@ -128,13 +128,74 @@ def check_bindings(cache, jars, definitions):
 
 GEM_PROVIDER = "261fa1db1c655ee1761e49b31ca29774ead5e4bc1cfdbcbee2ff650867b7b901"
 STRUCTURE_PROVIDER = "dc9dacac9ce61aaf836a2b3b498a4a695629781bfffff48fba411c85d75d9e2f"
-GEM_PROVIDERS = {GEM_PROVIDER: "0.1.2", STRUCTURE_PROVIDER: "0.1.3"}
+GARDEN_PROVIDER = "9ec26261be1bd34cbdb99671f9901819df012ac2d14bd5530aaf42c3ce6ab9ee"
+ORCHARD_PROVIDER = "27768d4450f1dcc0e49b9c2cb5633a87ff3063a821c21491c6d97e7f98da0e03"
+ORCHARD_VERSION = "0.1.6"
+ORCHARD_BASE_MEMBERS = "4d175e205e93e91094b709ed9fb91d56dcc948e6500db6fcdab9a6238c8f05aa"
+GARDEN_PROVIDERS = (GARDEN_PROVIDER, ORCHARD_PROVIDER)
+STRUCTURE_PROVIDERS = (STRUCTURE_PROVIDER, *GARDEN_PROVIDERS)
+GEM_PROVIDERS = {
+    GEM_PROVIDER: "0.1.2", STRUCTURE_PROVIDER: "0.1.3", GARDEN_PROVIDER: "0.1.5",
+    ORCHARD_PROVIDER: ORCHARD_VERSION,
+}
+REGIONS = "regions_unexplored"
+SIGNED_REGIONS = "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e"
+POWAH = "powah"
+STOCK_POWAH = "9ef58f9f38b27c3cfcdd762659a700747e87c49cfbf19b5438a87726b69ab4a0"
 STRUCTURES = "repurposed_structures"
 SIGNED_STRUCTURES = "3b3819935dbcc8e66c290b725deda7b0db0ff48d633905b6c79a8d80739c9a1b"
 STRUCTURE_ADDITIONS = "7cedb1edf4cf493ecf9ffeae6b661f53331da3e46226a5eb16fc6358fb07451b"
 GEM_MEMBERS = "ce8e78c004945a91e4336b72dea2ca7ca7426c15cacfb43aeecd43323933476d"
 GEM_NOTICE = "6631036b78a061c83487a3009768cb6c8c02dbf23f8d466dccb20741073fe638"
 GEM_ROOT = f"data/{PROVIDER}/datapacks/silent_gems_features/"
+POWAH_ROOT = f"data/{PROVIDER}/datapacks/powah_ore_loot/"
+ORCHARD_POWAH_PACK_ID = f"mod/{PROVIDER}:{POWAH_ROOT.rstrip('/')}"
+
+# The only new Garden members, relative to the existing required data pack.
+GARDEN_ADDITIONS = {
+    "data/powah/loot_table/blocks/deepslate_uraninite_ore.json":
+        "eac916342ffb25fd91e245af11aea687bcd56fe0173bd663cd21707dec221668",
+    "data/powah/loot_table/blocks/deepslate_uraninite_ore_dense.json":
+        "6642595a8dbfd64ac2cd34472070d0df3cb3f8488c6dcafb562c4ed7dd390632",
+    "data/powah/loot_table/blocks/deepslate_uraninite_ore_poor.json":
+        "ac88f5317656a8818ba978ea17e7c30d35968cddba0dae06142900b6fa548664",
+    "data/powah/loot_table/blocks/uraninite_ore.json":
+        "5e1117c60eb89732603743bdd8aeb4ccc41295b3cded56f7feb016bdd88fab84",
+    "data/powah/loot_table/blocks/uraninite_ore_dense.json":
+        "46c5dd70b48a9c0b61b65a7ee3b7b8e75c73b95912de8de9f09940d41d4e825d",
+    "data/powah/loot_table/blocks/uraninite_ore_poor.json":
+        "77645c3b64f564c626fedcb9a03a91a4bdf80e40b6d6cfefd5b25a67bf5674c8",
+    "data/regions_unexplored/worldgen/feature/hyacinth_flowers.json":
+        "f4e0528b796650acb0e8d29497b85d61c774baf4d7761b854592f86646155bcc",
+    "data/regions_unexplored/worldgen/feature/patch_tall_flowers.json":
+        "aa8856b5aae3a5df845e540f8e10d293b8d0f0654d7f80a1fa22126fc29a344d",
+    "data/regions_unexplored/worldgen/noise/shield.json":
+        "ee26b69b9f29908817767fb44823f97e9bb5344bb7742a46658701ccd8227847",
+    "data/regions_unexplored/worldgen/noise/weighted.json":
+        "1e691c29b0723dd80864f94b8d891d61d351033b67709924f7c76a54ac27604e",
+    "data/regions_unexplored/worldgen/placed_feature/mineral_pool.json":
+        "03cd95e5b819732acbaabfd744134c19a6917e14b412f2d95f032b7c7abb6a3a",
+    "data/regions_unexplored/worldgen/placed_feature/moss_patch_with_water.json":
+        "15e70c6ab2c6d7a3fb2e4d9fd1140b9576068110b19db935dd2b826fc4ccdde6",
+    "data/regions_unexplored/worldgen/placed_feature/moss_patch_with_water_rare.json":
+        "b68a5a75866b710bfa1e32dbe71be0622063114b210eab9158fd879f6e681de1",
+    "data/regions_unexplored/worldgen/placed_feature/moss_patch_with_water_uncommon.json":
+        "766e58905e41548cef267614adddc7f1685c85c1807ef33d6ca3cdf553ebb859",
+    "data/repurposed_structures/worldgen/feature/lily_of_the_valley.json":
+        "137d6fe99fec5bba39caa2746859b52f57a4680346e9588eef22838533496bf3",
+    "data/repurposed_structures/worldgen/feature/patch_large_fern_dense.json":
+        "5a2570d692fc8d30bc2ca74c10f484c7f1e62d591e735d5b4a1474d1cf4c70d4",
+    "data/repurposed_structures/worldgen/feature/patch_tall_grass_dense.json":
+        "bcd8a3f4dd37382a074dbf36b743edb12f458d9da0521fe76824b56b1b55045b",
+    "data/repurposed_structures/worldgen/feature/pile_cobblestone.json":
+        "6096c7d2504328695e45e2223be8077c8edf416f18c4d2680ff31e8da141e2f4",
+    "notices/powah/license":
+        "d3aaaba5c9ca58106fa55f47ae1465c0cabfee8ffb7cec9bc7df55320b398359",
+    "notices/powah/license-notice.md":
+        "032fb3da9a4b3091c697225c3baad90b85e46962a45d08a2d6f60b617fccf68b",
+    "notices/regions_unexplored/provenance.txt":
+        "8a300a68cf01ea61c0e4e49a6d7df7c57d9e71205f2b3f769104eec57a444610",
+}
 
 
 def member_checksum(package, names):
@@ -142,8 +203,8 @@ def member_checksum(package, names):
     return sha256(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def structure_members(package):
-    names = set(package.namelist())
+def structure_members(package, *, excluded=()):
+    names = set(package.namelist()) - set(excluded)
     structures = {name.removeprefix(GEM_ROOT) for name in names if
                   name.startswith((GEM_ROOT + f"data/{STRUCTURES}/",
                                    GEM_ROOT + f"notices/{STRUCTURES}/"))}
@@ -151,6 +212,39 @@ def structure_members(package):
             or member_checksum(package, (GEM_ROOT + name for name in structures)) != STRUCTURE_ADDITIONS):
         raise ValueError("Changed reviewed Repurposed Structures overlay members")
     return structures
+
+
+def garden_layout(version):
+    """Map effective paths to reviewed archive member paths."""
+    if version == GEM_PROVIDERS[GARDEN_PROVIDER]:
+        return {path: GEM_ROOT + path for path in GARDEN_ADDITIONS}
+    if version != ORCHARD_VERSION:
+        raise ValueError("Unreviewed Garden or Orchard layout")
+    members = {}
+    for path in GARDEN_ADDITIONS:
+        powah = path.startswith(("data/powah/", "notices/powah/"))
+        members[path] = (POWAH_ROOT if powah else GEM_ROOT) + path
+    return members
+
+
+def garden_additions(package, *, version=None):
+    """Read only the exact Garden or selected Orchard set, including required notices."""
+    if version is None:
+        version = tomllib.loads(package.read("horizon-mod.toml").decode())["version"]
+    layout = garden_layout(version)
+    names = package.namelist()
+    additions = {}
+    for path, name in layout.items():
+        expected = GARDEN_ADDITIONS[path]
+        if names.count(name) != 1 or sha256(package.read(name)).hexdigest() != expected:
+            raise ValueError(f"Changed or missing Garden member {path}")
+        if path.startswith("data/"):
+            additions[path] = json.loads(package.read(name))
+    if version == ORCHARD_VERSION:
+        metadata = POWAH_ROOT + "pack.mcmeta"
+        if names.count(metadata) != 1 or package.read(metadata) != package.read(GEM_ROOT + "pack.mcmeta"):
+            raise ValueError("Changed or missing Orchard Powah pack metadata")
+    return additions
 
 
 def gem_features(package, manifest):
@@ -165,14 +259,23 @@ def gem_features(package, manifest):
             or sha256(package.read(GEM_ROOT + "license-silent-gems.txt")).hexdigest() != GEM_NOTICE):
         raise ValueError("Changed World Registrations code, references or licensing")
     names = set(package.namelist())
-    added = ({GEM_ROOT + name for name in structure_members(package)}
-             if manifest["version"] == GEM_PROVIDERS[STRUCTURE_PROVIDER] else set())
+    version = manifest["version"]
+    garden = version in (GEM_PROVIDERS[GARDEN_PROVIDER], ORCHARD_VERSION)
+    added = set()
+    if garden:
+        garden_additions(package, version=version)
+        added.update(garden_layout(version).values())
+        if version == ORCHARD_VERSION:
+            added.add(POWAH_ROOT + "pack.mcmeta")
+    if garden or manifest["version"] == GEM_PROVIDERS[STRUCTURE_PROVIDER]:
+        added.update(GEM_ROOT + name for name in structure_members(package, excluded=added))
     files = names - extra - added
     prefix = GEM_ROOT + "data/silentgems/worldgen/feature/"
     if (len(files) != 28 or len(package.namelist()) != len(names) or not extra <= names
             or any(not f.startswith(prefix) or not f.endswith(".json") for f in files)):
         raise ValueError("Expected exactly 28 embedded Silent Gems definitions")
-    if member_checksum(package, names - added - {"horizon-mod.toml"}) != GEM_MEMBERS:
+    base = ORCHARD_BASE_MEMBERS if version == ORCHARD_VERSION else GEM_MEMBERS
+    if member_checksum(package, names - added - {"horizon-mod.toml"}) != base:
         raise ValueError("Changed original World Registrations payload")
     return {name[len(prefix):]: package.read(name) for name in files}
 
@@ -189,9 +292,10 @@ def verify_gem_provider(payload):
         return gem_features(package, manifest)
 
 
-def normalize_placements(original, package):
+def normalize_placements(original, package, *, garden=False, version="0.1.5"):
     """Compare every overlay record to its source-derived repair."""
-    members = structure_members(package)
+    excluded = garden_layout(version).values() if garden else ()
+    members = structure_members(package, excluded=excluded)
     paths = {name: name for name in original.namelist() if not name.endswith("/")}
     features = runpy.run_path(str(Path(__file__).resolve().parents[1]
                                   / "integrations/features/build-feature-overlay.py"))
@@ -227,8 +331,9 @@ def structure_placements(home):
     mods = home / "horizon-mods"
     provider = (mods / f"{PROVIDER}.hmod").read_bytes()
     original = (mods / f"{STRUCTURES}.hmod").read_bytes()
-    if sha256(provider).hexdigest() != STRUCTURE_PROVIDER:
-        raise ValueError("Expected reviewed World Registrations 0.1.3")
+    digest = sha256(provider).hexdigest()
+    if digest not in STRUCTURE_PROVIDERS:
+        raise ValueError("Expected reviewed World Registrations 0.1.3, 0.1.5 or 0.1.6")
     if sha256(original).hexdigest() != SIGNED_STRUCTURES:
         raise ValueError("Changed signed Repurposed Structures archive")
     verify_gem_provider(provider)
@@ -237,7 +342,74 @@ def structure_placements(home):
         if (meta["id"] != STRUCTURES or meta["version"] != "0.1.11"
                 or len(set(source.namelist())) != len(source.namelist())):
             raise ValueError("Unexpected signed Repurposed Structures manifest or members")
-        return normalize_placements(source, package)
+        return normalize_placements(source, package, garden=digest in GARDEN_PROVIDERS,
+                                    version=GEM_PROVIDERS[digest])
+
+
+def verify_garden_originals(home, package, records, *, native_home=None, version="0.1.5"):
+    """Compare Garden's replacements with the exact installed donor packages."""
+    root = Path(__file__).resolve().parents[1]
+    loot = runpy.run_path(str(root / "integrations/loot/build-powah-loot.py"))
+    archives = (
+        (REGIONS, "horizon-mods", "0.5.12", SIGNED_REGIONS),
+        (STRUCTURES, "horizon-mods", "0.1.11", SIGNED_STRUCTURES),
+        (POWAH, "horizon-native-mods", "0.2.78", STOCK_POWAH),
+    )
+    for key, directory, original_version, expected in archives:
+        # A dedicated server loads native code from its build, not horizon-mods.
+        base = native_home if key == POWAH and native_home is not None else home
+        payload = (base / directory / f"{key}.hmod").read_bytes()
+        if sha256(payload).hexdigest() != expected:
+            raise ValueError(f"Changed original Garden archive for {key}")
+        with ZipFile(BytesIO(payload)) as original:
+            manifest = tomllib.loads(original.read("horizon-mod.toml").decode())
+            if (manifest["id"], manifest["version"]) != (key, original_version):
+                raise ValueError(f"Unexpected original Garden manifest for {key}")
+            if key == REGIONS:
+                for path in records:
+                    if path.startswith(f"data/{REGIONS}/") and json.loads(original.read(path)) == records[path]:
+                        raise ValueError(f"Regions overlay did not change original {path}")
+            elif key == STRUCTURES:
+                for placed, configured in {
+                    "dense_large_fern": "patch_large_fern_dense",
+                    "dense_tall_grass": "patch_tall_grass_dense",
+                    "lily_of_the_valley": "lily_of_the_valley",
+                    "pile_cobblestone": "pile_cobblestone",
+                }.items():
+                    path = f"data/{key}/worldgen/placed_feature/{placed}.json"
+                    record = json.loads(original.read(path))
+                    if record != {"feature": f"{key}:{configured}", "placement": []}:
+                        raise ValueError(f"Changed original Garden placement {placed}")
+            else:
+                for ore, count in loot["COUNTS"].items():
+                    path = f'{loot["DIRECTORY"]}/{ore}.json'
+                    raw = original.read(path)
+                    if loot["repair"](json.loads(raw), ore, count) != records[path]:
+                        raise ValueError(f"Changed Garden Powah loot behavior for {ore}")
+                folder = POWAH_ROOT if version == ORCHARD_VERSION else GEM_ROOT
+                for notice in ("LICENSE", "LICENSE-NOTICE.md"):
+                    if package.read(folder + f"notices/{key}/{notice.lower()}") != original.read(notice):
+                        raise ValueError(f"Changed Garden Powah notice {notice}")
+
+
+def garden_records(home, *, native_home=None):
+    """Return the validated Garden overlay JSON keyed by its effective data path."""
+    raw = (home / "horizon-mods" / f"{PROVIDER}.hmod").read_bytes()
+    digest = sha256(raw).hexdigest()
+    if digest not in GARDEN_PROVIDERS:
+        raise ValueError("Expected reviewed Garden or Orchard World Registrations")
+    version = GEM_PROVIDERS[digest]
+    verify_gem_provider(raw)
+    with ZipFile(BytesIO(raw)) as package:
+        records = garden_additions(package, version=version)
+        verify_garden_originals(home, package, records, native_home=native_home, version=version)
+    return records
+
+
+def regions_placements(home):
+    prefix = f"data/{REGIONS}/worldgen/placed_feature/"
+    return {f"{REGIONS}:{path[len(prefix):-5]}": record for path, record in garden_records(home).items()
+            if path.startswith(prefix)}
 
 
 def verify_gems(home, package, manifest):
@@ -251,7 +423,7 @@ def verify_gems(home, package, manifest):
     return features
 
 
-def verify(home, pin, *, store=None, cache=None, log="", server_log=None):
+def verify(home, pin, *, store=None, cache=None, log="", server_log=None, native_home=None):
     path = home / "horizon-mods" / (PROVIDER + ".hmod")
     if sha256(path.read_bytes()).hexdigest() != pin["sha256"]:
         raise ValueError("Unreviewed reference provider")
@@ -263,8 +435,10 @@ def verify(home, pin, *, store=None, cache=None, log="", server_log=None):
             verify_gems(home, package, manifest)
         elif package.namelist() != ["horizon-mod.toml"]:
             raise ValueError("Expected a manifest-only registration provider")
-    if pin["sha256"] == STRUCTURE_PROVIDER:
+    if pin["sha256"] in STRUCTURE_PROVIDERS:
         structure_placements(home)
+    if pin["sha256"] in GARDEN_PROVIDERS:
+        garden_records(home, native_home=native_home)
     if manifest["id"] != PROVIDER or manifest["version"] != pin["version"]:
         raise ValueError("Unexpected reference provider ID or version")
     return verify_selection(manifest, Path(store) if store else home / "jars",

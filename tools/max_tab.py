@@ -32,7 +32,8 @@ PLACEMENT_FEATURES = {
 }
 JEI_TRIALS = {"plain-jei": "0.10.13", "grid": "0.10.14"}
 PUBLIC_WASM = {"clickthrough", "clumps", "item_scroller", "nismos_better_double_doors", "right_click_crops"}
-KITCHEN_TARGETS = ("kitchen", "juicer")
+REGIONS_TARGETS = ("garden", "orchard")
+KITCHEN_TARGETS = ("kitchen", "juicer", *REGIONS_TARGETS)
 GEM_TARGETS = ("world-gems", *KITCHEN_TARGETS)
 PUBLIC_WASM_TARGETS = ("official-five", *GEM_TARGETS)
 INTAKE_TARGETS = ("intake", "process", *JEI_TRIALS, *PUBLIC_WASM_TARGETS)
@@ -232,6 +233,20 @@ def pins(target):
             raise ValueError("Expected Repurposed Structures, World Registrations and JEI Kitchen")
         content.update({k: v for k, v in patch.items() if k in content})
         native["jei_hzn"] = patch["jei_hzn"]
+    if target in REGIONS_TARGETS:
+        patch = LOCK[target]["replace"]
+        world = "infinity_local_world_registrations"
+        regions = "regions_unexplored"
+        version = "0.1.5" if target == "garden" else "0.1.6"
+        expected = {regions, world, "powah"}
+        if (patch.keys() != expected
+                or patch[regions] != LOCK["full"]["mod"][regions]
+                or patch["powah"] != LOCK["full"]["native-mod"]["powah"]
+                or patch[world]["version"] != version
+                or patch[world]["sha256"] == content[world]["sha256"]):
+            raise ValueError("Unexpected public donors or World Registrations version")
+        content.update({k: patch[k] for k in (world, regions)})
+        native["powah"] = patch["powah"]
     if target == "process":
         patch = LOCK[target]["replace"]
         if (patch.keys() != PROCESS_MODULES | {"mekanism_process"}
@@ -408,7 +423,7 @@ def native_sources(target):
     result = LOCK["native_sources"].copy()
     if target in CURRENT_SDK:
         result.update({k: p["source_sha256"] for k, p in LOCK["registered"]["ports"].items()})
-    if target in REPAIRED:
+    if target in REPAIRED and target not in REGIONS_TARGETS:
         result["powah"] = LOCK["repaired"]["powah_source"]
     if target in LOOT:
         result["lootr"] = LOCK["loot"]["lootr_source"]
@@ -483,6 +498,8 @@ def juicer_overlay(raw):
 
 
 def metadata(target):
+    if target in REGIONS_TARGETS:
+        return metadata("juicer") | LOCK[target]
     if target == "juicer":
         return metadata("kitchen") | LOCK[target]
     if target in PLACEMENT_TARGETS:
@@ -520,7 +537,7 @@ def build(target, source=None):
             raise ValueError("Supply the verified Max 119 profile for the private asset pins")
         files.update(overlays(source, target in ("worlds", "seeded"), art=target in ART_TARGETS,
                               atlas=target in ATLAS_TARGETS, nightly=target in NIGHTLY_TARGETS))
-        if target == "juicer":
+        if target in ("juicer", *REGIONS_TARGETS):
             files[ATLAS_OVERLAY] = juicer_overlay(files[ATLAS_OVERLAY])
         if target in ART_TARGETS:
             files.pop(LOCK["art"]["removed_zip"], None)
@@ -536,12 +553,16 @@ def build(target, source=None):
     return base, data
 
 
-def placement_records(archives, *, structures=None):
+def placement_records(archives, *, structures=None, regions=None):
     """Read and check the six reviewed data-only placements from their providers."""
     if structures is not None:
         keys = {"repurposed_structures:" + name for name in PLACEMENT_FEATURES["repurposed_structures"]}
         if set(structures) != keys:
             raise ValueError("Expected both reviewed fungus placements")
+    if regions is not None:
+        keys = {"regions_unexplored:" + name for name in PLACEMENT_FEATURES["regions_unexplored"]}
+        if set(regions) != keys:
+            raise ValueError("Expected all four reviewed Regions placements")
     records = {}
     for provider, features in PLACEMENT_FEATURES.items():
         with ZipFile(archives[provider]) as archive:
@@ -564,6 +585,13 @@ def placement_records(archives, *, structures=None):
                     }]}
                 else:
                     feature = name if name == "mineral_pool" else "moss_patch_with_water"
+                    if regions is not None:
+                        original = {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": 1}
+                        if record["placement"][-2] != original:
+                            raise ValueError(f"Unexpected original placement {key}")
+                        record["placement"][-2] = {"type": "minecraft:offset", "x": 0, "y": 1, "z": 0}
+                        if record != regions[key]:
+                            raise ValueError(f"Unexpected Regions override {key}")
                     steps = record["placement"]
                     types = [step["type"] for step in steps]
                     valid = (record["feature"] == f"{provider}:{feature}"
@@ -578,12 +606,14 @@ def placement_records(archives, *, structures=None):
 
 
 def installed_placements(home, target):
-    """For Kitchen the two placed fungi come from the required built-in server pack."""
-    structures = None
+    """Check placements supplied by the base archives and required server pack."""
+    structures = regions = None
     if target in KITCHEN_TARGETS:
         refs = runpy.run_path(str(ROOT / "tools/max_references.py"))
         structures = refs["structure_placements"](home)
-    return placement_records(placement_archives(home), structures=structures)
+    if target in REGIONS_TARGETS:
+        regions = refs["regions_placements"](home)
+    return placement_records(placement_archives(home), structures=structures, regions=regions)
 
 
 def placement_archives(home):
