@@ -1,6 +1,12 @@
 # Local Workshop texture compatibility
 
-These fixes target Horizon Nightly `0342a42`. The Workshop client needs the resource packs. A dedicated server can keep its original files.
+The original Workshop fixes target Horizon Nightly `0342a42`. The client needs the resource packs. A dedicated server can keep its original files.
+
+## Max 119.8.35 on a397cae
+
+To reproduce the [XNet inventory models](../../registry/max-xnet-items-trial.json), run `python integrations/textures/build-xnet-models.py --items --output infinity-xnet.zip` in the source checkout with a new output path. Omitting `--items` preserves the exact earlier pack.
+
+The extended resource pack adds an item definition and a model for each of four cables, four ordinary connectors, five advanced connectors, two routers and a facade. Magenta marks the routing channel. Advanced connectors have a gold band. The blue cable and ordinary blue connector still use XNet’s own models. All 21 existing entries, including the five blockstates and the filter, remain unchanged. See [fresh and existing profile results](../../registry/max-tab.md#max-119835-in-the-private-catalog).
 
 ## Infinity items
 

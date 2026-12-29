@@ -1,6 +1,6 @@
 # Building the in-game Atlas
 
-The Atlas runs inside `infinity_local_world_registrations` 0.1.13 for Max 119.8.33 and 119.8.34, 0.1.12 for Max 119.8.31 and 119.8.32, 0.1.11 for Max 119.8.30, 0.1.10 for Max 119.8.29 and 0.1.9 for Max 119.8.26 and 119.8.27. The interactive crafting grids and expanded field notes are specific to the browser companion. Its Rust UI lives under `progression/game/src`. The browser and game both use the progression catalog in `progression/`. Make milestone and guide changes there, then regenerate the browser page and stage the game build.
+The Atlas runs inside `infinity_local_world_registrations` 0.1.13 for Max 119.8.33 through 119.8.35, 0.1.12 for Max 119.8.31 and 119.8.32, 0.1.11 for Max 119.8.30, 0.1.10 for Max 119.8.29 and 0.1.9 for Max 119.8.26 and 119.8.27. The interactive crafting grids and expanded field notes are specific to the browser companion. Its Rust UI lives under `progression/game/src`. The browser and game both use the progression catalog in `progression/`. Make milestone and guide changes there, then regenerate the browser page and stage the game build.
 
 Use Python 3.11 or newer and the local Max 119.8.25 archives. The preview cache labels the pack `042.hpack` and World Registrations `049.hmod`. Staging verifies the pack's SHA-256, then verifies the World Registrations archive against the pin inside that pack. The step layers the Rust sources and generated quest table over the original registration payload in a new local working directory. Keep that directory outside the checkout.
 

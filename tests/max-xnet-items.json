@@ -1,0 +1,77 @@
+{
+  "version": "0.1.0-experimental.119.8.35",
+  "sha256": "9538c8ab3de041ec204e2752c18eb25c96bd3c44400b1d00891c3c54ceda3be3",
+  "unchanged_pins": 119,
+  "engine": "a397cae",
+  "saved_mods": 119,
+  "stock_cli": {
+    "0.2.161": {
+      "verified": 119,
+      "held_native": 33,
+      "installed": {
+        "verified": 119,
+        "changed": [],
+        "stock_defaults": true,
+        "diagnostic": "review",
+        "xnet_sha256": "84538512dd8d169cb967f43c46d1142a177e5756728793934eb5a61beb938ee4"
+      },
+      "reimport": {
+        "verified": 119,
+        "changed": [
+          "resourcepacks/infinity-xnet.zip"
+        ],
+        "stock_defaults": false,
+        "diagnostic": "resources",
+        "xnet_sha256": "ef175e31c34508bcf75b12d62b0e3e2081171560eb8b587a225b16b1f70d1bc2"
+      }
+    },
+    "0.2.162": {
+      "verified": 119,
+      "held_native": 33,
+      "installed": {
+        "verified": 119,
+        "changed": [],
+        "stock_defaults": true,
+        "diagnostic": "review",
+        "xnet_sha256": "84538512dd8d169cb967f43c46d1142a177e5756728793934eb5a61beb938ee4"
+      },
+      "reimport": {
+        "verified": 119,
+        "changed": [
+          "resourcepacks/infinity-xnet.zip"
+        ],
+        "stock_defaults": false,
+        "diagnostic": "resources",
+        "xnet_sha256": "ef175e31c34508bcf75b12d62b0e3e2081171560eb8b587a225b16b1f70d1bc2"
+      }
+    }
+  },
+  "milestones": 22,
+  "personal_claims": 100,
+  "player_level": 9,
+  "icons": [
+    "xnet:advanced_connector_blue",
+    "xnet:advanced_connector_green",
+    "xnet:advanced_connector_red",
+    "xnet:advanced_connector_routing",
+    "xnet:advanced_connector_yellow",
+    "xnet:connector_green",
+    "xnet:connector_red",
+    "xnet:connector_routing",
+    "xnet:connector_yellow",
+    "xnet:facade",
+    "xnet:netcable_green",
+    "xnet:netcable_red",
+    "xnet:netcable_routing",
+    "xnet:netcable_yellow",
+    "xnet:router",
+    "xnet:wireless_router"
+  ],
+  "barrel_after_restart": 18,
+  "scope": [
+    "Stock CLI with the private catalog. Fresh installs passed. Reimport over .34 kept the old XNet models on both launchers despite a .35 pack record and 119 matching mods.",
+    "Assisted solo Survival using a copy of the .34 workshop, previously reviewed native projects and the new resource pack. Supplied 18 sample items including two unmodified originals.",
+    "Visually checked the 16 new icons in a barrel and the first page of diamond uses in JEI. Reopened the world and rechecked icons, both sample barrels, Jade, the Atlas, ME drive, awards, sword and inventory.",
+    "Only inventory models changed. These checks do not verify XNet routing behavior, the public GUI install, a fresh native build or multiplayer."
+  ]
+}

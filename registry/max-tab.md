@@ -2,6 +2,16 @@
 
 **30 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
 
+## Max 119.8.35 in the private catalog
+
+Use **Open Max 119.8.35 test** on the QA computer. It opens stock Launcher 0.2.162 with the private catalog in a separate **Max1835** profile. Choose Max **119.8.35** in Modpacks and import it once. Select **a397cae** from Dec 28 and review the 33 native projects before enabling them. Start a new world or use a copy of a save.
+
+**Keep your previous profile.** Both 0.2.161 and 0.2.162 can show .35 after importing over .34 while retaining the old `infinity-xnet.zip`. Fresh imports installed the right file on both versions. The optional **Check Max 119.8.35** shortcut flags missing or outdated XNet models without changing any files.
+
+Press **J**, choose a chapter with **1–8** and click a quest to see what to gather. **↑ / ↓** turns the guide pages. Try the [enchanting table](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/enchanting_basics) in chapter 6. The saved journal checks Max1835 first.
+
+To see the new icons, hover over a diamond and press **U** in JEI. Look for gold bands on the advanced XNet connectors. We [checked 16 new item models](../tests/max-xnet-items.json) alongside two original blue items in a barrel, saved and reopened the world. The [updated resource pack](max-xnet-items-trial.json) changes inventory models. All 119 mod files and the existing blockstates stayed the same. Routing behavior needs a separate gameplay test.
+
 ## Max 119.8.34 in the private catalog
 
 On the QA computer, open **Max 119.8.34 test**. Import the .34 card in Modpacks into the new **Max1834** profile. Select Nightly **a397cae** from Dec 28 and review the 33 native projects before enabling them. Use a new world or a backup copy. If the card says RC1, you're looking at public Max.

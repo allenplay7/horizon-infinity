@@ -355,6 +355,65 @@ class TestRegistryTrial(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "one generation"):
             TOOL["build"](b"", atlas_trail=True, ae2_fuel=True)
 
+    def test_xnet_items_changes_only_pack_version_and_xnet_override(self):
+        prepare = TOOL["prepare_xnet_items"]
+        make_models = runpy.run_path(str(TOOL["ROOT"] / "integrations/textures/build-xnet-models.py"))["prepare"]
+        original = TOOL["AE2_FUEL_VERSION"]
+        overlay = TOOL["XNET_OVERRIDE"]
+        before, after = make_models(), make_models(items=True)
+        manifest = f'version = "{original}"\nmods = []\n'
+        other = "overrides/resourcepacks/keep.zip"
+
+        def fixture(value):
+            buffer = BytesIO()
+            with ZipFile(buffer, "w") as archive:
+                archive.comment = b"parent comment"
+                archive.writestr("horizon-modpack.toml", manifest)
+                archive.writestr(overlay, value)
+                archive.writestr(other, b"preserved")
+            return buffer.getvalue()
+
+        parent = fixture(before)
+        parent_lock = {"version": original, "sha256": sha256(parent).hexdigest()}
+        with patch.dict(prepare.__globals__, ae2_fuel_lock=lambda: parent_lock):
+            result, lock = prepare(parent)
+            with ZipFile(BytesIO(result)) as archive:
+                self.assertEqual(archive.namelist(), ["horizon-modpack.toml", overlay, other])
+                self.assertEqual(archive.comment, b"parent comment")
+                self.assertEqual(archive.read(overlay), after)
+                self.assertEqual(archive.read(other), b"preserved")
+                self.assertEqual(tomllib.loads(archive.read("horizon-modpack.toml").decode()),
+                                 {"version": TOOL["XNET_ITEMS_VERSION"], "mods": []})
+            self.assertEqual(lock, {
+                "version": TOOL["XNET_ITEMS_VERSION"], "sha256": sha256(result).hexdigest(),
+                "parent_sha256": parent_lock["sha256"], "parent_xnet_sha256": sha256(before).hexdigest(),
+                "xnet_sha256": sha256(after).hexdigest(),
+            })
+            read_lock = TOOL["xnet_items_lock"]
+            with patch.dict(prepare.__globals__, xnet_items_lock=lambda proposed=None: read_lock(
+                    lock if proposed is None else proposed)):
+                self.assertEqual(TOOL["build"](parent, xnet_items=True), result)
+            wrong = lock | {"xnet_sha256": "f" * 64}
+            with patch.dict(prepare.__globals__, xnet_items_lock=lambda proposed=None: read_lock(
+                    wrong if proposed is None else proposed)):
+                with self.assertRaisesRegex(ValueError, "reviewed archive"):
+                    TOOL["build"](parent, xnet_items=True)
+            with self.assertRaisesRegex(ValueError, "exact AE2 fuel pack"):
+                prepare(b"unreviewed")
+        wrong_parent = fixture(b"unreviewed override")
+        with patch.dict(prepare.__globals__, ae2_fuel_lock=lambda: {
+                "version": original, "sha256": sha256(wrong_parent).hexdigest()}):
+            with self.assertRaisesRegex(ValueError, "reviewed block models"):
+                prepare(wrong_parent)
+
+    def test_xnet_items_keeps_the_ae2_fuel_pins_and_native_sources(self):
+        pins = TOOL["xnet_items_pins"]
+        with patch.dict(pins.__globals__, xnet_items_lock=lambda: {}):
+            self.assertEqual(pins(), TAB["pins"]("ae2-fuel"))
+        self.assertEqual(TAB["native_sources"]("xnet-items"), TAB["native_sources"]("ae2-fuel"))
+        with self.assertRaisesRegex(ValueError, "one generation"):
+            TOOL["build"](b"", ae2_fuel=True, xnet_items=True)
+
     def test_preserves_the_project_set(self):
         old = TAB["pins"]("apiary")
         new = TOOL["pins"]()

@@ -61,3 +61,36 @@ class TestModels(unittest.TestCase):
                                               "antenna_base", "antenna", "antenna_dish"})
         with self.assertRaises(ValueError):
             TOOL["shapes"]("connector")
+
+    def test_inventory_variant_adds_only_missing_item_resources(self):
+        colors = ("green", "red", "routing", "yellow")
+        names = {"router", "wireless_router", "facade", "advanced_connector_blue"} | {
+            f"{family}_{color}" for family in ("netcable", "connector", "advanced_connector") for color in colors
+        }
+        base = TOOL["prepare"]()
+        updated = TOOL["prepare"](items=True)
+        self.assertEqual(updated, TOOL["prepare"](items=True))
+        self.assertEqual(base, TOOL["prepare"](items=False))
+        with ZipFile(io.BytesIO(base)) as before, ZipFile(io.BytesIO(updated)) as after:
+            self.assertEqual(set(after.namelist()) - set(before.namelist()), {
+                f"assets/xnet/{prefix}/{name}.json" for prefix in ("items", "models/item") for name in names
+            })
+            for path in before.namelist():
+                self.assertEqual(after.read(path), before.read(path), path)
+            models = set()
+            for name in sorted(names):
+                with self.subTest(name=name):
+                    item = json.loads(after.read(f"assets/xnet/items/{name}.json"))
+                    self.assertEqual(item["model"], {"type": "minecraft:model", "model": f"xnet:item/{name}"})
+                    model = json.loads(after.read(f"assets/xnet/models/item/{name}.json"))
+                    models.add(json.dumps(model, sort_keys=True))
+                    textures = set()
+                    for cube in model["elements"]:
+                        self.assertEqual(set(cube["faces"]), {"north", "south", "east", "west", "up", "down"})
+                        for lo, hi in zip(cube["from"], cube["to"], strict=True):
+                            self.assertTrue(0 <= lo < hi <= 16)
+                        textures.update(face["texture"].removeprefix("#") for face in cube["faces"].values())
+                    self.assertLessEqual(textures, set(model["textures"]))
+                    if name.startswith("advanced_connector_"):
+                        self.assertIn("gold", textures)
+            self.assertEqual(len(models), len(names))

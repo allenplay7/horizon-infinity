@@ -127,6 +127,17 @@ class TestMaxStatus(unittest.TestCase):
         self.assertIn("jade_horizon", self.step("content"))
         self.check.assert_called_once()
 
+    def test_xnet_reimport_warns_even_with_current_pack_record(self):
+        self.write_record(STATUS["TAB"]["metadata"]("xnet-items")["version"])
+        for kind in ("missing", "changed"):
+            self.audit["defaults"] = {"resource_packs_match": False, kind: ["resourcepacks/infinity-xnet.zip"]}
+            result = status(self.home, self.launcher, "xnet-items")
+            self.assertEqual(result["stage"], "resources")
+            self.assertIn("fresh profile", result["action"])
+            self.assertIn("infinity-xnet.zip", result["action"])
+            self.assertFalse(result["ready"])
+        self.check.assert_not_called()
+
     def test_drawers_reimport_diagnoses_preserved_old_layer(self):
         self.write_record(STATUS["TAB"]["metadata"]("drawers")["version"])
         for kind in ("missing", "changed"):

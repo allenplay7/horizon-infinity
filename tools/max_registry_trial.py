@@ -1,4 +1,4 @@
-"""Reproduce the private 119.8.20–119.8.34 registration trials from reviewed Max archives.
+"""Reproduce the private 119.8.20–119.8.35 registration trials from reviewed Max archives.
 
 This writes only a pack manifest and reviewed overrides. Local or unpublished
 mod archives are never added to the pack. No network or launcher access.
@@ -51,6 +51,9 @@ ATLAS_TRAIL_LOCK = ROOT / "registry/max-atlas-trail-trial.json"
 AE2_FUEL_VERSION = "0.1.0-experimental.119.8.34"
 AE2_FUEL_MOD_VERSION = "0.8.7-preview.13.5"
 AE2_FUEL_LOCK = ROOT / "registry/max-ae2-fuel-trial.json"
+XNET_ITEMS_VERSION = "0.1.0-experimental.119.8.35"
+XNET_ITEMS_LOCK = ROOT / "registry/max-xnet-items-trial.json"
+XNET_OVERRIDE = "overrides/resourcepacks/infinity-xnet.zip"
 AE2_FUEL_BARRELS = (
     "16k_crafting_storage", "1k_crafting_storage", "256k_crafting_storage", "4k_crafting_storage",
     "64k_crafting_storage", "crafting_accelerator", "crafting_monitor", "crafting_unit", "interface", "pattern_provider",
@@ -557,6 +560,57 @@ def prepare_ae2_fuel(parent_pack_bytes, parent_archives, candidate_ae2_bytes, ex
     return pack, ae2_fuel_lock(lock), archives
 
 
+def xnet_items_lock(trial=None):
+    """Validate the .35 lock independently of the installed candidate."""
+    if trial is None:
+        require(XNET_ITEMS_LOCK.is_file(), "Supply the reviewed Max .35 lock at registry/max-xnet-items-trial.json")
+        trial = json.loads(XNET_ITEMS_LOCK.read_bytes())
+    digests = {"sha256", "parent_sha256", "parent_xnet_sha256", "xnet_sha256"}
+    require(isinstance(trial, dict) and trial.keys() == {"version", *digests},
+            "Invalid XNet items lock fields")
+    require(trial["version"] == XNET_ITEMS_VERSION and trial["parent_sha256"] == ae2_fuel_lock()["sha256"]
+            and all(isinstance(trial[key], str) and PLAN["SHA"].fullmatch(trial[key]) for key in digests)
+            and trial["sha256"] != trial["parent_sha256"]
+            and trial["xnet_sha256"] != trial["parent_xnet_sha256"],
+            "Invalid XNet items lock")
+    return trial
+
+
+def xnet_items_pins():
+    xnet_items_lock()
+    return ae2_fuel_pins()
+
+
+def prepare_xnet_items(parent_pack_bytes):
+    """Return the private .35 pack and its proposed lock without writing either."""
+    parent = ae2_fuel_lock()
+    require(sha256(parent_pack_bytes).hexdigest() == parent["sha256"], "Supply the exact AE2 fuel pack")
+    models = runpy.run_path(str(ROOT / "integrations/textures/build-xnet-models.py"))["prepare"]
+    before, after = models(), models(items=True)
+    require(before != after, "XNet item models did not change the resource ZIP")
+    output = BytesIO()
+    with ZipFile(BytesIO(parent_pack_bytes)) as source, ZipFile(output, "w") as target:
+        names = source.namelist()
+        require(len(names) == len(set(names)) and {MANIFEST, XNET_OVERRIDE} <= set(names),
+                "Invalid XNet parent pack members")
+        require(source.read(XNET_OVERRIDE) == before, "XNet parent overlay differs from the reviewed block models")
+        original = source.read(MANIFEST).decode()
+        token = f'version = "{parent["version"]}"'
+        require(original.count(token) == 1, "Unexpected XNet parent pack version")
+        revised = original.replace(token, f'version = "{XNET_ITEMS_VERSION}"', 1)
+        require(tomllib.loads(revised) == tomllib.loads(original) | {"version": XNET_ITEMS_VERSION},
+                "XNet items changed the pack requirements")
+        changes = {MANIFEST: revised.encode(), XNET_OVERRIDE: after}
+        target.comment = source.comment
+        for member in source.infolist():
+            payload = changes[member.filename] if member.filename in changes else source.read(member)
+            target.writestr(copy(member), payload)
+    result = output.getvalue()
+    lock = dict(version=XNET_ITEMS_VERSION, sha256=sha256(result).hexdigest(), parent_sha256=parent["sha256"],
+                parent_xnet_sha256=sha256(before).hexdigest(), xnet_sha256=sha256(after).hexdigest())
+    return result, xnet_items_lock(lock)
+
+
 def jade_default(parent):
     """Add the first-import Jade setting to a verified .24 pack."""
     require(sha256(parent).hexdigest() == JADE["parent_sha256"], "Supply the exact Zoom pack")
@@ -588,9 +642,16 @@ def jade_default(parent):
 
 def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, jade=False, quest_atlas=False,
           atlas_resources=False, atlas_drops=False, atlas_storage=False, atlas_terminal=False, atlas_trail=False,
-          ae2_fuel=False):
+          ae2_fuel=False, xnet_items=False):
     require(sum((aligned, panels, inscriber, zoom, jade, quest_atlas, atlas_resources, atlas_drops,
-                 atlas_storage, atlas_terminal, atlas_trail, ae2_fuel)) <= 1, "Choose one generation")
+                 atlas_storage, atlas_terminal, atlas_trail, ae2_fuel, xnet_items)) <= 1, "Choose one generation")
+    if xnet_items:
+        reviewed = xnet_items_lock()
+        if sha256(archive).hexdigest() == TRIAL["parent_sha256"]:
+            archive = build(archive, ae2_fuel=True)
+        result, lock = prepare_xnet_items(archive)
+        require(lock == reviewed, "XNet items pack differs from the reviewed archive")
+        return result
     if ae2_fuel:
         if sha256(archive).hexdigest() == TRIAL["parent_sha256"]:
             archive = build(archive, atlas_trail=True)
@@ -644,7 +705,7 @@ def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("parent", type=Path, help="Reviewed Apiary pack, .29 for --atlas-drops, .30 for --atlas-storage, .31 for --atlas-terminal,  .32 for --atlas-trail, or .33 for --ae2-fuel")
+    parser.add_argument("parent", type=Path, help="Reviewed Apiary pack, .29 for --atlas-drops, .30 for --atlas-storage, .31 for --atlas-terminal, .32 for --atlas-trail, .33 for --ae2-fuel, or .34 for --xnet-items")
     trial = parser.add_mutually_exclusive_group()
     trial.add_argument("--aligned", action="store_true", help="Use .21 with the five recompiled WASM guests")
     trial.add_argument("--panels", action="store_true", help="Use .22 with the paired Core and Miner builds")
@@ -658,6 +719,7 @@ if __name__ == "__main__":
     trial.add_argument("--atlas-terminal", action="store_true", help="Use .32 with the AE2 terminal update")
     trial.add_argument("--atlas-trail", action="store_true", help="Use .33 with the upgraded in-game Atlas")
     trial.add_argument("--ae2-fuel", action="store_true", help="Use .34 with the AE2 fuel definitions repair")
+    trial.add_argument("--xnet-items", action="store_true", help="Use .35 with XNet item models")
     parser.add_argument("--output", type=Path, help="Optional new private .hpack file. Never overwrites.")
     parser.add_argument("--native-receipt", type=Path, help="Optional launcher native-mods.json after review")
     args = parser.parse_args()
@@ -665,13 +727,14 @@ if __name__ == "__main__":
                  inscriber=args.inscriber, zoom=args.zoom, jade=args.jade, quest_atlas=args.quest_atlas,
                  atlas_resources=args.atlas_resources, atlas_drops=args.atlas_drops,
                  atlas_storage=args.atlas_storage, atlas_terminal=args.atlas_terminal, atlas_trail=args.atlas_trail,
-                 ae2_fuel=args.ae2_fuel)
+                 ae2_fuel=args.ae2_fuel, xnet_items=args.xnet_items)
     if args.native_receipt:
         receipt = json.loads(args.native_receipt.read_bytes())
         print("Native projects checked",
               check_engine(receipt, inscriber=args.inscriber,
                            zoom=(args.zoom or args.jade or args.quest_atlas or args.atlas_resources
-                                 or args.atlas_drops or args.atlas_storage or args.atlas_terminal or args.atlas_trail or args.ae2_fuel)))
+                                 or args.atlas_drops or args.atlas_storage or args.atlas_terminal or args.atlas_trail
+                                 or args.ae2_fuel or args.xnet_items)))
     if args.output:
         with args.output.open("xb") as handle:
             handle.write(data)

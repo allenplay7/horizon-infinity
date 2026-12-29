@@ -24,7 +24,7 @@ ZOOM_SNAPSHOT = "ac5d34b8f0643a9b86499e3bff7d64894e9cfae5605351f11b765584da579dd
 
 
 def snapshot_for(target):
-    if target in ("zoom", "jade", "quest-atlas", "drawers", "atlas-resources", "atlas-drops", "atlas-storage", "atlas-terminal", "atlas-trail", "ae2-fuel"):
+    if target in ("zoom", "jade", "quest-atlas", "drawers", "atlas-resources", "atlas-drops", "atlas-storage", "atlas-terminal", "atlas-trail", "ae2-fuel", "xnet-items"):
         return ZOOM_SNAPSHOT
     return PANEL_SNAPSHOT if target in TAB["TRIAL_TARGETS"] else SNAPSHOT
 

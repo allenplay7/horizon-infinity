@@ -31,6 +31,7 @@ IMPORT_HINTS = {
     "atlas-terminal": "Open the isolated launcher with the private Atlas terminal catalog.",
     "atlas-trail": "Open the isolated launcher with the private Atlas Trail catalog.",
     "ae2-fuel": "Open the isolated launcher with the private AE2 fuel catalog.",
+    "xnet-items": "Open the isolated launcher with the private XNet items catalog.",
 }
 VERSION = TRIAL["TRIAL"]["panels"]["version"]
 PACK = TAB["PACK_ID"]
@@ -123,6 +124,11 @@ def status(home, launcher, target="panels"):
         return report("files", "Some mod files differ from this release. Keep your saves and try a fresh import.")
     if not UPGRADE["ready"](audit):
         defaults = audit["defaults"]
+        xnet = "resourcepacks/infinity-xnet.zip"
+        if target == "xnet-items" and any(xnet in defaults.get(k, []) for k in ("changed", "missing")):
+            return report("resources", "Max .35 needs the updated infinity-xnet.zip for 16 inventory icons. "
+                          "Re-import can keep the .34 file even when the launcher shows .35. "
+                          "Keep the old profile and saves intact. Use a fresh profile for .35.")
         layer = "resourcepacks/infinity-layers.zip"
         if target == "drawers" and any(layer in defaults.get(k, []) for k in ("changed", "missing")):
             return report("resources", "The .27 drawer icons need the matching infinity-layers.zip. "

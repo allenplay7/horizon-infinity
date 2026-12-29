@@ -1,7 +1,7 @@
 {
   "current": {
     "id": "horizon_infinity_max",
-    "candidate": "0.1.0-experimental.119.8.34",
+    "candidate": "0.1.0-experimental.119.8.35",
     "base": "nightly-2026-12-28-a397cae",
     "public_version": "0.1.0-rc.1",
     "listed": false,
@@ -181,7 +181,7 @@
       "occultism_horizon": {
         "reason": "version",
         "required": "0.14.0-alpha.1",
-        "current": "0.12.2-alpha.1",
+        "current": "0.14.1-alpha.1",
         "owners": [
           "Dawnforger"
         ]
@@ -204,7 +204,7 @@
       }
     },
     "invalid_registry_versions": {},
-    "index_sha256": "e75f782a1de89c0fae9b3654eaa1ba069da856c85a1c70c9995611b53fefcc4b",
+    "index_sha256": "11c8b077b956c1650c77d2d2e45ade33e7c405d9bb4c42192d61f717208a7ad5",
     "editions": [
       {
         "id": "horizon_infinity",
@@ -942,7 +942,7 @@
         "name": "Occultism",
         "kind": "native-mod",
         "required": "0.14.0-alpha.1",
-        "current": "0.12.2-alpha.1",
+        "current": "0.14.1-alpha.1",
         "reason": "version",
         "signing_key_registered": false
       },
@@ -1555,7 +1555,7 @@
     "occultism_horizon": {
       "reason": "version",
       "required": "0.14.0-alpha.1",
-      "current": "0.12.2-alpha.1",
+      "current": "0.14.1-alpha.1",
       "owners": [
         "Dawnforger"
       ]
