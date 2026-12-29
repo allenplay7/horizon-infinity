@@ -1,4 +1,35 @@
 {
+  "aligned": {
+    "sha256": "4e0c5feccf7aba22d05a762e0cb9983eb90ab0219bd4f5d50a0c2a0246f01561",
+    "version": "0.1.0-experimental.119.8.21",
+    "wasm": {
+      "chunkmap": {
+        "sha256": "b0bd31e4891f308e73c9f016ef4c7cd768eb370615b436792f15ff151a83b7f1",
+        "uses": 720,
+        "wasm_sha512": "3c959c92fa40dfb29c6ba6687790751774e8fd932d8fcbed9563ee25e9969dbb12023aa6ac00392996f9e814cec7243da0f2d076ac4d8e88285aac31abdda498"
+      },
+      "durabilityviewer": {
+        "sha256": "20e5b9c841eae9c000ff3d69dd186d6ce2c0262c8a969b8dc80f8126e650d963",
+        "uses": 31,
+        "wasm_sha512": "ca3594bc24299fcaf5f0634536c96f42fa17175e99f89d5b7c10a7d19fb4441918c1c4d576aee30300c97867fa71692aca80c66402d22e2b0bdc3a96174a835a"
+      },
+      "infinity_nexus_core": {
+        "sha256": "7f4b137f22dcf9c3fea98445c3b3084132428025301371516ed89494d4c79856",
+        "uses": 632,
+        "wasm_sha512": "7f29668cec93a4d3a77c97046655a99b2761f42205a42589067c12acd35246ae09b191bb6a5f997e0618c4285b7dedb054ef246910d2f39b3d05f781e912182c"
+      },
+      "infinity_nexus_miner": {
+        "sha256": "dc40a08f78d15555571f96f00f0ad3ad9192fcc82dedb9b381d13adfccd1711f",
+        "uses": 817,
+        "wasm_sha512": "1cd564fee27e41ef18ed777e30a430a53776554d87b52afb4119c6cdb3438ec344935c37a14b786282762f21236aab22592b8c73531e17af292826757987f5a0"
+      },
+      "refined_storage_horizon": {
+        "sha256": "a2ec4f8f9033bfb4abb50a73ea87ffe6026178cb96f6ede60533105886b7f4e7",
+        "uses": 1316,
+        "wasm_sha512": "9da07f3a657a34ba8b30888875d6decbf957f2008756efac9b700fd3503b580588c818ad3b521a8c67a9ad0c7021c77a5fe6c3472a1f51aadabaa2414eb00b67"
+      }
+    }
+  },
   "changed_native_sources": {
     "dimstorage": "0657e0338ea199a2eb8ea0a417f6ab38075f1ea88bd9b3eb00c8a38d594cd08e",
     "jei_hzn": "4444b9005297fbd4b8994868271909bff061768f90474a4ac851f25be5445761",

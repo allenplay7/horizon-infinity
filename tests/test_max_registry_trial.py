@@ -61,6 +61,55 @@ class TestRegistryTrial(unittest.TestCase):
         self.assertEqual(report["generated_index_install"]["only_changed_dependency"], "chunkmap")
         self.assertEqual(report["generated_index_install"]["installed_archives"], 119)
 
+    def test_aligned_rebuilds_only_change_five_wasm_archives(self):
+        original = TOOL["pins"]()
+        aligned = TOOL["aligned_pins"]()
+        self.assertEqual(TOOL["pins"](), original)
+        self.assertEqual(original.keys(), aligned.keys())
+        changed = {k for k in original if aligned[k] != original[k]}
+        self.assertEqual(changed, set(TRIAL["aligned"]["wasm"]))
+        self.assertEqual(len(changed), 5)
+        for key in changed:
+            guest = TRIAL["aligned"]["wasm"][key]
+            self.assertEqual(aligned[key]["kind"], "mod")
+            self.assertEqual(aligned[key], dict(original[key], sha256=guest["sha256"]))
+        self.assertNotEqual(TRIAL["aligned"]["sha256"], TRIAL["sha256"])
+        self.assertEqual(TOOL["check_engine"](engine()), 33)
+
+    def test_aligned_results_preserve_public_and_private_distinction(self):
+        report = json.loads(Path(__file__).with_name("max-aligned.json").read_bytes())
+        self.assertEqual(report["pack_sha256"], TRIAL["aligned"]["sha256"])
+        self.assertEqual(report["version"], TRIAL["aligned"]["version"])
+        self.assertFalse(report["published"] or report["authorization_claimed"])
+        self.assertEqual(report["changed_archives"], sorted(TRIAL["aligned"]["wasm"]))
+        self.assertEqual(list(report["registry"]["stock_admission_conflicts"]), ["chunkmap"])
+        self.assertEqual(report["registry"]["exit_codes"]["build"], 1)
+        self.assertEqual(set(report["signed_control"]["exit_codes"].values()), {0})
+        self.assertNotEqual(report["signed_control"]["pack"]["sha256"], report["pack_sha256"])
+        for install in (report["cli"], report["window"]):
+            self.assertEqual(install["verified"], 119)
+            self.assertEqual((install["enabled"], install["held"]), (86, 33))
+            self.assertEqual((install["public_files"], install["local_files"]), (93, 26))
+            self.assertFalse(install["trust_modified"])
+        for field in ("selected_in_stock_cli", "record_at_100", "sidebar_handler"):
+            self.assertTrue(report["window"][field])
+        self.assertEqual(report["after_review"]["enabled"], 119)
+        self.assertEqual(report["after_review"]["left_out"], [])
+        for session in (report["game"], report["previous_game"]):
+            self.assertEqual(session["recipe"]["crafted"], 1)
+            self.assertEqual(session["recipe"]["output"], "ae2:inscriber")
+            self.assertEqual(set(session["visits"]), {"enter", "reload"})
+            for evidence in session["visits"].values():
+                self.assertEqual((evidence["exit"], evidence["versions"]), (0, 119))
+                self.assertTrue(evidence["inventory_unchanged"])
+                self.assertGreater(evidence["jade"]["-back"]["title_pixels"], 0)
+        server = report["previous_dedicated"]
+        self.assertEqual(server["pack_sha256"], TRIAL["sha256"])
+        self.assertEqual(server["unchanged_waiting_jobs"], 2)
+        for phase in ("delivered", "confirmed"):
+            self.assertEqual(server["stages"][phase]["pending"], [0, 0])
+            self.assertEqual(server["stages"][phase]["chests"], [1, 1])
+
     def test_mutated_trial(self):
         for field, value in (("kind", "mod"), ("version", "0.10.15+test"), ("sha256", "bad")):
             damaged = deepcopy(TRIAL)

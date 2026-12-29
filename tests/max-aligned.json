@@ -1,0 +1,435 @@
+{
+  "version": "0.1.0-experimental.119.8.21",
+  "pack_sha256": "4e0c5feccf7aba22d05a762e0cb9983eb90ab0219bd4f5d50a0c2a0246f01561",
+  "catalog_sha256": "40785932839d29551ffcb0d3bb83a57216a0d3a1527ca3a209de765332d1d226",
+  "launcher": "0.2.151",
+  "nightly": "a397cae",
+  "published": false,
+  "authorization_claimed": false,
+  "changed_archives": [
+    "chunkmap",
+    "durabilityviewer",
+    "infinity_nexus_core",
+    "infinity_nexus_miner",
+    "refined_storage_horizon"
+  ],
+  "registry": {
+    "pack": {
+      "kind": "modpack",
+      "version": "0.1.0-experimental.119.8.21",
+      "sha256": "4e0c5feccf7aba22d05a762e0cb9983eb90ab0219bd4f5d50a0c2a0246f01561"
+    },
+    "grouped_projects": 120,
+    "counts": {
+      "public_mod": 93,
+      "local_mod": 26,
+      "local_pack": 1
+    },
+    "exit_codes": {
+      "pack": 0,
+      "review": 0,
+      "check": 1,
+      "build": 1
+    },
+    "stock_admission_conflicts": {
+      "chunkmap": [
+        "official signing key requires owner signature for new bytes"
+      ]
+    },
+    "complete_group_eligible_offline": false,
+    "index_source_sha256": "fe5fe6b4022373b86d99102db305d29f86caead0cf9515985ad483d0fb5fc509"
+  },
+  "signed_control": {
+    "pack": {
+      "kind": "modpack",
+      "version": "0.1.0-experimental.119.8.21.control.1",
+      "sha256": "2d93c7cf5dd1014097cd91bdca5eca0ac17ffa195faba4011893367a4a3d0013"
+    },
+    "grouped_projects": 120,
+    "counts": {
+      "public_mod": 94,
+      "local_mod": 25,
+      "local_pack": 1
+    },
+    "exit_codes": {
+      "pack": 0,
+      "review": 0,
+      "check": 0,
+      "build": 0
+    },
+    "stock_admission_conflicts": {},
+    "complete_group_eligible_offline": true,
+    "index_source_sha256": "fe5fe6b4022373b86d99102db305d29f86caead0cf9515985ad483d0fb5fc509"
+  },
+  "cli": {
+    "verified": 119,
+    "enabled": 86,
+    "held": 33,
+    "public_files": 93,
+    "local_files": 26,
+    "signed_public": 11,
+    "trust_modified": false,
+    "selection_checks": 2,
+    "selected_at_import": "horizon",
+    "refs": {
+      "definitions": 98,
+      "originals": 4,
+      "patch_members": 15,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    }
+  },
+  "window": {
+    "theme": "blocky",
+    "verified": 119,
+    "enabled": 86,
+    "held": 33,
+    "trust_modified": false,
+    "signatures_verified": 11,
+    "record_at_100": true,
+    "sidebar_handler": true,
+    "selected_in_stock_cli": true,
+    "fresh_no_mods": true,
+    "original_registrations": 98,
+    "harness": "GPUI TestAppContext",
+    "public_files": 93,
+    "local_files": 26,
+    "overrides": 10,
+    "original_jars": 4
+  },
+  "after_review": {
+    "verified": 119,
+    "enabled": 119,
+    "compiled": 33,
+    "left_out": [],
+    "native_libraries": 35,
+    "reused": true,
+    "log_confirms_reuse": true
+  },
+  "game": {
+    "versions_changed": 0,
+    "rebuilt_guests": 5,
+    "source_unchanged": true,
+    "blocks": {
+      "controller": [
+        [
+          159,
+          110,
+          157
+        ],
+        "refined_storage_horizon:controlador_red"
+      ],
+      "miner": [
+        [
+          161,
+          110,
+          157
+        ],
+        "infinity_nexus_miner:miner"
+      ],
+      "inscriber": [
+        [
+          158,
+          110,
+          158
+        ],
+        "ae2:inscriber"
+      ],
+      "storage": [
+        [
+          162,
+          110,
+          158
+        ],
+        "dimstorage:dimensional_chest"
+      ],
+      "cube": [
+        [
+          158,
+          110,
+          162
+        ],
+        "mekanism:basic_energy_cube"
+      ],
+      "builder": [
+        [
+          162,
+          110,
+          162
+        ],
+        "rftoolsbuilder:builder"
+      ],
+      "ore": [
+        [
+          162,
+          111,
+          162
+        ],
+        "mysticalagriculture:inferium_ore"
+      ]
+    },
+    "visits": {
+      "enter": {
+        "exit": 0,
+        "versions": 119,
+        "wasm": 31,
+        "unresolved": 68,
+        "inventory_unchanged": true,
+        "jade": {
+          "": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 531,
+            "mod_name_pixels": 1863,
+            "panel_pixels": 5784
+          },
+          "-back": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 531,
+            "mod_name_pixels": 1863,
+            "panel_pixels": 5792
+          }
+        },
+        "leave_dropped": true
+      },
+      "reload": {
+        "exit": 0,
+        "versions": 119,
+        "wasm": 31,
+        "unresolved": 68,
+        "inventory_unchanged": true,
+        "jade": {
+          "": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 531,
+            "mod_name_pixels": 1863,
+            "panel_pixels": 5795
+          },
+          "-back": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 531,
+            "mod_name_pixels": 1863,
+            "panel_pixels": 5795
+          }
+        },
+        "leave_dropped": true
+      }
+    },
+    "recipe": {
+      "grid": [
+        "minecraft:iron_ingot",
+        "minecraft:piston",
+        "minecraft:iron_ingot",
+        "minecraft:copper_ingot",
+        null,
+        "minecraft:iron_ingot",
+        "minecraft:iron_ingot",
+        "minecraft:piston",
+        "minecraft:iron_ingot"
+      ],
+      "lookup_sample": 1,
+      "crafted": 1,
+      "output": "ae2:inscriber"
+    }
+  },
+  "previous_game": {
+    "versions_changed": 15,
+    "backup_verified": 32,
+    "source_unchanged": true,
+    "blocks": {
+      "inscriber": [
+        [
+          158,
+          110,
+          158
+        ],
+        "ae2:inscriber"
+      ],
+      "storage": [
+        [
+          162,
+          110,
+          158
+        ],
+        "dimstorage:dimensional_chest"
+      ],
+      "cube": [
+        [
+          158,
+          110,
+          162
+        ],
+        "mekanism:basic_energy_cube"
+      ],
+      "builder": [
+        [
+          162,
+          110,
+          162
+        ],
+        "rftoolsbuilder:builder"
+      ],
+      "ore": [
+        [
+          162,
+          111,
+          162
+        ],
+        "mysticalagriculture:inferium_ore"
+      ]
+    },
+    "visits": {
+      "enter": {
+        "exit": 0,
+        "versions": 119,
+        "wasm": 31,
+        "unresolved": 68,
+        "inventory_unchanged": true,
+        "jade": {
+          "": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 1845,
+            "mod_name_pixels": 918,
+            "panel_pixels": 21198
+          },
+          "-back": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 1845,
+            "mod_name_pixels": 918,
+            "panel_pixels": 23188
+          }
+        },
+        "leave_dropped": true
+      },
+      "reload": {
+        "exit": 0,
+        "versions": 119,
+        "wasm": 31,
+        "unresolved": 68,
+        "inventory_unchanged": true,
+        "jade": {
+          "": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 1845,
+            "mod_name_pixels": 918,
+            "panel_pixels": 6341
+          },
+          "-back": {
+            "size": [
+              1280,
+              720
+            ],
+            "title_pixels": 1845,
+            "mod_name_pixels": 918,
+            "panel_pixels": 6344
+          }
+        },
+        "leave_dropped": true
+      }
+    },
+    "recipe": {
+      "grid": [
+        "minecraft:iron_ingot",
+        "minecraft:piston",
+        "minecraft:iron_ingot",
+        "minecraft:copper_ingot",
+        null,
+        "minecraft:iron_ingot",
+        "minecraft:iron_ingot",
+        "minecraft:piston",
+        "minecraft:iron_ingot"
+      ],
+      "lookup_sample": 1,
+      "crafted": 1,
+      "output": "ae2:inscriber"
+    }
+  },
+  "previous_dedicated": {
+    "clean_stops": 3,
+    "initial_raw_iron": 2,
+    "pack_sha256": "4fedd2893845961314b531cbe5c5329d83c5a1c67e85c7eeecfc0c77d900a738",
+    "server_mods": 104,
+    "server_wasm": 16,
+    "stages": {
+      "confirmed": {
+        "chests": [
+          1,
+          1
+        ],
+        "chunk_sha256": "c25adca4599c41ca607bb28670948d12c5f6820c9401768b0736360ce7317b6c",
+        "furnace": 0,
+        "pending": [
+          0,
+          0
+        ]
+      },
+      "delivered": {
+        "chests": [
+          1,
+          1
+        ],
+        "chunk_sha256": "f68c0a3c9430ab551e48577fb545318447a90a2bf920cf8a9734095404804d7f",
+        "furnace": 0,
+        "pending": [
+          0,
+          0
+        ]
+      },
+      "waiting": {
+        "chests": [
+          0,
+          0
+        ],
+        "chunk_sha256": "64796974ae2f3234c712231be008235344071c53a0810cf11bd550e91abde946",
+        "furnace": 2,
+        "pending": [
+          1,
+          1
+        ]
+      }
+    },
+    "ticks": {
+      "configured": 136,
+      "delivered": 1133,
+      "final": 1569,
+      "restarted": 813,
+      "waiting": 616
+    },
+    "unchanged_waiting_jobs": 2,
+    "version": "0.1.0-experimental.119.8.20",
+    "world": "MaxRegistryFoundry",
+    "world_folder_verified": true
+  },
+  "miner_screen": {
+    "overlap": true,
+    "ctrl_o_toggles": 2,
+    "slots_unchanged": true,
+    "exit": 0,
+    "saved_versions": 119,
+    "shots": {
+      "miner-before": "0658b2b42d3f2ffd2da74d27e90474b1d705a100d2eda0836dd9b790e9334cd6",
+      "miner-hidden": "614db06c8cec8b17c06cf4eea472e33c585f78789da1f8bbb9f33d3234e048a3",
+      "miner-restored": "48feaf02754678029542c22d226340619b6afade9013b53c64e89503ea6f9c4f",
+      "jei-juice-steady": "bfa01e0157ae6e43114255b0c6f3bf858c08ecff4c8efb45fa4d7e42fa5ed466"
+    }
+  }
+}
