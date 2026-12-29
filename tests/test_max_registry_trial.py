@@ -45,6 +45,64 @@ class TestRegistryTrial(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "one generation"):
             TOOL["build"](b"", jade=True, quest_atlas=True)
 
+    def test_atlas_resource_trial_only_updates_world_registrations(self):
+        key = TOOL["WORLD_REGISTRATIONS"]
+        previous = TAB["pins"]("quest-atlas")
+        current = TAB["pins"]("atlas-resources")
+        lock = TOOL["ATLAS_RESOURCES"]
+        self.assertEqual(len(previous), 119)
+        self.assertEqual(current.keys(), previous.keys())
+        self.assertEqual({name for name in previous if current[name] != previous[name]}, {key})
+        self.assertEqual(current[key]["version"], "0.1.10")
+        self.assertEqual(current[key], lock["world_registrations"])
+        self.assertEqual(TAB["native_sources"]("atlas-resources"), TAB["native_sources"]("quest-atlas"))
+        self.assertEqual(lock["parent_sha256"], TAB["metadata"]("quest-atlas")["sha256"])
+        self.assertEqual(TAB["metadata"]("atlas-resources")["sha256"], lock["sha256"])
+        with self.assertRaisesRegex(ValueError, "exact Atlas"):
+            TOOL["quest_atlas_pack"](b"wrong archive", resources=True)
+        with self.assertRaisesRegex(ValueError, "one generation"):
+            TOOL["build"](b"", atlas_resources=True, quest_atlas=True)
+
+    def test_atlas_resources_import_and_saved_milestones(self):
+        report = json.loads(Path(__file__).with_name("max-atlas-resources.json").read_bytes())
+        harvest = json.loads(Path(__file__).with_name("max-harvest.json").read_bytes())
+        lock = TOOL["ATLAS_RESOURCES"]
+        for key in ("version", "sha256", "world_registrations"):
+            self.assertEqual(report[key], lock[key])
+        stock = report["stock_cli"]
+        self.assertEqual((stock["verified"], stock["enabled"], stock["native_held"]), (119, 86, 33))
+        self.assertEqual(stock["namespaces_verified"], 126)
+        atlas, drawers = report["upgrades"]
+        for upgrade, source in ((atlas, "quest-atlas"), (drawers, "drawers")):
+            self.assertEqual(upgrade["parent"], TAB["metadata"](source)["version"])
+            self.assertEqual(upgrade["pin"], stock["instance_pin"])
+            self.assertEqual((upgrade["installed"], upgrade["enabled"], upgrade["held"]), (119, 86, 33))
+            self.assertTrue(upgrade["selection_kept"])
+        self.assertEqual(atlas["defaults_changed"], [])
+        self.assertEqual(atlas["layers_sha256"], harvest["reimport"]["retained_layer_sha256"])
+        self.assertEqual(drawers["defaults_changed"], ["resourcepacks/infinity-layers.zip"])
+        self.assertEqual(drawers["layers_sha256"], harvest["layer_sha256"])
+        self.assertEqual(report["after_reload"], harvest["after_reload"])
+        self.assertEqual(len(report["sessions"]), 2)
+        for session in report["sessions"]:
+            self.assertTrue(session["clean_exit"] and session["inventory_counts_unchanged"])
+            self.assertEqual(session["xp"], report["after_reload"]["xp"])
+            self.assertEqual(session["missing_icons"], [0, 0, 0])
+            self.assertEqual(session["chest_slots"], harvest["models"]["chest_sizes"])
+            self.assertTrue(session["jade_drawer_icon"])
+            self.assertIn(session["jei_recipe"], harvest["jei_recipes"])
+
+    def test_atlas_resource_rebuild_if_private_parent_is_available(self):
+        parent = Path(__file__).resolve().parents[2] / "Max119-Preview/119.8.26/files/042.hpack"
+        if not parent.is_file():
+            self.skipTest("Private .26 preview is not installed")
+        data = TOOL["quest_atlas_pack"](parent.read_bytes(), resources=True)
+        self.assertEqual(sha256(data).hexdigest(), TOOL["ATLAS_RESOURCES"]["sha256"])
+        with ZipFile(parent) as before, ZipFile(BytesIO(data)) as after:
+            self.assertEqual(before.namelist(), after.namelist())
+            self.assertEqual([path for path in before.namelist()
+                              if before.read(path) != after.read(path)], ["horizon-modpack.toml"])
+
     def test_preserves_the_project_set(self):
         old = TAB["pins"]("apiary")
         new = TOOL["pins"]()

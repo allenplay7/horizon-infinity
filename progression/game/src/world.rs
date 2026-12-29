@@ -7,6 +7,22 @@ const LOCATION: &str =
 
 const POWAH_LOOT: &str = "infinity_local_world_registrations:data/infinity_local_world_registrations/datapacks/powah_ore_loot";
 pub(super) fn add_pack_finders(event: &mut AddPackFindersEvent<'_>) {
+    if event.packs.pack_type() == PackType::ClientResources {
+        let location = Identifier::parse(
+            "infinity_local_world_registrations:assets/infinity_local_world_registrations/resourcepacks/drawers",
+        )
+        .expect("drawer compatibility pack location");
+        let mut pack = PackRegistration::new(
+            location,
+            PackType::ClientResources,
+            Text::literal("Max Functional Storage drawer models"),
+        );
+        pack.always_active = true;
+        pack.hidden = true;
+        pack.position = PackPosition::Top;
+        event.packs.add_pack_finders(pack).expect("drawer compatibility pack");
+        return;
+    }
     if event.packs.pack_type() != PackType::ServerData {
         return;
     }

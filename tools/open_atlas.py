@@ -19,7 +19,7 @@ MAX_SNAPSHOTS = 200
 PLAYER_NAME = re.compile(r"[A-Za-z0-9_]{1,16}")
 PLAYER_UUID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", re.IGNORECASE | re.ASCII)
 
-# Milestone IDs shared by the reviewed Max 119.8.26 and 119.8.27 modules.
+# Milestone IDs shared by the reviewed Max 119.8.26, 119.8.27 and 119.8.29 modules.
 MILESTONES = {
     "infinity_expedition": (
         "bulk_grid", "camp_kit", "conductors", "dark_archive", "enchanting_basics",
@@ -114,7 +114,7 @@ def snapshots(home):
 
 def default_snapshots(user_home):
     """Prefer the newer profile only when it has a readable advancement snapshot."""
-    for profile in ("Max1827", "Max1826"):
+    for profile in ("Max1829", "Max1827", "Max1826"):
         home = user_home / "HorizonInfinity" / profile / PACK_HOME
         current = user_home
         for part in home.relative_to(user_home).parts:

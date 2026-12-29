@@ -2,6 +2,26 @@
 
 **30 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
 
+## Quest Atlas in Max 119.8.29
+
+**[Explore the map](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [Harvest walkthrough](#harvest-and-storage-in-max-119827) · [Install and restart results](../tests/max-atlas-resources.json)
+
+Press **J** in play. Pick an item to see its objective and XP, then use the small arrows to turn the guide pages. The left and right keys change chapters. Press **J** or **Esc** to return. The eight chapters contain 36 automatic milestones, 11 field challenges you can check off in your journal and one planned quest. Start with **First light → Camp kit**.
+
+In the browser, pin a quest and open **Journal → Packing list**. Select **Crafting recipes** on a supported quest to explore the 19 illustrated recipes. In game, hover over an item and press **R** for JEI recipes or **U** for uses. **Numpad 0** toggles Jade.
+
+**Private preview on the QA computer**
+
+1. Open **Open Max 119.8.29 test**. In Horizon’s Modpacks tab, confirm **119.8.29** and choose **Import as an instance** once. Check Home for Max with 119 installed mods. This uses the separate Max1829 profile.
+2. In Installation select Nightly **a397cae** for 26.4.1. Horizon starts with 86 enabled mods. Review the 33 native projects before enabling and building them. Keep the matching build selected. Start a new world.
+3. After saving, open **Open Infinity Quest Atlas** for a local snapshot. It checks Max1829, Max1827 and Max1826 in order and uses the first with readable progress. You can also drop a world folder onto the shortcut. Reopen to refresh.
+
+**Which saves were tested?** A separate full game test used the existing native build and a copy of a .26 world. Horizon showed one changed mod. We chose **Back Up and Open**. The save kept 119 versions, nine milestones, 75 XP, inventory counts and linked quartz after restart. All 56 storage icons rendered. JEI showed the drawer recipe and Jade showed the drawer contents.
+
+**Use a fresh profile.** Stock Launchers 0.2.160 and 0.2.161 both passed fresh command-line imports. The .26 upgrade also passed on 0.2.160. The .27 upgrade installed all 119 files but kept the .27 resource ZIP. The private shortcut keeps earlier instances and worlds separate. Graphical import and a fresh native build still need verification for .29.
+
+World Registrations 0.1.10 supplies 39 drawer item models as an always-active client resource pack. The other 118 archives and all .26 overrides stayed the same. See the [build instructions](../progression/game/README.md), [version pins](max-atlas-resources-trial.json) and [registry watcher](../tools/watch-max.py). Use `--atlas-resources` with the pack builder and `--target atlas-resources` with the catalog, import and status tools.
+
 ## Harvest and storage in Max 119.8.27
 
 **[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [Harvest test results](../tests/max-harvest.json) · [Pack and resource hashes](max-drawer-trial.json)
@@ -12,7 +32,7 @@ In **Harvest & home**, grow wheat, a carrot and a potato. Keep them together unt
 
 For storage, right-click the controller with the Linking Tool, then the nearby Simple Compacting Drawer. Set the drawer to quartz before feeding quartz through the controller. Four quartz and one block are two views of the same stock. The controller info command adds them together and reports five. Taking the block empties both views.
 
-**Private launcher test.** On the QA computer open **Open Max 119.8.27 test**. In Horizon Modpacks check the version before importing. Select Max in Home, check **Installed mods 119** and pin Nightly **a397cae** in Installation. Review native projects before enabling them. The separate Max1827 profile leaves previous instances intact. The Atlas shortcut reads saved progress there first, then tries Max1826. You can also drop a world folder onto the shortcut. Press **J** for objectives and guide pages in play. The illustrated grids and journal are in the browser. In game use **R** on an item for JEI recipes.
+**Private launcher test.** On the QA computer open **Open Max 119.8.27 test**. In Horizon Modpacks check the version before importing. Select Max in Home, check **Installed mods 119** and pin Nightly **a397cae** in Installation. Review native projects before enabling them. The separate Max1827 profile leaves previous instances intact. The Atlas shortcut can read saved progress there. You can also drop a world folder onto the shortcut. Press **J** for objectives and guide pages in play. The illustrated grids and journal are in the browser. In game use **R** on an item for JEI recipes.
 
 **Use a fresh profile for .27.** Re-importing .27 over .26 twice updated the version label but kept the old `infinity-layers.zip`. The status check detects this, even when the 119 mod files and resource selection order match. Keep the old instance and its saves intact. The Max1827 shortcut uses a separate home.
 
@@ -20,7 +40,7 @@ Stock Launcher 0.2.160 imported all 119 cached archives through the command line
 
 The five Harvest milestones awarded 27 XP in .26. After copying the save into .27 and restarting, all nine earned milestones and 75 total XP remained. The resource update fixed 39 missing inventory icons without changing any of the 119 mod archives. All 56 Functional Storage items rendered in the test chests. Jade displayed the drawer and its stock. JEI showed the compacting drawer, Cooking Pot and Cabbage Rolls recipes.
 
-**Reproduce the update.** Use the [model builder](../tools/functional_drawer_models.py) with the pinned Functional Storage 0.2.31 archive and the .26 pack’s original `infinity-layers.zip`. Run [build_drawer_pack.py](../tools/build_drawer_pack.py) with the .26 cache directory, the resulting ZIP, the reviewed public index and a new output folder. Use `--target drawers` with the catalog, import and status tools. The [registry watcher](../tools/watch-max.py) defaults to this trial.
+**Reproduce the update.** Use the [model builder](../tools/functional_drawer_models.py) with the pinned Functional Storage 0.2.31 archive and the .26 pack’s original `infinity-layers.zip`. Run [build_drawer_pack.py](../tools/build_drawer_pack.py) with the .26 cache directory, the resulting ZIP, the reviewed public index and a new output folder. Use `--target drawers` with the catalog, import and status tools.
 
 **Compatibility check.** In an isolated follow-up test the launcher accepted two archives claiming the same namespace. The game skipped Harvest, saved only 118 versions and showed one of five Harvest milestones. We rejected that candidate. The [import test](../tools/max_import.py) checks namespace ownership both before installation for local archives and after download for the complete set. The .27 trial passes with 126 distinct namespaces.
 

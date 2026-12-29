@@ -1,7 +1,7 @@
 {
   "current": {
     "id": "horizon_infinity_max",
-    "candidate": "0.1.0-experimental.119.8.27",
+    "candidate": "0.1.0-experimental.119.8.29",
     "base": "nightly-2026-12-28-a397cae",
     "public_version": "0.1.0-rc.1",
     "listed": false,
@@ -88,7 +88,7 @@
       },
       "infinity_local_world_registrations": {
         "reason": "unlisted",
-        "required": "0.1.9",
+        "required": "0.1.10",
         "current": null,
         "owners": []
       },
@@ -653,7 +653,7 @@
         "id": "infinity_local_world_registrations",
         "name": "infinity_local_world_registrations",
         "kind": "mod",
-        "required": "0.1.9",
+        "required": "0.1.10",
         "current": null,
         "reason": "unlisted",
         "signing_key_registered": false

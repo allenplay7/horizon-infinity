@@ -1,5 +1,6 @@
 """Stage the Atlas source over the verified World Registrations payload."""
 import argparse
+import json
 from pathlib import Path, PurePosixPath
 import re
 import shutil
@@ -9,6 +10,7 @@ from zipfile import BadZipFile, ZipFile
 
 from build_atlas_game import render
 from check_atlas_advancements import MAX_SHA256, MAX_VERSION, sha256
+from functional_drawer_models import FORMAT, NAMESPACE, VERSION as DRAWER_VERSION, declarations
 
 
 SOURCE = Path(__file__).resolve().parents[1] / "progression" / "game"
@@ -17,6 +19,9 @@ MOD_ID = "infinity_local_world_registrations"
 BASE_VERSION = "0.1.8"
 SOURCE_FILES = ("Cargo.toml", "Cargo.lock", "src/lib.rs", "src/world.rs")
 MANIFEST = "horizon-mod.toml"
+LEGACY_VERSION = "0.1.9"
+DRAWER_PACK = f"assets/{MOD_ID}/resourcepacks/drawers"
+DRAWER_TITLE = "Max Functional Storage drawer models"
 
 
 def verify_parent(pack, baseline):
@@ -29,6 +34,7 @@ def verify_parent(pack, baseline):
     pins = [mod for mod in manifest["mods"] if mod["id"] == MOD_ID]
     if len(pins) != 1 or pins[0]["version"] != BASE_VERSION or pins[0]["sha256"] != sha256(baseline):
         raise ValueError(f"The Max parent requires its pinned {MOD_ID} {BASE_VERSION} archive")
+    return manifest["mods"]
 
 
 def source_manifest(original, version):
@@ -69,8 +75,42 @@ def copy_payload(archive, destination):
     return len(copied)
 
 
-def stage(pack, baseline, destination):
-    verify_parent(pack, baseline)
+def source_bytes(path, version, *, drawers):
+    text = (SOURCE / path).read_text(encoding="utf-8")
+    if path in {"Cargo.toml", "Cargo.lock"} and not drawers:
+        name = 'name = "infinity-expedition-atlas"\n'
+        text = text.replace(f'{name}version = "{version}"', f'{name}version = "{LEGACY_VERSION}"', 1)
+    if path == "Cargo.lock":
+        return text.encode("utf-8")
+    if path == "src/world.rs":
+        start = text.index("    if event.packs.pack_type() == PackType::ClientResources {\n")
+        end = text.index("    if event.packs.pack_type() != PackType::ServerData {\n", start)
+        before, client, after = text[:start], text[start:end], text[end:]
+        # The reviewed client branch used LF within the existing CRLF source.
+        return (before.replace("\n", "\r\n") + (client if drawers else "")
+                + after.replace("\n", "\r\n")).encode("utf-8")
+    return text.replace("\n", "\r\n").encode("utf-8")
+
+
+def stage_drawers(project, storage, pins):
+    matches = [row for row in pins if row["id"] == NAMESPACE]
+    if (len(matches) != 1 or matches[0]["version"] != DRAWER_VERSION
+            or matches[0]["sha256"] != sha256(storage)):
+        raise ValueError("The Max parent requires its pinned Functional Storage archive")
+    additions = declarations(storage)
+    pack = project / DRAWER_PACK
+    for path, data in additions.items():
+        item = pack / path
+        item.parent.mkdir(parents=True, exist_ok=True)
+        with item.open("xb") as target:
+            target.write(data)
+    metadata = {"pack": {"description": DRAWER_TITLE, "min_format": FORMAT, "max_format": FORMAT}}
+    with (pack / "pack.mcmeta").open("xb") as target:
+        target.write(json.dumps(metadata).encode("utf-8"))
+
+
+def stage(pack, baseline, destination, *, storage=None):
+    pins = verify_parent(pack, baseline)
     if destination.exists() or destination.is_symlink():
         raise FileExistsError(f"Choose a new staging directory: {destination}")
 
@@ -84,15 +124,17 @@ def stage(pack, baseline, destination):
 
         with ZipFile(baseline) as archive:
             original = archive.read(MANIFEST).decode("utf-8")
-            (project / MANIFEST).write_bytes(source_manifest(original, version).encode("utf-8"))
+            manifest_version = version if storage is not None else LEGACY_VERSION
+            (project / MANIFEST).write_bytes(source_manifest(original, manifest_version).encode("utf-8"))
             payload_count = copy_payload(archive, project)
+
+        if storage is not None:
+            stage_drawers(project, storage, pins)
 
         # These sources are included in the .hmod. Reproduce the Windows build
         # bytes from a Git checkout or an LF-normalized source archive.
         for path in SOURCE_FILES:
-            newline = "\n" if path == "Cargo.lock" else "\r\n"
-            text = (SOURCE / path).read_text(encoding="utf-8")
-            (project / path).write_text(text, encoding="utf-8", newline=newline)
+            (project / path).write_bytes(source_bytes(path, version, drawers=storage is not None))
         (project / "src/quests.rs").write_bytes(quests)
         project.rename(destination)
     return payload_count
@@ -103,9 +145,11 @@ def main():
     parser.add_argument("pack", type=Path, help="Max 119.8.25 .hpack archive")
     parser.add_argument("baseline", type=Path, help="Pinned World Registrations 0.1.8 .hmod archive")
     parser.add_argument("destination", type=Path, help="New local build directory")
+    parser.add_argument("--drawers", type=Path, metavar="HMOD",
+                        help="Pinned Functional Storage archive for the Atlas 0.1.10 build")
     args = parser.parse_args()
     try:
-        count = stage(args.pack, args.baseline, args.destination)
+        count = stage(args.pack, args.baseline, args.destination, storage=args.drawers)
     except (OSError, BadZipFile, KeyError, ValueError) as error:
         parser.exit(1, f"{error}\n")
     print(f"Staged Atlas sources and {count} pinned World Registrations files in {args.destination}")

@@ -1,4 +1,4 @@
-"""Reproduce the private 119.8.20–119.8.26 registration trials from the locked Apiary pack.
+"""Reproduce the private 119.8.20–119.8.29 registration trials from the locked Apiary pack.
 
 This writes only a pack manifest and reviewed overrides. Local or unpublished
 mod archives are never added to the pack. No network or launcher access.
@@ -39,6 +39,7 @@ JADE = {
 }
 JADE_SCALE = "overrides/horizon-mods/.horizon-mod-data/jade_horizon/scale"
 QUEST_ATLAS = json.loads((ROOT / "registry/max-quest-atlas-trial.json").read_bytes())
+ATLAS_RESOURCES = json.loads((ROOT / "registry/max-atlas-resources-trial.json").read_bytes())
 WORLD_REGISTRATIONS = "infinity_local_world_registrations"
 
 
@@ -178,11 +179,25 @@ def quest_atlas_pins():
     return result | {WORLD_REGISTRATIONS: dict(candidate)}
 
 
-def quest_atlas_pack(parent):
-    """Update only the pack version and the World Registrations pin in the .25 archive."""
-    require(sha256(parent).hexdigest() == QUEST_ATLAS["parent_sha256"], "Supply the exact Jade pack")
-    expected = quest_atlas_pins()
-    previous = jade_pins()[WORLD_REGISTRATIONS]
+def atlas_resources_pins():
+    result = quest_atlas_pins()
+    previous = result[WORLD_REGISTRATIONS]
+    candidate = ATLAS_RESOURCES["world_registrations"]
+    require(ATLAS_RESOURCES["parent_sha256"] == QUEST_ATLAS["sha256"]
+            and previous["kind"] == candidate["kind"] == "mod"
+            and previous["version"] == "0.1.9" and candidate["version"] == "0.1.10"
+            and PLAN["SHA"].fullmatch(candidate["sha256"]) and candidate["sha256"] != previous["sha256"],
+            "Invalid Atlas resource lock")
+    return result | {WORLD_REGISTRATIONS: dict(candidate)}
+
+
+def quest_atlas_pack(parent, *, resources=False):
+    """Change the pack version and the World Registrations pin, preserving all overrides."""
+    source_lock, target_lock = (QUEST_ATLAS, ATLAS_RESOURCES) if resources else (JADE, QUEST_ATLAS)
+    require(sha256(parent).hexdigest() == target_lock["parent_sha256"],
+            "Supply the exact Atlas pack" if resources else "Supply the exact Jade pack")
+    expected = atlas_resources_pins() if resources else quest_atlas_pins()
+    previous = (quest_atlas_pins() if resources else jade_pins())[WORLD_REGISTRATIONS]
     candidate = expected[WORLD_REGISTRATIONS]
     old = f'id = "{WORLD_REGISTRATIONS}"\nversion = "{previous["version"]}"\nsha256 = "{previous["sha256"]}"'
     new = f'id = "{WORLD_REGISTRATIONS}"\nversion = "{candidate["version"]}"\nsha256 = "{candidate["sha256"]}"'
@@ -193,13 +208,13 @@ def quest_atlas_pack(parent):
             data = source.read(member)
             if member.filename == MANIFEST:
                 manifest = data.decode()
-                require(manifest.count(old) == manifest.count(JADE["version"]) == 1,
-                        "Unexpected Jade pack manifest")
-                manifest = manifest.replace(old, new).replace(JADE["version"], QUEST_ATLAS["version"])
+                require(manifest.count(old) == manifest.count(source_lock["version"]) == 1,
+                        "Unexpected Atlas parent pack manifest")
+                manifest = manifest.replace(old, new).replace(source_lock["version"], target_lock["version"])
                 data = manifest.encode()
             target.writestr(copy(member), data)
     result = output.getvalue()
-    require(sha256(result).hexdigest() == QUEST_ATLAS["sha256"], "Quest Atlas pack differs from the reviewed archive")
+    require(sha256(result).hexdigest() == target_lock["sha256"], "Quest Atlas pack differs from the reviewed archive")
     return result
 
 
@@ -232,8 +247,10 @@ def jade_default(parent):
     return result
 
 
-def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, jade=False, quest_atlas=False):
-    require(sum((aligned, panels, inscriber, zoom, jade, quest_atlas)) <= 1, "Choose one generation")
+def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, jade=False, quest_atlas=False, atlas_resources=False):
+    require(sum((aligned, panels, inscriber, zoom, jade, quest_atlas, atlas_resources)) <= 1, "Choose one generation")
+    if atlas_resources:
+        return quest_atlas_pack(build(archive, quest_atlas=True), resources=True)
     if quest_atlas:
         return quest_atlas_pack(build(archive, jade=True))
     if jade:
@@ -273,15 +290,17 @@ if __name__ == "__main__":
     trial.add_argument("--zoom", action="store_true", help="Use .24 with Zoom 3.1.0")
     trial.add_argument("--jade", action="store_true", help="Use .25 with the compact Jade default")
     trial.add_argument("--quest-atlas", action="store_true", help="Use .26 with the in-game Quest Atlas")
+    trial.add_argument("--atlas-resources", action="store_true", help="Use .29 with built-in drawer models")
     parser.add_argument("--output", type=Path, help="Optional new private .hpack file. Never overwrites.")
     parser.add_argument("--native-receipt", type=Path, help="Optional launcher native-mods.json after review")
     args = parser.parse_args()
     data = build(args.apiary.read_bytes(), aligned=args.aligned, panels=args.panels,
-                 inscriber=args.inscriber, zoom=args.zoom, jade=args.jade, quest_atlas=args.quest_atlas)
+                 inscriber=args.inscriber, zoom=args.zoom, jade=args.jade, quest_atlas=args.quest_atlas,
+                 atlas_resources=args.atlas_resources)
     if args.native_receipt:
         receipt = json.loads(args.native_receipt.read_bytes())
         print("Native projects checked",
-              check_engine(receipt, inscriber=args.inscriber, zoom=args.zoom or args.jade or args.quest_atlas))
+              check_engine(receipt, inscriber=args.inscriber, zoom=args.zoom or args.jade or args.quest_atlas or args.atlas_resources))
     if args.output:
         with args.output.open("xb") as handle:
             handle.write(data)

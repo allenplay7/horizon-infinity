@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,6 +11,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import stage_atlas
+from functional_drawer_models import ASSETS, DATA, DRAWER_IDS, NAMESPACE, VERSION
 
 
 WORLD_DATA = f"data/{stage_atlas.MOD_ID}/datapacks/atlas_fixture/pack.mcmeta"
@@ -35,18 +37,26 @@ take = ["data/fixture/worldgen/feature/example.json"]
 sha512 = "obsolete"
 """
 
-    def write_pack(self, entries):
+    def write_pack(self, entries, storage=None):
         with ZipFile(self.baseline, "w") as archive:
             for name, content in entries.items():
                 archive.writestr(name, content)
-        with ZipFile(self.pack, "w") as archive:
-            archive.writestr("horizon-modpack.toml", f"""id = "{stage_atlas.PACK_ID}"
+        manifest = f"""id = "{stage_atlas.PACK_ID}"
 version = "{stage_atlas.MAX_VERSION}"
 [[mods]]
 id = "{stage_atlas.MOD_ID}"
 version = "{stage_atlas.BASE_VERSION}"
 sha256 = "{stage_atlas.sha256(self.baseline)}"
-""")
+"""
+        if storage is not None:
+            manifest += f"""
+[[mods]]
+id = "{NAMESPACE}"
+version = "{VERSION}"
+sha256 = "{stage_atlas.sha256(storage)}"
+"""
+        with ZipFile(self.pack, "w") as archive:
+            archive.writestr("horizon-modpack.toml", manifest)
         return patch.object(stage_atlas, "MAX_SHA256", stage_atlas.sha256(self.pack))
 
     def test_stage_preserves_payload_and_replaces_only_build_sources(self):
@@ -65,16 +75,55 @@ sha256 = "{stage_atlas.sha256(self.baseline)}"
             expected_paths,
         )
         self.assertEqual((self.output / WORLD_DATA).read_bytes(), local_data)
-        for member in stage_atlas.SOURCE_FILES:
-            text = (stage_atlas.SOURCE / member).read_text(encoding="utf-8")
-            expected = text if member == "Cargo.lock" else text.replace("\n", "\r\n")
-            self.assertEqual((self.output / member).read_bytes(), expected.encode("utf-8"))
+        lock = tomllib.loads((self.output / "Cargo.lock").read_text("utf-8"))
+        atlas, = (row for row in lock["package"] if row["name"] == "infinity-expedition-atlas")
+        self.assertEqual(atlas["version"], stage_atlas.LEGACY_VERSION)
+        world = (self.output / "src/world.rs").read_bytes()
+        self.assertNotIn(b"ClientResources", world)
+        self.assertEqual(world.count(b"\n"), world.count(b"\r\n"))
+        self.assertFalse((self.output / stage_atlas.DRAWER_PACK).exists())
         self.assertEqual((self.output / "src/quests.rs").read_bytes(), stage_atlas.render())
         expected = tomllib.loads(self.manifest)
         del expected["wasm"]
         cargo = tomllib.loads((self.output / "Cargo.toml").read_text("utf-8"))
-        expected["version"] = cargo["package"]["version"]
+        self.assertEqual(cargo["package"]["version"], stage_atlas.LEGACY_VERSION)
+        expected["version"] = stage_atlas.LEGACY_VERSION
         self.assertEqual(tomllib.loads((self.output / stage_atlas.MANIFEST).read_text("utf-8")), expected)
+
+    def test_drawers_are_nested_and_client_only(self):
+        storage = self.work / "storage.hmod"
+        with ZipFile(storage, "w") as archive:
+            archive.writestr("horizon-mod.toml", f'id = "{NAMESPACE}"\nversion = "{VERSION}"\n')
+            archive.writestr(f"{DATA}/creative_tab/functional_storage.json", json.dumps({
+                "items": [f"{NAMESPACE}:{item}" for item in sorted(DRAWER_IDS)]
+            }))
+            for item in sorted(DRAWER_IDS):
+                archive.writestr(f"{DATA}/block/{item}.json", "{}")
+                archive.writestr(f"{ASSETS}/models/block/{item}.json", "{}")
+                archive.writestr(f"{ASSETS}/models/item/{item}.json", json.dumps({
+                    "parent": f"{NAMESPACE}:block/{item}"
+                }))
+        with self.write_pack({stage_atlas.MANIFEST: self.manifest}, storage), (
+            self.assertRaisesRegex(ValueError, "pinned Functional Storage")
+        ):
+            stage_atlas.stage(self.pack, self.baseline, self.output, storage=self.baseline)
+        self.assertFalse(self.output.exists())
+        with self.write_pack({stage_atlas.MANIFEST: self.manifest}, storage):
+            stage_atlas.stage(self.pack, self.baseline, self.output, storage=storage)
+
+        draw = self.output / stage_atlas.DRAWER_PACK
+        models = draw / ASSETS / "items"
+        self.assertEqual({path.stem for path in models.glob("*.json")}, DRAWER_IDS)
+        self.assertEqual((models / "oak_1.json").read_bytes(),
+                         b'{"model":{"model":"functionalstorage:item/oak_1","type":"minecraft:model"}}')
+        self.assertFalse((self.output / ASSETS).exists())
+        self.assertEqual(json.loads((draw / "pack.mcmeta").read_bytes())["pack"]["min_format"], [104, 0])
+        world = (self.output / "src/world.rs").read_bytes()
+        self.assertIn(b"PackType::ClientResources {\n", world)
+        self.assertIn(b"!= PackType::ServerData {\r\n", world)
+        manifest = tomllib.loads((self.output / stage_atlas.MANIFEST).read_text("utf-8"))
+        self.assertEqual(manifest["version"], "0.1.10")
+        self.assertNotIn("namespaces", manifest)
 
     def test_stage_rejects_different_parent_or_baseline(self):
         pin = self.write_pack({stage_atlas.MANIFEST: self.manifest})

@@ -1,0 +1,109 @@
+{
+  "version": "0.1.0-experimental.119.8.29",
+  "sha256": "6e61a841b9acbecb46a686b5712fa85a4888eb1971b9297037b8d86b4a00cc09",
+  "stock_cli": {
+    "launcher": "0.2.160",
+    "same_fresh_result": "0.2.161",
+    "selection_checks": 2,
+    "instance_pin": "nightly-2026-12-28-a397cae",
+    "verified": 119,
+    "enabled": 86,
+    "cached_mods": 119,
+    "public_matches": 93,
+    "public_signatures_verified": 11,
+    "namespaces_verified": 126,
+    "native_held": 33
+  },
+  "world_registrations": {
+    "kind": "mod",
+    "version": "0.1.10",
+    "sha256": "b87015e0caea283c8857ac5014586c6d7d2ce0c16ee85c61c32417e7f734d7e1"
+  },
+  "upgrades": [
+    {
+      "parent": "0.1.0-experimental.119.8.26",
+      "installed": 119,
+      "pin": "nightly-2026-12-28-a397cae",
+      "enabled": 86,
+      "held": 33,
+      "layers_sha256": "5e67045f8b30d63c5fe30cff3d289ddd3bde17533fd1cde9850a6df76a162e40",
+      "defaults_changed": [],
+      "selection_kept": true
+    },
+    {
+      "parent": "0.1.0-experimental.119.8.27",
+      "installed": 119,
+      "pin": "nightly-2026-12-28-a397cae",
+      "enabled": 86,
+      "held": 33,
+      "layers_sha256": "356fefa8015f4ee1e58b37c53a3c5781d4c2b7f5392afefe571a66a23f77a31c",
+      "defaults_changed": [
+        "resourcepacks/infinity-layers.zip"
+      ],
+      "selection_kept": true
+    }
+  ],
+  "engine": "a397cae",
+  "game": "26.4.1",
+  "after_reload": {
+    "saved_mods": 119,
+    "xp": 75,
+    "completed": [
+      "infinity_expedition:camp_kit",
+      "infinity_expedition:conductors",
+      "infinity_expedition:field_trial",
+      "infinity_expedition:workshop",
+      "infinity_expedition_frontier:foundry_upgrade",
+      "infinity_expedition_harvest:bulk_workshop",
+      "infinity_expedition_harvest:pack_the_bench",
+      "infinity_expedition_harvest:road_rations",
+      "infinity_expedition_harvest:supper_station"
+    ]
+  },
+  "sessions": [
+    {
+      "clean_exit": true,
+      "inventory_counts_unchanged": true,
+      "xp": 75,
+      "chest_slots": [
+        27,
+        27,
+        2
+      ],
+      "missing_icons": [
+        0,
+        0,
+        0
+      ],
+      "jade_drawer_icon": true,
+      "jei_recipe": "functionalstorage:simple_compacting_drawer",
+      "quartz": 4,
+      "quartz_block_view": 1
+    },
+    {
+      "clean_exit": true,
+      "inventory_counts_unchanged": true,
+      "xp": 75,
+      "chest_slots": [
+        27,
+        27,
+        2
+      ],
+      "missing_icons": [
+        0,
+        0,
+        0
+      ],
+      "jade_drawer_icon": true,
+      "jei_recipe": "functionalstorage:simple_compacting_drawer",
+      "quartz": 4,
+      "quartz_block_view": 1
+    }
+  ],
+  "scope": [
+    "Fresh and same-instance command-line imports used a private three-edition catalog. The 33 native projects stayed disabled. No claim of public availability or a fresh native build.",
+    "The .26 and .29 default resource ZIPs are identical. A .27 upgrade retains its old ZIP. Use a fresh .29 instance for matching defaults.",
+    "Separate game test using all 119 mods and the existing 33-project native build with a copy of the .26 Harvest world. Back Up and Open confirmed one changed mod. Both sessions showed five of five Harvest milestones.",
+    "Checked all 56 chest items, the Bulk workshop quest, the drawer recipe and the Jade tooltip. The block and loose quartz share one stock."
+  ]
+}

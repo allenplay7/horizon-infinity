@@ -2,9 +2,9 @@
 
 An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage network, explore new structures or start a factory.
 
-**[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [How to use it](registry/max-tab.md#harvest-and-storage-in-max-119827)
+**[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [How to use it](registry/max-tab.md#quest-atlas-in-max-119829)
 
-Travel from your first camp to the Infinity Core across eight chapters. Search for a machine, pin your next craft or check which ingredients to keep together. Open **Camp kit → Crafting recipes** to see the grid. Select an ingredient to highlight its slots. There are 19 illustrated recipes across eight quests. In private Max 119.8.27, press **J** in the world to see your milestones and turn through the guide. Pin unfinished quests in the browser and open **Journal → Packing list** to see what to carry. [Compare two players’ progress](progression/multiplayer-atlas.md) after a co-op session.
+Travel from your first camp to the Infinity Core across eight chapters. Search for a machine, pin your next craft or check which ingredients to keep together. Open **Camp kit → Crafting recipes** to see the grid. Select an ingredient to highlight its slots. There are 19 illustrated recipes across eight quests. In private Max 119.8.29, press **J** in the world to see your milestones and turn through the guide. Pin unfinished quests in the browser and open **Journal → Packing list** to see what to carry. [Compare two players’ progress](progression/multiplayer-atlas.md) after a co-op session.
 
 **[Install with Horizon Launcher](registry/README.md#install-with-horizon-launcher)** · [Choose a launcher edition](registry/README.md#launcher-editions) · [Outlands mod list](registry/README.md#included-mods)
 
@@ -16,7 +16,7 @@ Open **Mods → Horizon → Modpacks**, search for **Horizon Infinity**, and cho
 
 Public Max has 56 mods. The private 119-mod test uses Horizon's own Modpacks tab with a local catalog. Of the 119 files, 93 have exact public matches. The remaining 26 still require local copies. The public listing and the source archive cannot install the private test.
 
-[Max 119.8.27](registry/max-tab.md#harvest-and-storage-in-max-119827) restores 39 missing drawer icons and keeps all 119 mod versions. The [Harvest test](tests/max-harvest.json) covers five Survival milestones, composting, cooking and linked storage. The private catalog passed command-line import on Launcher 0.2.160. The in-game checks used an existing native build.
+[Max 119.8.29](registry/max-tab.md#quest-atlas-in-max-119829) restores 39 storage icons inside the pack. The [restart test](tests/max-atlas-resources.json) kept all nine earned milestones, including the five from [Harvest & home](tests/max-harvest.json). Use a fresh profile. Launcher 0.2.160 can leave an old resource file behind when upgrading from .27.
 
 [Max 119.8.25](registry/max-tab.md#max-119825-on-stock-02158) adds a compact Jade default for new installs. On Launcher 0.2.158, importing .25 over .24 from Modpacks returned to Home with all 119 mods in one Max instance. Both JEI lookups and Jade’s tooltip passed an [in-game restart test](tests/max-jade-scale.json).
 
