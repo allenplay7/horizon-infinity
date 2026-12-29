@@ -207,6 +207,23 @@ async page => {
     await packing()
     assert(await fields.count() === 0, 'Packing list leaked between profiles')
     assert(errors.length === 0, 'Browser errors in packing list')
+    await button('Map').click()
+    for (const title of ['Conductors', 'Workshop fittings', 'Furnace upgrade', 'Field relay', 'Frequency route', 'Quartz survey']) {
+      await atlas.keyboard.press('/')
+      await atlas.getByRole('searchbox').fill(title)
+      await atlas.getByRole('searchbox').press('Enter')
+      assert(await details.locator('h2').innerText() === title, 'Search sent the player to the wrong quest')
+      const guide = details.locator('details').last()
+      await guide.locator('summary').click()
+      assert(await guide.locator('li').count() >= 2, 'Missing route details for ' + title)
+    }
+    for (const query of ['Oak Drawer', 'Oak Kitchen Drawer', 'ME Pattern Provider', '1k ME Item Storage Cell', '16k ME Item Storage Cell']) {
+      await atlas.keyboard.press('/')
+      await atlas.getByRole('searchbox').fill(query)
+      assert(await atlas.locator('#results .questRow').count() >= 1, 'No item search result for ' + query)
+      await atlas.getByRole('searchbox').press('Enter')
+    }
+    assert(errors.length === 0, 'Browser errors in walkthroughs')
 
     return 'Verified player comparisons, journal isolation, snapshot refresh and packing list.'
   } finally {

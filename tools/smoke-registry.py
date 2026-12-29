@@ -112,10 +112,16 @@ def craft(ctl, items, output, quantity):
     require(not screen.get("carried"), "Cursor is not empty")
 
     plan = []
+    expected_grid = {}
     for item, target_slots in items.items():
         targets = tuple(target_slots)
         if not targets:
             continue
+        for slot in targets:
+            previous_item, count = expected_grid.get(slot, (item, 0))
+            require(100 <= slot < 200 and item == previous_item,
+                    f"Invalid recipe input slot {slot} for {output}")
+            expected_grid[slot] = (item, count + 1)
         sources = [(slot, stack["count"]) for slot, stack in inventory.items()
                    if 0 <= slot < 36 and stack["item"] == item]
         single = next((slot for slot, count in sources if count >= len(targets)), None)
@@ -137,11 +143,62 @@ def craft(ctl, items, output, quantity):
             ctl("click-slot", target, "right")
         if ctl("screen").get("carried"):
             ctl("click-slot", src)
-    wait_for(lambda: slots(ctl("screen")).get(200, {}).get("item") == output, 4,
-             f"Missing recipe for {output}")
-    ctl("click-slot", 200, "shift")
-    wait_for(lambda: ctl("inventory")["counts"].get(output, 0) == before + quantity,
-             4, f"Wrong yield for {output}")
+
+    def recipe_screen():
+        current = ctl("screen")
+        if slots(current).get(200, {}).get("item") == output:
+            return current
+        return None
+
+    screen = wait_for(recipe_screen, 4, f"Missing recipe for {output}")
+    preview = slots(screen)[200]
+    portion = preview.get("count")
+    require(type(portion) is int and portion > 0
+            and type(quantity) is int and quantity > 0 and quantity % portion == 0,
+            f"Expected yield for {output} must be a positive multiple of the preview count")
+    if quantity == portion:
+        ctl("click-slot", 200, "shift")
+        wait_for(lambda: ctl("inventory")["counts"].get(output, 0) == before + quantity,
+                 4, f"Wrong yield for {output}")
+        return
+
+    # A prepared result can stop the server's Shift click after one craft,
+    # while the client predicts the whole batch. Read progress only after
+    # giving the server's correction time to reach the controller.
+    def grid_slots(current):
+        return {slot: (stack["item"], stack["count"])
+                for slot, stack in slots(current).items() if 100 <= slot < 200}
+
+    takes = quantity // portion
+    require(expected_grid and all(count % takes == 0 for _, count in expected_grid.values()),
+            f"Grid inputs for {output} must divide evenly among the expected crafts")
+    inputs = {slot: (item, count // takes) for slot, (item, count) in expected_grid.items()}
+    require(grid_slots(screen) == expected_grid and not screen.get("carried"),
+            f"Incorrect grid or cursor before crafting {output}")
+
+    gained = 0
+    while gained < quantity:
+        ctl("click-slot", 200, "shift")
+        ctl("wait", 9)
+        screen = ctl("screen")
+        count = ctl("inventory")["counts"].get(output, 0)
+        require(type(count) is int, f"Invalid inventory count for {output}")
+        updated = count - before
+        require(gained < updated <= quantity and updated % portion == 0,
+                f"Wrong batch yield for {output}: gained {updated}, expected progress beyond {gained} up to {quantity}")
+        require(not screen.get("carried"), f"Cursor is not empty after crafting {output}")
+        remaining = (quantity - updated) // portion
+        expected = {
+            slot: (item, count * remaining) for slot, (item, count) in inputs.items() if remaining
+        }
+        require(grid_slots(screen) == expected, f"Unexpected grid after crafting {output}")
+        preview = slots(screen).get(200)
+        if remaining:
+            require(preview and preview["item"] == output and type(preview.get("count")) is int and preview["count"] == portion,
+                    f"Unexpected recipe preview while crafting {output}")
+        else:
+            require(preview is None, f"Unexpected recipe preview after crafting {output}")
+        gained = updated
 
 
 def gather(ctl):

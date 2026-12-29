@@ -131,7 +131,9 @@ const items={
   electrolytic_separator:'gear',basic_chemical_tank:'water',computer_advanced:'terminal',elevator_white:'gear',
   netherite_ingot:'ingot',engineering_processor:'chip',echo_shard:'shard',nether_star:'core'
 }
-const itemNames={drive:'ME Drive',terminal:'ME Terminal',oak_drawer:'Oak Kitchen Drawer',craftingpad:'Crafting Pad', 'ts.crafting_terminal':'Crafting Terminal',computer_advanced:'Advanced Computer',ingot_uranium:'Uranium Ingot',alloy_infused:'Infused Alloy',elevator_white:'White Elevator',item_storage_cell_1k:'1k Item Storage Cell',item_storage_cell_16k:'16k Item Storage Cell',relay:'Resonance Relay',dragon_breath:"Dragon’s Breath"}
+const itemNames={drive:'ME Drive',terminal:'ME Terminal',oak_drawer:'Oak Drawer',craftingpad:'Crafting Pad', 'ts.crafting_terminal':'Crafting Terminal',computer_advanced:'Advanced Computer',ingot_uranium:'Uranium Ingot',alloy_infused:'Infused Alloy',elevator_white:'White Elevator',item_storage_cell_1k:'1k ME Item Storage Cell',item_storage_cell_16k:'16k ME Item Storage Cell',pattern_provider:'ME Pattern Provider',relay:'Resonance Relay',dragon_breath:"Dragon’s Breath"}
+// Older in-game labels remain searchable in the browser.
+const aliases={oak_drawer:'Oak Kitchen Drawer'}
 function itemName(key){
   return itemNames[key]||key.replaceAll('_',' ').replace(/\b[a-z]/g,c=>c.toUpperCase())
 }
@@ -276,11 +278,15 @@ function dialog(title,body){
 function search(){
   dialog('Find a quest','<input type="search" placeholder="Search quests, mods or items…" aria-label="Search terms" id="terms" autocomplete="off"><div id="results"></div>')
   $('terms').oninput=()=>{
-    const text=$('terms').value.toLowerCase().trim().split(/\s+/)
+    const query=$('terms').value.toLowerCase().trim()
+    const text=query.split(/\s+/)
     const found=goals.filter(g=>{
-      const source=[g.title,g.name,g.id,g.advancement,g.intro,g.tip,g.manual,...g.items,...g.items.map(key=>itemName(key.split(':')[1])),...g.steps,chapters[g.c].name].join(' ').toLowerCase()
+      const source=[g.title,g.name,g.id,g.advancement,g.intro,g.tip,g.manual,...g.items,...g.items.map(key=>itemName(key.split(':')[1])),...g.items.map(key=>aliases[key.split(':')[1]]),...g.steps,g.extra?.title,...(g.extra?.steps||[]),chapters[g.c].name].join(' ').toLowerCase()
       return text.every(t=>source.includes(t))
     })
+    // Exact titles come before incidental matches in another quest's walkthrough.
+    const first=found.findIndex(g=>g.title.toLowerCase()===query)
+    if(first>0)found.unshift(...found.splice(first,1))
     $('results').innerHTML=found.map(result).join('')||'<p>No quests match that search.</p>'
   }
   $('terms').oninput()

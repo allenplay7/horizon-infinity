@@ -1,0 +1,94 @@
+{
+  "version": "0.1.0-experimental.119.8.26",
+  "engine": "a397cae",
+  "mode": "survival",
+  "saved_mods": 119,
+  "supplies": {
+    "minecraft:coal": 6,
+    "minecraft:cobblestone": 23,
+    "minecraft:oak_log": 9,
+    "minecraft:raw_copper": 1,
+    "minecraft:raw_iron": 17
+  },
+  "prepared_ore": "minecraft:redstone_ore",
+  "achievements": [
+    {
+      "advancement": "infinity_expedition:camp_kit",
+      "xp": 5,
+      "inventory": {
+        "minecraft:crafting_table": 1,
+        "minecraft:stone_pickaxe": 1,
+        "minecraft:torch": 4
+      }
+    },
+    {
+      "advancement": "infinity_expedition:conductors",
+      "xp": 8,
+      "inventory": {
+        "minecraft:iron_ingot": 14,
+        "minecraft:copper_ingot": 1,
+        "minecraft:redstone": 4
+      }
+    },
+    {
+      "advancement": "infinity_expedition:workshop",
+      "xp": 8,
+      "inventory": {
+        "minecraft:furnace": 1,
+        "minecraft:hopper": 1,
+        "minecraft:chest": 1
+      }
+    },
+    {
+      "advancement": "infinity_expedition_frontier:foundry_upgrade",
+      "xp": 12,
+      "inventory": {
+        "ironfurnaces:iron_furnace": 1
+      }
+    }
+  ],
+  "milestone_xp": 33,
+  "total_xp_after_restart": 48,
+  "smelted": {
+    "iron": 17,
+    "copper": 1
+  },
+  "inventory_after_restart": {
+    "ironfurnaces:iron_furnace": 1,
+    "minecraft:chest": 1,
+    "minecraft:cobblestone": 4,
+    "minecraft:copper_ingot": 1,
+    "minecraft:crafting_table": 1,
+    "minecraft:hopper": 1,
+    "minecraft:iron_ingot": 1,
+    "minecraft:iron_pickaxe": 1,
+    "minecraft:oak_planks": 12,
+    "minecraft:redstone": 4,
+    "minecraft:stick": 3,
+    "minecraft:stone_pickaxe": 1,
+    "minecraft:torch": 4
+  },
+  "batch_tests": [
+    {
+      "grid": "2x2",
+      "input": "minecraft:oak_log",
+      "used": 9,
+      "output": "minecraft:oak_planks",
+      "yield_count": 36,
+      "takes": 9
+    },
+    {
+      "grid": "3x3",
+      "input": "minecraft:oak_planks",
+      "used": 4,
+      "output": "minecraft:stick",
+      "yield_count": 8,
+      "takes": 2
+    }
+  ],
+  "scope": [
+    "Started at an existing crafting table in an isolated copy. Commands supplied raw materials, placed one ore block and accelerated smelting. The tick rate returned to 20.",
+    "Each recorded item milestone came from normal crafting, furnace or mining interactions. The player kept all four milestones and inventory totals on rejoining.",
+    "The repeat batches ran after restart. Prepared recipe output took one craft per Shift-click on this build. The test helper waited for each inventory and grid correction."
+  ]
+}

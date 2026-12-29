@@ -53,6 +53,55 @@ class CraftScreen:
             self.carried = None
 
 
+
+class BatchCraftScreen(CraftScreen):
+    def __init__(self, amounts, *, yields=None, fault=None):
+        super().__init__({3: (REDSTONE, 10), 35: (OUTPUT, 12)}, {})
+        self.amounts = iter(amounts)
+        self.yields = iter(yields) if yields is not None else None
+        self.fault = fault
+        self.pending = False
+        self.waits = 0
+        self.predictions = []
+        self.shift_clicks = 0
+
+    def __call__(self, command, *args):
+        if command == "screen":
+            assert not self.pending, "Read the client prediction before waiting for reconciliation"
+            state = super().__call__(command, *args)
+            state["slots"] = [slot for slot in state["slots"] if slot["slot"] != 200]
+            if self.grid:
+                output = IRON if self.waits and self.fault == "preview" else OUTPUT
+                state["slots"].append({"slot": 200, "item": output, "count": 4})
+            return state
+        if command == "inventory":
+            assert not self.pending, "Read the client prediction before waiting for reconciliation"
+            return super().__call__(command, *args)
+        if command == "click-slot" and args == (200, "shift"):
+            assert self.grid and self.carried is None and not self.pending
+            self.shift_clicks += 1
+            self.predictions.append(self.inventory[35][1] + self.grid[100][1] * 4)
+            self.pending = True
+            return {"ok": True}
+        if command == "wait":
+            assert self.pending and args[0] >= 9
+            consumed = next(self.amounts)
+            yield_count = next(self.yields) if self.yields is not None else consumed * 4
+            item, grid_count = self.grid[100]
+            left = grid_count - consumed
+            if left:
+                self.grid[100] = (IRON if self.fault == "grid" else item, left)
+            else:
+                self.grid.clear()
+            if self.fault == "cursor":
+                self.carried = (OUTPUT, 1)
+            self.inventory[35] = (OUTPUT, self.inventory[35][1] + yield_count)
+            self.pending = False
+            self.waits += 1
+            return {"ok": True}
+        return super().__call__(command, *args)
+
+
 class CraftStacksTests(unittest.TestCase):
     def test_split_stacks_place_repeated_slots_and_return_only_the_remainder(self):
         ctl = CraftScreen({3: (REDSTONE, 7), 9: (REDSTONE, 12)},
@@ -90,3 +139,49 @@ class CraftStacksTests(unittest.TestCase):
         self.assertEqual(ctl.clicks, [])
         self.assertEqual(ctl.inventory, inventory)
         self.assertEqual(ctl.carried, (IRON, 1))
+
+
+class CraftBatchTests(unittest.TestCase):
+    def craft_three(self, ctl, quantity=12):
+        CRAFT(ctl, {REDSTONE: iter([100] * 3)}, OUTPUT, quantity)
+
+    def test_delayed_prediction_correction_accepts_partial_then_full_remainder(self):
+        ctl = BatchCraftScreen([1, 2])
+        self.craft_three(ctl)
+        self.assertEqual(ctl.predictions, [24, 24])
+        self.assertEqual(ctl.shift_clicks, 2)
+        self.assertEqual(ctl.waits, 2)
+        self.assertEqual(ctl.inventory, {3: (REDSTONE, 7), 35: (OUTPUT, 24)})
+        self.assertEqual(ctl.grid, {})
+        self.assertIsNone(ctl.carried)
+
+    def test_full_batch_needs_one_shift_click(self):
+        ctl = BatchCraftScreen([3])
+        self.craft_three(ctl)
+        self.assertEqual(ctl.shift_clicks, 1)
+        self.assertEqual(ctl.waits, 1)
+        self.assertEqual(ctl.inventory[35], (OUTPUT, 24))
+
+    def test_nonmultiple_quantity_never_takes_the_preview(self):
+        ctl = BatchCraftScreen([])
+        with self.assertRaisesRegex(ValueError, "positive multiple"):
+            self.craft_three(ctl, 10)
+        self.assertEqual(ctl.shift_clicks, 0)
+
+    def test_batch_refuses_unsafe_retry(self):
+        cases = [
+            (0, None, None, "Wrong batch yield"),
+            (1, [16], None, "Wrong batch yield"),
+            (1, [5], None, "Wrong batch yield"),
+            (1, [8], None, "Unexpected grid"),
+            (2, [12], None, "Unexpected grid"),
+            (1, None, "grid", "Unexpected grid"),
+            (1, None, "cursor", "Cursor is not empty"),
+            (1, None, "preview", "Unexpected recipe preview"),
+        ]
+        for amount, yields, fault, message in cases:
+            with self.subTest(amount=amount, yields=yields, fault=fault):
+                ctl = BatchCraftScreen([amount], yields=yields, fault=fault)
+                with self.assertRaisesRegex(ValueError, message):
+                    self.craft_three(ctl)
+                self.assertEqual(ctl.shift_clicks, 1)

@@ -18,6 +18,10 @@ On the QA computer, **Open Max 119.8.26 test** opens the private three-edition c
 
 World Registrations 0.1.9 adds the screen. The other 118 archives, original world data registrations and pack settings match .25. Fresh stock CLI import on 0.2.158 verified all 119 files and selected the pinned instance twice. The in-game test used a separate guest save with the existing native build. Testers supplied items to check inventory triggers and opened 100 seeded chests for the Lootr goals. These checks cover completion, XP and save persistence. Some crafting routes still need testing.
 
+The [First Light crafting run](../tests/max-first-light.json) earned Camp kit, Conductors, Workshop fittings and Furnace upgrade in Survival. The player started at an existing table with supplied materials and mined a prepared redstone ore block. The four milestones awarded 33 XP. The save retained all four, the inventory and 48 total XP after restart. In the browser, select Camp kit and expand **First Light supply run** for the quantities.
+
+**Crafting tip.** On Nightly a397cae, Shift-clicking the result of a multi-craft recipe can show the whole batch briefly and leave most ingredients in the grid. Check the remaining inputs and take one result at a time. The test helper now checks both inventory and grid after each batch. The underlying game behavior remains.
+
 A [two-player test](../tests/max-atlas-multiplayer.json) ran the 119-mod clients together on a 104-mod dedicated server. The two Atlas screens updated independently while open. Camp kit awarded five XP to one player and Conductors awarded eight to the other. The server saved both inventories and remembered which items each guest took from one seeded Lootr chest. After restart, repeating the inventory triggers gave no extra XP. This checks the shared survey interaction with a prepared chest. Natural structure generation and online account play remain separate checks.
 
 [Load a server save](../progression/multiplayer-atlas.md) or import two player files in the browser and choose **Compare progress**. For a materials checklist, pin quests and open **Journal → Packing list**.

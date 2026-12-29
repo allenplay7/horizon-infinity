@@ -15,7 +15,15 @@
       "Use a wooden pickaxe to mine three cobblestone for a stone pickaxe.",
       "Mine coal or smelt a log into charcoal to make torches."
     ],
-    "tip": "Make spare torches before taking the table below ground."
+    "tip": "Make spare torches before taking the table below ground.",
+    "extra": {
+      "title": "First Light supply run",
+      "steps": [
+        "For all three item milestones and Furnace upgrade, bring nine oak logs, 23 cobblestone, six coal, 17 raw iron and one raw copper. Find redstone ore as well. This route starts at an existing workbench.",
+        "Make a spare table, eight sticks, a stone pickaxe and four torches. Hold the table, pickaxe and a torch together for five XP.",
+        "Check the grid after taking a stack of results. On the tested Nightly, Shift-click can leave logs behind. Take the remaining planks one craft at a time."
+      ]
+    }
   },
   "measured_cut": {
     "intro": "An iron vein can supply the first hopper and tools.",
@@ -33,7 +41,15 @@
       "Take an iron pickaxe when digging deep enough to find redstone ore.",
       "Smelt both metals and open a machine recipe to trace its ingredients."
     ],
-    "tip": "Press U over a material in JEI to see where it goes."
+    "tip": "Press U over a material in JEI to see where it goes.",
+    "extra": {
+      "title": "From ore to Conductors",
+      "steps": [
+        "Make two furnaces from 16 cobblestone. Place one. Keep the other for Workshop fittings.",
+        "Smelt the 17 raw iron and one raw copper. Take the iron out before changing metals. Make an iron pickaxe with three ingots.",
+        "Mine redstone ore with the iron pickaxe and pick up the dust. Keep it alongside both metals until Conductors registers for eight XP."
+      ]
+    }
   },
   "quartz_survey": {
     "intro": "Certus quartz puts your first processors within reach.",
@@ -42,7 +58,14 @@
       "Retrieve the Meteorite Compass. Look for Certus Quartz near a meteorite and mine the Mysterious Cube without Silk Touch for its presses.",
       "Bring the presses home and use JEI to trace an Engineering Processor."
     ],
-    "tip": "An empty hand retrieves the compass. If it has no target, explore new chunks."
+    "tip": "An empty hand retrieves the compass. If it has no target, explore new chunks.",
+    "extra": {
+      "title": "Inside the meteorite",
+      "steps": [
+        "Bring an iron pickaxe or better for the Sky Stone shell. Leave Silk Touch at home for the cube.",
+        "Break the Mysterious Cube and check for the Engineering, Calculation, Logic and Silicon Presses before leaving."
+      ]
+    }
   },
   "workshop": {
     "intro": "Leave room above and below the furnace for automation.",
@@ -51,7 +74,15 @@
       "Use five iron ingots and another chest to craft the hopper.",
       "Place the chest where you can open it beside the furnace line."
     ],
-    "tip": "Bring a second hopper later so the line can load and unload."
+    "tip": "Bring a second hopper later so the line can load and unload.",
+    "extra": {
+      "title": "A tested workshop layout",
+      "steps": [
+        "Make two chests from 16 planks. Keep one for the milestone.",
+        "Put the other chest in the center of the grid. Place iron in the top corners, both middle sides and the bottom center to make the hopper.",
+        "Carry the hopper, spare chest and unplaced furnace together. Wait for the eight XP before using that furnace for the upgrade."
+      ]
+    }
   },
   "foundry_upgrade": {
     "intro": "An iron furnace is easiest to compare before changing the rest of your line.",
@@ -60,7 +91,15 @@
       "Set the Foundry furnace beside the vanilla one with identical starting batches.",
       "Use the same fuel in each and record time and fuel consumed."
     ],
-    "tip": "Keep a vanilla furnace for later comparisons with powered machines."
+    "tip": "Keep a vanilla furnace for later comparisons with powered machines.",
+    "extra": {
+      "title": "Finish the furnace line",
+      "steps": [
+        "After crafting the hopper and iron pickaxe from your 17 iron ingots, you should have nine left.",
+        "Put the spare furnace in the middle and put one ingot in each of the eight surrounding slots. Take the Iron Furnace for 12 XP.",
+        "You now have one iron ingot left. The four milestones together award 33 XP, separate from smelting and mining XP."
+      ]
+    }
   },
   "first_alloy": {
     "intro": "A little redstone infusion opens up Mekanism's next set of machines.",
@@ -366,7 +405,14 @@
       "Match their color code and put a single item in the chest.",
       "Open the pouch farther from camp and check that the item is accessible."
     ],
-    "tip": "Keep the pair together in your inventory before setting up the link."
+    "tip": "Keep the pair together in your inventory before setting up the link.",
+    "extra": {
+      "title": "Bind the Ender Pouch",
+      "steps": [
+        "Crouch and use the pouch on your Ender Chest. Check the color code before moving supplies.",
+        "Leave a cheap item in the chest. Walk away, open the pouch and retrieve the item."
+      ]
+    }
   },
   "frequency_route": {
     "intro": "Use a dedicated route to resupply a camp away from home.",
@@ -375,7 +421,14 @@
       "Set up a shared frequency and check that the Tablet opens the chest inventory.",
       "Send one expendable item through before stocking rare ingredients on the route."
     ],
-    "tip": "Write down the frequency so other routes do not mix with this one."
+    "tip": "Write down the frequency so other routes do not mix with this one.",
+    "extra": {
+      "title": "Bind the Dimensional Tablet",
+      "steps": [
+        "Crouch and use the tablet on a Dimensional Chest you can access. Check that the tablet opens the same inventory.",
+        "Leave a test item in the chest. Save and rejoin, then retrieve it through the tablet."
+      ]
+    }
   },
   "pack_the_bench": {
     "intro": "Carry a work surface and give your first base some dedicated storage.",

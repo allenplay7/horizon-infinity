@@ -100,6 +100,28 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(receipt["browser"]["earned_by_both"], len(a & b))
         self.assertEqual(receipt["browser"]["earned_by_neither"], len(goals.keys() - (a | b)))
 
+    def test_survival_route_matches_quest_ingredients_and_rewards(self):
+        receipt = json.loads((ROOT / "tests/max-first-light.json").read_bytes())
+        lock = json.loads((ROOT / "registry/max-quest-atlas-trial.json").read_bytes())
+        self.assertEqual(receipt["version"], lock["version"])
+        self.assertEqual(receipt["mode"], "survival")
+        self.assertEqual(receipt["saved_mods"], 119)
+        chapters = build_atlas.catalog()
+        goals = {g["advancement"]: g for chapter in chapters for g in chapter["nodes"] if "advancement" in g}
+        route = {g["advancement"] for g in chapters[0]["nodes"] if "advancement" in g}
+        route.add("infinity_expedition_frontier:foundry_upgrade")
+        self.assertEqual(route, {a["advancement"] for a in receipt["achievements"]})
+        for record in receipt["achievements"]:
+            goal = goals[record["advancement"]]
+            self.assertEqual(record["xp"], goal["xp"])
+            self.assertTrue(goal["extra"]["steps"])
+            for item in goal["items"]:
+                self.assertNotIn(item, receipt["supplies"])
+                self.assertGreaterEqual(record["inventory"][item], goal["counts"][item]["min"])
+        self.assertEqual(receipt["milestone_xp"], sum(goals[key]["xp"] for key in route))
+        self.assertGreaterEqual(receipt["total_xp_after_restart"], receipt["milestone_xp"])
+        self.assertEqual(receipt["inventory_after_restart"]["ironfurnaces:iron_furnace"], 1)
+
     def test_browser_output_matches_catalog(self):
         rendered = build_atlas.render()
         self.assertEqual(build_atlas.PAGE.read_bytes(), rendered)
