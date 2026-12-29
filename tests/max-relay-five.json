@@ -1,0 +1,293 @@
+{
+  "version": "0.1.0-experimental.119.8.12",
+  "target": "official-five",
+  "world": "MaxRelay",
+  "engine": "native-a397cae-6b9bec872f73",
+  "pack_sha256": "c5e53202c9c8d1ddbe033892bd9cb651cc270c6bd247d5a931ea059983cd7bc9",
+  "transport": "loopback",
+  "sequential_guests": true,
+  "copy": {
+    "from_version": "0.1.0-experimental.119.8.11",
+    "original_unchanged": true,
+    "original_files": 37,
+    "prior_saved_players_untouched": true
+  },
+  "runtime": {
+    "compiled": 33,
+    "libraries": 35,
+    "excluded": [],
+    "native_sources_sha256": "319376d17915135fc6e721a2b7a2e0ace931d90deed91910c79d26f0dc2f54b0",
+    "client_only": [
+      "appleskin_plus",
+      "betterpingdisplay",
+      "blockmeter",
+      "boatiview",
+      "durabilityviewer",
+      "ench_desc",
+      "fps_overlay",
+      "inventory_hud_next",
+      "item_scroller",
+      "particlerain",
+      "shulkerboxtooltip_hzn",
+      "smooth_swapping",
+      "snaplook",
+      "totemcounter",
+      "zoom"
+    ],
+    "runs": [
+      {
+        "phase": "start",
+        "guest_role": "smelter",
+        "server": {
+          "loaded": 104,
+          "loaded_ids_sha256": "d31a0803214a217fd864f977e70dbf1a929dd04acc78a01e2b38b628e109aba8",
+          "resolved_pins_sha256": "0e9912dd6153698f67c4c1adf948ed142fc8af12fbb5942b538840df2b2fcc12",
+          "exit": 0
+        },
+        "guest": {
+          "loaded": 119,
+          "loaded_ids_sha256": "b61406e6d4c2b42c5d94447c389a33e9f47070fba461bfce1df337c623459106",
+          "resolved_pins_sha256": "38f0e03fc824e5dbcc807c8a6c7c2d4cedf5226d750f1ad5203d25ab61e31785",
+          "exit": 0
+        }
+      },
+      {
+        "phase": "reopen",
+        "guest_role": "collector",
+        "server": {
+          "loaded": 104,
+          "loaded_ids_sha256": "d31a0803214a217fd864f977e70dbf1a929dd04acc78a01e2b38b628e109aba8",
+          "resolved_pins_sha256": "0e9912dd6153698f67c4c1adf948ed142fc8af12fbb5942b538840df2b2fcc12",
+          "exit": 0
+        },
+        "guest": {
+          "loaded": 119,
+          "loaded_ids_sha256": "b61406e6d4c2b42c5d94447c389a33e9f47070fba461bfce1df337c623459106",
+          "resolved_pins_sha256": "38f0e03fc824e5dbcc807c8a6c7c2d4cedf5226d750f1ad5203d25ab61e31785",
+          "exit": 0
+        }
+      }
+    ],
+    "jei": {
+      "version": "0.10.14",
+      "archive_sha256": "42c803dd24d18b64b0f4e6c2f4406a99631a0a837dbf19a422e4e31be8dbe468"
+    },
+    "five_official_wasm": {
+      "clickthrough": {
+        "version": "0.3.1",
+        "sha256": "f5c54cd4aeb5e41de7812b78b045857d51ce4317c73e0818ac290ce9fdbb4173"
+      },
+      "clumps": {
+        "version": "26.3.2",
+        "sha256": "43af825f42673998c648483b5d8b74984f60c7f0b84f4df23b332aafe09f7929"
+      },
+      "item_scroller": {
+        "version": "0.5.1",
+        "sha256": "997fbf4f3165ff218d791ff7f6fa9821e51d7aa98e668c2e54b28cb89908facb"
+      },
+      "nismos_better_double_doors": {
+        "version": "1.0.1",
+        "sha256": "309b65e6f4e4734cf7c135b9577d5a4d7a786db5e4b11c10f1473516bbc64be0"
+      },
+      "right_click_crops": {
+        "version": "2.0.1",
+        "sha256": "e6b741f6d45f0d498eaf8fddbef5a517955befbedacca0093a4a5b3e64d8b1a1"
+      }
+    }
+  },
+  "fixture": {
+    "floor": [
+      [
+        156,
+        109,
+        164
+      ],
+      [
+        165,
+        109,
+        172
+      ]
+    ],
+    "table": [
+      158,
+      110,
+      168
+    ],
+    "furnace": [
+      160,
+      110,
+      170
+    ],
+    "stand": [
+      160.5,
+      110.0,
+      168.5
+    ]
+  },
+  "foundry": {
+    "block": "ironfurnaces:iron_furnace",
+    "recipe": "minecraft:iron_ingot_from_smelting_raw_iron",
+    "xp_per_item": 0.7,
+    "mid_smelt": {
+      "input": {
+        "minecraft:raw_iron": 8
+      },
+      "output": {},
+      "burn_time": 1265,
+      "burn_total": 1280,
+      "cook_time": 16,
+      "cook_total": 160
+    },
+    "cooked_slots": {
+      "302": [
+        "minecraft:iron_ingot",
+        8
+      ]
+    },
+    "payout": {
+      "before": 0,
+      "after": 6,
+      "iron": 8
+    },
+    "empty_retry": {
+      "slots": {},
+      "xp": 6,
+      "carried_iron": 8
+    },
+    "saved_empty": true,
+    "saved_recipe_credit": {}
+  },
+  "jei": {
+    "station_size": 3,
+    "transfer_slots": {
+      "100": [
+        "minecraft:iron_ingot",
+        1
+      ],
+      "101": [
+        "minecraft:iron_ingot",
+        1
+      ],
+      "102": [
+        "minecraft:iron_ingot",
+        1
+      ],
+      "103": [
+        "minecraft:iron_ingot",
+        1
+      ],
+      "104": [
+        "minecraft:iron_ingot",
+        1
+      ],
+      "105": [
+        "minecraft:iron_ingot",
+        1
+      ],
+      "106": [
+        "minecraft:iron_ingot",
+        1
+      ],
+      "107": [
+        "minecraft:iron_ingot",
+        1
+      ],
+      "108": [
+        "minecraft:iron_ingot",
+        1
+      ],
+      "200": [
+        "minecraft:iron_block",
+        1
+      ]
+    },
+    "normal_take": true,
+    "after_craft_slots": {},
+    "after_craft_inventory": {
+      "minecraft:iron_block": 2,
+      "minecraft:crafting_table": 2
+    }
+  },
+  "jei_2x2": {
+    "station_size": 2,
+    "transfer_slots": {
+      "100": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "101": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "102": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "103": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "200": [
+        "minecraft:crafting_table",
+        1
+      ]
+    },
+    "normal_take": true,
+    "after_craft_slots": {},
+    "after_craft_inventory": {
+      "minecraft:iron_block": 1,
+      "minecraft:crafting_table": 2,
+      "minecraft:iron_ingot": 8
+    }
+  },
+  "jei_uses": {
+    "key": "u",
+    "item": "minecraft:oak_planks",
+    "screenshot_sha256": "56e8212fc23dfdca5cccd274e8eb765c0c50a3d8072332ff0508645df6aacc94"
+  },
+  "jade": {
+    "project": "jade_horizon",
+    "version": "0.1.4",
+    "toggle": "key.keyboard.keypad.0",
+    "target": [
+      160,
+      110,
+      170
+    ],
+    "pixels": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1216,
+      "mod_name_pixels": 1269,
+      "panel_pixels": 90238
+    }
+  },
+  "saved_players": {
+    "smelter": {
+      "inventory": {},
+      "xp": 0,
+      "position": [
+        160.5,
+        110.0,
+        168.5
+      ],
+      "gamemode": 0
+    },
+    "collector": {
+      "inventory": {
+        "minecraft:crafting_table": 2,
+        "minecraft:iron_block": 2
+      },
+      "xp": 6,
+      "position": [
+        160.5,
+        110.0,
+        168.5
+      ],
+      "gamemode": 0
+    }
+  },
+  "shared_launcher_unchanged": true
+}

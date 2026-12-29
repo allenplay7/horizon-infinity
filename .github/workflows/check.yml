@@ -33,6 +33,7 @@ jobs:
           python tools/max_modules.py
           python tools/max_modules.py --target art
           python tools/max_modules.py --target valor
+          python tools/max_modules.py --target official-five
           python tools/verify-workshop.py
           python tools/build-expanded.py
           python tools/build-frontier.py

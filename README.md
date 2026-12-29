@@ -8,7 +8,7 @@ Open **Mods → Horizon → Modpacks**, search for **Horizon Infinity**, and cho
 
 ![Infinity Core, Resonance Relay, silver ingot, refined glowstone ingot and Frontier Beacon Core](integrations/textures/infinity-items.png)
 
-**[Max 119 through Modpacks](registry/max-tab.md)** · Public Max still installs 56 mods. The [private 119.8.12 preview](registry/max-tab.md#119812-with-five-more-public-releases) uses stock Horizon Launcher 0.2.151 with 89 public releases and 30 local files. Install and select Nightly `a397cae` first. Import Max in a fresh profile, review the 33 native projects and build them before Play. [JEI and Jade](tests/max-jei-grid.json) · [Two guests and a furnace restart](tests/max-relay.json) · [Five official mod tests](tests/max-official-five.json).
+**[Max 119 through Modpacks](registry/max-tab.md)** · Public Max still installs 56 mods. The [private 119.8.12 preview](registry/max-tab.md#119812-with-five-more-public-releases) uses stock Horizon Launcher 0.2.151 with 89 public releases and 30 local files. Install and select Nightly `a397cae` first. Import Max in a fresh profile, review the 33 native projects and build them before Play. [JEI and Jade](tests/max-jei-grid.json) · [Two guests and a furnace restart](tests/max-relay-five.json) · [Five official mod tests](tests/max-official-five.json).
 
 **[Download RC3 for full Outlands and Workshop](https://github.com/allenplay7/horizon-infinity/releases/download/v0.1.0-rc.3/Horizon-Infinity-0.1.0-rc.3.zip)** · [What changed and how to update](docs/rc3.md) · [Windows setup](docs/setup.md)
 

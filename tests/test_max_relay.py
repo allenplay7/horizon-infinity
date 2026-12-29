@@ -1,4 +1,4 @@
-"""Regression evidence from the Max 119.8.11 two-guest dedicated restart."""
+"""Regression evidence from the Max 119.8.11 and 119.8.12 two-guest dedicated restarts."""
 from hashlib import sha256
 import json
 import math
@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 TAB = runpy.run_path(str(ROOT / "tools/max_tab.py"))
-RUN = json.loads(Path(__file__).with_name("max-relay.json").read_bytes())
+TABLE = "minecraft:crafting_table"
 IRON = "minecraft:iron_ingot"
 RAW = "minecraft:raw_iron"
 BLOCK = "minecraft:iron_block"
@@ -18,19 +18,19 @@ def digest(value):
     return sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-class MaxRelay(unittest.TestCase):
+class RelayChecks:
     def test_both_sessions_loaded_the_exact_sided_lock(self):
-        target = RUN["target"]
-        self.assertEqual(target, "grid")
+        target = self.record["target"]
+        self.assertEqual(target, self.target)
         meta = TAB["metadata"](target)
-        self.assertEqual((RUN["version"], RUN["pack_sha256"]), (meta["version"], meta["sha256"]))
-        self.assertRegex(RUN["engine"], f"^native-{meta['sdk'][:7]}-[0-9a-f]{{12}}$")
-        self.assertEqual(RUN["transport"], "loopback")
-        self.assertIs(RUN["sequential_guests"], True)
-        self.assertIs(RUN["shared_launcher_unchanged"], True)
+        self.assertEqual((self.record["version"], self.record["pack_sha256"]), (meta["version"], meta["sha256"]))
+        self.assertRegex(self.record["engine"], f"^native-{meta['sdk'][:7]}-[0-9a-f]{{12}}$")
+        self.assertEqual(self.record["transport"], "loopback")
+        self.assertIs(self.record["sequential_guests"], True)
+        self.assertIs(self.record["shared_launcher_unchanged"], True)
 
         pins = TAB["pins"](target)
-        runtime = RUN["runtime"]
+        runtime = self.record["runtime"]
         native = TAB["native_sources"](target)
         self.assertEqual(native.keys(), {k for k, pin in pins.items() if pin["kind"] == "native-mod"})
         self.assertEqual((runtime["compiled"], runtime["libraries"], runtime["excluded"]), (33, 35, []))
@@ -59,7 +59,7 @@ class MaxRelay(unittest.TestCase):
                     })
 
     def test_closed_mid_smelt_resumed_and_paid_the_other_player_once(self):
-        foundry = RUN["foundry"]
+        foundry = self.record["foundry"]
         mid = foundry["mid_smelt"]
         self.assertEqual(foundry["block"], "ironfurnaces:iron_furnace")
         self.assertEqual(foundry["recipe"], "minecraft:iron_ingot_from_smelting_raw_iron")
@@ -77,15 +77,15 @@ class MaxRelay(unittest.TestCase):
         self.assertIs(foundry["saved_empty"], True)
         self.assertEqual(foundry["saved_recipe_credit"], {})
 
-        smelter = RUN["saved_players"]["smelter"]
-        collector = RUN["saved_players"]["collector"]
+        smelter = self.record["saved_players"]["smelter"]
+        collector = self.record["saved_players"]["collector"]
         self.assertEqual((smelter["gamemode"], smelter["xp"], smelter["inventory"]), (0, 0, {}))
         self.assertEqual((collector["gamemode"], collector["xp"]), (0, payout["after"]))
         for player in (smelter, collector):
-            self.assertEqual(player["position"], RUN["fixture"]["stand"])
+            self.assertEqual(player["position"], self.record["fixture"]["stand"])
 
     def test_jei_normal_take_and_jade_on_the_reopened_dedicated_server(self):
-        jei = RUN["jei"]
+        jei = self.record["jei"]
         self.assertEqual(jei["station_size"], 3)
         self.assertEqual(jei["transfer_slots"], {
             **{str(slot): [IRON, 1] for slot in range(100, 109)},
@@ -93,17 +93,51 @@ class MaxRelay(unittest.TestCase):
         })
         self.assertIs(jei["normal_take"], True)
         self.assertEqual(jei["after_craft_slots"], {})
-        self.assertEqual(jei["after_craft_inventory"], {BLOCK: 2})
-        self.assertEqual(RUN["saved_players"]["collector"]["inventory"], jei["after_craft_inventory"])
-        jade = RUN["jade"]
+        self.assertEqual(jei["after_craft_inventory"], self.expected_inventory)
+        self.assertEqual(self.record["saved_players"]["collector"]["inventory"], jei["after_craft_inventory"])
+        jade = self.record["jade"]
         self.assertEqual((jade["project"], jade["toggle"]), ("jade_horizon", "key.keyboard.keypad.0"))
-        self.assertEqual(jade["version"], TAB["pins"]("grid")["jade_horizon"]["version"])
-        self.assertEqual(jade["target"], RUN["fixture"]["furnace"])
-        self.assertNotEqual(jade["target"], RUN["fixture"]["table"])
+        self.assertEqual(jade["version"], TAB["pins"](self.target)["jade_horizon"]["version"])
+        self.assertEqual(jade["target"], self.record["fixture"]["furnace"])
+        self.assertNotEqual(jade["target"], self.record["fixture"]["table"])
         self.assertEqual(jade["pixels"]["size"], [1280, 720])
         for key, minimum in (("title_pixels", 25), ("mod_name_pixels", 25), ("panel_pixels", 350)):
             with self.subTest(pixel_kind=key):
                 self.assertGreaterEqual(jade["pixels"][key], minimum)
+
+
+class MaxRelay(RelayChecks, unittest.TestCase):
+    target = "grid"
+    record = json.loads(Path(__file__).with_name("max-relay.json").read_bytes())
+    expected_inventory = {BLOCK: 2}
+
+
+class MaxRelayFive(RelayChecks, unittest.TestCase):
+    target = "official-five"
+    record = json.loads(Path(__file__).with_name("max-relay-five.json").read_bytes())
+    expected_inventory = {BLOCK: 2, TABLE: 2}
+
+    def test_previous_world_and_official_archives(self):
+        source = self.record["copy"]
+        self.assertEqual(source["from_version"], MaxRelay.record["version"])
+        self.assertTrue(source["original_unchanged"] and source["prior_saved_players_untouched"])
+        self.assertEqual(source["original_files"], 37)
+        self.assertNotEqual(self.record["fixture"]["furnace"], MaxRelay.record["fixture"]["furnace"])
+        self.assertEqual(self.record["runtime"]["five_official_wasm"], TAB["LOCK"][self.target]["replace"])
+
+    def test_uses_and_personal_grid(self):
+        uses = self.record["jei_uses"]
+        self.assertEqual((uses["key"], uses["item"]), ("u", "minecraft:oak_planks"))
+        self.assertRegex(uses["screenshot_sha256"], r"^[0-9a-f]{64}$")
+        craft = self.record["jei_2x2"]
+        self.assertEqual(craft["station_size"], 2)
+        self.assertEqual(craft["transfer_slots"], {
+            **{str(slot): [uses["item"], 1] for slot in range(100, 104)},
+            "200": [TABLE, 1],
+        })
+        self.assertIs(craft["normal_take"], True)
+        self.assertEqual(craft["after_craft_slots"], {})
+        self.assertEqual(craft["after_craft_inventory"], {TABLE: 2, BLOCK: 1, IRON: 8})
 
 
 if __name__ == "__main__":

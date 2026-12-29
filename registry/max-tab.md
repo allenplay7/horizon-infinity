@@ -27,6 +27,8 @@ The private catalog needs the Max pack and **30 local mod files**. The other 89 
 
 The saved world retained the doors, wheat, chest contents, inventory and XP. All 119 projects loaded on the client, including the [same JEI and Jade files](#119811-with-jei-and-jade). The test reused the verified 33-project native build because no native files changed. The game loaded all 98 world definitions. The older 14-ZIP world setup is separate.
 
+In a [dedicated multiplayer test](../tests/max-relay-five.json), a copy of the 119.8.11 world reopened on 119.8.12. The original 37 files and the earlier players’ data stayed intact. Two guests used the same server in succession. All 104 server projects and 119 guest projects loaded. The second guest collected eight iron ingots after a restart. The first click awarded 6 XP and an empty retry gave zero. The same guest toggled Jade, opened plank uses with **U**, and used **R** and **+** to fill both grids. Normal clicks collected a crafting table and an iron block.
+
 ## 119.8.11 with JEI and Jade
 
 The [grid test](../tests/max-jei-grid.json) changes one of 119 files from 119.8.10. The local JEI 0.10.14 build checks the size of a crafting recipe before offering transfer in the player inventory. The public [Jade 0.1.4 release](https://github.com/Pierddev/jade-horizon/releases/tag/v0.1.4) is unchanged.
