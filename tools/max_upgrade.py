@@ -69,10 +69,18 @@ def activation(home, pins, record):
             "withheld_at_last_install": len(record.get("held_off", []))}
 
 
+def target_lock(target):
+    if target == "panels":
+        trial = runpy.run_path(str(Path(__file__).with_name("max_registry_trial.py")))
+        panels = trial["TRIAL"]["panels"]
+        metadata = TAB["metadata"]("apiary") | {key: panels[key] for key in ("version", "sha256")}
+        return trial["panel_pins"](), metadata
+    return TAB["pins"](target), TAB["metadata"](target)
+
+
 def audit(home, target):
     home = NATIVE["NATIVE"]["directory"](home.absolute())
-    pins = TAB["pins"](target)
-    pack = TAB["metadata"](target)
+    pins, pack = target_lock(target)
     record = REGISTERED["read"](home.parent / "pack.json")
     if record["id"] == TAB["PACK_ID"] and record["version"] != pack["version"]:
         raise ValueError(f"Horizon installed Max {record['version']} ({len(record['mods'])} mods), "
@@ -102,7 +110,7 @@ def ready(result, *, require_enabled=False):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("home", type=Path)
-    parser.add_argument("--target", required=True, choices=TAB["PREFLIGHT_TARGETS"])
+    parser.add_argument("--target", required=True, choices=[*TAB["PREFLIGHT_TARGETS"], "panels"])
     parser.add_argument("--require-enabled", action="store_true",
                         help="Also fail if any expected mod is off. Does not verify a native build.")
     args = parser.parse_args()

@@ -1,0 +1,119 @@
+{
+  "version": "0.1.0-experimental.119.8.22",
+  "pack_sha256": "c50fecb880fb88b42b5c495d1a1994311ee63edb51c41b3b6cc73ebc4ec0cecc",
+  "published": false,
+  "signed_snapshot_sha256": "e38ac7474a1d5afc2df4f81e681751b65878f1cf12e6245c2a66fcb08ab7a758",
+  "editions": {
+    "horizon_infinity": {
+      "version": "0.1.0-rc.4",
+      "required": 49,
+      "support": "Works"
+    },
+    "horizon_infinity_plus": {
+      "version": "0.1.0-rc.1",
+      "required": 52,
+      "support": "Works"
+    },
+    "horizon_infinity_max": {
+      "version": "0.1.0-experimental.119.8.22",
+      "required": 119,
+      "support": "Works"
+    }
+  },
+  "imports": [
+    {
+      "mode": "blocky GPUI test window",
+      "registration_at_100": true,
+      "selection_persisted": true,
+      "launcher": "0.2.151",
+      "catalog_editions": 1,
+      "public_downloads": 93,
+      "cached_mods": 26,
+      "verified": 119,
+      "signatures_verified": 11,
+      "enabled": 86,
+      "held": 33,
+      "trust_modified": false
+    },
+    {
+      "mode": "CLI",
+      "selection_checks_after_explicit_select": 2,
+      "launcher": "0.2.154",
+      "catalog_editions": 1,
+      "public_downloads": 93,
+      "cached_mods": 26,
+      "verified": 119,
+      "signatures_verified": 11,
+      "enabled": 86,
+      "held": 33,
+      "trust_modified": false
+    },
+    {
+      "mode": "glass GPUI test window",
+      "registration_at_100": true,
+      "selection_persisted": true,
+      "launcher": "0.2.151",
+      "catalog_editions": 3,
+      "public_downloads": 0,
+      "cached_mods": 119,
+      "verified": 119,
+      "signatures_verified": 11,
+      "enabled": 86,
+      "held": 33,
+      "trust_modified": false
+    },
+    {
+      "mode": "CLI",
+      "selection_checks_after_explicit_select": 2,
+      "launcher": "0.2.154",
+      "catalog_editions": 3,
+      "public_downloads": 0,
+      "cached_mods": 119,
+      "verified": 119,
+      "signatures_verified": 11,
+      "enabled": 86,
+      "held": 33,
+      "trust_modified": false
+    }
+  ],
+  "gui_1280_720": {
+    "tutorial": "none",
+    "auto": {
+      "miner": {
+        "changed_status_pixels": 0,
+        "changed_item_pixels": 10441
+      },
+      "compact": {
+        "changed_status_pixels": 0,
+        "changed_item_pixels": 6136
+      },
+      "captures": {
+        "jei-juice-steady": "e17bdba61851a0ea0efc633f740f318d804a9b17f8c4474956f2ac14df2b12fe",
+        "jei-bottle-steady": "18ba73a5d7bdd68cba6e3b2b94302f039e579cdf3ab414af51c0ef039becf024",
+        "jade-miner": "ba262c007e9883299253514694d48d313532b694e4c7fb8f721513d9ac6e7d3a",
+        "jade-compact": "53e0e11e5391e06a6bbb391eda1431bc712ac9744950c9b53dbcbc8f297e689b",
+        "miner-clean": "f71c67628179f187863540ae9c0d1ac64e2bc1677f8ea408b13b34d8d3af87b6",
+        "compact-clean": "644d05157131a2f7098cc95f42abfc6b15a9440ebe9f0ce95ea42a16e6919104"
+      }
+    },
+    "scale_2": {
+      "miner": {
+        "changed_status_pixels": 0,
+        "changed_item_pixels": 6450
+      },
+      "compact": {
+        "changed_status_pixels": 0,
+        "changed_item_pixels": 5621
+      },
+      "captures": {
+        "jei-juice-steady": "538a06bab6f819a1e843c4e8b738b4d88fd5c9ac2a9aafc66d0ec8dc38835a50",
+        "jei-bottle-steady": "cd95a8ec742acebd54685748d7a041a32b5a15e18db86a797295e74b210af53d",
+        "jade-miner": "b8fb2a981dd462c0d49d0864b36969575841df4efbd8b8b99d0cb628af2ffc52",
+        "jade-compact": "89ce23ce494415bcc36778591ea619cff53f8ab74f64e15ff91c240c0f748d4e",
+        "miner-clean": "62af4d0111f0178f8934e76c4b58002d97df1d786c52ed2853924c0a01e1d405",
+        "compact-clean": "8c7c5e64392fe7976e5fa69fbfe9cc955e33536ab639425eef27b9319c2b3816"
+      }
+    },
+    "original_options_restored": true
+  }
+}

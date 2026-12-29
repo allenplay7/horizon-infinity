@@ -17,12 +17,17 @@ PACK = TAB["PACK_ID"]
 # Independently verified registry snapshot. A new catalog requires renewed review.
 SNAPSHOT = "67278d76374d9bbc2ccda2aff8087569da51f65523e714c2fdb2cbf65207fa9f"
 RELEASES = "https://github.com/horizon-rust/horizon-mods/releases/download/"
-TARGETS = ("unified", *TAB["NIGHTLY_TARGETS"])
+TARGETS = ("unified", *TAB["NIGHTLY_TARGETS"], "panels")
+PANEL_SNAPSHOT = "e38ac7474a1d5afc2df4f81e681751b65878f1cf12e6245c2a66fcb08ab7a758"
 
 
-def verified_snapshot(path):
+def snapshot_for(target):
+    return PANEL_SNAPSHOT if target == "panels" else SNAPSHOT
+
+
+def verified_snapshot(path, target=None):
     raw = path.read_bytes()
-    if sha256(raw).hexdigest() != SNAPSHOT:
+    if sha256(raw).hexdigest() != snapshot_for(target):
         raise ValueError("Expected the reviewed Horizon public index snapshot")
     return json.loads(raw)
 
@@ -143,8 +148,33 @@ def compact_names(catalog):
                 row["file"] = dict(file, name=name)
 
 
-def prepare(public_path, private_path, target, *, compact=False):
-    public = verified_snapshot(public_path)
+def local_delivery(catalog, local, pins):
+    """Keep the selected metadata and signatures when using cached Max files."""
+    projects = {row["id"]: row for row in local["projects"]}
+    if set(projects) != set(pins) | {PACK} or len(projects) != len(local["projects"]):
+        raise ValueError("Expected one cached release for every Max project")
+    for project in catalog["projects"]:
+        key = project["id"]
+        if key not in pins:
+            continue
+        source = projects[key]
+        selected = release(project, pins[key])
+        if (source["kind"] != project["kind"] or source.get("key") != project.get("key")
+                or len(source["versions"]) != 1):
+            raise ValueError(f"Cached project metadata differs for {key}")
+        file = release(source, pins[key])["file"]
+        name = file["name"]
+        if (not name.endswith(".hmod") or "/" in name or chr(92) in name or ":" in name
+                or file != dict(selected["file"], name=name, url=file["url"])):
+            raise ValueError(f"Cached file metadata differs for {key}")
+        # preflight reads the local URI and verifies the size, digest and format.
+        selected["file"] = dict(file)
+
+
+def prepare(public_path, private_path, target, *, compact=False, cached=False):
+    if cached and compact:
+        raise ValueError("Choose compact public delivery or a full local cache")
+    public = verified_snapshot(public_path, target)
     local = json.loads(private_path.read_bytes())
     catalog, downloads = select(public, local, target)
     if compact:
@@ -152,16 +182,24 @@ def prepare(public_path, private_path, target, *, compact=False):
         if review(public, catalog, target) != downloads:
             raise ValueError("Shortening local filenames changed the public downloads")
     check = runpy.run_path(str(HERE / "max_import.py"))
-    pack, _ = check["preflight"](catalog, target, public_files=downloads)
+    if cached:
+        if target != "panels":
+            raise ValueError("Cached delivery requires the reviewed panels trial")
+        local_delivery(catalog, local, TAB["pins"](target))
+        pack, _ = check["preflight"](catalog, target)
+    else:
+        pack, _ = check["preflight"](catalog, target, public_files=downloads)
     raw = (json.dumps(catalog, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode()
     pins = TAB["pins"](target)
     report = dict(target=target, version=pack["version"], sha256=pack["sha256"],
-                  index_sha256=sha256(raw).hexdigest(), snapshot_sha256=SNAPSHOT,
+                  index_sha256=sha256(raw).hexdigest(), snapshot_sha256=snapshot_for(target),
                   public=len(downloads), private=len(pins) - len(downloads),
                   public_bytes=sum(x["size"] for x in downloads.values()),
                   public_signatures=sum(bool(x.get("signature")) for x in downloads.values()),
                   public_kinds=dict(sorted(Counter(pins[k]["kind"] for k in downloads).items())),
                   remaining=sorted(pins.keys() - downloads.keys()))
+    if cached:
+        report.update(cached_mods=len(pins), remote_mods=0)
     return raw, report
 
 
@@ -171,11 +209,14 @@ def main():
     parser.add_argument("--local", type=Path, required=True, help="Private catalog or its local rows")
     parser.add_argument("--target", choices=TARGETS, required=True)
     parser.add_argument("--output", type=Path, required=True, help="New local development index")
-    parser.add_argument("--compact", action="store_true",
+    delivery = parser.add_mutually_exclusive_group()
+    delivery.add_argument("--compact", action="store_true",
                         help="Stage local mods as ID.hmod to leave more space in Windows download paths")
+    delivery.add_argument("--cached", action="store_true",
+                        help="Use a complete local Max .22 cache after checking all 119 files")
     args = parser.parse_args()
     try:
-        raw, report = prepare(args.public, args.local, args.target, compact=args.compact)
+        raw, report = prepare(args.public, args.local, args.target, compact=args.compact, cached=args.cached)
         with args.output.open("xb") as stream:
             stream.write(raw)
     except (OSError, KeyError, TypeError, ValueError) as error:

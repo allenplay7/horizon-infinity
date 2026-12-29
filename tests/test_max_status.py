@@ -1,0 +1,128 @@
+import json
+from pathlib import Path
+import runpy
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import Mock, patch
+
+
+STATUS = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/max_status.py"))
+status = STATUS["status"]
+
+
+class TestMaxStatus(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name).resolve()
+        self.home = self.root / "pack/home"
+        self.home.mkdir(parents=True)
+        self.launcher = self.root / "launcher"
+        self.launcher.mkdir()
+        self.settings = self.launcher / "settings.json"
+        self.settings.write_text(json.dumps({"instance": "pack:" + STATUS["PACK"],
+                                             "native_mods_allowed_at": 1}), encoding="utf-8")
+        self.record = self.home.parent / "pack.json"
+        self.write_record(STATUS["VERSION"])
+        self.activation = dict(enabled=119, native_enabled=33, native_disabled=[], content_disabled=[],
+                               withheld_at_last_install=33)
+        self.audit = dict(mismatches={}, defaults=dict(resource_packs_match=True),
+                          verified=119, expected=119, activation=self.activation)
+        self.check = Mock(return_value=dict(projects=33, libraries=35, left_out=[]))
+        self.mock = Mock(return_value=self.audit)
+        for context in [
+            patch.dict(STATUS["UPGRADE"], audit=self.mock),
+            patch.dict(status.__globals__, verify_inputs=Mock(return_value=dict(originals=4, definitions=98)),
+                       verify_build=self.check),
+        ]:
+            context.start()
+            self.addCleanup(context.stop)
+
+    def write_record(self, version):
+        self.record.write_text(json.dumps(dict(id=STATUS["PACK"], version=version)), encoding="utf-8")
+
+    def step(self, want):
+        result = status(self.home, self.launcher)
+        self.assertEqual(result["stage"], want)
+        self.assertEqual(result["ready"], want == "ready")
+        text = STATUS["format_status"](result)
+        self.assertIn(want.upper(), text)
+        self.assertNotIn(str(self.root), text)
+        return text
+
+    def test_player_before_import_or_with_public_edition(self):
+        self.write_record("0.1.0-rc.1")
+        self.step("edition")
+        self.record.unlink()
+        self.step("import")
+        self.assertFalse(self.record.exists())
+        self.mock.assert_not_called()
+
+    def test_held_history_does_not_imply_off(self):
+        self.step("ready")
+        self.mock.assert_called_once_with(self.home, "panels")
+        self.check.assert_called_once()
+        self.activation.update(enabled=86, native_enabled=0, native_disabled=["jei_hzn"])
+        self.assertIn("jei_hzn", self.step("review"))
+        self.check.assert_called_once()
+
+    def test_switches_are_not_compilation(self):
+        self.check.side_effect = ValueError("private-path")
+        self.assertNotIn("private-path", self.step("build"))
+        self.activation["content_disabled"] = ["jade_horizon"]
+        self.assertIn("jade_horizon", self.step("content"))
+        self.check.assert_called_once()
+
+    def test_bad_content_or_resources(self):
+        self.audit["mismatches"] = {"jei_hzn": {"version_matches": False}}
+        self.assertIn("jei_hzn", self.step("files"))
+        self.audit["mismatches"] = {}
+        self.audit["defaults"]["resource_packs_match"] = False
+        self.step("resources")
+        self.audit["defaults"]["resource_packs_match"] = True
+        status.__globals__["verify_inputs"].side_effect = ValueError("wrong originals")
+        self.step("inputs")
+        self.check.assert_not_called()
+
+    def test_real_pin_must_be_a_native_engine(self):
+        self.assertIsNone(STATUS["selected_tag"](self.launcher))
+        for tag in ("../elsewhere", None, STATUS["NIGHTLY"], "native-0ee5716-123456789abc"):
+            path = self.launcher / "instances.json"
+            path.write_text(json.dumps({"instances": {"pack:" + STATUS["PACK"]: {"version": tag}}}))
+            self.assertEqual(STATUS["selected_tag"](self.launcher), tag)
+            with self.assertRaisesRegex(ValueError, "native build"):
+                STATUS["verify_build"](self.home, self.launcher, tag)
+        self.assertFalse((self.launcher / "versions").exists())
+
+    def test_native_build_requires_publication_and_an_executable(self):
+        tag = "native-a397cae-123456789abc"
+        folder = self.launcher / "versions" / tag
+        folder.mkdir(parents=True)
+        nightly = folder.parent / STATUS["NIGHTLY"]
+        nightly.mkdir()
+        with self.assertRaisesRegex(ValueError, r"\.installed"):
+            STATUS["verify_build"](self.home, self.launcher, tag)
+        (folder / ".installed").touch()
+        client = folder / "horizon-client.exe"
+        with self.assertRaisesRegex(ValueError, "horizon-client.exe"):
+            STATUS["verify_build"](self.home, self.launcher, tag)
+        client.touch()
+        with self.assertRaisesRegex(ValueError, "empty"):
+            STATUS["verify_build"](self.home, self.launcher, tag)
+        client.write_bytes(b"client")
+        with self.assertRaisesRegex(ValueError, STATUS["NIGHTLY"]):
+            STATUS["verify_build"](self.home, self.launcher, tag)
+
+    def test_verified_build_alone_does_not_select_or_allow_native_mods(self):
+        self.settings.write_text(json.dumps({"instance": "pack:" + STATUS["PACK"]}), encoding="utf-8")
+        self.assertIn("does not record native permission", self.step("review"))
+        self.settings.write_text(json.dumps({"instance": "horizon", "native_mods_allowed_at": 1}), encoding="utf-8")
+        self.assertIn("launcher sidebar", self.step("select"))
+        self.settings.unlink()
+        self.step("launcher")
+        self.assertFalse(self.settings.exists())
+
+    def test_malformed_record_does_not_expose_local_content(self):
+        self.record.write_text("not-json-sensitive-string")
+        self.assertNotIn("sensitive", self.step("files"))
+        self.check.assert_not_called()

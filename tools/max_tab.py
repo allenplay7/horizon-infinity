@@ -68,6 +68,9 @@ def registry_version(value):
 
 
 def pins(target):
+    if target == "panels":
+        trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))
+        return trial["panel_pins"]()
     base, _ = list(EDITIONS["editions"]())[-1]
     if base["id"] != PACK_ID:
         raise ValueError("Max edition missing")
@@ -505,6 +508,9 @@ def juicer_overlay(raw):
 
 
 def metadata(target):
+    if target == "panels":
+        trial = json.loads((ROOT / "registry/max-submission.json").read_bytes())
+        return metadata("apiary") | trial["panels"]
     if target == "apiary":
         return metadata("orchard") | LOCK[target]
     if target in REGIONS_TARGETS:

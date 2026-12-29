@@ -55,6 +55,57 @@ class CatalogTests(unittest.TestCase):
     def build(self):
         return CAT["select"](self.public, self.private, "nightly")
 
+    def test_panel_catalog_uses_new_snapshot_and_exact_locks(self):
+        self.assertNotEqual(CAT["snapshot_for"]("apiary"), CAT["snapshot_for"]("panels"))
+        pins = TAB["pins"]("panels")
+        self.assertEqual(len(pins), 119)
+        self.assertEqual(TAB["metadata"]("panels")["version"], "0.1.0-experimental.119.8.22")
+        self.assertEqual(pins["infinity_nexus_miner"]["version"], "1.0.5")
+        self.assertEqual(pins["infinity_local_world_registrations"]["version"], "0.1.8")
+        with self.assertRaisesRegex(ValueError, "compact"):
+            CAT["prepare"](None, None, "panels", compact=True, cached=True)
+
+    def test_cache_keeps_public_key_and_other_edition_version(self):
+        pins = {"jade_horizon": TAB["pins"]("panels")["jade_horizon"]}
+        row = deepcopy(next(p for p in self.public["projects"] if p["id"] == "jade_horizon"))
+        local = deepcopy(row)
+        local["versions"][0]["file"]["url"] = "file:///cache/jade.hmod"
+        earlier = dict(version="0.0.1", file={"url": "https://example.org/earlier.hmod"})
+        row["versions"].append(deepcopy(earlier))
+        catalog = {"projects": [row]}
+        source = {"projects": [local, {"id": CAT["PACK"]}]}
+        CAT["local_delivery"](catalog, source, pins)
+        self.assertEqual(row["versions"], [local["versions"][0], earlier])
+        self.assertEqual(row["key"], "fixture-key")
+        for key, value in (("signature", "bad"), ("size", 2), ("name", "../jade.hmod")):
+            changed = deepcopy(source)
+            changed["projects"][0]["versions"][0]["file"][key] = value
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "metadata"):
+                CAT["local_delivery"](catalog, changed, pins)
+        local["key"] = "wrong-key"
+        with self.assertRaisesRegex(ValueError, "project metadata"):
+            CAT["local_delivery"](catalog, source, pins)
+        with self.assertRaisesRegex(ValueError, "every Max project"):
+            CAT["local_delivery"](catalog, {"projects": []}, pins)
+
+    def test_patch_records_are_separate_from_older_structure_overlays(self):
+        refs = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/max_references.py"))
+        trial = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/max_patch_features.py"))
+        provider = TAB["pins"]("panels")[refs["PROVIDER"]]
+        self.assertEqual(provider["sha256"], trial["TRIAL_18"])
+        self.assertEqual(refs["GEM_PROVIDERS"][trial["TRIAL_18"]], provider["version"])
+        self.assertIn(trial["TRIAL_18"], refs["GARDEN_PROVIDERS"])
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "overlay.zip"
+            with ZipFile(path, "w") as z:
+                for name in trial["expected_members"]():
+                    z.writestr(name, b"changed")
+            with ZipFile(path) as z, self.assertRaisesRegex(ValueError, "plant overlay"):
+                refs["patch_additions"](z)
+        data = {"data/regions_unexplored/worldgen/placed_feature/mineral_pool.json": {"sample": 1},
+                "data/regions_unexplored/worldgen/feature/other.json": {}}
+        self.assertEqual(refs["placed_regions"](data), {"regions_unexplored:mineral_pool": {"sample": 1}})
+
     def test_compact_names_leave_public_siblings_and_local_origins_untouched(self):
         local = {"file": {"name": "some_very_long_filename.hmod", "url": "file:///private/a.hmod",
                           "sha256": "a" * 64}}

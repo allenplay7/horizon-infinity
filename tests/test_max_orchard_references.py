@@ -71,8 +71,10 @@ class OrchardReferencesTests(unittest.TestCase):
             self.check(orchard.items(), dict(meta, version="0.1.5"), locks)
         with self.assertRaises(ValueError):
             self.check(garden.items(), meta, locks)
-        other = "0.1.8"
-        self.assertNotIn(other, REFS["GEM_PROVIDERS"].values())
+        for other in ("0.1.8", "0.1.9"):
+            with self.subTest(version=other), self.assertRaises(ValueError):
+                self.check(orchard.items(), dict(meta, version=other), locks)
+        self.assertNotIn("0.1.9", REFS["GEM_PROVIDERS"].values())
 
     def test_powah_member_must_be_moved_or_absent(self):
         orchard, _, meta, locks = fixture()

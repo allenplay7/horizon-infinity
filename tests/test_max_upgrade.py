@@ -229,5 +229,33 @@ class AuditTests(unittest.TestCase):
             self.check()
 
 
+class PanelsAuditTests(unittest.TestCase):
+    def test_panels_use_the_trial_pair_and_apiary_metadata(self):
+        root = Path(__file__).resolve().parents[1]
+        trial = json.loads((root / "registry/max-submission.json").read_bytes())
+        panels = trial["panels"]
+        pins, metadata = TOOL["target_lock"]("panels")
+        base = TOOL["TAB"]["metadata"]("apiary")
+        self.assertEqual(metadata, base | {key: panels[key] for key in ("version", "sha256")})
+        self.assertEqual(len(pins), 119)
+        self.assertEqual(sum(pin["kind"] == "native-mod" for pin in pins.values()), 33)
+        for project, row in panels["wasm"].items():
+            self.assertEqual(pins[project], {"kind": "mod", "version": row["version"], "sha256": row["sha256"]})
+            self.assertNotEqual(pins[project]["sha256"], trial["aligned"]["wasm"][project]["sha256"])
+
+    def test_panels_reject_a_fallback_pack_record_even_with_all_projects(self):
+        pins, metadata = TOOL["target_lock"]("panels")
+        with TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            home = root / "home"
+            home.mkdir()
+            record = {"id": TOOL["TAB"]["PACK_ID"], "version": "0.1.0-experimental.119.8.21",
+                      "sha256": metadata["sha256"],
+                      "mods": [f"{key} {pin['version']}" for key, pin in pins.items()]}
+            (root / "pack.json").write_text(json.dumps(record), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, r"119\.8\.21 \(119 mods\), expected .*119\.8\.22"):
+                TOOL["audit"](home, "panels")
+
+
 if __name__ == "__main__":
     unittest.main()

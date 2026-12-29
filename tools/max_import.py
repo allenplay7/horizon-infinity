@@ -96,6 +96,8 @@ def preflight(index, target, *, public_files=None):
     public_files = public_files or {}
     expected = TAB["pins"](target)
     meta = TAB["metadata"](target)
+    # The panel trial inherits the full Apiary preflight, with its own file locks.
+    checks = "apiary" if target == "panels" else target
     if Counter(pin["kind"] for pin in expected.values()) != COUNTS:
         raise ValueError("The target must lock 86 content and 33 native mods")
     pack_pin = {"kind": "modpack", "version": meta["version"], "sha256": meta["sha256"]}
@@ -107,7 +109,7 @@ def preflight(index, target, *, public_files=None):
         if key not in expected:
             continue
         release = next(row for row in project["versions"] if row["version"] == expected[key]["version"])
-        if target in TAB["PREFLIGHT_TARGETS"]:
+        if checks in TAB["PREFLIGHT_TARGETS"]:
             file = release["file"]
             if key in public_files:
                 if file != public_files[key] or urlsplit(file["url"]).scheme != "https":
@@ -150,19 +152,25 @@ def preflight(index, target, *, public_files=None):
     placement = TAB["PLACEMENT_FEATURES"]
     art = TAB["ART_PROVIDERS"]
     placement_providers = set(placement)
-    if target in TAB["KITCHEN_TARGETS"]:
+    if checks in TAB["KITCHEN_TARGETS"]:
         placement_providers.add("infinity_local_world_registrations")
-    if target in TAB["PLACEMENT_TARGETS"] and not public_files.keys() & placement_providers:
+    if checks in TAB["PLACEMENT_TARGETS"] and not public_files.keys() & placement_providers:
         archives = checked_providers(placement, "Placement")
-        structures = None
-        if target in TAB["KITCHEN_TARGETS"]:
+        structures = regions = None
+        if checks in TAB["KITCHEN_TARGETS"]:
             refs = runpy.run_path(str(Path(__file__).with_name("max_references.py")))
             provider = refs["PROVIDER"]
             files = checked_providers({provider}, "World Registrations")
             with ZipFile(files[provider]) as package, ZipFile(archives["repurposed_structures"]) as source:
-                structures = refs["normalize_placements"](source, package)
-        TAB["placement_records"](archives, structures=structures)
-    if target in TAB["ART_TARGETS"] and not public_files.keys() & art:
+                digest = expected[provider]["sha256"]
+                version = refs["GEM_PROVIDERS"][digest]
+                garden = digest in refs["GARDEN_PROVIDERS"]
+                structures = refs["normalize_placements"](source, package, garden=garden, version=version)
+                if garden:
+                    records = refs["garden_additions"](package, version=version)
+                    regions = refs["placed_regions"](records)
+        TAB["placement_records"](archives, structures=structures, regions=regions)
+    if checks in TAB["ART_TARGETS"] and not public_files.keys() & art:
         TAB["verify_art"](checked_providers(art, "Embedded art"))
     data = local_archive(record["file"]["url"])
     if len(data) != record["file"]["size"] or sha256(data).hexdigest() != pack_pin["sha256"]:

@@ -1,8 +1,44 @@
 # Max 119 in Horizon Modpacks
 
-**29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). The private **119.8.18** catalog offers all 119 through the same Max entry in Horizon Launcher 0.2.151. Horizon handles installation. Use a fresh profile because [an upgrade can leave old files in place](#upgrading-an-existing-instance).
+**29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
 
-## Installing the private test
+## Max 119.8.22 on the test PC
+
+The separate **Open Max 119.8.22 test** shortcut opens stock Horizon Launcher 0.2.154 in a private Max1822 profile. It points Horizon at a local catalog for that process. Horizon performs the import. No separate installer is required. The [three entries](../tests/max-three-editions.json) are Outlands RC4 (49), Plus RC1 (52) and the private Max test (119). Keep the catalog folder in place. It holds the Max pack and all 119 of its mod archives for this machine. The original **Max1818** preview remains available separately.
+
+1. Close older previews. In Versions confirm Minecraft 26.4.1 and Nightly 2026-12-28 (`a397cae`). Wait for the list to refresh.
+2. Go to **Mods → Horizon → Modpacks**. Leave the search box empty or search **Horizon Infinity Max**. Confirm the version ends in **119.8.22** before choosing **Import as an instance**. If it says **RC1**, the public catalog is active. The import also retrieves four original files from Modrinth.
+3. Select Max. Horizon enables 86 projects and leaves 33 native projects off for review. Native mods run with your account’s permissions. The private catalog’s **Review.html** lists titles, versions, sources and hashes. Review each project before enabling it in Mods. Review the selected group in **Build**. For the full pack, check for **119 enabled**, **33 compiled** and **zero excluded**. Use a fresh world. Keep older saves with the build that created them.
+4. The optional **Check Max 119.8.22** shortcut reads this profile and reports the next step. The check never installs files or grants approval. Horizon checks account access, game preparation and current permissions at launch.
+
+Maintainers can run `python tools/max_status.py "$homeDir" "$launcherDir" --json` with the instance’s `home` folder and the launcher folder containing `versions`. This checks the 119 locks, enabled flags, linked WASM files, original downloads, resource selection and selected native build. It returns 0 only for a matching installation and 1 for an outstanding step. For a file and activation audit alone, use `python tools/max_upgrade.py "$homeDir" --target panels --require-enabled`.
+
+### Catalog and display checks
+
+The 0.2.151 Glass test window imported Max from the three-entry catalog with all 119 mod files cached. The 0.2.151 Blocky test window used a Max-only catalog with 93 official downloads and 26 local mods. Each window found the registered instance at 100%, opened it on Home and kept the selection across a new process. Both stock 0.2.154 command-line imports verified all 119 files, including 11 signed releases. The command-line tests selected Max explicitly. Testing the installed 0.2.154 graphical window remains open.
+
+For a local reproduction, use the reviewed public snapshot identified by `PANEL_SNAPSHOT` in [max_catalog.py](../tools/max_catalog.py). The private index must contain the matching pack and local archives. The raw catalog includes local file locations and stays on the test machine. Use a new output path for each run.
+
+```powershell
+python tools/max_catalog.py --public $snapshot --local $privateIndex --target panels --cached --output $threeCached
+python tools/max_catalog.py --public $snapshot --local $privateIndex --target panels --compact --output $threeMixed
+```
+
+The first command checks all 119 local mods and retains the public signatures. The second keeps the 93 official routes and shortens local filenames. Both keep the other two editions and the distinct Papillon Combat versions they require. The checks include the 15 plant records in World Registrations 0.1.8 and the overrides applied to signed Regions Unexplored.
+
+At 1280 × 720, use **GUI Scale 2** if the Component label clips. With the movement tutorial completed, both Miner menus showed full labels at scale 2. Toggling JEI changed zero measured status pixels at both tested scales. Jade showed the Compact Miner, and JEI opened the apple juice recipe. The test used a copy of the saved world and restored the original profile settings.
+
+### Multiplayer on 119.8.22
+
+The [saved results](../tests/max-miner-multiplayer.json) cover two simultaneous local survival clients with 119 mods each and a dedicated server with 104 server-compatible mods. Commands prepared a platform and supplied materials. Both players opened the same Iron Furnace, saw eight iron ingots and tried to collect them at once. One got eight ingots and 5 XP. The other got neither. A repeat attempt, menu reopen and server restart preserved the single payout.
+
+- The collector used **U** and **R** on iron while the other player kept the furnace open. **Numpad 0** hid and restored Jade for one player. The other player’s overlay stayed identical in all three captures.
+- The regular Miner left 31 frames untouched, then used 32 of 33. One coal charged it to 8,000 FE. The players competed for two coal and retried. Two entered one inventory. A second batch stayed in the machine. After restart the Miner had 7,200 FE, four points of wear and all 27 ore blocks below it.
+- The Compact Miner produced nothing with a newly registered coal Data Core. A separate command-supplied 256/256 core produced two coal. The save retained both, 7,600 FE and two points of wear. A player used Silk Touch on coal ore with the first core in inventory and earned 1/256. Only that first increment was earned in survival.
+
+For offline test names with capital letters, stop the isolated server and use `horizon-server --dir <directory> whitelist add <ExactName>` before joining. The running console lowercased two unknown names and produced the wrong offline identities in this trial. Keep the allowlist enabled.
+
+## Installing the earlier 119.8.18 preview
 
 The private catalog needs the Max pack and **26 local mod files**. The other 93 come from official Horizon registry releases. On the test PC, **Open Max 119 preview** starts stock Horizon with the private index in an isolated profile. It leaves installation, privacy choices and native approval to the player. The [maintainer checks](#maintainer-checks) describe how to reproduce the setup.
 
@@ -26,7 +62,7 @@ For public distribution, [26 dependencies](../database/max-registry.json) still 
 
 ## Registry tests with all 119 mods
 
-**119.8.20 through 119.8.22 are isolated tests.** The public listing still offers 56 mods and the private player shortcut remains on 119.8.18. Search **Horizon Infinity: Max** in the public catalog. The **Max 119** search depends on extra words in the private listing.
+**119.8.20 through 119.8.22 are isolated tests.** The public listing still offers 56 mods. The .18 and .22 shortcuts use separate profiles. Search **Horizon Infinity: Max** in the public catalog. The **Max 119** search depends on extra words in the private listing.
 
 The [registration results](../tests/max-registry-trial.json) cover one pack and all 119 dependencies. The launcher and the public registry check different things. Horizon can install a private catalog before every dependency is available to the public.
 
@@ -46,7 +82,7 @@ The 119.8.20 pack uses the original 119 project IDs. It changes sixteen archives
 
 **119.8.22 compatibility trial.** The Miner now reserves space for the status panel in both menus. It uses the existing screen exclusion hook that JEI reads. The Miner 1.0.5 build requires its matching Core binary. Although both Core builds are 1.0.3, their compiled modules differ. The first pairing check rejected the older Core. The matching pair passed Horizon’s archive and compatibility checks. The new lock keeps the 119 projects, 33 native sources and ten overrides.
 
-The [launcher results](../tests/max-panels.json) cover two separate installs with all 119 mod files cached locally. A Glass window using the 0.2.151 harness retained the new instance at 100%. A separate stock 0.2.154 CLI install verified the 11 signed files and 98 world registration selectors. CLI users must select the new instance. After explicit QA approval, 0.2.154 reused the entire 33-project native build. With the default JEI background at 1280 × 720, toggling the ingredient list changed zero pixels inside either status area. The items below the panel still changed, and all inventory slots stayed intact. The long Component label can still touch the right edge. These checks used unpowered, unlinked machines. Optional opaque backgrounds and linked-coordinate text remain unverified. The .22 trial is private. It changes neither the convenience shortcut nor the public catalog.
+The [launcher results](../tests/max-panels.json) cover two separate installs with all 119 mod files cached locally. A Glass window using the 0.2.151 harness retained the new instance at 100%. A separate stock 0.2.154 CLI install verified the 11 signed files and 98 world registration selectors. CLI users must select the new instance. After explicit QA approval, 0.2.154 reused the entire 33-project native build. With the default JEI background at 1280 × 720, toggling the ingredient list changed zero pixels inside either status area. The items below the panel still changed, and all inventory slots stayed intact. The long Component label can still touch the right edge. These checks used unpowered, unlinked machines. Optional opaque backgrounds and linked-coordinate text remain unverified. The .22 trial uses its own private shortcut. The public catalog remains unchanged.
 
 **Server checks on 119.8.20.** Two AE2 requests shared an Iron Furnace. Both survived a restart with two ingots ready. The system delivered exactly one ingot to each chest. A second restart preserved the result. The test used the dedicated server subset of 104 projects. It did not repeat the [two-player XP test](../tests/max-shared-furnace-apiary.json).
 

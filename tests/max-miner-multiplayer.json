@@ -1,0 +1,423 @@
+{
+  "version": "0.1.0-experimental.119.8.22",
+  "target": "panels",
+  "pack_sha256": "c50fecb880fb88b42b5c495d1a1994311ee63edb51c41b3b6cc73ebc4ec0cecc",
+  "engine": "native-a397cae-82cb85beec28",
+  "transport": "loopback",
+  "simultaneous": true,
+  "solo_unchanged": true,
+  "server": {
+    "loaded": 104,
+    "wasm": 16,
+    "ids_sha256": "d31a0803214a217fd864f977e70dbf1a929dd04acc78a01e2b38b628e109aba8",
+    "exit": 0
+  },
+  "fixture": {
+    "furnace": [
+      160,
+      110,
+      162
+    ],
+    "block": "ironfurnaces:iron_furnace",
+    "input": {
+      "minecraft:raw_iron": 8,
+      "minecraft:coal": 1
+    }
+  },
+  "guests": [
+    {
+      "runtime": {
+        "loaded": 119,
+        "wasm": 31,
+        "ids_sha256": "b61406e6d4c2b42c5d94447c389a33e9f47070fba461bfce1df337c623459106",
+        "exit": 0
+      },
+      "position": [
+        159.5,
+        110.0,
+        160.5
+      ],
+      "states": {
+        "empty": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {
+            "minecraft:coal": 1,
+            "minecraft:raw_iron": 8
+          },
+          "xp": 0
+        },
+        "ignition": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {
+            "300": [
+              "minecraft:raw_iron",
+              8
+            ]
+          },
+          "inventory": {},
+          "xp": 0
+        },
+        "before": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {
+            "302": [
+              "minecraft:iron_ingot",
+              8
+            ]
+          },
+          "inventory": {},
+          "xp": 0
+        },
+        "after": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {},
+          "xp": 0
+        },
+        "retry": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {},
+          "xp": 0
+        },
+        "rechecked": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {},
+          "xp": 0
+        },
+        "final-both": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {},
+          "xp": 0
+        }
+      },
+      "saved": {
+        "xp": 0,
+        "inventory": {
+          "infinity_nexus_miner:data_core": 1,
+          "minecraft:coal_ore": 1,
+          "minecraft:diamond_pickaxe": 1
+        },
+        "position": [
+          166.5,
+          110.0,
+          157.5
+        ],
+        "gamemode": 0
+      },
+      "jade_shown_sha256": "369943a071c9059d8074dac0329ad00dbd26738c009069a3a1cacd151c215e60"
+    },
+    {
+      "runtime": {
+        "loaded": 119,
+        "wasm": 31,
+        "ids_sha256": "b61406e6d4c2b42c5d94447c389a33e9f47070fba461bfce1df337c623459106",
+        "exit": 0
+      },
+      "position": [
+        161.5,
+        110.0,
+        160.5
+      ],
+      "states": {
+        "empty": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {},
+          "xp": 0
+        },
+        "ignition": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {
+            "300": [
+              "minecraft:raw_iron",
+              8
+            ]
+          },
+          "inventory": {},
+          "xp": 0
+        },
+        "before": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {
+            "302": [
+              "minecraft:iron_ingot",
+              8
+            ]
+          },
+          "inventory": {},
+          "xp": 0
+        },
+        "after": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {
+            "minecraft:iron_ingot": 8
+          },
+          "xp": 5
+        },
+        "retry": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {
+            "minecraft:iron_ingot": 8
+          },
+          "xp": 5
+        },
+        "rechecked": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {
+            "minecraft:iron_ingot": 8
+          },
+          "xp": 5
+        },
+        "final-both": {
+          "roster": 2,
+          "decode_errors": 0,
+          "slots": {},
+          "inventory": {
+            "minecraft:iron_ingot": 8
+          },
+          "xp": 5
+        }
+      },
+      "saved": {
+        "xp": 5,
+        "inventory": {
+          "minecraft:coal": 2,
+          "minecraft:iron_ingot": 8
+        },
+        "position": [
+          168.5,
+          110.0,
+          157.5
+        ],
+        "gamemode": 0
+      },
+      "jade_shown_sha256": "c1d9ea8aa5d82eff209523d16e9c01494bd4f1f8995e426965ef19296e75a15a"
+    }
+  ],
+  "commands": {
+    "take": {
+      "start_gap_ns": 63900,
+      "overlap_ns": 21625300
+    },
+    "repeat": {
+      "start_gap_ns": 82800,
+      "overlap_ns": 16795800
+    },
+    "coal-take": {
+      "start_gap_ns": 83500,
+      "overlap_ns": 16818300
+    },
+    "coal-retry": {
+      "start_gap_ns": 68600,
+      "overlap_ns": 16467200
+    }
+  },
+  "saved_furnace": {
+    "items": [],
+    "recipes_used": {}
+  },
+  "jei_u": {
+    "key": "u",
+    "item": "minecraft:iron_ingot",
+    "screen_sha256": "34adb8c400e33a3dc5f8a17e8a90745a8c0c2580858d2d61f589f9a64c4bd2f0",
+    "other_screen": "Iron Furnace",
+    "other_sha256": "3a505eda524b8a5717a8aabdcb621d6958beedf2be8253ffc2d0e55e72fc895a"
+  },
+  "jei_r": {
+    "key": "r",
+    "item": "minecraft:iron_ingot",
+    "screen_sha256": "de86ada9ad814d29cb90f25c1df693cd4e4e0df91870eed8a668360f8eec75c9",
+    "other_screen": "Iron Furnace",
+    "other_sha256": "2e6c01dc3da1323f89bbb338ede199942a4c06494ce3f4bde312669f39d2893a"
+  },
+  "jade_toggle": {
+    "quiet": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1216,
+      "mod_name_pixels": 1269,
+      "panel_pixels": 91038
+    },
+    "restored": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1216,
+      "mod_name_pixels": 1269,
+      "panel_pixels": 91038
+    }
+  },
+  "other_hud": {
+    "pixels": 102627,
+    "matching": 102627,
+    "blue_text": [
+      1269,
+      1269,
+      1269
+    ]
+  },
+  "reopened": {
+    "loaded": 104,
+    "wasm": 16,
+    "ids_sha256": "d31a0803214a217fd864f977e70dbf1a929dd04acc78a01e2b38b628e109aba8",
+    "exit": 0
+  },
+  "after_restart": {
+    "machines": {
+      "regular": {
+        "coords": [
+          160,
+          110,
+          155
+        ],
+        "block": "infinity_nexus_miner:miner",
+        "energy": 7200,
+        "wear": 4,
+        "items": [
+          {
+            "Slot": 0,
+            "count": 2,
+            "id": "minecraft:coal"
+          },
+          {
+            "Slot": 13,
+            "components": {
+              "minecraft:damage": 4
+            },
+            "count": 1,
+            "id": "infinity_nexus_core:redstone_component"
+          },
+          {
+            "Slot": 17,
+            "count": 1,
+            "id": "infinity_nexus_miner:wood_structure"
+          }
+        ],
+        "active": 0,
+        "progress": 0
+      },
+      "compact": {
+        "coords": [
+          167,
+          110,
+          155
+        ],
+        "block": "infinity_nexus_miner:compact_miner",
+        "energy": 7600,
+        "wear": 2,
+        "items": [
+          {
+            "Slot": 0,
+            "count": 2,
+            "id": "minecraft:coal"
+          },
+          {
+            "Slot": 13,
+            "components": {
+              "minecraft:damage": 2
+            },
+            "count": 1,
+            "id": "infinity_nexus_core:redstone_component"
+          },
+          {
+            "Slot": 14,
+            "components": {
+              "infinity_nexus_miner:miner_ores": {
+                "#c:ores/coal": 256
+              }
+            },
+            "count": 1,
+            "id": "infinity_nexus_miner:data_core"
+          }
+        ],
+        "active": 0,
+        "progress": 0
+      }
+    },
+    "players": [
+      {
+        "inventory": {
+          "infinity_nexus_miner:data_core": 1,
+          "minecraft:coal_ore": 1,
+          "minecraft:diamond_pickaxe": 1
+        },
+        "xp": 0,
+        "position": [
+          166.5,
+          110.0,
+          157.5
+        ],
+        "gamemode": 0,
+        "earned_core_progress": 1
+      },
+      {
+        "inventory": {
+          "minecraft:coal": 2,
+          "minecraft:iron_ingot": 8
+        },
+        "xp": 5,
+        "position": [
+          168.5,
+          110.0,
+          157.5
+        ],
+        "gamemode": 0
+      }
+    ],
+    "furnace": {
+      "items": [],
+      "recipes_used": {}
+    },
+    "solo_unchanged": true
+  },
+  "frame_count": 32,
+  "intact_ore": 27,
+  "core_progress": {
+    "registered": 0,
+    "earned": 1,
+    "assisted": 256
+  },
+  "machine_views": [
+    {
+      "powered-jade": "fa54f24b01500bd5d563f755214ca58f7eea800356749a8beeb8b8d73ad86a6f",
+      "ready-take": "891c4ca264b35da4836a04368857db47860336a49d5af79f01739982fa8608b5",
+      "coal-retry": "03c7a7536873462dcf71f846b7e66821e9a4284b82a1cdca09a927adf4b3ce6d",
+      "saved-coal": "fca3259e439447f707a4f6baac7a1c6a07f76e8d8ae5dd77b867f8efd0927f31",
+      "no-ores": "7d6a7b282ec53967a9345f30ad925ac9a2c98fd36f4cdd614ab3db0db8943ec7",
+      "compact-produced": "5b17ea65ba8bb8baf426dbe473c59e990c2d8e038bae348db50aa524437501e6",
+      "compact-loaded": "e26bfe952a1251397ca072b809aa5edd64c862c43297682ab38bac3d25718448"
+    },
+    {
+      "powered-jade": "4d6adab0036979040664e00ea06aa0e881dd7e5955382423a573e48577078de6",
+      "ready-take": "e2b7584c3171b398e3b82e919dc43cf2fbb649095fa341dfb5dfc17087c8ea66",
+      "coal-retry": "8ef15e74691d47cca37ac7b0bdedb3ae6ebe25e9702860e5b87c5d479bfac0a9",
+      "saved-coal": "37fc16fe7a1a9a8af5788ab35a23475a9731bf674054c5bee57ab7bdc89edb7c",
+      "no-ores": "82cd113e4d6ce7ed72f8e84d3621752e827a6727846442eb4e74b06f98d9118b",
+      "compact-produced": "7f85db4c794abde3f9cc232619fe6ee786c7ce1cd267fd358a92ae5de56c154c",
+      "compact-loaded": "0e7239887b2bbc3f1f397f16e005b3d7ca7c05bca134f95a1c33d48b746c6427"
+    }
+  ]
+}

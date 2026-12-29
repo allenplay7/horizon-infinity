@@ -134,13 +134,16 @@ ORCHARD_PROVIDER = "27768d4450f1dcc0e49b9c2cb5633a87ff3063a821c21491c6d97e7f98da
 ORCHARD_VERSION = "0.1.6"
 APIARY_VERSION = "0.1.7"
 APIARY_PROVIDER = "7b461a7023b0e48bae3f65daffe122567b05f859f45e1a3f1b34ca052325f167"
-TOP_POWAH_VERSIONS = (ORCHARD_VERSION, APIARY_VERSION)
+PATCH_VERSION = "0.1.8"
+PATCH_PROVIDER = "cb6860b04a28a0bf460ae2dd06f09e885668fe8beee42d359960a030b722e186"
+PATCH_ADDITIONS = "1d123b11c94a8820e69e29908694a3a8024101288fbf1783b08fa3ee3daad7b4"
+TOP_POWAH_VERSIONS = (ORCHARD_VERSION, APIARY_VERSION, PATCH_VERSION)
 ORCHARD_BASE_MEMBERS = "4d175e205e93e91094b709ed9fb91d56dcc948e6500db6fcdab9a6238c8f05aa"
-GARDEN_PROVIDERS = (GARDEN_PROVIDER, ORCHARD_PROVIDER, APIARY_PROVIDER)
+GARDEN_PROVIDERS = (GARDEN_PROVIDER, ORCHARD_PROVIDER, APIARY_PROVIDER, PATCH_PROVIDER)
 STRUCTURE_PROVIDERS = (STRUCTURE_PROVIDER, *GARDEN_PROVIDERS)
 GEM_PROVIDERS = {
     GEM_PROVIDER: "0.1.2", STRUCTURE_PROVIDER: "0.1.3", GARDEN_PROVIDER: "0.1.5",
-    ORCHARD_PROVIDER: ORCHARD_VERSION, APIARY_PROVIDER: APIARY_VERSION,
+    ORCHARD_PROVIDER: ORCHARD_VERSION, APIARY_PROVIDER: APIARY_VERSION, PATCH_PROVIDER: PATCH_VERSION,
 }
 REGIONS = "regions_unexplored"
 SIGNED_REGIONS = "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e"
@@ -289,6 +292,17 @@ def member_checksum(package, names):
     return sha256(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+def patch_additions(package):
+    """Verify the 15 configured and placed plant records added after Apiary."""
+    trial = runpy.run_path(str(Path(__file__).with_name("max_patch_features.py")))
+    members = trial["expected_members"]()
+    names = package.namelist()
+    if (len(members) != 15 or any(names.count(path) != 1 for path in members)
+            or member_checksum(package, members) != PATCH_ADDITIONS):
+        raise ValueError("Changed World Registrations plant overlay")
+    return members
+
+
 def structure_members(package, *, excluded=()):
     names = set(package.namelist()) - set(excluded)
     structures = {name.removeprefix(GEM_ROOT) for name in names if
@@ -347,7 +361,9 @@ def gem_features(package, manifest):
     names = set(package.namelist())
     version = manifest["version"]
     garden = version in (GEM_PROVIDERS[GARDEN_PROVIDER], *TOP_POWAH_VERSIONS)
-    added = apiary_additions(package) if version == APIARY_VERSION else set()
+    added = apiary_additions(package) if version in (APIARY_VERSION, PATCH_VERSION) else set()
+    if version == PATCH_VERSION:
+        added.update(patch_additions(package))
     if garden:
         garden_additions(package, version=version)
         added.update(garden_layout(version).values())
@@ -381,7 +397,9 @@ def verify_gem_provider(payload):
 def normalize_placements(original, package, *, garden=False, version="0.1.5"):
     """Compare every overlay record to its source-derived repair."""
     excluded = set(garden_layout(version).values()) if garden else set()
-    if version == APIARY_VERSION:
+    if version == PATCH_VERSION:
+        excluded.update(patch_additions(package))
+    if version in (APIARY_VERSION, PATCH_VERSION):
         excluded.update(apiary_additions(package))
         verify_apiary_placements(original, package)
     members = structure_members(package, excluded=excluded)
@@ -445,7 +463,7 @@ def structure_placements(home):
     original = (mods / f"{STRUCTURES}.hmod").read_bytes()
     digest = sha256(provider).hexdigest()
     if digest not in STRUCTURE_PROVIDERS:
-        raise ValueError("Expected reviewed World Registrations 0.1.3, 0.1.5, 0.1.6 or 0.1.7")
+        raise ValueError("Expected reviewed World Registrations 0.1.3, 0.1.5, 0.1.6, 0.1.7 or 0.1.8")
     if sha256(original).hexdigest() != SIGNED_STRUCTURES:
         raise ValueError("Changed signed Repurposed Structures archive")
     verify_gem_provider(provider)
@@ -518,10 +536,14 @@ def garden_records(home, *, native_home=None):
     return records
 
 
-def regions_placements(home):
+def placed_regions(records):
     prefix = f"data/{REGIONS}/worldgen/placed_feature/"
-    return {f"{REGIONS}:{path[len(prefix):-5]}": record for path, record in garden_records(home).items()
+    return {f"{REGIONS}:{path[len(prefix):-5]}": record for path, record in records.items()
             if path.startswith(prefix)}
+
+
+def regions_placements(home):
+    return placed_regions(garden_records(home))
 
 
 def verify_gems(home, package, manifest):
