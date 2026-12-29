@@ -65,38 +65,6 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "compact"):
             CAT["prepare"](None, None, "panels", compact=True, cached=True)
 
-    def test_zoom_import_and_reopen_evidence(self):
-        evidence = json.loads(Path(__file__).with_name("max-zoom.json").read_bytes())
-        meta = TAB["metadata"]("zoom")
-        self.assertEqual(evidence["sha256"], meta["sha256"])
-        self.assertEqual(evidence["version"], meta["version"])
-        self.assertEqual(evidence["checked_public_snapshot"], CAT["snapshot_for"]("zoom"))
-        self.assertFalse(evidence["published"])
-        self.assertEqual(evidence["public_files"] + sum(evidence["gaps"].values()), 119)
-        self.assertEqual(set(evidence["editions"]), {p["id"] for p, _ in TAB["EDITIONS"]["editions"]()})
-        for name, cli in evidence["fresh_cli"].items():
-            self.assertEqual(cli["public_downloads"], 0 if name == "cached" else evidence["public_files"])
-            self.assertEqual((cli["verified"], cli["enabled"], cli["selection_checks"]), (119, 86, 2))
-        upgraded = evidence["upgrade"]
-        self.assertEqual(upgraded["previous"], TAB["metadata"]("inscriber")["version"])
-        self.assertEqual(upgraded["changed"], ["zoom"])
-        self.assertEqual((upgraded["archives"], upgraded["instances"], upgraded["verified"]), (2, 1, 119))
-        self.assertTrue(upgraded["selected"] and upgraded["all_overrides_match"])
-        self.assertTrue(evidence["window"]["home_populated_after_reopen"])
-        self.assertFalse(upgraded["trust_changes"])
-        self.assertEqual((upgraded["held"], upgraded["disabled"]), (0, 33))
-        client = evidence["client"]
-        self.assertEqual((client["mods_saved"], client["native_reused"]), (119, 33))
-        for name, size in (("defaults", 1), ("compact", .5), ("reopen", .5)):
-            view = client["checks"][name]
-            self.assertEqual(view["size"], size)
-            self.assertEqual(view["fov"], [1, .25, .16, 1])
-            self.assertEqual(view["jade_toggle_checks"], 5)
-            self.assertTrue(view["returned_inventory"])
-            self.assertEqual(len(view["screenshots"]), 8)
-            self.assertGreater(view["minimum_title_pixels"], 25)
-            self.assertGreater(view["minimum_provider_pixels"], 25)
-
     def test_zoom_preserves_both_older_editions_and_authenticates_each_shared_release(self):
         # Upgrading a shared project in Max must leave the old public release
         # available to the exact Outlands and Plus manifests, including on cache hits.

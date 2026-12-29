@@ -154,5 +154,136 @@
         }
       }
     }
+  },
+  "launcher_recheck": {
+    "tag": "launcher@0.2.157",
+    "launcher_sha256": "129e5417fd647fb7141e3d936b8a028d41652df7fe00fb9d5ec75f7e1e73d4d3",
+    "second_check_snapshot": "bc764563f2c4576f4f1a5b792dd6390d1c51542ac9b5a57d378b120e21afd9a3",
+    "public_matches": 93,
+    "fresh_window": {
+      "instances": 1,
+      "selected": true,
+      "enabled": 86,
+      "verified": 119,
+      "disabled": 33,
+      "held": 33,
+      "signatures": 11,
+      "all_overrides_match": true,
+      "selectors": 98,
+      "originals": 4,
+      "pin": null,
+      "trust_changes": false,
+      "old_pack_unchanged": true
+    },
+    "home_after_restart": true,
+    "owner_play": false,
+    "fresh_cli": {
+      "mixed": {
+        "verified": 119,
+        "enabled": 86,
+        "selection_checks": 2,
+        "public_downloads": 93,
+        "public_signatures_verified": 11
+      },
+      "cached": {
+        "verified": 119,
+        "enabled": 86,
+        "selection_checks": 2,
+        "public_downloads": 0,
+        "public_signatures_verified": 11
+      }
+    }
+  },
+  "dedicated": {
+    "client": 119,
+    "server": 104,
+    "clean_saves": 2,
+    "original_worlds_unchanged": 2,
+    "inventory": {
+      "ae2:calculation_processor": 2,
+      "ae2:calculation_processor_press": 3,
+      "ae2:certus_quartz_dust": 1,
+      "ae2:ender_dust": 1,
+      "ae2:engineering_processor": 2,
+      "ae2:engineering_processor_press": 3,
+      "ae2:fluix_dust": 1,
+      "ae2:logic_processor": 4,
+      "ae2:logic_processor_press": 3,
+      "ae2:silicon_press": 3,
+      "ae2:sky_dust": 1,
+      "minecraft:coal": 2,
+      "minecraft:iron_ingot": 8
+    },
+    "launcher": "0.2.157",
+    "guests": 1,
+    "server_matches_previous": true,
+    "checks": {
+      "first": {
+        "decode_errors": 0,
+        "jei_matches": {
+          "r-engineering_processor": 1,
+          "u-silicon_press": 2,
+          "r-calculation_processor_press": 1,
+          "r-sky_dust": 1,
+          "r-fluix_dust": 1
+        },
+        "fov": [
+          1.0,
+          0.25,
+          0.16,
+          1.0
+        ],
+        "selected_slot": 9,
+        "jade_visible_during_zoom": true,
+        "restored_jade_provider_pixels": 131,
+        "screenshots": {
+          "jade-inscriber-back": "563a6c767551a0a8fe7424067f4b62e20aa3f61beb36a8ec0c4f9c8c27e98d09",
+          "jade-inscriber-off": "ff9e63ebbf1f23b4cf18690e006e7cebc2d2950b8cbee04d5369dd762ed2a14e",
+          "jade-inscriber": "d84a70add439874a4d308e00e5662489dc6b991d56ad8bdb00aab7bb124216f3",
+          "r-calculation_processor_press": "be5fe8f766a50ad1f67bf1fded1e4374e395066511fb4b2a324ec49d8094c47f",
+          "r-engineering_processor": "734cda406aff98c2df22716e2774303560545dbce80e55e1248ca8a0776615fb",
+          "r-fluix_dust": "b3c8e78fde576852019a35f90527a13aa75183d0c0d244cccb11f146f614966d",
+          "r-sky_dust": "f4fc95e0555eb36a491155855d3c50a141f1d13344e497e04fca77a2d7423d45",
+          "u-silicon_press": "1c6c02fcf47e828e43caa4aa81363904bd5458e5a659e0cbd012e26c93636e6f",
+          "zoom-310-held": "5df39f9f2412913a273efef2d5ec5aecbab9927205dafe498e4bbf76827e8d6e",
+          "zoom-310-normal": "5101a0246b2e248a3b6ef079c00caf48d62b9467b913d7542a2623a7ccbbd8ec",
+          "zoom-310-released": "5b72e453a27f443a3b2ea1e41376ebc1aac921843e6a238eadb5144e550eceb0",
+          "zoom-310-wheel": "88d08e7f87b5c1cccf5dde76170a71c24f0becfc645a6b6a080136b9571a4e06"
+        }
+      },
+      "reload": {
+        "decode_errors": 0,
+        "jei_matches": {
+          "r-engineering_processor": 1,
+          "u-silicon_press": 2,
+          "r-calculation_processor_press": 1,
+          "r-sky_dust": 1,
+          "r-fluix_dust": 1
+        },
+        "fov": [
+          1.0,
+          0.25,
+          0.16,
+          1.0
+        ],
+        "selected_slot": 9,
+        "jade_visible_during_zoom": true,
+        "restored_jade_provider_pixels": 131,
+        "screenshots": {
+          "jade-inscriber-back": "7d4c7078767ab641d8270218f666bc6a90d24631311efbe00882e737aa9b714d",
+          "jade-inscriber-off": "c4d63b45c3d4251b162ad6e2ea6e954a3d491e1e449abb371b5cd352c7043aa0",
+          "jade-inscriber": "306d59763b180fbfed05ff8b37da54d9e028cc02825073defc967a9441eddc27",
+          "r-calculation_processor_press": "c868f3aa1f22b51fb7a0655ae41dba39cae7a1b3709c18d6633494dae7fd63f9",
+          "r-engineering_processor": "4bfd170ea2ec6e5bb5a78e3b0386a6ecd3ab22dc74895204c847f673092397ce",
+          "r-fluix_dust": "572de525264f44d05611568f6776f8cab49aec3a3575ae6cfe95292473ea9337",
+          "r-sky_dust": "0b505308aace6a0a81a915f21407fe69c0deda663d30d7bd53994b7eb564b7e0",
+          "u-silicon_press": "cb065abdc9fb139f62b76c6bbe9d85ee21934d5d08fdcc79a1e1141df30f2d0b",
+          "zoom-310-held": "f9036c1e23959ea5c8f0fa9fe959fdcdaf25ce888bacdd65dc637a849522a3f1",
+          "zoom-310-normal": "5a9ec56048b9065a604f1f15375907f6462393d5c0b0775acffae4ca69a6620f",
+          "zoom-310-released": "57916a4ecdbca46b860451d463cfe2ad7d8d37f2c9de121c8ee4015b839fceb3",
+          "zoom-310-wheel": "709230ca47163dfe302de4d0f1c4a7c9f622fd87063bb44c81da95e7bdfc28ae"
+        }
+      }
+    }
   }
 }
