@@ -72,6 +72,7 @@ class CatalogTests(unittest.TestCase):
         meta = TAB["metadata"]("zoom")
         older = TAB["pins"]("inscriber")["zoom"]
         self.assertNotEqual(CAT["snapshot_for"]("zoom"), CAT["snapshot_for"]("inscriber"))
+        self.assertEqual(CAT["snapshot_for"]("jade"), CAT["snapshot_for"]("zoom"))
         self.assertEqual(meta["version"], "0.1.0-experimental.119.8.24")
         public = {p["id"]: p for p in self.public["projects"] if p["kind"] == "modpack"}
         for key, pin in pins.items():
@@ -115,7 +116,7 @@ class CatalogTests(unittest.TestCase):
                 row["file"]["url"] = "file:///cache/" + key + ".hmod"
         # Reuse the multi-version fixture as the expected local lock.
         with patch.dict(TAB, pins=lambda target: pins, metadata=lambda target: meta):
-            for target in ("panels", "inscriber", "zoom"):
+            for target in TAB["TRIAL_TARGETS"]:
                 with self.subTest(target=target):
                     self.assertEqual(CAT["review"](self.public, combined, target, cached=True), downloads)
                     self.assertEqual(self.public, original)
@@ -128,7 +129,7 @@ class CatalogTests(unittest.TestCase):
                         CAT["review"](self.public, fixture, target, cached=True)
 
     def test_cached_import_needs_an_authenticated_snapshot_and_a_nightly(self):
-        for target in ("panels", "inscriber", "zoom"):
+        for target in TAB["TRIAL_TARGETS"]:
             with self.subTest(target=target):
                 with self.assertRaisesRegex(ValueError, "public-index"):
                     IMPORT["smoke"](None, None, target, None, cached=True)

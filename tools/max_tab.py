@@ -44,7 +44,7 @@ PROCESS_MODULES = {"infinity_expedition_mechanical", "infinity_materials", "infi
 VALOR_TARGETS = ("valor", *FEEDBACK_TARGETS)
 INTAKE_PORTS = {"ironfurnaces_foundry", "lootr"}
 NIGHTLY_TARGETS = ("nightly", *VALOR_TARGETS)
-TRIAL_TARGETS = ("panels", "inscriber", "zoom")
+TRIAL_TARGETS = ("panels", "inscriber", "zoom", "jade")
 FLOWERS_TARGETS = ("flowers", "unified", *NIGHTLY_TARGETS)
 ATLAS_TARGETS = ("atlas", "unified", *NIGHTLY_TARGETS)
 PREFLIGHT_TARGETS = ("preflight", "flowers", "atlas", "unified", *NIGHTLY_TARGETS)
@@ -432,7 +432,7 @@ def overlays(source, worlds, *, art=False, atlas=False, nightly=False):
 
 
 def native_sources(target):
-    if target in ("inscriber", "zoom"):
+    if target in ("inscriber", "zoom", "jade"):
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))
         return trial["inscriber_sources"]()
     result = LOCK["native_sources"].copy()
@@ -513,6 +513,9 @@ def juicer_overlay(raw):
 
 
 def metadata(target):
+    if target == "jade":
+        trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["JADE"]
+        return metadata("zoom") | {key: trial[key] for key in ("version", "sha256")}
     if target == "zoom":
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["ZOOM"]
         return metadata("inscriber") | {key: trial[key] for key in ("version", "sha256")}

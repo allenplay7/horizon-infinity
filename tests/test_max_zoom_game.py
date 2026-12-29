@@ -11,6 +11,23 @@ RESULTS = json.loads(Path(__file__).with_name("max-zoom.json").read_bytes())
 
 
 class TestZoomGame(unittest.TestCase):
+    def test_fresh_158_cli_selects_max_twice_and_keeps_the_nightly_pin_separate(self):
+        data = RESULTS["launcher_158"]
+        self.assertEqual(data["launcher"], "0.2.158")
+        self.assertEqual(data["import_snapshot"], CAT["snapshot_for"]("zoom"))
+        self.assertRegex(data["verification_snapshot"], r"^[0-9a-f]{64}$")
+        self.assertNotEqual(data["import_snapshot"], data["verification_snapshot"])
+        self.assertFalse(data["gui"] or data["game_launched"])
+        self.assertEqual(data["cli"], RESULTS["fresh_cli"])
+        self.assertTrue(data["before_import_pin_rejected"])
+        self.assertIsNone(data["default_pin"])
+        self.assertEqual(data["after_pin"], TAB["metadata"]("zoom")["base"])
+        self.assertEqual((data["verified_after_pin"], data["native_enabled_after_pin"]), (119, 0))
+        pin = data["pin_check"]
+        self.assertEqual((pin["initial_instance_pin"], pin["instance_pin"]), (None, RESULTS["nightly"]))
+        for key in ("selection_checks", "verified", "enabled", "public_signatures_verified"):
+            self.assertEqual(pin[key], data["cli"]["cached"][key])
+
     def test_zoom_import_and_reopen_evidence(self):
         evidence = RESULTS
         meta = TAB["metadata"]("zoom")
@@ -60,6 +77,21 @@ class TestZoomGame(unittest.TestCase):
         self.assertEqual(fresh["held"], 33)
         self.assertIsNone(fresh["pin"])
 
+    def test_competing_clicks_produced_one_output_and_kept_the_press(self):
+        pair = RESULTS["two_guest_claim"]
+        self.assertEqual(pair["launcher"], RESULTS["dedicated"]["launcher"])
+        self.assertEqual((pair["client"], pair["server"], pair["guests"]), (119, 104, 2))
+        self.assertEqual((pair["press_slot"], pair["input_slot"], pair["output_slot"]), (300, 302, 303))
+        self.assertTrue(pair["both_menus_open"])
+        self.assertEqual(pair["clicks_dispatched"], [True, True])
+        self.assertEqual(sorted(pair["output_gain"]), [0, 1])
+        self.assertEqual((pair["retry_delta"], pair["decode_errors"]), (0, 0))
+        self.assertEqual((pair["clean_saves"], pair["originals_unchanged"]), (2, 2))
+        self.assertTrue(pair["press_returned"] and pair["empty_machine_after_restart"])
+        self.assertTrue(pair["unchanged_inventories_after_rejoin"])
+        self.assertTrue(pair["hud_session"]["jade_restored"])
+        self.assertEqual(pair["hud_session"]["jei"], {"r-engineering_processor": 1, "u-silicon_press": 2})
+
     def test_dedicated_sessions_kept_real_production_outputs(self):
         produced = json.loads(Path(__file__).with_name("max-inscriber-cycles.json").read_bytes())
         session = RESULTS["dedicated"]
@@ -84,3 +116,56 @@ class TestZoomGame(unittest.TestCase):
             self.assertEqual(check["fov"], RESULTS["client"]["checks"]["reopen"]["fov"])
             self.assertEqual(len(check["screenshots"]), 12)
             self.assertTrue(expected_views.keys() <= check["screenshots"].keys())
+
+    def test_personal_loot_did_not_cross_players_or_refresh_on_restart(self):
+        loot = RESULTS["personal_loot"]
+        self.assertEqual(loot["launcher"], RESULTS["dedicated"]["launcher"])
+        pin = TAB["pins"]("zoom")["lootr"]
+        self.assertEqual((loot["version"], loot["sha256"]), (pin["version"], pin["sha256"]))
+        self.assertEqual((loot["clean_saves"], loot["unchanged_source_worlds"]), (2, 2))
+        self.assertEqual((loot["claims"], loot["decode_errors"]), ([2, 2], 0))
+        self.assertTrue(loot["both_open_before_withdrawal"])
+        a, b = loot["players"]
+        self.assertEqual((a["stacks"], b["stacks"]), (6, 11))
+        self.assertEqual(a["after_save"], [{"slot": 5, "item": "minecraft:gunpowder", "count": 2}])
+        self.assertFalse(b["after_save"])
+        for player in (a, b):
+            self.assertEqual(player["looted"], [1, 1])
+            self.assertEqual(player["after_recovery"], [])
+            self.assertEqual(set(player["advancements"]), {
+                "lootr:root", "lootr:1chest", "infinity_expedition_frontier:lootr_claim_1"})
+        self.assertEqual(len(set(a["screenshots"] + b["screenshots"])), 4)
+
+    def test_compact_jade_defaults_only_on_a_new_install(self):
+        proof = json.loads(Path(__file__).with_name("max-jade-scale.json").read_bytes())
+        meta = TAB["metadata"]("jade")
+        self.assertEqual((proof["version"], proof["pack_sha256"]), (meta["version"], meta["sha256"]))
+        self.assertEqual(proof["parent_sha256"], RESULTS["sha256"])
+        self.assertEqual(proof["import_index_sha256"], CAT["snapshot_for"]("jade"))
+        self.assertNotEqual(proof["verification_index_sha256"], proof["import_index_sha256"])
+        imported = proof["private_cli"]
+        self.assertEqual((imported["verified"], imported["cached_mods"], imported["enabled"]), (119, 119, 86))
+        self.assertEqual((imported["public_matches"], imported["public_signatures_verified"]), (93, 11))
+        self.assertEqual(imported["instance_pin"], meta["base"])
+        window = proof["window"]
+        self.assertTrue(window["after_cli_import"])
+        self.assertFalse(window["clicked_import"] or window["manual_sign_in"])
+        self.assertEqual((window["installed"], window["resource_packs"], window["pin"]), (119, 3, meta["base"]))
+        for case, scale, position in (("fresh", "0.5", None), ("unset", None, None), ("custom", "1.3", "1")):
+            row = proof["cases"][case]
+            self.assertTrue(row["settings_preserved"])
+            self.assertEqual(row["before"], meta["version"] if case == "fresh" else RESULTS["version"])
+            self.assertEqual((row["scale"], row["position"]), (scale, position))
+            self.assertEqual(row["checks"], 1 if case == "fresh" else 2)
+        for phase in ("fresh", "reopen"):
+            session = proof["sessions"][phase]
+            self.assertEqual((session["enabled"], session["saved"], session["native_reused"]), (119, 119, 33))
+            self.assertEqual((session["tooltip"], session["scale"]), ("jade_horizon", 0.5))
+            self.assertEqual(session["jade_restored"]["size"], [1280, 720])
+            self.assertGreater(session["jade_restored"]["mod_name_pixels"], 25)
+            self.assertEqual((session["recipe_viewer"], session["recipes"]), ("jei_hzn", 15))
+            self.assertEqual(session["actions"]["r"]["item"], "ae2:logic_processor")
+            self.assertEqual(session["actions"]["u"]["item"], "ae2:printed_logic_processor")
+            self.assertTrue(session["inventory_restored"])
+            self.assertEqual(session["fov"], [1.0, 0.25, 0.16, 1.0])
+            self.assertEqual(len(set(session["screenshots"].values())), 4)

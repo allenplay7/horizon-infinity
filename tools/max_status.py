@@ -22,6 +22,7 @@ IMPORT_HINTS = {
     "panels": "Open the Max test shortcut.",
     "inscriber": "Open the isolated launcher with the private Inscriber test catalog.",
     "zoom": "Open the isolated launcher with the private Zoom test catalog.",
+    "jade": "Open the isolated launcher with the private Jade test catalog.",
 }
 VERSION = TRIAL["TRIAL"]["panels"]["version"]
 PACK = TAB["PACK_ID"]
@@ -40,7 +41,7 @@ def selected_tag(launcher):
 
 def review_version(launcher):
     """Describe the saved pin without resolving Latest or displaying profile text."""
-    location = "Check Max > Instance settings > Installation before Build."
+    location = f"Before Build, open Max > Instance settings > Installation and select {NIGHTLY}."
     try:
         tag = selected_tag(DIRECTORY(launcher.absolute()))
     except READ_ERRORS:
@@ -91,7 +92,7 @@ def status(home, launcher, target="panels"):
     result = dict(version=version, ready=False, instance=PACK)
 
     def report(stage, action):
-        if stage == "review":
+        if stage in ("review", "build"):
             return dict(result, stage=stage, action=action, version_pin=review_version(launcher))
         return dict(result, stage=stage, action=action)
 
@@ -131,7 +132,7 @@ def status(home, launcher, target="panels"):
         tag = selected_tag(launcher)
         result["build"] = verify_build(home, launcher, tag, target)
     except READ_ERRORS:
-        return report("build", f"Select Max and check {NIGHTLY}. Review the native Build result "
+        return report("build", "Review the native Build result "
                       "and confirm 33 compiled with none left out. Enabled switches alone are insufficient.")
     try:
         settings = REGISTERED["read"](launcher / "settings.json")
@@ -151,6 +152,8 @@ def status(home, launcher, target="panels"):
 
 def format_status(result):
     lines = [f"Max {result['version']}   [{result['stage'].upper()}]"]
+    if "version_pin" in result:
+        lines.append(result["version_pin"]["note"])
     if "activation" in result:
         current = result["activation"]
         lines.append(f"{result['verified']}/{result['expected']} archives verified. "
@@ -160,8 +163,6 @@ def format_status(result):
                 lines.extend([label, *("  " + item for item in current[key])])
     if result.get("different_files"):
         lines.extend(["Changed or missing", *("  " + item for item in result["different_files"])])
-    if "version_pin" in result:
-        lines.append(result["version_pin"]["note"])
     if "build" in result:
         lines.append(f"{result['build']['projects']} native projects, "
                      f"{result['build']['libraries']} verified libraries, none excluded.")

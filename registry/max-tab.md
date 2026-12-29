@@ -2,7 +2,21 @@
 
 **30 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
 
+## Max 119.8.25 on stock 0.2.158
+
+The [private .25 trial](../tests/max-jade-scale.json) keeps the same 119 archives, including JEI 0.10.16, Jade 0.1.4 and Zoom 3.1.0. Only the pack version and one first-install setting changed. At 1280 × 720, the default Jade Size 0.5 leaves the full Inscriber tooltip visible beside the movement tutorial. For larger text use **Options → Mods → Jade for Horizon → Config**. A registered upgrade retains existing settings. An older instance with no saved size keeps Jade's own default.
+
+On the QA computer, **Open Max 119.8.25 test** opens the private Modpacks catalog. Import once. Select Max on the left and look for **Installed mods 119** and **Resource packs 3**. The Import button can still appear after registration. On Home, choose the pencil next to the game version, then **Installation → Nightly → Engine version → Dec 28 update (a397cae)** and Save. Keep the matching native build selected once built. Review all 33 native projects before enabling them. Check 119 enabled, 33 compiled and zero excluded. Avoid Update all.
+
+The stock CLI registered the fresh instance, pinned the Nightly and selected it twice. The graphical launcher opened the installed instance from the sidebar and showed all 119 entries. The .25 GUI check followed the CLI import. The latest fresh graphical import used .24 on .157. Native approval and account sign-in stayed untouched. Separate guest runs used the imported files with the matching native build. Both saves kept all 119 versions. JEI returned the Logic Processor recipe with R and its Printed Logic Circuit use with U. Numpad 0 toggled Jade. The Inscriber still needs manual loading.
+
+To reproduce the archive with the exact private .18 Apiary pack, run `python tools/max_registry_trial.py PATH_TO_APIARY --jade --output max-25.hpack`. This creates only the pack manifest and overrides. It does not supply unpublished dependencies. Use `--target jade` for the catalog and import checks. The latest public comparison is in the [Max tracker](../docs/max.html).
+
 ## Max 119.8.24 on stock 0.2.156
+
+**Launcher 0.2.158 on a397cae.** The [fresh command-line tests](../tests/max-zoom.json) found all three editions, installed Max from the private catalog, and selected the same Max instance twice. Both the cached run and the run with 93 public downloads and 26 local files verified 119 archives and 11 publisher signatures. The import used the same reviewed registry snapshot as the .24 catalog. A separate check compared the installed files with a newer signed index. The last graphical test used 0.2.157.
+
+A fresh import follows the Nightly channel even when the launcher has the tested game installed and selected. After Import, open **Max → Instance settings → Installation**. Select **nightly-2026-12-28-a397cae** before building. The instance has to exist first. On 0.2.158 the saved pin survived a fresh instance lookup with 119 verified archives and all 33 native projects still off. The newer game build `fbf1ec3` has separate compatibility requirements. If you already have a verified native build selected for this release, keep it.
 
 **Also verified on 0.2.157.** The newer launcher imported a fresh Max from its Modpacks details page. Home showed the installed list. Closing and reopening retained one selected Max instance, the earlier Outlands instance and all 119 files. Both the cached and the 93-public, 26-local command-line imports passed on this release. The [second registry audit](../tests/max-zoom.json) used the newer signed snapshot and retained the same 26 gaps. The local shortcut now uses 0.2.157.
 
@@ -16,6 +30,8 @@ Only Zoom changed, from 3.0.5 to 3.1.0 for the current Nightly. All 33 native so
 
 The first offscreen trial omitted six inventory and totem preferences. All three recorded HUD checks repeated the tests after restoring them and verifying resource pack order. Gameplay used a guest and prepared local resources. This check did not include authenticated Play or a fresh native compilation. The [multiplayer retest](../tests/max-zoom.json) used the same .24 client with a local account-free guest and the .157 launcher supervising the server. The 104 server projects match .23 because Zoom is client-only. Before and after a full server restart the client kept its hotbar selection, Jade identified the machine and JEI showed five lookups from actual produced stacks. U on a Silicon Press returned both machine uses. R on a Calculation Press worked inside the Inscriber. Both saves retained all 13 item types. There were zero network decode errors. This test used a single guest. The original powered production run was on .23.
 
+**Two Survival guests.** A separate test on the .157 launcher and the same game build connected two local clients with 119 mods each to a 104-project server. Jade identified the Inscriber, and JEI showed an Engineering Processor recipe and two Silicon Press uses. In a second session, both guests opened the same powered Inscriber, saw one Printed Silicon and tried to collect it together. One received the item. A retry produced nothing. The press returned to its owner. After saving and reopening, both inventories matched the closed save, the machine was empty and neither connection had decode errors. This tests a single competing claim. It does not establish the ordering of clicks on the server.
+
 Maintainers can reproduce the .24 archive with `tools/max_registry_trial.py --zoom` and the original Apiary input. Use `--target zoom` with the catalog, import, status and upgrade tools. The reviewed public snapshot digest and pack hash are in the test results. Existing targets remain available.
 
 ### Tracking a direct Modpacks install
@@ -28,6 +44,8 @@ The scheduled `python tools/watch-max.py` check writes the current candidate fir
 python tools/watch-max.py --target zoom --index $snapshot --index-sha256 $verifiedDigest --owner-plan $ownerReport --output $comparison --require-public
 python tools/watch-max.py --target zoom --index $cachedIndex --installed-home $instanceHome --output $localReport --require-listed
 ```
+
+For isolated import testing, add `--pin-nightly` to `tools/max_import.py` with `--target zoom`, `--nightly` and the reviewed `--public-index`. The option pins only the newly created test instance after import. It verifies the files again and checks that the pin survives two selections. Native approvals stay unchanged. Players can select the same version in Installation.
 
 The first check requires all public files and the exact pack listing. It writes a report and exits with code 1 while releases are missing. The second checks the selected test catalog and the installed files. It also reports how many mods are enabled and how many were held during import. Keep local reports private. Before Play, check the compiled native build separately with `tools/max_status.py`.
 

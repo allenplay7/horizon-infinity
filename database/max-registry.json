@@ -1,7 +1,7 @@
 {
   "current": {
     "id": "horizon_infinity_max",
-    "candidate": "0.1.0-experimental.119.8.24",
+    "candidate": "0.1.0-experimental.119.8.25",
     "base": "nightly-2026-12-28-a397cae",
     "public_version": "0.1.0-rc.1",
     "listed": false,
@@ -204,7 +204,7 @@
       }
     },
     "invalid_registry_versions": {},
-    "index_sha256": "40d9bf356a34de73900f0fb216e6275d63d22fefb2e9bf84e872c1c2e973cc97",
+    "index_sha256": "367f6ac7abe3f187bdcecabd388c5ff02b633389beb044d65aa9addc33376c4d",
     "editions": [
       {
         "id": "horizon_infinity",

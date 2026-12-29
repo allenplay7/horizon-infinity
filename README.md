@@ -12,6 +12,8 @@ Open **Mods → Horizon → Modpacks**, search for **Horizon Infinity**, and cho
 
 Public Max has 56 mods. The private 119-mod test uses Horizon's own Modpacks tab with a local catalog. Of the 119 files, 93 have exact public matches. The remaining 26 still require local copies. The public listing and the source archive cannot install the private test.
 
+[Max 119.8.25](registry/max-tab.md#max-119825-on-stock-02158) adds a compact Jade default for new installs. Launcher 0.2.158 showed all 119 installed mods after import. Both JEI lookups and Jade’s tooltip passed an [in-game restart test](tests/max-jade-scale.json).
+
 Max 119.8.24 passed a [fresh import and restart on 0.2.157 and an upgrade on 0.2.156](registry/max-tab.md#max-119824-on-stock-02156). For that test, pin Nightly `a397cae` and review the 33 native projects before building. [JEI, Jade and Zoom](tests/max-zoom.json) passed solo and multiplayer Inscriber checks after restart. The .23 dedicated server produced [all 15 fixed recipe outputs](registry/max-tab.md#all-15-powered-inscriber-recipes) and retained the results on restart.
 
 [Launcher, JEI and Jade](tests/max-apiary.json) · [Uraninite drops](tests/max-orchard.json) · [Juicer and upgrade checks](tests/max-juicer.json) · [Furnace restart](tests/max-relay-orchard.json) · [Simultaneous pickup test](tests/max-shared-furnace-apiary.json) · [AE2 and plant trials](registry/max-tab.md#ae2-and-plant-compatibility-trials) · [119-mod registry tests](registry/max-tab.md#registry-tests-with-all-119-mods).

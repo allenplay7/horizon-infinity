@@ -1,0 +1,145 @@
+{
+  "version": "0.1.0-experimental.119.8.25",
+  "pack_sha256": "16caefc930399e7dfed8628209a62290321327f9ebaf03d5f2afcb9e6d7b3caa",
+  "parent_sha256": "f8bbb03928d9633c7f5d3e0b3945f3865cba54e6cb6b185c62cbf06e84c5b4a6",
+  "launcher": "0.2.158",
+  "import_index_sha256": "ac5d34b8f0643a9b86499e3bff7d64894e9cfae5605351f11b765584da579dd5",
+  "verification_index_sha256": "367f6ac7abe3f187bdcecabd388c5ff02b633389beb044d65aa9addc33376c4d",
+  "private_cli": {
+    "verified": 119,
+    "enabled": 86,
+    "cached_mods": 119,
+    "public_matches": 93,
+    "public_signatures_verified": 11,
+    "selection_checks": 2,
+    "instance_pin": "nightly-2026-12-28-a397cae",
+    "discovered_editions": [
+      "horizon_infinity",
+      "horizon_infinity_max",
+      "horizon_infinity_plus"
+    ]
+  },
+  "window": {
+    "after_cli_import": true,
+    "installed": 119,
+    "resource_packs": 3,
+    "pin": "nightly-2026-12-28-a397cae",
+    "manual_sign_in": false,
+    "clicked_import": false
+  },
+  "cases": {
+    "fresh": {
+      "before": "0.1.0-experimental.119.8.25",
+      "checks": 1,
+      "scale": "0.5",
+      "position": null,
+      "settings_preserved": true
+    },
+    "unset": {
+      "before": "0.1.0-experimental.119.8.24",
+      "checks": 2,
+      "scale": null,
+      "position": null,
+      "settings_preserved": true
+    },
+    "custom": {
+      "before": "0.1.0-experimental.119.8.24",
+      "checks": 2,
+      "scale": "1.3",
+      "position": "1",
+      "settings_preserved": true
+    }
+  },
+  "sessions": {
+    "fresh": {
+      "saved": 119,
+      "enabled": 119,
+      "native_reused": 33,
+      "tooltip": "jade_horizon",
+      "scale": 0.5,
+      "jade_restored": {
+        "size": [
+          1280,
+          720
+        ],
+        "title_pixels": 281,
+        "mod_name_pixels": 131,
+        "panel_pixels": 18921
+      },
+      "recipe_viewer": "jei_hzn",
+      "recipes": 15,
+      "actions": {
+        "r": {
+          "item": "ae2:logic_processor",
+          "tabs": [
+            "Machine(5) recipes=1"
+          ]
+        },
+        "u": {
+          "item": "ae2:printed_logic_processor",
+          "tabs": [
+            "Machine(5) recipes=1"
+          ]
+        }
+      },
+      "inventory_restored": true,
+      "fov": [
+        1.0,
+        0.25,
+        0.16,
+        1.0
+      ],
+      "screenshots": {
+        "jade-off.png": "17b9bb8aee66be1a7442a0e4f699dc955436023cfeffd1403099b6055ba407a8",
+        "jade-back.png": "1a54be97564b0496f8eaa2aef85a5efc4c9e4850e0b10ecb3d96139cb5447b74",
+        "logic-r.png": "feb59868fc94ea1d4686c50f3d610b8175838591beccc9ca9a6c82311fce92e9",
+        "printed-u.png": "8777be1f2f68e6925b1f7c2fbf5db73b79874c14c85c99236275d8fef8411390"
+      }
+    },
+    "reopen": {
+      "saved": 119,
+      "enabled": 119,
+      "native_reused": 33,
+      "tooltip": "jade_horizon",
+      "scale": 0.5,
+      "jade_restored": {
+        "size": [
+          1280,
+          720
+        ],
+        "title_pixels": 281,
+        "mod_name_pixels": 131,
+        "panel_pixels": 18919
+      },
+      "recipe_viewer": "jei_hzn",
+      "recipes": 15,
+      "actions": {
+        "r": {
+          "item": "ae2:logic_processor",
+          "tabs": [
+            "Machine(5) recipes=1"
+          ]
+        },
+        "u": {
+          "item": "ae2:printed_logic_processor",
+          "tabs": [
+            "Machine(5) recipes=1"
+          ]
+        }
+      },
+      "inventory_restored": true,
+      "fov": [
+        1.0,
+        0.25,
+        0.16,
+        1.0
+      ],
+      "screenshots": {
+        "jade-off.png": "0548efe6f07abee1be12e631e7a6ad2a6104d26bdde7b91e1aad603a24d531ea",
+        "jade-back.png": "4580c69ee5d17aedbe1655fe51bf881e708ff8aea7aa9ba8462663427cc080c7",
+        "logic-r.png": "753ae4c8563cb4b1c6395a09655794094445351c4c477570ce789f0bc12957a6",
+        "printed-u.png": "014db943516ee09c404afab23e56342b9af2ce3721aef3311208bea226a330b3"
+      }
+    }
+  }
+}

@@ -92,6 +92,34 @@ class TestMaxStatus(unittest.TestCase):
         self.assertNotIn("broken-private-data", json.dumps(result))
         self.check.assert_not_called()
 
+    def test_zoom_fresh_import_shows_the_exact_nightly_before_the_native_list(self):
+        self.write_record(STATUS["TAB"]["metadata"]("zoom")["version"])
+        self.activation.update(enabled=86, native_enabled=0, native_disabled=["jei_hzn"])
+        result = status(self.home, self.launcher, "zoom")
+        text = STATUS["format_status"](result)
+        self.assertEqual(result["version_pin"]["kind"], "latest")
+        self.assertLess(text.index(STATUS["NIGHTLY"]), text.index("Native projects off"))
+        self.assertIn("Instance settings > Installation", text)
+        self.assertFalse((self.launcher / "instances.json").exists())
+
+    def test_build_failure_distinguishes_unpinned_and_already_selected_native(self):
+        self.write_record(STATUS["TAB"]["metadata"]("zoom")["version"])
+        self.check.side_effect = ValueError("private-path")
+        path = self.launcher / "instances.json"
+        for tag, kind in ((None, "latest"), ("private-tag", "other"), (STATUS["NIGHTLY"], "nightly"),
+                          ("native-a397cae-123456789abc", "native")):
+            with self.subTest(kind=kind):
+                original = json.dumps({"instances": {"pack:" + STATUS["PACK"]: {"version": tag}}})
+                path.write_text(original, encoding="utf-8")
+                result = status(self.home, self.launcher, "zoom")
+                self.assertEqual((result["stage"], result["version_pin"]["kind"]), ("build", kind))
+                self.assertFalse(result["ready"])
+                text = STATUS["format_status"](result)
+                self.assertIn("33 compiled", text)
+                self.assertEqual("Instance settings > Installation" in text, kind in ("latest", "other"))
+                self.assertNotIn("private-", text)
+                self.assertEqual(path.read_text(encoding="utf-8"), original)
+
     def test_switches_are_not_compilation(self):
         self.check.side_effect = ValueError("private-path")
         self.assertNotIn("private-path", self.step("build"))
@@ -168,7 +196,8 @@ class TestMaxStatus(unittest.TestCase):
         self.check.assert_not_called()
 
     def test_status_uses_the_requested_release_for_each_check(self):
-        for target, label, short_version in (("inscriber", "Inscriber", "119.8.23"), ("zoom", "Zoom", "119.8.24")):
+        for target, label, short_version in (("inscriber", "Inscriber", "119.8.23"),
+                                             ("zoom", "Zoom", "119.8.24"), ("jade", "Jade", "119.8.25")):
             with self.subTest(target=target):
                 self.record.unlink()
                 result = status(self.home, self.launcher, target)

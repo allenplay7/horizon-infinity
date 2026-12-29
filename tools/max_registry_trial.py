@@ -1,6 +1,6 @@
-"""Reproduce the private 119.8.20–119.8.24 registration trials from the locked Apiary pack.
+"""Reproduce the private 119.8.20–119.8.25 registration trials from the locked Apiary pack.
 
-This writes only a pack manifest and the original overrides. Local or unpublished
+This writes only a pack manifest and reviewed overrides. Local or unpublished
 mod archives are never added to the pack. No network or launcher access.
 """
 import argparse
@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import runpy
 import tomllib
-from zipfile import ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +32,12 @@ ZOOM = {
         "sha256": "25dc3941c5e3b4c4649ae823732d5b8fbb7958e99e7de8c9cb0035d53e1a5b2a",
     },
 }
+JADE = {
+    "version": "0.1.0-experimental.119.8.25",
+    "sha256": "16caefc930399e7dfed8628209a62290321327f9ebaf03d5f2afcb9e6d7b3caa",
+    "parent_sha256": ZOOM["sha256"],
+}
+JADE_SCALE = "overrides/horizon-mods/.horizon-mod-data/jade_horizon/scale"
 
 
 def pins(trial=TRIAL):
@@ -153,8 +159,44 @@ def edit(text, expected, version=TRIAL["version"]):
     return text
 
 
-def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False):
-    require(sum((aligned, panels, inscriber, zoom)) <= 1, "Choose one generation")
+def jade_pins():
+    # The setting is part of the pack. All archive and native source locks stay on .24.
+    return zoom_pins()
+
+
+def jade_default(parent):
+    """Add the first-import Jade setting to a verified .24 pack."""
+    require(sha256(parent).hexdigest() == JADE["parent_sha256"], "Supply the exact Zoom pack")
+    output = BytesIO()
+    with ZipFile(BytesIO(parent)) as source, ZipFile(output, "w") as target:
+        target.comment = source.comment
+        names = source.namelist()
+        require(len(names) == len(set(names)) == 11 and MANIFEST in names and JADE_SCALE not in names,
+                "Unexpected Zoom pack members")
+        for member in source.infolist():
+            data = source.read(member)
+            if member.filename == MANIFEST:
+                before = tomllib.loads(data.decode())
+                old = f'version = "{ZOOM["version"]}"'.encode()
+                require(data.count(old) == 1, "Missing or ambiguous Zoom pack version")
+                data = data.replace(old, f'version = "{JADE["version"]}"'.encode())
+                require(tomllib.loads(data.decode()) == before | {"version": JADE["version"]},
+                        "Jade default changed the component locks")
+            target.writestr(copy(member), data)
+        entry = ZipInfo(JADE_SCALE, date_time=(2026, 12, 29, 0, 0, 0))
+        entry.create_system = 0
+        entry.compress_type = ZIP_DEFLATED
+        entry.external_attr = 0o100644 << 16
+        target.writestr(entry, b"0.5\n")
+    result = output.getvalue()
+    require(sha256(result).hexdigest() == JADE["sha256"], "Jade pack differs from the reviewed archive")
+    return result
+
+
+def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, jade=False):
+    require(sum((aligned, panels, inscriber, zoom, jade)) <= 1, "Choose one generation")
+    if jade:
+        return jade_default(build(archive, zoom=True))
     if zoom:
         choice, expected = ZOOM, zoom_pins()
     elif inscriber:
@@ -188,14 +230,15 @@ if __name__ == "__main__":
     trial.add_argument("--panels", action="store_true", help="Use .22 with the paired Core and Miner builds")
     trial.add_argument("--inscriber", action="store_true", help="Use .23 with the Inscriber JEI preview")
     trial.add_argument("--zoom", action="store_true", help="Use .24 with Zoom 3.1.0")
+    trial.add_argument("--jade", action="store_true", help="Use .25 with the compact Jade default")
     parser.add_argument("--output", type=Path, help="Optional new private .hpack file. Never overwrites.")
     parser.add_argument("--native-receipt", type=Path, help="Optional launcher native-mods.json after review")
     args = parser.parse_args()
     data = build(args.apiary.read_bytes(), aligned=args.aligned, panels=args.panels,
-                 inscriber=args.inscriber, zoom=args.zoom)
+                 inscriber=args.inscriber, zoom=args.zoom, jade=args.jade)
     if args.native_receipt:
         receipt = json.loads(args.native_receipt.read_bytes())
-        print("Native projects checked", check_engine(receipt, inscriber=args.inscriber, zoom=args.zoom))
+        print("Native projects checked", check_engine(receipt, inscriber=args.inscriber, zoom=args.zoom or args.jade))
     if args.output:
         with args.output.open("xb") as handle:
             handle.write(data)

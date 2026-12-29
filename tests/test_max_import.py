@@ -13,6 +13,27 @@ from zipfile import ZipFile
 TOOL = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/max_import.py"))
 
 
+class MaxNightlyPinTests(unittest.TestCase):
+    def test_pin_requires_a_new_reviewed_trial(self):
+        for target, public, game in (("loot", "supplied", "supplied"), ("zoom", None, "supplied"),
+                                     ("zoom", "supplied", None)):
+            with self.assertRaisesRegex(ValueError, "--pin-nightly"):
+                TOOL["smoke"](None, None, target, None, public_index=public, nightly=game, pin_nightly=True)
+
+    def test_global_selection_cannot_stand_in_for_instance_pin(self):
+        tag = TOOL["TAB"]["metadata"]("zoom")["base"]
+        with TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            instance = dict(id=TOOL["INSTANCE"], kind="pack", home=str(home), version=tag, selected=True)
+            for pin in (None, "latest", "nightly-other"):
+                with self.subTest(pin=pin), self.assertRaisesRegex(ValueError, "did not keep"):
+                    TOOL["pin_import"](Mock(side_effect=[None, [dict(instance, pinned=pin)]]), home, tag)
+            runner = Mock(side_effect=[None, [dict(instance, pinned=tag)]])
+            self.assertEqual(TOOL["pin_import"](runner, home, tag), tag)
+            self.assertEqual(runner.call_args_list[0].args, ("pin", "instance", "version", TOOL["INSTANCE"], tag))
+            self.assertEqual(runner.call_args_list[1].args, ("pinned", "instance", "list"))
+
+
 class LocalArchiveFormatTests(unittest.TestCase):
     def setUp(self):
         self.fields = dict(horizon="a" * 40, mixins="b" * 40, game="26.4.1")

@@ -1,4 +1,8 @@
 from copy import deepcopy
+from hashlib import sha256
+from io import BytesIO
+from unittest.mock import patch
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import json
 from pathlib import Path
 import runpy
@@ -175,6 +179,45 @@ class TestRegistryTrial(unittest.TestCase):
         self.assertEqual(TOOL["check_engine"](receipt, inscriber=True), 33)
         with self.assertRaisesRegex(ValueError, "differs from trial sources"):
             TOOL["check_engine"](old, zoom=True)
+
+    def test_jade_inherits_the_same_119_archives_and_33_native_sources(self):
+        self.assertEqual(TAB["pins"]("jade"), TAB["pins"]("zoom"))
+        self.assertEqual(TAB["native_sources"]("jade"), TAB["native_sources"]("zoom"))
+        self.assertEqual(TAB["metadata"]("jade"), TAB["metadata"]("zoom") | {
+            "version": TOOL["JADE"]["version"], "sha256": TOOL["JADE"]["sha256"],
+        })
+        with self.assertRaisesRegex(ValueError, "exact Zoom"):
+            TOOL["jade_default"](b"not a pack")
+        with self.assertRaisesRegex(ValueError, "one generation"):
+            TOOL["build"](b"", zoom=True, jade=True)
+
+    def test_jade_packs_only_one_new_setting_and_retains_comments(self):
+        path = TOOL["JADE_SCALE"]
+        manifest = TOOL["MANIFEST"]
+        trial = TOOL["JADE"]
+        first = ('version = "' + TOOL["ZOOM"]["version"] + '"\n[[mods]]\nid = "jade_horizon"\n').encode()
+
+        def fixture(members):
+            data = BytesIO()
+            with ZipFile(data, "w") as package:
+                package.comment = b"preserve"
+                for name, body in members.items():
+                    entry = ZipInfo(name, (2026, 12, 29, 0, 0, 0))
+                    entry.create_system = 0
+                    entry.compress_type = ZIP_DEFLATED
+                    entry.external_attr = 0o100644 << 16
+                    package.writestr(entry, body)
+            return data.getvalue()
+
+        original = {manifest: first, **{f"overrides/setting{i}": bytes([i]) for i in range(10)}}
+        expected = original | {manifest: first.replace(b"119.8.24", b"119.8.25"), path: b"0.5\n"}
+        old, new = fixture(original), fixture(expected)
+        with patch.dict(trial, parent_sha256=sha256(old).hexdigest(), sha256=sha256(new).hexdigest()):
+            self.assertEqual(TOOL["jade_default"](old), new)
+        existing = fixture(original | {path: b"1.5\n"})
+        with patch.dict(trial, parent_sha256=sha256(existing).hexdigest()):
+            with self.assertRaisesRegex(ValueError, "members"):
+                TOOL["jade_default"](existing)
 
     def test_mutated_trial(self):
         for field, value in (("kind", "mod"), ("version", "0.10.15+test"), ("sha256", "bad")):

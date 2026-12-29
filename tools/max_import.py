@@ -241,10 +241,21 @@ def select_nightly(command, tag):
         raise ValueError(f"Stock Horizon did not retain Nightly {tag}")
 
 
+def pin_import(command, home, tag):
+    """Pin only the freshly imported QA instance, after Horizon has registered it."""
+    command("pin", "instance", "version", INSTANCE, tag, read_json=False)
+    row = installed_instance(command("pinned", "instance", "list"), home)
+    if row.get("pinned") != tag or row.get("version") != tag:
+        raise ValueError("The Max instance did not keep its requested Nightly pin")
+    return tag
+
+
 def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_index=None, nightly=None,
-          cached=False):
+          cached=False, pin_nightly=False):
     if target not in TARGETS:
         raise ValueError("Expected a stock Max target")
+    if pin_nightly and (not nightly or target not in TRIAL_TARGETS or public_index is None):
+        raise ValueError("--pin-nightly needs a reviewed Max trial, --nightly and --public-index")
     if cached and (target not in TRIAL_TARGETS or public_index is None):
         raise ValueError("Cached imports require a reviewed Max trial and the reviewed --public-index")
     if (target in TAB["PUBLIC_WASM_TARGETS"] or target in TRIAL_TARGETS) and nightly is None:
@@ -304,10 +315,16 @@ def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_in
         if found_editions != Counter(expected_editions):
             raise ValueError("Stock Horizon search did not uniquely discover the expected editions")
         command("install", "mods", "install", PACK, "--source", "horizon", read_json=False)
-        installed_instance(command("installed", "instance", "list"), home)
-        receipt = TAB["verify_install"](home, target, data)
+        initial = installed_instance(command("installed", "instance", "list"), home)
+        installed = TAB["verify_install"](home, target, data)
+        receipt = installed.copy()
         if nightly is not None:
             receipt["selected_version"] = tag
+            receipt["initial_instance_pin"] = initial.get("pinned")
+        if pin_nightly:
+            receipt["instance_pin"] = pin_import(command, home, tag)
+            if TAB["verify_install"](home, target, data) != installed:
+                raise ValueError("Changing the Nightly pin also changed the installed pack")
         if public_files is not None:
             receipt["public_downloads"] = 0 if cached else len(public_files)
             if cached:
@@ -327,6 +344,8 @@ def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_in
             command(f"select-{attempt}", "instance", "select", INSTANCE, read_json=False)
             rows = command(f"selected-{attempt}", "instance", "list")
             selected = installed_instance(rows, home)
+            if pin_nightly and (selected.get("pinned") != tag or selected.get("version") != tag):
+                raise ValueError(f"Max lost its Nightly pin on selection {attempt}")
             if [row for row in rows if row["selected"]] != [selected]:
                 raise ValueError(f"Launcher did not select Max on attempt {attempt}")
     except (OSError, KeyError, TypeError, ValueError, BadZipFile) as error:
@@ -344,6 +363,8 @@ def main(argv=None):
     parser.add_argument("--launcher", type=Path, required=True)
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--nightly", type=Path, help="Existing installed Windows game release folder for isolated QA")
+    parser.add_argument("--pin-nightly", action="store_true",
+                        help="Pin the new QA instance to the tested Nightly after import and recheck the files")
     parser.add_argument("--public-index", type=Path, help="Reviewed snapshot used by max_catalog.py")
     parser.add_argument("--cached", action="store_true",
                         help="Recheck the signed public records and all 119 local archives before import")
@@ -352,7 +373,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         report = smoke(args.launcher, args.index, args.target, args.output, public_index=args.public_index,
-                       nightly=args.nightly, cached=args.cached)
+                       nightly=args.nightly, cached=args.cached, pin_nightly=args.pin_nightly)
     except (OSError, KeyError, TypeError, ValueError, BadZipFile) as error:
         parser.exit(1, f"Max import smoke test failed: {error}\n")
     print(json.dumps(report, indent=2))

@@ -285,5 +285,131 @@
         }
       }
     }
+  },
+  "launcher_158": {
+    "launcher": "0.2.158",
+    "exe_sha256": "151c6213fb2d0a9fd55867279e0033f02a5eb10240482c5c56ffba331b025ac7",
+    "import_snapshot": "ac5d34b8f0643a9b86499e3bff7d64894e9cfae5605351f11b765584da579dd5",
+    "verification_snapshot": "c37c1abb782e9c74633908282e1be374136738896ea068f5faf10473656110af",
+    "gui": false,
+    "game_launched": false,
+    "cli": {
+      "cached": {
+        "verified": 119,
+        "selection_checks": 2,
+        "enabled": 86,
+        "public_downloads": 0,
+        "public_signatures_verified": 11
+      },
+      "mixed": {
+        "verified": 119,
+        "selection_checks": 2,
+        "enabled": 86,
+        "public_downloads": 93,
+        "public_signatures_verified": 11
+      }
+    },
+    "before_import_pin_rejected": true,
+    "default_pin": null,
+    "after_pin": "nightly-2026-12-28-a397cae",
+    "verified_after_pin": 119,
+    "native_enabled_after_pin": 0,
+    "pin_check": {
+      "selection_checks": 2,
+      "initial_instance_pin": null,
+      "instance_pin": "nightly-2026-12-28-a397cae",
+      "verified": 119,
+      "enabled": 86,
+      "public_signatures_verified": 11
+    }
+  },
+  "two_guest_claim": {
+    "launcher": "0.2.157",
+    "client": 119,
+    "server": 104,
+    "guests": 2,
+    "both_menus_open": true,
+    "press_slot": 300,
+    "input_slot": 302,
+    "output_slot": 303,
+    "clicks_dispatched": [
+      true,
+      true
+    ],
+    "output_gain": [
+      1,
+      0
+    ],
+    "retry_delta": 0,
+    "press_returned": true,
+    "empty_machine_after_restart": true,
+    "unchanged_inventories_after_rejoin": true,
+    "clean_saves": 2,
+    "originals_unchanged": 2,
+    "decode_errors": 0,
+    "hud_session": {
+      "jei": {
+        "r-engineering_processor": 1,
+        "u-silicon_press": 2
+      },
+      "jade_restored": true
+    }
+  },
+  "personal_loot": {
+    "launcher": "0.2.157",
+    "version": "0.4.8",
+    "sha256": "ce0921996e32a212b015d0bdf03e24571cb28d156c99b8ea8bbcaeafcabc321f",
+    "clean_saves": 2,
+    "claims": [
+      2,
+      2
+    ],
+    "both_open_before_withdrawal": true,
+    "decode_errors": 0,
+    "unchanged_source_worlds": 2,
+    "players": [
+      {
+        "stacks": 6,
+        "after_save": [
+          {
+            "count": 2,
+            "item": "minecraft:gunpowder",
+            "slot": 5
+          }
+        ],
+        "after_recovery": [],
+        "looted": [
+          1,
+          1
+        ],
+        "advancements": [
+          "infinity_expedition_frontier:lootr_claim_1",
+          "lootr:1chest",
+          "lootr:root"
+        ],
+        "screenshots": [
+          "efbcea1f992800098ffe6f5d53b662478be008f184a37bf640073ed93a0aedb2",
+          "6520d9e2691dd4de3e705be3815757ba6909053d135bf719bd34e8f5e56f0241"
+        ]
+      },
+      {
+        "stacks": 11,
+        "after_save": [],
+        "after_recovery": [],
+        "looted": [
+          1,
+          1
+        ],
+        "advancements": [
+          "infinity_expedition_frontier:lootr_claim_1",
+          "lootr:1chest",
+          "lootr:root"
+        ],
+        "screenshots": [
+          "356f47131986a6d19cc38de8bbc760948491ca4a5ea2834e6681225cf7650a51",
+          "d0b808f1ea9cf088851f71cce64ad246603e634e112d4f4a3cbeefe28c978997"
+        ]
+      }
+    ]
   }
 }

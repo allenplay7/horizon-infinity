@@ -15,7 +15,7 @@ TAB = WATCH["TAB"]
 KEY = TAB["PACK_ID"]
 
 
-def fixture(target="zoom"):
+def fixture(target="jade"):
     pins = TAB["pins"](target)
     meta = TAB["metadata"](target)
     projects = []
@@ -28,7 +28,7 @@ def fixture(target="zoom"):
     return dict(schema=1, projects=projects, revoked=[])
 
 
-def inventory(index, target="zoom"):
+def inventory(index, target="jade"):
     report = WATCH["compare"](index, target)
     return report | WATCH["publication"](index, target, report, "a" * 64)
 
@@ -58,12 +58,12 @@ class MaxWatcher(unittest.TestCase):
             self.assertIn("apiary", result)
             live = result["current"]
             self.assertTrue(live["public_ready"])
-            self.assertEqual(live["candidate"], TAB["metadata"]("zoom")["version"])
+            self.assertEqual(live["candidate"], TAB["metadata"]("jade")["version"])
             self.assertEqual(live["index_sha256"], sha256(data).hexdigest())
             self.assertEqual(len(live["files"]), 119)
 
-    def test_all_three_recent_targets_compare_their_own_versions(self):
-        for target in ("panels", "inscriber", "zoom"):
+    def test_recent_targets_compare_their_own_versions(self):
+        for target in TAB["TRIAL_TARGETS"]:
             with self.subTest(target=target):
                 result = inventory(fixture(target), target)
                 self.assertTrue(result["public_ready"])
