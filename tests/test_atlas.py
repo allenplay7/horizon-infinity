@@ -16,6 +16,29 @@ import build_atlas_game
 
 
 class AtlasTests(unittest.TestCase):
+    def test_two_player_handoff_and_personal_claims_survive_restart(self):
+        report = json.loads((ROOT / "tests/max-shift-change.json").read_bytes())
+        lock = json.loads((ROOT / "registry/max-atlas-terminal-trial.json").read_bytes())
+        self.assertEqual((report["sha256"], report["version"]), (lock["sha256"], lock["version"]))
+        self.assertEqual((report["client_mods"], report["saved_server_mods"]), (119, 104))
+        self.assertEqual(report["stock_after_restart"], {
+            "minecraft:diamond": 11, "minecraft:gold_ingot": 8, "minecraft:oak_planks": 56,
+            "minecraft:crafting_table": 2,
+        })
+        for phase in ("shared", "reload"):
+            rows = report["checks"][phase]
+            self.assertEqual([row["step"] for row in rows], ["before", "withdrawn", "received", "returned"])
+            self.assertEqual([row["me_terminal"] for row in rows], [11, 10, 10, 11])
+            self.assertEqual([(row["first"], row["second"]) for row in rows], [(0, 0), (1, 0), (0, 1), (0, 0)])
+            for row in rows:
+                self.assertEqual(row["me_terminal"], row["crafting_terminal"])
+                self.assertEqual(row["first"] + row["second"] + row["me_terminal"], 11)
+        self.assertEqual(len(report["personal_loot"]), 2)
+        for profile in report["personal_loot"]:
+            self.assertTrue(profile["first_claim"])
+            self.assertGreater(profile["withdrawn"]["count"], 0)
+            self.assertEqual(profile["after_restart"], profile["stacks"] - 1)
+
     def test_terminal_recipe_transfers_spend_real_ingredients_only_when_crafting(self):
         report = json.loads((ROOT / "tests/max-terminal-transfer.json").read_bytes())
         lock = json.loads((ROOT / "registry/max-atlas-terminal-trial.json").read_bytes())

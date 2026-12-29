@@ -38,6 +38,14 @@ On Windows, the generated page is under `%LOCALAPPDATA%\HorizonInfinity\Max1826\
 
 For single-player saves, run without `--world` or pass `--home` with the Max instance home containing `saves`.
 
+## Try two co-op challenges
+
+For **Digital storage → Shift change**, open two terminals on one ME network. Start with 11 diamonds. One player withdraws a diamond and leaves it in an empty barrel. The second takes it and deposits it through the other terminal. Both screens should show 11, then 10 during the handoff, then 11. Rejoin and check the count again.
+
+For **The treasure trail → Shared survey**, use the same unopened Lootr chest. Count your own slots and take one stack each. After saving and rejoining, check that your remaining contents match your own list. Open **Compare progress → Both** for the two saved players to see **First claim**. The two challenges stay on your personal checklist.
+
+In the [Max .32 multiplayer test](../tests/max-shift-change.json), two guests repeated the handoff after a clean server restart. The ME Terminal and ME Crafting Terminal agreed at every step. One player took an enchanted book and returned to five stacks. The other took five leather and returned to ten stacks. We placed a seeded dungeon loot chest for this test.
+
 ## Repeat the browser checks
 
 With Python and Playwright CLI installed, serve the repository’s `docs` directory locally. In one terminal run `python -m http.server 8765 --bind 127.0.0.1 --directory docs`. From the repository root in a second terminal run the following commands.
@@ -48,4 +56,4 @@ playwright-cli -s=atlas-check run-code --filename tests/browser/atlas.js
 playwright-cli -s=atlas-check close
 ```
 
-The test uses a temporary browser context with three synthetic advancement files. It checks player isolation, refreshing a snapshot, the keyboard controls, comparisons and a packing list at four widths. Stop the local server with Ctrl+C.
+The test uses a temporary browser context with three synthetic advancement files. It checks player isolation, refreshing a snapshot, the keyboard controls, comparisons and a packing list at four widths. It also checks the recipe grids, shapeless labels and links between ingredients and recipes. Stop the local server with Ctrl+C.

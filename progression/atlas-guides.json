@@ -269,7 +269,7 @@
       "title": "Compare a shared stack",
       "steps": [
         "Use the same network and separate terminals. Ask one player to stay at the terminal while the other saves and rejoins.",
-        "With 11 diamonds stored, withdraw one. Both terminals should show 10. Hand the diamond to your teammate to deposit it again.",
+        "With 11 diamonds stored, take one out. Both terminals should show 10. Use an empty barrel to pass the diamond to your teammate, who can shift-click it into the other terminal.",
         "Wait for both screens to show 11 before marking this challenge complete. The game tracks each player’s milestones separately."
       ]
     }
@@ -358,7 +358,15 @@
       "Open the same container and each remove one item from your personal loot.",
       "Save and return, then compare the slot each player emptied earlier."
     ],
-    "tip": "Write down your own removed item before looking at your friend's result."
+    "tip": "Write down your own removed item before looking at your friend's result.",
+    "extra": {
+      "title": "Check your personal loot",
+      "steps": [
+        "Stand together at a fresh Lootr chest. Open it at the same time and count your own occupied slots. You may see different items.",
+        "Take one stack each. Check that your teammate’s stack stays put until they take it. Keep track of the two empty slots.",
+        "After the server saves, rejoin and open the same chest. Your remaining stacks should match your own list. First claim appears under shared milestones when you compare both saved journals."
+      ]
+    }
   },
   "lootr_claim_1": {
     "intro": "Start checking structure chests before leaving for the next ruin.",

@@ -240,6 +240,8 @@ async page => {
         allRecipes.add(recipe.result)
         const card = modal.locator('#recipeCard')
         assert(await card.locator('h3:first-child').innerText() === recipe.title, 'Wrong recipe ' + recipe.title)
+        const anyOrder = (await card.locator('.recipeSource').innerText()).includes('Any order')
+        assert(anyOrder === Boolean(recipe.shapeless), 'Shapeless label ' + recipe.title)
         assert(await card.locator('.craftResult').getAttribute('title') === recipe.result, 'Wrong result')
         assert(await card.locator('.craftResult b').innerText() === '× ' + recipe.yield, 'Wrong yield')
         const grid = await card.locator('.craftGrid span').evaluateAll(cells =>
@@ -258,14 +260,33 @@ async page => {
       await atlas.keyboard.press('Escape')
       await modal.waitFor({ state: 'hidden' })
     }
-    assert(allRecipes.size >= 19, 'Missing recipe cards')
+    assert(allRecipes.size >= 43, 'Missing recipe cards')
+    await atlas.keyboard.press('/')
+    await atlas.getByRole('searchbox').fill('Pattern workshop')
+    await atlas.getByRole('searchbox').press('Enter')
+    await details.locator('#recipes').click()
+    const recipeTitle = modal.locator('#recipeCard h3').first()
+    for (const [item, title] of [['crafting_terminal', 'ME Crafting Terminal'], ['terminal', 'ME Terminal']]) {
+      await modal.locator('[data-ingredient="ae2:' + item + '"]').click()
+      const follow = modal.locator('#ingredientRecipe button')
+      await follow.focus()
+      await atlas.keyboard.press('Enter')
+      assert(await recipeTitle.innerText() === title, 'Ingredient recipe ' + title)
+      assert(!await modal.evaluate(el => el.scrollWidth > el.clientWidth), 'Nested recipe overflow')
+    }
+    for (const title of ['ME Crafting Terminal', 'ME Pattern Encoding Terminal']) {
+      await modal.locator('#recipeBack').click()
+      assert(await recipeTitle.innerText() === title, 'Recipe history ' + title)
+    }
+    await atlas.keyboard.press('Escape')
+    assert(await details.locator('h2').innerText() === 'Pattern workshop', 'Recipe links changed the quest')
     await atlas.keyboard.press('/')
     await atlas.getByRole('searchbox').fill('functionalstorage:linking_tool')
     await atlas.getByRole('searchbox').press('Enter')
     assert(await details.locator('h2').innerText() === 'Bulk workshop', 'Search by recipe')
     assert(errors.length === 0, 'Browser errors in recipes')
 
-    return 'Verified player comparisons, journal isolation, snapshot refresh and packing list.'
+    return 'Verified player comparisons, journal isolation, snapshot refresh, packing list, recipe links and crafting grids.'
   } finally {
     await context.close()
   }

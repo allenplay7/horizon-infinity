@@ -16,6 +16,8 @@ The two test sessions opened the encoder first. The draft, two patterns and all 
 
 Use **Open Max 119.8.32 test** on the QA computer. Choose Max .32 in Modpacks and import once into the separate Max1832 profile. Pin **a397cae** and review the native projects. Stock Launcher 0.2.161’s CLI verified all 119 packages on a fresh import and an upgrade from .31. Both kept 33 native projects disabled. The in-game checks used the existing native build in a separate profile. AE2 and seven dependent manifests changed. No mod IDs were removed.
 
+[Two-player checks](../progression/multiplayer-atlas.md#try-two-co-op-challenges) used two 119-mod clients with the 104 server-side mods on a copy of this workshop. Both terminals agreed during a diamond handoff before and after restarting. Each player kept their personal loot and earned First claim.
+
 ## Digital storage in Max 119.8.31
 
 **[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [Storage test results](../tests/max-digital-storage.json) · [Pack hashes](max-atlas-storage-trial.json)

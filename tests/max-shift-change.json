@@ -1,0 +1,102 @@
+{
+  "version": "0.1.0-experimental.119.8.32",
+  "sha256": "75dc2d89fd9ad80e8d68dddb8668e7a7f8a7ea74e9fde68e2d4ff265a07f8147",
+  "engine": "a397cae",
+  "stock_after_restart": {
+    "minecraft:crafting_table": 2,
+    "minecraft:diamond": 11,
+    "minecraft:gold_ingot": 8,
+    "minecraft:oak_planks": 56
+  },
+  "saved_server_mods": 104,
+  "client_mods": 119,
+  "checks": {
+    "shared": [
+      {
+        "step": "before",
+        "me_terminal": 11,
+        "crafting_terminal": 11,
+        "first": 0,
+        "second": 0
+      },
+      {
+        "step": "withdrawn",
+        "me_terminal": 10,
+        "crafting_terminal": 10,
+        "first": 1,
+        "second": 0
+      },
+      {
+        "step": "received",
+        "me_terminal": 10,
+        "crafting_terminal": 10,
+        "first": 0,
+        "second": 1
+      },
+      {
+        "step": "returned",
+        "me_terminal": 11,
+        "crafting_terminal": 11,
+        "first": 0,
+        "second": 0
+      }
+    ],
+    "reload": [
+      {
+        "step": "before",
+        "me_terminal": 11,
+        "crafting_terminal": 11,
+        "first": 0,
+        "second": 0
+      },
+      {
+        "step": "withdrawn",
+        "me_terminal": 10,
+        "crafting_terminal": 10,
+        "first": 1,
+        "second": 0
+      },
+      {
+        "step": "received",
+        "me_terminal": 10,
+        "crafting_terminal": 10,
+        "first": 0,
+        "second": 1
+      },
+      {
+        "step": "returned",
+        "me_terminal": 11,
+        "crafting_terminal": 11,
+        "first": 0,
+        "second": 0
+      }
+    ]
+  },
+  "personal_loot": [
+    {
+      "stacks": 6,
+      "withdrawn": {
+        "count": 1,
+        "item": "minecraft:enchanted_book",
+        "slot": 300
+      },
+      "after_restart": 5,
+      "first_claim": true
+    },
+    {
+      "stacks": 11,
+      "withdrawn": {
+        "count": 5,
+        "item": "minecraft:leather",
+        "slot": 300
+      },
+      "after_restart": 10,
+      "first_claim": true
+    }
+  ],
+  "scope": [
+    "Assisted two-player Survival on a local dedicated copy of the solo terminal workshop. The server omitted only client-side mods. Both test clients used the existing native build.",
+    "Used a barrel for the handoff. Checked both terminal views at each step. Repeated after a clean restart. Verified saved cell counts independently.",
+    "Placed a seeded dungeon loot chest at the workshop. Verified personal opening contents and the First claim milestone for each guest. No natural structure search or public launcher install in this check."
+  ]
+}
