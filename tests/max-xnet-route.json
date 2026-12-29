@@ -1,0 +1,91 @@
+{
+  "version": "0.1.0-experimental.119.8.35",
+  "sha256": "9538c8ab3de041ec204e2752c18eb25c96bd3c44400b1d00891c3c54ceda3be3",
+  "engine": "a397cae",
+  "controller": [
+    191,
+    110,
+    172
+  ],
+  "commands": [
+    "xnet connector 191 110 172 0 191 110 171 west ext",
+    "xnet connector 191 110 172 0 193 110 171 east ins"
+  ],
+  "checkpoints": [
+    {
+      "phase": "craft",
+      "stamp": "paused",
+      "enabled": false,
+      "energy": 4169,
+      "operations": 0,
+      "source": {
+        "minecraft:dirt": 3,
+        "minecraft:cobblestone": 8
+      },
+      "destination": {}
+    },
+    {
+      "phase": "craft",
+      "stamp": "filtered",
+      "enabled": true,
+      "energy": 3947,
+      "operations": 8,
+      "source": {
+        "minecraft:dirt": 3
+      },
+      "destination": {
+        "minecraft:cobblestone": 8
+      }
+    },
+    {
+      "phase": "craft",
+      "stamp": "queued",
+      "enabled": false,
+      "energy": 3918,
+      "operations": 8,
+      "source": {
+        "minecraft:dirt": 3,
+        "minecraft:cobblestone": 4
+      },
+      "destination": {
+        "minecraft:cobblestone": 8
+      }
+    },
+    {
+      "phase": "reopen",
+      "stamp": "queued",
+      "enabled": false,
+      "energy": 3918,
+      "operations": 0,
+      "source": {
+        "minecraft:dirt": 3,
+        "minecraft:cobblestone": 4
+      },
+      "destination": {
+        "minecraft:cobblestone": 8
+      }
+    },
+    {
+      "phase": "reopen",
+      "stamp": "resumed",
+      "enabled": true,
+      "energy": 3736,
+      "operations": 4,
+      "source": {
+        "minecraft:dirt": 3
+      },
+      "destination": {
+        "minecraft:cobblestone": 12
+      }
+    }
+  ],
+  "awards": 22,
+  "claims": 100,
+  "retained_inventory": true,
+  "scope": [
+    "Assisted solo Survival on a copy of the Max .35 workshop. Supplied ingredients for an RFTools Machine Frame, controller, 16 cables and two connectors. Crafted all four recipes on the grid.",
+    "Supplied barrels, Heat Generator, Basic Universal Cable and coal. Charged through the cable. Created channel 0 in the controller screen, linked endpoints with operator commands and set the filter with cobblestone selected.",
+    "The test character died during setup. Collected every dropped stack and restored level 9 and 199 total XP with commands. The fractional level bar differs slightly. Temporary resistance cleared and tick speed returned to 20 before saving.",
+    "The channel operation counter resets on restart. Compared both barrel inventories before and after the restart and after resuming. Left the line paused. This does not test multiplayer or automatic channel creation."
+  ]
+}

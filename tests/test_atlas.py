@@ -116,7 +116,8 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(end["completed"], network["completed"])
         self.assertEqual(network["xp"], start["xp"] + sum(awards.values()))
         self.assertEqual(end["xp"], network["xp"])
-        recipes = [r for g in chapter for r in g.get("recipes", [])]
+        recipes = [recipe for node in chapter for recipe in node.get("recipes", [])
+                   if recipe["result"].startswith("ae2:")]
         self.assertEqual([r["result"] for r in recipes], report["crafting"])
         self.assertEqual(len(recipes), 14)
         self.assertEqual({r["result"].split(":")[1] for r in recipes if r.get("shapeless")},
@@ -323,7 +324,46 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(pot["grid"][4], "minecraft:water_bucket")
         self.assertEqual(pot["grid"].count("minecraft:iron_ingot"), 5)
         self.assertEqual(recipes["camp_kit"]["minecraft:torch"]["yield"], 4)
-        self.assertEqual(len(set().union(*recipes.values())), 45)
+        self.assertEqual(len(set().union(*recipes.values())), 49)
+
+    def test_item_routing_keeps_import_bus_and_exact_xnet_recipes(self):
+        card = next(node for chapter in build_atlas.catalog() for node in chapter["nodes"]
+                    if node["id"] == "routing_test")
+        recipes = {recipe["result"]: recipe for recipe in card["recipes"]}
+        self.assertEqual(list(recipes)[0], "ae2:import_bus")
+        self.assertEqual(len(recipes), 5)
+        iron, dye = "minecraft:iron_ingot", "minecraft:blue_dye"
+        nugget, gold = "minecraft:gold_nugget", "minecraft:gold_ingot"
+        redstone, string = "minecraft:redstone", "minecraft:string"
+        repeater, comparator = "minecraft:repeater", "minecraft:comparator"
+        frame = "rftoolsbase:machine_frame"
+        expected = {
+            frame: (1, [
+                iron, dye, iron,
+                nugget, None, nugget,
+                iron, dye, iron,
+            ]),
+            "xnet:controller": (1, [
+                repeater, comparator, repeater,
+                redstone, frame, redstone,
+                iron, gold, iron,
+            ]),
+            "xnet:connector_blue": (1, [
+                dye, "minecraft:chest", dye,
+                redstone, gold, redstone,
+                dye, redstone, dye,
+            ]),
+            "xnet:netcable_blue": (16, [
+                string, dye, string,
+                redstone, nugget, redstone,
+                string, redstone, string,
+            ]),
+        }
+        for result, (count, grid) in expected.items():
+            with self.subTest(result=result):
+                self.assertEqual(recipes[result]["yield"], count)
+                self.assertEqual(recipes[result]["grid"], grid)
+                self.assertNotIn("shapeless", recipes[result])
 
     def test_power_recipes_keep_exact_results_yields_and_slots(self):
         iron = "minecraft:iron_ingot"
@@ -424,7 +464,7 @@ class AtlasTests(unittest.TestCase):
                     with self.subTest(recipe=recipe["result"], item=item):
                         name = item.split(":", 1)[1]
                         self.assertIn(aliases.get(name, name), sprite_keys)
-        self.assertEqual(len(results), 24)
+        self.assertEqual(len(results), 28)
         self.assertFalse(results & {"bolt", "circuit", "fire", "furnace", "gear"})
 
     def test_bad_recipe_or_unreachable_group_is_rejected(self):

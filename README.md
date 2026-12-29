@@ -4,8 +4,9 @@ An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage 
 
 **[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [How to use it](registry/max-tab.md#max-119835-in-the-private-catalog)
 
-Press **J** in private Max 119.8.35. Use **1–8** to jump between chapters and **↑ / ↓** to page through each guide. The item checklist updates as you gather materials. Try [Enchantment](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/enchanting_basics) in chapter 6. The browser Atlas includes 45 illustrated recipes across 17 quest groups.
+Press **J** in private Max 119.8.35. Use **1–8** to jump between chapters and **↑ / ↓** to page through each guide. The item checklist updates as you gather materials. Try [Enchantment](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/enchanting_basics) in chapter 6. The browser Atlas includes 49 illustrated recipes across 17 quest groups.
 
+- Open [Item routing](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/routing_test) and choose **XNet build guide**. Click a block for placement help. **Operator setup** calculates both connector commands from your controller coordinates.
 - Open [Camp kit](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/camp_kit) and choose **Crafting recipes**. Select an ingredient to highlight its slots or open its recipe.
 - Pin a quest and open **Journal → Packing list** to check what you need to carry.
 - Open [The treasure trail](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/lootr_claim_1) and [load saved player stats](progression/multiplayer-atlas.md#track-personal-loot) to see how many chests remain until your next award.

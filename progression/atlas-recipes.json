@@ -413,6 +413,50 @@
         null, null, null
       ],
       "note": "Attach the bus to the side of the output chest. Start with an empty chest and check the terminal after a counted batch."
+    },
+    {
+      "title": "RFTools Machine Frame",
+      "result": "rftoolsbase:machine_frame",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "minecraft:blue_dye", "minecraft:iron_ingot",
+        "minecraft:gold_nugget", null, "minecraft:gold_nugget",
+        "minecraft:iron_ingot", "minecraft:blue_dye", "minecraft:iron_ingot"
+      ],
+      "note": "Make one frame for the XNet Controller. Leave the center slot empty."
+    },
+    {
+      "title": "XNet Controller",
+      "result": "xnet:controller",
+      "yield": 1,
+      "grid": [
+        "minecraft:repeater", "minecraft:comparator", "minecraft:repeater",
+        "minecraft:redstone", "rftoolsbase:machine_frame", "minecraft:redstone",
+        "minecraft:iron_ingot", "minecraft:gold_ingot", "minecraft:iron_ingot"
+      ],
+      "note": "Supply FE to the controller and set up an Item channel for the two containers."
+    },
+    {
+      "title": "Blue Connector",
+      "result": "xnet:connector_blue",
+      "yield": 1,
+      "grid": [
+        "minecraft:blue_dye", "minecraft:chest", "minecraft:blue_dye",
+        "minecraft:redstone", "minecraft:gold_ingot", "minecraft:redstone",
+        "minecraft:blue_dye", "minecraft:redstone", "minecraft:blue_dye"
+      ],
+      "note": "Craft twice so the source and destination containers each have a connector."
+    },
+    {
+      "title": "Blue Network Cable",
+      "result": "xnet:netcable_blue",
+      "yield": 16,
+      "grid": [
+        "minecraft:string", "minecraft:blue_dye", "minecraft:string",
+        "minecraft:redstone", "minecraft:gold_nugget", "minecraft:redstone",
+        "minecraft:string", "minecraft:redstone", "minecraft:string"
+      ],
+      "note": "One craft makes 16 cables. Use blue cable with the two blue connectors."
     }
   ],
   "pattern_workshop": [

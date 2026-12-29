@@ -325,3 +325,54 @@ dialog h2{font:26px var(--serif)}
   #content:has(#recipeCard){max-height:calc(93dvh - 76px);padding:14px}
   .craftLine{margin:12px 0 15px;padding:10px 0}
 }
+
+/* Optional XNet walkthrough in the Item routing quest */
+#xnet{width:100%;border:1px solid #436080;border-radius:7px;padding:8px 10px;margin-top:8px;color:#b6dcff;background:linear-gradient(110deg,#1e344f,#17283b);font-weight:600}
+#xnet:hover{border-color:#80befe;background:#213c59}
+#xnet>i{margin-left:auto}
+#xnet .pixel{width:27px;height:27px}
+dialog:has(#network){width:min(570px,94vw)}
+.netCaption,.netTools,#partInfo>div,.netTest{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.netCaption{padding:0 1px 8px;color:var(--sub);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.netCaption span:nth-child(2){color:var(--gold)}
+.netMap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:11px;background-color:#0a1627;background-image:linear-gradient(#6384b317 1px,transparent 1px),linear-gradient(90deg,#6384b317 1px,transparent 1px);background-size:19px 19px;border-radius:10px 10px 0 0;border:1px solid #304860}
+.netMap button{border:1px solid #375372;background:linear-gradient(#223956,#15263b);border-radius:6px;padding:7px 0 5px;flex-direction:column;gap:4px;font-size:12px;color:#c7e4ff}
+.netMap button:nth-child(n+6){background:linear-gradient(#1c3b41,#112931);border-color:#345e61;color:#b3ebd9}
+.netMap button:hover{border-color:#a3c8ff}
+.netMap button[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(#523e2b,#2f2826);color:#ffda9d;box-shadow:0 0 0 1px #f3c37866}
+.netMap .pixel{width:38px;height:38px}
+.netFlow{grid-column:4 / span 3;grid-row:2;align-self:center;justify-self:center;letter-spacing:.1em;color:var(--mint);font-size:12px;text-transform:uppercase}
+#partInfo{padding:13px 15px;border:1px solid #304860;border-top:none;border-radius:0 0 10px 10px;background:#17273a}
+#partInfo>div{color:var(--gold);align-items:baseline;flex-wrap:wrap}
+#partInfo b{font-size:12px;color:#bdd7f3;font-variant-numeric:tabular-nums}
+#content #partInfo p{margin:4px 0;font-size:13px}
+#netRecipe{margin-top:4px}
+#netRecipe,.netTools button,#netOutput button{color:var(--mint);font-size:13px;font-weight:600}
+#netRecipe:hover,.netTools button:hover,#netOutput button:hover{color:var(--gold)}
+.netTabs{display:flex;margin:17px 0 12px;border-bottom:1px solid #34445d}
+.netTabs button{flex:1;min-height:39px;padding:5px 2px 9px;color:var(--sub);border-bottom:2px solid transparent;font-weight:600}
+.netTabs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#netBuild ol{margin:0 0 12px;padding-left:20px}
+#netBuild li{padding-left:4px;margin-bottom:8px}
+#netBuild li::marker{font-weight:600;color:var(--gold)}
+.netTest{justify-content:start;padding:11px 14px;border-radius:7px;background:#193638;gap:12px;font-size:13px}
+.netTest b{color:var(--mint)}
+#netCoords{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#content #netCoords label{margin:0;color:var(--gold);font-weight:600}
+#content #netCoords input{margin-bottom:4px;color:var(--light);padding:8px;font-weight:400;font-size:14px}
+.netTools{margin:3px 0 14px}
+#netOutput{color:var(--sub);font-size:13px}
+#netOutput>div{display:flex;gap:10px;align-items:center;background:#071322;border:1px solid #293d56;padding:10px;margin:7px 0;border-radius:7px}
+#netOutput code{color:#e0edf6;white-space:pre-wrap;overflow-wrap:anywhere;flex:1;user-select:all}
+#content .netNote{margin:10px 0 2px;color:var(--sub);font-size:12px}
+@media(max-width:480px){
+  dialog:has(#network){max-height:93dvh}
+  #content:has(#network){max-height:calc(93dvh - 76px);padding:12px}
+  .netMap{gap:3px;padding:5px}
+  .netMap .pixel{width:clamp(23px,7.5vw,32px);height:auto}
+  .netMap button{font-size:clamp(9px,2.7vw,12px)}
+  .netFlow{font-size:10px;letter-spacing:.03em}
+  #network .netTabs button{font-size:13px}
+  #netOutput>div{flex-wrap:wrap}
+  #recipeBar{gap:4px;flex-wrap:wrap}
+}

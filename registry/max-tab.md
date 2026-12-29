@@ -10,7 +10,23 @@ Use **Open Max 119.8.35 test** on the QA computer. It opens stock Launcher 0.2.1
 
 Press **J**, choose a chapter with **1–8** and click a quest to see what to gather. **↑ / ↓** turns the guide pages. Try the [enchanting table](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/enchanting_basics) in chapter 6. The saved journal checks Max1835 first.
 
-To see the new icons, hover over a diamond and press **U** in JEI. Look for gold bands on the advanced XNet connectors. We [checked 16 new item models](../tests/max-xnet-items.json) alongside two original blue items in a barrel, saved and reopened the world. The [updated resource pack](max-xnet-items-trial.json) changes inventory models. All 119 mod files and the existing blockstates stayed the same. Routing behavior needs a separate gameplay test.
+To see the new icons, hover over a diamond and press **U** in JEI. Look for gold bands on the advanced XNet connectors. We [checked 16 new item models](../tests/max-xnet-items.json) alongside two original blue items in a barrel, saved and reopened the world. The [updated resource pack](max-xnet-items-trial.json) changes inventory models. All 119 mod files and the existing blockstates stayed the same. The [item routing test](../tests/max-xnet-route.json) below covers a single blue channel.
+
+### Try a filtered XNet line
+
+Open [Digital storage → Item routing](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/routing_test) in the browser Atlas. Choose **XNet build guide** and select any of the eight blocks to see where it belongs. The guide includes the RFTools Machine Frame, controller, connector and cable recipes. **Operator setup** calculates two commands for this layout. You need an operator to create the barrel connections in this port. Enter your controller’s block coordinates and use a fresh item channel 0. The guide never sends commands to a server.
+
+In a copy of the .35 workshop, we supplied ingredients and crafted the four recipes at a workbench. We powered the controller with a coal-fired Mekanism Heat Generator and a Basic Universal Cable. With cobblestone selected in the hotbar, we clicked the first filter slot in the controller’s second row.
+
+| Check | Input barrel | Output barrel |
+| --- | --- | --- |
+| Paused | 3 dirt and 8 cobblestone | Empty |
+| Enabled | 3 dirt | 8 cobblestone |
+| Paused with another batch | 3 dirt and 4 cobblestone | 8 cobblestone |
+| Reloaded, still paused | 3 dirt and 4 cobblestone | 8 cobblestone |
+| Resumed | 3 dirt | 12 cobblestone |
+
+The controller retained 3,918 FE during the restart. Its operation counter reset, so we checked both inventories directly. The character died during setup in the disposable copy. We recovered all dropped stacks and restored the level and total XP using commands. This solo test covers XNet 0.2.51 on a397cae. The map and coordinate helper are browser features. The in-game **J** menu retains the original ME Import Bus objective.
 
 ## Max 119.8.34 in the private catalog
 
@@ -58,7 +74,7 @@ Use **Open Max 119.8.32 test** on the QA computer. Choose Max .32 in Modpacks an
 
 Press **J** and go to chapter 4. **Storage kit**, **Pattern workshop** and **Bulk grid** give a total of 58 XP when you hold the listed parts together. Keep your 1k Crafting Storage until the first two milestones register. **First signal**, **Item routing** and **Shift change** are manual challenges. Save the last one for a teammate.
 
-The browser companion has 45 illustrated recipes in 17 groups. Open **Pattern workshop → Crafting recipes**, select the ME Crafting Terminal ingredient and use **View ME Crafting Terminal recipe**. You can keep following ingredients and go back one recipe at a time. **Any order** means you can put those ingredients anywhere in the grid.
+The browser companion has 49 illustrated recipes in 17 groups. Open **Pattern workshop → Crafting recipes**, select the ME Crafting Terminal ingredient and use **View ME Crafting Terminal recipe**. You can keep following ingredients and go back one recipe at a time. **Any order** means you can put those ingredients anywhere in the grid.
 
 1. Power the drive and insert an item cell. Deposit 22 diamonds through the ME Terminal and right-click to take 11 back.
 2. Empty the furnace buffer chest. Attach an Import Bus to it and bring the cable to the back of the bus. Our hopper line smelted eight raw gold on one coal. All eight ingots appeared in storage.

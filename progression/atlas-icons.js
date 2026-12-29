@@ -1,6 +1,23 @@
 // Original pixel miniatures. Each run of one color becomes a single SVG path.
 const colors={K:'0b1321',N:'263553',D:'48557a',M:'7585aa',S:'b3cbdb',W:'f7fbff',R:'b4344a',O:'f07c36',A:'ffbe4c',Y:'fff09b',B:'3384dd',C:'44dbe0',T:'16867e',G:'85d461',L:'c6f78b',P:'8547b5',V:'ce93ff',H:'8d482f',F:'d79656'}
 const sprites={
+barrel:[
+'................',
+'...KKKKKKKKKK...',
+'..KYAFAFFAFHHK..',
+'..KFFHHHHHHHHK..',
+'.KSWSSSSSMMMDNK.',
+'.KMDDDDDDDDDDNK.',
+'.KAFHHFAHFHFHNK.',
+'.KAFHHFAHKKKHNK.',
+'.KAFHHFAHKSKHNK.',
+'.KAFHHFAHKKKHNK.',
+'.KAFHHFAHFHFHNK.',
+'.KSMMMMMMMDDDNK.',
+'.KDDDDDDDDDDDNK.',
+'..KFFHFHHFHHHK..',
+'...KKKKKKKKKK...',
+'................'],
 fire:[
 '.........Y......',
 '......A.........',
