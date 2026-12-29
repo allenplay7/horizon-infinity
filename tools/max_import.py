@@ -36,6 +36,31 @@ def local_archive(url):
     return path.read_bytes()
 
 
+def check_local_format(key, kind, release, payload):
+    """Match the local archive's declared format to its own registry row."""
+    with ZipFile(BytesIO(payload)) as archive:
+        if archive.namelist().count("horizon-mod.toml") != 1:
+            raise ValueError(f"Expected one mod manifest: {key}")
+        manifest = tomllib.loads(archive.read("horizon-mod.toml").decode("utf-8"))
+    if manifest.get("id") != key or manifest.get("version") != release["version"]:
+        raise ValueError(f"Local manifest ID or version differs from the catalog: {key}")
+    native = manifest.get("native")
+    if (native is not None) != (kind == "native-mod"):
+        raise ValueError(f"Local mod kind differs from the catalog: {key}")
+    if native is not None:
+        # The catalog encodes both native revisions. An older SDK can still
+        # fit this engine, but the listing must identify the archive exactly.
+        if not isinstance(native, dict) or any(not native.get(field) for field in ("horizon", "mixins", "game")):
+            raise ValueError(f"Missing native format details: {key}")
+        if native["game"] != release.get("game"):
+            raise ValueError(f"Local native game differs from the catalog: {key}")
+        api = f'native-1/{native["horizon"]}/{native["mixins"]}'
+    else:
+        api = manifest.get("api")
+    if not api or api != release.get("api"):
+        raise ValueError(f"Local pack format differs from the catalog: {key}")
+
+
 def preflight(index, target, *, public_files=None):
     """Only an authenticated catalog may defer exact public files to the launcher."""
     public_files = public_files or {}
@@ -62,6 +87,7 @@ def preflight(index, target, *, public_files=None):
                 payload = local_archive(file["url"])
                 if len(payload) != file["size"] or sha256(payload).hexdigest() != expected[key]["sha256"]:
                     raise ValueError(f"Mod archive differs from the reviewed lock: {key}")
+                check_local_format(key, expected[key]["kind"], release, payload)
         for dependency in release.get("dependencies", []):
             rule = dependency["version"]
             if rule.startswith("="):

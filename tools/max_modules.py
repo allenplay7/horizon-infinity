@@ -153,8 +153,8 @@ def with_valor(payload):
     return stream.getvalue()
 
 
-TARGETS = ("registered", "loot", "art", "unified", "nightly", "valor")
-REFERENCE_TARGETS = ("unified", "nightly", "valor")
+REFERENCE_TARGETS = ("unified", "nightly", "valor", "feedback")
+TARGETS = ("registered", "loot", "art", *REFERENCE_TARGETS)
 
 
 def export_modules(output, modules):
@@ -183,10 +183,10 @@ def verify(world_packs=None, *, target="registered", output=None):
     locked_compression = load_tool("tools/locked_compression.py")["locked_compression"]
     with locked_compression(), TemporaryDirectory(prefix="infinity-modules-") as scratch:
         payloads = list(build_modules(Path(scratch), lootr_preview=target != "registered",
-                                      nightly=target in ("nightly", "valor")))
+                                      nightly=target in tab["NIGHTLY_TARGETS"]))
         if target == "art" or references:
             payloads = list(build_art(payloads, tab["LOCK"]["art"]))
-        if target == "valor":
+        if target in tab["VALOR_TARGETS"]:
             payloads = [with_valor(raw) for raw in payloads]
     if references:
         payloads.append(load_tool("tools/max_references.py")["build_references"]())
@@ -224,7 +224,7 @@ def main():
     parser.add_argument("--world-packs", type=Path,
                         help="Directory of the five locked local world ZIPs for verifying the companion")
     parser.add_argument("--target", choices=TARGETS, default="registered",
-                        help="Use valor for 119.8.8 or nightly for 119.8.7")
+                        help="Use feedback for the 119.8.9 trial or valor for 119.8.8")
     parser.add_argument("--output", type=Path,
                         help="New directory for the 12 verified local modules in a reference-based target")
     args = parser.parse_args()

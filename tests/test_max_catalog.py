@@ -139,7 +139,11 @@ class CatalogTests(unittest.TestCase):
             pack_id = IMPORT["PACK"]
             pack = root / "max.hpack"
             local_file = root / "local with space.hmod"
-            local_file.write_bytes(b"exact local bytes")
+            with ZipFile(local_file, "w") as archive:
+                archive.writestr("horizon-mod.toml", (
+                    'id = "local"\nversion = "1.0.0"\n[native]\n'
+                    'game = "26.4.1"\nhorizon = "revision"\nmixins = "mixins"\n'
+                ))
             local_hash = sha256(local_file.read_bytes()).hexdigest()
             pins = {
                 "placement": dict(kind="mod", version="1.0.0", sha256="a" * 64),
@@ -162,7 +166,9 @@ class CatalogTests(unittest.TestCase):
                                                   size=pack.stat().st_size)
             projects = {key: self.row(key, pin["kind"], pin, remote=key != "local")
                         for key, pin in pins.items()}
-            local_ref = projects["local"]["versions"][0]["file"]
+            local = projects["local"]["versions"][0]
+            local.update(game="26.4.1", api="native-1/revision/mixins")
+            local_ref = local["file"]
             local_ref.update(url="file:///" + local_file.as_posix().lstrip("/"),
                              size=local_file.stat().st_size)
             public = {key: projects[key]["versions"][0]["file"] for key in ("placement", "art")}

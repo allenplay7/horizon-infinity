@@ -1,0 +1,370 @@
+{
+  "launcher_ui": {
+    "launcher": "0.2.151",
+    "source": "ec103f73863e7c82b0de8d8499a990bf75b0d7a1",
+    "target": "0.1.0-experimental.119.8.9",
+    "sha256": "456da47a6727e7c4438114e3a121de4eddc17f8c28af9d478d95696273cc449c",
+    "window": "GPUI TestAppContext",
+    "signed_in": false,
+    "desktop_clicks": false,
+    "theme_flags": {
+      "glass": {
+        "search": "Max 119",
+        "single_installable_result": true,
+        "record_at_100": true,
+        "home_selected": true,
+        "sidebar_handler": true,
+        "selected_in_stock_cli": true,
+        "verified": 119,
+        "enabled": 86,
+        "held_native": 33,
+        "originals": 4,
+        "log_sha256": "55aff4eeeb9d43aca39ff110b9b7306b77cd3c9bc8270d32a094fe5b933f1ed2"
+      },
+      "blocky": {
+        "search": "Max 119",
+        "single_installable_result": true,
+        "record_at_100": true,
+        "home_selected": true,
+        "sidebar_handler": true,
+        "selected_in_stock_cli": true,
+        "verified": 119,
+        "enabled": 86,
+        "held_native": 33,
+        "originals": 4,
+        "log_sha256": "8f4cbcf347e277a35cb00c0fcbad0e9b3c4945b473dff9e540de6df63190eaf6"
+      }
+    }
+  },
+  "compact_local_names": true,
+  "stock_import": {
+    "sha256": "456da47a6727e7c4438114e3a121de4eddc17f8c28af9d478d95696273cc449c",
+    "version": "0.1.0-experimental.119.8.9",
+    "verified": 119,
+    "enabled": 86,
+    "held_native": 33,
+    "selection_checks": 2
+  },
+  "catalog": {
+    "snapshot_sha256": "28e09971b9ca235fc20c43dba70fc9ebc79ef31216fe30b2a1d3191a20b87988",
+    "public_version": "0.1.0-rc.1",
+    "listed": false,
+    "matched": 84,
+    "gaps": {
+      "sha256": 3,
+      "unlisted": 12,
+      "version": 20
+    },
+    "public_kinds": {
+      "mod": 60,
+      "native-mod": 24
+    },
+    "public_bytes": 101409103,
+    "public_signatures_verified": 8,
+    "local_mod_files": 35,
+    "compact_cli_test_root_characters": 99,
+    "compact_cli_verified": 119,
+    "latest_comparison_snapshot_sha256": "ae0240c3435eec5fe39b9bd0492e6ec25dac14b7e43d35ced857818a2a81e59c"
+  },
+  "reused_native_build": false,
+  "upgrade": {
+    "stock": {
+      "previous": "0.1.0-experimental.119.8.8",
+      "version": "0.1.0-experimental.119.8.9",
+      "verified": 119,
+      "enabled": 86,
+      "native_enabled": 0,
+      "native_disabled": 33,
+      "withheld_at_last_install": 0,
+      "selected": true,
+      "settings_preserved": true,
+      "zip_preserved": true,
+      "save_marker_preserved": true,
+      "consent_changed": false
+    },
+    "fresh": {
+      "version": "0.1.0-experimental.119.8.9",
+      "verified": 119,
+      "enabled": 86,
+      "native_enabled": 0,
+      "native_disabled": 33,
+      "withheld_at_last_install": 33
+    },
+    "activated": {
+      "version": "0.1.0-experimental.119.8.9",
+      "verified": 119,
+      "enabled": 119,
+      "native_enabled": 33,
+      "native_disabled": 0,
+      "withheld_at_last_install": 33
+    },
+    "proposal": {
+      "previous": "0.1.0-rc.1",
+      "version": "0.1.0-experimental.119.8.8",
+      "verified": 119,
+      "enabled": 86,
+      "native_enabled": 0,
+      "native_disabled": 33,
+      "withheld_at_last_install": 33,
+      "theme": "glass",
+      "settings_preserved": true,
+      "zip_preserved": true,
+      "save_marker_preserved": true,
+      "zip_notice": true,
+      "consent_changed": false,
+      "inactive": [
+        "file/elevator-chunkmap.zip",
+        "file/infinity-xnet.zip",
+        "file/infinity-layers.zip"
+      ]
+    }
+  },
+  "runtime_check": {
+    "version": "0.1.0-experimental.119.8.9",
+    "engine": "native-a397cae-7cf095e19548",
+    "base": "nightly-2026-12-28-a397cae",
+    "enabled": 119,
+    "compiled": 33,
+    "libraries": 35,
+    "excluded": [],
+    "defaults": {
+      "missing": [],
+      "changed": [
+        "options.txt"
+      ],
+      "resource_packs_match": true,
+      "resource_selection": {
+        "matches": true,
+        "expected": [
+          "file/elevator-chunkmap.zip",
+          "file/infinity-xnet.zip",
+          "file/infinity-layers.zip"
+        ],
+        "selected": [
+          "file/elevator-chunkmap.zip",
+          "file/infinity-xnet.zip",
+          "file/infinity-layers.zip"
+        ],
+        "inactive": []
+      }
+    },
+    "embedded_assets_verified": 15,
+    "dedicated": {
+      "mods": 104,
+      "archives": 71,
+      "wasm": 15,
+      "saved": true,
+      "placements_verified": 6,
+      "hyacinth_verified": true,
+      "registrations": {
+        "originals": 4,
+        "definitions": 98,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+        "bound": 98
+      },
+      "tall_flowers": {
+        "verified": true,
+        "cache": "659f2562f1e1a868",
+        "configured": "regions_unexplored:patch_tall_flowers",
+        "placed": "regions_unexplored:tall_flowers",
+        "provider_sha256": "72877fe890bc00b0c0767c156b15118d8c3c98933ce3a375b3a84dd7ed72b711"
+      }
+    },
+    "runtime": {
+      "enabled_mods": 119,
+      "tooltip": "jade_horizon",
+      "toggle": "key.keyboard.keypad.0",
+      "recipe_viewer": "jei_hzn",
+      "verified_wasm_archives": {
+        "jade_horizon": "0.1.4"
+      },
+      "placements_verified": 6,
+      "hyacinth_verified": true,
+      "registrations": {
+        "originals": 4,
+        "definitions": 98,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f",
+        "bound": 98,
+        "worldgen_source": "dedicated"
+      },
+      "texture_layers": {
+        "providers": [
+          "expandeddelight",
+          "farmersdelight",
+          "things",
+          "toms_storage"
+        ],
+        "fallback": false,
+        "declarations": 6
+      },
+      "server_set": 104,
+      "client_only": 15
+    }
+  },
+  "player": {
+    "assisted": true,
+    "gamemode": "survival",
+    "world": "MaxViewer",
+    "decode_errors": 0,
+    "block_position": [
+      160,
+      110,
+      161
+    ],
+    "client": "offscreen",
+    "host": "dedicated"
+  },
+  "jei": {
+    "uses_of": "infinity_workshop_capstone:frontier_beacon_core",
+    "visible_uses": 1,
+    "missing": "minecraft:totem_of_undying",
+    "untouched_slots": true,
+    "ingredient_counts": {
+      "infinity_workshop_capstone:frontier_beacon_core": 1,
+      "minecraft:dragon_breath": 1,
+      "minecraft:echo_shard": 2,
+      "minecraft:heart_of_the_sea": 2,
+      "minecraft:netherite_ingot": 2,
+      "minecraft:totem_of_undying": 1
+    },
+    "transfer_button_gui_xy": [
+      284,
+      118
+    ],
+    "grid_by_slot": [
+      "minecraft:echo_shard",
+      "minecraft:dragon_breath",
+      "minecraft:echo_shard",
+      "minecraft:heart_of_the_sea",
+      "infinity_workshop_capstone:frontier_beacon_core",
+      "minecraft:heart_of_the_sea",
+      "minecraft:netherite_ingot",
+      "minecraft:totem_of_undying",
+      "minecraft:netherite_ingot"
+    ],
+    "result_preview": "vaststar:valor_core",
+    "output_collected_by_shift_click": 1,
+    "remaining_slot_101": "minecraft:glass_bottle",
+    "recipe_for": "vaststar:valor_core",
+    "visible_crafting_recipes": 1,
+    "saved_inventory": {
+      "minecraft:crafting_table": 2,
+      "minecraft:glass_bottle": 1,
+      "minecraft:glass_pane": 17,
+      "minecraft:iron_block": 2,
+      "minecraft:netherite_sword": 1,
+      "vaststar:valor_core": 1
+    },
+    "version": "0.10.12+foundry.17.5",
+    "feedback": "Last check found missing ingredients",
+    "confirmed_recipe": true,
+    "glass_panes": {
+      "with_five": "unchanged",
+      "with_six": 16,
+      "initial": 1,
+      "saved": 17
+    },
+    "shift_plus": {
+      "input": "minecraft:iron_ingot",
+      "per_slot": 2,
+      "first_shift_click": 1,
+      "returned_on_close": 9,
+      "blocks_after_second_craft": 2,
+      "crafting_tables_by_output_click": [
+        1,
+        2
+      ]
+    },
+    "smithing": {
+      "missing-third": {
+        "case": "missing-third",
+        "expected_missing_index": 2,
+        "verified": true,
+        "station": {
+          "600": null,
+          "601": null,
+          "602": null,
+          "650": null
+        }
+      },
+      "complete": {
+        "case": "complete",
+        "expected_missing_index": null,
+        "verified": true,
+        "station": {
+          "600": {
+            "count": 1,
+            "item": "minecraft:netherite_upgrade_smithing_template"
+          },
+          "601": {
+            "count": 1,
+            "durability_left": 1561,
+            "item": "minecraft:diamond_sword",
+            "max_damage": 1561
+          },
+          "602": {
+            "count": 1,
+            "item": "minecraft:netherite_ingot"
+          },
+          "650": {
+            "count": 1,
+            "durability_left": 2031,
+            "item": "minecraft:netherite_sword",
+            "max_damage": 2031
+          }
+        }
+      }
+    }
+  },
+  "jade": {
+    "enabled_mods": 119,
+    "tooltip": "jade_horizon",
+    "toggle": "key.keyboard.keypad.0",
+    "recipe_viewer": "jei_hzn",
+    "verified_wasm_archives": {
+      "jade_horizon": "0.1.4"
+    },
+    "tooltip_difference": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 1386,
+      "mod_name_pixels": 936,
+      "panel_pixels": 19547
+    },
+    "aim": "minecraft:crafting_table",
+    "coordinates": [
+      162,
+      110,
+      161
+    ],
+    "smithing": {
+      "aim": "minecraft:smithing_table",
+      "coordinates": [
+        160,
+        110,
+        160
+      ]
+    }
+  },
+  "screenshot_sha256": {
+    "valor-uses": "b3e5d1c96dbc5c7d45caa91772f1d5857a411df0b359f5efa4fed31dbda317ca",
+    "missing": "b766d598c0cc0e4bee896b714781914ded0e2d7a61898899577174ee0fdab431",
+    "complete": "168f835f1f2e18bada469ca2a7caece8dcf04b570fbb35c7444890c3758b3e66",
+    "grid": "95ed0b69e484794faf1784ba7bfa4eb051e7b3c5b1a4b333fcf9ba2807649bf2",
+    "recipe": "84e14fd14949a625b6168437a308bca460d0f73edf694c552b4a6ee49cb8bbfc",
+    "jade": "9f6ea833ceb2cffd86a5535ddf2d2af1e348d4f7713217bbe1c59b8972b7a475",
+    "off": "8d38a0317242a477b8fa3d93d94f623d601d342563c9937642617bae041ff91e",
+    "restored": "119876ce41a2cbe2b3357838ccd2f58835ebf04753e592691dc1585e936d685a",
+    "jade-smith": "52e521a73523fffba9e86159a46e377747215e4233d3a20dd28baf20d5ad8cc0",
+    "planks-ready": "ce6db4beb287eab51d085c0dbd77626c99a233ec851275ac86f3dfb3dec11ff4",
+    "planks-take-1": "0fd8e4c89caa4a702faee6d41a8cdf5045632524be55037b074ca4843587c63c",
+    "planks-take-2": "67aec2ba0eae700fab40be3504eee5fd52c5bbe872b1ceb9a8dbf5af3b181178",
+    "batch-transfer": "34f613beca44253ef7d4a087923f95cbaf98e1efb9b497bf44ae0ac7e3f041c8",
+    "pane-missing": "129e6bc6f9145735182622bc3cc8a27b3b7dc5ca1f2b807db7e87013add6f170",
+    "pane-grid": "4a5656d5e30a61988cd0224993fcd3c2f99a6d1afdc165b848c1438dfdbcee74",
+    "complete-after": "8a1acfec53b7272c8fe33be26e9a6c253d9b02eed0b4e6d8435a1a71768f6aed",
+    "missing-third-after": "313e9884feea6fe37379a4e9bef452f9c93d2292a76867c4ec3c7ee3fb0fc6c8"
+  }
+}

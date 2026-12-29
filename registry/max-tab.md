@@ -1,15 +1,28 @@
 # Max 119 in Horizon Modpacks
 
-**29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). The private **119.8.8** catalog offers all 119 through the same Max entry in Horizon Launcher 0.2.151. Horizon handles installation. Use a fresh profile because [an upgrade can leave old files in place](#upgrading-an-existing-instance).
+**29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). The private **119.8.9** catalog offers all 119 through the same Max entry in Horizon Launcher 0.2.151. Horizon handles installation. Use a fresh profile because [an upgrade can leave old files in place](#upgrading-an-existing-instance).
 
 ## Installing the private test
 
 The private catalog needs the Max pack and **35 local mod files**. The other 84 come from official Horizon registry releases. On the test PC, **Open Max 119 preview** starts stock Horizon with the private index in an isolated profile. It leaves installation, privacy choices and native approval to the player. The [maintainer checks](#maintainer-checks) describe how to reproduce the setup.
 
-1. Go to **Mods → Horizon → Modpacks** and search for **Max 119**. Choose **Horizon Infinity: Max** and check the version. Install **0.1.0-experimental.119.8.8** with **Import as an instance**. A listing for **0.1.0-rc.1** is the public 56-mod pack. Horizon downloads four additional originals from Modrinth for world registrations.
+1. Go to **Mods → Horizon → Modpacks** and search for **Max 119**. Choose **Horizon Infinity: Max** and check the version. Install **0.1.0-experimental.119.8.9** with **Import as an instance**. A listing for **0.1.0-rc.1** is the public 56-mod pack. Horizon downloads four additional originals from Modrinth for world registrations.
 2. Use Minecraft **26.4.1** and Nightly **2026-12-28** (`a397cae`). Use a short game directory on Windows. On 0.2.151 a 95-character test root failed while staging Regions Unexplored. The new catalog shortens local download names. All 119 passed in a 99-character test root. Public download names and other nested paths can still exceed the Windows limit.
 3. Select **Max** in the instance list. The command-line installer can leave the previous instance selected. Both sidebar themes in the 0.2.151 test window opened the newly registered pack on Home with [#30575](https://github.com/horizon-rust/horizon/pull/30575). Review the 33 native projects in **Mods**. They run with your account's permissions. Only enable and build them if you trust them. The other 86 mods start enabled.
 4. Check for **33 compiled and zero left out**. Horizon can select a partially successful build. Stop if the engine, counts or version differ. Check the enabled count again after reinstalling. Use a fresh test world and keep previous saves on the build that created them.
+
+## 119.8.9 in multiplayer
+
+The [119.8.9 test](../tests/max-feedback.json) changed just JEI. The 118 other packages, including Jade 0.1.4, match 119.8.8 byte for byte. Both Modpacks test windows found a single Max entry, read its registration at 100% and opened the selected instance on Home. The signed launcher confirmed the selection in a fresh process. A separate CLI install in a 99-character Windows root verified all 119 packages and eight signatures. These runs used isolated profiles and left native approval to the player. A signed-in desktop test remains open.
+
+After approval in a separate lab profile, Horizon compiled all 33 native projects and excluded none. The client loaded 119 mods and the dedicated server ran 104. Both sides registered all 98 definitions.
+
+- **JEI** showed the Valor Core recipe with **R** and the Frontier Beacon Core’s use with **U**. At a crafting table, hover over **+** to let the server check a learned recipe. With the totem missing, JEI showed “Last check found missing ingredients” and left every slot alone. Supplying it filled all nine cells. The guest collected one Valor Core and recovered the bottle. A second test rejected five glass blocks and crafted 16 panes with six.
+- **Shift +** placed two ingots in each of the nine cells. A Shift-click on the output through the test controller took one iron block. Closing returned nine ingots, which crafted the second block. The same limit applied to eight planks. In this multiplayer build, **Shift-click the output once per craft**. The first click took one crafting table and left four planks in the grid. A second click took the other table.
+- **Smithing** left the template and diamond sword untouched while the netherite ingot was missing. The full transfer produced one netherite sword.
+- **Jade** labeled the crafting and smithing tables and their Minecraft source. **Numpad 0** hid and restored the panel.
+
+The crafting message refers to the last server check. An unlearned recipe, an ambiguous recipe or a click before the response can give a neutral reminder to check the menu. These were assisted Survival checks on a loopback server. Solo and Foundry transfers on this exact revision still need a separate test.
 
 ## 119.8.8 in multiplayer
 
@@ -57,14 +70,18 @@ A separate [Flower Fields trial](../tests/max-decoration.json) used a flat world
 
 ## Upgrading an existing instance
 
-**Use a fresh 119.8.8 profile.** The stock 0.2.151 installer reported 119.8.8 for both of these CLI upgrades even though neither profile matched a clean install. The selected instance and a save marker survived both attempts. The tests used isolated profiles without native approvals.
+**Use a fresh 119.8.9 profile.** The stock 0.2.151 installer reported 119.8.8 for both of these CLI upgrades even though neither profile matched a clean install. The selected instance and a save marker survived both attempts. The tests used isolated profiles without native approvals.
 
 | Starting version | Mod archives that matched | What the installer left behind |
 | --- | ---: | --- |
 | Public RC1, 56 mods, never played | 119/119 | No options file and none of the three required resource ZIPs |
 | Private 119.8.7 | 118/119 | The earlier Vast Star 0.1.1 archive with the wrong hash |
 
-For 119.8.8 check that **elevator-chunkmap.zip**, **infinity-xnet.zip** and **infinity-layers.zip** are present and enabled. The [upgrade audit](../tools/max_upgrade.py) checks both the ZIP contents and their selection in `options.txt`. It reads the saved settings without changing them. Additional player packs are allowed. The check cannot tell whether a player pack overrides an individual model or texture.
+The [stock CLI upgrade from 119.8.8 to 119.8.9](../tests/max-feedback.json) changed only JEI. It kept all 119 archives at the expected versions and hashes, preserved selection, options, an unrelated ZIP and a save marker, and left all 33 previously disabled native projects off. On upgrade, Horizon lists only projects it newly withheld. **An empty warning does not mean native mods are enabled.** The audit reports current flags separately from the last install. A native build from 119.8.8 lacks the revised JEI code. Rebuild the approved projects and verify the build before playing.
+
+In a separate test of a local launcher patch, a Glass Modpacks window upgraded a copy of public RC1 with player settings to 119.8.8. It installed the three ZIPs, preserved the player’s selection and displayed a reminder to review the newly installed resource packs. The audit correctly flagged all three as inactive. Stock 0.2.151 does not include this patch.
+
+For 119.8.8 and 119.8.9 check that **elevator-chunkmap.zip**, **infinity-xnet.zip** and **infinity-layers.zip** are present and enabled. The [upgrade audit](../tools/max_upgrade.py) checks both the ZIP contents and their selection in `options.txt`. It reads the saved settings without changing them. Additional player packs are allowed. The check cannot tell whether a player pack overrides an individual model or texture.
 
 A [local launcher fix](../tests/max-valor.json) repeated both upgrades on clean copies. All 119 archives, all three active ZIPs and the previous selection passed verification in each case. The launcher retained the custom ZIP and save marker, preserved the existing options file where present and left native projects off. RC1 had never been played and had no options file. A played RC1 profile can keep previous preferences with the new ZIPs inactive. The fix remains outside the released launcher.
 
@@ -93,6 +110,7 @@ A fresh native build on `0342a42` stopped when Horizon's release list no longer 
 | experimental.119.8.5 with both changes | 75/119 | 119 | 86 |
 | experimental.119.8.7 on a397cae | 83/119 | 119 | 86 |
 | experimental.119.8.8 on a397cae | 84/119 | 119 | 86 |
+| experimental.119.8.9 on a397cae | 84/119 | 119 | 86 |
 
 The fresh installer used to reject ClickThrough because its older SDK imported retired clipboard functions. Rebuilding ClickThrough, Clumps, Item Scroller, Nismo's Better Double Doors and Right-Click Crops against `0342a42` removed ten unused imports. Rust sources and capabilities stayed the same. The [two sets of archive hashes](max-tab.json) keep the variants separate. All 30 WASM modules in the revised build passed the import check.
 
@@ -100,7 +118,7 @@ The fresh installer used to reject ClickThrough because its older SDK imported r
 
 Aim at a block and press **Numpad 0** to toggle Jade. Open the inventory, hover over an item and press **R** for its recipe or **U** for uses. At a crafting table, use **+** to move available ingredients into the grid.
 
-The full test uses Jade for Horizon 0.1.4 in the tooltip slot previously occupied by GearBox WAILA and native JEI `0.10.12+foundry.17.4` in 119.8.4. The other 118 project IDs stay the same. Loading two tooltip providers or two recipe viewers together fails the verification.
+The full test uses Jade for Horizon 0.1.4 in the tooltip slot previously occupied by GearBox WAILA and native JEI `0.10.12+foundry.17.5` in 119.8.9. The other 118 project IDs stay the same. Loading two tooltip providers or two recipe viewers together fails the verification.
 
 On the registered build, Jade correctly labeled a crafting table and toggled with Numpad 0. We supplied one apple crate and nine apples in a fresh Survival world. JEI displayed the recipe and filled the nine crafting slots. The player crafted a second crate and still had both after restarting. The test launched the selected client directly in the isolated pack home. The public Modpacks listing and signed-in graphical Play path remain separate checks.
 
@@ -230,7 +248,7 @@ For 119.8.1 and later, `max_registered.py` reports missing and changed defaults 
 
 ## What still needs to ship
 
-- For 119.8.8, **84 of 119** packages match the reviewed public catalog, including 60 content mods and 24 native projects. The 35 remaining files cover 12 unlisted Infinity projects, 20 missing versions and three same-version archive differences. Those three protect DimStorage transactions, RFTools Builder output and Mystical Agriculture seed rules. Jade 0.1.4 matches the public release. JEI needs the tested `0.10.12+foundry.17.4` build. See the `valor` section of the [comparison](../database/max-registry.json).
+- For 119.8.9, **84 of 119** packages match the reviewed public catalog, including 60 content mods and 24 native projects. The 35 remaining files cover 12 unlisted Infinity projects, 20 missing versions and three same-version archive differences. Those three protect DimStorage transactions, RFTools Builder output and Mystical Agriculture seed rules. Jade 0.1.4 matches the public release. JEI needs the tested `0.10.12+foundry.17.5` build. See the `feedback` section of the [comparison](../database/max-registry.json).
 
 - On 119.8.3, 119.8.4 and the flower trial the public catalog matched 59 of 86 content packages and 13 of 33 native packages. The gaps are 12 unlisted projects, 28 missing versions and seven different archives. The [catalog comparison](../database/max-registry.json) tracks all 119 pins and summarizes changes for each later trial. For rc.119.2 at the last test, 12 projects had no public listing, 24 required versions were missing and seven files differed under the same version. The scheduled check reports changes without moving pins. In the `preflight` and `flowers` sections, `reasons` counts all current gaps. Apply `resolved_gaps` and then `changed_gaps` to the top-level list to see the current version requirements, including updates to projects already blocked. Publication requires the matching builds, owner review and permission to distribute their contents.
 - The stock installer accepts resource packs and settings on a fresh install but rejects `overrides/new-world-datapacks/`. The separate rc.119.3 candidate adds [14 world ZIPs](max-world-packs.md) to the same 119 dependencies. Isolated tests of the proposed launcher change verified a 56-to-119 upgrade, rollback, preservation of existing saves and settings, and all 14 archive hashes. Public launcher and registry support are still pending.
@@ -239,15 +257,15 @@ For 119.8.1 and later, `max_registered.py` reports missing and changed defaults 
 
 ## Maintainer checks
 
-Start with the [reviewed registry snapshot](https://dl.playhorizon.dev/mods/objects/28e09971b9ca235fc20c43dba70fc9ebc79ef31216fe30b2a1d3191a20b87988) and the private index containing local file URLs for Max and its 35 unresolved projects. Use an unused path for the new index and a fresh, short folder for the CLI import. The module command rebuilds 12 local packages and checks all their hashes before exporting them to a new directory. The registration module includes [download references](../pack/world-originals.json) only. The catalog tool verifies the snapshot hash, preserves public URLs and signature data, and checks local bytes before writing the index. In a graphical session, set `HORIZON_MOD_INDEX` to the resulting index in an isolated launcher profile. The import test below drives the stock CLI separately. Keep private files local. The last command fails until the public registry lists the exact pack and all its requirements.
+Start with the [reviewed registry snapshot](https://dl.playhorizon.dev/mods/objects/28e09971b9ca235fc20c43dba70fc9ebc79ef31216fe30b2a1d3191a20b87988) and the private index containing local file URLs for Max and its 35 unresolved projects. Use an unused path for the new index and a fresh, short folder for the CLI import. The module command rebuilds 12 local packages and checks all their hashes before exporting them to a new directory. The registration module includes [download references](../pack/world-originals.json) only. The catalog tool verifies the snapshot hash and keeps each public URL and signature. It also checks the ID, version, mod kind and API in each private archive against the listing. A correct SHA-256 alone missed a stale JEI SDK revision in the first trial. The check now rejects that input before the launcher creates an instance. In a graphical session, set `HORIZON_MOD_INDEX` to the resulting index in an isolated launcher profile. The import test below drives the stock CLI separately. Keep private files local. The last command fails until the public registry lists the exact pack and all its requirements.
 
 ```powershell
-python tools/max_modules.py --target valor --output $newModuleFolder
-python tools/max_catalog.py --public $snapshot --local $privateIndex --target valor --compact --output $combinedIndex
-python tools/max_import.py --launcher $launcher --index $combinedIndex --public-index $snapshot --target valor --output $newShortFolder
-python tools/max_upgrade.py $homeDir --target valor
-python tools/max_registered.py $homeDir $versions $instances --target valor --require-resources --log $clientLog --server $serverFolder $serverLog --server-jars $serverJars
-python tools/watch-max.py --target valor --require-listed
+python tools/max_modules.py --target feedback --output $newModuleFolder
+python tools/max_catalog.py --public $snapshot --local $privateIndex --target feedback --compact --output $combinedIndex
+python tools/max_import.py --launcher $launcher --index $combinedIndex --public-index $snapshot --target feedback --output $newShortFolder
+python tools/max_upgrade.py $homeDir --target feedback
+python tools/max_registered.py $homeDir $versions $instances --target feedback --require-resources --log $clientLog --server $serverFolder $serverLog --server-jars $serverJars
+python tools/watch-max.py --target feedback --require-listed
 ```
 
 To count generated plants, use the stopped fixed-biome Flowers world and logs from both runs.

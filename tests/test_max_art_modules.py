@@ -132,6 +132,22 @@ class MaxArtModulesTests(unittest.TestCase):
         self.assertEqual(TAB["native_sources"]("nightly"), TAB["native_sources"]("valor"))
         self.assertEqual(TAB["metadata"]("nightly")["sdk"], TAB["metadata"]("valor")["sdk"])
 
+    def test_feedback_refresh_keeps_the_other_118_archives_and_32_native_sources(self):
+        before, after = (TAB["pins"](t) for t in ("valor", "feedback"))
+        self.assertEqual(before.keys(), after.keys())
+        self.assertEqual(len(after), 119)
+        self.assertEqual({k for k in after if before[k] != after[k]}, {"jei_hzn"})
+        self.assertEqual(after["jei_hzn"]["version"], "0.10.12+foundry.17.5")
+        self.assertEqual(after["jei_hzn"]["sha256"],
+                         "9b2c6e0617d621b09bef613dd36329d2ff17d30102544ee5997ad9d58d1d0a36")
+        original, revised = (TAB["native_sources"](t) for t in ("valor", "feedback"))
+        self.assertEqual(len(revised), 33)
+        self.assertEqual(original.keys(), revised.keys())
+        self.assertEqual({k for k in revised if original[k] != revised[k]}, {"jei_hzn"})
+        self.assertEqual(revised["jei_hzn"],
+                         "0eae54e370035f7d7a0640471431b0290e2502220c892ce790423798d8dcdc6f")
+        self.assertEqual(TAB["metadata"]("feedback")["sdk"], TAB["metadata"]("valor")["sdk"])
+
     def test_only_reviewed_module_bytes_and_dependencies_change(self):
         def archive_members(payloads):
             result = {}

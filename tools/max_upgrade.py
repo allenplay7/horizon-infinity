@@ -43,6 +43,27 @@ def check_files(home, rows, pins):
     return problems
 
 
+def activation(home, pins, record):
+    """Report current switches separately from this transaction's consent warnings."""
+    flags = NATIVE["regular"](home / "horizon-mods.txt").read_text(encoding="utf-8-sig")
+    seen = set()
+    enabled = set()
+    for line in flags.splitlines():
+        key, _, value = line.partition(":")
+        project = key.removeprefix("mod.")
+        if (not key.startswith("mod.") or project not in pins or project in seen
+                or value not in {"true", "false"}):
+            raise ValueError(f"Unexpected or duplicate activation flag: {line}")
+        seen.add(project)
+        if value == "true":
+            enabled.add(project)
+    native = {k for k, pin in pins.items() if pin["kind"] == "native-mod"}
+    return {"enabled": len(enabled), "native_enabled": len(native & enabled),
+            "native_disabled": sorted(native - enabled),
+            "content_disabled": sorted(pins.keys() - native - enabled),
+            "withheld_at_last_install": len(record.get("held_off", []))}
+
+
 def audit(home, target):
     home = NATIVE["NATIVE"]["directory"](home.absolute())
     pins = TAB["pins"](target)
@@ -55,7 +76,8 @@ def audit(home, target):
     defaults = REGISTERED["check_overrides"](home, pack)
     problems = check_files(home, REGISTERED["read"](home / "mod-browser.json")["entries"], pins)
     return {"version": pack["version"], "record_matches": True, "expected": len(pins),
-            "verified": len(pins) - len(problems), "mismatches": problems, "defaults": defaults}
+            "verified": len(pins) - len(problems), "mismatches": problems, "defaults": defaults,
+            "activation": activation(home, pins, record)}
 
 
 def main():

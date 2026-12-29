@@ -1,5 +1,6 @@
 """Exercise the Max maintainer smoke workflow without running a launcher."""
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import runpy
@@ -10,6 +11,43 @@ from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
 TOOL = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/max_import.py"))
+
+
+class LocalArchiveFormatTests(unittest.TestCase):
+    def setUp(self):
+        self.fields = dict(horizon="a" * 40, mixins="b" * 40, game="26.4.1")
+        self.row = dict(api="native-1/" + "a" * 40 + "/" + "b" * 40, game="26.4.1", version="1.0.0")
+
+    def package(self, native=True):
+        doc = 'id = "viewer"\nversion = "1.0.0"\napi = "0.2"\n'
+        if native:
+            doc += "[native]\n" + "".join(f'{k} = "{v}"\n' for k, v in self.fields.items())
+        output = BytesIO()
+        with ZipFile(output, "w") as archive:
+            archive.writestr("horizon-mod.toml", doc)
+        return output.getvalue()
+
+    def test_matching_native_and_data_rows(self):
+        TOOL["check_local_format"]("viewer", "native-mod", self.row, self.package())
+        TOOL["check_local_format"]("viewer", "mod", dict(self.row, api="0.2"), self.package(False))
+
+    def test_same_archive_hash_cannot_hide_a_stale_native_api(self):
+        for old in ("a", "b"):
+            api = self.row["api"].replace(old * 40, "c" * 40)
+            with self.subTest(api=api), self.assertRaisesRegex(ValueError, "format differs.*viewer"):
+                TOOL["check_local_format"]("viewer", "native-mod", dict(self.row, api=api), self.package())
+
+    def test_bad_kind_game_identity_and_incomplete_pins(self):
+        for changes in (dict(version="1.0.1"), dict(game="26.3")):
+            with self.assertRaises(ValueError):
+                TOOL["check_local_format"]("viewer", "native-mod", dict(self.row, **changes), self.package())
+        with self.assertRaisesRegex(ValueError, "kind"):
+            TOOL["check_local_format"]("viewer", "mod", self.row, self.package())
+        with self.assertRaisesRegex(ValueError, "ID or version"):
+            TOOL["check_local_format"]("other", "native-mod", self.row, self.package())
+        del self.fields["mixins"]
+        with self.assertRaisesRegex(ValueError, "native format"):
+            TOOL["check_local_format"]("viewer", "native-mod", self.row, self.package())
 
 
 class ImportSmokeTests(unittest.TestCase):

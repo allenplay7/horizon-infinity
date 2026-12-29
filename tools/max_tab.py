@@ -30,7 +30,8 @@ PLACEMENT_FEATURES = {
     "regions_unexplored": ("mineral_pool", "moss_patch_with_water", "moss_patch_with_water_rare",
                           "moss_patch_with_water_uncommon"),
 }
-NIGHTLY_TARGETS = ("nightly", "valor")
+VALOR_TARGETS = ("valor", "feedback")
+NIGHTLY_TARGETS = ("nightly", *VALOR_TARGETS)
 FLOWERS_TARGETS = ("flowers", "unified", *NIGHTLY_TARGETS)
 ATLAS_TARGETS = ("atlas", "unified", *NIGHTLY_TARGETS)
 PREFLIGHT_TARGETS = ("preflight", "flowers", "atlas", "unified", *NIGHTLY_TARGETS)
@@ -156,7 +157,7 @@ def pins(target):
             raise ValueError("Unexpected changes in the Nightly native refresh")
         native = native | {key: patch[key] for key in NIGHTLY_PORTS}
         content = content | {NIGHTLY_HARVEST: patch[NIGHTLY_HARVEST]}
-    if target == "valor":
+    if target in VALOR_TARGETS:
         patch = LOCK["valor"]["replace"]
         if (patch.keys() != {"vaststar", "infinity_workshop_capstone"}
                 or patch["vaststar"]["version"] != content["vaststar"]["version"]
@@ -164,6 +165,12 @@ def pins(target):
                 or any(p["sha256"] == content[k]["sha256"] for k, p in patch.items())):
             raise ValueError("Expected the public Vast Star and revised Capstone pair")
         content = content | patch
+    if target == "feedback":
+        patch = LOCK[target]["replace"]
+        if (patch.keys() != {"jei_hzn"} or "jei_hzn" not in native
+                or any(patch["jei_hzn"][f] == native["jei_hzn"][f] for f in ("version", "sha256"))):
+            raise ValueError("Expected a new native JEI version and archive only")
+        native = native | patch
     result = {}
     for key, pin in sorted((content | native).items()):
         if (set(pin) != {"version", "sha256"} or not pin["version"]
@@ -307,7 +314,12 @@ def native_sources(target):
     if target in LOOT:
         result["lootr"] = LOCK["loot"]["lootr_source"]
     if target in STATION_TARGETS:
-        digest = LOCK["preflight" if target in PREFLIGHT_TARGETS else "station"]["jei_source"]
+        baseline = "preflight" if target in PREFLIGHT_TARGETS else "station"
+        digest = LOCK[baseline]["jei_source"]
+        if target == "feedback":
+            if digest == LOCK[target]["jei_source"]:
+                raise ValueError("Expected updated JEI feedback sources")
+            digest = LOCK[target]["jei_source"]
         if not re.fullmatch("[a-f0-9]{64}", digest):
             raise ValueError("Invalid JEI station source hash")
         result["jei_hzn"] = digest

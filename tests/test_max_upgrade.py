@@ -14,6 +14,32 @@ class LauncherReceipts(unittest.TestCase):
         self.data = json.loads(Path(__file__).with_name("max-atlas.json").read_bytes())
         self.tab = TOOL["TAB"]
 
+    def test_feedback_upgrade_distinguishes_install_warnings_from_switches(self):
+        data = json.loads(Path(__file__).with_name("max-feedback.json").read_bytes())
+        target = self.tab["metadata"]("feedback")
+        self.assertEqual(data["launcher_ui"]["sha256"], target["sha256"])
+        self.assertEqual(set(data["launcher_ui"]["theme_flags"]), {"glass", "blocky"})
+        for row in data["launcher_ui"]["theme_flags"].values():
+            self.assertTrue(row["record_at_100"] and row["home_selected"] and row["selected_in_stock_cli"])
+            self.assertEqual((row["verified"], row["enabled"], row["held_native"]), (119, 86, 33))
+        for run, enabled, off, warnings in (("fresh", 86, 33, 33), ("stock", 86, 33, 0),
+                                            ("activated", 119, 0, 33)):
+            sample = data["upgrade"][run]
+            self.assertEqual((sample["version"], sample["verified"]), (target["version"], 119))
+            self.assertEqual((sample["enabled"], sample["native_disabled"],
+                              sample["withheld_at_last_install"]), (enabled, off, warnings))
+        self.assertTrue(data["upgrade"]["proposal"]["zip_notice"])
+        self.assertEqual(len(data["upgrade"]["proposal"]["inactive"]), 3)
+        self.assertEqual(data["player"]["decode_errors"], 0)
+        self.assertEqual(data["runtime_check"]["excluded"], [])
+        self.assertEqual(data["runtime_check"]["dedicated"]["mods"], 104)
+        self.assertEqual(data["jei"]["version"], self.tab["pins"]("feedback")["jei_hzn"]["version"])
+        self.assertTrue(data["jei"]["untouched_slots"])
+        self.assertEqual(data["jei"]["glass_panes"]["saved"], 17)
+        self.assertEqual(data["jei"]["shift_plus"]["crafting_tables_by_output_click"], [1, 2])
+        self.assertEqual(data["jei"]["saved_inventory"]["minecraft:netherite_sword"], 1)
+        self.assertEqual(data["jade"]["smithing"]["aim"], "minecraft:smithing_table")
+
     def test_valor_upgrades_verify_bytes_and_the_active_pack_selection(self):
         data = json.loads(Path(__file__).with_name("max-valor.json").read_bytes())
         replay = data["upgrades"]
@@ -128,6 +154,24 @@ class AuditTests(unittest.TestCase):
 
     def check(self):
         return TOOL["check_files"](self.home, [self.entry], self.pins)
+
+    def test_upgrade_keeps_native_mods_off_without_another_warning(self):
+        flags = self.home / "horizon-mods.txt"
+        self.pins["data"] = {"kind": "mod"}
+        flags.write_text("mod.data:true\n", encoding="utf-8-sig")
+        actual = TOOL["activation"](self.home, self.pins, {})
+        self.assertEqual(actual, {"enabled": 1, "native_enabled": 0, "native_disabled": ["test"],
+                                  "content_disabled": [], "withheld_at_last_install": 0})
+        flags.write_text("mod.data:false\nmod.test:true\n")
+        actual = TOOL["activation"](self.home, self.pins, {"held_off": ["Test"]})
+        self.assertEqual(actual, {"enabled": 1, "native_enabled": 1, "native_disabled": [],
+                                  "content_disabled": ["data"], "withheld_at_last_install": 1})
+
+    def test_upgrade_rejects_ambiguous_switches(self):
+        for line in ("mod.test:true\nmod.test:false", "mod.unknown:true", "test:true", "mod.test:yes"):
+            (self.home / "horizon-mods.txt").write_text(line)
+            with self.subTest(line=line), self.assertRaisesRegex(ValueError, "activation flag"):
+                TOOL["activation"](self.home, self.pins, {})
 
     def test_unchanged_version_old_bytes_and_old_ledger(self):
         self.assertEqual(self.check(), {})
