@@ -14,11 +14,11 @@ jobs:
       matrix:
         include:
           - issue: 29712
-            sha: 0138e721ded56efdef0b9bc93b786843c3176b33
+            sha: ea0813e8ec80d69a62e59c0db3595c2941b253f3
           - issue: 29713
-            sha: 9d428805da23e3f2e4c58af7f8af883a83ed33cc
+            sha: 5d817a6441b0244ef8f3ed7c3890b30a0c48ba2f
     env:
-      REVIEW_BASE: de5d75a863686cb7a74b1767b4f3e87e759daa03
+      REVIEW_BASE: 42ff4a523094b537a94fd24d7ad9fbe9fc6c2422
       CARGO_INCREMENTAL: '0'
       RUSTUP_TOOLCHAIN: stable
       HORIZON_NO_SCCACHE: '1'
@@ -75,6 +75,7 @@ jobs:
           if [[ "$ISSUE" == 29712 ]]; then
             run_tests horizon-client game::functions::tests::structure_tag_suggestions_bind_nested_tags_and_skip_invalid_definitions
             run_tests horizon-client game::functions::tests::structure_tag_suggestions_follow_pack_order_and_replace_on_reload
+            run_tests horizon-world worldgen::tags::tests::invalid_replacement_keeps_entries_and_codec_error_can_create_empty_tag
           else
             run_tests horizon-client game::functions::tests::loot_worldgen_tags_follow_selected_pack_definitions
             run_tests horizon-client game::functions::tests::loot_worldgen_tags_distinguish_empty_and_unavailable_registries
@@ -114,3 +115,17 @@ jobs:
           else
             cargo +stable clippy --locked -p horizon-client -p horizon-client-render -p horizon-world --lib -- -D warnings
           fi
+  author-check:
+    name: "Author self-check #${{ matrix.issue }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - issue: 29712
+            sha: ea0813e8ec80d69a62e59c0db3595c2941b253f3
+          - issue: 29713
+            sha: 5d817a6441b0244ef8f3ed7c3890b30a0c48ba2f
+    uses: ./.github/workflows/worldgen-author-check.yml
+    with:
+      candidate: ${{ matrix.sha }}
+      base: 42ff4a523094b537a94fd24d7ad9fbe9fc6c2422
