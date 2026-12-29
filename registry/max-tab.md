@@ -32,7 +32,9 @@ Under **Offer**, the summoning player should fill all four bowls. Follow **Summo
 
 In [Spirit Hall](../tests/max-spirit-hall.json), we smelted copper, iron and gold dust plus raw silver, then crafted a silver sword and all seven guide recipes. In a [solo copy](../tests/max-foliot.json) we marked all 24 chalk squares, placed four unlit candles, filled the four outer bowls and summoned the Janitor at the golden bowl. We set a base and deposit chest, then put the calling book away. The Janitor delivered an amethyst shard. After a complete restart it delivered an emerald to the same chest without rebinding.
 
-This was an assisted test with supplied ingredients, purified chalk, candles, containers and test drops. The Arcane network challenge stays manual. It gives no automatic XP. Multiplayer summoning and the full gathering route remain untested.
+We then moved a copy to a [local dedicated server](../tests/max-foliot-guests.json) with 104 server packages. Two new guests joined with 119 mods each. Both saw the solo layout in the J guide. The summoner stayed offline. One guest dropped a prismarine shard. The same Janitor collected it and brought it to the original chest. The saved chest contained exactly one of each of the three items and the absent player’s data stayed byte-identical. Keep the area loaded for this test.
+
+These were assisted tests with supplied ingredients, purified chalk, candles, containers and test drops. The Arcane network challenge stays manual. It gives no automatic XP. Multiplayer summoning and the full gathering route remain untested.
 
 ### Try a filtered XNet line
 

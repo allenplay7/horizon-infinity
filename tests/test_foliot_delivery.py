@@ -31,6 +31,24 @@ class FoliotDeliveryTests(unittest.TestCase):
         for field in ("advancements", "claims"):
             self.assertEqual(run[field], parent[field])
 
+    def test_guests_reuse_the_bound_worker_with_the_owner_offline(self):
+        run = self.run_data
+        server = load("tests/max-foliot-guests.json")
+        for field in ("version", "sha256", "engine", "deposit"):
+            self.assertEqual(server[field], run[field])
+        for flag in ("owner_offline", "owner_data_unchanged", "original_foliot", "saved"):
+            self.assertIs(server[flag], True)
+        self.assertEqual(server["server_mods"], 104)
+        self.assertEqual(len(server["guests"]), 2)
+        self.assertEqual(len({peer["guest"] for peer in server["guests"]}), 2)
+        for peer in server["guests"]:
+            self.assertEqual((peer["mods"], peer["mode"], peer["decode_errors"]), (119, 0, 0))
+            self.assertTrue(peer["matched_map"])
+        self.assertEqual(server["before"], run["delivery"][-1]["chest"])
+        self.assertEqual(server["dropped"], "minecraft:prismarine_shard")
+        self.assertNotIn(server["dropped"], server["before"])
+        self.assertEqual(server["after"], server["before"] | {server["dropped"]: 1})
+
     def test_two_maps_match_the_played_layout(self):
         run = self.run_data
         web = (ROOT / "progression/atlas-foliot.js").read_text(encoding="utf8")
