@@ -1,6 +1,7 @@
 """Assemble the offline quest map from the exact Max advancements and field guide."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,6 +11,28 @@ PAGE = ROOT / "docs" / "atlas.html"
 
 def read(name):
     return json.loads((SRC / name).read_bytes())
+
+
+def recipes_for(goals):
+    recipes = read("atlas-recipes.json")
+    known = set()
+    identifier = re.compile(r"[a-z0-9_.-]+:[a-z0-9_.-]+(?:/[a-z0-9_.-]+)*")
+    for key, entries in recipes.items():
+        if key not in goals or not isinstance(entries, list) or not entries:
+            raise ValueError(f"Unknown or empty recipe group {key}")
+        for entry in entries:
+            if not isinstance(entry, dict) or set(entry) != {"title", "result", "yield", "grid", "note"}:
+                raise ValueError(f"Invalid recipe fields at {key}")
+            grid, result = entry["grid"], entry["result"]
+            if (not isinstance(grid, list) or len(grid) != 9 or not any(grid)
+                    or not isinstance(result, str) or result in known
+                    or not identifier.fullmatch(result)
+                    or not all(cell is None or isinstance(cell, str) and identifier.fullmatch(cell) for cell in grid)
+                    or type(entry["yield"]) is not int or entry["yield"] < 1
+                    or not all(isinstance(entry[k], str) and entry[k].strip() for k in ("title", "note"))):
+                raise ValueError(f"Invalid crafting grid at {key}")
+            known.add(result)
+    return recipes
 
 
 def catalog():
@@ -60,6 +83,16 @@ def catalog():
     if (set(guides) != listed or listed != expected | set(legacy)
             or len(expected) != 36 or len(listed) != 48):
         raise ValueError("Guide and Max progression no longer agree")
+    recipes = recipes_for(listed)
+    by_result = {recipe["result"]: recipe for group in recipes.values() for recipe in group}
+    for chapter in chapters:
+        for goal in chapter["nodes"]:
+            group = list(recipes.get(goal["id"], []))
+            for item in goal["items"]:
+                if item in by_result and by_result[item] not in group:
+                    group.append(by_result[item])
+            if group:
+                goal["recipes"] = group
     return chapters
 
 
@@ -67,7 +100,7 @@ def render():
     doc = (SRC / "atlas.html").read_text(encoding="utf8")
     data = json.dumps(catalog(), ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     for key, value in [("DATA", data), *[(name, (SRC / name).read_text(encoding="utf8"))
-                                         for name in ("atlas.css", "atlas-icons.js", "atlas-machines.js", "atlas.js")]]:
+                                         for name in ("atlas.css", "atlas-icons.js", "atlas-machines.js", "atlas-farm-icons.js", "atlas.js")]]:
         marker = "<!-- " + key + " -->"
         if doc.count(marker) != 1:
             raise ValueError(f"Invalid marker {key}")

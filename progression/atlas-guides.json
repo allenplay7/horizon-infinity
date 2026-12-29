@@ -216,7 +216,14 @@
       "Harvest mature crops and replant immediately so the rows keep producing.",
       "Set a chest at the field edge and reserve some of each crop."
     ],
-    "tip": "Leave walking paths between rows to make harvesting and replanting easier."
+    "tip": "Leave walking paths between rows to make harvesting and replanting easier.",
+    "extra": {
+      "title": "Set up the beds",
+      "steps": [
+        "Fill a bucket from a water source and pour it into a channel between the beds. Hoe the dirt beside it.",
+        "Harvest mature wheat, carrots and potatoes. Hold all three together before replanting. Give cabbage its own row and save a carrot for Cabbage Rolls."
+      ]
+    }
   },
   "compost_loop": {
     "intro": "Turn spare seeds into a steady supply of bone meal.",
@@ -225,7 +232,14 @@
       "Place an output hopper below and aim it into a chest.",
       "Load the input and use the bone meal on a separate crop."
     ],
-    "tip": "Reserve enough seeds to replant before feeding the surplus to the composter."
+    "tip": "Reserve enough seeds to replant before feeding the surplus to the composter.",
+    "extra": {
+      "title": "Stack the compost station",
+      "steps": [
+        "Start with the output chest. Crouch and place a hopper aimed into it, put the composter directly above that hopper, then crouch and aim the upper hopper down into the composter.",
+        "Leave both hoppers unpowered. Put spare wheat seeds into the upper hopper and give the composter time to fill. Collect bone meal from the chest."
+      ]
+    }
   },
   "enchanting_basics": {
     "intro": "Use a spare book to learn what your enchanting setup offers.",
@@ -396,7 +410,15 @@
       "Connect the Storage Controller to the same drawer arrangement and try depositing items.",
       "Use a single compressible material to learn what the drawer can withdraw."
     ],
-    "tip": "Gather both blocks in your inventory before placing them for the advancement."
+    "tip": "Gather both blocks in your inventory before placing them for the advancement.",
+    "extra": {
+      "title": "Link and stock the drawer",
+      "steps": [
+        "Right-click the Storage Controller with the Linking Tool, then right-click the nearby Simple Compacting Drawer with the same tool.",
+        "Right-click the drawer front with quartz to set its material. The quartz and quartz block slots draw from one shared stock.",
+        "Take one block from the drawer menu to spend four quartz. The controller can report five items when it counts both forms together."
+      ]
+    }
   },
   "field_relay": {
     "intro": "Set up a supply link you can open away from the workshop.",
@@ -437,7 +459,14 @@
       "Craft the pad and oak drawer, then take them to camp together.",
       "Use the pad for field repairs and assign the drawer to common components."
     ],
-    "tip": "Keep logs and spare planks in the drawer for replenishing camp supplies."
+    "tip": "Keep logs and spare planks in the drawer for replenishing camp supplies.",
+    "extra": {
+      "title": "Use the portable bench",
+      "steps": [
+        "Hold the Crafting Pad and use it to open a crafting grid away from camp.",
+        "Carry the pad and the Storage Delight Oak Drawer together before placing the drawer."
+      ]
+    }
   },
   "road_rations": {
     "intro": "Cook something you can carry between the workshop and the next ruin.",
@@ -446,7 +475,14 @@
       "Load one cabbage and one carrot by hand. A potato or beetroot also works as the filling.",
       "Collect the cooked Cabbage Rolls and save some for your next trip."
     ],
-    "tip": "This meal needs no serving bowl."
+    "tip": "This meal needs no serving bowl.",
+    "extra": {
+      "title": "Cook a roll over magma",
+      "steps": [
+        "Put a magma block directly under the pot. Open the pot and put one cabbage and one carrot into separate ingredient slots.",
+        "Leave the serving-container slot empty. Take the Cabbage Rolls from the output slot when cooking finishes."
+      ]
+    }
   },
   "supper_station": {
     "intro": "Leave a corner of camp for meal prep before you run farther afield.",
@@ -455,7 +491,14 @@
       "Put the Cooking Pot above a heat source where it will stay supplied.",
       "Keep a chest nearby for raw produce and completed meals."
     ],
-    "tip": "Gather both workstations in your inventory before placing them for the advancement."
+    "tip": "Gather both workstations in your inventory before placing them for the advancement.",
+    "extra": {
+      "title": "Prepare the pot",
+      "steps": [
+        "Fill an empty bucket from a water source and use the water bucket in the center of the crafting grid.",
+        "Place the Cooking Pot directly on a magma block. Open the pot and check its heat indicator before loading ingredients."
+      ]
+    }
   },
   "signal_cabinet": {
     "intro": "The first Beacon component pair combines computing and workshop storage.",

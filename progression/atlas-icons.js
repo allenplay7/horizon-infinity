@@ -338,7 +338,7 @@ const pixelCache=new Map()
 function pixel(name){
   if (pixelCache.has(name)) return pixelCache.get(name)
   const [base,palette]=variants[name]||[name,{}]
-  const rows=sprites[base]||machineIcon(base)
+  const rows=sprites[base]||machineIcon(base)||farmIcon(base)
   if(!rows) throw Error('Missing icon '+name)
   const paths={}
   rows.forEach((row,y)=>{

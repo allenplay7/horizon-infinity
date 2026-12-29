@@ -122,6 +122,60 @@ class AtlasTests(unittest.TestCase):
         self.assertGreaterEqual(receipt["total_xp_after_restart"], receipt["milestone_xp"])
         self.assertEqual(receipt["inventory_after_restart"]["ironfurnaces:iron_furnace"], 1)
 
+    def test_harvest_quest_route_reload_and_locked_trial(self):
+        report = json.loads((ROOT / "tests/max-harvest.json").read_bytes())
+        lock = json.loads((ROOT / "registry/max-drawer-trial.json").read_bytes())
+        for key in lock:
+            self.assertEqual(report[key], lock[key], key)
+        cli = report["stock_cli"]
+        self.assertEqual(cli["verified"], cli["enabled"] + cli["native_held"])
+        self.assertEqual(cli["verified"], 119)
+        goals = {g["advancement"]: g for g in build_atlas.catalog()[1]["nodes"] if "advancement" in g}
+        start, saved = report["before"], report["after_reload"]
+        self.assertEqual(start["saved_mods"], saved["saved_mods"])
+        self.assertEqual(saved["saved_mods"], cli["verified"])
+        self.assertEqual(set(start["completed"]) | goals.keys(), set(saved["completed"]))
+        self.assertEqual(len(goals), len(report["achievements"]))
+        self.assertEqual({step["advancement"] for step in report["achievements"]}, goals.keys())
+        for step in report["achievements"]:
+            goal = goals[step["advancement"]]
+            self.assertEqual(step["xp"], goal["xp"])
+            self.assertEqual(set(goal["items"]), step["inventory"].keys())
+            for item in goal["items"]:
+                self.assertGreaterEqual(step["inventory"][item], goal["counts"][item]["min"])
+        self.assertEqual(saved["xp"] - start["xp"], sum(g["xp"] for g in goals.values()))
+        drawer = report["compaction"]
+        self.assertEqual(drawer["quartz_remaining"] + 4 * drawer["blocks_withdrawn"], drawer["quartz_deposited"])
+        icons = report["models"]
+        self.assertEqual(sum(icons["missing_before"]), 39)
+        self.assertEqual(icons["unchanged_controls"] + 39, sum(icons["chest_sizes"]))
+        self.assertEqual(sum(icons["missing_after"]), 0)
+
+    def test_recipes_are_shared_and_drawer_variants_keep_separate_layouts(self):
+        quests = {g["id"]: g for chapter in build_atlas.catalog() for g in chapter["nodes"]}
+        recipes = {k: {c["result"]: c for c in q.get("recipes", [])} for k, q in quests.items()}
+        self.assertEqual(recipes["workshop"]["minecraft:hopper"], recipes["compost_loop"]["minecraft:hopper"])
+        kitchen = recipes["pack_the_bench"]["storagedelight:oak_drawer"]
+        drawer = recipes["bulk_workshop"]["functionalstorage:oak_1"]
+        self.assertEqual(kitchen["grid"].count("minecraft:oak_trapdoor"), 3)
+        self.assertEqual(drawer["grid"][4], "minecraft:chest")
+        pot = recipes["supper_station"]["farmersdelight:cooking_pot"]
+        self.assertEqual(pot["grid"][4], "minecraft:water_bucket")
+        self.assertEqual(pot["grid"].count("minecraft:iron_ingot"), 5)
+        self.assertEqual(recipes["camp_kit"]["minecraft:torch"]["yield"], 4)
+        self.assertEqual(len(set().union(*recipes.values())), 19)
+
+    def test_bad_recipe_or_unreachable_group_is_rejected(self):
+        recipe = build_atlas.read("atlas-recipes.json")["camp_kit"][0]
+        bad = [dict(grid=[None] * 9), dict(grid=["a:b"]), dict(grid=["b"] * 9),
+               dict(title=" "), dict(result="unqualified"), {"yield": True}, {"yield": 0}]
+        groups = [{"camp_kit": [recipe | fields]} for fields in bad]
+        groups += [{"camp_kit": [recipe, recipe]}, {"missing": [recipe]}, {"camp_kit": []}]
+        for sample in groups:
+            with self.subTest(sample=sample), patch.object(build_atlas, "read", return_value=sample):
+                with self.assertRaises(ValueError):
+                    build_atlas.recipes_for({"camp_kit"})
+
     def test_browser_output_matches_catalog(self):
         rendered = build_atlas.render()
         self.assertEqual(build_atlas.PAGE.read_bytes(), rendered)
@@ -131,7 +185,7 @@ class AtlasTests(unittest.TestCase):
             re.DOTALL,
         )
         self.assertIn(build_atlas.catalog(), [json.loads(payload) for payload in payloads])
-        for marker in ("DATA", "atlas.css", "atlas-icons.js", "atlas-machines.js", "atlas.js"):
+        for marker in ("DATA", "atlas.css", "atlas-icons.js", "atlas-machines.js", "atlas-farm-icons.js", "atlas.js"):
             self.assertNotIn(f"<!-- {marker} -->".encode(), rendered)
 
     def test_rust_table_uses_same_catalog_and_links(self):

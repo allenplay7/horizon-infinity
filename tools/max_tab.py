@@ -44,7 +44,7 @@ PROCESS_MODULES = {"infinity_expedition_mechanical", "infinity_materials", "infi
 VALOR_TARGETS = ("valor", *FEEDBACK_TARGETS)
 INTAKE_PORTS = {"ironfurnaces_foundry", "lootr"}
 NIGHTLY_TARGETS = ("nightly", *VALOR_TARGETS)
-TRIAL_TARGETS = ("panels", "inscriber", "zoom", "jade", "quest-atlas")
+TRIAL_TARGETS = ("panels", "inscriber", "zoom", "jade", "quest-atlas", "drawers")
 FLOWERS_TARGETS = ("flowers", "unified", *NIGHTLY_TARGETS)
 ATLAS_TARGETS = ("atlas", "unified", *NIGHTLY_TARGETS)
 PREFLIGHT_TARGETS = ("preflight", "flowers", "atlas", "unified", *NIGHTLY_TARGETS)
@@ -69,6 +69,8 @@ def registry_version(value):
 
 
 def pins(target):
+    if target == "drawers":
+        return pins("quest-atlas")
     if target in TRIAL_TARGETS:
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))
         name = "panel" if target == "panels" else target.replace("-", "_")
@@ -432,7 +434,7 @@ def overlays(source, worlds, *, art=False, atlas=False, nightly=False):
 
 
 def native_sources(target):
-    if target in ("inscriber", "zoom", "jade", "quest-atlas"):
+    if target in ("inscriber", "zoom", "jade", "quest-atlas", "drawers"):
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))
         return trial["inscriber_sources"]()
     result = LOCK["native_sources"].copy()
@@ -512,7 +514,17 @@ def juicer_overlay(raw):
     return result
 
 
+def drawer_trial():
+    return json.loads((ROOT / "registry/max-drawer-trial.json").read_bytes())
+
+
 def metadata(target):
+    if target == "drawers":
+        trial = drawer_trial()
+        parent = metadata("quest-atlas")
+        if trial["parent_sha256"] != parent["sha256"]:
+            raise ValueError("Unexpected drawer trial parent")
+        return parent | {key: trial[key] for key in ("version", "sha256")}
     if target == "quest-atlas":
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["QUEST_ATLAS"]
         return metadata("jade") | {key: trial[key] for key in ("version", "sha256")}

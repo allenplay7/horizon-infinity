@@ -19,7 +19,7 @@ MAX_SNAPSHOTS = 200
 PLAYER_NAME = re.compile(r"[A-Za-z0-9_]{1,16}")
 PLAYER_UUID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", re.IGNORECASE | re.ASCII)
 
-# Milestone IDs in the reviewed Max 119.8.26 advancement modules.
+# Milestone IDs shared by the reviewed Max 119.8.26 and 119.8.27 modules.
 MILESTONES = {
     "infinity_expedition": (
         "bulk_grid", "camp_kit", "conductors", "dark_archive", "enchanting_basics",
@@ -110,6 +110,34 @@ def snapshots(home):
             count += 1
             if count == MAX_SNAPSHOTS:
                 return
+
+
+def default_snapshots(user_home):
+    """Prefer the newer profile only when it has a readable advancement snapshot."""
+    for profile in ("Max1827", "Max1826"):
+        home = user_home / "HorizonInfinity" / profile / PACK_HOME
+        current = user_home
+        for part in home.relative_to(user_home).parts:
+            current /= part
+            if not plain_path(current, stat.S_ISDIR):
+                break
+        else:
+            saved = list(snapshots(home))
+            if saved:
+                return profile, home, saved
+    return "Max1826", user_home / "HorizonInfinity" / "Max1826" / PACK_HOME, []
+
+
+def check_default_cache(root, directory):
+    """Keep automatic cache writes in their selected profile."""
+    depth = len(directory.relative_to(root).parts)
+    for path in (*reversed(directory.parents[:depth]), directory):
+        try:
+            path.lstat()
+        except FileNotFoundError:
+            return
+        if not plain_path(path, stat.S_ISDIR):
+            raise ValueError("The default atlas cache must use regular directories.")
 
 
 def world_key(world):
@@ -245,7 +273,6 @@ def write_atlas(output, document):
 
 def main(argv=None):
     local_app_data = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData/Local")
-    profile = Path.home() / "HorizonInfinity/Max1826"
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--home", type=Path, help="Max instance home containing the saves directory (default)")
@@ -260,12 +287,19 @@ def main(argv=None):
     if args.roster is not None and args.world is None:
         parser.error("--roster requires --world.")
     player = args.player.lower() if args.player is not None else None
-    home = args.home or profile / PACK_HOME
-    input_root = args.world or home
+    profile = "Max1826"
+    home = args.home
     try:
+        saved = None
+        automatic = args.home is None and args.world is None
+        if automatic:
+            profile, home, saved = default_snapshots(Path.home())
+        input_root = args.world or home
         output = args.output
         if output is None:
-            local_atlas = local_app_data / "HorizonInfinity/Max1826"
+            local_atlas = local_app_data / "HorizonInfinity" / profile
+            if automatic:
+                check_default_cache(local_app_data, local_atlas)
             if args.world:
                 scope = world_key(args.world)
                 suffix = f"-{player_label(scope, player).removeprefix('Player ')}" if player is not None else ""
@@ -277,8 +311,11 @@ def main(argv=None):
         if args.roster is not None and args.roster.resolve() == output.resolve():
             raise ValueError("Choose an output file separate from the roster.")
         roster = read_roster(args.roster) if args.roster is not None else None
-        local_saves = dedicated_snapshots(args.world, player, roster) if args.world else list(snapshots(home))
-        write_atlas(output, render(ATLAS, local_saves))
+        if args.world:
+            saved = dedicated_snapshots(args.world, player, roster)
+        elif saved is None:
+            saved = list(snapshots(home))
+        write_atlas(output, render(ATLAS, saved))
     except (OSError, ValueError, RuntimeError) as error:
         parser.exit(1, f"Could not create the local atlas. {error}\n")
     if not args.no_browser:

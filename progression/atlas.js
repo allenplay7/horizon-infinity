@@ -120,18 +120,19 @@ function drawMap(){
   $('chart').innerHTML='<svg id="trails" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+paths.join('')+'</svg>'+markers.join('')
 }
 const items={
-  crafting_table:'bench',stone_pickaxe:'pick',torch:'torch',iron_ingot:'ingot',copper_ingot:'copper',redstone:'redstone',
-  furnace:'furnace',hopper:'hopper',chest:'chest',craftingpad:'bench',oak_drawer:'crate',wheat:'wheat',carrot:'leaf',potato:'bread',
-  cutting_board:'bench',cooking_pot:'pot',storage_controller:'terminal',simple_compacting_drawer:'crate',
+  crafting_table:'crafting_table',stone_pickaxe:'stone_pickaxe',torch:'torch',iron_ingot:'iron_ingot',copper_ingot:'copper',redstone:'redstone',
+  furnace:'furnace',hopper:'hopper',chest:'chest',craftingpad:'craftingpad',oak_drawer:'oak_drawer',wheat:'wheat',carrot:'carrot',potato:'potato',
+  cutting_board:'cutting_board',cooking_pot:'cooking_pot',storage_controller:'storage_controller',simple_compacting_drawer:'simple_compacting_drawer',
+  iron_furnace:'iron_furnace',cabbage_rolls:'cabbage_rolls',composter:'composter',
   vibration_chamber:'gear',energy_cell:'bolt',heat_generator:'fire',basic_universal_cable:'circuit',basic_energy_cube:'bolt',
   metallurgic_infuser:'furnace',alloy_infused:'alloy',enrichment_chamber:'gear',energized_smelter:'furnace',
   drive:'drive',terminal:'terminal',item_storage_cell_1k:'chip',pattern_provider:'terminal',molecular_assembler:'gear',
   '1k_crafting_storage':'drive',item_storage_cell_16k:'chip',enchanting_table:'book',lapis_lazuli:'crystal',
-  quartz:'crystal',blaze_rod:'rod',dimensional_chest:'ender',dragon_breath:'potion',shulker_shell:'shard',
+  quartz:'quartz',blaze_rod:'rod',dimensional_chest:'ender',dragon_breath:'potion',shulker_shell:'shard',
   electrolytic_separator:'gear',basic_chemical_tank:'water',computer_advanced:'terminal',elevator_white:'gear',
   netherite_ingot:'ingot',engineering_processor:'chip',echo_shard:'shard',nether_star:'core'
 }
-const itemNames={drive:'ME Drive',terminal:'ME Terminal',oak_drawer:'Oak Drawer',craftingpad:'Crafting Pad', 'ts.crafting_terminal':'Crafting Terminal',computer_advanced:'Advanced Computer',ingot_uranium:'Uranium Ingot',alloy_infused:'Infused Alloy',elevator_white:'White Elevator',item_storage_cell_1k:'1k ME Item Storage Cell',item_storage_cell_16k:'16k ME Item Storage Cell',pattern_provider:'ME Pattern Provider',relay:'Resonance Relay',dragon_breath:"Dragon’s Breath"}
+const itemNames={drive:'ME Drive',terminal:'ME Terminal',oak_drawer:'Oak Drawer',oak_1:'Oak Drawer',quartz:'Nether Quartz',quartz_block:'Block of Quartz',craftingpad:'Crafting Pad', 'ts.crafting_terminal':'Crafting Terminal',computer_advanced:'Advanced Computer',ingot_uranium:'Uranium Ingot',alloy_infused:'Infused Alloy',elevator_white:'White Elevator',item_storage_cell_1k:'1k ME Item Storage Cell',item_storage_cell_16k:'16k ME Item Storage Cell',pattern_provider:'ME Pattern Provider',relay:'Resonance Relay',dragon_breath:"Dragon’s Breath"}
 // Older in-game labels remain searchable in the browser.
 const aliases={oak_drawer:'Oak Kitchen Drawer'}
 function itemName(key){
@@ -142,11 +143,50 @@ function item(key,g){
   return '<div class="item" title="'+html(key)+'">'+pixel(items[short]||g.icon)+html(itemName(short))+'<b>× '+min+'</b></div>'
 }
 const heading=t=>'<h3 class="eyebrow">'+t+'</h3>'
+function showRecipes(g){
+  const group=g.recipes
+  const sources={minecraft:'Minecraft',functionalstorage:'Functional Storage',storagedelight:'Storage Delight',
+    craftingpad:'Crafting Pad',farmersdelight:'Farmer’s Delight',ironfurnaces:'Iron Furnaces'}
+  const art=id=>{
+    const name=id.split(':')[1]
+    return pixel(items[name]||name)
+  }
+  const label=id=>html(itemName(id.split(':')[1]))
+  dialog('Crafting recipes','<div id="recipeBar" role="group" aria-label="Choose a recipe">'+
+    group.map((r,i)=>'<button type="button" data-recipe="'+i+'" aria-controls="recipeCard" aria-label="'+html(r.title)+'" title="'+html(r.title)+'">'+art(r.result)+'</button>').join('')+
+    '<small id="recipeCount"></small></div><div id="recipeCard" aria-live="polite"></div>')
+  function draw(i){
+    const r=group[i],counts=new Map()
+    for(const key of r.grid)if(key)counts.set(key,(counts.get(key)||0)+1)
+    const mod=r.result.split(':')[0]
+    $('recipeCount').textContent=(i+1)+' / '+group.length
+    $('recipeBar').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+    const cells=r.grid.map((key,j)=>key?'<span data-cell="'+html(key)+'" title="'+label(key)+'" aria-label="Row '+(1+Math.floor(j/3))+', column '+(j%3+1)+', '+label(key)+'" role="img">'+art(key)+'</span>':'<span></span>')
+    const ingredients=Array.from(counts,([key,count])=>'<button data-ingredient="'+html(key)+'" aria-pressed="false" title="Highlight '+label(key)+'">'+art(key)+'<span>'+label(key)+'</span><b>× '+count+'</b></button>')
+    $('recipeCard').innerHTML='<h3>'+html(r.title)+'</h3><div class="recipeSource">'+html(sources[mod]||mod)+'</div>'+
+      '<div class="craftLine"><div class="craftGrid">'+cells.join('')+'</div>'+icon('right')+
+      '<div class="craftResult" title="'+html(r.result)+'">'+art(r.result)+'<b>× '+r.yield+'</b></div></div>'+
+      heading('Select an ingredient to highlight')+'<div class="materials">'+ingredients.join('')+'</div><p>'+html(r.note)+'</p>'
+    const card=$('recipeCard')
+    for(const b of card.querySelectorAll('button'))b.onclick=()=>{
+      const active=b.getAttribute('aria-pressed')==='false'?b.dataset.ingredient:null
+      for(const button of card.querySelectorAll('button'))button.setAttribute('aria-pressed',button.dataset.ingredient===active)
+      for(const cell of card.querySelectorAll('[data-cell]'))cell.classList.toggle('highlight',cell.dataset.cell===active)
+    }
+    $('content').scrollTop=0
+  }
+  $('recipeBar').onclick=e=>{
+    const b=e.target.closest('[data-recipe]')
+    if(b)draw(Number(b.dataset.recipe))
+  }
+  draw(0)
+}
 function detail(){
   const g=selected
   const status=g.gate?'Planned':imported(g)?'Complete in save':done(g)?'Marked complete':g.advancement?'In-game quest':'Field challenge'
   const requirement=g.items.length?heading('In your inventory')+g.items.map(k=>item(k,g)).join(''):
     heading(g.gate?'Availability':'Objective')+'<p>'+html(g.gate||g.manual||('Open '+g.claims+' personal Lootr '+(g.claims===1?'container.':'containers.')))+'</p>'
+  const recipes=g.recipes?'<button id="recipes" aria-haspopup="dialog">'+pixel('crafting_table')+'Crafting recipes <b>'+g.recipes.length+'</b>'+icon('right')+'</button>':''
   const pinText=pinned(g)?'Unpin quest':'Pin quest'
   const steps=g.steps.map((s,i)=>'<label><input type="checkbox" data-step="'+i+'" '+(state.steps.includes(g.id+'/'+i)?'checked':'')+'><span>'+html(s)+'</span></label>').join('')
   const extra=g.extra?'<details><summary>'+html(g.extra.title)+'</summary><ol>'+g.extra.steps.map(s=>'<li>'+html(s)+'</li>').join('')+'</ol></details>':''
@@ -155,11 +195,12 @@ function detail(){
   const action=forward?(live.every(done)?'Review journal':'Next open quest'):'Mark complete'
   const caption=imported(g)?'Confirmed by your loaded save.':g.gate?'Excluded from completion.':done(g)?'Recorded in your journal.':'Journal only. Rewards come from play.'
   $('details').innerHTML='<div class="body"><div class="line"><small>'+icon(done(g)?'check':g.gate?'lock':'star')+status+'</small><button class="square" aria-label="'+pinText+'" title="'+pinText+'" id="pin" aria-pressed="'+pinned(g)+'">'+icon('pin')+'</button></div>'+
-    '<h2>'+html(g.title)+'</h2><p>'+html(g.intro)+'</p>'+reward+requirement+heading(g.gate?'Preparation':'Walkthrough')+
+    '<h2>'+html(g.title)+'</h2><p>'+html(g.intro)+'</p>'+reward+requirement+recipes+heading(g.gate?'Preparation':'Walkthrough')+
     '<div class="steps">'+steps+'</div><details><summary>Field tip</summary><p>'+html(g.tip)+'</p></details>'+extra+
     '<button id="back">'+icon('map')+'Back to map</button></div><div class="foot"><button class="cta" id="complete">'+icon(forward?'right':'check')+action+'</button><p>'+caption+'</p>'+
     (state.manual.includes(g.id)&&!imported(g)?'<button id="undo" class="undo">Undo completion</button>':'')+'</div>'
   $('details').scrollTop=0
+  if(g.recipes)$('recipes').onclick=()=>showRecipes(g)
   $('back').onclick=()=>scrollTo(0,0)
   $('pin').onclick=()=>{
     toggle(state.pinned,g.id)
@@ -281,7 +322,8 @@ function search(){
     const query=$('terms').value.toLowerCase().trim()
     const text=query.split(/\s+/)
     const found=goals.filter(g=>{
-      const source=[g.title,g.name,g.id,g.advancement,g.intro,g.tip,g.manual,...g.items,...g.items.map(key=>itemName(key.split(':')[1])),...g.items.map(key=>aliases[key.split(':')[1]]),...g.steps,g.extra?.title,...(g.extra?.steps||[]),chapters[g.c].name].join(' ').toLowerCase()
+      const crafts=(g.recipes||[]).flatMap(r=>[r.title,r.result,r.note,...r.grid,...r.grid.filter(Boolean).map(k=>itemName(k.split(':')[1]))])
+      const source=[...crafts,g.title,g.name,g.id,g.advancement,g.intro,g.tip,g.manual,...g.items,...g.items.map(key=>itemName(key.split(':')[1])),...g.items.map(key=>aliases[key.split(':')[1]]),...g.steps,g.extra?.title,...(g.extra?.steps||[]),chapters[g.c].name].join(' ').toLowerCase()
       return text.every(t=>source.includes(t))
     })
     // Exact titles come before incidental matches in another quest's walkthrough.

@@ -95,6 +95,65 @@ class OpenAtlasTests(unittest.TestCase):
         self.assertIn('id="local-saves">[]</script>', output.read_text(encoding="utf-8"))
 
 
+    def default_profile_record(self, profile, world):
+        self.home = self.root / "HorizonInfinity" / profile / TOOL["PACK_HOME"]
+        return self.world(world) / "guest.json"
+
+    def run_default(self, *args):
+        main = TOOL["main"]
+        with (patch.dict(main.__globals__, {"ATLAS": self.template}),
+              patch.object(Path, "home", return_value=self.root),
+              patch.dict(os.environ, {"LOCALAPPDATA": str(self.root / "local")}),
+              contextlib.redirect_stdout(io.StringIO()) as output):
+            self.assertEqual(main([*args, "--no-browser"]), 0)
+        return Path(output.getvalue().strip())
+
+    def local_saves(self, output):
+        page = output.read_text(encoding="utf-8")
+        return json.loads(re.search(r'<script type="application/json" id="local-saves">(.*?)</script>', page)[1])
+
+    def test_default_prefers_readable_new_profile_and_isolates_its_cache(self):
+        old = self.default_profile_record("Max1826", "Old")
+        old.write_text('{"DataVersion": 5000}')
+        newer = self.default_profile_record("Max1827", "New")
+        newer.write_text("not an advancement file")
+        old_page = self.run_default()
+        self.assertEqual(old_page.parent.name, "Max1826")
+        self.assertEqual([row["world"] for row in self.local_saves(old_page)], ["Old"])
+        newer.write_text('{"DataVersion": 5000}')
+        new_page = self.run_default()
+        self.assertEqual(new_page.parent.name, "Max1827")
+        self.assertEqual(self.local_saves(new_page), [{"world": "New", "player": "guest", "completed": []}])
+        self.assertEqual([row["world"] for row in self.local_saves(old_page)], ["Old"])
+        explicit = self.run_default("--home", str(old.parents[4]))
+        self.assertEqual(explicit, old_page)
+        self.assertEqual([row["world"] for row in self.local_saves(explicit)], ["Old"])
+
+    def test_default_without_any_safe_saved_progress_keeps_legacy_empty_page(self):
+        page = self.run_default()
+        self.assertEqual(page.parent.name, "Max1826")
+        self.assertEqual(self.local_saves(page), [])
+
+    def test_default_skips_a_redirected_profile_and_refuses_redirected_cache(self):
+        record = self.default_profile_record("Max1826", "Old")
+        record.write_text('{"DataVersion": 5000}')
+        profiles = self.root / "HorizonInfinity"
+        cache = self.root / "local/HorizonInfinity"
+        cache.mkdir(parents=True)
+        try:
+            (profiles / "Max1827").symlink_to(profiles / "Max1826", target_is_directory=True)
+            (cache / "Max1826").symlink_to(self.root / "unrelated", target_is_directory=True)
+        except OSError as error:
+            self.skipTest(str(error))
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+            self.run_default()
+        self.assertEqual(error.exception.code, 1)
+        self.assertFalse((self.root / "unrelated").exists())
+        (cache / "Max1826").unlink()
+        page = self.run_default()
+        self.assertEqual(page.parent.name, "Max1826")
+        self.assertEqual([row["world"] for row in self.local_saves(page)], ["Old"])
+
     def dedicated_world(self):
         server = self.root / "server"
         world = server / "MaxClaim"

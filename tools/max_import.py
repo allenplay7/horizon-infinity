@@ -180,6 +180,10 @@ def preflight(index, target, *, public_files=None):
         if archive.namelist().count("horizon-modpack.toml") != 1:
             raise ValueError("Expected exactly one pack manifest")
         manifest = tomllib.loads(archive.read("horizon-modpack.toml").decode())
+        if target == "drawers":
+            lock = TAB["drawer_trial"]()
+            if sha256(archive.read(TAB["ATLAS_OVERLAY"])).hexdigest() != lock["layer_sha256"]:
+                raise ValueError("Drawer overlay differs from its reviewed digest")
     if (manifest["id"], manifest["version"]) != (PACK, pack_pin["version"]):
         raise ValueError("Pack manifest has an unexpected ID or version")
     require_exact(manifest["mods"], "Archive pack requirements")

@@ -1,0 +1,227 @@
+{
+  "camp_kit": [
+    {
+      "title": "Oak Planks",
+      "result": "minecraft:oak_planks",
+      "yield": 4,
+      "grid": [
+        "minecraft:oak_log", null, null,
+        null, null, null,
+        null, null, null
+      ],
+      "note": "One log fits anywhere in your inventory crafting grid."
+    },
+    {
+      "title": "Crafting Table",
+      "result": "minecraft:crafting_table",
+      "yield": 1,
+      "grid": [
+        "minecraft:oak_planks", "minecraft:oak_planks", null,
+        "minecraft:oak_planks", "minecraft:oak_planks", null,
+        null, null, null
+      ],
+      "note": "Make the table in your inventory crafting grid."
+    },
+    {
+      "title": "Sticks",
+      "result": "minecraft:stick",
+      "yield": 4,
+      "grid": [
+        "minecraft:oak_planks", null, null,
+        "minecraft:oak_planks", null, null,
+        null, null, null
+      ],
+      "note": "Stack two planks in the same column."
+    },
+    {
+      "title": "Stone Pickaxe",
+      "result": "minecraft:stone_pickaxe",
+      "yield": 1,
+      "grid": [
+        "minecraft:cobblestone", "minecraft:cobblestone", "minecraft:cobblestone",
+        null, "minecraft:stick", null,
+        null, "minecraft:stick", null
+      ],
+      "note": "Use the stone pickaxe to mine iron and copper ore."
+    },
+    {
+      "title": "Torches",
+      "result": "minecraft:torch",
+      "yield": 4,
+      "grid": [
+        "minecraft:coal", null, null,
+        "minecraft:stick", null, null,
+        null, null, null
+      ],
+      "note": "Keep a torch, the stone pickaxe and a crafting table in your inventory together."
+    }
+  ],
+  "conductors": [
+    {
+      "title": "Iron Pickaxe",
+      "result": "minecraft:iron_pickaxe",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "minecraft:iron_ingot", "minecraft:iron_ingot",
+        null, "minecraft:stick", null,
+        null, "minecraft:stick", null
+      ],
+      "note": "Use it to mine redstone ore. Carry the dust alongside iron and copper ingots."
+    }
+  ],
+  "workshop": [
+    {
+      "title": "Furnace",
+      "result": "minecraft:furnace",
+      "yield": 1,
+      "grid": [
+        "minecraft:cobblestone", "minecraft:cobblestone", "minecraft:cobblestone",
+        "minecraft:cobblestone", null, "minecraft:cobblestone",
+        "minecraft:cobblestone", "minecraft:cobblestone", "minecraft:cobblestone"
+      ],
+      "note": "Make one furnace for smelting and carry a spare for Workshop Fittings."
+    },
+    {
+      "title": "Chest",
+      "result": "minecraft:chest",
+      "yield": 1,
+      "grid": [
+        "minecraft:oak_planks", "minecraft:oak_planks", "minecraft:oak_planks",
+        "minecraft:oak_planks", null, "minecraft:oak_planks",
+        "minecraft:oak_planks", "minecraft:oak_planks", "minecraft:oak_planks"
+      ],
+      "note": "Use one chest to craft the hopper and carry the other with the hopper and furnace."
+    }
+  ],
+  "foundry_upgrade": [
+    {
+      "title": "Iron Furnace",
+      "result": "ironfurnaces:iron_furnace",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "minecraft:iron_ingot", "minecraft:iron_ingot",
+        "minecraft:iron_ingot", "minecraft:furnace", "minecraft:iron_ingot",
+        "minecraft:iron_ingot", "minecraft:iron_ingot", "minecraft:iron_ingot"
+      ],
+      "note": "Use your spare furnace after completing Workshop Fittings."
+    }
+  ],
+  "pack_the_bench": [
+    {
+      "title": "Crafting Pad",
+      "result": "craftingpad:craftingpad",
+      "yield": 1,
+      "grid": [
+        "minecraft:crafting_table", null, null,
+        "minecraft:stick", null, null,
+        null, null, null
+      ],
+      "note": "Keep the pad and the Storage Delight drawer in your inventory together."
+    },
+    {
+      "title": "Oak Drawer",
+      "result": "storagedelight:oak_drawer",
+      "yield": 1,
+      "grid": [
+        "minecraft:oak_slab", "minecraft:oak_slab", "minecraft:oak_slab",
+        "minecraft:oak_trapdoor", "minecraft:oak_trapdoor", "minecraft:oak_trapdoor",
+        "minecraft:oak_slab", "minecraft:oak_slab", "minecraft:oak_slab"
+      ],
+      "note": "This is the Storage Delight kitchen drawer."
+    }
+  ],
+  "supper_station": [
+    {
+      "title": "Cutting Board",
+      "result": "farmersdelight:cutting_board",
+      "yield": 1,
+      "grid": [
+        "minecraft:stick", "minecraft:oak_planks", "minecraft:oak_planks",
+        "minecraft:stick", "minecraft:oak_planks", "minecraft:oak_planks",
+        null, null, null
+      ],
+      "note": "Keep the board and Cooking Pot in your inventory together."
+    },
+    {
+      "title": "Cooking Pot",
+      "result": "farmersdelight:cooking_pot",
+      "yield": 1,
+      "grid": [
+        "minecraft:brick", "minecraft:wooden_shovel", "minecraft:brick",
+        "minecraft:iron_ingot", "minecraft:water_bucket", "minecraft:iron_ingot",
+        "minecraft:iron_ingot", "minecraft:iron_ingot", "minecraft:iron_ingot"
+      ],
+      "note": "Fill the bucket from a water source. Take the empty bucket back from the center slot after crafting."
+    }
+  ],
+  "compost_loop": [
+    {
+      "title": "Composter",
+      "result": "minecraft:composter",
+      "yield": 1,
+      "grid": [
+        "minecraft:oak_slab", null, "minecraft:oak_slab",
+        "minecraft:oak_slab", null, "minecraft:oak_slab",
+        "minecraft:oak_slab", "minecraft:oak_slab", "minecraft:oak_slab"
+      ],
+      "note": "Place the composter between the two hoppers."
+    },
+    {
+      "title": "Hopper",
+      "result": "minecraft:hopper",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", null, "minecraft:iron_ingot",
+        "minecraft:iron_ingot", "minecraft:chest", "minecraft:iron_ingot",
+        null, "minecraft:iron_ingot", null
+      ],
+      "note": "Keep one hopper for Workshop fittings. For the compost station make two, one above the composter and one below."
+    }
+  ],
+  "bulk_workshop": [
+    {
+      "title": "Oak Drawer",
+      "result": "functionalstorage:oak_1",
+      "yield": 1,
+      "grid": [
+        "minecraft:oak_planks", "minecraft:oak_planks", "minecraft:oak_planks",
+        "minecraft:oak_planks", "minecraft:chest", "minecraft:oak_planks",
+        "minecraft:oak_planks", "minecraft:oak_planks", "minecraft:oak_planks"
+      ],
+      "note": "Craft three Functional Storage drawers for the two milestone recipes."
+    },
+    {
+      "title": "Storage Controller",
+      "result": "functionalstorage:storage_controller",
+      "yield": 1,
+      "grid": [
+        "minecraft:stone", "minecraft:quartz_block", "minecraft:stone",
+        "functionalstorage:oak_1", "minecraft:comparator", "functionalstorage:oak_1",
+        "minecraft:stone", "minecraft:quartz_block", "minecraft:stone"
+      ],
+      "note": "Keep the controller and the compacting drawer in your inventory together."
+    },
+    {
+      "title": "Simple Compacting Drawer",
+      "result": "functionalstorage:simple_compacting_drawer",
+      "yield": 1,
+      "grid": [
+        "minecraft:stone", "minecraft:stone", "minecraft:stone",
+        "minecraft:stone", "functionalstorage:oak_1", "minecraft:piston",
+        "minecraft:stone", "minecraft:iron_ingot", "minecraft:stone"
+      ],
+      "note": "After placing the drawer, right-click its front with quartz to set up the two tiers."
+    },
+    {
+      "title": "Linking Tool",
+      "result": "functionalstorage:linking_tool",
+      "yield": 1,
+      "grid": [
+        "minecraft:paper", "minecraft:paper", "minecraft:gold_ingot",
+        "minecraft:paper", "functionalstorage:oak_1", "minecraft:gold_ingot",
+        "minecraft:paper", "minecraft:diamond", "minecraft:paper"
+      ],
+      "note": "Optional. Craft one extra Functional Storage drawer. With the tool, right-click the controller, then the nearby drawer."
+    }
+  ]
+}

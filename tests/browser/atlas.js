@@ -225,6 +225,46 @@ async page => {
     }
     assert(errors.length === 0, 'Browser errors in walkthroughs')
 
+    const groups = await atlas.locator('#catalog').evaluate(el =>
+      JSON.parse(el.textContent).flatMap(c => c.nodes).filter(node => node.recipes))
+    const allRecipes = new Set()
+    for (const quest of groups) {
+      await atlas.keyboard.press('/')
+      await atlas.getByRole('searchbox').fill(quest.title)
+      await atlas.getByRole('searchbox').press('Enter')
+      await details.locator('#recipes').click()
+      const choices = modal.locator('[data-recipe]')
+      assert(await choices.count() === quest.recipes.length, 'Recipe count ' + quest.title)
+      for (const [i, recipe] of quest.recipes.entries()) {
+        await choices.nth(i).click()
+        allRecipes.add(recipe.result)
+        const card = modal.locator('#recipeCard')
+        assert(await card.locator('h3:first-child').innerText() === recipe.title, 'Wrong recipe ' + recipe.title)
+        assert(await card.locator('.craftResult').getAttribute('title') === recipe.result, 'Wrong result')
+        assert(await card.locator('.craftResult b').innerText() === '× ' + recipe.yield, 'Wrong yield')
+        const grid = await card.locator('.craftGrid span').evaluateAll(cells =>
+          cells.map(c => c.getAttribute('data-cell')))
+        assert(JSON.stringify(grid) === JSON.stringify(recipe.grid), 'Wrong layout ' + recipe.title)
+        const ingredient = card.locator('[data-ingredient]').first()
+        const id = await ingredient.getAttribute('data-ingredient')
+        await ingredient.focus()
+        await atlas.keyboard.press('Enter')
+        const matches = recipe.grid.filter(key => key === id).length
+        assert(await card.locator('.highlight').count() === matches, 'Highlight ' + recipe.title)
+        await ingredient.click()
+        assert(await card.locator('.highlight').count() === 0, 'Clear selection')
+        assert(!await modal.evaluate(el => el.scrollWidth > el.clientWidth), 'Recipe overflow')
+      }
+      await atlas.keyboard.press('Escape')
+      await modal.waitFor({ state: 'hidden' })
+    }
+    assert(allRecipes.size >= 19, 'Missing recipe cards')
+    await atlas.keyboard.press('/')
+    await atlas.getByRole('searchbox').fill('functionalstorage:linking_tool')
+    await atlas.getByRole('searchbox').press('Enter')
+    assert(await details.locator('h2').innerText() === 'Bulk workshop', 'Search by recipe')
+    assert(errors.length === 0, 'Browser errors in recipes')
+
     return 'Verified player comparisons, journal isolation, snapshot refresh and packing list.'
   } finally {
     await context.close()

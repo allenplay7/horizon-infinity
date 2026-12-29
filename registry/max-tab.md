@@ -2,6 +2,24 @@
 
 **30 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
 
+## Harvest and storage in Max 119.8.27
+
+**[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [Harvest test results](../tests/max-harvest.json) · [Pack and resource hashes](max-drawer-trial.json)
+
+Start with **First light → Camp kit → Crafting recipes**. Choose a result, then select an ingredient to see where it goes. The browser guide has 19 illustrated recipes across eight quests. It works on desktop and mobile. Search by name or item ID. The two Oak Drawers have different recipes. Pack the bench uses Storage Delight. Bulk workshop uses Functional Storage.
+
+In **Harvest & home**, grow wheat, a carrot and a potato. Keep them together until Field trial registers. Cook a cabbage and a carrot in a pot over magma for Road rations. For Compost loop, stack a chest, downward hopper, composter and another downward hopper in that order. Feed spare seeds into the top. Mark the challenge in your journal once you collect bone meal below.
+
+For storage, right-click the controller with the Linking Tool, then the nearby Simple Compacting Drawer. Set the drawer to quartz before feeding quartz through the controller. Four quartz and one block are two views of the same stock. The controller info command adds them together and reports five. Taking the block empties both views.
+
+**Private launcher test.** On the QA computer open **Open Max 119.8.27 test**. In Horizon Modpacks check the version before importing. Select Max in Home, check **Installed mods 119** and pin Nightly **a397cae** in Installation. Review native projects before enabling them. The separate Max1827 profile leaves previous instances intact. The Atlas shortcut reads saved progress there first, then tries Max1826. You can also drop a world folder onto the shortcut. Press **J** for objectives and guide pages in play. The illustrated grids and journal are in the browser. In game use **R** on an item for JEI recipes.
+
+Stock Launcher 0.2.160 imported all 119 cached archives through the command line and kept the Nightly pin through two selections. It enabled 86 content mods and held 33 native projects for review. A separate Survival run used the existing native build. Graphical import and a fresh native build still need checking for .27.
+
+The five Harvest milestones awarded 27 XP in .26. After copying the save into .27 and restarting, all nine earned milestones and 75 total XP remained. The resource update fixed 39 missing inventory icons without changing any of the 119 mod archives. All 56 Functional Storage items rendered in the test chests. Jade displayed the drawer and its stock. JEI showed the compacting drawer, Cooking Pot and Cabbage Rolls recipes.
+
+**Reproduce the update.** Use the [model builder](../tools/functional_drawer_models.py) with the pinned Functional Storage 0.2.31 archive and the .26 pack’s original `infinity-layers.zip`. Run [build_drawer_pack.py](../tools/build_drawer_pack.py) with the .26 cache directory, the resulting ZIP, the reviewed public index and a new output folder. Use `--target drawers` with the catalog, import and status tools. The [registry watcher](../tools/watch-max.py) defaults to this trial.
+
 ## Quest Atlas in Max 119.8.26
 
 **[Explore the map](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [Offline version](../docs/atlas.html) · [Game module source](../progression/game) · [Exact trial locks](max-quest-atlas-trial.json) · [Test results](../tests/max-quest-atlas.json)
