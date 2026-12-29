@@ -1,4 +1,4 @@
-"""Reproduce the private 119.8.20–119.8.32 registration trials from reviewed Max archives.
+"""Reproduce the private 119.8.20–119.8.33 registration trials from reviewed Max archives.
 
 This writes only a pack manifest and reviewed overrides. Local or unpublished
 mod archives are never added to the pack. No network or launcher access.
@@ -45,6 +45,9 @@ ATLAS_STORAGE = json.loads((ROOT / "registry/max-atlas-storage-trial.json").read
 ATLAS_TERMINAL = json.loads((ROOT / "registry/max-atlas-terminal-trial.json").read_bytes())
 AE2 = "ae2_horizon"
 WORLD_REGISTRATIONS = "infinity_local_world_registrations"
+ATLAS_TRAIL_VERSION = "0.1.0-experimental.119.8.33"
+ATLAS_TRAIL_PROVIDER_VERSION = "0.1.13"
+ATLAS_TRAIL_LOCK = ROOT / "registry/max-atlas-trail-trial.json"
 
 
 def pins(trial=TRIAL):
@@ -257,10 +260,43 @@ def atlas_terminal_pins():
     return result | {AE2: dict(candidate)} | {project: dict(pin) for project, pin in consumers.items()}
 
 
-def quest_atlas_pack(parent, *, resources=False, drops=False, storage=False, terminal=False):
+def atlas_trail_lock(trial=None):
+    """Read the reviewed .33 lock only when the opt-in trial is used."""
+    if trial is None:
+        require(ATLAS_TRAIL_LOCK.is_file(), "Supply the reviewed Max .33 lock at registry/max-atlas-trail-trial.json")
+        trial = json.loads(ATLAS_TRAIL_LOCK.read_bytes())
+    require(isinstance(trial, dict)
+            and trial.keys() == {"version", "sha256", "parent_sha256", "world_registrations", "base_members_sha256"},
+            "Invalid Atlas Trail lock fields")
+    provider = trial["world_registrations"]
+    previous = atlas_terminal_pins()[WORLD_REGISTRATIONS]
+    require(trial["version"] == ATLAS_TRAIL_VERSION
+            and trial["parent_sha256"] == ATLAS_TERMINAL["sha256"]
+            and isinstance(trial["sha256"], str) and PLAN["SHA"].fullmatch(trial["sha256"])
+            and trial["sha256"] != trial["parent_sha256"]
+            and isinstance(trial["base_members_sha256"], str) and PLAN["SHA"].fullmatch(trial["base_members_sha256"])
+            and isinstance(provider, dict) and provider.keys() == previous.keys()
+            and previous["kind"] == provider["kind"] == "mod"
+            and previous["version"] == "0.1.12" and provider["version"] == ATLAS_TRAIL_PROVIDER_VERSION
+            and isinstance(provider["sha256"], str) and PLAN["SHA"].fullmatch(provider["sha256"])
+            and provider["sha256"] != previous["sha256"],
+            "Invalid Atlas Trail lock")
+    return trial
+
+
+def atlas_trail_pins(trial=None):
+    candidate = atlas_trail_lock(trial)["world_registrations"]
+    return atlas_terminal_pins() | {WORLD_REGISTRATIONS: dict(candidate)}
+
+
+def quest_atlas_pack(parent, *, resources=False, drops=False, storage=False, terminal=False, trail=False):
     """Change the pack version and reviewed mod pins, preserving all overrides."""
-    require(sum((resources, drops, storage, terminal)) <= 1, "Choose one generation")
-    if terminal:
+    require(sum((resources, drops, storage, terminal, trail)) <= 1, "Choose one generation")
+    if trail:
+        source_lock, target_lock = ATLAS_TERMINAL, atlas_trail_lock()
+        source_pins, target_pins = atlas_terminal_pins, atlas_trail_pins
+        source_name = "Atlas terminal"
+    elif terminal:
         source_lock, target_lock = ATLAS_STORAGE, ATLAS_TERMINAL
         source_pins, target_pins = atlas_storage_pins, atlas_terminal_pins
         source_name = "Atlas storage"
@@ -282,7 +318,12 @@ def quest_atlas_pack(parent, *, resources=False, drops=False, storage=False, ter
         source_name = "Jade"
     require(sha256(parent).hexdigest() == target_lock["parent_sha256"],
             f"Supply the exact {source_name} pack")
-    previous, candidate = source_pins(), target_pins()
+    result = rewrite_atlas_pack(parent, source_lock["version"], target_lock["version"], source_pins(), target_pins())
+    require(sha256(result).hexdigest() == target_lock["sha256"], "Quest Atlas pack differs from the reviewed archive")
+    return result
+
+
+def rewrite_atlas_pack(parent, source_version, target_version, previous, candidate):
     updates = {}
     for project, pin in previous.items():
         replacement = candidate[project]
@@ -297,17 +338,58 @@ def quest_atlas_pack(parent, *, resources=False, drops=False, storage=False, ter
             data = source.read(member)
             if member.filename == MANIFEST:
                 manifest = data.decode()
-                require(manifest.count(source_lock["version"]) == 1
+                require(manifest.count(source_version) == 1
                         and all(manifest.count(old) == 1 for old in updates),
                         "Unexpected Atlas parent pack manifest")
                 for old, new in updates.items():
                     manifest = manifest.replace(old, new, 1)
-                manifest = manifest.replace(source_lock["version"], target_lock["version"], 1)
+                manifest = manifest.replace(source_version, target_version, 1)
                 data = manifest.encode()
             target.writestr(copy(member), data)
-    result = output.getvalue()
-    require(sha256(result).hexdigest() == target_lock["sha256"], "Quest Atlas pack differs from the reviewed archive")
-    return result
+    return output.getvalue()
+
+
+def prepare_atlas_trail(parent_pack, parent_provider, provider, expected_provider_sha256):
+    """Return a private .33 pack and a proposed lock from reviewed .32 inputs and a candidate .hmod."""
+    require(sha256(parent_pack).hexdigest() == ATLAS_TERMINAL["sha256"], "Supply the exact Atlas terminal pack")
+    previous = atlas_terminal_pins()
+    old_pin = previous[WORLD_REGISTRATIONS]
+    require(sha256(parent_provider).hexdigest() == old_pin["sha256"], "Supply the exact Atlas terminal provider")
+    provider_sha256 = sha256(provider).hexdigest()
+    require(provider_sha256 == expected_provider_sha256 and provider_sha256 != old_pin["sha256"],
+            "Atlas Trail provider differs from its reviewed SHA-256")
+    refs = runpy.run_path(str(ROOT / "tools/max_references.py"))
+    importer = runpy.run_path(str(ROOT / "tools/max_import.py"))
+    refs["verify_gem_provider"](parent_provider)
+    build_members = {"Cargo.lock", "Cargo.toml", "horizon-mod.toml", "mod.wasm", "uses.json"}
+    with ZipFile(BytesIO(parent_provider)) as old, ZipFile(BytesIO(provider)) as new:
+        require(new.testzip() is None and len(new.namelist()) == len(set(new.namelist())),
+                "Invalid Atlas Trail provider ZIP")
+        manifest = tomllib.loads(new.read("horizon-mod.toml").decode())
+        parent_manifest = tomllib.loads(old.read("horizon-mod.toml").decode())
+        require(manifest == parent_manifest | {"version": ATLAS_TRAIL_PROVIDER_VERSION, "wasm": manifest["wasm"]},
+                "Atlas Trail changed World Registrations manifest fields other than the version and WASM receipt")
+        wasm = new.read("mod.wasm")
+        require(wasm.startswith(b"\x00asm\x01\x00\x00\x00") and wasm != old.read("mod.wasm"),
+                "Atlas Trail must contain a rebuilt WASM guest")
+        importer["check_wasm_metadata"](
+            WORLD_REGISTRATIONS, {"wasm": {"sdk": TAB["metadata"]("atlas-terminal")["sdk"]}}, manifest, new)
+        old_source = {name for name in old.namelist() if name.startswith("src/") and name.endswith(".rs")}
+        new_source = {name for name in new.namelist() if name.startswith("src/") and name.endswith(".rs")}
+        require({"src/lib.rs", "src/quests.rs", "src/world.rs"} <= new_source,
+                "Atlas Trail is missing required World Registrations sources")
+        old_static = set(old.namelist()) - build_members - old_source
+        new_static = set(new.namelist()) - build_members - new_source
+        require(old_static == new_static and all(old.read(name) == new.read(name) for name in old_static),
+                "Atlas Trail changed the World Registrations data payload")
+        added = refs["gem_additions"](new, old_pin["version"])
+        base_members = refs["member_checksum"](new, set(new.namelist()) - added - {"horizon-mod.toml"})
+    pin = dict(kind="mod", version=ATLAS_TRAIL_PROVIDER_VERSION, sha256=provider_sha256)
+    result = rewrite_atlas_pack(parent_pack, ATLAS_TERMINAL["version"], ATLAS_TRAIL_VERSION, previous,
+                               previous | {WORLD_REGISTRATIONS: pin})
+    lock = dict(version=ATLAS_TRAIL_VERSION, sha256=sha256(result).hexdigest(), parent_sha256=ATLAS_TERMINAL["sha256"],
+                world_registrations=pin, base_members_sha256=base_members)
+    return result, atlas_trail_lock(lock)
 
 
 def jade_default(parent):
@@ -340,9 +422,13 @@ def jade_default(parent):
 
 
 def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, jade=False, quest_atlas=False,
-          atlas_resources=False, atlas_drops=False, atlas_storage=False, atlas_terminal=False):
+          atlas_resources=False, atlas_drops=False, atlas_storage=False, atlas_terminal=False, atlas_trail=False):
     require(sum((aligned, panels, inscriber, zoom, jade, quest_atlas, atlas_resources, atlas_drops,
-                 atlas_storage, atlas_terminal)) <= 1, "Choose one generation")
+                 atlas_storage, atlas_terminal, atlas_trail)) <= 1, "Choose one generation")
+    if atlas_trail:
+        if sha256(archive).hexdigest() == TRIAL["parent_sha256"]:
+            archive = build(archive, atlas_terminal=True)
+        return quest_atlas_pack(archive, trail=True)
     if atlas_terminal:
         if sha256(archive).hexdigest() == TRIAL["parent_sha256"]:
             archive = build(archive, atlas_storage=True)
@@ -388,7 +474,7 @@ def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("parent", type=Path, help="Reviewed Apiary pack, .29 for --atlas-drops, .30 for --atlas-storage, or .31 for --atlas-terminal")
+    parser.add_argument("parent", type=Path, help="Reviewed Apiary pack, .29 for --atlas-drops, .30 for --atlas-storage, .31 for --atlas-terminal, or .32 for --atlas-trail")
     trial = parser.add_mutually_exclusive_group()
     trial.add_argument("--aligned", action="store_true", help="Use .21 with the five recompiled WASM guests")
     trial.add_argument("--panels", action="store_true", help="Use .22 with the paired Core and Miner builds")
@@ -400,19 +486,20 @@ if __name__ == "__main__":
     trial.add_argument("--atlas-drops", action="store_true", help="Use .30 with Mekanism block drops")
     trial.add_argument("--atlas-storage", action="store_true", help="Use .31 with AE2 block drops")
     trial.add_argument("--atlas-terminal", action="store_true", help="Use .32 with the AE2 terminal update")
+    trial.add_argument("--atlas-trail", action="store_true", help="Use .33 with the upgraded in-game Atlas")
     parser.add_argument("--output", type=Path, help="Optional new private .hpack file. Never overwrites.")
     parser.add_argument("--native-receipt", type=Path, help="Optional launcher native-mods.json after review")
     args = parser.parse_args()
     data = build(args.parent.read_bytes(), aligned=args.aligned, panels=args.panels,
                  inscriber=args.inscriber, zoom=args.zoom, jade=args.jade, quest_atlas=args.quest_atlas,
                  atlas_resources=args.atlas_resources, atlas_drops=args.atlas_drops,
-                 atlas_storage=args.atlas_storage, atlas_terminal=args.atlas_terminal)
+                 atlas_storage=args.atlas_storage, atlas_terminal=args.atlas_terminal, atlas_trail=args.atlas_trail)
     if args.native_receipt:
         receipt = json.loads(args.native_receipt.read_bytes())
         print("Native projects checked",
               check_engine(receipt, inscriber=args.inscriber,
                            zoom=(args.zoom or args.jade or args.quest_atlas or args.atlas_resources
-                                 or args.atlas_drops or args.atlas_storage or args.atlas_terminal)))
+                                 or args.atlas_drops or args.atlas_storage or args.atlas_terminal or args.atlas_trail)))
     if args.output:
         with args.output.open("xb") as handle:
             handle.write(data)

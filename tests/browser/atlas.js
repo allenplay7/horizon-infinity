@@ -261,7 +261,7 @@ async page => {
       await atlas.keyboard.press('Escape')
       await modal.waitFor({ state: 'hidden' })
     }
-    assert(allRecipes.size >= 43, 'Missing recipe cards')
+    assert(allRecipes.size === 45, 'Missing recipe cards')
     await atlas.keyboard.press('/')
     await atlas.getByRole('searchbox').fill('Pattern workshop')
     await atlas.getByRole('searchbox').press('Enter')

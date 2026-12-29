@@ -153,7 +153,7 @@ const items={
   molecular_assembler:'molecular_assembler',crafting_terminal:'crafting_terminal',pattern_encoding_terminal:'pattern_encoding_terminal',
   '1k_crafting_storage':'1k_crafting_storage','4k_crafting_storage':'4k_crafting_storage',
   item_storage_cell_16k:'item_storage_cell_16k',import_bus:'import_bus',engineering_processor:'engineering_processor',
-  enchanting_table:'book',lapis_lazuli:'crystal',
+  enchanting_table:'enchanting_table',lapis_lazuli:'crystal',
   quartz:'quartz',blaze_rod:'rod',dimensional_chest:'ender',dragon_breath:'potion',shulker_shell:'shard',
   electrolytic_separator:'gear',basic_chemical_tank:'water',computer_advanced:'terminal',elevator_white:'gear',
   netherite_ingot:'ingot',echo_shard:'shard',nether_star:'core'

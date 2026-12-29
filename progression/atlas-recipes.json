@@ -474,6 +474,31 @@
       "shapeless": true
     }
   ],
+  "enchanting_basics": [
+    {
+      "title": "Book",
+      "result": "minecraft:book",
+      "yield": 1,
+      "grid": [
+        "minecraft:paper", "minecraft:paper", null,
+        "minecraft:paper", "minecraft:leather", null,
+        null, null, null
+      ],
+      "note": "One piece of leather and three sheets of paper fit in your inventory crafting grid.",
+      "shapeless": true
+    },
+    {
+      "title": "Enchanting Table",
+      "result": "minecraft:enchanting_table",
+      "yield": 1,
+      "grid": [
+        null, "minecraft:book", null,
+        "minecraft:diamond", "minecraft:obsidian", "minecraft:diamond",
+        "minecraft:obsidian", "minecraft:obsidian", "minecraft:obsidian"
+      ],
+      "note": "Place the table and use lapis lazuli to enchant an item."
+    }
+  ],
   "bulk_grid": [
     {
       "title": "Crafting Unit",

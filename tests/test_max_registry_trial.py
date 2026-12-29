@@ -230,6 +230,61 @@ class TestRegistryTrial(unittest.TestCase):
         if apiary.is_file():
             self.assertEqual(TOOL["build"](apiary.read_bytes(), atlas_terminal=True), data)
 
+    def test_atlas_trail_lock_changes_only_the_world_registrations_pin(self):
+        previous = TAB["pins"]("atlas-terminal")
+        key = TOOL["WORLD_REGISTRATIONS"]
+        lock = {
+            "version": TOOL["ATLAS_TRAIL_VERSION"],
+            "parent_sha256": TOOL["ATLAS_TERMINAL"]["sha256"],
+            "sha256": "a" * 64,
+            "world_registrations": {"kind": "mod", "version": "0.1.13", "sha256": "b" * 64},
+            "base_members_sha256": "c" * 64,
+        }
+        self.assertEqual(TOOL["atlas_trail_pins"](lock), previous | {key: lock["world_registrations"]})
+        self.assertEqual(TAB["native_sources"]("atlas-trail"), TAB["native_sources"]("atlas-terminal"))
+        for fields in (
+            {"parent_sha256": "0" * 64},
+            {"sha256": lock["parent_sha256"]},
+            {"base_members_sha256": "not a digest"},
+            {"world_registrations": previous[key]},
+            {"world_registrations": lock["world_registrations"] | {"kind": "native-mod"}},
+        ):
+            with self.subTest(fields=fields), self.assertRaisesRegex(ValueError, "Invalid Atlas Trail lock"):
+                TOOL["atlas_trail_pins"](lock | fields)
+        with self.assertRaisesRegex(ValueError, "one generation"):
+            TOOL["build"](b"", atlas_terminal=True, atlas_trail=True)
+
+    def test_atlas_trail_requires_its_own_review_lock(self):
+        read_lock = TOOL["atlas_trail_lock"]
+        missing = TOOL["ATLAS_TRAIL_LOCK"].with_name("missing-atlas-trail-lock.json")
+        with patch.dict(read_lock.__globals__, ATLAS_TRAIL_LOCK=missing):
+            with self.assertRaisesRegex(ValueError, "Supply the reviewed Max .33 lock"):
+                read_lock()
+        with self.assertRaisesRegex(ValueError, "exact Atlas terminal pack"):
+            TOOL["prepare_atlas_trail"](b"wrong pack", b"", b"", "0" * 64)
+
+    def test_atlas_trail_pack_rewrites_only_the_manifest(self):
+        provider = TOOL["WORLD_REGISTRATIONS"]
+        manifest = (f'version = "{TOOL["ATLAS_TERMINAL"]["version"]}"\n\n[[mods]]\n'
+                    f'id = "{provider}"\nversion = "0.1.12"\nsha256 = "{"1" * 64}"\n')
+        overlay = "overrides/resourcepacks/example.zip"
+        buffer = BytesIO()
+        with ZipFile(buffer, "w") as archive:
+            archive.comment = b"example"
+            archive.writestr("horizon-modpack.toml", manifest)
+            archive.writestr(overlay, b"unchanged override")
+        previous = {provider: {"kind": "mod", "version": "0.1.12", "sha256": "1" * 64}}
+        new_pin = {"kind": "mod", "version": "0.1.13", "sha256": "2" * 64}
+        result = TOOL["rewrite_atlas_pack"](buffer.getvalue(), TOOL["ATLAS_TERMINAL"]["version"],
+                                           TOOL["ATLAS_TRAIL_VERSION"], previous, {provider: new_pin})
+        with ZipFile(BytesIO(result)) as archive:
+            self.assertEqual(archive.namelist(), ["horizon-modpack.toml", overlay])
+            self.assertEqual(archive.comment, b"example")
+            self.assertEqual(archive.read(overlay), b"unchanged override")
+            expected = {"version": TOOL["ATLAS_TRAIL_VERSION"],
+                        "mods": [{"id": provider, "version": "0.1.13", "sha256": "2" * 64}]}
+            self.assertEqual(tomllib.loads(archive.read("horizon-modpack.toml").decode()), expected)
+
     def test_preserves_the_project_set(self):
         old = TAB["pins"]("apiary")
         new = TOOL["pins"]()

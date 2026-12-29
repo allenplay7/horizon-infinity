@@ -29,6 +29,7 @@ IMPORT_HINTS = {
     "atlas-drops": "Open the isolated launcher with the private Atlas block drops catalog.",
     "atlas-storage": "Open the isolated launcher with the private Atlas storage catalog.",
     "atlas-terminal": "Open the isolated launcher with the private Atlas terminal catalog.",
+    "atlas-trail": "Open the isolated launcher with the private Atlas Trail catalog.",
 }
 VERSION = TRIAL["TRIAL"]["panels"]["version"]
 PACK = TAB["PACK_ID"]

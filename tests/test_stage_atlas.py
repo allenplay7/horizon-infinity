@@ -1,4 +1,5 @@
 import json
+import shutil
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -222,6 +223,60 @@ sha256 = "{stage_atlas.sha256(path)}"
             with self.assertRaisesRegex(ValueError, "pinned AE2"):
                 stage_atlas.stage(self.pack, self.baseline, self.output, storage=storage, mekanism=mekanism, ae2=ae2)
         self.assertFalse(self.output.exists())
+
+    def test_trail_adds_only_opt_in_rust_and_versions(self):
+        storage = self.write_storage()
+        mekanism = self.work / "mekanism.hmod"
+        mekanism.write_bytes(b"pinned Mekanism fixture")
+        ae2 = self.work / "ae2.hmod"
+        ae2.write_bytes(b"pinned AE2 fixture")
+        flags = {"storage": storage, "mekanism": mekanism, "ae2": ae2}
+        for missing in flags:
+            with self.subTest(missing=missing), self.assertRaisesRegex(ValueError, "--trail requires"):
+                stage_atlas.stage(self.pack, self.baseline, self.output, trail=True,
+                                  **{key: value for key, value in flags.items() if key != missing})
+
+        source = self.work / "source"
+        shutil.copytree(stage_atlas.SOURCE, source)
+        main_source = source / "src/lib.rs"
+        main_source.write_bytes(b'mod trail;\n')
+        module = source / stage_atlas.TRAIL_SOURCE
+        module.write_bytes(b'pub fn show() {}\n')
+        previous = self.work / "old"
+        reproduced = self.work / "reproduced"
+        entries = {stage_atlas.MANIFEST: self.manifest,
+                   f"{stage_atlas.POWAH_LOOT_PACK}/pack.mcmeta": b"original Powah metadata"}
+        modules = {key: SimpleNamespace(declarations=lambda _: {}) for key in ("mekanism_drops", "ae2_drops")}
+        with (
+            self.write_pack(entries, storage, mekanism, ae2),
+            patch.dict(sys.modules, modules),
+            patch.object(stage_atlas, "SOURCE", source),
+            patch.object(stage_atlas, "render", side_effect=lambda trail=False: b"trail quests" if trail else b"quests"),
+        ):
+            stage_atlas.stage(self.pack, self.baseline, previous, **flags)
+            with self.assertRaisesRegex(ValueError, "paired Trail source markers"):
+                stage_atlas.stage(self.pack, self.baseline, self.output, trail=True, **flags)
+            self.assertFalse(self.output.exists())
+            main_source.write_bytes(
+                b'mod trail;\n    // ATLAS_TRAIL_BEGIN\nfn badge() {}\n    // ATLAS_TRAIL_END\n'
+            )
+            stage_atlas.stage(self.pack, self.baseline, reproduced, **flags)
+            stage_atlas.stage(self.pack, self.baseline, self.output, trail=True, **flags)
+
+        def tree(folder):
+            return {p.relative_to(folder).as_posix(): p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+
+        before = tree(previous)
+        self.assertEqual(tree(reproduced), before)
+        after = tree(self.output)
+        self.assertEqual(after.pop(stage_atlas.TRAIL_SOURCE), module.read_bytes())
+        self.assertEqual(after.pop("src/lib.rs"), before.pop("src/lib.rs") + b"fn badge() {}\r\n")
+        self.assertEqual(after["src/quests.rs"], b"trail quests")
+        self.assertEqual(before["src/quests.rs"], b"quests")
+        before["src/quests.rs"] = b"trail quests"
+        for path in (stage_atlas.MANIFEST, "Cargo.toml", "Cargo.lock"):
+            before[path] = before[path].replace(b'version = "0.1.12"', b'version = "0.1.13"', 1)
+        self.assertEqual(after, before)
 
     def test_stage_rejects_different_parent_or_baseline(self):
         pin = self.write_pack({stage_atlas.MANIFEST: self.manifest})

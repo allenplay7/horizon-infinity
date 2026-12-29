@@ -1,7 +1,7 @@
 {
   "current": {
     "id": "horizon_infinity_max",
-    "candidate": "0.1.0-experimental.119.8.32",
+    "candidate": "0.1.0-experimental.119.8.33",
     "base": "nightly-2026-12-28-a397cae",
     "public_version": "0.1.0-rc.1",
     "listed": false,
@@ -88,7 +88,7 @@
       },
       "infinity_local_world_registrations": {
         "reason": "unlisted",
-        "required": "0.1.12",
+        "required": "0.1.13",
         "current": null,
         "owners": []
       },
@@ -204,7 +204,7 @@
       }
     },
     "invalid_registry_versions": {},
-    "index_sha256": "38f7560c3b33e86024697780835c9f8a5fbb57e04cca099d2030030b2ab4b6be",
+    "index_sha256": "e75f782a1de89c0fae9b3654eaa1ba069da856c85a1c70c9995611b53fefcc4b",
     "editions": [
       {
         "id": "horizon_infinity",
@@ -653,7 +653,7 @@
         "id": "infinity_local_world_registrations",
         "name": "infinity_local_world_registrations",
         "kind": "mod",
-        "required": "0.1.12",
+        "required": "0.1.13",
         "current": null,
         "reason": "unlisted",
         "signing_key_registered": false
@@ -735,7 +735,7 @@
         "name": "Inventory HUD Next",
         "kind": "mod",
         "required": "1.0.0",
-        "current": "1.0.0",
+        "current": "1.0.1",
         "reason": null,
         "signing_key_registered": false
       },

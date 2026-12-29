@@ -2,6 +2,16 @@
 
 **30 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
 
+## Live quest checklists in Max 119.8.33
+
+Open **Max 119.8.33 test** on the QA computer. Import Max from Modpacks into the separate Max1833 profile. Select the Dec 28 build **a397cae** and review the 33 native projects. Check that you trust each project before enabling it. The [private import and game check](../tests/max-trail-guide.json) covered a fresh CLI import and a .32 upgrade. Both retained all 119 projects.
+
+Press **J**, then **6** to try [Enchantment](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/enchanting_basics). Carry the enchanting table, lapis and a spare book together before placing the table. The **In bag** rows count the hotbar and main inventory up to each requirement. A check stays on the quest after you use the items. You can click the numbered tabs or press **1–8**. Use **↑ / ↓** or **Page Up / Page Down** for instructions. On small screens, long objectives use the original paged text.
+
+In the test, crafting the table completed the quest for 12 XP. We used one lapis and one level to enchant a book, then another level to apply Smite I to an iron sword at the anvil. The sword, milestone and all 100 personal claims survived a clean restart. We supplied ingredients and bookshelves and used a copy of the saved workshop.
+
+**Keep AE2 crafting storage out of fuel slots in .33.** The 1k unit inherited fuel behavior from a barrel. JEI shows the fuel use and the game accepts the item. We recovered both units from an empty furnace before smelting.
+
 ## JEI and ME terminals in Max 119.8.32
 
 **[Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [Digital storage walkthrough](#digital-storage-in-max-119831) · [Test results](../tests/max-terminal-transfer.json) · [Eight updated files](max-atlas-terminal-trial.json)
@@ -24,7 +34,7 @@ Use **Open Max 119.8.32 test** on the QA computer. Choose Max .32 in Modpacks an
 
 Press **J** and go to chapter 4. **Storage kit**, **Pattern workshop** and **Bulk grid** give a total of 58 XP when you hold the listed parts together. Keep your 1k Crafting Storage until the first two milestones register. **First signal**, **Item routing** and **Shift change** are manual challenges. Save the last one for a teammate.
 
-The browser companion has 43 illustrated recipes in 16 groups. Open **Pattern workshop → Crafting recipes**, select the ME Crafting Terminal ingredient and use **View ME Crafting Terminal recipe**. You can keep following ingredients and go back one recipe at a time. **Any order** means you can put those ingredients anywhere in the grid.
+The browser companion has 45 illustrated recipes in 17 groups. Open **Pattern workshop → Crafting recipes**, select the ME Crafting Terminal ingredient and use **View ME Crafting Terminal recipe**. You can keep following ingredients and go back one recipe at a time. **Any order** means you can put those ingredients anywhere in the grid.
 
 1. Power the drive and insert an item cell. Deposit 22 diamonds through the ME Terminal and right-click to take 11 back.
 2. Empty the furnace buffer chest. Attach an Import Bus to it and bring the cable to the back of the bus. Our hopper line smelted eight raw gold on one coal. All eight ingots appeared in storage.

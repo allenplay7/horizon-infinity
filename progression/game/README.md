@@ -14,6 +14,8 @@ cargo-horizon-mod horizon-mod build --wasm
 
 The default stage command produces the 0.1.9 source used by Max 119.8.26 and 119.8.27. For the 119.8.29 trial, add `--drawers ../Max119-Preview/119.8.25/files/038.hmod` to the stage command and choose a new build directory. This stages World Registrations 0.1.10 and its built-in client resource pack. The stage command checks the Functional Storage archive against the Max pin before generating the 39 drawer item models.
 
+For the Max 119.8.33 trial, add `--trail` to the .31 stage command with its pinned drawer, Mekanism and AE2 inputs. This stages World Registrations 0.1.13 and the upgraded Treasure trail in the J Atlas. Omitting `--trail` still stages 0.1.12 with the .31 inputs.
+
 For Max 119.8.32, reuse the .31 World Registrations archive. Only AE2 and the seven data packages that pin its dependency chain change. Pass the .31 pack and `--atlas-terminal` to `tools/max_registry_trial.py`. Use `--target atlas-terminal` with catalog, import and status checks.
 
 For Max 119.8.31, keep the .30 staging arguments below and add `--ae2 ../Max119-Preview/119.8.30/files/002.hmod`. The server data layer adds 90 AE2 block drops. Use `--atlas-storage` with the .30 pack in `tools/max_registry_trial.py` and `--target atlas-storage` with catalog, import and status checks.
@@ -30,5 +32,7 @@ python -B tools/build_atlas.py --check
 python -B tools/build_atlas_game.py ../atlas-build/src/quests.rs --check
 python -B -m unittest discover -s tests -p test_stage_atlas.py
 ```
+
+For the 0.1.13 quest table check, pass `--trail` to `tools/build_atlas_game.py`.
 
 Rebuilds can reuse the local SDK and Cargo caches. The parent archive supplies all local `data/` and `assets/` entries and the original JAR references. Keep those inputs in the local build directory with their included notices.

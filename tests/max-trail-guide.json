@@ -1,0 +1,133 @@
+{
+  "version": "0.1.0-experimental.119.8.33",
+  "sha256": "b83141fccead9ae52c4f4158986623798f666c15bd4d9d72d797e9fbfbe3c26d",
+  "unchanged_pins": 118,
+  "engine": "a397cae",
+  "saved_mods": 119,
+  "stock_launcher": {
+    "version": "0.2.161",
+    "cached": 119,
+    "native_held": 33,
+    "verified": 119,
+    "reimported": 119,
+    "editions": [
+      "horizon_infinity",
+      "horizon_infinity_max",
+      "horizon_infinity_plus"
+    ]
+  },
+  "requirements": [
+    "minecraft:enchanting_table",
+    "minecraft:lapis_lazuli",
+    "minecraft:book"
+  ],
+  "checkpoints": [
+    {
+      "step": "start",
+      "bag": [
+        0,
+        0,
+        0
+      ],
+      "milestones": 21,
+      "xp": 187
+    },
+    {
+      "step": "books",
+      "bag": [
+        0,
+        0,
+        2
+      ],
+      "milestones": 21,
+      "xp": 187
+    },
+    {
+      "step": "lapis",
+      "bag": [
+        0,
+        9,
+        2
+      ],
+      "milestones": 21,
+      "xp": 187
+    },
+    {
+      "step": "full",
+      "bag": [
+        1,
+        9,
+        1
+      ],
+      "milestones": 22,
+      "xp": 199
+    },
+    {
+      "step": "placed",
+      "bag": [
+        0,
+        9,
+        1
+      ],
+      "milestones": 22,
+      "xp": 199
+    },
+    {
+      "step": "enchanted",
+      "bag": [
+        0,
+        8,
+        0
+      ],
+      "milestones": 22,
+      "xp": 199
+    },
+    {
+      "step": "sword",
+      "bag": [
+        0,
+        8,
+        0
+      ],
+      "milestones": 22,
+      "xp": 199
+    },
+    {
+      "step": "restart",
+      "bag": [
+        0,
+        8,
+        0
+      ],
+      "milestones": 22,
+      "xp": 199
+    },
+    {
+      "step": "after",
+      "bag": [
+        0,
+        8,
+        0
+      ],
+      "milestones": 22,
+      "xp": 199
+    }
+  ],
+  "level_after_restart": 9,
+  "sword": {
+    "minecraft:smite": 1
+  },
+  "personal_claims": 100,
+  "fuel_slot": {
+    "accepted": "ae2:1k_crafting_storage",
+    "rejected": "minecraft:diamond",
+    "returned": 2
+  },
+  "scope": [
+    "Assisted solo Survival using an isolated copy of the .32 Treasure trail workshop and the existing approved native build. Used the game backup prompt. Supplied raw ingredients, shelves and an anvil.",
+    "Opened all eight chapters with the number keys. Checked the mouse tabs, Up and Down, Page Up and Page Down. Tested two layouts of the shapeless book recipe and crafted an enchanting table and iron sword.",
+    "Bag values are raw counts in requirement order. The overlay caps each item at the amount needed. Only server awards count. The two enchantment operations spent levels while the cumulative XP field remained unchanged.",
+    "Reopened with Smite I, verified the award, the hotbar and a main-inventory AE2 stack. Viewed JEI recipes and uses and the Jade table label. The empty furnace accepted the two storage units as fuel. Both were recovered before smelting.",
+    "Used the stock launcher CLI and a private three-edition catalog. This does not cover the public Modpacks screen or a fresh native compilation."
+  ]
+}

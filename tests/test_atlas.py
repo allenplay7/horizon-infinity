@@ -323,7 +323,7 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(pot["grid"][4], "minecraft:water_bucket")
         self.assertEqual(pot["grid"].count("minecraft:iron_ingot"), 5)
         self.assertEqual(recipes["camp_kit"]["minecraft:torch"]["yield"], 4)
-        self.assertEqual(len(set().union(*recipes.values())), 43)
+        self.assertEqual(len(set().union(*recipes.values())), 45)
 
     def test_power_recipes_keep_exact_results_yields_and_slots(self):
         iron = "minecraft:iron_ingot"

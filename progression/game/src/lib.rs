@@ -2,6 +2,9 @@ use mod_api::*;
 use std::cell::RefCell;
 
 mod world;
+// ATLAS_TRAIL_BEGIN
+mod trail;
+// ATLAS_TRAIL_END
 
 const MOD_ID: &str = "infinity_local_world_registrations";
 const OPEN_KEY: &str = "open_expedition_atlas";
@@ -29,6 +32,9 @@ struct Quest {
     instructions: &'static str,
     reward_xp: u32,
     previous: Option<&'static str>,
+    // ATLAS_TRAIL_BEGIN
+    supplies: &'static [(&'static str, &'static str, u32)],
+    // ATLAS_TRAIL_END
 }
 
 include!("quests.rs");
@@ -56,6 +62,9 @@ struct State {
 struct Entry {
     item: Option<ItemKey>,
     progress: Option<AdvancementProgress>,
+    // ATLAS_TRAIL_BEGIN
+    bag: Vec<trail::Supply>,
+    // ATLAS_TRAIL_END
 }
 
 struct Detail {
@@ -292,6 +301,9 @@ fn draw_graph(draw: &mut dyn DrawContext, state: &mut State, layout: Layout, mou
     draw.text("Chapter route", [x + 8.0, y + 6.0], INK, false);
     let count = format!("Milestones  {completed}/{eligible}");
     let count_width = draw.text_width(&count);
+    // ATLAS_TRAIL_BEGIN
+    trail::chapter_progress(draw, layout.graph, eligible, completed);
+    // ATLAS_TRAIL_END
     let scale = (w - 88.0).max(45.0) / count_width;
     let scale = scale.min(0.9);
     draw.text_scaled(&count, [x + w - count_width * scale - 7.0, y + 6.0], TEAL, false, scale);
@@ -312,6 +324,9 @@ fn draw_graph(draw: &mut dyn DrawContext, state: &mut State, layout: Layout, mou
             (OUTLINE, CARD)
         };
         frame(draw, node, border, fill);
+        // ATLAS_TRAIL_BEGIN
+        trail::socket(draw, node, state.chapter, selected, done);
+        // ATLAS_TRAIL_END
         if selected {
             draw.fill([nx, ny, 10.0, 2.0], GOLD);
             draw.fill([nx, ny, 2.0, 8.0], GOLD);
@@ -383,7 +398,15 @@ fn draw_details(draw: &mut dyn DrawContext, state: &mut State, layout: Layout, m
         ("Field guide", &detail.instructions, state.detail_page - first_pages)
     };
     draw.text(heading, [x + 8.0, y + 38.0], GOLD, false);
+    // ATLAS_TRAIL_BEGIN
+    let bag = entry.map_or(&[][..], |e| e.bag.as_slice());
+    let show_bag = state.detail_page == 0 && first_pages == 1
+        && trail::draw_bag(draw, layout.details, bag);
+    // ATLAS_TRAIL_END
     for (row, line) in lines.iter().skip(page * rows).take(rows).enumerate() {
+    // ATLAS_TRAIL_BEGIN
+        if show_bag { break; }
+    // ATLAS_TRAIL_END
         let scale = fit_scale(draw, line, w - 16.0, 0.93);
         draw.text_scaled(line, [x + 8.0, y + 50.0 + row as f32 * 10.0], INK, false, scale);
     }
@@ -425,7 +448,13 @@ impl Hooks for Atlas {
         if close {
             host.mod_screen_close(MOD_ID);
         } else if refresh {
+        // ATLAS_TRAIL_BEGIN
+            let inventory = host.local_inventory();
+        // ATLAS_TRAIL_END
             let entries = CHAPTERS[chapter].quests.iter().map(|quest| Entry {
+            // ATLAS_TRAIL_BEGIN
+                bag: trail::tally(host, quest, inventory.as_deref()),
+            // ATLAS_TRAIL_END
                 item: Identifier::parse(quest.icon).ok().and_then(|id| host.item_key(&id)),
                 progress: quest.automatic().then(|| {
                     Identifier::parse(quest.id).ok().and_then(|id| host.local_advancement_progress(&id))
@@ -457,6 +486,9 @@ impl Hooks for Atlas {
             let mut state = state.borrow_mut();
             state.layout = Some(layout);
             let chapter = &CHAPTERS[state.chapter];
+            // ATLAS_TRAIL_BEGIN
+            trail::skyline(draw, layout, state.chapter);
+            // ATLAS_TRAIL_END
             let label = format!("{} / {}  {}", state.chapter + 1, CHAPTERS.len(), chapter.title);
             let scale = fit_scale(draw, &label, w - 108.0, 1.0);
             draw.text_scaled(&label, [x + 10.0, y + 35.0], GOLD, false, scale);
@@ -477,6 +509,9 @@ impl Hooks for Atlas {
                 |quest| format!("Suggested after {}", quest.title),
             );
             let scale = fit_scale(draw, &footer, w - 20.0, 0.88);
+            // ATLAS_TRAIL_BEGIN
+            let (footer, scale) = trail::chapter_tabs(draw, layout, mouse, state.chapter, &footer, scale);
+            // ATLAS_TRAIL_END
             draw.text_scaled(&footer, [x + 10.0, y + h - 13.0], MUTED, false, scale);
         });
     }
@@ -493,6 +528,12 @@ impl Hooks for Atlas {
         STATE.with(|state| {
             let mut state = state.borrow_mut();
             let Some(layout) = state.layout else { return };
+            // ATLAS_TRAIL_BEGIN
+            if let Some(index) = trail::tab_at(layout, mouse) {
+                trail::jump(&mut state, index);
+                return;
+            }
+            // ATLAS_TRAIL_END
             if contains(layout.close, mouse) {
                 state.close_requested = true;
             } else if contains(layout.previous, mouse) {
@@ -519,6 +560,9 @@ impl Hooks for Atlas {
             return Flow::Cancel;
         }
         let direction = match event.key {
+        // ATLAS_TRAIL_BEGIN
+            key if trail::key(key) => return Flow::Cancel,
+        // ATLAS_TRAIL_END
             "key.keyboard.left" => -1,
             "key.keyboard.right" => 1,
             _ => return Flow::Continue,
