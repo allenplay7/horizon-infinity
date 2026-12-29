@@ -222,5 +222,34 @@
     "item": "ae2:logic_processor",
     "inputs_cleared": true,
     "after_retry": 2
+  },
+  "launcher_recheck": {
+    "tag": "launcher@0.2.156",
+    "archive_sha256": "1a50ac3c696997a98b35787bef3d3261a603445c1ad5133fcd2030bdede68835",
+    "exe_sha256": "a75fb4826d2399d3d45452c110051644ff33c6bf8ffb2f8f79fd4d9fefc29c63",
+    "ui_fresh_matches": "0.2.154",
+    "home_after_import": true,
+    "installed_list_populated": true,
+    "selected_on_restart": true,
+    "cli": {
+      "cached": {
+        "verified": 119,
+        "enabled": 86,
+        "public_downloads": 0,
+        "public_signatures_verified": 11,
+        "selection_checks": 2,
+        "held": 33
+      },
+      "mixed": {
+        "verified": 119,
+        "enabled": 86,
+        "public_downloads": 93,
+        "public_signatures_verified": 11,
+        "selection_checks": 2,
+        "held": 33
+      }
+    },
+    "registry_recheck": "5faeafe36bbf75f6358000fac774765897d4ecb0387411cb3337dffae2ada47f",
+    "public_matches": 93
   }
 }

@@ -35,6 +35,21 @@ class TestInscriberGame(unittest.TestCase):
         self.assertIsNone(tab["fresh"]["pin"])
         self.assertEqual(tab["upgrade"]["pin"], TRIAL["TAB"]["metadata"]("inscriber")["base"])
 
+    def test_next_stock_launcher_used_the_same_three_edition_indexes(self):
+        result = GAME["launcher_recheck"]
+        self.assertEqual(result["tag"], "launcher@0.2.156")
+        self.assertEqual(result["ui_fresh_matches"], GAME["window"]["stock"])
+        self.assertNotEqual(result["exe_sha256"], CLI["stock_sha256"])
+        self.assertTrue(result["home_after_import"] and result["installed_list_populated"])
+        self.assertTrue(result["selected_on_restart"])
+        for label in ("cached", "mixed"):
+            new, prior = result["cli"][label], CLI["fresh"][label]
+            self.assertEqual(new["public_downloads"], prior["public_archives"])
+            self.assertEqual((new["verified"], new["held"]), (prior["archives"], prior["native_held"]))
+            self.assertEqual(new["public_signatures_verified"], prior["signature_verdicts"])
+            self.assertEqual((new["enabled"], new["selection_checks"]), (86, 2))
+        self.assertEqual(result["public_matches"], CLI["fresh"]["mixed"]["public_archives"])
+
     def test_reviewed_build_and_version_lock(self):
         meta = TRIAL["TAB"]["metadata"]("inscriber")
         pins = TRIAL["inscriber_pins"]()
