@@ -30,7 +30,8 @@ PLACEMENT_FEATURES = {
     "regions_unexplored": ("mineral_pool", "moss_patch_with_water", "moss_patch_with_water_rare",
                           "moss_patch_with_water_uncommon"),
 }
-INTAKE_TARGETS = ("intake", "process")
+JEI_TRIALS = {"plain-jei": "0.10.13", "grid": "0.10.14"}
+INTAKE_TARGETS = ("intake", "process", *JEI_TRIALS)
 FEEDBACK_TARGETS = ("feedback", *INTAKE_TARGETS)
 PROCESS_MODULES = {"infinity_expedition_mechanical", "infinity_materials", "infinity_workshop",
                    "infinity_workshop_capstone"}
@@ -194,6 +195,12 @@ def pins(target):
             raise ValueError("Expected eight Infinity modules and two native releases with plain versions")
         native.update({k: patch[k] for k in INTAKE_PORTS})
         content.update({k: patch[k] for k in INTAKE_MODULES})
+    if target in JEI_TRIALS:
+        patch = LOCK[target]["replace"]
+        if (patch.keys() != {"jei_hzn"} or patch["jei_hzn"]["version"] != JEI_TRIALS[target]
+                or patch["jei_hzn"]["sha256"] == native["jei_hzn"]["sha256"]):
+            raise ValueError("Expected only the local plain-version JEI trial")
+        native.update(patch)
     if target == "process":
         patch = LOCK[target]["replace"]
         if (patch.keys() != PROCESS_MODULES | {"mekanism_process"}
@@ -381,6 +388,10 @@ def native_sources(target):
             if digest == LOCK["feedback"]["jei_source"]:
                 raise ValueError("Expected updated JEI feedback sources")
             digest = LOCK["feedback"]["jei_source"]
+        if target in JEI_TRIALS:
+            if digest == LOCK[target]["jei_source"]:
+                raise ValueError("Expected distinct JEI sources for the plain-version trial")
+            digest = LOCK[target]["jei_source"]
         if not re.fullmatch("[a-f0-9]{64}", digest):
             raise ValueError("Invalid JEI station source hash")
         result["jei_hzn"] = digest

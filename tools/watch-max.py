@@ -53,6 +53,31 @@ def compare(index, target="registered"):
                                            if not TAB["registry_version"](p["version"])})
 
 
+def packages_ready(report):
+    """The registry must accept all versions before the pack itself can be listed."""
+    return not report["gaps"] and not report["invalid_registry_versions"]
+
+
+def package_plan(catalog, target, report):
+    """Group unresolved pins by public owner without treating a local match as publication."""
+    projects = {row["id"]: row for row in catalog["projects"]}
+    expected = TAB["pins"](target) | {TAB["PACK_ID"]: TAB["metadata"](target)}
+    invalid = report["invalid_registry_versions"]
+    groups = {}
+    for key in sorted(report["gaps"].keys() | invalid.keys()):
+        project = projects.get(key, {})
+        owners = tuple(sorted(project.get("owners", [])))
+        pin = expected[key]
+        gap = report["gaps"].get(key, {})
+        groups.setdefault(owners, []).append(dict(
+            id=key, version=pin["version"], sha256=pin["sha256"],
+            reason=gap.get("reason"), current=gap.get("current"),
+            needs_plain_version=key in invalid, signing_key_registered=bool(project.get("key"))))
+    return dict(candidate=report["candidate"], matched=report["matched"], expected=report["expected"],
+                listed=report["listed"], packages_ready=packages_ready(report),
+                groups=[dict(owners=list(owners), projects=rows) for owners, rows in sorted(groups.items())])
+
+
 def summarize_trial(baseline, trial):
     """Keep the new required version visible even when an ID was already blocked."""
     gaps = trial["gaps"]
@@ -78,8 +103,12 @@ def main():
     parser.add_argument("--index", type=Path, help="Use a saved Horizon catalog")
     parser.add_argument("--output", type=Path, help="Save a report to this path instead of database/")
     parser.add_argument("--target", choices=TAB["STOCK_TARGETS"], default="registered",
-                        help="Use intake for 119.8.10 or feedback for 119.8.9")
+                        help="Use grid for 119.8.11, intake for 119.8.10 or feedback for 119.8.9")
     parser.add_argument("--require-listed", action="store_true", help="Require all exact pins and the Max entry")
+    parser.add_argument("--owner-plan", type=Path,
+                        help="Write unresolved files, version rules and signing requirements by registry owner")
+    parser.add_argument("--require-packages", action="store_true",
+                        help="Require every file and registry-compatible versions before submitting Max")
     parser.add_argument("--installed-home", type=Path,
                         help="Also verify a launcher import against the catalog and all installed files")
     args = parser.parse_args()
@@ -107,6 +136,14 @@ def main():
             report[section] = detail
     filename = "max-registry.json" if args.target == "registered" else f"max-{args.target}.json"
     output = args.output or ROOT / "database" / filename
+    if args.index and output.resolve() == args.index.resolve():
+        parser.error("Use separate paths for the input catalog and report")
+    if args.owner_plan:
+        if (args.owner_plan.resolve() == output.resolve()
+                or args.index and args.owner_plan.resolve() == args.index.resolve()):
+            parser.error("Use separate paths for the owner plan, input catalog and report")
+        plan = package_plan(catalog, args.target, report)
+        args.owner_plan.write_text(json.dumps(plan, indent=2) + "\n", encoding="utf8", newline="\n")
     output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8", newline="\n")
     print(f"Max {report['candidate']} matches {report['matched']}/{report['expected']} catalog packages. "
           f"Candidate listed: {report['listed']}.")
@@ -123,6 +160,8 @@ def main():
     for key, gap in report["gaps"].items():
         if gap["reason"] == "dependency":
             print(f"{key} requires a different dependency in this catalog. Check its exact version and hash.")
+    if args.require_packages and not packages_ready(report):
+        return 1
     return int(args.require_listed and (not report["listed"] or bool(report["gaps"])))
 
 

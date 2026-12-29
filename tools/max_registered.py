@@ -265,12 +265,14 @@ def check_overrides(home, row, *, require_resources=False):
     """Report first-install defaults separately from a successful mod build."""
     filename = f"{PACK}-{row['version']}.hpack"
     path = home.parent / filename
-    # The local Process pilot used a short Windows name. Never use this
-    # fallback to mask a damaged file, a link or a different pack version.
-    pilot = TAB["LOCK"]["process"]
-    if (row["version"] == pilot["version"] and row["sha256"] == pilot["sha256"]
-            and not lexists(path)):
-        path = home.parent / "max-process.hpack"
+    # Two local trials used short Windows names. Never use these to mask
+    # a damaged file, a link or a different pack version.
+    if not lexists(path):
+        for target, name in (("process", "max-process.hpack"), ("plain-jei", "max-viewer.hpack")):
+            trial = TAB["LOCK"][target]
+            if row["version"] == trial["version"] and row["sha256"] == trial["sha256"]:
+                path = home.parent / name
+                break
     data = NATIVE["regular"](path).read_bytes()
     if sha256(data).hexdigest() != row["sha256"]:
         raise ValueError("Installed pack archive differs from the reviewed Max version")

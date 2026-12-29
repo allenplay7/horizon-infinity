@@ -191,7 +191,8 @@ def retag_module(payload, pins, *, process=False):
         return stream.getvalue()
 
 
-REFERENCE_TARGETS = ("unified", "nightly", "valor", "feedback", "intake", "process")
+TAB = load_tool("tools/max_tab.py")
+REFERENCE_TARGETS = ("unified", *TAB["NIGHTLY_TARGETS"])
 TARGETS = ("registered", "loot", "art", *REFERENCE_TARGETS)
 
 
@@ -212,7 +213,7 @@ def verify(world_packs=None, *, target="registered", output=None):
     """Return the checked ID, version and SHA-256 records keyed by package ID."""
     if target not in TARGETS:
         raise ValueError("Unknown Infinity module version")
-    tab = load_tool("tools/max_tab.py")
+    tab = TAB
     pins = tab["pins"](target)
     references = target in REFERENCE_TARGETS
     if references and world_packs is not None:
@@ -268,7 +269,7 @@ def main():
     parser.add_argument("--world-packs", type=Path,
                         help="Directory of the five locked local world ZIPs for verifying the companion")
     parser.add_argument("--target", choices=TARGETS, default="registered",
-                        help="Use intake for 119.8.10 or feedback for 119.8.9")
+                        help="Use grid for 119.8.11, intake for 119.8.10 or feedback for 119.8.9")
     parser.add_argument("--output", type=Path,
                         help="New directory for the 12 verified local modules in a reference-based target")
     args = parser.parse_args()
