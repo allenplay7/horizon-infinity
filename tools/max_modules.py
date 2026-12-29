@@ -213,8 +213,8 @@ def verify(world_packs=None, *, target="registered", output=None, world_module=N
     """Return the checked ID, version and SHA-256 records keyed by package ID."""
     if target not in TARGETS:
         raise ValueError("Unknown Infinity module version")
-    if (target == "world-gems") != (world_module is not None):
-        raise ValueError("Only world-gems requires and accepts --world-module")
+    if (target in ("world-gems", "kitchen")) != (world_module is not None):
+        raise ValueError("Only world-gems and kitchen require and accept --world-module")
     tab = TAB
     pins = tab["pins"](target)
     references = target in REFERENCE_TARGETS
@@ -241,10 +241,9 @@ def verify(world_packs=None, *, target="registered", output=None, world_module=N
         # The compiled WASM provider is verified, never rebuilt from the older data-only manifest.
         provider = load_tool("tools/max_references.py")
         raw = Path(world_module).read_bytes()
-        if sha256(raw).hexdigest() != provider["GEM_PROVIDER"]:
-            raise ValueError("Unreviewed World Registrations module")
-        with ZipFile(BytesIO(raw)) as archive:
-            provider["gem_features"](archive, tomllib.loads(archive.read("horizon-mod.toml").decode()))
+        if sha256(raw).hexdigest() != pins[WORLD_REGISTRATIONS]["sha256"]:
+            raise ValueError("Unreviewed World Registrations module for selected target")
+        provider["verify_gem_provider"](raw)
         payloads.append(raw)
     if world_packs is not None:
         world = load_tool("tools/world-registrations.py")
@@ -277,11 +276,11 @@ def verify(world_packs=None, *, target="registered", output=None, world_module=N
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--world-module", type=Path, help="Reviewed World Registrations 0.1.2 hmod for world-gems")
+    parser.add_argument("--world-module", type=Path, help="Reviewed World Registrations hmod for world-gems or kitchen")
     parser.add_argument("--world-packs", type=Path,
                         help="Directory of the five locked local world ZIPs for verifying the companion")
     parser.add_argument("--target", choices=TARGETS, default="registered",
-                        help="Use world-gems for 119.8.12.gems.2, official-five for 119.8.12")
+                        help="Use kitchen for 119.8.13, world-gems for 119.8.12.gems.2")
     parser.add_argument("--output", type=Path,
                         help="New directory for the 12 verified local modules in a reference-based target")
     args = parser.parse_args()

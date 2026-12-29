@@ -1133,5 +1133,28 @@
     },
     "version": "0.1.0-experimental.119.8.12.gems.2",
     "sha256": "84a95db4cc345bfb9de9dc56f8cb825e9186815ab3945373eda010a11982ef8c"
+  },
+  "kitchen": {
+    "base": "nightly-2026-12-28-a397cae",
+    "description": "Private Max 119 for Horizon Nightly 2026-12-28 (a397cae), Minecraft 26.4.1. Build all 33 native mods before Play.",
+    "jei_source": "d8d64dc94efb270927816f94ec8d1f25084fea96d97684a18afd75d87d9f2f09",
+    "overlay_sha256": "c659ff12d9954db94313a36fe8321ded68beb118bc836107579311874c7fedcd",
+    "replace": {
+      "infinity_local_world_registrations": {
+        "sha256": "dc9dacac9ce61aaf836a2b3b498a4a695629781bfffff48fba411c85d75d9e2f",
+        "version": "0.1.3"
+      },
+      "jei_hzn": {
+        "sha256": "845d35bce48bf0a412a7a3652f24eb55be60abfa4231749ed010197af6818452",
+        "version": "0.10.15"
+      },
+      "repurposed_structures": {
+        "sha256": "3b3819935dbcc8e66c290b725deda7b0db0ff48d633905b6c79a8d80739c9a1b",
+        "version": "0.1.11"
+      }
+    },
+    "sdk": "a397caeaceaf33013856fcc42e439022effa5edb",
+    "sha256": "3c329abeb155633564caf926a886d18ee598b6c4295bdebd37d0caa7db5ab3c4",
+    "version": "0.1.0-experimental.119.8.13"
   }
 }

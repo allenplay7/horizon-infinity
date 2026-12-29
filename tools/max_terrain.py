@@ -140,8 +140,14 @@ def verify_gem_pack(home, cache, log, pins):
     refs = runpy.run_path(str(Path(__file__).with_name("max_references.py")))
     key = refs["PROVIDER"]
     path = home / "horizon-mods" / f"{key}.hmod"
-    require(sha256(path.read_bytes()).hexdigest() == pins[key]["sha256"] == refs["GEM_PROVIDER"],
+    provider = pins[key]["sha256"]
+    require(sha256(path.read_bytes()).hexdigest() == provider and provider in refs["GEM_PROVIDERS"]
+            and pins[key]["version"] == refs["GEM_PROVIDERS"][provider],
             "Changed World Registrations package")
+    if provider == refs["STRUCTURE_PROVIDER"]:
+        require(pins[refs["STRUCTURES"]]["sha256"] == refs["SIGNED_STRUCTURES"],
+                "Unexpected Repurposed Structures pin")
+        refs["structure_placements"](home)
     with ZipFile(path) as archive:
         manifest = tomllib.loads(archive.read("horizon-mod.toml").decode())
         features = refs["verify_gems"](home, archive, manifest)

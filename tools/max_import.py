@@ -120,8 +120,19 @@ def preflight(index, target, *, public_files=None):
     # case verify the whole group from the installed files, as verify_install already does.
     placement = TAB["PLACEMENT_FEATURES"]
     art = TAB["ART_PROVIDERS"]
-    if target in TAB["PLACEMENT_TARGETS"] and not public_files.keys() & placement.keys():
-        TAB["placement_records"](checked_providers(placement, "Placement"))
+    placement_providers = set(placement)
+    if target == "kitchen":
+        placement_providers.add("infinity_local_world_registrations")
+    if target in TAB["PLACEMENT_TARGETS"] and not public_files.keys() & placement_providers:
+        archives = checked_providers(placement, "Placement")
+        structures = None
+        if target == "kitchen":
+            refs = runpy.run_path(str(Path(__file__).with_name("max_references.py")))
+            provider = refs["PROVIDER"]
+            files = checked_providers({provider}, "World Registrations")
+            with ZipFile(files[provider]) as package, ZipFile(archives["repurposed_structures"]) as source:
+                structures = refs["normalize_placements"](source, package)
+        TAB["placement_records"](archives, structures=structures)
     if target in TAB["ART_TARGETS"] and not public_files.keys() & art:
         TAB["verify_art"](checked_providers(art, "Embedded art"))
     data = local_archive(record["file"]["url"])

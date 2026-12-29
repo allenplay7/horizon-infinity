@@ -32,7 +32,8 @@ PLACEMENT_FEATURES = {
 }
 JEI_TRIALS = {"plain-jei": "0.10.13", "grid": "0.10.14"}
 PUBLIC_WASM = {"clickthrough", "clumps", "item_scroller", "nismos_better_double_doors", "right_click_crops"}
-PUBLIC_WASM_TARGETS = ("official-five", "world-gems")
+GEM_TARGETS = ("world-gems", "kitchen")
+PUBLIC_WASM_TARGETS = ("official-five", *GEM_TARGETS)
 INTAKE_TARGETS = ("intake", "process", *JEI_TRIALS, *PUBLIC_WASM_TARGETS)
 FEEDBACK_TARGETS = ("feedback", *INTAKE_TARGETS)
 PROCESS_MODULES = {"infinity_expedition_mechanical", "infinity_materials", "infinity_workshop",
@@ -212,14 +213,24 @@ def pins(target):
                        for k, p in patch.items())):
             raise ValueError("Expected five original WASM releases matching the private version lines")
         content.update(patch)
-    if target == "world-gems":
-        patch = LOCK[target]["replace"]
+    if target in GEM_TARGETS:
+        patch = LOCK["world-gems"]["replace"]
         if (patch.keys() != {"silentgems", "infinity_local_world_registrations"}
                 or patch["silentgems"]["version"] != "5.2.0"
                 or patch["infinity_local_world_registrations"]["version"] != "0.1.2"
                 or any(p["sha256"] == content[k]["sha256"] for k, p in patch.items())):
             raise ValueError("Expected the public Silent Gems and World Registrations pair")
         content.update(patch)
+    if target == "kitchen":
+        patch = LOCK[target]["replace"]
+        versions = {"repurposed_structures": "0.1.11", "infinity_local_world_registrations": "0.1.3",
+                    "jei_hzn": "0.10.15"}
+        previous = content | native
+        if ({k: v["version"] for k, v in patch.items()} != versions
+                or any(v["sha256"] == previous[k]["sha256"] for k, v in patch.items())):
+            raise ValueError("Expected Repurposed Structures, World Registrations and JEI Kitchen")
+        content.update({k: v for k, v in patch.items() if k in content})
+        native["jei_hzn"] = patch["jei_hzn"]
     if target == "process":
         patch = LOCK[target]["replace"]
         if (patch.keys() != PROCESS_MODULES | {"mekanism_process"}
@@ -412,6 +423,10 @@ def native_sources(target):
             if digest == LOCK[jei]["jei_source"]:
                 raise ValueError("Expected distinct JEI sources for the plain-version trial")
             digest = LOCK[jei]["jei_source"]
+        if target == "kitchen":
+            if digest == LOCK[target]["jei_source"]:
+                raise ValueError("Expected updated JEI recipe display source")
+            digest = LOCK[target]["jei_source"]
         if not re.fullmatch("[a-f0-9]{64}", digest):
             raise ValueError("Invalid JEI station source hash")
         result["jei_hzn"] = digest
@@ -495,8 +510,12 @@ def build(target, source=None):
     return base, data
 
 
-def placement_records(archives):
+def placement_records(archives, *, structures=None):
     """Read and check the six reviewed data-only placements from their providers."""
+    if structures is not None:
+        keys = {"repurposed_structures:" + name for name in PLACEMENT_FEATURES["repurposed_structures"]}
+        if set(structures) != keys:
+            raise ValueError("Expected both reviewed fungus placements")
     records = {}
     for provider, features in PLACEMENT_FEATURES.items():
         with ZipFile(archives[provider]) as archive:
@@ -509,6 +528,10 @@ def placement_records(archives):
                 record = json.loads(archive.read(path))
                 if provider == "repurposed_structures":
                     block = "minecraft:" + name.removeprefix("huge_")
+                    if structures is not None:
+                        if record["placement"][0]["predicate"]["state"] != {"Name": block}:
+                            raise ValueError(f"Unexpected original placement {key}")
+                        record = structures[key]
                     valid = record == {"feature": block, "placement": [{
                         "type": "minecraft:block_predicate_filter",
                         "predicate": {"type": "minecraft:would_survive", "state": block},
@@ -526,6 +549,15 @@ def placement_records(archives):
                     raise ValueError(f"Unexpected placement payload {key}")
                 records[key] = record
     return records
+
+
+def installed_placements(home, target):
+    """For Kitchen the two placed fungi come from the required built-in server pack."""
+    structures = None
+    if target == "kitchen":
+        refs = runpy.run_path(str(ROOT / "tools/max_references.py"))
+        structures = refs["structure_placements"](home)
+    return placement_records(placement_archives(home), structures=structures)
 
 
 def placement_archives(home):
@@ -636,7 +668,7 @@ def verify_install(home, target, data):
     if any(differences.values()):
         raise ValueError(f"Max overrides differ from a fresh installation: {differences}")
     if target in PLACEMENT_TARGETS:
-        placement_records(placement_archives(home))
+        installed_placements(home, target)
     result = dict(verified=len(entries), enabled=len(enabled), held_native=held)
     if target in ART_TARGETS:
         if (home / LOCK["art"]["removed_zip"].removeprefix("overrides/")).exists():

@@ -5,6 +5,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+import runpy
 import tomllib
 from zipfile import ZipFile, ZipInfo
 
@@ -126,8 +127,30 @@ def check_bindings(cache, jars, definitions):
 
 
 GEM_PROVIDER = "261fa1db1c655ee1761e49b31ca29774ead5e4bc1cfdbcbee2ff650867b7b901"
+STRUCTURE_PROVIDER = "dc9dacac9ce61aaf836a2b3b498a4a695629781bfffff48fba411c85d75d9e2f"
+GEM_PROVIDERS = {GEM_PROVIDER: "0.1.2", STRUCTURE_PROVIDER: "0.1.3"}
+STRUCTURES = "repurposed_structures"
+SIGNED_STRUCTURES = "3b3819935dbcc8e66c290b725deda7b0db0ff48d633905b6c79a8d80739c9a1b"
+STRUCTURE_ADDITIONS = "7cedb1edf4cf493ecf9ffeae6b661f53331da3e46226a5eb16fc6358fb07451b"
+GEM_MEMBERS = "ce8e78c004945a91e4336b72dea2ca7ca7426c15cacfb43aeecd43323933476d"
 GEM_NOTICE = "6631036b78a061c83487a3009768cb6c8c02dbf23f8d466dccb20741073fe638"
 GEM_ROOT = f"data/{PROVIDER}/datapacks/silent_gems_features/"
+
+
+def member_checksum(package, names):
+    hashes = {name: sha256(package.read(name)).hexdigest() for name in names}
+    return sha256(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def structure_members(package):
+    names = set(package.namelist())
+    structures = {name.removeprefix(GEM_ROOT) for name in names if
+                  name.startswith((GEM_ROOT + f"data/{STRUCTURES}/",
+                                   GEM_ROOT + f"notices/{STRUCTURES}/"))}
+    if (len(structures) != 64
+            or member_checksum(package, (GEM_ROOT + name for name in structures)) != STRUCTURE_ADDITIONS):
+        raise ValueError("Changed reviewed Repurposed Structures overlay members")
+    return structures
 
 
 def gem_features(package, manifest):
@@ -136,18 +159,85 @@ def gem_features(package, manifest):
              GEM_ROOT + "pack.mcmeta", GEM_ROOT + "license-silent-gems.txt"}
     with ZipFile(BytesIO(build_references())) as old:
         originals = tomllib.loads(old.read("horizon-mod.toml").decode())["jar"]
-    if (manifest["id"] != PROVIDER or manifest["version"] != "0.1.2" or manifest.get("dependencies")
+    if (manifest["id"] != PROVIDER or manifest["version"] not in GEM_PROVIDERS.values() or manifest.get("dependencies")
             or manifest["jar"] != originals or manifest["capabilities"] != ["registries"]
             or sha512(package.read("mod.wasm")).hexdigest() != manifest["wasm"]["sha512"]
             or sha256(package.read(GEM_ROOT + "license-silent-gems.txt")).hexdigest() != GEM_NOTICE):
         raise ValueError("Changed World Registrations code, references or licensing")
-    files = set(package.namelist()) - extra
+    names = set(package.namelist())
+    added = ({GEM_ROOT + name for name in structure_members(package)}
+             if manifest["version"] == GEM_PROVIDERS[STRUCTURE_PROVIDER] else set())
+    files = names - extra - added
     prefix = GEM_ROOT + "data/silentgems/worldgen/feature/"
-    if (len(files) != 28 or len(package.namelist()) != 28 + len(extra)
-            or not extra <= set(package.namelist())
+    if (len(files) != 28 or len(package.namelist()) != len(names) or not extra <= names
             or any(not f.startswith(prefix) or not f.endswith(".json") for f in files)):
         raise ValueError("Expected exactly 28 embedded Silent Gems definitions")
+    if member_checksum(package, names - added - {"horizon-mod.toml"}) != GEM_MEMBERS:
+        raise ValueError("Changed original World Registrations payload")
     return {name[len(prefix):]: package.read(name) for name in files}
+
+
+def verify_gem_provider(payload):
+    """Check the exact reviewed provider and its unchanged Silent Gems source members."""
+    version = GEM_PROVIDERS.get(sha256(payload).hexdigest())
+    if version is None:
+        raise ValueError("Unreviewed World Registrations module")
+    with ZipFile(BytesIO(payload)) as package:
+        manifest = tomllib.loads(package.read("horizon-mod.toml").decode())
+        if manifest["version"] != version:
+            raise ValueError("World Registrations pin disagrees with the manifest")
+        return gem_features(package, manifest)
+
+
+def normalize_placements(original, package):
+    """Compare every overlay record to its source-derived repair."""
+    members = structure_members(package)
+    paths = {name: name for name in original.namelist() if not name.endswith("/")}
+    features = runpy.run_path(str(Path(__file__).resolve().parents[1]
+                                  / "integrations/features/build-feature-overlay.py"))
+    pools = features["fix_pools"](original, paths)
+    root = f"data/{STRUCTURES}/worldgen/placed_feature/"
+    placements = {}
+    for kind in ("crimson", "warped"):
+        name = f"huge_{kind}_fungus"
+        path = f"{root}{name}.json"
+        block = f"minecraft:{kind}_fungus"
+        old = {"feature": block, "placement": [{"type": "minecraft:block_predicate_filter",
+               "predicate": {"type": "minecraft:would_survive", "state": {"Name": block}}}]}
+        if json.loads(original.read(path)) != old:
+            raise ValueError(f"Unexpected original placement {name}")
+        old["placement"][0]["predicate"]["state"] = block
+        pools[path] = old
+        placements[f"{STRUCTURES}:{name}"] = old
+    notices = {f"notices/{STRUCTURES}/{name}": f"data/{STRUCTURES}/{name}"
+               for name in ("license-notice.md", "license.txt")}
+    if members != pools.keys() | notices.keys():
+        raise ValueError("Unexpected Repurposed Structures overlay selection")
+    for path, expected in pools.items():
+        if json.loads(package.read(GEM_ROOT + path)) != expected:
+            raise ValueError(f"Unexpected normalized worldgen record {path}")
+    for path, source in notices.items():
+        if package.read(GEM_ROOT + path) != original.read(source):
+            raise ValueError(f"Changed Repurposed Structures attribution {path}")
+    return placements
+
+
+def structure_placements(home):
+    """Read placed fungi from the reviewed overlay over the exact signed archive."""
+    mods = home / "horizon-mods"
+    provider = (mods / f"{PROVIDER}.hmod").read_bytes()
+    original = (mods / f"{STRUCTURES}.hmod").read_bytes()
+    if sha256(provider).hexdigest() != STRUCTURE_PROVIDER:
+        raise ValueError("Expected reviewed World Registrations 0.1.3")
+    if sha256(original).hexdigest() != SIGNED_STRUCTURES:
+        raise ValueError("Changed signed Repurposed Structures archive")
+    verify_gem_provider(provider)
+    with ZipFile(BytesIO(original)) as source, ZipFile(BytesIO(provider)) as package:
+        meta = tomllib.loads(source.read("horizon-mod.toml").decode())
+        if (meta["id"] != STRUCTURES or meta["version"] != "0.1.11"
+                or len(set(source.namelist())) != len(source.namelist())):
+            raise ValueError("Unexpected signed Repurposed Structures manifest or members")
+        return normalize_placements(source, package)
 
 
 def verify_gems(home, package, manifest):
@@ -167,10 +257,14 @@ def verify(home, pin, *, store=None, cache=None, log="", server_log=None):
         raise ValueError("Unreviewed reference provider")
     with ZipFile(path) as package:
         manifest = tomllib.loads(package.read("horizon-mod.toml").decode())
-        if pin["sha256"] == GEM_PROVIDER:
+        if pin["sha256"] in GEM_PROVIDERS:
+            if manifest["version"] != GEM_PROVIDERS[pin["sha256"]]:
+                raise ValueError("World Registrations pin disagrees with the manifest")
             verify_gems(home, package, manifest)
         elif package.namelist() != ["horizon-mod.toml"]:
             raise ValueError("Expected a manifest-only registration provider")
+    if pin["sha256"] == STRUCTURE_PROVIDER:
+        structure_placements(home)
     if manifest["id"] != PROVIDER or manifest["version"] != pin["version"]:
         raise ValueError("Unexpected reference provider ID or version")
     return verify_selection(manifest, Path(store) if store else home / "jars",

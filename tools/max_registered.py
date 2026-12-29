@@ -5,6 +5,7 @@ same profile. Validate the exact selected installed build, not a nearby
 external-source build, an enabled-mod count, or a historical import warning.
 """
 import argparse
+from copy import deepcopy
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -108,15 +109,15 @@ def check_session(home, log, receipt, expected, target="registered", *, server_l
     cache = jade["session_cache"](home, log)
     viewer = jade["session"](home, log)
     TAB["runtime_files"](home, cache, receipt, target)
-    if target == "world-gems" and "wasm mods loaded (31):" not in log:
-        raise ValueError("Missing world-gems client WASM startup count")
+    if target in TAB["GEM_TARGETS"] and "wasm mods loaded (31):" not in log:
+        raise ValueError(f"Missing {target} client WASM startup count")
     sides = declared_sides(home, expected)
     if read(cache / "horizon-enabled-mods.json") != sides:
         raise ValueError("The game did not load the declared mod sides")
     if target in TAB["NIGHTLY_TARGETS"]:
         viewer["terrain"] = check_terrain(home, cache, log, expected)
     if target in TAB["PLACEMENT_TARGETS"]:
-        viewer["placements_verified"] = check_placement_session(home, cache, log)
+        viewer["placements_verified"] = check_placement_session(home, cache, log, target=target)
     if target in TAB["HYACINTH_TARGETS"]:
         viewer["hyacinth_verified"] = check_hyacinth(home, cache, log)
     if target in TAB["REFERENCE_TARGETS"]:
@@ -167,13 +168,19 @@ def check_terrain(home, cache, log, expected):
     return terrain["verify"](home, cache, log, expected)["silent_gems"]
 
 
-def check_placement_session(home, cache, log):
-    docs = TAB["placement_records"](TAB["placement_archives"](home))
+def check_placement_session(home, cache, log, *, target="placement"):
+    docs = TAB["installed_placements"](home, target)
     placed = read(cache / "worldgen/placed_features.json")
     for key, doc in docs.items():
         active = placed.get(key)
         if isinstance(active, str):
             active = json.loads(active)
+        if target == "kitchen" and key.startswith("repurposed_structures:"):
+            # The base cache predates the pack finder. Test both the original
+            # cached payload and its reviewed replacement, never conflate them.
+            doc = deepcopy(doc)
+            predicate = doc["placement"][0]["predicate"]
+            predicate["state"] = {"Name": predicate["state"]}
         if active != doc or f"placed feature {key} cannot be placed:" in log:
             raise ValueError(f"Targeted placement is missing or rejected: {key}")
     return len(docs)
@@ -225,9 +232,9 @@ def enabled_gem_pack(log):
 
 def check_server(home, expected, server, log, *, target="registered", server_jars=None):
     """Check cached server IDs and actual archives, without trusting paths in the log."""
-    wasm = 16 if target == "world-gems" else 15
+    wasm = 16 if target in TAB["GEM_TARGETS"] else 15
     key = server_cache(log, wasm=wasm)
-    if target == "world-gems":
+    if target in TAB["GEM_TARGETS"]:
         enabled_gem_pack(log)
     ids = {k: v for k, v in declared_sides(home, expected).items() if v != "client"}
     if (len(ids) != 104 or read(server / ".horizon-cache/mod-content" / key /
@@ -247,7 +254,7 @@ def check_server(home, expected, server, log, *, target="registered", server_jar
         result["terrain"] = check_terrain(server, server / ".horizon-cache/mod-content" / key, log, expected)
     if target in TAB["PLACEMENT_TARGETS"]:
         result["placements_verified"] = check_placement_session(
-            server, server / ".horizon-cache/mod-content" / key, log)
+            server, server / ".horizon-cache/mod-content" / key, log, target=target)
     if target in TAB["HYACINTH_TARGETS"]:
         result["hyacinth_verified"] = check_hyacinth(server, server / ".horizon-cache/mod-content" / key, log)
     if target in TAB["REFERENCE_TARGETS"]:
@@ -342,7 +349,7 @@ def verify(home, versions, instances, log=None, server=None, *, target="register
         NATIVE["regular"](folder / name)
     check_profile(home, expected, read(home.parent / "pack.json"), row)
     if target in TAB["PLACEMENT_TARGETS"] and log is None:
-        TAB["placement_records"](TAB["placement_archives"](home))
+        TAB["installed_placements"](home, target)
     check_build(folder, receipt, pins, home)
     if NATIVE["WORKSHOP"]["native_options"](hashes) != (True, True):
         raise ValueError("Expected seed drops and safe quarry output")
