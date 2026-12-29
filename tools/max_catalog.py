@@ -18,12 +18,15 @@ PACK = TAB["PACK_ID"]
 # Independently verified registry snapshot. A new catalog requires renewed review.
 SNAPSHOT = "67278d76374d9bbc2ccda2aff8087569da51f65523e714c2fdb2cbf65207fa9f"
 RELEASES = "https://github.com/horizon-rust/horizon-mods/releases/download/"
-TARGETS = ("unified", *TAB["NIGHTLY_TARGETS"], "panels", "inscriber")
+TARGETS = ("unified", *TAB["NIGHTLY_TARGETS"], *TAB["TRIAL_TARGETS"])
 PANEL_SNAPSHOT = "e38ac7474a1d5afc2df4f81e681751b65878f1cf12e6245c2a66fcb08ab7a758"
+ZOOM_SNAPSHOT = "ac5d34b8f0643a9b86499e3bff7d64894e9cfae5605351f11b765584da579dd5"
 
 
 def snapshot_for(target):
-    return PANEL_SNAPSHOT if target in ("panels", "inscriber") else SNAPSHOT
+    if target == "zoom":
+        return ZOOM_SNAPSHOT
+    return PANEL_SNAPSHOT if target in TAB["TRIAL_TARGETS"] else SNAPSHOT
 
 
 def verified_snapshot(path, target=None):
@@ -131,7 +134,7 @@ def review(public, index, target, *, cached=False):
             local["projects"].append(dict(project, versions=rows))
     reviewed, approved = select(public, local, target)
     if cached:
-        if target not in ("panels", "inscriber"):
+        if target not in TAB["TRIAL_TARGETS"]:
             raise ValueError("Cached delivery requires a reviewed Max trial")
         # select shares upstream version rows. Keep both evidence inputs intact.
         reviewed = deepcopy(reviewed)
@@ -190,8 +193,8 @@ def prepare(public_path, private_path, target, *, compact=False, cached=False):
             raise ValueError("Shortening local filenames changed the public downloads")
     check = runpy.run_path(str(HERE / "max_import.py"))
     if cached:
-        if target not in ("panels", "inscriber"):
-            raise ValueError("Cached delivery requires a reviewed panels or Inscriber trial")
+        if target not in TAB["TRIAL_TARGETS"]:
+            raise ValueError("Cached delivery requires a reviewed Max trial")
         local_delivery(catalog, local, TAB["pins"](target))
         pack, _ = check["preflight"](catalog, target)
     else:
@@ -220,7 +223,7 @@ def main():
     delivery.add_argument("--compact", action="store_true",
                         help="Stage local mods as ID.hmod to leave more space in Windows download paths")
     delivery.add_argument("--cached", action="store_true",
-                        help="Use a complete local panels or Inscriber cache after checking all 119 files")
+                        help="Use a complete local trial cache after checking all 119 files")
     args = parser.parse_args()
     try:
         raw, report = prepare(args.public, args.local, args.target, compact=args.compact, cached=args.cached)

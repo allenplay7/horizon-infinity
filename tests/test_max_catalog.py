@@ -65,6 +65,75 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "compact"):
             CAT["prepare"](None, None, "panels", compact=True, cached=True)
 
+    def test_zoom_import_and_reopen_evidence(self):
+        evidence = json.loads(Path(__file__).with_name("max-zoom.json").read_bytes())
+        meta = TAB["metadata"]("zoom")
+        self.assertEqual(evidence["sha256"], meta["sha256"])
+        self.assertEqual(evidence["version"], meta["version"])
+        self.assertEqual(evidence["checked_public_snapshot"], CAT["snapshot_for"]("zoom"))
+        self.assertFalse(evidence["published"])
+        self.assertEqual(evidence["public_files"] + sum(evidence["gaps"].values()), 119)
+        self.assertEqual(set(evidence["editions"]), {p["id"] for p, _ in TAB["EDITIONS"]["editions"]()})
+        for name, cli in evidence["fresh_cli"].items():
+            self.assertEqual(cli["public_downloads"], 0 if name == "cached" else evidence["public_files"])
+            self.assertEqual((cli["verified"], cli["enabled"], cli["selection_checks"]), (119, 86, 2))
+        upgraded = evidence["upgrade"]
+        self.assertEqual(upgraded["previous"], TAB["metadata"]("inscriber")["version"])
+        self.assertEqual(upgraded["changed"], ["zoom"])
+        self.assertEqual((upgraded["archives"], upgraded["instances"], upgraded["verified"]), (2, 1, 119))
+        self.assertTrue(upgraded["selected"] and upgraded["all_overrides_match"])
+        self.assertTrue(evidence["window"]["home_populated_after_reopen"])
+        self.assertFalse(upgraded["trust_changes"])
+        self.assertEqual((upgraded["held"], upgraded["disabled"]), (0, 33))
+        client = evidence["client"]
+        self.assertEqual((client["mods_saved"], client["native_reused"]), (119, 33))
+        for name, size in (("defaults", 1), ("compact", .5), ("reopen", .5)):
+            view = client["checks"][name]
+            self.assertEqual(view["size"], size)
+            self.assertEqual(view["fov"], [1, .25, .16, 1])
+            self.assertEqual(view["jade_toggle_checks"], 5)
+            self.assertTrue(view["returned_inventory"])
+            self.assertEqual(len(view["screenshots"]), 8)
+            self.assertGreater(view["minimum_title_pixels"], 25)
+            self.assertGreater(view["minimum_provider_pixels"], 25)
+
+    def test_zoom_preserves_both_older_editions_and_authenticates_each_shared_release(self):
+        # Upgrading a shared project in Max must leave the old public release
+        # available to the exact Outlands and Plus manifests, including on cache hits.
+        pins = TAB["pins"]("zoom")
+        meta = TAB["metadata"]("zoom")
+        older = TAB["pins"]("inscriber")["zoom"]
+        self.assertNotEqual(CAT["snapshot_for"]("zoom"), CAT["snapshot_for"]("inscriber"))
+        self.assertEqual(meta["version"], "0.1.0-experimental.119.8.24")
+        public = {p["id"]: p for p in self.public["projects"] if p["kind"] == "modpack"}
+        for key, pin in pins.items():
+            public[key] = self.row(key, pin["kind"], pin)
+        for project in list(public.values()):
+            if project["kind"] == "modpack":
+                for pin in project["versions"][0]["requires"]:
+                    row = public[pin["id"]]
+                    if all(v["version"] != pin["version"] for v in row["versions"]):
+                        row["versions"].extend(self.row(pin["id"], "mod", pin)["versions"])
+        official = dict(self.public, projects=list(public.values()))
+        local = dict(self.private, projects=[self.row(CAT["PACK"], "modpack", meta, remote=False)])
+        index, files = CAT["select"](official, local, "zoom")
+        self.assertEqual(len(files), 119)
+        self.assertEqual(files["zoom"]["sha256"], pins["zoom"]["sha256"])
+        for key in ("zoom", "papillon_combat"):
+            item = next(p for p in index["projects"] if p["id"] == key)
+            self.assertEqual(len(item["versions"]), 2)
+        shared = next(p for p in index["projects"] if p["id"] == "zoom")
+        self.assertEqual(CAT["release"](shared, older)["version"], "3.0.5")
+        cached = deepcopy(index)
+        for entry in cached["projects"]:
+            if entry["id"] in pins:
+                CAT["release"](entry, pins[entry["id"]])["file"]["url"] = "file:///cache/" + entry["id"] + ".hmod"
+        self.assertEqual(CAT["review"](official, cached, "zoom", cached=True), files)
+        old = next(p for p in cached["projects"] if p["id"] == "zoom")
+        CAT["release"](old, older)["file"]["url"] = "file:///cache/zoom.hmod"
+        with self.assertRaises(ValueError):
+            CAT["review"](official, cached, "zoom", cached=True)
+
     def test_cached_trial_review_protects_upstream_metadata_and_sibling_versions(self):
         fixture, downloads = self.build()
         combined = deepcopy(fixture)
@@ -78,7 +147,7 @@ class CatalogTests(unittest.TestCase):
                 row["file"]["url"] = "file:///cache/" + key + ".hmod"
         # Reuse the multi-version fixture as the expected local lock.
         with patch.dict(TAB, pins=lambda target: pins, metadata=lambda target: meta):
-            for target in ("panels", "inscriber"):
+            for target in ("panels", "inscriber", "zoom"):
                 with self.subTest(target=target):
                     self.assertEqual(CAT["review"](self.public, combined, target, cached=True), downloads)
                     self.assertEqual(self.public, original)
@@ -91,7 +160,7 @@ class CatalogTests(unittest.TestCase):
                         CAT["review"](self.public, fixture, target, cached=True)
 
     def test_cached_import_needs_an_authenticated_snapshot_and_a_nightly(self):
-        for target in ("panels", "inscriber"):
+        for target in ("panels", "inscriber", "zoom"):
             with self.subTest(target=target):
                 with self.assertRaisesRegex(ValueError, "public-index"):
                     IMPORT["smoke"](None, None, target, None, cached=True)

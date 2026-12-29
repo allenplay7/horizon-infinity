@@ -10,6 +10,7 @@ from zipfile import BadZipFile
 REGISTERED = runpy.run_path(str(Path(__file__).with_name("max_registered.py")))
 TAB = REGISTERED["TAB"]
 NATIVE = REGISTERED["NATIVE"]
+REVIEW_TARGETS = TAB["TRIAL_TARGETS"]
 
 
 def check_files(home, rows, pins):
@@ -110,7 +111,7 @@ def ready(result, *, require_enabled=False):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("home", type=Path)
-    parser.add_argument("--target", required=True, choices=[*TAB["PREFLIGHT_TARGETS"], "panels", "inscriber"])
+    parser.add_argument("--target", required=True, choices=[*TAB["PREFLIGHT_TARGETS"], *REVIEW_TARGETS])
     parser.add_argument("--require-enabled", action="store_true",
                         help="Also fail if any expected mod is off. Does not verify a native build.")
     args = parser.parse_args()

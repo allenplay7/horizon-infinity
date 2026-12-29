@@ -17,7 +17,12 @@ REGISTERED = UPGRADE["REGISTERED"]
 TAB = UPGRADE["TAB"]
 DIRECTORY = UPGRADE["NATIVE"]["NATIVE"]["directory"]
 REGULAR = UPGRADE["NATIVE"]["regular"]
-TARGETS = ("panels", "inscriber")
+TARGETS = UPGRADE["REVIEW_TARGETS"]
+IMPORT_HINTS = {
+    "panels": "Open the Max test shortcut.",
+    "inscriber": "Open the isolated launcher with the private Inscriber test catalog.",
+    "zoom": "Open the isolated launcher with the private Zoom test catalog.",
+}
 VERSION = TRIAL["TRIAL"]["panels"]["version"]
 PACK = TAB["PACK_ID"]
 NIGHTLY = TAB["metadata"]("apiary")["base"]
@@ -91,8 +96,7 @@ def status(home, launcher, target="panels"):
         return dict(result, stage=stage, action=action)
 
     if not (home.parent / "pack.json").is_file():
-        opening = ("Open the Max test shortcut." if target == "panels"
-                   else "Open the isolated launcher with the private Inscriber test catalog.")
+        opening = IMPORT_HINTS[target]
         return report("import", f"{opening} In Modpacks, choose Horizon Infinity Max "
                       f"{short_version} and Import as an instance. Wait for the install to finish.")
     try:

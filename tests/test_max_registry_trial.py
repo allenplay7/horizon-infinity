@@ -149,6 +149,33 @@ class TestRegistryTrial(unittest.TestCase):
                 self.assertEqual(diff["status"], 0)
                 self.assertGreater(diff["items_below"], 2000)
 
+    def test_zoom_replaces_only_the_public_wasm_pin(self):
+        parent = TOOL["inscriber_pins"]()
+        trial = TOOL["zoom_pins"]()
+        self.assertEqual(trial.keys(), parent.keys())
+        self.assertEqual({key for key in parent if parent[key] != trial[key]}, {"zoom"})
+        self.assertEqual(trial["zoom"], {
+            "kind": "mod",
+            "version": "3.1.0",
+            "sha256": "25dc3941c5e3b4c4649ae823732d5b8fbb7958e99e7de8c9cb0035d53e1a5b2a",
+        })
+        self.assertEqual(parent["zoom"]["version"], "3.0.5")
+        with self.assertRaisesRegex(ValueError, "one generation"):
+            TOOL["build"](b"", inscriber=True, zoom=True)
+        with self.assertRaisesRegex(ValueError, "exact Apiary"):
+            TOOL["build"](b"", zoom=True)
+
+    def test_zoom_reuses_only_the_exact_inscriber_native_receipt(self):
+        old = engine()
+        receipt = dict(old, mods=[
+            dict(id=key, version=TOOL["inscriber_pins"]()[key]["version"], sha256=digest)
+            for key, digest in TOOL["inscriber_sources"]().items()
+        ])
+        self.assertEqual(TOOL["check_engine"](receipt, zoom=True), 33)
+        self.assertEqual(TOOL["check_engine"](receipt, inscriber=True), 33)
+        with self.assertRaisesRegex(ValueError, "differs from trial sources"):
+            TOOL["check_engine"](old, zoom=True)
+
     def test_mutated_trial(self):
         for field, value in (("kind", "mod"), ("version", "0.10.15+test"), ("sha256", "bad")):
             damaged = deepcopy(TRIAL)

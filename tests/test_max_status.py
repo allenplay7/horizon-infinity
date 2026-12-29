@@ -153,10 +153,12 @@ class TestMaxStatus(unittest.TestCase):
         self.assertNotIn("sensitive", self.step("files"))
         self.check.assert_not_called()
 
-    def test_panels_and_inscriber_cannot_be_audited_as_each_other(self):
+    def test_different_releases_cannot_be_audited_as_each_other(self):
         panels = STATUS["VERSION"]
         inscriber = STATUS["TAB"]["metadata"]("inscriber")["version"]
-        for target, installed, expected in (("panels", inscriber, panels), ("inscriber", panels, inscriber)):
+        zoom = STATUS["TAB"]["metadata"]("zoom")["version"]
+        for target, installed, expected in (("panels", inscriber, panels), ("inscriber", panels, inscriber),
+                                            ("inscriber", zoom, inscriber), ("zoom", inscriber, zoom)):
             with self.subTest(target=target):
                 self.write_record(installed)
                 result = status(self.home, self.launcher, target)
@@ -165,25 +167,32 @@ class TestMaxStatus(unittest.TestCase):
         self.mock.assert_not_called()
         self.check.assert_not_called()
 
-    def test_inscriber_status_uses_the_requested_release_for_each_check(self):
-        self.record.unlink()
-        result = status(self.home, self.launcher, "inscriber")
-        self.assertEqual(result["stage"], "import")
-        self.assertIn("private Inscriber test catalog", result["action"])
-        self.assertIn("119.8.23", result["action"])
-        self.assertNotIn("119.8.22", result["action"])
-        self.write_record(result["version"])
-        ready = status(self.home, self.launcher, "inscriber")
-        self.assertTrue(ready["ready"])
-        self.mock.assert_called_once_with(self.home, "inscriber")
-        status.__globals__["verify_inputs"].assert_called_once_with(self.home, "inscriber")
-        self.check.assert_called_once_with(self.home, self.launcher, None, "inscriber")
+    def test_status_uses_the_requested_release_for_each_check(self):
+        for target, label, short_version in (("inscriber", "Inscriber", "119.8.23"), ("zoom", "Zoom", "119.8.24")):
+            with self.subTest(target=target):
+                self.record.unlink()
+                result = status(self.home, self.launcher, target)
+                self.assertEqual(result["stage"], "import")
+                self.assertIn(f"private {label} test catalog", result["action"])
+                self.assertIn(short_version, result["action"])
+                self.assertNotIn("119.8.22", result["action"])
+                self.write_record(result["version"])
+                ready = status(self.home, self.launcher, target)
+                self.assertTrue(ready["ready"])
+                self.mock.assert_called_once_with(self.home, target)
+                status.__globals__["verify_inputs"].assert_called_once_with(self.home, target)
+                self.check.assert_called_once_with(self.home, self.launcher, None, target)
+                self.mock.reset_mock()
+                status.__globals__["verify_inputs"].reset_mock()
+                self.check.reset_mock()
 
     def test_exact_jei_build_digests_cannot_be_exchanged(self):
         trial = STATUS["TRIAL"]["TRIAL"]
         tab = STATUS["TAB"]
         previous = tab["native_sources"]("apiary") | trial["changed_native_sources"]
-        sources = {"panels": previous, "inscriber": tab["native_sources"]("inscriber")}
+        sources = {"panels": previous, "inscriber": tab["native_sources"]("inscriber"),
+                   "zoom": tab["native_sources"]("zoom")}
+        self.assertEqual(sources["zoom"], sources["inscriber"])
         self.assertEqual(previous.keys(), sources["inscriber"].keys())
         self.assertEqual({k for k, v in previous.items() if v != sources["inscriber"][k]}, {"jei_hzn"})
         tag = "native-a397cae-123456789abc"
@@ -194,7 +203,7 @@ class TestMaxStatus(unittest.TestCase):
         (base / ".installed").touch()
         (folder / ".installed").touch()
         (folder / "horizon-client.exe").write_bytes(b"client")
-        for same, other in (("panels", "inscriber"), ("inscriber", "panels")):
+        for same, other in (("panels", "inscriber"), ("inscriber", "panels"), ("zoom", "panels")):
             with self.subTest(receipt=same):
                 pins, meta = STATUS["UPGRADE"]["target_lock"](same)
                 receipt = dict(external_source=False, target="client", base=meta["base"], horizon=meta["sdk"],
@@ -207,3 +216,5 @@ class TestMaxStatus(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "Incomplete or changed native build"):
                         STATUS["verify_build"](self.home, self.launcher, tag, other)
                     registered["check_build"].assert_called_once()
+                    if same == "zoom":
+                        self.assertEqual(STATUS["verify_build"](self.home, self.launcher, tag, "inscriber")["projects"], 33)

@@ -16,7 +16,7 @@ from zipfile import BadZipFile, ZipFile
 TAB = runpy.run_path(str(Path(__file__).with_name("max_tab.py")))
 PACK = TAB["PACK_ID"]
 INSTANCE = f"pack:{PACK}"
-TRIAL_TARGETS = ("panels", "inscriber")
+TRIAL_TARGETS = TAB["TRIAL_TARGETS"]
 TARGETS = (*TAB["STOCK_TARGETS"], *TRIAL_TARGETS)
 COUNTS = {"mod": 86, "native-mod": 33}
 
@@ -246,7 +246,7 @@ def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_in
     if target not in TARGETS:
         raise ValueError("Expected a stock Max target")
     if cached and (target not in TRIAL_TARGETS or public_index is None):
-        raise ValueError("Cached imports require panels or inscriber and the reviewed --public-index")
+        raise ValueError("Cached imports require a reviewed Max trial and the reviewed --public-index")
     if (target in TAB["PUBLIC_WASM_TARGETS"] or target in TRIAL_TARGETS) and nightly is None:
         raise ValueError(f"The {target} target needs --nightly for Horizon's WASM compatibility check")
     launcher = Path(launcher).resolve(strict=True)

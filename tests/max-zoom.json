@@ -1,0 +1,158 @@
+{
+  "version": "0.1.0-experimental.119.8.24",
+  "sha256": "f8bbb03928d9633c7f5d3e0b3945f3865cba54e6cb6b185c62cbf06e84c5b4a6",
+  "launcher": "0.2.156",
+  "launcher_sha256": "a75fb4826d2399d3d45452c110051644ff33c6bf8ffb2f8f79fd4d9fefc29c63",
+  "nightly": "nightly-2026-12-28-a397cae",
+  "checked_public_snapshot": "ac5d34b8f0643a9b86499e3bff7d64894e9cfae5605351f11b765584da579dd5",
+  "public_files": 93,
+  "gaps": {
+    "unlisted": 12,
+    "version": 14
+  },
+  "published": false,
+  "editions": [
+    "horizon_infinity",
+    "horizon_infinity_max",
+    "horizon_infinity_plus"
+  ],
+  "fresh_cli": {
+    "mixed": {
+      "verified": 119,
+      "enabled": 86,
+      "selection_checks": 2,
+      "public_downloads": 93,
+      "public_signatures_verified": 11
+    },
+    "cached": {
+      "verified": 119,
+      "enabled": 86,
+      "selection_checks": 2,
+      "public_downloads": 0,
+      "public_signatures_verified": 11
+    }
+  },
+  "upgrade": {
+    "previous": "0.1.0-experimental.119.8.23",
+    "archives": 2,
+    "changed": [
+      "zoom"
+    ],
+    "old_pack_unchanged": true,
+    "verified": 119,
+    "enabled": 86,
+    "disabled": 33,
+    "held": 0,
+    "signatures": 11,
+    "selected": true,
+    "instances": 1,
+    "originals": 4,
+    "selectors": 98,
+    "all_overrides_match": true,
+    "trust_changes": false,
+    "pin": null
+  },
+  "window": {
+    "import_from_details": true,
+    "home_populated_after_reopen": true,
+    "capture": "accessibility",
+    "owner_play": false
+  },
+  "client": {
+    "guest": "offscreen",
+    "backup_members": 34,
+    "native_reused": 33,
+    "mods_saved": 119,
+    "original_unchanged": true,
+    "initial_missing_hud_defaults": 6,
+    "retested_hud_defaults": 6,
+    "width": 1280,
+    "height": 720,
+    "checks": {
+      "defaults": {
+        "size": 1.0,
+        "fov": [
+          1.0,
+          0.25,
+          0.16,
+          1.0
+        ],
+        "selected_slot": 2,
+        "returned_inventory": true,
+        "jei": [
+          "ae2:logic_processor R",
+          "ae2:printed_logic_processor U"
+        ],
+        "jade_toggle_checks": 5,
+        "minimum_title_pixels": 1026,
+        "minimum_provider_pixels": 441,
+        "screenshots": {
+          "jade-back": "b3ef3fe3d4110b6dbe3db5029aa8644e2ebe64b109698a3c7c84959e79192991",
+          "jade-off": "1d8c3c5881423894ec6a4da511161ee44129260090b2c2f742ee572701d6cafa",
+          "logic-r": "9a2db87d5ae90838d9fdcc993b31590e7dc5dda80951037f1b7dc724225c3158",
+          "printed-u": "01e8070c3a2a6e95a00172cdf57e1408fe492502cac4497a1511d33eed5cf232",
+          "zoom-310-held": "8089e5f89ba4a46edbbcd2487edf65eedebf7a2334fed7b9b3cb85c07ab73cc0",
+          "zoom-310-normal": "5173a41d3fe7942af8ebd1a227eeb59186329416332c10a53ef802edb419a75f",
+          "zoom-310-released": "f224273e1b9648ddccb80a8338aaee0df81b96e4216074d2bd34435cbea7086d",
+          "zoom-310-wheel": "775012ffeac64ca443526514c3872e87e071869638a21222066431a816b3593d"
+        }
+      },
+      "compact": {
+        "size": 0.5,
+        "fov": [
+          1.0,
+          0.25,
+          0.16,
+          1.0
+        ],
+        "selected_slot": 2,
+        "returned_inventory": true,
+        "jei": [
+          "ae2:logic_processor R",
+          "ae2:printed_logic_processor U"
+        ],
+        "jade_toggle_checks": 5,
+        "minimum_title_pixels": 281,
+        "minimum_provider_pixels": 131,
+        "screenshots": {
+          "jade-back": "6def45625cbd81a25a7581ef808d50cbbfa19c8fd262fff5dee38d0e5f7c03ed",
+          "jade-off": "5e0365ba688c2f976a7b5ac2a4f34a30e6f89a2344db0b977fe51150c1ed962e",
+          "logic-r": "960d1f7f0b5b57f2c3b289904d076939bc0311789e99350bc24ab231335b5c01",
+          "printed-u": "0b73dc79fa18c357ee3b9f57ae71f559b888f8a3d51a36cf61bdac53ed76da68",
+          "zoom-310-held": "c014b8f3b00c2a63a8a582f1a1c8c7ac80314853791ffec05ea6024794306977",
+          "zoom-310-normal": "a33be7dcfb96e799ddf5a7a356d48add0e1dbc6fdb6821bdfb8a22b4802604d9",
+          "zoom-310-released": "6ae7f5821e0bdfd04b48927618aea27e9b54e338af737df2c59a087efe385586",
+          "zoom-310-wheel": "a1f1cbb34397f100d96dec9a080294044b557aefd11336e873eaa1c8867cfd83"
+        }
+      },
+      "reopen": {
+        "size": 0.5,
+        "fov": [
+          1.0,
+          0.25,
+          0.16,
+          1.0
+        ],
+        "selected_slot": 2,
+        "returned_inventory": true,
+        "jei": [
+          "ae2:logic_processor R",
+          "ae2:printed_logic_processor U"
+        ],
+        "jade_toggle_checks": 5,
+        "minimum_title_pixels": 281,
+        "minimum_provider_pixels": 131,
+        "screenshots": {
+          "jade-back": "9224353f4658ffe360f5fbf6621541b4c1d498d89cf57e8fce795584e0fd666d",
+          "jade-off": "1027155f92d8aceda50b7ba801854af7496c7e33ba159053cb1c8030ce2a3256",
+          "logic-r": "3531340a5138f131d4219bc3bcc2f59873447a30b74fbed33d57ffa55e9f2d96",
+          "printed-u": "3a81abcffc95414f318ea2f0c01366ee8efb9a7a2227bf1addd37ca241b52ab5",
+          "zoom-310-held": "be80903d97f35ef5ecd0967fcfc955945a80a62e33de47382c24a5bc3285b04b",
+          "zoom-310-normal": "87de189a7007c33b56c1a380d74cef5570fd7e9f2db385dbe23abd68a87894fd",
+          "zoom-310-released": "3ee596e0ce8a2284c1f70cfff9ed40302d3af47389725a68a3059287d9011394",
+          "zoom-310-wheel": "462123d16cb40d02ad992d5213f5a821b2cabda6fc6621072efdce90b03b5fdd"
+        }
+      }
+    }
+  }
+}

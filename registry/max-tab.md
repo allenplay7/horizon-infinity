@@ -2,6 +2,20 @@
 
 **29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
 
+## Max 119.8.24 on stock 0.2.156
+
+**Local Windows preview.** Open the **Open Max 119.8.24 test** shortcut on the QA computer. It points the stock launcher at a private three-edition catalog for that process. Choose **Import** in Max details. After registration, open **Home → Max → Installed mods**. Check **Instance settings → Installation** and pin Nightly `a397cae` for Minecraft 26.4.1 before the first native build. Review the 33 native projects individually. They run with your permissions. For the full pack, check for 119 enabled, 33 compiled and zero excluded, keep the matching native build selected and start with a new world. Avoid **Update all** because sibling editions use different versions of shared mods. Four original downloads still need network access.
+
+The [test results](../tests/max-zoom.json) cover two fresh command-line imports and an upgrade from .23 through Modpacks in the launcher window. The first fresh import used cached Max files. The other downloaded 93 public files and read 26 local files. Both selected Max twice. The upgrade opened the installed list and retained the same instance after a restart. All three verified 119 archives, including 11 publisher signatures. Both .23 and .24 pack files remained on disk after the upgrade. Horizon reported zero newly held projects while 33 native projects were still disabled. Use the actual enabled count and current build record to assess readiness.
+
+Only Zoom changed, from 3.0.5 to 3.1.0 for the current Nightly. All 33 native source hashes and ten pack defaults stayed the same. The catalog keeps 3.0.5 available for Outlands and Plus. The public Max listing is still RC1. Jade 0.1.4 matches the signed index. JEI 0.10.16 needs an owner release. The full trial has 12 unlisted projects and 14 missing versions.
+
+**Controls and saves.** Hold **Z**, scroll to adjust the view, then release **Z**. A solo copy offered a one-mod upgrade and completed a verified 34-file backup. The guest client reused the reviewed .23 build with all 119 mods. It retained its hotbar selection and restored the field of view. Hover over a Logic Processor and press **R**, or over a Printed Logic Circuit and press **U**. Both reached the same Inscriber assembly. **Numpad 0** toggled Jade. At 1280 × 720, the first movement hint covered part of Jade. **Options → Mods → Jade for Horizon → Config → Size 0.5** with **Top center** showed the full Inscriber details after restart. The pack keeps the original size for larger screens.
+
+The first offscreen trial omitted six inventory and totem preferences. All three recorded HUD checks repeated the tests after restoring them and verifying resource pack order. Gameplay used a guest and prepared local resources. This check did not include authenticated Play or a fresh native compilation. The previous multiplayer results apply to .23.
+
+Maintainers can reproduce the .24 archive with `tools/max_registry_trial.py --zoom` and the original Apiary input. Use `--target zoom` with the catalog, import, status and upgrade tools. The reviewed public snapshot digest and pack hash are in the test results. Existing targets remain available.
+
 ## Max 119.8.23 install checks
 
 The [Inscriber trial](max-inscriber-trial.json) keeps the same 119 IDs as 119.8.22. JEI changes from 0.10.15 to 0.10.16. The other 118 archives and all ten overrides stay identical. The private catalog has three entries, Outlands RC4 (49), Plus RC1 (52) and Max (119). The default Horizon catalog still offers Max RC1 (56).

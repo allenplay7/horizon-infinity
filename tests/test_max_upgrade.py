@@ -243,6 +243,18 @@ class PanelsAuditTests(unittest.TestCase):
             self.assertEqual(pins[project], {"kind": "mod", "version": row["version"], "sha256": row["sha256"]})
             self.assertNotEqual(pins[project]["sha256"], trial["aligned"]["wasm"][project]["sha256"])
 
+    def test_zoom_changes_only_the_zoom_archive_and_pack_identity(self):
+        self.assertIn("zoom", TOOL["REVIEW_TARGETS"])
+        old_pins, old_meta = TOOL["target_lock"]("inscriber")
+        pins, metadata = TOOL["target_lock"]("zoom")
+        self.assertEqual(len(pins), 119)
+        self.assertEqual(old_pins.keys(), pins.keys())
+        self.assertEqual({key for key in pins if pins[key] != old_pins[key]}, {"zoom"})
+        self.assertEqual((pins["zoom"]["kind"], pins["zoom"]["version"]), ("mod", "3.1.0"))
+        self.assertEqual(metadata["version"], "0.1.0-experimental.119.8.24")
+        self.assertNotEqual(metadata["sha256"], old_meta["sha256"])
+        self.assertEqual(metadata, old_meta | {key: metadata[key] for key in ("version", "sha256")})
+
     def test_panels_reject_a_fallback_pack_record_even_with_all_projects(self):
         pins, metadata = TOOL["target_lock"]("panels")
         with TemporaryDirectory() as temp:

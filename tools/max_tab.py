@@ -44,6 +44,7 @@ PROCESS_MODULES = {"infinity_expedition_mechanical", "infinity_materials", "infi
 VALOR_TARGETS = ("valor", *FEEDBACK_TARGETS)
 INTAKE_PORTS = {"ironfurnaces_foundry", "lootr"}
 NIGHTLY_TARGETS = ("nightly", *VALOR_TARGETS)
+TRIAL_TARGETS = ("panels", "inscriber", "zoom")
 FLOWERS_TARGETS = ("flowers", "unified", *NIGHTLY_TARGETS)
 ATLAS_TARGETS = ("atlas", "unified", *NIGHTLY_TARGETS)
 PREFLIGHT_TARGETS = ("preflight", "flowers", "atlas", "unified", *NIGHTLY_TARGETS)
@@ -68,9 +69,10 @@ def registry_version(value):
 
 
 def pins(target):
-    if target in ("panels", "inscriber"):
+    if target in TRIAL_TARGETS:
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))
-        return trial["inscriber_pins" if target == "inscriber" else "panel_pins"]()
+        name = "panel" if target == "panels" else target
+        return trial[name + "_pins"]()
     base, _ = list(EDITIONS["editions"]())[-1]
     if base["id"] != PACK_ID:
         raise ValueError("Max edition missing")
@@ -430,7 +432,7 @@ def overlays(source, worlds, *, art=False, atlas=False, nightly=False):
 
 
 def native_sources(target):
-    if target == "inscriber":
+    if target in ("inscriber", "zoom"):
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))
         return trial["inscriber_sources"]()
     result = LOCK["native_sources"].copy()
@@ -511,6 +513,9 @@ def juicer_overlay(raw):
 
 
 def metadata(target):
+    if target == "zoom":
+        trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["ZOOM"]
+        return metadata("inscriber") | {key: trial[key] for key in ("version", "sha256")}
     if target == "inscriber":
         trial = json.loads((ROOT / "registry/max-inscriber-trial.json").read_bytes())
         return metadata("panels") | {key: trial[key] for key in ("version", "sha256")}
@@ -710,7 +715,7 @@ def check_wasm_dependencies(home, expected):
 def verify_install(home, target, data):
     """Read back the registry receipt, downloaded packages, flags and fresh overrides."""
     expected = pins(target)
-    checks = "apiary" if target in ("panels", "inscriber") else target
+    checks = "apiary" if target in TRIAL_TARGETS else target
     record = json.loads((home.parent / "pack.json").read_bytes())
     rows = json.loads((home / "mod-browser.json").read_bytes())["entries"]
     entries = {r["project"]: r for r in rows}

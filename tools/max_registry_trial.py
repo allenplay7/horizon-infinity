@@ -1,4 +1,4 @@
-"""Reproduce the private 119.8.20–119.8.23 registration trials from the locked Apiary pack.
+"""Reproduce the private 119.8.20–119.8.24 registration trials from the locked Apiary pack.
 
 This writes only a pack manifest and the original overrides. Local or unpublished
 mod archives are never added to the pack. No network or launcher access.
@@ -22,6 +22,16 @@ MANIFEST = PLAN["MANIFEST"]
 require = PLAN["require"]
 TRIAL = json.loads((ROOT / "registry/max-submission.json").read_bytes())
 INSCRIBER = json.loads((ROOT / "registry/max-inscriber-trial.json").read_bytes())
+ZOOM = {
+    "version": "0.1.0-experimental.119.8.24",
+    "sha256": "f8bbb03928d9633c7f5d3e0b3945f3865cba54e6cb6b185c62cbf06e84c5b4a6",
+    "parent_sha256": "05f5e61d8004e997fcab3a1c4b493001f885fb1671a139bbea168e06853a8970",
+    "zoom": {
+        "kind": "mod",
+        "version": "3.1.0",
+        "sha256": "25dc3941c5e3b4c4649ae823732d5b8fbb7958e99e7de8c9cb0035d53e1a5b2a",
+    },
+}
 
 
 def pins(trial=TRIAL):
@@ -98,9 +108,20 @@ def inscriber_sources():
             | {"jei_hzn": INSCRIBER["jei"]["source_sha256"]})
 
 
-def check_engine(receipt, *, inscriber=False):
-    expected = inscriber_pins() if inscriber else pins()
-    native = (inscriber_sources() if inscriber else
+def zoom_pins():
+    result = inscriber_pins()
+    require(ZOOM["parent_sha256"] == INSCRIBER["sha256"] and result["zoom"] == {
+        "kind": "mod",
+        "version": "3.0.5",
+        "sha256": "f56b90e6af96e0b79fda53ffe61d7b3da4b2ff702120abd45162c70184eb452e",
+    }, "Invalid Zoom trial parent")
+    return result | {"zoom": dict(ZOOM["zoom"])}
+
+
+def check_engine(receipt, *, inscriber=False, zoom=False):
+    require(not (inscriber and zoom), "Choose one generation")
+    expected = zoom_pins() if zoom else inscriber_pins() if inscriber else pins()
+    native = (inscriber_sources() if inscriber or zoom else
               TAB["native_sources"]("apiary") | TRIAL["changed_native_sources"])
     require(receipt["horizon"] == TAB["metadata"]("apiary")["sdk"] and receipt["target"] == "client"
             and not receipt["external_source"] and not receipt["left_out"], "Incorrect or incomplete build")
@@ -132,9 +153,11 @@ def edit(text, expected, version=TRIAL["version"]):
     return text
 
 
-def build(archive, *, aligned=False, panels=False, inscriber=False):
-    require(sum((aligned, panels, inscriber)) <= 1, "Choose one generation")
-    if inscriber:
+def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False):
+    require(sum((aligned, panels, inscriber, zoom)) <= 1, "Choose one generation")
+    if zoom:
+        choice, expected = ZOOM, zoom_pins()
+    elif inscriber:
         choice, expected = INSCRIBER, inscriber_pins()
     elif panels:
         choice, expected = TRIAL["panels"], panel_pins()
@@ -145,7 +168,7 @@ def build(archive, *, aligned=False, panels=False, inscriber=False):
     require(sha256(archive).hexdigest() == TRIAL["parent_sha256"], "Supply the exact Apiary pack")
     output = BytesIO()
     with ZipFile(BytesIO(archive)) as source, ZipFile(output, "w") as target:
-        if inscriber:
+        if inscriber or zoom:
             target.comment = source.comment
         for member in source.infolist():
             data = source.read(member)
@@ -164,15 +187,18 @@ if __name__ == "__main__":
     trial.add_argument("--aligned", action="store_true", help="Use .21 with the five recompiled WASM guests")
     trial.add_argument("--panels", action="store_true", help="Use .22 with the paired Core and Miner builds")
     trial.add_argument("--inscriber", action="store_true", help="Use .23 with the Inscriber JEI preview")
+    trial.add_argument("--zoom", action="store_true", help="Use .24 with Zoom 3.1.0")
     parser.add_argument("--output", type=Path, help="Optional new private .hpack file. Never overwrites.")
     parser.add_argument("--native-receipt", type=Path, help="Optional launcher native-mods.json after review")
     args = parser.parse_args()
-    data = build(args.apiary.read_bytes(), aligned=args.aligned, panels=args.panels, inscriber=args.inscriber)
+    data = build(args.apiary.read_bytes(), aligned=args.aligned, panels=args.panels,
+                 inscriber=args.inscriber, zoom=args.zoom)
     if args.native_receipt:
         receipt = json.loads(args.native_receipt.read_bytes())
-        print("Native projects checked", check_engine(receipt, inscriber=args.inscriber))
+        print("Native projects checked", check_engine(receipt, inscriber=args.inscriber, zoom=args.zoom))
     if args.output:
         with args.output.open("xb") as handle:
             handle.write(data)
-    version = INSCRIBER if args.inscriber else TRIAL["panels"] if args.panels else TRIAL["aligned"] if args.aligned else TRIAL
-    print(version["version"], sha256(data).hexdigest())
+    with ZipFile(BytesIO(data)) as output:
+        version = tomllib.loads(output.read(MANIFEST).decode())["version"]
+    print(version, sha256(data).hexdigest())
