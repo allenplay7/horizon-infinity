@@ -1156,5 +1156,11 @@
     "sdk": "a397caeaceaf33013856fcc42e439022effa5edb",
     "sha256": "3c329abeb155633564caf926a886d18ee598b6c4295bdebd37d0caa7db5ab3c4",
     "version": "0.1.0-experimental.119.8.13"
+  },
+  "juicer": {
+    "version": "0.1.0-experimental.119.8.14",
+    "sha256": "0f567384a4ff51b0ce5d05b3cd6728d2675a7e826105425445e9e2dff24a9af6",
+    "sprite_sha256": "0bfb3c24aa81ad4173eb23448f6b541b9a5995fee4e789177495c2926a45dcdc",
+    "overlay_sha256": "5e67045f8b30d63c5fe30cff3d289ddd3bde17533fd1cde9850a6df76a162e40"
   }
 }

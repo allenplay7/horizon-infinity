@@ -175,7 +175,7 @@ def check_placement_session(home, cache, log, *, target="placement"):
         active = placed.get(key)
         if isinstance(active, str):
             active = json.loads(active)
-        if target == "kitchen" and key.startswith("repurposed_structures:"):
+        if target in TAB["KITCHEN_TARGETS"] and key.startswith("repurposed_structures:"):
             # The base cache predates the pack finder. Test both the original
             # cached payload and its reviewed replacement, never conflate them.
             doc = deepcopy(doc)

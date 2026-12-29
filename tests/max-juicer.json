@@ -1,0 +1,500 @@
+{
+  "build": {
+    "asset": "assets/expandeddelight/textures/gui/juicer_gui.png",
+    "asset_sha256": "0bfb3c24aa81ad4173eb23448f6b541b9a5995fee4e789177495c2926a45dcdc",
+    "base": "nightly-2026-12-28-a397cae",
+    "compiled": 33,
+    "defaults": {
+      "changed": [],
+      "missing": [],
+      "resource_packs_match": true,
+      "resource_selection": {
+        "expected": [
+          "file/elevator-chunkmap.zip",
+          "file/infinity-xnet.zip",
+          "file/infinity-layers.zip"
+        ],
+        "inactive": [],
+        "matches": true,
+        "selected": [
+          "file/elevator-chunkmap.zip",
+          "file/infinity-xnet.zip",
+          "file/infinity-layers.zip"
+        ]
+      }
+    },
+    "embedded_assets_verified": 15,
+    "enabled": 119,
+    "engine": "native-a397cae-51bc4a537d0b",
+    "excluded": [],
+    "libraries": 35,
+    "native_binaries_verified": 35,
+    "original_mod_bytes": 119,
+    "registrations": {
+      "definitions": 98,
+      "originals": 4,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    },
+    "reused": true,
+    "runtime": {
+      "client_only": 15,
+      "enabled_mods": 119,
+      "hyacinth_verified": true,
+      "placements_verified": 6,
+      "recipe_viewer": "jei_hzn",
+      "registrations": {
+        "bound": 98,
+        "definitions": 98,
+        "originals": 4,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+      },
+      "server_set": 104,
+      "terrain": {
+        "definitions": {
+          "overworld": {
+            "matched_biomes": 123,
+            "ore_features": 11,
+            "original_reference_features": 29,
+            "reference_biome": "minecraft:plains"
+          },
+          "the_end": {
+            "matched_biomes": 5,
+            "ore_features": 9,
+            "original_reference_features": 0,
+            "reference_biome": "minecraft:the_end"
+          },
+          "the_nether": {
+            "matched_biomes": 10,
+            "ore_features": 8,
+            "original_reference_features": 0,
+            "reference_biome": "minecraft:nether_wastes"
+          }
+        },
+        "source": "embedded pack and cached placements"
+      },
+      "texture_layers": {
+        "declarations": 6,
+        "fallback": false,
+        "providers": [
+          "expandeddelight",
+          "farmersdelight",
+          "things",
+          "toms_storage"
+        ]
+      },
+      "toggle": "key.keyboard.keypad.0",
+      "tooltip": "jade_horizon",
+      "verified_wasm_archives": {
+        "jade_horizon": "0.1.4"
+      }
+    },
+    "version": "0.1.0-experimental.119.8.14"
+  },
+  "catalog_sha256": "130aedce485833befd3f5de0849c2fcd5462e4a7f85a421b154d012fcaeb14e8",
+  "exact_mod_files_unchanged_from_kitchen": 119,
+  "install": {
+    "discovered_editions": [
+      "horizon_infinity",
+      "horizon_infinity_max",
+      "horizon_infinity_plus"
+    ],
+    "embedded_assets_verified": 15,
+    "enabled": 86,
+    "held_native": [
+      "bigreactors",
+      "carryon",
+      "computercraft",
+      "craftingpad",
+      "dimstorage",
+      "easymagic",
+      "elevatorid",
+      "enderstorage",
+      "expandeddelight",
+      "farmersdelight",
+      "functionalstorage",
+      "gateways",
+      "grindenchantments",
+      "integrateddynamics",
+      "ironfurnaces_foundry",
+      "jei_hzn",
+      "lootr",
+      "mekanism",
+      "mekanismtools",
+      "mininggadgets",
+      "mysticalagriculture",
+      "occultism_horizon",
+      "powah",
+      "radiantgear",
+      "rftoolsbase",
+      "rftoolsbuilder",
+      "storagedelight",
+      "things",
+      "toms_storage",
+      "trinkets",
+      "universalbonemeal",
+      "xnet",
+      "yungsbridges"
+    ],
+    "id": "horizon_infinity_max",
+    "instance": "pack:horizon_infinity_max",
+    "ok": true,
+    "public_downloads": 91,
+    "public_signatures_verified": 11,
+    "registrations": {
+      "definitions": 98,
+      "originals": 4,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    },
+    "selected_version": "nightly-2026-12-28-a397cae",
+    "selection_checks": 2,
+    "sha256": "0f567384a4ff51b0ce5d05b3cd6728d2675a7e826105425445e9e2dff24a9af6",
+    "target": "juicer",
+    "verified": 119,
+    "version": "0.1.0-experimental.119.8.14"
+  },
+  "public": {
+    "base": "nightly-2026-12-28-a397cae",
+    "candidate": "0.1.0-experimental.119.8.14",
+    "counts": {
+      "mod": {
+        "expected": 86,
+        "matched": 67
+      },
+      "native-mod": {
+        "expected": 33,
+        "matched": 24
+      }
+    },
+    "expected": 119,
+    "id": "horizon_infinity_max",
+    "listed": false,
+    "matched": 91,
+    "public_version": "0.1.0-rc.1"
+  },
+  "registry_sha256": "08df8455e7a536a7ca47e9b2744bc95e9d16adbc3dee10e459be82651ac46c60",
+  "solo": {
+    "crafts": {
+      "minecraft:crafting_table": {
+        "grid": 2,
+        "initial": 2,
+        "saved": 3
+      },
+      "minecraft:iron_block": {
+        "grid": 3,
+        "initial": 2,
+        "saved": 3
+      }
+    },
+    "exact_saved_versions": 119,
+    "jade": {
+      "block": "expandeddelight:juicer",
+      "face": "south",
+      "pos": [
+        160,
+        110,
+        158
+      ]
+    },
+    "screenshots": {
+      "reopen/juicer-reloaded": "11dc263a8a5553f6a7d5dd9d9aa08432fc8970390dcce5a67e24c122f8f4156b",
+      "test/jade-juicer": "07705267d8e705dd115419f1e6b6105a1c528733f99264398a13bf8df350615f",
+      "test/jade-juicer-back": "a02ba257e3a7bcc6865ec9114a00f717759ff486ec360eab93e5db6add5bdfd4",
+      "test/jade-juicer-off": "e0b488d775d7f26000e0f3447d3d7e03c34e522768d3ad046affcfa722f87499",
+      "test/jei-apple-juice-steady": "fafbe6fc4e7edac095ac5314316dad15f782dea694e624acbedb758153d80633",
+      "test/jei-bottle-tab2": "9eece1e4ca331b79a5b400001696b502100b25685ea02fa580b45993de82ea62",
+      "test/stations-cinnamon-output": "e3d2076e67197aabc79295d82023a4fb6d91480ae2838fc50e6e0739350dc263",
+      "test/stations-juice-midway": "e336256f0102d824933367904774181e26b5ab0ef69208d1b62dc04a3267822d",
+      "test/stations-juice-output": "11b14931439645d7bcc713ba74666f0a93df793afcc423d3a559ec74df1b00e4"
+    },
+    "source": "119.8.13 solo copy",
+    "stations": {
+      "expandeddelight:juicer": {
+        "initial": 2,
+        "output": "expandeddelight:apple_juice",
+        "result_slot": 304,
+        "saved": 3
+      },
+      "farmersdelight:cooking_pot": {
+        "initial": 2,
+        "output": "expandeddelight:cinnamon_apples",
+        "result_slot": 308,
+        "saved": 3
+      }
+    },
+    "world": "MaxKitchen"
+  },
+  "ui": {
+    "desktop_clicks": false,
+    "launcher": "0.2.151",
+    "sha256": "0f567384a4ff51b0ce5d05b3cd6728d2675a7e826105425445e9e2dff24a9af6",
+    "signed_in": false,
+    "source": "ec103f73863e7c82b0de8d8499a990bf75b0d7a1",
+    "target": "0.1.0-experimental.119.8.14",
+    "theme_flags": {
+      "blocky": {
+        "enabled": 86,
+        "held_native": 33,
+        "home_selected": true,
+        "log_sha256": "4eb8eafd3aeb3f7c78001e795097728bd24359c0ee712b09fa59ed702a907ce2",
+        "originals": 4,
+        "public_downloads": 91,
+        "record_at_100": true,
+        "search": "Max 119",
+        "selected_in_stock_cli": true,
+        "sidebar_handler": true,
+        "signed_files": 11,
+        "single_installable_result": true,
+        "verified": 119
+      },
+      "glass": {
+        "enabled": 86,
+        "held_native": 33,
+        "home_selected": true,
+        "log_sha256": "3b7ef26c27d8330ae2f382873d804bc10a2dc2f7e3f1304a878862b8ed0d7b18",
+        "originals": 4,
+        "public_downloads": 91,
+        "record_at_100": true,
+        "search": "Max 119",
+        "selected_in_stock_cli": true,
+        "sidebar_handler": true,
+        "signed_files": 11,
+        "single_installable_result": true,
+        "verified": 119
+      }
+    },
+    "window": "GPUI TestAppContext"
+  },
+  "upgrade": {
+    "after": {
+      "activation": {
+        "content_disabled": [
+          "jade_horizon"
+        ],
+        "enabled": 85,
+        "native_disabled": [
+          "bigreactors",
+          "carryon",
+          "computercraft",
+          "craftingpad",
+          "dimstorage",
+          "easymagic",
+          "elevatorid",
+          "enderstorage",
+          "expandeddelight",
+          "farmersdelight",
+          "functionalstorage",
+          "gateways",
+          "grindenchantments",
+          "integrateddynamics",
+          "ironfurnaces_foundry",
+          "jei_hzn",
+          "lootr",
+          "mekanism",
+          "mekanismtools",
+          "mininggadgets",
+          "mysticalagriculture",
+          "occultism_horizon",
+          "powah",
+          "radiantgear",
+          "rftoolsbase",
+          "rftoolsbuilder",
+          "storagedelight",
+          "things",
+          "toms_storage",
+          "trinkets",
+          "universalbonemeal",
+          "xnet",
+          "yungsbridges"
+        ],
+        "native_enabled": 0,
+        "withheld_at_last_install": 0
+      },
+      "defaults": {
+        "changed": [
+          "options.txt",
+          "resourcepacks/infinity-layers.zip"
+        ],
+        "missing": [],
+        "resource_packs_match": false,
+        "resource_selection": {
+          "expected": [
+            "file/elevator-chunkmap.zip",
+            "file/infinity-xnet.zip",
+            "file/infinity-layers.zip"
+          ],
+          "inactive": [],
+          "matches": true,
+          "selected": [
+            "file/elevator-chunkmap.zip",
+            "file/infinity-xnet.zip",
+            "file/infinity-layers.zip"
+          ]
+        }
+      },
+      "expected": 119,
+      "mismatches": {},
+      "record_matches": true,
+      "verified": 119,
+      "version": "0.1.0-experimental.119.8.14"
+    },
+    "before": {
+      "audit": {
+        "activation": {
+          "content_disabled": [],
+          "enabled": 86,
+          "native_disabled": [
+            "bigreactors",
+            "carryon",
+            "computercraft",
+            "craftingpad",
+            "dimstorage",
+            "easymagic",
+            "elevatorid",
+            "enderstorage",
+            "expandeddelight",
+            "farmersdelight",
+            "functionalstorage",
+            "gateways",
+            "grindenchantments",
+            "integrateddynamics",
+            "ironfurnaces_foundry",
+            "jei_hzn",
+            "lootr",
+            "mekanism",
+            "mekanismtools",
+            "mininggadgets",
+            "mysticalagriculture",
+            "occultism_horizon",
+            "powah",
+            "radiantgear",
+            "rftoolsbase",
+            "rftoolsbuilder",
+            "storagedelight",
+            "things",
+            "toms_storage",
+            "trinkets",
+            "universalbonemeal",
+            "xnet",
+            "yungsbridges"
+          ],
+          "native_enabled": 0,
+          "withheld_at_last_install": 33
+        },
+        "defaults": {
+          "changed": [],
+          "missing": [],
+          "resource_packs_match": true,
+          "resource_selection": {
+            "expected": [
+              "file/elevator-chunkmap.zip",
+              "file/infinity-xnet.zip",
+              "file/infinity-layers.zip"
+            ],
+            "inactive": [],
+            "matches": true,
+            "selected": [
+              "file/elevator-chunkmap.zip",
+              "file/infinity-xnet.zip",
+              "file/infinity-layers.zip"
+            ]
+          }
+        },
+        "expected": 119,
+        "mismatches": {},
+        "record_matches": true,
+        "verified": 119,
+        "version": "0.1.0-experimental.119.8.13"
+      },
+      "overlay": {
+        "asset_sha256": null,
+        "sha256": "c659ff12d9954db94313a36fe8321ded68beb118bc836107579311874c7fedcd"
+      },
+      "preserve": {
+        "horizon-mods.txt": "e0fef7527496adcfdaee221443e5d6be1a093425117f0a483fed561a63b3b719",
+        "options.txt": "2c3ce8813e1ab2726a51650d6f3ecfd8004689de27f3ac8f586374dece5842c4",
+        "resourcepacks/player-test.txt": "aee6d2e106b8f99e58408d87fc25d1fc6a0d992be5439fdf41db73450bf93527",
+        "saves/UpgradeCheck/marker.txt": "acd46b0bfbcc3785b93db4a651050bab955efdf889f7f02499d0d74d0b7dc43c"
+      }
+    },
+    "expected_override": {
+      "asset_sha256": "0bfb3c24aa81ad4173eb23448f6b541b9a5995fee4e789177495c2926a45dcdc",
+      "sha256": "5e67045f8b30d63c5fe30cff3d289ddd3bde17533fd1cde9850a6df76a162e40"
+    },
+    "native_consent": false,
+    "native_enabled": 0,
+    "observed_override": {
+      "asset_sha256": null,
+      "sha256": "c659ff12d9954db94313a36fe8321ded68beb118bc836107579311874c7fedcd"
+    },
+    "overlay_outcome": "retained-kitchen-zip",
+    "preserved": {
+      "horizon-mods.txt": true,
+      "options.txt": true,
+      "resourcepacks/player-test.txt": true,
+      "saves/UpgradeCheck/marker.txt": true
+    },
+    "selected": true
+  },
+  "upgrade_resource": {
+    "added_initially_off": true,
+    "archive_sha256": "9231acab8c4eed08d50547f7e6fdb733f9a4d45de5077158e03505a0515ceab0",
+    "artifact": "Infinity-Juicer.zip",
+    "asset_sha256": "0bfb3c24aa81ad4173eb23448f6b541b9a5995fee4e789177495c2926a45dcdc",
+    "disabled_again": true,
+    "enabled": true,
+    "game_launched": false,
+    "inside_asset": "assets/expandeddelight/textures/gui/juicer_gui.png",
+    "launcher_sha256": "1a09135f31a2df4d638e78fb14bd90da7af7a038b04c7d685f00c53014ebe6c7",
+    "members": [
+      "pack.mcmeta",
+      "assets/expandeddelight/textures/gui/juicer_gui.png"
+    ],
+    "options_after_add": {
+      "selected": [
+        "file/elevator-chunkmap.zip",
+        "file/infinity-xnet.zip",
+        "file/infinity-layers.zip"
+      ],
+      "sha256": "2c3ce8813e1ab2726a51650d6f3ecfd8004689de27f3ac8f586374dece5842c4",
+      "unrelated_lines_sha256": "18070d8c251d000fed8a37f7951fce99e4b0af4e0dc62e253586d5a7750028b7"
+    },
+    "options_before": {
+      "selected": [
+        "file/elevator-chunkmap.zip",
+        "file/infinity-xnet.zip",
+        "file/infinity-layers.zip"
+      ],
+      "sha256": "2c3ce8813e1ab2726a51650d6f3ecfd8004689de27f3ac8f586374dece5842c4",
+      "unrelated_lines_sha256": "18070d8c251d000fed8a37f7951fce99e4b0af4e0dc62e253586d5a7750028b7"
+    },
+    "options_enabled": {
+      "selected": [
+        "file/elevator-chunkmap.zip",
+        "file/infinity-xnet.zip",
+        "file/infinity-layers.zip",
+        "file/Infinity-Juicer.zip"
+      ],
+      "sha256": "fac8913f30e5d9ce79598a14a45ceb86a4637b5349edcbffa85e7b8536edd46c",
+      "unrelated_lines_sha256": "18070d8c251d000fed8a37f7951fce99e4b0af4e0dc62e253586d5a7750028b7"
+    },
+    "options_final": {
+      "selected": [
+        "file/elevator-chunkmap.zip",
+        "file/infinity-xnet.zip",
+        "file/infinity-layers.zip"
+      ],
+      "sha256": "2c3ce8813e1ab2726a51650d6f3ecfd8004689de27f3ac8f586374dece5842c4",
+      "unrelated_lines_sha256": "18070d8c251d000fed8a37f7951fce99e4b0af4e0dc62e253586d5a7750028b7"
+    },
+    "unrelated_options_preserved": true,
+    "untouched_sha256": {
+      "existing_layers_zip": "c659ff12d9954db94313a36fe8321ded68beb118bc836107579311874c7fedcd",
+      "launcher_settings": "9073941d6d55f0a2b4f5e2bc6847cbdd7fc21ff6baa9d1a9d87bd01f78914b2a",
+      "native_flags": "e0fef7527496adcfdaee221443e5d6be1a093425117f0a483fed561a63b3b719",
+      "pack_record": "34c76398249d1dcabfd919991b4076889fed8d773822de790d50463a773a073d",
+      "player_resource_file": "aee6d2e106b8f99e58408d87fc25d1fc6a0d992be5439fdf41db73450bf93527",
+      "save_sentinel": "acd46b0bfbcc3785b93db4a651050bab955efdf889f7f02499d0d74d0b7dc43c",
+      "upgrade_report": "bd0dc64582385f0b04eecad724e2c89fa9869fead1c2117d68b5ab4f7e6404d7"
+    }
+  }
+}

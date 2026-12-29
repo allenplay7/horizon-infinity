@@ -1,15 +1,26 @@
 # Max 119 in Horizon Modpacks
 
-**29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). The private **119.8.12.gems.2** catalog offers all 119 through the same Max entry in Horizon Launcher 0.2.151. Horizon handles installation. Use a fresh profile because [an upgrade can leave old files in place](#upgrading-an-existing-instance).
+**29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). The private **119.8.14** catalog offers all 119 through the same Max entry in Horizon Launcher 0.2.151. Horizon handles installation. Use a fresh profile because [an upgrade can leave old files in place](#upgrading-an-existing-instance).
 
 ## Installing the private test
 
-The private catalog needs the Max pack and **29 local mod files**. The other 90 come from official Horizon registry releases. On the test PC, **Open Max 119 preview** starts stock Horizon with the private index in an isolated profile. It leaves installation, privacy choices and native approval to the player. The [maintainer checks](#maintainer-checks) describe how to reproduce the setup.
+The private catalog needs the Max pack and **28 local mod files**. The other 91 come from official Horizon registry releases. On the test PC, **Open Max 119 preview** starts stock Horizon with the private index in an isolated profile. It leaves installation, privacy choices and native approval to the player. The [maintainer checks](#maintainer-checks) describe how to reproduce the setup.
 
 1. In **Versions**, install and select Nightly **2026-12-28** (`a397cae`) for Minecraft **26.4.1**. Let the releases refresh before opening Modpacks. The preview profile on the test PC already has this Nightly. If Horizon says ClickThrough needs a rebuild, confirm that the selected game is installed, refresh Versions and reopen Modpacks.
-2. Go to **Mods → Horizon → Modpacks** and search for **Max 119**. Confirm **Horizon Infinity: Max 0.1.0-experimental.119.8.12.gems.2** and choose **Import as an instance**. If you see **0.1.0-rc.1**, that is the public 56-mod release. Horizon also downloads four original files from Modrinth. Use a short game directory on Windows. On 0.2.151 a 95-character test root failed while staging Regions Unexplored. The new catalog shortens local download names. All 119 passed in a 99-character test root. Public download names and other nested paths can still exceed the Windows limit.
+2. Go to **Mods → Horizon → Modpacks** and search for **Max 119**. Confirm **Horizon Infinity: Max 0.1.0-experimental.119.8.14** and choose **Import as an instance**. If you see **0.1.0-rc.1**, that is the public 56-mod release. Horizon also downloads four original files from Modrinth. Use a short game directory on Windows. On 0.2.151 a 95-character test root failed while staging Regions Unexplored. The new catalog shortens local download names. All 119 passed in a 99-character test root. Public download names and other nested paths can still exceed the Windows limit.
 3. Select **Max** in the instance list. The command-line installer can leave the previous instance selected. Both sidebar themes in the 0.2.151 test window opened the newly registered pack on Home with [#30575](https://github.com/horizon-rust/horizon/pull/30575). Review the 33 native projects in **Mods**. They run with your account's permissions. Only enable and build them if you trust them. The other 86 mods start enabled.
 4. Check for **33 compiled and zero left out**. Horizon can select a partially successful build. Stop if the engine, counts or version differ. Check the enabled count again after reinstalling. Use a fresh test world and keep previous saves on the build that created them.
+
+## JEI, Jade and the Juicer in 119.8.14
+
+[119.8.14](../tests/max-juicer.json) keeps all 119 mod archives from the previous test. Expanded Delight 0.6.2 omitted the panel that Farmer's Delight draws behind the Juicer slots. The fresh import includes an [original panel and progress arrow](../integrations/textures/juicer_gui.png) in the selected `infinity-layers.zip`. The pack still uses the three previous resource pack names. On this PC, building all 33 native mods with the existing toolchain took about 27 minutes. The next import reused that build.
+
+- In Survival, hover over a stack and press **R** for recipes or **U** for uses. Click **+** on a supported recipe to fill the grid. Open a crafting table for 3×3 recipes.
+- Select **Cooking Pot** or **Juicer** across the top to see ingredients and the serving container. Both are view-only in JEI. Load the station by hand. The pack indexes 59 cooking recipes and four juices. Server-added recipe overrides and cutting board recipes remain unverified.
+- For Apple Juice, place an apple above sugar and put a glass bottle in the bottom input. For Cinnamon Apples, heat a pot over magma, add a water bucket, apple, ground cinnamon and sugar, and supply a bowl. The water bucket returns empty.
+- Point at a block and press **Numpad 0** to toggle Jade. If nothing appears, check the Jade switch in Mods. The launcher retains the previous switch during updates.
+
+**Upgrading an existing 119.8.13 instance** The [0.2.151 installer](https://github.com/horizon-rust/horizon/blob/ec103f73863e7c82b0de8d8499a990bf75b0d7a1/launcher/src/browser/horizon/pack.rs#L240) loads bundled defaults only when first registering a pack. The upgrade recorded 119.8.14 and all 119 exact files while retaining the previous `infinity-layers.zip`. A fresh profile avoids that problem. The optional `Infinity-Juicer.zip` in the private preview folder contains just the menu and its resource metadata. To repair an existing test profile, open **Options → Resource Packs**, drag the ZIP into that screen, confirm, move it to **Selected** above the existing packs and choose **Done**. We tested adding, enabling and disabling the ZIP through the stock launcher CLI. Disabling it restored the original options byte for byte. No extra ZIP is needed on a fresh install.
 
 ## Cooking recipes and structures in 119.8.13
 
@@ -18,6 +29,10 @@ The private catalog needs the Max pack and **29 local mod files**. The other 90 
 The stock 0.2.151 CLI found all three editions and downloaded the 91 official files, verifying 11 publisher signatures. The other 28 files came from the private test catalog. The launcher registered all 119 and initially held all 33 native mods. Both Glass and Blocky test windows selected the instance on Home after 100%. A separate stock launcher process confirmed the selection. This tested the GPUI install handlers without signing in.
 
 An isolated upgrade from 119.8.12.gems.2 kept the selected instance, the save marker, options, a player file and all mod switches. We disabled Jade before the upgrade. It stayed disabled, so check Mods before trying Numpad 0. This test used a synthetic marker and no native approvals. The earlier [upgrade limitations](#upgrading-an-existing-instance) still matter for other versions and existing worlds.
+
+The solo test recorded 119 exact mod versions and 31 loaded WebAssembly modules. Ground cinnamon Uses opened the Cooking Pot category and glass bottle Uses opened the Juicer category. The 2×2 oak-plank recipe and the 3×3 iron-ingot recipe both transferred and yielded one additional crafted item. Both survived a restart. Jade identified the Iron Furnace and Cooking Pot. We collected one Apple Juice and one Cinnamon Apples from actual stations, then confirmed the extra servings in the saved inventory. In 119.8.13 the Juicer slots worked even though the background was missing.
+
+The dedicated 119.8.13 server saved all 104 server projects, including JEI 0.10.15. All 28 Silent Gems ore families appeared. Compared with the Structures candidate, ore positions matched across all 501 shared chunks. The server test covered registrations and terrain. The recipe screens were tested in solo.
 
 In a separate seed 1 comparison using the previous JEI build, both packs located the same birch and basalt mineshafts. Forced placement succeeded in both cases. Crimson and warped fungi grew on their respective nylium and failed on stone. Both saves had the same 82 unresolved Repurposed Structures feature warnings. Shared gem positions matched in 196 of 196 Overworld chunks, 81 of 81 End chunks and 182 of 224 Nether chunks. The two runs used a different order of chunk loading. The candidate retained all counts and 44 sampled blocks when reopened.
 
@@ -114,7 +129,7 @@ Jade remains the public 0.1.4 file. The trial still has 35 unresolved files, inc
 
 ## Process Edition test
 
-Use a **fresh instance** for this separate test. The shortcut points to 119.8.12.gems.2. The `process` target is a private candidate with 119 projects. It tests a distinct project ID for the owner's Mekanism port. `mekanism_process` replaces `mekanism` and retains the `mekanism` and `mekanismgenerators` content namespaces. Mechanical, Materials and Workshop require the new provider. Capstone pins the updated modules. The other **114 packages** match 119.8.10 exactly, including JEI and Jade.
+Use a **fresh instance** for this separate test. The shortcut points to 119.8.14. The `process` target is a private candidate with 119 projects. It tests a distinct project ID for the owner's Mekanism port. `mekanism_process` replaces `mekanism` and retains the `mekanism` and `mekanismgenerators` content namespaces. Mechanical, Materials and Workshop require the new provider. Capstone pins the updated modules. The other **114 packages** match 119.8.10 exactly, including JEI and Jade.
 
 A stock launcher upgrade reproduced a problem. Horizon reported 119 mods, kept both providers and stored **120 archives**. Both were disabled in the test. The [audit](../tools/max_upgrade.py) now flags this state explicitly. Removing the retired project with Horizon restored 119 exact files on a disposable profile. The save check in that experiment was a marker. Keep existing worlds on their original profiles. Never enable the two providers together.
 
@@ -239,6 +254,7 @@ A fresh native build on `0342a42` stopped when Horizon's release list no longer 
 | experimental.119.8.12 on a397cae | 89/119 | 119 | 86 |
 | experimental.119.8.12.gems.2 on a397cae | 90/119 | 119 | 86 |
 | experimental.119.8.13 on a397cae | 91/119 | 119 | 86 |
+| experimental.119.8.14 on a397cae | 91/119 | 119 | 86 |
 
 Before testing a selected a397cae Nightly, the fresh installer rejected ClickThrough because its older SDK imported retired clipboard functions. Rebuilding ClickThrough, Clumps, Item Scroller, Nismo's Better Double Doors and Right-Click Crops against `0342a42` removed ten unused imports. Rust sources and capabilities stayed the same. The [two sets of archive hashes](max-tab.json) keep the variants separate. All 30 WASM modules in the revised build passed the import check.
 
@@ -376,12 +392,12 @@ For 119.8.1 and later, `max_registered.py` reports missing and changed defaults 
 
 ## What still needs to ship
 
-At the [29 December 03:06 UTC snapshot](https://dl.playhorizon.dev/mods/objects/e5b07ac836aa675e02d832782e69cb804907fc8c5016c4451ba14940a96055d7), **119.8.13** matches 91 public releases, including 67 content and 24 native projects. The [28 remaining files](../database/max-registry.json) cover 12 unlisted Infinity projects, 13 missing versions and three same-version archives with different hashes. The 16 listed projects span nine owners. Only Chunk Map has a registered signing key among those 16. The nine version-name problems overlap the same gaps.
+At the [29 December 04:03 UTC snapshot](https://dl.playhorizon.dev/mods/objects/08df8455e7a536a7ca47e9b2744bc95e9d16adbc3dee10e459be82651ac46c60), **119.8.14** matches 91 public releases, including 67 content and 24 native projects. The [28 remaining files](../database/max-registry.json) cover 12 unlisted Infinity projects, 13 missing versions and three same-version archives with different hashes. The 16 listed projects span nine owners. Only Chunk Map has a registered signing key among those 16. The nine version-name problems overlap the same gaps.
 
 Before submitting a pack update, use a verified public index in the following check. It writes both reports even when the result is blocked. The owner plan includes the required file hashes, current releases, signing-key status and invalid version names. An empty owners list means the catalog supplied no owner. It grants no rights.
 
 ```powershell
-python tools/watch-max.py --target kitchen --index $verifiedPublicIndex --owner-plan $ownerReport --output $comparison --require-packages
+python tools/watch-max.py --target juicer --index $verifiedPublicIndex --owner-plan $ownerReport --output $comparison --require-packages
 ```
 
 This check can pass before the pack is listed. It checks catalog records and version syntax. It does not authenticate the input, download files or check gameplay. Verify the actual downloads and signatures separately. Once the pack is listed, also run the installed-home check under [Maintainer checks](#maintainer-checks).
@@ -412,13 +428,13 @@ The public check now tests ranges against the provider pinned in Max, including 
 Start with the [reviewed registry snapshot](https://dl.playhorizon.dev/mods/objects/67278d76374d9bbc2ccda2aff8087569da51f65523e714c2fdb2cbf65207fa9f) and the private index containing local file URLs for Max and its 28 unresolved projects. Set `$nightly` to an installed Windows `nightly-2026-12-28-a397cae` directory. The QA import reuses release files in an isolated profile, refreshes the version list and checks selection before import. Use an unused path for the new index and a fresh, short folder for the CLI import. Set `$worldModule` to the reviewed World Registrations 0.1.3 archive. The command rebuilds eleven data modules, checks the supplied WebAssembly module and exports all twelve after verifying their hashes. The registration module includes [download references](../pack/world-originals.json) and a built-in data pack for ore and structure repairs. It contains no original JARs. The catalog tool verifies the snapshot hash and keeps each public URL and signature. It also checks the ID, version, mod kind and API in each private archive against the listing. A correct SHA-256 alone missed a stale JEI SDK revision in the first trial. The check now rejects that input before the launcher creates an instance. In a graphical session, set `HORIZON_MOD_INDEX` to the resulting index in an isolated launcher profile. The import test below drives the stock CLI separately. Keep private files local. The last command fails until the public registry lists the exact pack and all its requirements.
 
 ```powershell
-python tools/max_modules.py --target kitchen --world-module $worldModule --output $newModuleFolder
-python tools/max_catalog.py --public $snapshot --local $privateIndex --target kitchen --compact --output $combinedIndex
-python tools/max_import.py --launcher $launcher --index $combinedIndex --public-index $snapshot --target kitchen --nightly $nightly --output $newShortFolder
-python tools/max_upgrade.py $homeDir --target kitchen
-python tools/watch-max.py --target kitchen --index $combinedIndex --installed-home $homeDir --output $importReport
-python tools/max_registered.py $homeDir $versions $instances --target kitchen --require-resources --log $clientLog --server $serverFolder $serverLog --server-jars $serverJars
-python tools/watch-max.py --target kitchen --require-listed
+python tools/max_modules.py --target juicer --world-module $worldModule --output $newModuleFolder
+python tools/max_catalog.py --public $snapshot --local $privateIndex --target juicer --compact --output $combinedIndex
+python tools/max_import.py --launcher $launcher --index $combinedIndex --public-index $snapshot --target juicer --nightly $nightly --output $newShortFolder
+python tools/max_upgrade.py $homeDir --target juicer
+python tools/watch-max.py --target juicer --index $combinedIndex --installed-home $homeDir --output $importReport
+python tools/max_registered.py $homeDir $versions $instances --target juicer --require-resources --log $clientLog --server $serverFolder $serverLog --server-jars $serverJars
+python tools/watch-max.py --target juicer --require-listed
 ```
 
 Use the registered instance’s `home` directory for `--installed-home`. This checks the version Horizon actually installed, the pack archive, the 119 files and the required resource packs against the supplied catalog and lock. Run the runtime check separately after native approval. `--require-listed` on its own checks catalog data only.
@@ -432,7 +448,7 @@ foreach ($mod in Get-ChildItem -LiteralPath $newModuleFolder -Filter *.hmod) {
     if ($LASTEXITCODE) { throw "Failed to check $($mod.Name)" }
     $report | Set-Content -LiteralPath (Join-Path $checks ($mod.BaseName + '.json')) -Encoding utf8NoBOM
 }
-python tools/max_module_admission.py --target kitchen --modules $newModuleFolder --checks $checks --index $publicIndex
+python tools/max_module_admission.py --target juicer --modules $newModuleFolder --checks $checks --index $publicIndex
 ```
 
 To count generated plants, use the stopped fixed-biome Flowers world and logs from both runs.

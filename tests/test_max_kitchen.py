@@ -92,6 +92,70 @@ class Kitchen(unittest.TestCase):
             self.assertEqual(len(rows), count)
             self.assertTrue(all(x["actual"] == x["expected"] and len(x["xyz"]) == 3 for x in rows))
 
+    def test_live_build_and_saved_mod_versions(self):
+        build, game = RESULT["build"], RESULT["solo"]
+        self.assertEqual(build["version"], RESULT["install"]["version"])
+        self.assertEqual(build["base"], TAB["metadata"](TARGET)["base"])
+        self.assertEqual((build["enabled"], build["compiled"], build["excluded"]), (119, 33, []))
+        self.assertEqual(build["libraries"], 35)
+        self.assertTrue(build["defaults"]["resource_packs_match"])
+        runtime = build["runtime"]
+        self.assertEqual(runtime["enabled_mods"], game["exact_saved_versions"])
+        self.assertEqual((game["exact_saved_versions"], game["wasm"]), (119, 31))
+        self.assertTrue(game["same_ore_counts_on_reopen"])
+        self.assertGreater(game["ore"], 0)
+        self.assertEqual(game["ore_types"], 18)
+        self.assertEqual(runtime["recipe_viewer"], "jei_hzn")
+        self.assertEqual(runtime["tooltip"], "jade_horizon")
+        self.assertEqual(runtime["toggle"], "key.keyboard.keypad.0")
+        self.assertEqual(runtime["verified_wasm_archives"]["jade_horizon"], "0.1.4")
+        self.assertEqual(game["jade"]["farmersdelight:cooking_pot"]["pos"], [162, 110, 160])
+        self.assertEqual(game["jade"]["ironfurnaces:iron_furnace"]["pos"], [160, 110, 162])
+        self.assertEqual(game["viewer"]["food_types"], RESULT["jei"]["food_types"])
+        self.assertEqual(game["viewer"]["food_types"], {
+            "farmersdelight:cooking": 59, "expandeddelight:juicing": 4})
+
+    def test_both_survival_grids_and_crafted_inventory_after_reload(self):
+        game = RESULT["solo"]
+        self.assertTrue(game["lookups_preserved_inventory"])
+        self.assertTrue(game["crafts_persisted"])
+        for n, source, result in ((2, "oak_planks", "crafting_table"), (3, "iron_ingot", "iron_block")):
+            with self.subTest(grid=n):
+                row = game["crafts"]["minecraft:" + result]
+                self.assertEqual((row["grid"], row["input"]), (n, "minecraft:" + source))
+                self.assertEqual(row["filled"], list(range(100, 100 + n * n)))
+                self.assertEqual(row["result_slot"], 200)
+                self.assertEqual(row["after"] - row["before"], 1)
+
+    def test_kitchen_server_matches_structures_control(self):
+        server, report = RESULT["dedicated"], RESULT["build"]["dedicated"]
+        self.assertTrue(server["clean_stop"] and report["saved"])
+        self.assertEqual(server["jei"], RESULT["jei"]["version"])
+        self.assertEqual((server["mods"], server["wasm"], server["ore_families"]), (104, 16, 28))
+        self.assertEqual(report["mods"], server["mods"])
+        self.assertEqual(report["registrations"]["bound"], 98)
+        self.assertTrue(server["blocks"]["structure_markers_match"])
+        self.assertTrue(server["blocks"]["wrong_substrate_clean"])
+        self.assertEqual(server["blocks"]["unresolved_gems"], [])
+        for dim, count, ores in (("overworld", 196, 11494), ("the_nether", 224, 7720), ("the_end", 81, 3715)):
+            sample = server["ore_parity"][dim]
+            self.assertEqual((sample["common"], sample["identical_common"]), (count, count))
+            self.assertEqual(sample["ore_counts"], [ores, ores])
+
+    def test_station_outputs_reached_the_saved_survival_inventory(self):
+        stations = RESULT["solo"]["stations"]
+        for block, output, slot, vessel, container in (
+                ("farmersdelight:cooking_pot", "cinnamon_apples", 308, "307", "bowl"),
+                ("expandeddelight:juicer", "apple_juice", 304, "302", "glass_bottle")):
+            row = stations[block]
+            self.assertEqual(row["input_slots"][vessel], "minecraft:" + container)
+            self.assertEqual(row["result_slot"], slot)
+            self.assertEqual(row["output"], "expandeddelight:" + output)
+            self.assertEqual(row["collected"], row["initial"] + 1)
+            self.assertEqual(row["saved"], row["collected"])
+        self.assertTrue(stations["farmersdelight:cooking_pot"]["background_visible"])
+        self.assertFalse(stations["expandeddelight:juicer"]["background_visible"])
+
 
 if __name__ == "__main__":
     unittest.main()

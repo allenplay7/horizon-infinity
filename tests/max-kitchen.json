@@ -1,5 +1,271 @@
 {
+  "build": {
+    "base": "nightly-2026-12-28-a397cae",
+    "compiled": 33,
+    "dedicated": {
+      "archives": 71,
+      "hyacinth_verified": true,
+      "mods": 104,
+      "placements_verified": 6,
+      "registrations": {
+        "bound": 98,
+        "definitions": 98,
+        "originals": 4,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+      },
+      "saved": true,
+      "tall_flowers": {
+        "cache": "f9ecf9c68ce28a87",
+        "configured": "regions_unexplored:patch_tall_flowers",
+        "placed": "regions_unexplored:tall_flowers",
+        "provider_sha256": "72877fe890bc00b0c0767c156b15118d8c3c98933ce3a375b3a84dd7ed72b711",
+        "verified": true
+      },
+      "terrain": {
+        "definitions": {
+          "overworld": {
+            "matched_biomes": 123,
+            "ore_features": 11,
+            "original_reference_features": 29,
+            "reference_biome": "minecraft:plains"
+          },
+          "the_end": {
+            "matched_biomes": 5,
+            "ore_features": 9,
+            "original_reference_features": 0,
+            "reference_biome": "minecraft:the_end"
+          },
+          "the_nether": {
+            "matched_biomes": 10,
+            "ore_features": 8,
+            "original_reference_features": 0,
+            "reference_biome": "minecraft:nether_wastes"
+          }
+        },
+        "source": "embedded pack and cached placements"
+      },
+      "wasm": 16
+    },
+    "defaults": {
+      "changed": [
+        "options.txt"
+      ],
+      "missing": [],
+      "resource_packs_match": true,
+      "resource_selection": {
+        "expected": [
+          "file/elevator-chunkmap.zip",
+          "file/infinity-xnet.zip",
+          "file/infinity-layers.zip"
+        ],
+        "inactive": [],
+        "matches": true,
+        "selected": [
+          "file/elevator-chunkmap.zip",
+          "file/infinity-xnet.zip",
+          "file/infinity-layers.zip"
+        ]
+      }
+    },
+    "embedded_assets_verified": 15,
+    "enabled": 119,
+    "engine": "native-a397cae-51bc4a537d0b",
+    "excluded": [],
+    "libraries": 35,
+    "runtime": {
+      "client_only": 15,
+      "enabled_mods": 119,
+      "hyacinth_verified": true,
+      "placements_verified": 6,
+      "recipe_viewer": "jei_hzn",
+      "registrations": {
+        "bound": 98,
+        "definitions": 98,
+        "originals": 4,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+      },
+      "server_set": 104,
+      "terrain": {
+        "definitions": {
+          "overworld": {
+            "matched_biomes": 123,
+            "ore_features": 11,
+            "original_reference_features": 29,
+            "reference_biome": "minecraft:plains"
+          },
+          "the_end": {
+            "matched_biomes": 5,
+            "ore_features": 9,
+            "original_reference_features": 0,
+            "reference_biome": "minecraft:the_end"
+          },
+          "the_nether": {
+            "matched_biomes": 10,
+            "ore_features": 8,
+            "original_reference_features": 0,
+            "reference_biome": "minecraft:nether_wastes"
+          }
+        },
+        "source": "embedded pack and cached placements"
+      },
+      "texture_layers": {
+        "declarations": 6,
+        "fallback": false,
+        "providers": [
+          "expandeddelight",
+          "farmersdelight",
+          "things",
+          "toms_storage"
+        ]
+      },
+      "toggle": "key.keyboard.keypad.0",
+      "tooltip": "jade_horizon",
+      "verified_wasm_archives": {
+        "jade_horizon": "0.1.4"
+      }
+    },
+    "version": "0.1.0-experimental.119.8.13"
+  },
   "catalog_sha256": "ed1827323e272bd1f851acdf9ca9e5bf8e5d0d7b0473b2709b85c3c223bf06ee",
+  "dedicated": {
+    "blocks": {
+      "fungus": {
+        "crimson": {
+          "counts": {
+            "minecraft:crimson_stem": 59,
+            "minecraft:nether_wart_block": 149
+          },
+          "example_locations": {
+            "minecraft:crimson_stem": [
+              164,
+              95,
+              163
+            ],
+            "minecraft:nether_wart_block": [
+              167,
+              99,
+              162
+            ]
+          }
+        },
+        "warped": {
+          "counts": {
+            "minecraft:warped_stem": 11,
+            "minecraft:warped_wart_block": 63
+          },
+          "example_locations": {
+            "minecraft:warped_stem": [
+              177,
+              95,
+              164
+            ],
+            "minecraft:warped_wart_block": [
+              175,
+              100,
+              165
+            ]
+          }
+        },
+        "wrong_substrate": {
+          "counts": {},
+          "example_locations": {}
+        }
+      },
+      "known_rs_warning_set_equal": true,
+      "structure_markers_match": true,
+      "structure_surface_markers": {
+        "overworld": {
+          "counts": {
+            "minecraft:cobweb": 726,
+            "minecraft:rail": 493,
+            "minecraft:spawner": 10
+          },
+          "example_locations": {
+            "minecraft:cobweb": [
+              44,
+              -1,
+              44
+            ],
+            "minecraft:rail": [
+              45,
+              -3,
+              45
+            ],
+            "minecraft:spawner": [
+              42,
+              13,
+              67
+            ]
+          }
+        },
+        "the_nether": {
+          "counts": {
+            "minecraft:rail": 240,
+            "minecraft:spawner": 2
+          },
+          "example_locations": {
+            "minecraft:rail": [
+              147,
+              5,
+              148
+            ],
+            "minecraft:spawner": [
+              161,
+              8,
+              153
+            ]
+          }
+        }
+      },
+      "unresolved_gems": [],
+      "wrong_substrate_clean": true
+    },
+    "clean_stop": true,
+    "jei": "0.10.15",
+    "mods": 104,
+    "ore_families": 28,
+    "ore_parity": {
+      "overworld": {
+        "common": 196,
+        "identical_common": 196,
+        "kitchen_complete": 196,
+        "non_identical_chunks": [],
+        "ore_counts": [
+          11494,
+          11494
+        ],
+        "structures_complete": 196
+      },
+      "the_end": {
+        "common": 81,
+        "identical_common": 81,
+        "kitchen_complete": 81,
+        "non_identical_chunks": [],
+        "ore_counts": [
+          3715,
+          3715
+        ],
+        "structures_complete": 81
+      },
+      "the_nether": {
+        "common": 224,
+        "identical_common": 224,
+        "kitchen_complete": 224,
+        "non_identical_chunks": [],
+        "ore_counts": [
+          7720,
+          7720
+        ],
+        "structures_complete": 224
+      }
+    },
+    "packs": [
+      "mod/infinity_local_world_registrations:data/infinity_local_world_registrations/datapacks/silent_gems_features",
+      "vanilla"
+    ],
+    "seed": 1,
+    "wasm": 16
+  },
   "install": {
     "discovered_editions": [
       "horizon_infinity",
@@ -74,6 +340,129 @@
     "version": "0.10.15"
   },
   "registry_sha256": "e5b07ac836aa675e02d832782e69cb804907fc8c5016c4451ba14940a96055d7",
+  "solo": {
+    "crafts": {
+      "minecraft:crafting_table": {
+        "after": 2,
+        "before": 1,
+        "filled": [
+          100,
+          101,
+          102,
+          103
+        ],
+        "grid": 2,
+        "input": "minecraft:oak_planks",
+        "result_slot": 200
+      },
+      "minecraft:iron_block": {
+        "after": 2,
+        "before": 1,
+        "filled": [
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ],
+        "grid": 3,
+        "input": "minecraft:iron_ingot",
+        "result_slot": 200
+      }
+    },
+    "crafts_persisted": true,
+    "exact_saved_versions": 119,
+    "full_chunks": 121,
+    "jade": {
+      "farmersdelight:cooking_pot": {
+        "face": "west",
+        "pos": [
+          162,
+          110,
+          160
+        ]
+      },
+      "ironfurnaces:iron_furnace": {
+        "face": "north",
+        "pos": [
+          160,
+          110,
+          162
+        ]
+      }
+    },
+    "lookups_preserved_inventory": true,
+    "ore": 7427,
+    "ore_types": 18,
+    "same_ore_counts_on_reopen": true,
+    "stations": {
+      "expandeddelight:juicer": {
+        "background_visible": false,
+        "collected": 2,
+        "initial": 1,
+        "input_slots": {
+          "300": "minecraft:apple",
+          "301": "minecraft:sugar",
+          "302": "minecraft:glass_bottle"
+        },
+        "output": "expandeddelight:apple_juice",
+        "pos": [
+          160,
+          110,
+          158
+        ],
+        "result_slot": 304,
+        "saved": 2,
+        "screenshot_sha256": "d2e8356ca69767ecee513dc31edda8df2574ff0e82c881fad6ce0ecf74d48d0f"
+      },
+      "farmersdelight:cooking_pot": {
+        "background_visible": true,
+        "collected": 2,
+        "initial": 1,
+        "input_slots": {
+          "300": "minecraft:water_bucket",
+          "301": "minecraft:apple",
+          "302": "expandeddelight:ground_cinnamon",
+          "303": "minecraft:sugar",
+          "307": "minecraft:bowl"
+        },
+        "output": "expandeddelight:cinnamon_apples",
+        "pos": [
+          162,
+          110,
+          160
+        ],
+        "result_slot": 308,
+        "saved": 2,
+        "screenshot_sha256": "5e4186364bc94d1c735f4611b71832ea60f7187d29d8975a43f242bc7a0cfec9"
+      }
+    },
+    "viewer": {
+      "food_types": {
+        "expandeddelight:juicing": 4,
+        "farmersdelight:cooking": 59
+      },
+      "manual_checks": {
+        "Cooking Pot and west face": "1cce29c2bc4ad8dbeeb3d48a88d8cbbbd8168fe8d272210d9cef7d064c544626",
+        "Cooking Pot overlay hidden": "3ad07011858fc83834fd6246a5d6a8ea524d80dc717167387edb165e3b7d2ffc",
+        "Cooking Pot overlay restored": "6b749cd7f9ad2ce0678e7dfce44d976350e4252b4653e21288dec11bc83d6ac5",
+        "Cooking Pot, bowl and four ingredients, 10 seconds": "ffdd9d371209047fa2fb7385e424311362582f2074b4bae9d434d934b0e62b9f",
+        "Cooking Pot, pumpkin and six ingredients, 20 seconds": "23de1ca83d38ce34e987a03ee2e8f3c369498adf7a1d9d946ceabcb73bbf1133",
+        "Glass bottle Uses, Juicer selected": "9a0692abb5a5668315cecea6419b9ca0bcbdd645dd67c0c92c33b8fba8beba02",
+        "Ground cinnamon Uses includes crafting and Cooking Pot": "dfeb83806f774051ceaa05229e952dbb26129418ae1b07de2f9465895f37a086",
+        "Ground cinnamon Uses, Cooking Pot selected": "2ece0c808bb0ca100612fc1d4fbdb1c7b03648adfb3777021ae815c381728e00",
+        "Iron Furnace, energy and north face": "ad605315d78bf48220a4ebe88e4407a05fef7c306e0720d8c6be3ea9f9476de0",
+        "Jade identifies Cooking Pot after reopening": "b5b89a7ff222f09115e615cf48cf02cb55c23a7b877f67de434756d5be868590",
+        "Juicer, glass bottle, apple and sugar": "7b862ad86407176851bd83ddfb6659ceceb58f2f250e5b3130af24c6fbc8e21b"
+      }
+    },
+    "wasm": 31,
+    "world": "MaxKitchen"
+  },
   "structures_control": {
     "before": "0.1.0-experimental.119.8.12.gems.2",
     "comparison": {

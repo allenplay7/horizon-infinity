@@ -121,12 +121,12 @@ def preflight(index, target, *, public_files=None):
     placement = TAB["PLACEMENT_FEATURES"]
     art = TAB["ART_PROVIDERS"]
     placement_providers = set(placement)
-    if target == "kitchen":
+    if target in TAB["KITCHEN_TARGETS"]:
         placement_providers.add("infinity_local_world_registrations")
     if target in TAB["PLACEMENT_TARGETS"] and not public_files.keys() & placement_providers:
         archives = checked_providers(placement, "Placement")
         structures = None
-        if target == "kitchen":
+        if target in TAB["KITCHEN_TARGETS"]:
             refs = runpy.run_path(str(Path(__file__).with_name("max_references.py")))
             provider = refs["PROVIDER"]
             files = checked_providers({provider}, "World Registrations")

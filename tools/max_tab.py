@@ -32,7 +32,8 @@ PLACEMENT_FEATURES = {
 }
 JEI_TRIALS = {"plain-jei": "0.10.13", "grid": "0.10.14"}
 PUBLIC_WASM = {"clickthrough", "clumps", "item_scroller", "nismos_better_double_doors", "right_click_crops"}
-GEM_TARGETS = ("world-gems", "kitchen")
+KITCHEN_TARGETS = ("kitchen", "juicer")
+GEM_TARGETS = ("world-gems", *KITCHEN_TARGETS)
 PUBLIC_WASM_TARGETS = ("official-five", *GEM_TARGETS)
 INTAKE_TARGETS = ("intake", "process", *JEI_TRIALS, *PUBLIC_WASM_TARGETS)
 FEEDBACK_TARGETS = ("feedback", *INTAKE_TARGETS)
@@ -221,8 +222,8 @@ def pins(target):
                 or any(p["sha256"] == content[k]["sha256"] for k, p in patch.items())):
             raise ValueError("Expected the public Silent Gems and World Registrations pair")
         content.update(patch)
-    if target == "kitchen":
-        patch = LOCK[target]["replace"]
+    if target in KITCHEN_TARGETS:
+        patch = LOCK["kitchen"]["replace"]
         versions = {"repurposed_structures": "0.1.11", "infinity_local_world_registrations": "0.1.3",
                     "jei_hzn": "0.10.15"}
         previous = content | native
@@ -423,10 +424,10 @@ def native_sources(target):
             if digest == LOCK[jei]["jei_source"]:
                 raise ValueError("Expected distinct JEI sources for the plain-version trial")
             digest = LOCK[jei]["jei_source"]
-        if target == "kitchen":
-            if digest == LOCK[target]["jei_source"]:
+        if target in KITCHEN_TARGETS:
+            if digest == LOCK["kitchen"]["jei_source"]:
                 raise ValueError("Expected updated JEI recipe display source")
-            digest = LOCK[target]["jei_source"]
+            digest = LOCK["kitchen"]["jei_source"]
         if not re.fullmatch("[a-f0-9]{64}", digest):
             raise ValueError("Invalid JEI station source hash")
         result["jei_hzn"] = digest
@@ -460,7 +461,30 @@ def native_sources(target):
     return result
 
 
+def juicer_overlay(raw):
+    """Add a single original menu sprite to the selected Nightly resource pack."""
+    key = "assets/expandeddelight/textures/gui/juicer_gui.png"
+    lock = LOCK["juicer"]
+    sprite = (ROOT / "integrations/textures/juicer_gui.png").read_bytes()
+    if sha256(sprite).hexdigest() != lock["sprite_sha256"]:
+        raise ValueError("Changed Juicer sprite")
+    buffer = BytesIO()
+    with ZipFile(BytesIO(nightly_overlay(raw))) as source, ZipFile(buffer, "w") as archive:
+        if key in source.namelist():
+            raise ValueError("Juicer sprite already in baseline")
+        for name in sorted([*source.namelist(), key]):
+            info = ZipInfo(name)
+            info.create_system = 0
+            archive.writestr(info, sprite if name == key else source.read(name))
+    result = buffer.getvalue()
+    if sha256(result).hexdigest() != lock["overlay_sha256"]:
+        raise ValueError("Unexpected Juicer overlay")
+    return result
+
+
 def metadata(target):
+    if target == "juicer":
+        return metadata("kitchen") | LOCK[target]
     if target in PLACEMENT_TARGETS:
         return (LOCK["registered"] | LOCK["loot"] | LOCK["placement"]
                 | (LOCK["station"] if target in STATION_TARGETS else {}) | LOCK[target])
@@ -496,6 +520,8 @@ def build(target, source=None):
             raise ValueError("Supply the verified Max 119 profile for the private asset pins")
         files.update(overlays(source, target in ("worlds", "seeded"), art=target in ART_TARGETS,
                               atlas=target in ATLAS_TARGETS, nightly=target in NIGHTLY_TARGETS))
+        if target == "juicer":
+            files[ATLAS_OVERLAY] = juicer_overlay(files[ATLAS_OVERLAY])
         if target in ART_TARGETS:
             files.pop(LOCK["art"]["removed_zip"], None)
     buf = BytesIO()
@@ -554,7 +580,7 @@ def placement_records(archives, *, structures=None):
 def installed_placements(home, target):
     """For Kitchen the two placed fungi come from the required built-in server pack."""
     structures = None
-    if target == "kitchen":
+    if target in KITCHEN_TARGETS:
         refs = runpy.run_path(str(ROOT / "tools/max_references.py"))
         structures = refs["structure_placements"](home)
     return placement_records(placement_archives(home), structures=structures)
