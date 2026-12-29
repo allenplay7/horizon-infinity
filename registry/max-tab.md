@@ -22,6 +22,12 @@ The [new test](../tests/max-orchard.json) retains the same 119 IDs. The launcher
 
 In a [multiplayer test on 119.8.17](../tests/max-relay-orchard.json), two local guests joined a dedicated server one at a time. The first loaded eight raw iron and one coal in a Foundry iron furnace. The server saved and stopped 17 ticks into the first 160-tick smelt. After restarting, the second guest collected all eight ingots and gained 6 XP. Clicking the empty output again yielded nothing. Jade showed the furnace tooltip, hid it and restored it. The player opened uses and recipes in JEI, transferred four supplied planks into the player grid and used the eight ingots plus one supplied ingot at the crafting table. Both crafted items persisted in the player save. Both clients loaded the exact 119 mods and both server runs loaded the 104 server-side mods.
 
+Two more guests then [opened the same furnace together](../tests/max-shared-furnace.json) on a copy of that save. Both saw eight ingots before sending overlapping shift-click commands. Only one player received the items and 6 XP. Both players saw the empty output, including after a second attempt and a menu reopen. The closed save confirmed the two inventories and no residual recipe credit. One player opened JEI recipes and uses while the other continued viewing the furnace. Toggling Jade on one client left the second client's tooltip unchanged.
+
+To check a repeat of the same local trial, run `python tools/max_shared_furnace.py tests/max-shared-furnace.json --world PATH_TO_CLOSED_TEST_WORLD` with the matching report and stopped test copy. Omit `--world` to validate just the recorded observations. The command timings measure controller overlap. They do not establish that both packets arrived in the same server tick.
+
+At 1280×720, movement tutorial prompts can temporarily cover part of JEI. Moving and looking around advances the tutorial. The pack retains the player's GUI scale and tutorial preferences.
+
 The signed AE2 0.8.7-preview.13.2 release targets a different WASM layout. The 119.8.16 compatibility experiment stopped before launch. Keep the working AE2 archive until there is a compatible rebuild. No mod was removed.
 
 ## JEI, Jade and the Juicer in 119.8.14
