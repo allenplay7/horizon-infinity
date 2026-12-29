@@ -20,6 +20,7 @@ REGULAR = UPGRADE["NATIVE"]["regular"]
 VERSION = TRIAL["TRIAL"]["panels"]["version"]
 PACK = TAB["PACK_ID"]
 NIGHTLY = TAB["metadata"]("apiary")["base"]
+NATIVE_TAG = re.compile("native-" + TAB["metadata"]("apiary")["sdk"][:7] + "-[0-9a-f]{12}")
 READ_ERRORS = (OSError, BadZipFile, ValueError, TypeError, KeyError, IndexError, AttributeError, RuntimeError)
 
 
@@ -31,9 +32,25 @@ def selected_tag(launcher):
     return instances.get("pack:" + PACK, {}).get("version")
 
 
+def review_version(launcher):
+    """Describe the saved pin without resolving Latest or displaying profile text."""
+    location = "Check Max > Instance settings > Installation before Build."
+    try:
+        tag = selected_tag(DIRECTORY(launcher.absolute()))
+    except READ_ERRORS:
+        return dict(kind="unavailable", note=f"Could not read the version pin. {location}")
+    if tag is None:
+        return dict(kind="latest", note=f"No version pinned. Max follows Latest. {location}")
+    if tag == NIGHTLY:
+        return dict(kind="nightly", note=f"Max is pinned to {NIGHTLY}.")
+    if isinstance(tag, str) and NATIVE_TAG.fullmatch(tag):
+        return dict(kind="native", note="Max is pinned to an a397cae native tag. Build verification is separate.")
+    return dict(kind="other", note=f"Max has a different version pin. {location}")
+
+
 def verify_build(home, launcher, tag):
     meta = TAB["metadata"]("apiary")
-    if not isinstance(tag, str) or not re.fullmatch("native-" + meta["sdk"][:7] + "-[0-9a-f]{12}", tag):
+    if not isinstance(tag, str) or not NATIVE_TAG.fullmatch(tag):
         raise ValueError("The instance does not have the reviewed Nightly native build selected")
     versions = DIRECTORY(launcher / "versions")
     folder = DIRECTORY(versions / tag)
@@ -63,6 +80,8 @@ def status(home, launcher):
     result = dict(version=VERSION, ready=False, instance=PACK)
 
     def report(stage, action):
+        if stage == "review":
+            return dict(result, stage=stage, action=action, version_pin=review_version(launcher))
         return dict(result, stage=stage, action=action)
 
     if not (home.parent / "pack.json").is_file():
@@ -129,6 +148,8 @@ def format_status(result):
                 lines.extend([label, *("  " + item for item in current[key])])
     if result.get("different_files"):
         lines.extend(["Changed or missing", *("  " + item for item in result["different_files"])])
+    if "version_pin" in result:
+        lines.append(result["version_pin"]["note"])
     if "build" in result:
         lines.append(f"{result['build']['projects']} native projects, "
                      f"{result['build']['libraries']} verified libraries, none excluded.")

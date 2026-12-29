@@ -1,0 +1,63 @@
+{
+  "exact": {
+    "pack": {
+      "kind": "modpack",
+      "version": "0.1.0-experimental.119.8.22",
+      "sha256": "c50fecb880fb88b42b5c495d1a1994311ee63edb51c41b3b6cc73ebc4ec0cecc"
+    },
+    "grouped_projects": 120,
+    "staged_copy_bytes": 0,
+    "counts": {
+      "public_mod": 93,
+      "local_mod": 26,
+      "local_pack": 1
+    },
+    "exit_codes": {
+      "pack": 0,
+      "review": 0,
+      "check": 1,
+      "build": 1
+    },
+    "stock_admission_conflicts": {
+      "chunkmap": [
+        "official signing key requires owner signature for new bytes"
+      ]
+    },
+    "chunkmap": {
+      "version": "0.3.1",
+      "sha256": "b0bd31e4891f308e73c9f016ef4c7cd768eb370615b436792f15ff151a83b7f1",
+      "signature_present": false
+    },
+    "lock_sha256": "2dce59ad22b1302da8dea129b503abbb6f23aa243e0b8628bfb3ba710020cf49"
+  },
+  "control": {
+    "pack": {
+      "kind": "modpack",
+      "version": "0.1.0-experimental.119.8.22.control.1",
+      "sha256": "b8f1a2e7f9e52bcbd4ef88e820ed737911a05e93f5f8998caf6ddd81fc69ef81"
+    },
+    "grouped_projects": 120,
+    "staged_copy_bytes": 0,
+    "counts": {
+      "public_mod": 94,
+      "local_mod": 25,
+      "local_pack": 1
+    },
+    "exit_codes": {
+      "pack": 0,
+      "review": 0,
+      "check": 0,
+      "build": 0
+    },
+    "stock_admission_conflicts": {},
+    "chunkmap": {
+      "version": "0.3.0",
+      "sha256": "6742347f25ee2a6e34dfbfc1f8c9b1054f675a56ebc1a969ffad61fd52f4b4f0",
+      "signature_present": true
+    },
+    "lock_sha256": "db28b619f2996a6ccba818fb8992cddbbe2f60c37d196ae1716c8dca83a229cc",
+    "generated_required_locks": 119
+  },
+  "technical_fixture": true,
+  "published": false
+}

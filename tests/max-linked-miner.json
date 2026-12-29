@@ -1,0 +1,85 @@
+{
+  "version": "0.1.0-experimental.119.8.22",
+  "pack_sha256": "c50fecb880fb88b42b5c495d1a1994311ee63edb51c41b3b6cc73ebc4ec0cecc",
+  "engine": "native-a397cae-82cb85beec28",
+  "core_sha256": "f6284b0ab5dbb6b6b937f2f2e1771976c4ceeb2d88d93a627491bd8d4d292f84",
+  "miner_sha256": "f94a19dc55aece461157cc7bf0725d3fb1a0c3cc0b70c3f0d41866bcae22c12d",
+  "linked_wasm_verified": true,
+  "transport": "loopback",
+  "server_projects": 104,
+  "server_wasm": 16,
+  "regular": {
+    "coordinates": [160, 110, 155],
+    "initial_link": [163, 110, 156],
+    "rebound_link": [163, 110, 158],
+    "ordinary_output_before_export": 3,
+    "linked_chest_empty_during_ordinary_output": true,
+    "first_chest": {"minecraft:coal": 4, "minecraft:cobblestone": 1},
+    "blocked": {
+      "filled_slots": 27,
+      "retained_stone": 1728,
+      "retained_coal_in_miner": 1,
+      "retained_cobblestone_in_miner": 1,
+      "chest_unchanged": true
+    },
+    "one_free_slot": {
+      "chest_coal": 2,
+      "retained_stone": 1664,
+      "retained_cobblestone_in_miner": 1
+    },
+    "recovered_chest": {"minecraft:coal": 3, "minecraft:cobblestone": 1, "minecraft:stone": 1600},
+    "stone_taken_by_guest": 128,
+    "output_slots_empty": true,
+    "energy_fe": 6200,
+    "component_damage": 9
+  },
+  "mined_core": {
+    "coordinates": [166, 110, 152],
+    "gamemode": "survival",
+    "tool": "silk-touch diamond pickaxe",
+    "assistance": ["replacement coal ore", "haste"],
+    "prior_earned_progress": 1,
+    "first_replacement_progress": 2,
+    "replacement_breaks": 255,
+    "measured_fields": ["break_count", "core_progress", "pick_damage", "ore_inventory"],
+    "measurements_sha256": "b800b985e9b9399e03d1c7ea60099a068049c7cf66b16ba7d0559805b907b5f9",
+    "one_coal_ore_collected_per_break": true,
+    "no_drops_left_per_break": true,
+    "final_progress": 256,
+    "final_pick_damage": 256,
+    "final_coal_ore_inventory": 256
+  },
+  "compact": {
+    "coordinates": [167, 110, 155],
+    "earned_core_player_slot": 8,
+    "assisted_core_player_slot": 9,
+    "core_menu_slot": 314,
+    "core_saved_slot": 14,
+    "assisted_core_removed_before_earned_core_inserted": true,
+    "cores_moved_by_separate_clicks": true,
+    "preexisting_coal_removed": 2,
+    "new_coal_output": 1,
+    "energy_fe": 7400,
+    "component_damage": 3,
+    "saved_earned_core_progress": 256
+  },
+  "storage": {
+    "coordinates": [165, 110, 156],
+    "assisted_core_saved_slot": 7,
+    "assisted_core_progress": 256,
+    "contents": {"minecraft:coal_ore": 256, "minecraft:stone": 128, "minecraft:coal": 2, "infinity_nexus_miner:data_core": 1}
+  },
+  "restart": {
+    "first_exit": 0,
+    "reopen_exit": 0,
+    "ready_and_flushed": true,
+    "disk_matches_before_restart": true,
+    "checked_machines": 2,
+    "checked_chests": 3,
+    "checked_players": 2,
+    "saved_inventory_and_xp_match": true,
+    "guests_reconnected_after_restart": false,
+    "source_dedicated_world_unchanged": true,
+    "solo_world_unchanged": true
+  }
+}

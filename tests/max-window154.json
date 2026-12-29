@@ -1,0 +1,53 @@
+{
+  "version": "0.1.0-experimental.119.8.22",
+  "pack_sha256": "c50fecb880fb88b42b5c495d1a1994311ee63edb51c41b3b6cc73ebc4ec0cecc",
+  "launcher": {
+    "version": "0.2.154",
+    "executable_sha256": "2aae1e17f62d07b4d6a1982017678ba9257cb733e52ab5e104bcf579043638fc",
+    "stock": true,
+    "window_driver": "Windows UI Automation"
+  },
+  "import": {
+    "catalog_sha256": "0e469e8f1c6efd3475100b6097ddcb2e3f0818a8a5e60ff5e44400ab8b924a86",
+    "catalog_editions": 1,
+    "action": "Import as an instance",
+    "home_visible": true,
+    "installed_mods_populated": true,
+    "selected_automatically": true,
+    "unique_instance": true,
+    "channel": "nightly",
+    "version_pin": null,
+    "verified_archives": 119,
+    "enabled": 86,
+    "native_held": 33,
+    "verified_signatures": 11,
+    "original_jars": 4,
+    "registration_selectors": 98,
+    "overrides_match": true,
+    "existing_qa_pack_unchanged": true,
+    "exit_code": 0
+  },
+  "pin": {
+    "method": "stock CLI instance version",
+    "version_pin": "nightly-2026-12-28-a397cae",
+    "selection_confirmed": true
+  },
+  "reopen": {
+    "catalog_sha256": "241257b9893c3eed115b8739545e34fd11a5c87301196e534189736a486b775a",
+    "catalog_editions": 3,
+    "details_opened": true,
+    "home_confirmed": true,
+    "details_exit_code": 0,
+    "home_exit_code": 0
+  },
+  "scope": {
+    "isolated_qa": true,
+    "fresh_max_import": true,
+    "private_cached_catalog": true,
+    "fresh_privacy_onboarding_tested": false,
+    "player_instance_used": false,
+    "native_trust_changed": false,
+    "native_build_run": false,
+    "game_launched": false
+  }
+}

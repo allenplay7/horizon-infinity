@@ -66,6 +66,32 @@ class TestMaxStatus(unittest.TestCase):
         self.assertIn("jei_hzn", self.step("review"))
         self.check.assert_called_once()
 
+    def test_review_explains_saved_version_without_guessing_or_showing_local_text(self):
+        self.activation.update(enabled=86, native_enabled=0, native_disabled=["jei_hzn"])
+        path = self.launcher / "instances.json"
+        for tag, kind, phrase in (
+            (None, "latest", "follows Latest"),
+            (STATUS["NIGHTLY"], "nightly", STATUS["NIGHTLY"]),
+            ("native-a397cae-123456789abc", "native", "an a397cae native tag"),
+            ("private-tag\nwith controls", "other", "Instance settings > Installation"),
+        ):
+            with self.subTest(kind=kind):
+                saved = json.dumps({"instances": {"pack:" + STATUS["PACK"]: {"version": tag}}})
+                path.write_text(saved, encoding="utf-8")
+                result = status(self.home, self.launcher)
+                self.assertEqual((result["stage"], result["ready"]), ("review", False))
+                self.assertEqual(result["version_pin"]["kind"], kind)
+                text = STATUS["format_status"](result)
+                self.assertIn(phrase, text)
+                self.assertNotIn("private-tag", json.dumps(result) + text)
+                self.assertNotIn("123456789abc", json.dumps(result) + text)
+                self.assertEqual(path.read_text(encoding="utf-8"), saved)
+        path.write_text("broken-private-data", encoding="utf-8")
+        result = status(self.home, self.launcher)
+        self.assertEqual((result["stage"], result["version_pin"]["kind"]), ("review", "unavailable"))
+        self.assertNotIn("broken-private-data", json.dumps(result))
+        self.check.assert_not_called()
+
     def test_switches_are_not_compilation(self):
         self.check.side_effect = ValueError("private-path")
         self.assertNotIn("private-path", self.step("build"))
