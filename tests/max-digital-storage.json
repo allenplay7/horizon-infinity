@@ -1,0 +1,279 @@
+{
+  "version": "0.1.0-experimental.119.8.31",
+  "sha256": "fb1ad2910bc06ea1e32ed2d8d5263d76c12d1a574f27974bcd3a59be2bfaab5d",
+  "engine": "a397cae",
+  "stock_cli": {
+    "launcher": "0.2.161",
+    "selection_checks": 2,
+    "instance_pin": "nightly-2026-12-28-a397cae",
+    "verified": 119,
+    "enabled": 86,
+    "cached_mods": 119,
+    "public_matches": 93,
+    "public_signatures_verified": 11,
+    "namespaces_verified": 126,
+    "native_held": 33
+  },
+  "upgrade": {
+    "from_version": "0.1.0-experimental.119.8.30",
+    "installed": 119,
+    "pin": "nightly-2026-12-28-a397cae",
+    "result": "pass",
+    "changed_pin": {
+      "kind": "mod",
+      "version": "0.1.12",
+      "sha256": "309af4bc6d935928c724a439259f275609271f3a2577ea1ad59f5c174bae3ac7"
+    },
+    "defaults_match": true
+  },
+  "engines": {
+    "saved_mods": 119,
+    "registrations": "0.1.11",
+    "xp": 129,
+    "completed": [
+      "infinity_expedition:camp_kit",
+      "infinity_expedition:conductors",
+      "infinity_expedition:field_trial",
+      "infinity_expedition:local_power",
+      "infinity_expedition:workshop",
+      "infinity_expedition_frontier:foundry_upgrade",
+      "infinity_expedition_harvest:bulk_workshop",
+      "infinity_expedition_harvest:pack_the_bench",
+      "infinity_expedition_harvest:road_rations",
+      "infinity_expedition_harvest:supper_station",
+      "infinity_expedition_mechanical:enrich_and_smelter",
+      "infinity_expedition_mechanical:first_alloy",
+      "infinity_expedition_mechanical:heat_power"
+    ]
+  },
+  "network": {
+    "saved_mods": 119,
+    "registrations": "0.1.11",
+    "xp": 187,
+    "completed": [
+      "infinity_expedition:bulk_grid",
+      "infinity_expedition:camp_kit",
+      "infinity_expedition:conductors",
+      "infinity_expedition:field_trial",
+      "infinity_expedition:local_power",
+      "infinity_expedition:pattern_workshop",
+      "infinity_expedition:storage_kit",
+      "infinity_expedition:workshop",
+      "infinity_expedition_frontier:foundry_upgrade",
+      "infinity_expedition_harvest:bulk_workshop",
+      "infinity_expedition_harvest:pack_the_bench",
+      "infinity_expedition_harvest:road_rations",
+      "infinity_expedition_harvest:supper_station",
+      "infinity_expedition_mechanical:enrich_and_smelter",
+      "infinity_expedition_mechanical:first_alloy",
+      "infinity_expedition_mechanical:heat_power"
+    ]
+  },
+  "after_reload": {
+    "saved_mods": 119,
+    "registrations": "0.1.12",
+    "xp": 187,
+    "completed": [
+      "infinity_expedition:bulk_grid",
+      "infinity_expedition:camp_kit",
+      "infinity_expedition:conductors",
+      "infinity_expedition:field_trial",
+      "infinity_expedition:local_power",
+      "infinity_expedition:pattern_workshop",
+      "infinity_expedition:storage_kit",
+      "infinity_expedition:workshop",
+      "infinity_expedition_frontier:foundry_upgrade",
+      "infinity_expedition_harvest:bulk_workshop",
+      "infinity_expedition_harvest:pack_the_bench",
+      "infinity_expedition_harvest:road_rations",
+      "infinity_expedition_harvest:supper_station",
+      "infinity_expedition_mechanical:enrich_and_smelter",
+      "infinity_expedition_mechanical:first_alloy",
+      "infinity_expedition_mechanical:heat_power"
+    ]
+  },
+  "terminal": {
+    "signal": {
+      "minecraft:diamond": 11
+    },
+    "routed": {
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8
+    },
+    "stock": {
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_log": 16
+    },
+    "crafted": {
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 64
+    },
+    "stored": {
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 64
+    },
+    "withdraw-one": {
+      "minecraft:diamond": 10,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 64
+    },
+    "redeposit": {
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 64
+    },
+    "persisted": {
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 64
+    }
+  },
+  "inventory_diamonds": [
+    11,
+    12,
+    11
+  ],
+  "old_pickaxe_test": {
+    "ae2:me_chest": {},
+    "ae2:drive": {
+      "ae2:drive": 1
+    },
+    "ae2:pattern_encoding_terminal": {}
+  },
+  "new_pickaxe_test": {
+    "ae2:me_chest": {
+      "ae2:me_chest": 1
+    },
+    "ae2:pattern_encoding_terminal": {
+      "ae2:pattern_encoding_terminal": 1
+    },
+    "ae2:drive": {
+      "ae2:drive": 1
+    },
+    "ae2:red_glass_cable": {
+      "ae2:red_glass_cable": 1
+    },
+    "ae2:storage_bus": {
+      "ae2:storage_bus": 1
+    }
+  },
+  "drop_tables_checked_twice": [
+    "ae2:blocks/black_covered_cable",
+    "ae2:blocks/black_covered_dense_cable",
+    "ae2:blocks/black_glass_cable",
+    "ae2:blocks/black_smart_cable",
+    "ae2:blocks/black_smart_dense_cable",
+    "ae2:blocks/blue_covered_cable",
+    "ae2:blocks/blue_covered_dense_cable",
+    "ae2:blocks/blue_glass_cable",
+    "ae2:blocks/blue_smart_cable",
+    "ae2:blocks/blue_smart_dense_cable",
+    "ae2:blocks/brown_covered_cable",
+    "ae2:blocks/brown_covered_dense_cable",
+    "ae2:blocks/brown_glass_cable",
+    "ae2:blocks/brown_smart_cable",
+    "ae2:blocks/brown_smart_dense_cable",
+    "ae2:blocks/cable_interface",
+    "ae2:blocks/cyan_covered_cable",
+    "ae2:blocks/cyan_covered_dense_cable",
+    "ae2:blocks/cyan_glass_cable",
+    "ae2:blocks/cyan_smart_cable",
+    "ae2:blocks/cyan_smart_dense_cable",
+    "ae2:blocks/energy_level_emitter",
+    "ae2:blocks/gray_covered_cable",
+    "ae2:blocks/gray_covered_dense_cable",
+    "ae2:blocks/gray_glass_cable",
+    "ae2:blocks/gray_smart_cable",
+    "ae2:blocks/gray_smart_dense_cable",
+    "ae2:blocks/green_covered_cable",
+    "ae2:blocks/green_covered_dense_cable",
+    "ae2:blocks/green_glass_cable",
+    "ae2:blocks/green_smart_cable",
+    "ae2:blocks/green_smart_dense_cable",
+    "ae2:blocks/interface",
+    "ae2:blocks/io_port",
+    "ae2:blocks/level_emitter",
+    "ae2:blocks/light_blue_covered_cable",
+    "ae2:blocks/light_blue_covered_dense_cable",
+    "ae2:blocks/light_blue_glass_cable",
+    "ae2:blocks/light_blue_smart_cable",
+    "ae2:blocks/light_blue_smart_dense_cable",
+    "ae2:blocks/light_gray_covered_cable",
+    "ae2:blocks/light_gray_covered_dense_cable",
+    "ae2:blocks/light_gray_glass_cable",
+    "ae2:blocks/light_gray_smart_cable",
+    "ae2:blocks/light_gray_smart_dense_cable",
+    "ae2:blocks/lime_covered_cable",
+    "ae2:blocks/lime_covered_dense_cable",
+    "ae2:blocks/lime_glass_cable",
+    "ae2:blocks/lime_smart_cable",
+    "ae2:blocks/lime_smart_dense_cable",
+    "ae2:blocks/magenta_covered_cable",
+    "ae2:blocks/magenta_covered_dense_cable",
+    "ae2:blocks/magenta_glass_cable",
+    "ae2:blocks/magenta_smart_cable",
+    "ae2:blocks/magenta_smart_dense_cable",
+    "ae2:blocks/me_chest",
+    "ae2:blocks/orange_covered_cable",
+    "ae2:blocks/orange_covered_dense_cable",
+    "ae2:blocks/orange_glass_cable",
+    "ae2:blocks/orange_smart_cable",
+    "ae2:blocks/orange_smart_dense_cable",
+    "ae2:blocks/pattern_access_terminal",
+    "ae2:blocks/pattern_encoding_terminal",
+    "ae2:blocks/pink_covered_cable",
+    "ae2:blocks/pink_covered_dense_cable",
+    "ae2:blocks/pink_glass_cable",
+    "ae2:blocks/pink_smart_cable",
+    "ae2:blocks/pink_smart_dense_cable",
+    "ae2:blocks/purple_covered_cable",
+    "ae2:blocks/purple_covered_dense_cable",
+    "ae2:blocks/purple_glass_cable",
+    "ae2:blocks/purple_smart_cable",
+    "ae2:blocks/purple_smart_dense_cable",
+    "ae2:blocks/red_covered_cable",
+    "ae2:blocks/red_covered_dense_cable",
+    "ae2:blocks/red_glass_cable",
+    "ae2:blocks/red_smart_cable",
+    "ae2:blocks/red_smart_dense_cable",
+    "ae2:blocks/storage_bus",
+    "ae2:blocks/white_covered_cable",
+    "ae2:blocks/white_covered_dense_cable",
+    "ae2:blocks/white_glass_cable",
+    "ae2:blocks/white_smart_cable",
+    "ae2:blocks/white_smart_dense_cable",
+    "ae2:blocks/wireless_access_point",
+    "ae2:blocks/yellow_covered_cable",
+    "ae2:blocks/yellow_covered_dense_cable",
+    "ae2:blocks/yellow_glass_cable",
+    "ae2:blocks/yellow_smart_cable",
+    "ae2:blocks/yellow_smart_dense_cable"
+  ],
+  "crafting": [
+    "ae2:fluix_glass_cable",
+    "ae2:drive",
+    "ae2:item_storage_cell_1k",
+    "ae2:terminal",
+    "ae2:crafting_terminal",
+    "ae2:import_bus",
+    "ae2:pattern_encoding_terminal",
+    "ae2:blank_pattern",
+    "ae2:pattern_provider",
+    "ae2:molecular_assembler",
+    "ae2:1k_crafting_storage",
+    "ae2:crafting_unit",
+    "ae2:4k_crafting_storage",
+    "ae2:item_storage_cell_16k"
+  ],
+  "scope": [
+    "Assisted Survival on copies of the stopped Engines workshop. Supplied ingredients, test blocks, fuel and logs. Crafted all fourteen recipe outputs in .30. Tested the terminal with 22 diamonds, withdrawing half.",
+    "Opening the Pattern Encoding Terminal first stopped AE2 once with a 100 ms epoch interrupt. Saved and exited. After restart the ordinary terminal retained all eleven diamonds. The ME Crafting Terminal opened first of the two crafting interfaces on the successful run.",
+    "Emptied the buffer chest and oriented the Import Bus with a command. Fed one coal and eight raw gold through hoppers. Ran the furnace at 70 TPS and restored 20 before crafting.",
+    "Encoded one log to four planks. A 4k CPU with automatic selection, one provider and one assembler completed the 64-plank order from 16 logs. Left the CPU screen closed.",
+    "Upgraded the stopped copy to .31, checked all 90 changed tables twice with commands and mined five empty blocks with an iron pickaxe. Checked a one-diamond withdrawal and return. The two-player Shift change field challenge is still open.",
+    "Stock CLI checks used a local catalog and left native code disabled. The separate gameplay checks reused the tested native build."
+  ]
+}

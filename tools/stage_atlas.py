@@ -21,6 +21,7 @@ SOURCE_FILES = ("Cargo.toml", "Cargo.lock", "src/lib.rs", "src/world.rs")
 MANIFEST = "horizon-mod.toml"
 LEGACY_VERSION = "0.1.9"
 MEKANISM_STAGE_VERSION = "0.1.11"
+AE2_STAGE_VERSION = "0.1.12"
 DRAWER_PACK = f"assets/{MOD_ID}/resourcepacks/drawers"
 DRAWER_TITLE = "Max Functional Storage drawer models"
 POWAH_LOOT_PACK = f"data/{MOD_ID}/datapacks/powah_ore_loot"
@@ -114,16 +115,14 @@ def stage_drawers(project, storage, pins):
         target.write(json.dumps(metadata).encode("utf-8"))
 
 
-def stage_mekanism(project, mekanism, pins):
-    from mekanism_drops import declarations as loot_declarations
-
-    matches = [row for row in pins if row["id"] == "mekanism"]
-    if len(matches) != 1 or matches[0]["sha256"] != sha256(mekanism):
-        raise ValueError("The Max parent requires its pinned Mekanism archive")
+def stage_loot(project, archive, pins, *, mod_id, name, loot_declarations):
+    matches = [row for row in pins if row["id"] == mod_id]
+    if len(matches) != 1 or matches[0]["sha256"] != sha256(archive):
+        raise ValueError(f"The Max parent requires its pinned {name} archive")
     pack = project / POWAH_LOOT_PACK
     if not (pack / "pack.mcmeta").is_file():
         raise ValueError("The World Registrations payload is missing the Powah ore loot pack")
-    additions = loot_declarations(mekanism)
+    additions = loot_declarations(archive)
     for path, data in additions.items():
         if path == "pack.mcmeta":
             continue
@@ -133,7 +132,9 @@ def stage_mekanism(project, mekanism, pins):
             target.write(data)
 
 
-def stage(pack, baseline, destination, *, storage=None, mekanism=None):
+def stage(pack, baseline, destination, *, storage=None, mekanism=None, ae2=None):
+    if ae2 is not None and (mekanism is None or storage is None):
+        raise ValueError("--ae2 requires --mekanism and --drawers")
     if mekanism is not None and storage is None:
         raise ValueError("--mekanism requires --drawers")
     pins = verify_parent(pack, baseline)
@@ -143,7 +144,9 @@ def stage(pack, baseline, destination, *, storage=None, mekanism=None):
     cargo = tomllib.loads((SOURCE / "Cargo.toml").read_text(encoding="utf-8"))
     source_version = cargo["package"]["version"]
     stage_version = source_version if storage is not None else LEGACY_VERSION
-    if mekanism is not None:
+    if ae2 is not None:
+        stage_version = AE2_STAGE_VERSION
+    elif mekanism is not None:
         stage_version = MEKANISM_STAGE_VERSION
     quests = render()
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -159,7 +162,13 @@ def stage(pack, baseline, destination, *, storage=None, mekanism=None):
         if storage is not None:
             stage_drawers(project, storage, pins)
         if mekanism is not None:
-            stage_mekanism(project, mekanism, pins)
+            from mekanism_drops import declarations as mekanism_loot
+
+            stage_loot(project, mekanism, pins, mod_id="mekanism", name="Mekanism", loot_declarations=mekanism_loot)
+        if ae2 is not None:
+            from ae2_drops import declarations as ae2_loot
+
+            stage_loot(project, ae2, pins, mod_id="ae2_horizon", name="AE2", loot_declarations=ae2_loot)
 
         # These sources are included in the .hmod. Reproduce the Windows build
         # bytes from a Git checkout or an LF-normalized source archive.
@@ -179,9 +188,12 @@ def main():
                         help="Pinned Functional Storage archive for the Atlas 0.1.10 build")
     parser.add_argument("--mekanism", type=Path, metavar="HMOD",
                         help="Pinned Mekanism archive for the Atlas 0.1.11 build with --drawers")
+    parser.add_argument("--ae2", type=Path, metavar="HMOD",
+                        help="Pinned AE2 archive for the Atlas 0.1.12 build with --mekanism and --drawers")
     args = parser.parse_args()
     try:
-        count = stage(args.pack, args.baseline, args.destination, storage=args.drawers, mekanism=args.mekanism)
+        count = stage(args.pack, args.baseline, args.destination,
+                      storage=args.drawers, mekanism=args.mekanism, ae2=args.ae2)
     except (OSError, BadZipFile, KeyError, ValueError) as error:
         parser.exit(1, f"{error}\n")
     print(f"Staged Atlas sources and {count} pinned World Registrations files in {args.destination}")

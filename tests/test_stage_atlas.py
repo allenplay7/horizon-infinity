@@ -38,7 +38,7 @@ take = ["data/fixture/worldgen/feature/example.json"]
 sha512 = "obsolete"
 """
 
-    def write_pack(self, entries, storage=None, mekanism=None):
+    def write_pack(self, entries, storage=None, mekanism=None, ae2=None):
         with ZipFile(self.baseline, "w") as archive:
             for name, content in entries.items():
                 archive.writestr(name, content)
@@ -49,7 +49,8 @@ id = "{stage_atlas.MOD_ID}"
 version = "{stage_atlas.BASE_VERSION}"
 sha256 = "{stage_atlas.sha256(self.baseline)}"
 """
-        for key, version, path in ((NAMESPACE, VERSION, storage), ("mekanism", "0.4.1", mekanism)):
+        for key, version, path in ((NAMESPACE, VERSION, storage), ("mekanism", "0.4.1", mekanism),
+                                   ("ae2_horizon", "0.8.7-preview.13.3", ae2)):
             if path is None:
                 continue
             manifest += f"""
@@ -168,6 +169,58 @@ sha256 = "{stage_atlas.sha256(path)}"
             with patch.dict(sys.modules, {"mekanism_drops": SimpleNamespace(declarations=None)}):
                 with self.assertRaisesRegex(ValueError, "pinned Mekanism"):
                     stage_atlas.stage(self.pack, self.baseline, self.output, storage=storage, mekanism=mekanism)
+        self.assertFalse(self.output.exists())
+
+    def test_ae2_adds_loot_to_the_existing_server_pack(self):
+        storage = self.write_storage()
+        mekanism = self.work / "mekanism.hmod"
+        mekanism.write_bytes(b"pinned Mekanism fixture")
+        ae2 = self.work / "ae2.hmod"
+        ae2.write_bytes(b"pinned AE2 fixture")
+        previous = self.work / "mekanism-build"
+        root = stage_atlas.POWAH_LOOT_PACK
+        mek_table = "data/mekanism/loot_table/blocks/osmium_ore.json"
+        ae_table = "data/ae2/loot_table/blocks/drive.json"
+        modules = {
+            "mekanism_drops": SimpleNamespace(declarations=lambda _: {mek_table: b"ore drop"}),
+            "ae2_drops": SimpleNamespace(declarations=lambda _: {ae_table: b"self drop", "pack.mcmeta": b"ignored"}),
+        }
+        entries = {stage_atlas.MANIFEST: self.manifest, f"{root}/pack.mcmeta": b"original Powah metadata"}
+        with self.write_pack(entries, storage, mekanism, ae2), patch.dict(sys.modules, modules):
+            stage_atlas.stage(self.pack, self.baseline, previous, storage=storage, mekanism=mekanism)
+            stage_atlas.stage(self.pack, self.baseline, self.output, storage=storage, mekanism=mekanism, ae2=ae2)
+
+        old = {p.relative_to(previous).as_posix() for p in previous.rglob("*") if p.is_file()}
+        new = {p.relative_to(self.output).as_posix() for p in self.output.rglob("*") if p.is_file()}
+        self.assertEqual(new, old | {f"{root}/{ae_table}"})
+        self.assertEqual((self.output / root / ae_table).read_bytes(), b"self drop")
+        for path in old:
+            before = (previous / path).read_bytes()
+            if path in {"Cargo.toml", "Cargo.lock"}:
+                newline = b"\r\n" if path == "Cargo.toml" else b"\n"
+                package = b'name = "infinity-expedition-atlas"' + newline
+                before = before.replace(package + b'version = "0.1.11"', package + b'version = "0.1.12"')
+            elif path == stage_atlas.MANIFEST:
+                before = before.replace(b'version = "0.1.11"\n', b'version = "0.1.12"\n', 1)
+            self.assertEqual(before, (self.output / path).read_bytes(), path)
+
+    def test_ae2_requires_both_inputs_and_the_exact_pin(self):
+        storage = self.write_storage()
+        mekanism = self.work / "mekanism.hmod"
+        mekanism.write_bytes(b"pinned Mekanism fixture")
+        ae2 = self.work / "ae2.hmod"
+        ae2.write_bytes(b"pinned AE2 fixture")
+        for flags in ({}, {"storage": storage}, {"mekanism": mekanism}):
+            with self.assertRaisesRegex(ValueError, "--ae2 requires --mekanism and --drawers"):
+                stage_atlas.stage(self.pack, self.baseline, self.output, ae2=ae2, **flags)
+        entries = {stage_atlas.MANIFEST: self.manifest,
+                   f"{stage_atlas.POWAH_LOOT_PACK}/pack.mcmeta": b"original Powah metadata"}
+        modules = {"mekanism_drops": SimpleNamespace(declarations=lambda _: {}),
+                   "ae2_drops": SimpleNamespace(declarations=None)}
+        with self.write_pack(entries, storage, mekanism, ae2), patch.dict(sys.modules, modules):
+            ae2.write_bytes(b"different AE2 bytes")
+            with self.assertRaisesRegex(ValueError, "pinned AE2"):
+                stage_atlas.stage(self.pack, self.baseline, self.output, storage=storage, mekanism=mekanism, ae2=ae2)
         self.assertFalse(self.output.exists())
 
     def test_stage_rejects_different_parent_or_baseline(self):

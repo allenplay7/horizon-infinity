@@ -194,7 +194,15 @@
       "Connect the drive and ME Terminal to the same powered cable.",
       "Insert the cell and check that the terminal can accept an item."
     ],
-    "tip": "Keep large cobblestone and dirt stocks in bulk storage to save cell capacity."
+    "tip": "Keep large cobblestone and dirt stocks in bulk storage to save cell capacity.",
+    "extra": {
+      "title": "Build a compact network",
+      "steps": [
+        "Set an AE2 Energy Cell on a coal-fired Vibration Chamber. Place the ME Drive beside the chamber and fit an ME Terminal on top of the drive.",
+        "Open the drive and insert a 1k Item Storage Cell. You can add the 16k cell in the next slot later.",
+        "Save a spare terminal for upgrades. Crafting a Pattern Encoding Terminal uses up a Crafting Terminal."
+      ]
+    }
   },
   "first_signal": {
     "intro": "Check the network with a small deposit you can account for.",
@@ -203,7 +211,15 @@
       "Deposit a known stack size through the terminal and note the displayed count.",
       "Withdraw part of the stack and check that the inventory count matches."
     ],
-    "tip": "If the terminal is dark, trace the cable back to the power source."
+    "tip": "If the terminal is dark, trace the cable back to the power source.",
+    "extra": {
+      "title": "Try a half-stack withdrawal",
+      "steps": [
+        "With an empty cell, shift-click 22 diamonds into the ME Terminal. Check for 22 stored before continuing.",
+        "Right-click the diamond in the terminal, then click an empty inventory slot. You should have 11 diamonds in your bag and 11 in storage.",
+        "Reopen the terminal after saving and rejoining. Count both stacks again before checking off the challenge."
+      ]
+    }
   },
   "routing_test": {
     "intro": "Bring finished goods into the network after the furnace line is reliable.",
@@ -212,7 +228,15 @@
       "Connect a powered ME Import Bus to the side of the chest.",
       "Smelt a counted batch and check whether the terminal receives the whole output."
     ],
-    "tip": "Start with an empty buffer so unrelated items cannot disguise a missing ingot."
+    "tip": "Start with an empty buffer so unrelated items cannot disguise a missing ingot.",
+    "extra": {
+      "title": "Route eight gold ingots",
+      "steps": [
+        "Place an Import Bus against the output chest. Connect Fluix ME Glass Cable to the back of the bus. A side connection alone leaves it unlinked.",
+        "Check that the chest is empty and note the gold count in storage. Feed one coal through a side hopper and eight raw gold through the top hopper.",
+        "When the furnace stops, check the chest and lower hopper. Both should be empty, and storage should hold eight more gold ingots."
+      ]
+    }
   },
   "pattern_workshop": {
     "intro": "Give the network a simple recipe before asking it for processors.",
@@ -221,7 +245,16 @@
       "Put the pattern in a Pattern Provider facing a Molecular Assembler.",
       "Connect the 1k Crafting Storage and request a small batch through your terminal."
     ],
-    "tip": "Leave the drawer of ingredients close by until the first job succeeds."
+    "tip": "Leave the drawer of ingredients close by until the first job succeeds.",
+    "extra": {
+      "title": "Encode oak planks",
+      "steps": [
+        "Open the ME Crafting Terminal first, then close it and give the network a few seconds. Open the Pattern Encoding Terminal and choose the crafting table tab.",
+        "Shift-click a Blank Pattern into the terminal. Pick up an oak log, click a grid square and put the log back. Check the preview for four planks, then click the down arrow.",
+        "Take the encoded pattern. Put it in the Pattern Provider beside the Molecular Assembler. The provider can send to all sides."
+      ]
+    },
+    "caution": "Mining an ME Chest or Pattern Encoding Terminal can destroy it in Max 119.8.30. The .31 repair covers empty blocks. Empty machines and remove cells before moving them."
   },
   "shift_change": {
     "intro": "A count at the terminal lets two players verify the same inventory.",
@@ -230,7 +263,15 @@
       "Rejoin the world and withdraw a single item to check the count changes.",
       "Have a friend deposit that same item and verify both terminals agree."
     ],
-    "tip": "Use a spare stack so the workshop can keep running during the check."
+    "tip": "Use a spare stack so the workshop can keep running during the check.",
+    "extra": {
+      "title": "Compare a shared stack",
+      "steps": [
+        "Use the same network and separate terminals. Ask one player to stay at the terminal while the other saves and rejoins.",
+        "With 11 diamonds stored, withdraw one. Both terminals should show 10. Hand the diamond to your teammate to deposit it again.",
+        "Wait for both screens to show 11 before marking this challenge complete. The game tracks each player’s milestones separately."
+      ]
+    }
   },
   "split_water": {
     "intro": "Choose where the oxygen will go before the separator starts filling up.",
@@ -406,7 +447,16 @@
       "Choose a familiar pattern and stock enough ingredients for 64 finished units.",
       "Request the batch and compare the final terminal count with the starting count."
     ],
-    "tip": "Check the crafting status screen first if the output count stops rising."
+    "tip": "Check the crafting status screen first if the output count stops rising.",
+    "extra": {
+      "title": "Order a full stack",
+      "steps": [
+        "For a simple test, connect one 4k Crafting Storage block and use the oak plank pattern. Deposit 16 oak logs and keep the network free of oak planks.",
+        "In the ME Crafting Terminal, select the planks marked with a plus. Enter 64 and choose Next. The plan should show 16 available logs and 64 planks to craft.",
+        "Choose Automatic and press Start once. Leave the CPU screen closed. Wait for 64 stored planks and zero logs, then check the count again after rejoining."
+      ]
+    },
+    "caution": "If a terminal opens blank, close it and save before restarting. Check your storage and any active job before ordering again. Never open a busy CPU to check on a stalled order in this preview."
   },
   "parallel_smelter": {
     "intro": "A factory pays off when the input line keeps several slots busy.",

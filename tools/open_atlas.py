@@ -114,7 +114,7 @@ def snapshots(home):
 
 def default_snapshots(user_home):
     """Prefer the newer profile only when it has a readable advancement snapshot."""
-    for profile in ("Max1830", "Max1829", "Max1827", "Max1826"):
+    for profile in ("Max1831", "Max1830", "Max1829", "Max1827", "Max1826"):
         home = user_home / "HorizonInfinity" / profile / PACK_HOME
         current = user_home
         for part in home.relative_to(user_home).parts:

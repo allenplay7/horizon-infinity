@@ -21,7 +21,9 @@ def recipes_for(goals):
         if key not in goals or not isinstance(entries, list) or not entries:
             raise ValueError(f"Unknown or empty recipe group {key}")
         for entry in entries:
-            if not isinstance(entry, dict) or set(entry) != {"title", "result", "yield", "grid", "note"}:
+            if (not isinstance(entry, dict)
+                    or set(entry) - {"shapeless"} != {"title", "result", "yield", "grid", "note"}
+                    or entry.get("shapeless", True) is not True):
                 raise ValueError(f"Invalid recipe fields at {key}")
             grid, result = entry["grid"], entry["result"]
             if (not isinstance(grid, list) or len(grid) != 9 or not any(grid)

@@ -16,6 +16,45 @@ import build_atlas_game
 
 
 class AtlasTests(unittest.TestCase):
+    def test_digital_storage_crafting_routing_and_recovery(self):
+        report = json.loads((ROOT / "tests/max-digital-storage.json").read_bytes())
+        lock = json.loads((ROOT / "registry/max-atlas-storage-trial.json").read_bytes())
+        self.assertEqual((report["sha256"], report["version"]), (lock["sha256"], lock["version"]))
+        self.assertEqual(report["upgrade"]["changed_pin"], lock["world_registrations"])
+        self.assertTrue(report["upgrade"]["defaults_match"])
+        self.assertEqual(report["stock_cli"]["verified"], 119)
+        self.assertEqual(report["stock_cli"]["native_held"], 33)
+        start, network, end = (report[k] for k in ("engines", "network", "after_reload"))
+        self.assertEqual([s["saved_mods"] for s in (start, network, end)], [119] * 3)
+        self.assertEqual(end["registrations"], lock["world_registrations"]["version"])
+        chapter = build_atlas.catalog()[3]["nodes"]
+        awards = {g["advancement"]: g["xp"] for g in chapter if "advancement" in g}
+        self.assertEqual(set(network["completed"]) - set(start["completed"]), set(awards))
+        self.assertEqual(len(awards), 3)
+        self.assertEqual(end["completed"], network["completed"])
+        self.assertEqual(network["xp"], start["xp"] + sum(awards.values()))
+        self.assertEqual(end["xp"], network["xp"])
+        recipes = [r for g in chapter for r in g.get("recipes", [])]
+        self.assertEqual([r["result"] for r in recipes], report["crafting"])
+        self.assertEqual(len(recipes), 14)
+        self.assertEqual({r["result"].split(":")[1] for r in recipes if r.get("shapeless")},
+                         {"fluix_glass_cable", "terminal", "crafting_terminal", "pattern_encoding_terminal",
+                          "1k_crafting_storage", "4k_crafting_storage"})
+        stored = report["terminal"]
+        self.assertEqual(stored["signal"], {"minecraft:diamond": 11})
+        self.assertEqual(stored["routed"], stored["signal"] | {"minecraft:gold_ingot": 8})
+        self.assertEqual(stored["stock"], stored["routed"] | {"minecraft:oak_log": 16})
+        self.assertEqual(stored["crafted"], stored["routed"] | {"minecraft:oak_planks": 64})
+        for step in ("stored", "redeposit", "persisted"):
+            self.assertEqual(stored[step], stored["crafted"])
+        self.assertEqual(stored["withdraw-one"], stored["stored"] | {"minecraft:diamond": 10})
+        self.assertEqual(report["inventory_diamonds"], [11, 12, 11])
+        self.assertEqual(len(set(report["drop_tables_checked_twice"])), 90)
+        for item in ("ae2:me_chest", "ae2:pattern_encoding_terminal"):
+            self.assertEqual(report["old_pickaxe_test"][item], {})
+        for item in ("me_chest", "pattern_encoding_terminal", "drive", "red_glass_cable", "storage_bus"):
+            self.assertEqual(report["new_pickaxe_test"]["ae2:" + item], {"ae2:" + item: 1})
+
     def test_engine_works_upgrade_power_line_and_infuser_recovery(self):
         report = json.loads((ROOT / "tests/max-engine-works.json").read_bytes())
         lock = json.loads((ROOT / "registry/max-atlas-drops-trial.json").read_bytes())
@@ -202,7 +241,7 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(pot["grid"][4], "minecraft:water_bucket")
         self.assertEqual(pot["grid"].count("minecraft:iron_ingot"), 5)
         self.assertEqual(recipes["camp_kit"]["minecraft:torch"]["yield"], 4)
-        self.assertEqual(len(set().union(*recipes.values())), 29)
+        self.assertEqual(len(set().union(*recipes.values())), 43)
 
     def test_power_recipes_keep_exact_results_yields_and_slots(self):
         iron = "minecraft:iron_ingot"
@@ -286,13 +325,14 @@ class AtlasTests(unittest.TestCase):
                 actual = {r["result"]: (r["yield"], r["grid"]) for r in quests[quest]["recipes"]}
                 self.assertEqual(actual, recipes)
 
-    def test_power_recipe_results_and_ingredients_have_atlas_icons(self):
+    def test_power_and_storage_recipe_results_and_ingredients_have_atlas_icons(self):
         page = build_atlas.render().decode("utf-8")
         item_map = re.search(r"const items\s*=\s*\{(.*?)\n\}", page, re.DOTALL)[1]
-        aliases = dict(re.findall(r"""([a-z0-9_]+)\s*:\s*['"]([a-z0-9_]+)['"]""", item_map))
-        sprite_keys = set(re.findall(r"^\s*([a-z0-9_]+)\s*:\s*\[", page, re.MULTILINE))
+        aliases = dict(re.findall(r"""'?([a-z0-9_]+)'?\s*:\s*['"]([a-z0-9_]+)['"]""", item_map))
+        sprite_keys = set(re.findall(r"^\s*'?([a-z0-9_]+)'?\s*:\s*\[", page, re.MULTILINE))
         quests = {node["id"]: node for chapter in build_atlas.catalog() for node in chapter["nodes"]}
-        groups = ("local_power", "first_alloy", "heat_power", "enrich_and_smelter")
+        groups = ("local_power", "first_alloy", "heat_power", "enrich_and_smelter",
+                  "storage_kit", "routing_test", "pattern_workshop", "bulk_grid")
         results = set()
         for quest in groups:
             for recipe in quests[quest]["recipes"]:
@@ -302,13 +342,14 @@ class AtlasTests(unittest.TestCase):
                     with self.subTest(recipe=recipe["result"], item=item):
                         name = item.split(":", 1)[1]
                         self.assertIn(aliases.get(name, name), sprite_keys)
-        self.assertEqual(len(results), 10)
+        self.assertEqual(len(results), 24)
         self.assertFalse(results & {"bolt", "circuit", "fire", "furnace", "gear"})
 
     def test_bad_recipe_or_unreachable_group_is_rejected(self):
         recipe = build_atlas.read("atlas-recipes.json")["camp_kit"][0]
         bad = [dict(grid=[None] * 9), dict(grid=["a:b"]), dict(grid=["b"] * 9),
-               dict(title=" "), dict(result="unqualified"), {"yield": True}, {"yield": 0}]
+               dict(title=" "), dict(result="unqualified"), {"yield": True}, {"yield": 0},
+               {"shapeless": False}, {"shapeless": 1}, {"shapeless": "yes"}, {"shaped": True}]
         groups = [{"camp_kit": [recipe | fields]} for fields in bad]
         groups += [{"camp_kit": [recipe, recipe]}, {"missing": [recipe]}, {"camp_kit": []}]
         for sample in groups:

@@ -135,6 +135,45 @@ class TestRegistryTrial(unittest.TestCase):
                              {key: (row["version"], row["sha256"])
                               for key, row in TAB["pins"]("atlas-drops").items()})
 
+    def test_atlas_storage_only_updates_world_registrations(self):
+        key = TOOL["WORLD_REGISTRATIONS"]
+        previous = TAB["pins"]("atlas-drops")
+        lock = TOOL["ATLAS_STORAGE"]
+        self.assertEqual(len(previous), 119)
+        self.assertEqual(TAB["pins"]("atlas-storage"), previous | {key: lock["world_registrations"]})
+        self.assertEqual(previous[key]["version"], "0.1.11")
+        self.assertEqual(lock["world_registrations"]["version"], "0.1.12")
+        self.assertEqual(TAB["native_sources"]("atlas-storage"), TAB["native_sources"]("atlas-drops"))
+        parent = TAB["metadata"]("atlas-drops")
+        self.assertEqual(lock["parent_sha256"], parent["sha256"])
+        self.assertRegex(lock["base_members_sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(TAB["metadata"]("atlas-storage"),
+                         parent | {field: lock[field] for field in ("version", "sha256")})
+        with self.assertRaisesRegex(ValueError, "exact Atlas drops pack"):
+            TOOL["build"](b"wrong archive", atlas_storage=True)
+        with self.assertRaisesRegex(ValueError, "one generation"):
+            TOOL["build"](b"", atlas_storage=True, atlas_drops=True)
+
+    def test_atlas_storage_rebuilds_from_direct_parent_and_apiary(self):
+        previews = Path(__file__).resolve().parents[2] / "Max119-Preview"
+        parent = previews / "119.8.30/files/042.hpack"
+        if not parent.is_file():
+            self.skipTest("Private .30 preview is not installed")
+        data = TOOL["build"](parent.read_bytes(), atlas_storage=True)
+        self.assertEqual(sha256(data).hexdigest(), TOOL["ATLAS_STORAGE"]["sha256"])
+        with ZipFile(parent) as before, ZipFile(BytesIO(data)) as after:
+            self.assertEqual(before.namelist(), after.namelist())
+            self.assertEqual([path for path in before.namelist()
+                              if before.read(path) != after.read(path)], ["horizon-modpack.toml"])
+            manifest = tomllib.loads(after.read("horizon-modpack.toml").decode())
+            self.assertEqual(manifest["version"], TOOL["ATLAS_STORAGE"]["version"])
+            self.assertEqual({row["id"]: (row["version"], row["sha256"]) for row in manifest["mods"]},
+                             {key: (row["version"], row["sha256"])
+                              for key, row in TAB["pins"]("atlas-storage").items()})
+        apiary = previews / "119.8.18/files/horizon_infinity_max-0.1.0-experimental.119.8.18.hpack"
+        if apiary.is_file():
+            self.assertEqual(TOOL["build"](apiary.read_bytes(), atlas_storage=True), data)
+
     def test_preserves_the_project_set(self):
         old = TAB["pins"]("apiary")
         new = TOOL["pins"]()

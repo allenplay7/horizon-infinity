@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0-experimental.119.8.31",
+  "sha256": "fb1ad2910bc06ea1e32ed2d8d5263d76c12d1a574f27974bcd3a59be2bfaab5d",
+  "parent_sha256": "49bcc096802d728da6a0c4224bd207d23dbb4504507dc997f3dc2390514e2d6d",
+  "world_registrations": {
+    "kind": "mod",
+    "version": "0.1.12",
+    "sha256": "309af4bc6d935928c724a439259f275609271f3a2577ea1ad59f5c174bae3ac7"
+  },
+  "base_members_sha256": "44131153335641bd14bdad060f9546d49d6601bf188793332efd44c3c96bd750"
+}

@@ -1,4 +1,4 @@
-"""Reproduce the private 119.8.20–119.8.30 registration trials from reviewed Max archives.
+"""Reproduce the private 119.8.20–119.8.31 registration trials from reviewed Max archives.
 
 This writes only a pack manifest and reviewed overrides. Local or unpublished
 mod archives are never added to the pack. No network or launcher access.
@@ -41,6 +41,7 @@ JADE_SCALE = "overrides/horizon-mods/.horizon-mod-data/jade_horizon/scale"
 QUEST_ATLAS = json.loads((ROOT / "registry/max-quest-atlas-trial.json").read_bytes())
 ATLAS_RESOURCES = json.loads((ROOT / "registry/max-atlas-resources-trial.json").read_bytes())
 ATLAS_DROPS = json.loads((ROOT / "registry/max-atlas-drops-trial.json").read_bytes())
+ATLAS_STORAGE = json.loads((ROOT / "registry/max-atlas-storage-trial.json").read_bytes())
 WORLD_REGISTRATIONS = "infinity_local_world_registrations"
 
 
@@ -208,10 +209,30 @@ def atlas_drops_pins():
     return result | {WORLD_REGISTRATIONS: dict(candidate)}
 
 
-def quest_atlas_pack(parent, *, resources=False, drops=False):
+def atlas_storage_pins():
+    result = atlas_drops_pins()
+    previous = result[WORLD_REGISTRATIONS]
+    candidate = ATLAS_STORAGE["world_registrations"]
+    require(ATLAS_STORAGE["version"] == "0.1.0-experimental.119.8.31"
+            and ATLAS_STORAGE["parent_sha256"] == ATLAS_DROPS["sha256"]
+            and PLAN["SHA"].fullmatch(ATLAS_STORAGE["sha256"])
+            and PLAN["SHA"].fullmatch(ATLAS_STORAGE["base_members_sha256"])
+            and ATLAS_STORAGE["sha256"] != ATLAS_STORAGE["parent_sha256"]
+            and previous["kind"] == candidate["kind"] == "mod"
+            and previous["version"] == "0.1.11" and candidate["version"] == "0.1.12"
+            and PLAN["SHA"].fullmatch(candidate["sha256"]) and candidate["sha256"] != previous["sha256"],
+            "Invalid Atlas storage lock")
+    return result | {WORLD_REGISTRATIONS: dict(candidate)}
+
+
+def quest_atlas_pack(parent, *, resources=False, drops=False, storage=False):
     """Change the pack version and the World Registrations pin, preserving all overrides."""
-    require(not (resources and drops), "Choose one generation")
-    if drops:
+    require(sum((resources, drops, storage)) <= 1, "Choose one generation")
+    if storage:
+        source_lock, target_lock = ATLAS_DROPS, ATLAS_STORAGE
+        source_pins, target_pins = atlas_drops_pins, atlas_storage_pins
+        source_name = "Atlas drops"
+    elif drops:
         source_lock, target_lock = ATLAS_RESOURCES, ATLAS_DROPS
         source_pins, target_pins = atlas_resources_pins, atlas_drops_pins
         source_name = "Atlas resource"
@@ -276,9 +297,13 @@ def jade_default(parent):
 
 
 def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, jade=False, quest_atlas=False,
-          atlas_resources=False, atlas_drops=False):
-    require(sum((aligned, panels, inscriber, zoom, jade, quest_atlas, atlas_resources, atlas_drops)) <= 1,
-            "Choose one generation")
+          atlas_resources=False, atlas_drops=False, atlas_storage=False):
+    require(sum((aligned, panels, inscriber, zoom, jade, quest_atlas, atlas_resources, atlas_drops,
+                 atlas_storage)) <= 1, "Choose one generation")
+    if atlas_storage:
+        if sha256(archive).hexdigest() == TRIAL["parent_sha256"]:
+            archive = build(archive, atlas_drops=True)
+        return quest_atlas_pack(archive, storage=True)
     if atlas_drops:
         if sha256(archive).hexdigest() == TRIAL["parent_sha256"]:
             archive = build(archive, atlas_resources=True)
@@ -316,7 +341,7 @@ def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("parent", type=Path, help="Reviewed Apiary pack, or the .29 pack for --atlas-drops")
+    parser.add_argument("parent", type=Path, help="Reviewed Apiary pack, .29 for --atlas-drops, or .30 for --atlas-storage")
     trial = parser.add_mutually_exclusive_group()
     trial.add_argument("--aligned", action="store_true", help="Use .21 with the five recompiled WASM guests")
     trial.add_argument("--panels", action="store_true", help="Use .22 with the paired Core and Miner builds")
@@ -326,17 +351,20 @@ if __name__ == "__main__":
     trial.add_argument("--quest-atlas", action="store_true", help="Use .26 with the in-game Quest Atlas")
     trial.add_argument("--atlas-resources", action="store_true", help="Use .29 with built-in drawer models")
     trial.add_argument("--atlas-drops", action="store_true", help="Use .30 with Mekanism block drops")
+    trial.add_argument("--atlas-storage", action="store_true", help="Use .31 with AE2 block drops")
     parser.add_argument("--output", type=Path, help="Optional new private .hpack file. Never overwrites.")
     parser.add_argument("--native-receipt", type=Path, help="Optional launcher native-mods.json after review")
     args = parser.parse_args()
     data = build(args.parent.read_bytes(), aligned=args.aligned, panels=args.panels,
                  inscriber=args.inscriber, zoom=args.zoom, jade=args.jade, quest_atlas=args.quest_atlas,
-                 atlas_resources=args.atlas_resources, atlas_drops=args.atlas_drops)
+                 atlas_resources=args.atlas_resources, atlas_drops=args.atlas_drops,
+                 atlas_storage=args.atlas_storage)
     if args.native_receipt:
         receipt = json.loads(args.native_receipt.read_bytes())
         print("Native projects checked",
               check_engine(receipt, inscriber=args.inscriber,
-                           zoom=args.zoom or args.jade or args.quest_atlas or args.atlas_resources or args.atlas_drops))
+                           zoom=(args.zoom or args.jade or args.quest_atlas or args.atlas_resources
+                                 or args.atlas_drops or args.atlas_storage)))
     if args.output:
         with args.output.open("xb") as handle:
             handle.write(data)

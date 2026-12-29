@@ -2,6 +2,27 @@
 
 **30 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
 
+## Digital storage in Max 119.8.31
+
+**[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [Storage test results](../tests/max-digital-storage.json) · [Pack hashes](max-atlas-storage-trial.json)
+
+Press **J** and go to chapter 4. **Storage kit**, **Pattern workshop** and **Bulk grid** give a total of 58 XP when you hold the listed parts together. Keep your 1k Crafting Storage until the first two milestones register. **First signal**, **Item routing** and **Shift change** are manual challenges. Save the last one for a teammate.
+
+The browser companion has 43 illustrated recipes in 16 groups. Open **Pattern workshop → Crafting recipes**, select the ME Crafting Terminal ingredient and use **View ME Crafting Terminal recipe**. You can keep following ingredients and go back one recipe at a time. **Any order** means you can put those ingredients anywhere in the grid.
+
+1. Power the drive and insert an item cell. Deposit 22 diamonds through the ME Terminal and right-click to take 11 back.
+2. Empty the furnace buffer chest. Attach an Import Bus to it and bring the cable to the back of the bus. Our hopper line smelted eight raw gold on one coal. All eight ingots appeared in storage.
+3. Open the ME Crafting Terminal first and give the network a few seconds. In the Pattern Encoding Terminal, use the crafting tab to encode one oak log into four planks. Put the pattern in a provider next to a Molecular Assembler.
+4. Start with zero planks in storage and deposit 16 oak logs. Click the craftable planks in the Crafting Terminal, enter 64 and choose **Next**. Check the 16 logs on the plan and press **Start** once. Leave the CPU screen closed. Our 4k CPU produced exactly 64 planks.
+
+**If a terminal opens blank, save and restart.** Check your stored items and any [saved job](../docs/outlands-terminal.md) before placing another order. In one .30 run AE2 stopped when we opened the Pattern Encoding Terminal first. The next run worked. The .31 update changes block drops and leaves that AE2 build in place.
+
+The .30 mining test lost an empty ME Chest and a Pattern Encoding Terminal. In .31 the iron pickaxe returned both, plus a Storage Bus, a red glass cable and a control ME Drive. All 90 repaired AE2 tables passed two rounds of loot checks. Empty machines and remove cells before moving them. We did not test carrying installed contents inside a dropped block.
+
+Our assisted Survival test used a copy of the saved workshop. The .31 restart retained 16 milestones, 187 total player XP and the exact drive contents. The public catalog still needs 26 matching packages. A private catalog import and a same-instance upgrade through Launcher 0.2.161's CLI verified 119 files and kept 33 native mods disabled. Gameplay used the existing native build.
+
+On the QA computer use **Open Max 119.8.31 test**. Select Max .31 in Modpacks and import once. Select the instance in Home, check Installed mods 119 and pin Nightly **a397cae**. Review the 33 native projects before enabling or building them. Use a fresh Max1831 profile. Save the world, then run **Open Infinity Quest Atlas** to view your progress.
+
 ## Engines and power in Max 119.8.30
 
 **[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [Engine test results](../tests/max-engine-works.json) · [Pack hashes](max-atlas-drops-trial.json)

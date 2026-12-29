@@ -341,5 +341,173 @@
       ],
       "note": "Optional. Craft one extra Functional Storage drawer. With the tool, right-click the controller, then the nearby drawer."
     }
+  ],
+  "storage_kit": [
+    {
+      "title": "Fluix ME Glass Cable",
+      "result": "ae2:fluix_glass_cable",
+      "yield": 4,
+      "grid": [
+        "ae2:quartz_fiber", "ae2:fluix_crystal", "ae2:fluix_crystal",
+        null, null, null,
+        null, null, null
+      ],
+      "note": "One craft gives four cable segments. Connect the drive and terminal to the same powered network.",
+      "shapeless": true
+    },
+    {
+      "title": "ME Drive",
+      "result": "ae2:drive",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "ae2:engineering_processor", "minecraft:iron_ingot",
+        "ae2:fluix_glass_cable", null, "ae2:fluix_glass_cable",
+        "minecraft:iron_ingot", "ae2:engineering_processor", "minecraft:iron_ingot"
+      ],
+      "note": "Insert a storage cell before trying to deposit anything through the terminal."
+    },
+    {
+      "title": "1k ME Item Storage Cell",
+      "result": "ae2:item_storage_cell_1k",
+      "yield": 1,
+      "grid": [
+        "ae2:quartz_glass", "minecraft:redstone", "ae2:quartz_glass",
+        "minecraft:redstone", "ae2:cell_component_1k", "minecraft:redstone",
+        "minecraft:iron_ingot", "minecraft:copper_ingot", "minecraft:iron_ingot"
+      ],
+      "note": "Put the cell in the ME Drive. Keep bulk materials in drawers to save space on the cell."
+    },
+    {
+      "title": "ME Terminal",
+      "result": "ae2:terminal",
+      "yield": 1,
+      "grid": [
+        "ae2:formation_core", "ae2:semi_dark_monitor", "ae2:logic_processor",
+        "ae2:annihilation_core", null, null,
+        null, null, null
+      ],
+      "note": "Attach it to a powered cable and try a small deposit you can count.",
+      "shapeless": true
+    },
+    {
+      "title": "ME Crafting Terminal",
+      "result": "ae2:crafting_terminal",
+      "yield": 1,
+      "grid": [
+        "ae2:terminal", "minecraft:crafting_table", "ae2:calculation_processor",
+        null, null, null,
+        null, null, null
+      ],
+      "note": "Use a spare ME Terminal for this upgrade if you want to keep the original access point.",
+      "shapeless": true
+    }
+  ],
+  "routing_test": [
+    {
+      "title": "ME Import Bus",
+      "result": "ae2:import_bus",
+      "yield": 1,
+      "grid": [
+        null, "ae2:annihilation_core", null,
+        "minecraft:iron_ingot", "minecraft:piston", "minecraft:iron_ingot",
+        null, null, null
+      ],
+      "note": "Attach the bus to the side of the output chest. Start with an empty chest and check the terminal after a counted batch."
+    }
+  ],
+  "pattern_workshop": [
+    {
+      "title": "ME Pattern Encoding Terminal",
+      "result": "ae2:pattern_encoding_terminal",
+      "yield": 1,
+      "grid": [
+        "ae2:engineering_processor", "ae2:crafting_terminal", null,
+        null, null, null,
+        null, null, null
+      ],
+      "note": "Keep a separate crafting terminal for requesting jobs. Use this one to encode a simple recipe.",
+      "shapeless": true
+    },
+    {
+      "title": "Blank Pattern",
+      "result": "ae2:blank_pattern",
+      "yield": 2,
+      "grid": [
+        "ae2:quartz_glass", "minecraft:glowstone_dust", "ae2:quartz_glass",
+        "minecraft:glowstone_dust", "ae2:certus_quartz_crystal", "minecraft:glowstone_dust",
+        "minecraft:iron_ingot", "minecraft:copper_ingot", "minecraft:iron_ingot"
+      ],
+      "note": "One craft makes two blanks. The grid shows regular Certus Quartz, and the recipe accepts members of the same Certus Quartz tag."
+    },
+    {
+      "title": "ME Pattern Provider",
+      "result": "ae2:pattern_provider",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "minecraft:crafting_table", "minecraft:iron_ingot",
+        "ae2:annihilation_core", null, "ae2:formation_core",
+        "minecraft:iron_ingot", "minecraft:crafting_table", "minecraft:iron_ingot"
+      ],
+      "note": "Place it facing the Molecular Assembler, then insert an encoded crafting pattern."
+    },
+    {
+      "title": "Molecular Assembler",
+      "result": "ae2:molecular_assembler",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "ae2:quartz_glass", "minecraft:iron_ingot",
+        "ae2:annihilation_core", "minecraft:crafting_table", "ae2:formation_core",
+        "minecraft:iron_ingot", "ae2:quartz_glass", "minecraft:iron_ingot"
+      ],
+      "note": "Place it next to the Pattern Provider and keep the ingredients available in network storage."
+    },
+    {
+      "title": "1k Crafting Storage",
+      "result": "ae2:1k_crafting_storage",
+      "yield": 1,
+      "grid": [
+        "ae2:crafting_unit", "ae2:cell_component_1k", null,
+        null, null, null,
+        null, null, null
+      ],
+      "note": "Connect it to the network and start with a small request. Make a Crafting Unit first using the Bulk grid recipe.",
+      "shapeless": true
+    }
+  ],
+  "bulk_grid": [
+    {
+      "title": "Crafting Unit",
+      "result": "ae2:crafting_unit",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "ae2:calculation_processor", "minecraft:iron_ingot",
+        "ae2:fluix_glass_cable", "ae2:logic_processor", "ae2:fluix_glass_cable",
+        "minecraft:iron_ingot", "ae2:calculation_processor", "minecraft:iron_ingot"
+      ],
+      "note": "This is the base for both Crafting Storage recipes. Make one unit for each capacity you want to build."
+    },
+    {
+      "title": "4k Crafting Storage",
+      "result": "ae2:4k_crafting_storage",
+      "yield": 1,
+      "grid": [
+        "ae2:crafting_unit", "ae2:cell_component_4k", null,
+        null, null, null,
+        null, null, null
+      ],
+      "note": "Combine a spare Crafting Unit and a 4k component. Keep a working CPU available while setting up the larger one.",
+      "shapeless": true
+    },
+    {
+      "title": "16k ME Item Storage Cell",
+      "result": "ae2:item_storage_cell_16k",
+      "yield": 1,
+      "grid": [
+        "ae2:quartz_glass", "minecraft:redstone", "ae2:quartz_glass",
+        "minecraft:redstone", "ae2:cell_component_16k", "minecraft:redstone",
+        "minecraft:iron_ingot", "minecraft:copper_ingot", "minecraft:iron_ingot"
+      ],
+      "note": "Add the cell to the drive to store more items. Crafting Storage handles jobs separately."
+    }
   ]
 }

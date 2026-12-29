@@ -127,13 +127,20 @@ const items={
   vibration_chamber:'vibration_chamber',energy_cell:'energy_cell',heat_generator:'heat_generator',
   basic_universal_cable:'basic_universal_cable',basic_energy_cube:'basic_energy_cube',
   metallurgic_infuser:'metallurgic_infuser',alloy_infused:'alloy',enrichment_chamber:'enrichment_chamber',energized_smelter:'energized_smelter',
-  drive:'drive',terminal:'terminal',item_storage_cell_1k:'chip',pattern_provider:'terminal',molecular_assembler:'gear',
-  '1k_crafting_storage':'drive',item_storage_cell_16k:'chip',enchanting_table:'book',lapis_lazuli:'crystal',
+  drive:'drive',terminal:'terminal',item_storage_cell_1k:'item_storage_cell_1k',pattern_provider:'pattern_provider',
+  molecular_assembler:'molecular_assembler',crafting_terminal:'crafting_terminal',pattern_encoding_terminal:'pattern_encoding_terminal',
+  '1k_crafting_storage':'1k_crafting_storage','4k_crafting_storage':'4k_crafting_storage',
+  item_storage_cell_16k:'item_storage_cell_16k',import_bus:'import_bus',engineering_processor:'engineering_processor',
+  enchanting_table:'book',lapis_lazuli:'crystal',
   quartz:'quartz',blaze_rod:'rod',dimensional_chest:'ender',dragon_breath:'potion',shulker_shell:'shard',
   electrolytic_separator:'gear',basic_chemical_tank:'water',computer_advanced:'terminal',elevator_white:'gear',
-  netherite_ingot:'ingot',engineering_processor:'chip',echo_shard:'shard',nether_star:'core'
+  netherite_ingot:'ingot',echo_shard:'shard',nether_star:'core'
 }
-const itemNames={drive:'ME Drive',terminal:'ME Terminal',oak_drawer:'Oak Drawer',oak_1:'Oak Drawer',quartz:'Nether Quartz',quartz_block:'Block of Quartz',craftingpad:'Crafting Pad', 'ts.crafting_terminal':'Crafting Terminal',computer_advanced:'Advanced Computer',ingot_uranium:'Uranium Ingot',alloy_infused:'Infused Alloy',ingot_osmium:'Osmium Ingot',ingot_steel:'Steel Ingot',elevator_white:'White Elevator',item_storage_cell_1k:'1k ME Item Storage Cell',item_storage_cell_16k:'16k ME Item Storage Cell',pattern_provider:'ME Pattern Provider',relay:'Resonance Relay',dragon_breath:"Dragon’s Breath"}
+const itemNames={drive:'ME Drive',terminal:'ME Terminal',oak_drawer:'Oak Drawer',oak_1:'Oak Drawer',quartz:'Nether Quartz',quartz_block:'Block of Quartz',craftingpad:'Crafting Pad', 'ts.crafting_terminal':'Crafting Terminal',computer_advanced:'Advanced Computer',ingot_uranium:'Uranium Ingot',alloy_infused:'Infused Alloy',ingot_osmium:'Osmium Ingot',ingot_steel:'Steel Ingot',elevator_white:'White Elevator',item_storage_cell_1k:'1k ME Item Storage Cell',item_storage_cell_16k:'16k ME Item Storage Cell',pattern_provider:'ME Pattern Provider',relay:'Resonance Relay',dragon_breath:"Dragon’s Breath",
+  fluix_glass_cable:'Fluix ME Glass Cable',crafting_terminal:'ME Crafting Terminal',pattern_encoding_terminal:'ME Pattern Encoding Terminal',
+  import_bus:'ME Import Bus','1k_crafting_storage':'1k Crafting Storage','4k_crafting_storage':'4k Crafting Storage',
+  cell_component_1k:'1k ME Storage Component',cell_component_4k:'4k ME Storage Component',cell_component_16k:'16k ME Storage Component',
+  semi_dark_monitor:'Illuminated Panel'}
 // Older in-game labels remain searchable in the browser.
 const aliases={oak_drawer:'Oak Kitchen Drawer'}
 function itemName(key){
@@ -144,7 +151,7 @@ function item(key,g){
   return '<div class="item" title="'+html(key)+'">'+pixel(items[short]||g.icon)+html(itemName(short))+'<b>× '+min+'</b></div>'
 }
 const heading=t=>'<h3 class="eyebrow">'+t+'</h3>'
-function showRecipes(g){
+function showRecipes(g,start=0,trail=[]){
   const group=g.recipes
   const sources={minecraft:'Minecraft',functionalstorage:'Functional Storage',storagedelight:'Storage Delight',
     craftingpad:'Crafting Pad',farmersdelight:'Farmer’s Delight',ironfurnaces:'Iron Furnaces',
@@ -154,9 +161,12 @@ function showRecipes(g){
     return pixel(items[name]||name)
   }
   const label=id=>html(itemName(id.split(':')[1]))
-  dialog('Crafting recipes','<div id="recipeBar" role="group" aria-label="Choose a recipe">'+
+  const parent=trail.at(-1)
+  const back=parent?'<button id="recipeBack">'+icon('left')+'Back to '+html(parent.recipe.title)+'</button>':''
+  dialog('Crafting recipes',back+'<div id="recipeBar" role="group" aria-label="Choose a recipe">'+
     group.map((r,i)=>'<button type="button" data-recipe="'+i+'" aria-controls="recipeCard" aria-label="'+html(r.title)+'" title="'+html(r.title)+'">'+art(r.result)+'</button>').join('')+
     '<small id="recipeCount"></small></div><div id="recipeCard" aria-live="polite"></div>')
+  if(parent)$('recipeBack').onclick=()=>showRecipes(parent.quest,parent.index,trail.slice(0,-1))
   function draw(i){
     const r=group[i],counts=new Map()
     for(const key of r.grid)if(key)counts.set(key,(counts.get(key)||0)+1)
@@ -165,15 +175,22 @@ function showRecipes(g){
     $('recipeBar').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
     const cells=r.grid.map((key,j)=>key?'<span data-cell="'+html(key)+'" title="'+label(key)+'" aria-label="Row '+(1+Math.floor(j/3))+', column '+(j%3+1)+', '+label(key)+'" role="img">'+art(key)+'</span>':'<span></span>')
     const ingredients=Array.from(counts,([key,count])=>'<button data-ingredient="'+html(key)+'" aria-pressed="false" title="Highlight '+label(key)+'">'+art(key)+'<span>'+label(key)+'</span><b>× '+count+'</b></button>')
-    $('recipeCard').innerHTML='<h3>'+html(r.title)+'</h3><div class="recipeSource">'+html(sources[mod]||mod)+'</div>'+
+    $('recipeCard').innerHTML='<h3>'+html(r.title)+'</h3><div class="recipeSource">'+html(sources[mod]||mod)+(r.shapeless?' · Any order':'')+'</div>'+
       '<div class="craftLine"><div class="craftGrid">'+cells.join('')+'</div>'+icon('right')+
       '<div class="craftResult" title="'+html(r.result)+'">'+art(r.result)+'<b>× '+r.yield+'</b></div></div>'+
-      heading('Select an ingredient to highlight')+'<div class="materials">'+ingredients.join('')+'</div><p>'+html(r.note)+'</p>'
+      heading('Select an ingredient to highlight')+'<div class="materials">'+ingredients.join('')+'</div><div id="ingredientRecipe"></div><p>'+html(r.note)+'</p>'
     const card=$('recipeCard')
-    for(const b of card.querySelectorAll('button'))b.onclick=()=>{
+    for(const b of card.querySelectorAll('[data-ingredient]'))b.onclick=()=>{
       const active=b.getAttribute('aria-pressed')==='false'?b.dataset.ingredient:null
-      for(const button of card.querySelectorAll('button'))button.setAttribute('aria-pressed',button.dataset.ingredient===active)
+      for(const button of card.querySelectorAll('[data-ingredient]'))button.setAttribute('aria-pressed',button.dataset.ingredient===active)
       for(const cell of card.querySelectorAll('[data-cell]'))cell.classList.toggle('highlight',cell.dataset.cell===active)
+      const link=$('ingredientRecipe')
+      link.replaceChildren()
+      const target=active&&goals.find(q=>q.recipes?.some(recipe=>recipe.result===active))
+      if(!target||active===r.result||trail.some(entry=>entry.recipe.result===active))return
+      const index=target.recipes.findIndex(recipe=>recipe.result===active)
+      link.innerHTML='<button>'+icon('book')+'View '+html(target.recipes[index].title)+' recipe'+icon('right')+'</button>'
+      link.firstChild.onclick=()=>showRecipes(target,index,[...trail,{quest:g,index:i,recipe:r}])
     }
     $('content').scrollTop=0
   }
@@ -181,7 +198,8 @@ function showRecipes(g){
     const b=e.target.closest('[data-recipe]')
     if(b)draw(Number(b.dataset.recipe))
   }
-  draw(0)
+  draw(start)
+  $('recipeBar').querySelector('[aria-pressed=true]').focus({preventScroll:true})
 }
 function detail(){
   const g=selected

@@ -1,4 +1,4 @@
-"""Check the Atlas advancement catalog against the pinned Max 119.8.25 through 119.8.27 and 119.8.29 through 119.8.30 files."""
+"""Check the Atlas advancement catalog against the pinned Max 119.8.25 through 119.8.27 and 119.8.29 through 119.8.31 files."""
 import argparse
 import hashlib
 import json
@@ -65,10 +65,11 @@ def extract_catalog(pack_path, archive_dir):
     drawers = json.loads((ROOT / "registry/max-drawer-trial.json").read_bytes())
     resources = json.loads((ROOT / "registry/max-atlas-resources-trial.json").read_bytes())
     drops = json.loads((ROOT / "registry/max-atlas-drops-trial.json").read_bytes())
-    versions = {lock["sha256"]: lock["version"] for lock in (atlas, drawers, resources, drops)}
+    storage = json.loads((ROOT / "registry/max-atlas-storage-trial.json").read_bytes())
+    versions = {lock["sha256"]: lock["version"] for lock in (atlas, drawers, resources, drops, storage)}
     expected = (versions | {MAX_SHA256: MAX_VERSION}).get(sha256(pack_path))
     if expected is None:
-        raise ValueError(f"Expected the exact Max 119.8.25, 119.8.26, 119.8.27, 119.8.29 or 119.8.30 archive: {pack_path}")
+        raise ValueError(f"Expected the exact Max 119.8.25, 119.8.26, 119.8.27, 119.8.29, 119.8.30 or 119.8.31 archive: {pack_path}")
     with ZipFile(pack_path) as pack:
         manifest = tomllib.loads(pack.read("horizon-modpack.toml").decode("utf-8"))
     if manifest["id"] != "horizon_infinity_max" or manifest["version"] != expected:
@@ -106,7 +107,7 @@ def extract_catalog(pack_path, archive_dir):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pack", type=Path, help="Max 119.8.25, 119.8.26, 119.8.27, 119.8.29 or 119.8.30 .hpack archive")
+    parser.add_argument("pack", type=Path, help="Max 119.8.25, 119.8.26, 119.8.27, 119.8.29, 119.8.30 or 119.8.31 .hpack archive")
     parser.add_argument("--archives", type=Path, help="Directory of .hmod files (defaults to the pack directory)")
     parser.add_argument("--write", action="store_true", help="Regenerate progression/atlas-advancements.json")
     options = parser.parse_args()
