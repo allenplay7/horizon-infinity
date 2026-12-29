@@ -44,15 +44,21 @@ def check_wasm_metadata(key, release, manifest, archive):
         return
     build = release["wasm"]
     sdk = build.get("sdk") if isinstance(build, dict) else None
-    if (not isinstance(sdk, str) or len(sdk) != 40
-            or any(c not in "0123456789abcdef" for c in sdk)):
+    # Horizon emits an empty object for a linked guest such as Nexus Core
+    # when the group build generated no uses.json for that member.
+    uses_count = archive.namelist().count("uses.json")
+    unknown_sdk = build == {} and uses_count == 0
+    if not unknown_sdk and (not isinstance(sdk, str) or len(sdk) != 40
+                            or any(c not in "0123456789abcdef" for c in sdk)):
         raise ValueError(f"Invalid catalog WASM SDK: {key}")
     wasm = manifest.get("wasm")
     if (not isinstance(wasm, dict) or archive.namelist().count("mod.wasm") != 1
-            or archive.namelist().count("uses.json") != 1):
+            or (not unknown_sdk and uses_count != 1)):
         raise ValueError(f"Missing or ambiguous WASM metadata: {key}")
     if sha512(archive.read("mod.wasm")).hexdigest() != wasm.get("sha512"):
         raise ValueError(f"WASM payload differs from the manifest: {key}")
+    if unknown_sdk:
+        return
     uses = json.loads(archive.read("uses.json"))
     if not isinstance(uses, dict) or uses.get("made_for") != sdk:
         raise ValueError(f"Local WASM SDK differs from the catalog: {key}")

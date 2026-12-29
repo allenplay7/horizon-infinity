@@ -1,0 +1,374 @@
+{
+  "scope": "local registry testing only",
+  "published": false,
+  "authorization_claimed": false,
+  "stock_launcher": "0.2.151",
+  "public_index_sha256": "fe5fe6b4022373b86d99102db305d29f86caead0cf9515985ad483d0fb5fc509",
+  "projects": 119,
+  "license_placeholders": 12,
+  "groups": {
+    "prior": {
+      "version": "0.1.0-experimental.119.8.19",
+      "pack_sha256": "585faaa8b1ce2f18b9a576174f340ca6f8feb600e1179c6a7e92dd8148e4101f",
+      "expected": 119,
+      "matched": 93,
+      "signed_matches": 11,
+      "reasons": {
+        "sha256": 3,
+        "unlisted": 12,
+        "version": 11
+      },
+      "build_suffixes": [
+        "chunkmap",
+        "durabilityviewer",
+        "infinity_nexus_core",
+        "infinity_nexus_miner",
+        "mekanism",
+        "refined_storage_horizon"
+      ],
+      "occupied_versions": [
+        "dimstorage",
+        "mysticalagriculture",
+        "rftoolsbuilder"
+      ],
+      "owner_signatures": [
+        "chunkmap"
+      ],
+      "public_matches_all": false,
+      "checker_sha256": "0a61f9c727709b7d3218e23b371fb91e9d864048ea09e5e45a8bde59d84063a7",
+      "grouped_projects": 120,
+      "exit_codes": {
+        "pack": 0,
+        "review": 0,
+        "check": 1,
+        "build": 1
+      },
+      "complete_group_eligible_offline": false
+    },
+    "current": {
+      "version": "0.1.0-experimental.119.8.20",
+      "pack_sha256": "4fedd2893845961314b531cbe5c5329d83c5a1c67e85c7eeecfc0c77d900a738",
+      "expected": 119,
+      "matched": 93,
+      "signed_matches": 11,
+      "reasons": {
+        "unlisted": 12,
+        "version": 14
+      },
+      "build_suffixes": [],
+      "occupied_versions": [],
+      "owner_signatures": [
+        "chunkmap"
+      ],
+      "public_matches_all": false,
+      "checker_sha256": "0a61f9c727709b7d3218e23b371fb91e9d864048ea09e5e45a8bde59d84063a7",
+      "grouped_projects": 120,
+      "exit_codes": {
+        "pack": 0,
+        "review": 0,
+        "check": 1,
+        "build": 1
+      },
+      "complete_group_eligible_offline": false
+    },
+    "control": {
+      "version": "0.1.0-experimental.119.8.20.control.1",
+      "pack_sha256": "12bb6e3cc245c21f62665cdb02da077674553977999f49196da3ec424ddfd554",
+      "expected": 119,
+      "matched": 94,
+      "signed_matches": 12,
+      "reasons": {
+        "unlisted": 12,
+        "version": 13
+      },
+      "build_suffixes": [],
+      "occupied_versions": [],
+      "owner_signatures": [],
+      "public_matches_all": false,
+      "checker_sha256": "0a61f9c727709b7d3218e23b371fb91e9d864048ea09e5e45a8bde59d84063a7",
+      "grouped_projects": 120,
+      "exit_codes": {
+        "pack": 0,
+        "review": 0,
+        "check": 0,
+        "build": 0
+      },
+      "complete_group_eligible_offline": true
+    }
+  },
+  "modpacks": {
+    "window": "GPUI TestAppContext",
+    "desktop_clicks": false,
+    "signed_in": false,
+    "game_launched": false,
+    "theme": "glass",
+    "verified": 119,
+    "enabled": 86,
+    "held": 33,
+    "original_registrations": 98,
+    "local_downloads": 26,
+    "public_downloads": 93,
+    "signatures_verified": 11,
+    "fresh_no_mods": true,
+    "trust_modified": false,
+    "record_at_100": true,
+    "sidebar_handler": true,
+    "selected_in_stock_cli": true,
+    "overrides": 10,
+    "originals": 4
+  },
+  "generated_index_install": {
+    "public_releases": 94,
+    "author_signatures_verified": 12,
+    "local_mods": 25,
+    "installed_archives": 119,
+    "enabled": 86,
+    "held_native": 33,
+    "registrations": 98,
+    "overrides": 10,
+    "stock_cli_selection_persisted": true,
+    "trust_changed": false,
+    "originals": 4,
+    "only_changed_dependency": "chunkmap",
+    "version": "0.3.0"
+  },
+  "from_prior": {
+    "unchanged_archives": 103,
+    "verified_archives_per_release": 119,
+    "data_relocks": 5,
+    "native_candidates": 5,
+    "wasm_candidates": 5,
+    "content_mods": 86,
+    "native_mods": 33,
+    "world_provider_verified_by_exact_hash": true,
+    "cargo_versions_differ": [
+      "chunkmap",
+      "durabilityviewer",
+      "infinity_nexus_core",
+      "infinity_nexus_miner",
+      "refined_storage_horizon"
+    ],
+    "dependency_changes": {
+      "infinity_expedition_harvest": {
+        "dimstorage": "=0.2.38"
+      },
+      "infinity_expedition_mechanical": {
+        "mekanism": "=0.4.1"
+      },
+      "infinity_materials": {
+        "mekanism": "=0.4.1"
+      },
+      "infinity_workshop": {
+        "mekanism": "=0.4.1"
+      },
+      "infinity_workshop_capstone": {
+        "infinity_materials": "=0.1.3",
+        "infinity_workshop": "=0.1.2"
+      }
+    },
+    "new_versions": {
+      "chunkmap": "0.3.1",
+      "dimstorage": "0.2.38",
+      "durabilityviewer": "1.13.2",
+      "infinity_expedition_harvest": "0.1.2",
+      "infinity_expedition_mechanical": "0.1.1",
+      "infinity_local_world_registrations": "0.1.8",
+      "infinity_materials": "0.1.3",
+      "infinity_nexus_core": "1.0.3",
+      "infinity_nexus_miner": "1.0.4",
+      "infinity_workshop": "0.1.2",
+      "infinity_workshop_capstone": "0.1.2",
+      "jei_hzn": "0.10.15",
+      "mekanism": "0.4.1",
+      "mysticalagriculture": "0.2.47",
+      "refined_storage_horizon": "2.1.10",
+      "rftoolsbuilder": "0.2.40"
+    }
+  },
+  "public_gaps": {
+    "ae2_horizon": {
+      "owners": [
+        "gtlux34"
+      ],
+      "publisher_signature_required": false,
+      "reason": "version",
+      "version": "0.8.7-preview.13.3"
+    },
+    "chunkmap": {
+      "owners": [
+        "HerculeWu"
+      ],
+      "publisher_signature_required": true,
+      "reason": "version",
+      "version": "0.3.1"
+    },
+    "dimstorage": {
+      "owners": [
+        "AdLf0208"
+      ],
+      "publisher_signature_required": false,
+      "reason": "version",
+      "version": "0.2.38"
+    },
+    "durabilityviewer": {
+      "owners": [
+        "GoldenRose01"
+      ],
+      "publisher_signature_required": false,
+      "reason": "version",
+      "version": "1.13.2"
+    },
+    "infinity_core": {
+      "owners": [],
+      "publisher_signature_required": false,
+      "reason": "unlisted",
+      "version": "0.1.2-ae2qa.1"
+    },
+    "infinity_expedition": {
+      "owners": [],
+      "publisher_signature_required": false,
+      "reason": "unlisted",
+      "version": "0.1.1-ae2qa.1"
+    },
+    "infinity_expedition_core": {
+      "owners": [],
+      "publisher_signature_required": false,
+      "reason": "unlisted",
+      "version": "0.1.2-ae2qa.1"
+    },
+    "infinity_expedition_frontier": {
+      "owners": [],
+      "publisher_signature_required": false,
+      "reason": "unlisted",
+      "version": "0.1.3-ae2qa.1"
+    },
+    "infinity_expedition_harvest": {
+      "owners": [],
+      "publisher_signature_required": false,
+      "reason": "unlisted",
+      "version": "0.1.2"
+    },
+    "infinity_expedition_mechanical": {
+      "owners": [],
+      "publisher_signature_required": false,
+      "reason": "unlisted",
+      "version": "0.1.1"
+    },
+    "infinity_local_world_registrations": {
+      "owners": [],
+      "publisher_signature_required": false,
+      "reason": "unlisted",
+      "version": "0.1.8"
+    },
+    "infinity_materials": {
+      "owners": [],
+      "publisher_signature_required": false,
+      "reason": "unlisted",
+      "version": "0.1.3"
+    },
+    "infinity_nexus_core": {
+      "owners": [
+        "Reaviik"
+      ],
+      "publisher_signature_required": false,
+      "reason": "version",
+      "version": "1.0.3"
+    },
+    "infinity_nexus_miner": {
+      "owners": [
+        "Reaviik"
+      ],
+      "publisher_signature_required": false,
+      "reason": "version",
+      "version": "1.0.4"
+    },
+    "infinity_occultism_dusts": {
+      "owners": [],
+      "publisher_signature_required": false,
+      "reason": "unlisted",
+      "version": "0.1.0"
+    },
+    "infinity_power": {
+      "owners": [],
+      "publisher_signature_required": false,
+      "reason": "unlisted",
+      "version": "0.1.0"
+    },
+    "infinity_workshop": {
+      "owners": [],
+      "publisher_signature_required": false,
+      "reason": "unlisted",
+      "version": "0.1.2"
+    },
+    "infinity_workshop_capstone": {
+      "owners": [],
+      "publisher_signature_required": false,
+      "reason": "unlisted",
+      "version": "0.1.2"
+    },
+    "ironfurnaces_foundry": {
+      "owners": [
+        "allenplay7"
+      ],
+      "publisher_signature_required": false,
+      "reason": "version",
+      "version": "0.3.5-dev.18"
+    },
+    "jei_hzn": {
+      "owners": [
+        "HippedPainter68"
+      ],
+      "publisher_signature_required": false,
+      "reason": "version",
+      "version": "0.10.15"
+    },
+    "lootr": {
+      "owners": [
+        "allenplay7"
+      ],
+      "publisher_signature_required": false,
+      "reason": "version",
+      "version": "0.4.8"
+    },
+    "mekanism": {
+      "owners": [
+        "AdLf0208"
+      ],
+      "publisher_signature_required": false,
+      "reason": "version",
+      "version": "0.4.1"
+    },
+    "mysticalagriculture": {
+      "owners": [
+        "AdLf0208"
+      ],
+      "publisher_signature_required": false,
+      "reason": "version",
+      "version": "0.2.47"
+    },
+    "occultism_horizon": {
+      "owners": [
+        "Dawnforger"
+      ],
+      "publisher_signature_required": false,
+      "reason": "version",
+      "version": "0.14.0-alpha.1"
+    },
+    "refined_storage_horizon": {
+      "owners": [
+        "redere1234"
+      ],
+      "publisher_signature_required": false,
+      "reason": "version",
+      "version": "2.1.10"
+    },
+    "rftoolsbuilder": {
+      "owners": [
+        "AdLf0208"
+      ],
+      "publisher_signature_required": false,
+      "reason": "version",
+      "version": "0.2.40"
+    }
+  }
+}

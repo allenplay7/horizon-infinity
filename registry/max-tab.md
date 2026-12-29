@@ -24,6 +24,36 @@ Maintainers can check the registered instance after approval with `python tools/
 
 For public distribution, [26 dependencies](../database/max-registry.json) still need matching releases. These include the tested native JEI build. Jade already matches the public catalog. The private files stay outside this repository.
 
+## Registry tests with all 119 mods
+
+**119.8.20 is an isolated test.** The public listing still offers 56 mods and the private player shortcut remains on 119.8.18. Search **Horizon Infinity: Max** in the public catalog. The **Max 119** search depends on extra words in the private listing.
+
+The [registration results](../tests/max-registry-trial.json) cover one pack and all 119 dependencies. The launcher and the public registry check different things. Horizon can install a private catalog before every dependency is available to the public.
+
+| Trial | Exact public files | Local mods | Registry result |
+| --- | ---: | ---: | --- |
+| 119.8.19 | 93 | 26 | Six versions contain unsupported build suffixes. Three more use existing public versions for different files. |
+| 119.8.20 | 93 | 26 | All nine naming problems are resolved. Chunk Map 0.3.1 requires its publisher’s signature. |
+| Diagnostic control | 94 | 25 | The stock checks and registry build passed with the signed public Chunk Map 0.3.0. |
+
+The 119.8.20 pack uses the original 119 project IDs. It changes sixteen archives from 119.8.19. These include five native projects, five WASM projects, five dependent data modules and World Registrations 0.1.8. The ten pack overrides are byte-identical. The JEI change restores the original notice and changes its native approval digest. Jade remains the public 0.1.4. The five retagged WASM files keep their previous compiled payloads and older Cargo versions. Those maintainers still need to align the source versions, rebuild and provide the final archive hashes. Rebuild Nexus Core and Miner together, and check Miner’s link against the resulting Core module.
+
+**Launcher.** An automated offscreen Glass window imported 119.8.20 from an empty profile with 93 official downloads and 26 local mods. At 100% the new instance was registered. A fresh stock process confirmed it was selected. Horizon verified all 11 signed releases, retrieved four original JARs and left the 33 native projects disabled for review. The separate signed control also installed in the stock CLI using Horizon’s generated index and 26 local delivery URLs including the pack. Type the full pack name to find this listing. The CLI test explicitly selected the new instance.
+
+**Registry.** The 119.8.20 pack and review passed. The grouped archive check and index build refused the unsigned replacement for Chunk Map. Its current publisher key must verify the final archive. [Upstream PR 3](https://github.com/GearBox-MC/chunkmap/pull/3) covers paging map discovery over multiple ticks. It does not include the compact HUD. The older signed control lacks both fixes. The local tests used technical license placeholders for the twelve unlisted projects. A successful registry build grants no distribution rights. All 26 projects still need matching public releases, including independent clearance for Infinity assets and upstream data.
+
+### Reproducing the release checks
+
+Use the [trial lock](max-submission.json) and the original Apiary pack. Both Python 3.12 and 3.14 reproduced the exact pack. These commands are for maintainers. The pack contains its manifest and overrides. Keep the unpublished mod files local.
+
+```powershell
+python tools/max_registry_trial.py $apiaryPack --output $newPack
+python tools/max_registry_plan.py $newPack $verifiedIndex --index-sha256 $signedDigest --installed-home $freshHome
+python tools/max_registry_plan.py $newPack $verifiedIndex --index-sha256 $signedDigest --require-public
+```
+
+Get the index and its SHA-256 from a verified Horizon registry snapshot. Use the fresh instance before starting the game because gameplay can change settings. The [release check](../tools/max_registry_plan.py) rejects local delivery URLs in place of public downloads. The last command returns a nonzero status while any exact public file or the pack listing is missing. A declared SDK must match the WASM usage table. For a linked guest without a usage table, Horizon can generate an empty WASM record. The importer verifies its payload and leaves cross-build compatibility unconfirmed.
+
 ## AE2 and plant compatibility trials
 
 These separate experiments leave the player shortcut on 119.8.18. Public Max still requires 26 matching releases to install the 119-mod configuration.

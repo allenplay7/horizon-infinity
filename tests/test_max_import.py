@@ -61,6 +61,17 @@ class LocalArchiveFormatTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid catalog WASM SDK"):
                 check("viewer", "mod", dict(row, wasm=bad), self.wasm_package())
 
+    def test_linked_guest_with_no_sdk_record_still_checks_the_wasm(self):
+        check = TOOL["check_local_format"]
+        row = dict(self.row, api="0.2", wasm={})
+        check("viewer", "mod", row, self.wasm_package(made_for=None))
+        with self.assertRaisesRegex(ValueError, "WASM metadata"):
+            check("viewer", "mod", row, self.package(False))
+        with self.assertRaisesRegex(ValueError, "WASM payload"):
+            check("viewer", "mod", row, self.wasm_package(made_for=None, body=b"changed"))
+        with self.assertRaisesRegex(ValueError, "Invalid catalog WASM SDK"):
+            check("viewer", "mod", dict(row, wasm={"sdk": None}), self.wasm_package(made_for=None))
+
     def test_matching_native_and_data_rows(self):
         TOOL["check_local_format"]("viewer", "native-mod", self.row, self.package())
         TOOL["check_local_format"]("viewer", "mod", dict(self.row, api="0.2"), self.package(False))

@@ -1,0 +1,120 @@
+{
+  "changed_native_sources": {
+    "dimstorage": "0657e0338ea199a2eb8ea0a417f6ab38075f1ea88bd9b3eb00c8a38d594cd08e",
+    "jei_hzn": "4444b9005297fbd4b8994868271909bff061768f90474a4ac851f25be5445761",
+    "mekanism": "172e014ee426fd50c716030f09c57ccddef249eba4f6e8feca4610b05452095b",
+    "mysticalagriculture": "f78d9bd7620daf58a2639c9218808749aab3fa46fd2e020829933b62bf392dd7",
+    "rftoolsbuilder": "0718a786c7ba7ab96affa5df0148dc9635f770e483b80a9f20eba1e3e0076006"
+  },
+  "parent": "apiary",
+  "parent_sha256": "10205de9ce93ee904e0e5bf233516c8eb54fe8176c9ec550709a4de1c9e4b375",
+  "replace": {
+    "ae2_horizon": {
+      "kind": "mod",
+      "sha256": "815e6a4014c5950042eb19b4ba126bfc0e868237e40a344f56b65acc0dd1d447",
+      "version": "0.8.7-preview.13.3"
+    },
+    "chunkmap": {
+      "kind": "mod",
+      "sha256": "ba93806cf68de0964a45668164204d2d0c77bf4107b3c9d86ab11047844a1732",
+      "version": "0.3.1"
+    },
+    "dimstorage": {
+      "kind": "native-mod",
+      "sha256": "8c45ce774c8bea8197c7ea691c1e5b2ee6c32f57cc1b9054b2bbc9f0b5226d0b",
+      "version": "0.2.38"
+    },
+    "durabilityviewer": {
+      "kind": "mod",
+      "sha256": "b87c38f8288e5cb421d98c92cf74acfeb316c2de0ccd3c83aa129d40527355c9",
+      "version": "1.13.2"
+    },
+    "infinity_core": {
+      "kind": "mod",
+      "sha256": "5542900c9dd86f954df530dabca86d80b5720489503247112b6ba88315aedf0e",
+      "version": "0.1.2-ae2qa.1"
+    },
+    "infinity_expedition": {
+      "kind": "mod",
+      "sha256": "70a47add5817d2f421b20b108bb5a7979c5c2d0569fd13472f9577a77489860f",
+      "version": "0.1.1-ae2qa.1"
+    },
+    "infinity_expedition_core": {
+      "kind": "mod",
+      "sha256": "d5e83e30492c643bfb02b48cd8a5517b5822f69620257b6a924bd1a069856ea7",
+      "version": "0.1.2-ae2qa.1"
+    },
+    "infinity_expedition_frontier": {
+      "kind": "mod",
+      "sha256": "7dd87c7ace900f407f4959d4dc9e27adf65bdc36db36d9ec435a8c4e87afc0db",
+      "version": "0.1.3-ae2qa.1"
+    },
+    "infinity_expedition_harvest": {
+      "kind": "mod",
+      "sha256": "2ea11f1414f73da3e58dbd4fa8a3dccd3e31f26903533ee7c23c5d7bf497bbbe",
+      "version": "0.1.2"
+    },
+    "infinity_expedition_mechanical": {
+      "kind": "mod",
+      "sha256": "4927f48c2bff197458a2fc633c3b77407b21edc3946e5a4d8cad51c4c22f9f4c",
+      "version": "0.1.1"
+    },
+    "infinity_local_world_registrations": {
+      "kind": "mod",
+      "sha256": "cb6860b04a28a0bf460ae2dd06f09e885668fe8beee42d359960a030b722e186",
+      "version": "0.1.8"
+    },
+    "infinity_materials": {
+      "kind": "mod",
+      "sha256": "829bb410d60786713935ec161ebbe0c78a3d887e4625c59a4ed2c43fb1e024ed",
+      "version": "0.1.3"
+    },
+    "infinity_nexus_core": {
+      "kind": "mod",
+      "sha256": "31d4a74dd1a342c16fe1b277bc414099ca809c47cf2a42af57f08a362ffedc97",
+      "version": "1.0.3"
+    },
+    "infinity_nexus_miner": {
+      "kind": "mod",
+      "sha256": "b2c6bde89f2f806418376bdf2a6a42e362d1769deb7a20a59d1de74c0acef210",
+      "version": "1.0.4"
+    },
+    "infinity_workshop": {
+      "kind": "mod",
+      "sha256": "c29a80c86d8e265a190957c4a39bf9eefe74f16b1e89d950525575b22f4f0a3d",
+      "version": "0.1.2"
+    },
+    "infinity_workshop_capstone": {
+      "kind": "mod",
+      "sha256": "74563090aefb4df60bd95a18ed373a0089e9781d4586b2e0ce1f141a5e69b40d",
+      "version": "0.1.2"
+    },
+    "jei_hzn": {
+      "kind": "native-mod",
+      "sha256": "6869399929496e466bdeac052ffb53bb824b1752c197c15ae9371ed398f6edd8",
+      "version": "0.10.15"
+    },
+    "mekanism": {
+      "kind": "native-mod",
+      "sha256": "deb3ed4b28f43f4f511b6cf98addd4ad029d77d8c7eb32cdc7646322282ed53a",
+      "version": "0.4.1"
+    },
+    "mysticalagriculture": {
+      "kind": "native-mod",
+      "sha256": "35db1f8c7c95e92e5a409e8c2fd544e6fa1c4a6115dae5d35caa6401fa63281e",
+      "version": "0.2.47"
+    },
+    "refined_storage_horizon": {
+      "kind": "mod",
+      "sha256": "90936c84cb945a021aab9b6eb717a76d7b4c12cda5cd0285f78562aa2455182d",
+      "version": "2.1.10"
+    },
+    "rftoolsbuilder": {
+      "kind": "native-mod",
+      "sha256": "3464c6e800762ce32340a9377f94ee249ddfcce3f0ceb6a38c44ef402c55f108",
+      "version": "0.2.40"
+    }
+  },
+  "sha256": "4fedd2893845961314b531cbe5c5329d83c5a1c67e85c7eeecfc0c77d900a738",
+  "version": "0.1.0-experimental.119.8.20"
+}

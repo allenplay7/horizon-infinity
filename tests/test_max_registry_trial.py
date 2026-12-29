@@ -1,0 +1,101 @@
+from copy import deepcopy
+import json
+from pathlib import Path
+import runpy
+import tomllib
+import unittest
+
+
+TOOL = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/max_registry_trial.py"))
+TAB = TOOL["TAB"]
+TRIAL = TOOL["TRIAL"]
+
+
+def engine():
+    pins = TOOL["pins"]()
+    native = TAB["native_sources"]("apiary") | TRIAL["changed_native_sources"]
+    return dict(horizon=TAB["metadata"]("apiary")["sdk"], target="client",
+                external_source=False, left_out=[], mods=[
+                    dict(id=k, version=pins[k]["version"], sha256=v) for k, v in native.items()
+                ])
+
+
+class TestRegistryTrial(unittest.TestCase):
+    def test_preserves_the_project_set(self):
+        old = TAB["pins"]("apiary")
+        new = TOOL["pins"]()
+        self.assertEqual(len(new), 119)
+        self.assertEqual(set(old), set(new))
+        self.assertEqual(sum(v["kind"] == "native-mod" for v in new.values()), 33)
+        self.assertEqual(sum(new[k] != old[k] for k in old), 21)
+        self.assertEqual(new["jade_horizon"], old["jade_horizon"])
+        self.assertEqual(new["jei_hzn"]["version"], "0.10.15")
+        self.assertNotEqual(new["jei_hzn"]["sha256"], old["jei_hzn"]["sha256"])
+        self.assertFalse(any("+" in p["version"] for p in new.values()))
+
+    def test_trial_evidence_matches_locks_and_launch_results(self):
+        report = json.loads(Path(__file__).with_name("max-registry-trial.json").read_bytes())
+        case = report["groups"]["current"]
+        self.assertEqual(case["pack_sha256"], TRIAL["sha256"])
+        self.assertEqual(case["version"], TRIAL["version"])
+        self.assertEqual(case["grouped_projects"], 120)
+        self.assertFalse(case["public_matches_all"] or report["published"] or report["authorization_claimed"])
+        self.assertEqual(case["expected"] - case["matched"], len(report["public_gaps"]))
+        self.assertEqual(case["owner_signatures"], ["chunkmap"])
+        self.assertEqual(case["build_suffixes"], [])
+        self.assertEqual(case["occupied_versions"], [])
+        pins = TOOL["pins"]()
+        for key, gap in report["public_gaps"].items():
+            self.assertEqual(pins[key]["version"], gap["version"])
+        ui = report["modpacks"]
+        self.assertEqual(ui["verified"], ui["enabled"] + ui["held"])
+        self.assertEqual((ui["verified"], ui["enabled"], ui["held"]), (119, 86, 33))
+        self.assertEqual((ui["public_downloads"], ui["local_downloads"]), (case["matched"], 26))
+        self.assertTrue(ui["record_at_100"] and ui["selected_in_stock_cli"] and ui["sidebar_handler"])
+        self.assertFalse(ui["trust_modified"])
+        control = report["groups"]["control"]
+        self.assertNotEqual(case["pack_sha256"], control["pack_sha256"])
+        self.assertEqual(set(control["exit_codes"].values()), {0})
+        self.assertEqual(control["matched"], case["matched"] + 1)
+        self.assertFalse(control["public_matches_all"])
+        self.assertEqual(report["generated_index_install"]["only_changed_dependency"], "chunkmap")
+        self.assertEqual(report["generated_index_install"]["installed_archives"], 119)
+
+    def test_mutated_trial(self):
+        for field, value in (("kind", "mod"), ("version", "0.10.15+test"), ("sha256", "bad")):
+            damaged = deepcopy(TRIAL)
+            damaged["replace"]["jei_hzn"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                TOOL["pins"](damaged)
+
+    def test_manifest_rewrite_preserves_order_and_other_fields(self):
+        text = 'format = 1\nid = "horizon_infinity_max"\ngame = "26.4.1"\n'
+        text += 'version = "0.1.0-experimental.119.8.18"\nauthors = ["fixture"]\n'
+        old = TAB["pins"]("apiary")
+        for key, p in reversed(old.items()):
+            text += f'\n[[mods]]\nid = "{key}"\nversion = "{p["version"]}"\nsha256 = "{p["sha256"]}"\n'
+        manifest = tomllib.loads(TOOL["edit"](text, TOOL["pins"]()))
+        self.assertEqual(manifest["authors"], ["fixture"])
+        self.assertEqual(manifest["version"], TRIAL["version"])
+        self.assertEqual([p["id"] for p in manifest["mods"]], list(reversed(old)))
+        with self.assertRaises(ValueError):
+            TOOL["edit"](text.replace("ae2_horizon", "other"), TOOL["pins"]())
+
+    def test_archive_rejects_unreviewed_input(self):
+        with self.assertRaisesRegex(ValueError, "exact Apiary"):
+            TOOL["build"](b"not the source pack")
+
+    def test_source_changes_need_new_receipt(self):
+        self.assertEqual(TOOL["check_engine"](engine()), 33)
+        for key in TRIAL["changed_native_sources"]:
+            prior = engine()
+            row = next(p for p in prior["mods"] if p["id"] == key)
+            row["sha256"] = TAB["native_sources"]("apiary")[key]
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                TOOL["check_engine"](prior)
+
+    def test_wrong_build_or_partial_build(self):
+        for patch in (dict(left_out=["jei_hzn"]), dict(target="server"), dict(horizon="other"),
+                      dict(mods=[]), dict(external_source=True)):
+            with self.subTest(patch=patch), self.assertRaises(ValueError):
+                TOOL["check_engine"](engine() | patch)
