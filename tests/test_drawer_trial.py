@@ -126,7 +126,7 @@ class DrawerPackFixtureTests(unittest.TestCase):
     def catalog(self, parent):
         return {"projects": [
             {"id": "other", "kind": "modpack", "versions": []},
-            {"id": PACK, "kind": "modpack", "versions": [{
+            {"id": PACK, "kind": "modpack", "summary": "Max 119.8.26 · Previous", "versions": [{
                 "version": self.parent_version,
                 "extra": "must survive",
                 "file": {"sha256": TOOL["digest"](parent)},
@@ -144,6 +144,10 @@ class DrawerPackFixtureTests(unittest.TestCase):
                 self.assertIs(TOOL["replace_pack"](catalog, path, data), catalog)
             self.assertFalse(path.exists())
             self.assertEqual(catalog["projects"][0], before["projects"][0])
+            summary = catalog["projects"][1]["summary"]
+            self.assertTrue(summary.startswith("Max 119.8.27 "))
+            self.assertNotIn("119.8.26", summary)
+            self.assertIn("33 native mods", summary)
             self.assertEqual(catalog["projects"][1]["versions"], [{
                 "version": TOOL["VERSION"],
                 "changelog": TOOL["CHANGELOG"],

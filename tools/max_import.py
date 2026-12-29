@@ -90,6 +90,17 @@ def check_local_format(key, kind, release, payload):
         api = manifest.get("api")
     if not api or api != release.get("api"):
         raise ValueError(f"Local pack format differs from the catalog: {key}")
+    return manifest.get("namespaces", [])
+
+
+def check_namespaces(owners, key, extra):
+    """Horizon can accept both archives alone, then skip one on combined load."""
+    if not isinstance(extra, list) or any(not isinstance(s, str) or not s for s in extra):
+        raise ValueError(f"Invalid namespace list for {key}")
+    for name in extra:
+        previous = owners.setdefault(name, key)
+        if previous != key:
+            raise ValueError(f"Namespace {name} claimed by both {previous} and {key}")
 
 
 def preflight(index, target, *, public_files=None):
@@ -105,6 +116,8 @@ def preflight(index, target, *, public_files=None):
     blockers = TAB["blockers"]({**expected, PACK: pack_pin}, index)
     if blockers:
         raise ValueError(f"Catalog disagrees with the Max lock: {blockers}")
+    # Include the primary IDs of deferred public archives before seeing any local aliases.
+    owners = {key: key for key in expected}
     for project in index["projects"]:
         key = project["id"]
         if key not in expected:
@@ -119,7 +132,8 @@ def preflight(index, target, *, public_files=None):
                 payload = local_archive(file["url"])
                 if len(payload) != file["size"] or sha256(payload).hexdigest() != expected[key]["sha256"]:
                     raise ValueError(f"Mod archive differs from the reviewed lock: {key}")
-                check_local_format(key, expected[key]["kind"], release, payload)
+                extra = check_local_format(key, expected[key]["kind"], release, payload)
+                check_namespaces(owners, key, extra)
     project = next(row for row in index["projects"] if row["id"] == PACK)
     versions = project["versions"]
     # Search/install selects a catalog release, not a caller-supplied version.
@@ -340,10 +354,18 @@ def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_in
                 or set(receipt["held_native"]) != {key for key, pin in files_expected.items()
                                                    if pin["kind"] == "native-mod"}):
             raise ValueError("Expected 119 verified packages, 86 enabled content and 33 held native")
+        owners = {key: key for key in files_expected}
         for kind, directory in (("mod", "horizon-mods"), ("native-mod", "horizon-native-mods")):
             actual = {path.name for path in (home / directory).glob("*.hmod")}
             if actual != {f"{key}.hmod" for key, pin in files_expected.items() if pin["kind"] == kind}:
                 raise ValueError(f"Unexpected installed files under {directory}")
+            for filename in sorted(actual):
+                with ZipFile(home / directory / filename) as archive:
+                    manifest = tomllib.loads(archive.read("horizon-mod.toml").decode("utf-8"))
+                if manifest.get("id") != Path(filename).stem:
+                    raise ValueError(f"Installed mod ID differs from its filename: {filename}")
+                check_namespaces(owners, Path(filename).stem, manifest.get("namespaces", []))
+        receipt["namespaces_verified"] = len(owners)
         for attempt in (1, 2):
             command(f"select-{attempt}", "instance", "select", INSTANCE, read_json=False)
             rows = command(f"selected-{attempt}", "instance", "list")

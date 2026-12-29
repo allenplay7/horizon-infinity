@@ -18,7 +18,9 @@ PACK = TAB["PACK_ID"]
 MANIFEST = "horizon-modpack.toml"
 LAYER = TAB["ATLAS_OVERLAY"]
 VERSION = "0.1.0-experimental.119.8.27"
-CHANGELOG = "Restore the Simple Compacting Drawer model in the inventory and Jade."
+SUMMARY = (f"Max {VERSION.removeprefix('0.1.0-experimental.')} · Press J for the Quest Atlas. "
+           "Choose the Dec 28 Nightly a397cae and review the 33 native mods before building.")
+CHANGELOG = "Restore 39 Functional Storage icons, including the Simple Compacting Drawer in Jade."
 
 
 def digest(data):
@@ -64,6 +66,8 @@ def replace_pack(index, path, data):
     if (project["kind"] != "modpack" or original["version"] != base["version"]
             or original["file"]["sha256"] != base["sha256"] or "signature" in original["file"]):
         raise ValueError("Expected the private Max Quest Atlas catalog entry")
+    # Launcher search shows the project summary even when the release row has changed.
+    project["summary"] = SUMMARY
     project["versions"] = [dict(
         original, version=VERSION, changelog=CHANGELOG,
         file=dict(name=path.name, sha256=digest(data), size=len(data), url=path.as_uri()),

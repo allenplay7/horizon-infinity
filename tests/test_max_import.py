@@ -34,6 +34,23 @@ class MaxNightlyPinTests(unittest.TestCase):
             self.assertEqual(runner.call_args_list[1].args, ("pinned", "instance", "list"))
 
 
+class NamespaceTests(unittest.TestCase):
+    def test_aliases_do_not_override_a_mod_or_another_alias(self):
+        check = TOOL["check_namespaces"]
+        owners = {"functionalstorage": "functionalstorage", "harvest": "harvest"}
+        with self.assertRaisesRegex(ValueError, "Namespace functionalstorage"):
+            check(owners, "harvest", ["functionalstorage"])
+        check(owners, "harvest", ["linked_kitchen"])
+        with self.assertRaisesRegex(ValueError, "Namespace linked_kitchen"):
+            check(owners, "functionalstorage", ["linked_kitchen"])
+        self.assertEqual(owners["linked_kitchen"], "harvest")
+
+    def test_malformed_aliases_fail(self):
+        for extra in ("alias", [None], [""], {"name": "alias"}):
+            with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, "namespace list"):
+                TOOL["check_namespaces"]({"one": "one"}, "one", extra)
+
+
 class LocalArchiveFormatTests(unittest.TestCase):
     def setUp(self):
         self.fields = dict(horizon="a" * 40, mixins="b" * 40, game="26.4.1")
@@ -253,7 +270,7 @@ class ImportSmokeTests(unittest.TestCase):
     def smoke(self, run):
         return TOOL["smoke"](self.launcher, self.index, "loot", self.output, run=run)
 
-    def launcher_mock(self, *, appears=True, select=True):
+    def launcher_mock(self, *, appears=True, select=True, conflict=False):
         default = {"id": "horizon", "home": str(self.output / "game"), "kind": "default"}
         home = self.output / "game" / "horizon-packs" / TOOL["PACK"] / "home"
         pack = {"id": TOOL["INSTANCE"], "home": str(home), "kind": "pack"}
@@ -279,7 +296,12 @@ class ImportSmokeTests(unittest.TestCase):
                     for key, pin in self.pins.items():
                         folder = home / ("horizon-mods" if pin["kind"] == "mod" else "horizon-native-mods")
                         folder.mkdir(parents=True, exist_ok=True)
-                        (folder / f"{key}.hmod").touch()
+                        manifest = f'id = "{key}"\n'
+                        if key == "mod_0":
+                            alias = "native_mod_0" if conflict else "related"
+                            manifest += f'namespaces = ["{alias}"]\n'
+                        with ZipFile(folder / f"{key}.hmod", "w") as archive:
+                            archive.writestr("horizon-mod.toml", manifest)
                 return CompletedProcess(args, 0, "100%", "")
             elif cmd == ("instance", "select", TOOL["INSTANCE"]):
                 selected = select
@@ -339,11 +361,19 @@ class ImportSmokeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "select Max on attempt 1"):
             self.smoke(launch)
 
+    def test_installed_namespace_collision_stops_before_selection(self):
+        launch = self.launcher_mock(conflict=True)
+        with self.assertRaisesRegex(ValueError, "Namespace native_mod_0"):
+            self.smoke(launch)
+        self.assertFalse(any(call.args[0][1:3] == ["instance", "select"] for call in launch.call_args_list))
+        self.assertFalse(json.loads((self.output / "report.json").read_bytes())["ok"])
+
     def test_success_checks_two_selection_round_trips(self):
         launch = self.launcher_mock()
         result = self.smoke(launch)
         self.assertEqual((result["verified"], result["enabled"], len(result["held_native"])), (119, 86, 33))
         self.assertEqual(result["selection_checks"], 2)
+        self.assertEqual(result["namespaces_verified"], 120)
         self.assertEqual(sum(call.args[0][1:3] == ["instance", "select"] for call in launch.call_args_list), 2)
         self.assertEqual(json.loads((self.output / "report.json").read_bytes()), result)
 

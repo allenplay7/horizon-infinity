@@ -15,7 +15,8 @@
     "cached_mods": 119,
     "public_matches": 93,
     "public_signatures_verified": 11,
-    "native_held": 33
+    "native_held": 33,
+    "namespaces_verified": 126
   },
   "before": {
     "saved_mods": 119,
@@ -143,5 +144,12 @@
     "Three chests of display items were added after the milestones. Compared all 56 occupied slots in the same world copied into a .27 guest profile. The 17 unchanged icons match on the sampled regions.",
     "Both .27 sessions used the existing 33-project native build. XP, inventory counts, milestones and linked drawer views survived a clean restart. The controller adds the two representations of one stock.",
     "The stock CLI tested local catalog import independently. The fresh instance still requires review and build of native projects."
-  ]
+  ],
+  "reimport": {
+    "attempts": 2,
+    "record_updated": true,
+    "verified": 119,
+    "resource_matches": false,
+    "retained_layer_sha256": "5e67045f8b30d63c5fe30cff3d289ddd3bde17533fd1cde9850a6df76a162e40"
+  }
 }

@@ -127,6 +127,17 @@ class TestMaxStatus(unittest.TestCase):
         self.assertIn("jade_horizon", self.step("content"))
         self.check.assert_called_once()
 
+    def test_drawers_reimport_diagnoses_preserved_old_layer(self):
+        self.write_record(STATUS["TAB"]["metadata"]("drawers")["version"])
+        for kind in ("missing", "changed"):
+            self.audit["defaults"] = {"resource_packs_match": False, kind: ["resourcepacks/infinity-layers.zip"]}
+            result = status(self.home, self.launcher, "drawers")
+            self.assertEqual(result["stage"], "resources")
+            self.assertIn("fresh profile", result["action"])
+            self.assertIn("infinity-layers.zip", result["action"])
+            self.assertFalse(result["ready"])
+        self.check.assert_not_called()
+
     def test_bad_content_or_resources(self):
         self.audit["mismatches"] = {"jei_hzn": {"version_matches": False}}
         self.assertIn("jei_hzn", self.step("files"))

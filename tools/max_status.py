@@ -116,6 +116,12 @@ def status(home, launcher, target="panels"):
         result["different_files"] = sorted(audit["mismatches"])
         return report("files", "Some mod files differ from this release. Keep your saves and try a fresh import.")
     if not UPGRADE["ready"](audit):
+        defaults = audit["defaults"]
+        layer = "resourcepacks/infinity-layers.zip"
+        if target == "drawers" and any(layer in defaults.get(k, []) for k in ("changed", "missing")):
+            return report("resources", "The .27 drawer icons need the matching infinity-layers.zip. "
+                          "Re-import can keep the previous file. Keep the old profile and saves intact. "
+                          "Import .27 into a fresh profile using the private catalog.")
         return report("resources", "Check the bundled resource packs and their active order in Options.")
     try:
         result["inputs"] = verify_inputs(home, target)
