@@ -15,14 +15,37 @@ SOURCES = ["materials/occultism-dust-smelting", "energy"]
 CASING = "powah:dielectric_casing"
 
 
-def package(folder):
+def package(folder, *, manifest=None):
     buffer = io.BytesIO()
     with ZipFile(buffer, "w") as z:
         for path in [folder / "horizon-mod.toml", *sorted(folder.glob("data/*/recipe/*.json"))]:
             info = ZipInfo(path.relative_to(folder).as_posix())
             info.create_system = 0
-            z.writestr(info, path.read_text("utf8").encode())
+            text = manifest if manifest is not None and info.filename == "horizon-mod.toml" else path.read_text("utf8")
+            z.writestr(info, text.encode())
     return buffer.getvalue()
+
+
+def occultism_dusts_update():
+    folder = ROOT / "integrations/materials/occultism-dust-smelting"
+    original = (folder / "horizon-mod.toml").read_text("utf8")
+    manifest = tomllib.loads(original)
+    if (manifest["id"], manifest["version"], manifest["dependencies"]) != (
+            "infinity_occultism_dusts", "0.1.0", {"occultism_horizon": "=0.14.0-alpha.1"}):
+        raise ValueError("Expected the historical Occultism Dusts manifest")
+    revised = original.replace('version = "0.1.0"', 'version = "0.1.1"', 1)
+    revised = revised.replace('occultism_horizon = "=0.14.0-alpha.1"',
+                              'occultism_horizon = "=0.14.1-alpha.1"', 1)
+    if tomllib.loads(revised) != manifest | {
+        "version": "0.1.1", "dependencies": {"occultism_horizon": "=0.14.1-alpha.1"},
+    }:
+        raise ValueError("Could not update the exact Occultism dependency")
+    data = package(folder, manifest=revised)
+    lock_file = ROOT / "registry/max-occultism-art-trial.json"
+    pin = json.loads(lock_file.read_bytes())[manifest["id"]]
+    if pin != {"kind": "mod", "version": "0.1.1", "sha256": hashlib.sha256(data).hexdigest()}:
+        raise ValueError("Occultism Dusts archive differs from the reviewed Max .36 lock")
+    return data
 
 
 def source_package(file):
@@ -96,8 +119,20 @@ def deploy(source, homes, apply):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path)
-    parser.add_argument("homes", nargs="+", type=Path)
+    parser.add_argument("source", type=Path, nargs="?")
+    parser.add_argument("homes", nargs="*", type=Path)
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--build-occultism-dusts", type=Path, metavar="OUTPUT",
+                        help="Write the reviewed Occultism Dusts 0.1.1 archive without accessing profiles")
     args = parser.parse_args()
-    deploy(args.source.resolve(), [p.resolve() for p in args.homes], args.apply)
+    if args.build_occultism_dusts is not None:
+        if args.source is not None or args.homes or args.apply:
+            parser.error("--build-occultism-dusts takes only an output path")
+        data = occultism_dusts_update()
+        with args.build_occultism_dusts.open("xb") as stream:
+            stream.write(data)
+        print(hashlib.sha256(data).hexdigest())
+    else:
+        if args.source is None or not args.homes:
+            parser.error("source and at least one home are required")
+        deploy(args.source.resolve(), [p.resolve() for p in args.homes], args.apply)

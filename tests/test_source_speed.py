@@ -6,6 +6,7 @@ import runpy
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_HASH = runpy.run_path(str(ROOT / "tools/check-trial.py"))["source_hash"]
@@ -59,6 +60,29 @@ class SourceHashTests(unittest.TestCase):
         self.put("uses.json", b"changed report")
         with self.assertRaisesRegex(ValueError, "Changed Occultism internals report"):
             SOURCE_HASH(self.root)
+
+    def test_occultism_report_is_bound_to_the_exact_reviewed_source(self):
+        self.root = self.root / "occultism_horizon"
+        src = self.put("src/lib.rs", b"version one")
+        report = self.put("uses.json", b"first")
+        first, second = (sha256(v).hexdigest() for v in (b"first", b"second"))
+        reports = SOURCE_HASH.__globals__["OCCULTISM_REPORTS"]
+        def digest(data):
+            return sha256(b"src/lib.rs" + len(data).to_bytes(8, "little") + data).hexdigest()
+        old, new = digest(b"version one"), digest(b"version two")
+        with patch.dict(reports, {old: first, new: second}, clear=True):
+            self.assertEqual(SOURCE_HASH(self.root), old)
+            report.write_bytes(b"second")
+            with self.assertRaisesRegex(ValueError, "Changed Occultism"):
+                SOURCE_HASH(self.root)
+            src.write_bytes(b"version two")
+            self.assertEqual(SOURCE_HASH(self.root), new)
+            report.write_bytes(b"first")
+            with self.assertRaisesRegex(ValueError, "Changed Occultism"):
+                SOURCE_HASH(self.root)
+            src.write_bytes(b"unlisted")
+            with self.assertRaisesRegex(ValueError, "Changed Occultism"):
+                SOURCE_HASH(self.root)
 
     def test_rejects_file_directory_and_dangling_symlinks(self):
         target = self.root.parent / "target"

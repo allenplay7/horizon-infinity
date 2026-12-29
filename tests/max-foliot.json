@@ -1,0 +1,64 @@
+{
+  "version": "0.1.0-experimental.119.8.37",
+  "sha256": "e4c089f7b55b851a4da5fd62a9ef5d6ad8bb45f89c00bda177092dafef7345e8",
+  "launcher": "0.2.162",
+  "verified": 119,
+  "native_held": 33,
+  "enabled": 119,
+  "native": 33,
+  "engine": "native-a397cae-3a0ed59ad36f",
+  "excluded": [],
+  "advancements": 22,
+  "claims": 100,
+  "retained_xp": 200,
+  "guide": "J / 6 / Arcane network / Down",
+  "center": [
+    194,
+    110,
+    185
+  ],
+  "pattern": [
+    "....B....",
+    "...WWW...",
+    "..W.W.W..",
+    ".W.CWC.W.",
+    "TWWWGWWWD",
+    ".W.CWC.W.",
+    "..W.W.W..",
+    "...WWW...",
+    "....H...."
+  ],
+  "chalk_used": 24,
+  "base": [
+    189,
+    109,
+    186
+  ],
+  "deposit": [
+    187,
+    110,
+    185
+  ],
+  "delivery": [
+    {
+      "phase": "craft",
+      "dropped": "minecraft:amethyst_shard",
+      "chest": {
+        "minecraft:amethyst_shard": 1
+      }
+    },
+    {
+      "phase": "reopen",
+      "dropped": "minecraft:emerald",
+      "chest": {
+        "minecraft:amethyst_shard": 1,
+        "minecraft:emerald": 1
+      }
+    }
+  ],
+  "scope": [
+    "Fresh stock Launcher CLI import using the local private catalog. Shared the complete .36 native build after matching the 33 sources. Tested on a solo copy of Spirit Hall with all 119 files enabled.",
+    "Used crafted bowls, brush and bound book. Supplied purified chalk, four candles, chest, dispenser, hopper, delivery chest and test items. Drew marks, offered items and summoned using Survival interactions.",
+    "The calling book stayed in a barrel for the second run. No second binding. Manual field challenge with no automatic XP. The graphical Modpacks tab, multiplayer rituals and the full resource gathering route are separate checks."
+  ]
+}

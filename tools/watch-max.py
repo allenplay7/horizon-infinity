@@ -99,7 +99,7 @@ def verify_import(home, target):
     return {"version": result["version"], "verified": result["verified"], "activation": result["activation"]}
 
 
-CURRENT = "xnet-items"
+CURRENT = "atlas-ritual"
 EDITIONS = {"horizon_infinity": "Outlands", "horizon_infinity_plus": "Plus", TAB["PACK_ID"]: "Max"}
 
 

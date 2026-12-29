@@ -1,0 +1,52 @@
+{
+  "infinity_occultism_dusts": {
+    "kind": "mod",
+    "sha256": "80501be1e4e7161b89831c9d4c6115781e0ec3e7a38b93e61498538f57e6db10",
+    "version": "0.1.1"
+  },
+  "native_sources": {
+    "bigreactors": "5160269d98bd4f1f7ba63ad8aaeb0ffe8dcf1f6cc88d28860f459363e61732bf",
+    "carryon": "134b75be97744794ca11001eac685b349f8b2b88c112fb4ecaacb9c5e6c03c9a",
+    "computercraft": "b6dd795feb63dbc6865bff9a79076de09d87bb5a671ffbfb087519b3ae603c4e",
+    "craftingpad": "0f75c24025c3b2128cdaf07c8f3ea5c88317915040c46badd4243475ebf3c1fa",
+    "dimstorage": "0657e0338ea199a2eb8ea0a417f6ab38075f1ea88bd9b3eb00c8a38d594cd08e",
+    "easymagic": "397e54a645b2bb1c9edb2a451f863023bba69f7750046ab1d98007fa9b902468",
+    "elevatorid": "40ec30233aeb168c89fd3992421af1f591ca2e3de07ee21aee29514efee99ec4",
+    "enderstorage": "8827fb8240055f292e007b01e01712840b6fcfbd591f76071d95ac9d2723e43b",
+    "expandeddelight": "3e4a0e1dbddb7f633044450676bee088a379cef216aae48f4ed507439f288b17",
+    "farmersdelight": "d77e857dcded11bad4011517bbd47113e5ec67c154bbfd110bd0a047d0a9b686",
+    "functionalstorage": "9237ca51eed8a4ebf9e845021ae04bf9cebd68a1cf2a3e64511a29e358e2f4b5",
+    "gateways": "bc889647e180c767b9abea0006651c8c8dfa784f47f977339f9bb258193a3fb9",
+    "grindenchantments": "92b042ba55781de74cb56e327022b4f063842978e25794e6a2e3fc8aacb7be61",
+    "integrateddynamics": "ff2ebe6c7df8498797c1e4fdd5a9a6d16bbeaead6ba004189b0db79a7a3beb94",
+    "ironfurnaces_foundry": "718d24920ca870a405c5b7eeb99abc3e18f766e81b53db1b00b666dac800f610",
+    "jei_hzn": "c5a437f70e2b8409431a6f6fdf14170272ca6fbc66d222e034ad92f6679e7607",
+    "lootr": "56c3cecd7f0ce09229edde8a66646f0f412cc796bbc827d5ff5a415645048e61",
+    "mekanism": "172e014ee426fd50c716030f09c57ccddef249eba4f6e8feca4610b05452095b",
+    "mekanismtools": "25072bce001022c53bf3edde8205ce7b00694b6bb57b6d3f81c69eac159d3107",
+    "mininggadgets": "49c09ca612ac161cbf8e359b198819750bc0b8bef6f1ab628400c29bcead8d21",
+    "mysticalagriculture": "f78d9bd7620daf58a2639c9218808749aab3fa46fd2e020829933b62bf392dd7",
+    "occultism_horizon": "473e467ea8eec54dd94e0fc61e8394169f7b0a52527513997f67ebbac7f5419d",
+    "powah": "329b16d2e44e7da1f3afce941cecd6abda091d9b3320fcf7e5eb02843f2b781a",
+    "radiantgear": "66dc43b7275fa46a39fe575dfc462b1ed52194875800fa0d7f7dc069457b9c5f",
+    "rftoolsbase": "479b6d11c645c7228f646cccd146457ba95778746b381dcca1127e93a6cd2689",
+    "rftoolsbuilder": "0718a786c7ba7ab96affa5df0148dc9635f770e483b80a9f20eba1e3e0076006",
+    "storagedelight": "6829847e111312ac63988a1b8acfd5f38d18158b9dc5c9a2dab84fe79ce7a7f4",
+    "things": "c04e4235527ed589adf2eff0ac2a7bb25ea6df055c0c2669714fc07608db99d4",
+    "toms_storage": "212d3c5058c07c660920c2c16a6f34b4eec466375bf11b9c41dca79c2a101ff4",
+    "trinkets": "d7aa521253a07b076fa0f093c6af979b70af687f0cf197899268d60991a07b8d",
+    "universalbonemeal": "091abaa24b6bc5309a1cc057a5a5d0fbfe844a71c2bdf3f4a476edefd3bd98fa",
+    "xnet": "a0e536f6ac32164275f08f029b8cbdf1dd477088b41d1e7e3c2dace9a41e268e",
+    "yungsbridges": "6331a49c55b52ed04d022e786b8bb56c15a6fd9996a8e7676d266aa6efaa684c"
+  },
+  "occultism_horizon": {
+    "kind": "native-mod",
+    "sha256": "b7fc4c3aa5a712c37d73c646a5df260d602746e24676caf354d01a272782fd3d",
+    "source_sha256": "473e467ea8eec54dd94e0fc61e8394169f7b0a52527513997f67ebbac7f5419d",
+    "uses_sha256": "dd31174dd87c9206ac4765ccedaac94a368dd7e2fd51acf36bae2f1b793e2343",
+    "version": "0.14.1-alpha.1"
+  },
+  "parent_sha256": "9538c8ab3de041ec204e2752c18eb25c96bd3c44400b1d00891c3c54ceda3be3",
+  "sha256": "82d35f5ce90927564f4f23e3ba514465d0d127658781ab2c9c58c865c6a1f061",
+  "version": "0.1.0-experimental.119.8.36"
+}

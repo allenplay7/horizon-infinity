@@ -45,6 +45,11 @@ VALOR_TARGETS = ("valor", *FEEDBACK_TARGETS)
 INTAKE_PORTS = {"ironfurnaces_foundry", "lootr"}
 NIGHTLY_TARGETS = ("nightly", *VALOR_TARGETS)
 TRIAL_TARGETS = ("panels", "inscriber", "zoom", "jade", "quest-atlas", "drawers", "atlas-resources", "atlas-drops", "atlas-storage", "atlas-terminal", "atlas-trail", "ae2-fuel", "xnet-items")
+# Keep the private target out of discovery until its reviewed lock is installed.
+if (ROOT / "registry/max-occultism-art-trial.json").is_file():
+    TRIAL_TARGETS += ("occultism-art",)
+if (ROOT / "registry/max-atlas-ritual-trial.json").is_file():
+    TRIAL_TARGETS += ("atlas-ritual",)
 FLOWERS_TARGETS = ("flowers", "unified", *NIGHTLY_TARGETS)
 ATLAS_TARGETS = ("atlas", "unified", *NIGHTLY_TARGETS)
 PREFLIGHT_TARGETS = ("preflight", "flowers", "atlas", "unified", *NIGHTLY_TARGETS)
@@ -71,7 +76,7 @@ def registry_version(value):
 def pins(target):
     if target == "drawers":
         return pins("quest-atlas")
-    if target in TRIAL_TARGETS:
+    if target in TRIAL_TARGETS or target in ("occultism-art", "atlas-ritual"):
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))
         name = "panel" if target == "panels" else target.replace("-", "_")
         return trial[name + "_pins"]()
@@ -434,6 +439,12 @@ def overlays(source, worlds, *, art=False, atlas=False, nightly=False):
 
 
 def native_sources(target):
+    if target == "atlas-ritual":
+        runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["atlas_ritual_lock"]()
+        return native_sources("occultism-art")
+    if target == "occultism-art":
+        trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["occultism_art_lock"]()
+        return trial["native_sources"]
     if target in ("inscriber", "zoom", "jade", "quest-atlas", "drawers", "atlas-resources", "atlas-drops", "atlas-storage", "atlas-terminal", "atlas-trail", "ae2-fuel", "xnet-items"):
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))
         return trial["inscriber_sources"]()
@@ -519,6 +530,12 @@ def drawer_trial():
 
 
 def metadata(target):
+    if target == "atlas-ritual":
+        trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["atlas_ritual_lock"]()
+        return metadata("occultism-art") | {key: trial[key] for key in ("version", "sha256")}
+    if target == "occultism-art":
+        trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["occultism_art_lock"]()
+        return metadata("xnet-items") | {key: trial[key] for key in ("version", "sha256")}
     if target == "xnet-items":
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["xnet_items_lock"]()
         return metadata("ae2-fuel") | {key: trial[key] for key in ("version", "sha256")}

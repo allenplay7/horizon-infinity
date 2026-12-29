@@ -8,7 +8,7 @@ Both players joined, saved and returned after a complete server and client resta
 
 | Mod | Observed before and after restart |
 | --- | --- |
-| Occultism | Spirit Fire converted a dropped diamond into a Spirit Attuned Gem. The gem persisted. The Dictionary of Spirits opened before restart. The [Janitor ritual](quests.html) still needs a playthrough. |
+| Occultism | Spirit Fire converted a dropped diamond into a Spirit Attuned Gem. The gem persisted. The Dictionary of Spirits opened before restart. The Janitor ritual was outside this multiplayer trial. A later [solo Max test](../registry/max-tab.md#build-a-foliot-circle) confirmed delivery before and after a restart. |
 | Universal Bone Meal | Using one of four bone meal on sand-supported cactus grew the next block. The taller cactus and three remaining bone meal persisted. |
 | Easy Magic | An enchanting table retained an iron sword and six lapis through closing, reopening and a server restart. |
 | Grind Enchantments | The grindstone transferred Sharpness I from a second sword to a book. The plain sword and enchanted book remained in the player's inventory. |

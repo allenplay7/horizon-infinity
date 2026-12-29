@@ -104,11 +104,21 @@ class CatalogTests(unittest.TestCase):
             CAT["review"](official, cached, "zoom", cached=True)
 
     def test_cached_trial_review_protects_upstream_metadata_and_sibling_versions(self):
-        fixture, downloads = self.build()
+        pins = TAB["pins"]("nightly").copy()
+        meta = TAB["metadata"]("nightly")
+        # Trial targets also check the public asset name, size and canonical release URL.
+        key = "occultism_horizon"
+        if "occultism-art" in TAB["TRIAL_TARGETS"]:
+            pins[key] = TAB["pins"]("occultism-art")[key]
+            project = next(p for p in self.public["projects"] if p["id"] == key)
+            row, = self.row(key, pins[key]["kind"], pins[key])["versions"]
+            tag = key + "-" + pins[key]["version"]
+            row["file"].update(name=tag + ".hmod", size=2139596, url=CAT["RELEASES"] + tag + "/" + tag + ".hmod")
+            project["versions"].append(row)
+        with patch.dict(TAB, pins=lambda target: pins):
+            fixture, downloads = self.build()
         combined = deepcopy(fixture)
         original = deepcopy(self.public)
-        pins = TAB["pins"]("nightly")
-        meta = TAB["metadata"]("nightly")
         for project in combined["projects"]:
             key = project["id"]
             if key in downloads:
@@ -120,6 +130,12 @@ class CatalogTests(unittest.TestCase):
                 with self.subTest(target=target):
                     self.assertEqual(CAT["review"](self.public, combined, target, cached=True), downloads)
                     self.assertEqual(self.public, original)
+                    if target in ("occultism-art", "atlas-ritual"):
+                        altered = deepcopy(self.public)
+                        item = next(p for p in altered["projects"] if p["id"] == "occultism_horizon")
+                        CAT["release"](item, pins[item["id"]])["file"]["size"] += 1
+                        with self.assertRaisesRegex(ValueError, "Occultism release asset"):
+                            CAT["review"](altered, combined, target, cached=True)
                     broken = deepcopy(combined)
                     jade = next(p for p in broken["projects"] if p["id"] == "jade_horizon")
                     CAT["release"](jade, pins["jade_horizon"])["file"]["signature"] = "wrong"

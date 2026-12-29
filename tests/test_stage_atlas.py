@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -244,6 +245,10 @@ sha256 = "{stage_atlas.sha256(path)}"
         module.write_bytes(b'pub fn show() {}\n')
         previous = self.work / "old"
         reproduced = self.work / "reproduced"
+        ritual_output = self.work / "ritual"
+        with self.assertRaisesRegex(ValueError, "--ritual requires --trail"):
+            stage_atlas.stage(self.pack, self.baseline, ritual_output, ritual=True, **flags)
+        self.assertFalse(ritual_output.exists())
         entries = {stage_atlas.MANIFEST: self.manifest,
                    f"{stage_atlas.POWAH_LOOT_PACK}/pack.mcmeta": b"original Powah metadata"}
         modules = {key: SimpleNamespace(declarations=lambda _: {}) for key in ("mekanism_drops", "ae2_drops")}
@@ -262,6 +267,14 @@ sha256 = "{stage_atlas.sha256(path)}"
             )
             stage_atlas.stage(self.pack, self.baseline, reproduced, **flags)
             stage_atlas.stage(self.pack, self.baseline, self.output, trail=True, **flags)
+            with self.assertRaisesRegex(ValueError, "paired Ritual source markers"):
+                stage_atlas.stage(self.pack, self.baseline, ritual_output, trail=True, ritual=True, **flags)
+            self.assertFalse(ritual_output.exists())
+            with main_source.open("ab") as handle:
+                handle.write(b"// ATLAS_RITUAL_BEGIN\nmod ritual;\n// ATLAS_RITUAL_END\n")
+            with_ritual_markers = self.work / "trail-reproduced"
+            stage_atlas.stage(self.pack, self.baseline, with_ritual_markers, trail=True, **flags)
+            stage_atlas.stage(self.pack, self.baseline, ritual_output, trail=True, ritual=True, **flags)
 
         def tree(folder):
             return {p.relative_to(folder).as_posix(): p.read_bytes() for p in folder.rglob("*") if p.is_file()}
@@ -277,6 +290,31 @@ sha256 = "{stage_atlas.sha256(path)}"
         for path in (stage_atlas.MANIFEST, "Cargo.toml", "Cargo.lock"):
             before[path] = before[path].replace(b'version = "0.1.12"', b'version = "0.1.13"', 1)
         self.assertEqual(after, before)
+        trail = tree(self.output)
+        self.assertEqual(tree(with_ritual_markers), trail)
+        ritual = tree(ritual_output)
+        self.assertEqual(ritual.pop(stage_atlas.RITUAL_SOURCE),
+                         (source / stage_atlas.RITUAL_SOURCE).read_text(encoding="utf-8")
+                         .replace("\n", "\r\n").encode())
+        trail["src/lib.rs"] += b"mod ritual;\r\n"
+        for path in (stage_atlas.MANIFEST, "Cargo.toml", "Cargo.lock"):
+            trail[path] = trail[path].replace(b'version = "0.1.13"', b'version = "0.1.14"', 1)
+        self.assertEqual(ritual, trail)
+
+    def test_ritual_board_matches_the_browser_block_positions(self):
+        source = (stage_atlas.SOURCE / stage_atlas.RITUAL_SOURCE).read_text(encoding="utf-8")
+        browser = (stage_atlas.SOURCE.parent / "atlas-foliot.js").read_text(encoding="utf-8")
+        game_board = re.findall(r'"([GCWBTDH.]{9})"', source)
+        browser_board = re.findall(r"'([GCWBTDH.]{9})'", browser)
+        self.assertEqual(game_board, browser_board)
+        self.assertEqual(len(game_board), 9)
+        board = "".join(game_board)
+        self.assertEqual({token: board.count(token) for token in "GCWBTDH"},
+                         {"G": 1, "C": 4, "W": 24, "B": 1, "T": 1, "D": 1, "H": 1})
+        self.assertEqual(board[40], "G")
+        quests = stage_atlas.render(trail=True).decode("utf-8")
+        self.assertIn('id: "manual:arcane_network"', quests)
+        self.assertIn('quest == "manual:arcane_network"', source)
 
     def test_stage_rejects_different_parent_or_baseline(self):
         pin = self.write_pack({stage_atlas.MANIFEST: self.manifest})

@@ -1,22 +1,28 @@
 # Max 119 in Horizon Modpacks
 
-**30 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
+**30 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The [signed catalog review](../database/max-registry.json) found 94 exact matches for the 119-mod test. Twelve Infinity projects are unlisted, and 13 other projects need matching releases. Jade 0.1.4 matches. The public JEI 0.10.12 targets Minecraft 26.3. The test uses JEI 0.10.16 on 26.4.1.
 
-## Max 119.8.35 in the private catalog
+## Max 119.8.37 in the private catalog
 
-Use **Open Max 119.8.35 test** on the QA computer. It opens stock Launcher 0.2.162 with the private catalog in a separate **Max1835** profile. Choose Max **119.8.35** in Modpacks and import it once. Select **a397cae** from Dec 28 and review the 33 native projects before enabling them. Start a new world or use a copy of a save.
+Use **Open Max 119.8.37 test** on the QA computer. It opens stock Launcher 0.2.162 with the private catalog in a separate **Max1837** profile. Choose Max **119.8.37** in Modpacks and import it once. Go to Home and select the new instance. In Instance settings → Installation, select **a397cae** from Dec 28. Review the 33 native projects before enabling them and building. Start a new world or use a copy of a save.
 
-**Keep your previous profile.** Both 0.2.161 and 0.2.162 can show .35 after importing over .34 while retaining the old `infinity-xnet.zip`. Fresh imports installed the right file on both versions. The optional **Check Max 119.8.35** shortcut flags missing or outdated XNet models without changing any files.
+The [fresh command-line import](../tests/max-foliot.json) verified all 119 archives, enabled 86 and held 33 for review. The solo test used the matching .36 native build with all 119 enabled. The .37 graphical import still needs a separate check.
 
-Press **J**, choose a chapter with **1–8** and click a quest to see what to gather. **↑ / ↓** turns the guide pages. Try the [enchanting table](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/enchanting_basics) in chapter 6. The saved journal checks Max1835 first.
+**Keep your previous profile.** Both 0.2.161 and 0.2.162 can show .35 after importing over .34 while retaining the old `infinity-xnet.zip`. Fresh imports installed the right file on both versions. The optional **Check Max 119.8.37** shortcut flags missing or outdated XNet models without changing any files.
 
-To see the new icons, hover over a diamond and press **U** in JEI. Look for gold bands on the advanced XNet connectors. We [checked 16 new item models](../tests/max-xnet-items.json) alongside two original blue items in a barrel, saved and reopened the world. The [updated resource pack](max-xnet-items-trial.json) changes inventory models. All 119 mod files and the existing blockstates stayed the same. The [item routing test](../tests/max-xnet-route.json) below covers a single blue channel.
+Press **J**, choose a chapter with **1–8** and click a quest to see what to gather. **↑ / ↓** turns the guide pages. Try the [enchanting table](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/enchanting_basics) in chapter 6. The saved journal checks Max1837 first.
+
+To see the XNet icons from .35, hover over a diamond and press **U** in JEI. Look for gold bands on the advanced XNet connectors. We [checked 16 new item models](../tests/max-xnet-items.json) alongside two original blue items in a barrel, saved and reopened the world. The [updated resource pack](max-xnet-items-trial.json) changes inventory models. All 119 mod files and the existing blockstates stayed the same. The [item routing test](../tests/max-xnet-route.json) below covers a single blue channel.
 
 ### Build a Foliot circle
 
 Open [Beyond the portal → Arcane network](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network) in the browser Atlas. **Foliot ritual guide** shows a 9 × 9 top view. Use **Prepare** to make Spirit Fire and follow any of the seven recipe cards. **Draw** shows the four candles and 24 chalk marks. Mark one square at a time or use the group buttons. The layout belongs to the active journal and survives a reload when browser storage is available.
 
-Under **Offer**, the summoning player should fill all four bowls. Follow **Summon** to bind the book and set a delivery chest. Test the delivery in game before marking the challenge complete. Resetting the layout only clears the 33 tile marks. The in-game J guide has text instructions.
+Under **Offer**, the summoning player should fill all four bowls. Follow **Summon** to bind the book and set a delivery chest. Test the delivery in game before marking the challenge complete. Resetting the layout only clears the 33 tile marks. In game, press **J → 6**, select **Arcane network** and press **↓** for the same map. Each white square takes one use of purified chalk. North is up. The four outer bowls can move within reach. The summoning player must fill all four, even in a shared workshop. A fresh Book of Calling starts in **Set Base Location**. Sneak-use it on the ground before you switch to **Set Deposit** in the air, then sneak-use it on the delivery chest.
+
+In [Spirit Hall](../tests/max-spirit-hall.json), we smelted copper, iron and gold dust plus raw silver, then crafted a silver sword and all seven guide recipes. In a [solo copy](../tests/max-foliot.json) we marked all 24 chalk squares, placed four unlit candles, filled the four outer bowls and summoned the Janitor at the golden bowl. We set a base and deposit chest, then put the calling book away. The Janitor delivered an amethyst shard. After a complete restart it delivered an emerald to the same chest without rebinding.
+
+This was an assisted test with supplied ingredients, purified chalk, candles, containers and test drops. The Arcane network challenge stays manual. It gives no automatic XP. Multiplayer summoning and the full gathering route remain untested.
 
 ### Try a filtered XNet line
 

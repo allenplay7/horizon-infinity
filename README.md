@@ -2,9 +2,11 @@
 
 An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage network, explore new structures or start a factory.
 
-**[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [How to use it](registry/max-tab.md#max-119835-in-the-private-catalog)
+**[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [How to use it](registry/max-tab.md#max-119837-in-the-private-catalog)
 
-Press **J** in private Max 119.8.35. Use **1–8** to jump between chapters and **↑ / ↓** to page through each guide. The item checklist updates as you gather materials. The browser Atlas has 56 illustrated recipes across 18 quest groups. Open [Arcane network](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network) in chapter 6 and choose **Foliot ritual guide** to build your first summoning circle.
+Press **J** in private Max 119.8.37. Use **1–8** to jump between chapters and **↑ / ↓** to page through each guide. The item checklist updates as you gather materials. In chapter 6, pick **Arcane network** and press **↓** for a map of your first summoning circle.
+
+The browser Atlas has 56 illustrated recipes across 18 quest groups. Open [Arcane network](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network) and choose **Foliot ritual guide** to mark the floor as you build. In our [saved test](tests/max-foliot.json), the Janitor delivered an amethyst shard and returned after a restart to collect an emerald.
 
 - Open [Item routing](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/routing_test) and choose **XNet build guide**. Click a block for placement help. **Operator setup** calculates both connector commands from your controller coordinates.
 - Open [Camp kit](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/camp_kit) and choose **Crafting recipes**. Select an ingredient to highlight its slots or open its recipe.
@@ -20,7 +22,7 @@ Open **Mods → Horizon → Modpacks**, search for **Horizon Infinity**, and cho
 
 **[Max 119 through Modpacks](registry/max-tab.md)** · [Check all 119 package versions](https://allenplay7.github.io/horizon-infinity/max.html)
 
-Public Max has 56 mods. The private 119-mod test uses Horizon's own Modpacks tab with a local catalog. Of the 119 files, 93 have exact public matches. The remaining 26 still require local copies. The public listing and the source archive cannot install the private test.
+Public Max has 56 mods. For the 119-mod test, Horizon Launcher reads a private catalog on the test PC. Of the 119 files, 94 have exact public matches. The remaining 25 still require local copies. The public listing and the source archive cannot install the private test.
 
 [Max 119.8.32](registry/max-tab.md#jei-and-me-terminals-in-max-119832) changes how AE2 looks up JEI recipes. In a powered ME Crafting Terminal or Pattern Encoding Terminal, select a recipe in JEI, click **+** and press **Esc** once. The [test](tests/max-terminal-transfer.json) checked actual ingredient counts, pattern encoding and a two-table order across a restart.
 

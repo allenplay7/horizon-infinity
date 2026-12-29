@@ -1,12 +1,12 @@
 {
   "current": {
     "id": "horizon_infinity_max",
-    "candidate": "0.1.0-experimental.119.8.35",
+    "candidate": "0.1.0-experimental.119.8.37",
     "base": "nightly-2026-12-28-a397cae",
     "public_version": "0.1.0-rc.1",
     "listed": false,
     "expected": 119,
-    "matched": 93,
+    "matched": 94,
     "counts": {
       "mod": {
         "expected": 86,
@@ -14,7 +14,7 @@
       },
       "native-mod": {
         "expected": 33,
-        "matched": 25
+        "matched": 26
       }
     },
     "gaps": {
@@ -88,7 +88,7 @@
       },
       "infinity_local_world_registrations": {
         "reason": "unlisted",
-        "required": "0.1.13",
+        "required": "0.1.14",
         "current": null,
         "owners": []
       },
@@ -116,7 +116,7 @@
       },
       "infinity_occultism_dusts": {
         "reason": "unlisted",
-        "required": "0.1.0",
+        "required": "0.1.1",
         "current": null,
         "owners": []
       },
@@ -176,14 +176,6 @@
         "current": "0.2.46",
         "owners": [
           "AdLf0208"
-        ]
-      },
-      "occultism_horizon": {
-        "reason": "version",
-        "required": "0.14.0-alpha.1",
-        "current": "0.14.1-alpha.1",
-        "owners": [
-          "Dawnforger"
         ]
       },
       "refined_storage_horizon": {
@@ -653,7 +645,7 @@
         "id": "infinity_local_world_registrations",
         "name": "infinity_local_world_registrations",
         "kind": "mod",
-        "required": "0.1.13",
+        "required": "0.1.14",
         "current": null,
         "reason": "unlisted",
         "signing_key_registered": false
@@ -689,7 +681,7 @@
         "id": "infinity_occultism_dusts",
         "name": "infinity_occultism_dusts",
         "kind": "mod",
-        "required": "0.1.0",
+        "required": "0.1.1",
         "current": null,
         "reason": "unlisted",
         "signing_key_registered": false
@@ -941,9 +933,9 @@
         "id": "occultism_horizon",
         "name": "Occultism",
         "kind": "native-mod",
-        "required": "0.14.0-alpha.1",
+        "required": "0.14.1-alpha.1",
         "current": "0.14.1-alpha.1",
-        "reason": "version",
+        "reason": null,
         "signing_key_registered": false
       },
       {

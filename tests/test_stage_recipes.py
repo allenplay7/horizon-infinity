@@ -1,11 +1,16 @@
+from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import runpy
 import tempfile
+import tomllib
 import unittest
 from zipfile import ZipFile
 
-deploy = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/stage-recipes.py"))["deploy"]
+ROOT = Path(__file__).resolve().parents[1]
+TOOL = runpy.run_path(str(ROOT / "tools/stage-recipes.py"))
+deploy = TOOL["deploy"]
 
 
 class RecipeTrial(unittest.TestCase):
@@ -26,6 +31,23 @@ class RecipeTrial(unittest.TestCase):
         items.mkdir(parents=True)
         for name in ("dielectric_casing", "dielectric_rod", "dielectric_rod_horizontal"):
             (items / (name + ".json")).write_text("{}")
+
+    def test_occultism_dusts_update_reproduces_reviewed_archive(self):
+        folder = ROOT / "integrations/materials/occultism-dust-smelting"
+        parent = TOOL["package"](folder)
+        self.assertEqual(sha256(parent).hexdigest(),
+                         "ade583fd6d509b1a173fe8d36571e61e321dcd1879a0c6931fd805442f24500e")
+        updated = TOOL["occultism_dusts_update"]()
+        self.assertEqual(updated, TOOL["occultism_dusts_update"]())
+        pin = json.loads((ROOT / "registry/max-occultism-art-trial.json").read_bytes())
+        self.assertEqual(sha256(updated).hexdigest(), pin["infinity_occultism_dusts"]["sha256"])
+        with ZipFile(BytesIO(parent)) as old, ZipFile(BytesIO(updated)) as new:
+            self.assertEqual(old.namelist(), new.namelist())
+            self.assertEqual([name for name in old.namelist() if old.read(name) != new.read(name)],
+                             ["horizon-mod.toml"])
+            manifest = tomllib.loads(new.read("horizon-mod.toml").decode())
+            self.assertEqual(manifest["version"], "0.1.1")
+            self.assertEqual(manifest["dependencies"], {"occultism_horizon": "=0.14.1-alpha.1"})
 
     def test_preview_reuse_and_identical_files(self):
         deploy(self.source, self.homes, False)

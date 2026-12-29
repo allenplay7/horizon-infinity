@@ -24,6 +24,8 @@ ZOOM_SNAPSHOT = "ac5d34b8f0643a9b86499e3bff7d64894e9cfae5605351f11b765584da579dd
 
 
 def snapshot_for(target):
+    if target in ("occultism-art", "atlas-ritual"):
+        return "11c8b077b956c1650c77d2d2e45ade33e7c405d9bb4c42192d61f717208a7ad5"
     if target in ("zoom", "jade", "quest-atlas", "drawers", "atlas-resources", "atlas-drops", "atlas-storage", "atlas-terminal", "atlas-trail", "ae2-fuel", "xnet-items"):
         return ZOOM_SNAPSHOT
     return PANEL_SNAPSHOT if target in TAB["TRIAL_TARGETS"] else SNAPSHOT
@@ -66,6 +68,14 @@ def select(public, private, target):
     gaps = TAB["blockers"](pins, public)
     if any(reason not in {"sha256", "unlisted", "version"} for reason in gaps.values()):
         raise ValueError("An existing public project changed kind or dependencies")
+    if target in ("occultism-art", "atlas-ritual"):
+        key = "occultism_horizon"
+        if key in gaps:
+            raise ValueError("Expected the reviewed official Occultism release in the signed snapshot")
+        file = public_file(projects[key], release(projects[key], pins[key]))
+        name = "occultism_horizon-0.14.1-alpha.1.hmod"
+        if file["name"] != name or file["size"] != 2139596 or file["url"] != RELEASES + name[:-5] + "/" + name:
+            raise ValueError("Unexpected official Occultism release asset")
     needed = {k: pins[k] for k in gaps} | {PACK: max_pin}
     if private["schema"] != 1 or len(local) != len(private["projects"]) or set(local) not in (set(needed), set(pins) | {PACK}):
         raise ValueError("Unexpected or duplicate local project")

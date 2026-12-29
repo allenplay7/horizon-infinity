@@ -32,6 +32,8 @@ IMPORT_HINTS = {
     "atlas-trail": "Open the isolated launcher with the private Atlas Trail catalog.",
     "ae2-fuel": "Open the isolated launcher with the private AE2 fuel catalog.",
     "xnet-items": "Open the isolated launcher with the private XNet items catalog.",
+    "occultism-art": "Open the isolated launcher with the private Occultism art catalog.",
+    "atlas-ritual": "Open the isolated launcher with the private Atlas Ritual catalog.",
 }
 VERSION = TRIAL["TRIAL"]["panels"]["version"]
 PACK = TAB["PACK_ID"]
@@ -125,10 +127,10 @@ def status(home, launcher, target="panels"):
     if not UPGRADE["ready"](audit):
         defaults = audit["defaults"]
         xnet = "resourcepacks/infinity-xnet.zip"
-        if target == "xnet-items" and any(xnet in defaults.get(k, []) for k in ("changed", "missing")):
-            return report("resources", "Max .35 needs the updated infinity-xnet.zip for 16 inventory icons. "
-                          "Re-import can keep the .34 file even when the launcher shows .35. "
-                          "Keep the old profile and saves intact. Use a fresh profile for .35.")
+        if target in ("xnet-items", "occultism-art", "atlas-ritual") and any(xnet in defaults.get(k, []) for k in ("changed", "missing")):
+            return report("resources", f"Max {short_version} needs the updated infinity-xnet.zip for 16 inventory icons. "
+                          "Re-import can keep a previous resource pack. "
+                          f"Keep the old profile and saves intact. Use a fresh profile for {short_version}.")
         layer = "resourcepacks/infinity-layers.zip"
         if target == "drawers" and any(layer in defaults.get(k, []) for k in ("changed", "missing")):
             return report("resources", "The .27 drawer icons need the matching infinity-layers.zip. "

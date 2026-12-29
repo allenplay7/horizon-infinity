@@ -15,7 +15,7 @@ TAB = WATCH["TAB"]
 KEY = TAB["PACK_ID"]
 
 
-def fixture(target="xnet-items"):
+def fixture(target="atlas-ritual"):
     pins = TAB["pins"](target)
     meta = TAB["metadata"](target)
     projects = []
@@ -28,7 +28,7 @@ def fixture(target="xnet-items"):
     return dict(schema=1, projects=projects, revoked=[])
 
 
-def inventory(index, target="xnet-items"):
+def inventory(index, target="atlas-ritual"):
     report = WATCH["compare"](index, target)
     return report | WATCH["publication"](index, target, report, "a" * 64)
 
@@ -58,7 +58,7 @@ class MaxWatcher(unittest.TestCase):
             self.assertIn("apiary", result)
             live = result["current"]
             self.assertTrue(live["public_ready"])
-            self.assertEqual(live["candidate"], TAB["metadata"]("xnet-items")["version"])
+            self.assertEqual(live["candidate"], TAB["metadata"]("atlas-ritual")["version"])
             self.assertEqual(live["index_sha256"], sha256(data).hexdigest())
             self.assertEqual(len(live["files"]), 119)
 

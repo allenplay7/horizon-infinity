@@ -10,6 +10,18 @@ Each added recipe uses one literal input, produces one ingot in 200 furnace tick
 
 Silver is already shared through `#c:ingots/silver`. Occultism's block and nugget recipes accept both silver variants. Obsidian dust already crosses the shared tag through Mekanism infusing and Occultism crystallization. Both areas use their existing paths.
 
+## Build the Max .36 update
+
+The historical build remains at 0.1.0. For Max 119.8.36, build 0.1.1 with the exact
+Occultism 0.14.1-alpha.1 dependency. The three recipes stay the same.
+
+```powershell
+python tools/stage-recipes.py --build-occultism-dusts infinity_occultism_dusts-0.1.1.hmod
+```
+
+The command checks the archive against the reviewed .36 lock before writing.
+Choose an output path that does not already exist.
+
 ## Verify
 
 Run from the pack repository:

@@ -406,6 +406,110 @@ class TestRegistryTrial(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "reviewed block models"):
                 prepare(wrong_parent)
 
+    def test_occultism_art_relocks_only_two_pins_and_rejects_old_native_receipt(self):
+        mod, dust = TOOL["OCCULTISM"], TOOL["OCCULTISM_DUSTS"]
+        old_version = TOOL["XNET_ITEMS_VERSION"]
+        parent_pins = TOOL["xnet_items_pins"]()
+        source = TOOL["inscriber_sources"]()
+        parent_text = f'version = "{old_version}"\n'
+        for key, pin in parent_pins.items():
+            parent_text += (f'\n[[mods]]\nid = "{key}"\nversion = "{pin["version"]}"\n'
+                            f'sha256 = "{pin["sha256"]}"\n')
+        stream = BytesIO()
+        with ZipFile(stream, "w") as archive:
+            archive.writestr(TOOL["MANIFEST"], parent_text)
+            archive.writestr(TOOL["XNET_OVERRIDE"], b"keep layer")
+        parent = stream.getvalue()
+        next_mod = {"kind": "native-mod", "version": "0.14.1-alpha.1", "sha256": TOOL["OCCULTISM_ART_SHA"]}
+        next_dust = {"kind": "mod", "version": "0.1.1", "sha256": "c" * 64}
+        expected = parent_pins | {mod: next_mod, dust: next_dust}
+        native_sha = "473e467ea8eec54dd94e0fc61e8394169f7b0a52527513997f67ebbac7f5419d"
+        candidate = TOOL["rewrite_atlas_pack"](parent, old_version, TOOL["OCCULTISM_ART_VERSION"],
+                                               parent_pins, expected)
+        lock = {
+            "version": TOOL["OCCULTISM_ART_VERSION"], "parent_sha256": sha256(parent).hexdigest(),
+            "sha256": sha256(candidate).hexdigest(), dust: next_dust,
+            mod: next_mod | {"source_sha256": native_sha,
+                             "uses_sha256": "dd31174dd87c9206ac4765ccedaac94a368dd7e2fd51acf36bae2f1b793e2343"},
+            "native_sources": source | {mod: native_sha},
+        }
+        validate = TOOL["occultism_art_lock"]
+        with patch.dict(validate.__globals__, xnet_items_lock=lambda: {"sha256": sha256(parent).hexdigest()},
+                        xnet_items_pins=lambda: parent_pins, occultism_art_lock=lambda: validate(lock)):
+            self.assertEqual(TOOL["occultism_art_pins"](), expected)
+            self.assertEqual(TOOL["build"](parent, occultism_art=True), candidate)
+            with ZipFile(BytesIO(candidate)) as archive:
+                self.assertEqual(archive.read(TOOL["XNET_OVERRIDE"]), b"keep layer")
+            with self.assertRaisesRegex(ValueError, "exact XNet items pack"):
+                TOOL["build"](b"wrong pack", occultism_art=True)
+            receipt = engine()
+            receipt["mods"] = [dict(id=k, version=expected[k]["version"], sha256=digest)
+                               for k, digest in lock["native_sources"].items()]
+            self.assertEqual(TOOL["check_engine"](receipt, occultism_art=True), 33)
+            next(row for row in receipt["mods"] if row["id"] == mod)["sha256"] = source[mod]
+            with self.assertRaisesRegex(ValueError, "differs from trial sources"):
+                TOOL["check_engine"](receipt, occultism_art=True)
+            tampered = deepcopy(lock)
+            tampered[mod]["uses_sha256"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "Invalid Occultism art release pins"):
+                validate(tampered)
+
+    def test_atlas_ritual_preparation_preserves_payload_and_relocks_one_provider(self):
+        prepare = TOOL["prepare_atlas_ritual"]
+        key = TOOL["WORLD_REGISTRATIONS"]
+        old_version, new_version = "0.1.13", "0.1.14"
+
+        def archive(members):
+            data = BytesIO()
+            with ZipFile(data, "w") as out:
+                for name, payload in members.items():
+                    out.writestr(name, payload)
+            return data.getvalue()
+
+        cargo = 'name = "infinity-expedition-atlas"\nversion = "0.1.13"\n'
+        manifest = f'id = "{key}"\nversion = "{old_version}"\n[wasm]\nsha512 = "old"\n'
+        wasm = b"\x00asm\x01\x00\x00\x00"
+        old_files = {"horizon-mod.toml": manifest, "Cargo.toml": cargo, "Cargo.lock": cargo,
+                     "src/lib.rs": "old", "uses.json": "{}", "mod.wasm": wasm, "data/retain.json": "{}"}
+        old_provider = archive(old_files)
+        old_pin = dict(kind="mod", version=old_version, sha256=sha256(old_provider).hexdigest())
+        parent_version = TOOL["OCCULTISM_ART_VERSION"]
+        parent_text = (f'version = "{parent_version}"\n[[mods]]\n'
+                       f'id = "{key}"\nversion = "{old_version}"\nsha256 = "{old_pin["sha256"]}"\n')
+        parent = archive({TOOL["MANIFEST"]: parent_text, "overrides/options.txt": "keep"})
+        parent_lock = {"version": parent_version, "sha256": sha256(parent).hexdigest()}
+        new_cargo = cargo.replace(old_version, new_version)
+        new_files = old_files | {
+            "horizon-mod.toml": manifest.replace(old_version, new_version).replace('"old"', '"new"'),
+            "Cargo.toml": new_cargo, "Cargo.lock": new_cargo, "mod.wasm": wasm + b"rebuilt",
+            "src/lib.rs": "mod ritual;", "src/ritual.rs": "new UI",
+        }
+        candidate = archive(new_files)
+        check_wasm = unittest.mock.Mock()
+        refs = {"verify_gem_provider": lambda payload: None, "gem_additions": lambda module, version: set(),
+                "member_checksum": lambda module, names: "c" * 64}
+        namespaces = {"max_import.py": {"check_wasm_metadata": check_wasm}, "max_references.py": refs}
+        with patch.dict(prepare.__globals__, occultism_art_lock=lambda: parent_lock,
+                        occultism_art_pins=lambda: {key: old_pin}), patch.dict(
+                            TAB, metadata=lambda target: {"sdk": "reviewed"}), patch.object(
+                            runpy, "run_path", side_effect=lambda path: namespaces[Path(path).name]):
+            result, lock = prepare(parent, old_provider, candidate, sha256(candidate).hexdigest())
+            self.assertEqual(TOOL["atlas_ritual_pins"](lock), {key: lock["world_registrations"]})
+            with patch.dict(prepare.__globals__, atlas_ritual_lock=lambda proposed=None: lock):
+                self.assertEqual(TOOL["build"](parent, atlas_ritual=True), result)
+            with ZipFile(BytesIO(result)) as output:
+                self.assertEqual(output.read("overrides/options.txt"), b"keep")
+                self.assertEqual(tomllib.loads(output.read(TOOL["MANIFEST"]).decode())["mods"],
+                                 [{"id": key, "version": new_version, "sha256": sha256(candidate).hexdigest()}])
+            check_wasm.assert_called_once()
+            bad = archive(new_files | {"data/retain.json": '{"changed": true}'})
+            with self.assertRaisesRegex(ValueError, "changed the World Registrations data"):
+                prepare(parent, old_provider, bad, sha256(bad).hexdigest())
+            with self.assertRaisesRegex(ValueError, "reviewed SHA-256"):
+                prepare(parent, old_provider, candidate, "0" * 64)
+        with self.assertRaisesRegex(ValueError, "Choose one generation"):
+            TOOL["build"](parent, atlas_ritual=True, occultism_art=True)
+
     def test_xnet_items_keeps_the_ae2_fuel_pins_and_native_sources(self):
         pins = TOOL["xnet_items_pins"]
         with patch.dict(pins.__globals__, xnet_items_lock=lambda: {}):

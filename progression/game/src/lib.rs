@@ -5,6 +5,9 @@ mod world;
 // ATLAS_TRAIL_BEGIN
 mod trail;
 // ATLAS_TRAIL_END
+// ATLAS_RITUAL_BEGIN
+mod ritual;
+// ATLAS_RITUAL_END
 
 const MOD_ID: &str = "infinity_local_world_registrations";
 const OPEN_KEY: &str = "open_expedition_atlas";
@@ -175,6 +178,9 @@ impl State {
         let Some(detail) = &self.detail else { return 2 };
         let rows = layout.detail_rows();
         detail.objective.len().div_ceil(rows).max(1) + detail.instructions.len().div_ceil(rows).max(1)
+        // ATLAS_RITUAL_BEGIN
+            + ritual::available(CHAPTERS[self.chapter].quests[self.selected].id) as usize
+        // ATLAS_RITUAL_END
     }
 }
 
@@ -391,6 +397,15 @@ fn draw_details(draw: &mut dyn DrawContext, state: &mut State, layout: Layout, m
     let rows = layout.detail_rows();
     let first_pages = detail.objective.len().div_ceil(rows).max(1);
     let pages = first_pages + detail.instructions.len().div_ceil(rows).max(1);
+    // ATLAS_RITUAL_BEGIN
+    let has_ritual = ritual::available(quest.id);
+    let pages = pages + has_ritual as usize;
+    if has_ritual && state.detail_page == first_pages {
+        ritual::draw_page(draw, layout, mouse, state.detail_page, pages);
+        return;
+    }
+    let first_pages = first_pages + has_ritual as usize;
+    // ATLAS_RITUAL_END
     state.detail_page = state.detail_page.min(pages - 1);
     let (heading, lines, page) = if state.detail_page < first_pages {
         ("Objective", &detail.objective, state.detail_page)

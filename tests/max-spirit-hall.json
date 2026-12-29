@@ -1,0 +1,129 @@
+{
+  "version": "0.1.0-experimental.119.8.36",
+  "sha256": "82d35f5ce90927564f4f23e3ba514465d0d127658781ab2c9c58c865c6a1f061",
+  "saved_mods": 119,
+  "native": 33,
+  "native_exclusions": [],
+  "engine": "native-a397cae-3a0ed59ad36f",
+  "restarts": 1,
+  "advancements": 22,
+  "claims": 100,
+  "player": [
+    {
+      "phase": "craft",
+      "checkpoint": "rejoin",
+      "level": 9,
+      "xp": 199
+    },
+    {
+      "phase": "craft",
+      "checkpoint": "end",
+      "level": 9,
+      "xp": 200
+    },
+    {
+      "phase": "reopen",
+      "checkpoint": "rejoin",
+      "level": 9,
+      "xp": 200
+    },
+    {
+      "phase": "reopen",
+      "checkpoint": "end",
+      "level": 9,
+      "xp": 200
+    }
+  ],
+  "smelted": [
+    {
+      "source": "occultism:copper_dust",
+      "recipe": "infinity_occultism_dusts:copper_ingot_from_occultism_dust",
+      "result": "minecraft:copper_ingot",
+      "count": 1,
+      "position": [
+        185,
+        110,
+        180
+      ]
+    },
+    {
+      "source": "occultism:iron_dust",
+      "recipe": "infinity_occultism_dusts:iron_ingot_from_occultism_dust",
+      "result": "minecraft:iron_ingot",
+      "count": 1,
+      "position": [
+        186,
+        110,
+        180
+      ]
+    },
+    {
+      "source": "occultism:gold_dust",
+      "recipe": "infinity_occultism_dusts:gold_ingot_from_occultism_dust",
+      "result": "minecraft:gold_ingot",
+      "count": 1,
+      "position": [
+        187,
+        110,
+        180
+      ]
+    },
+    {
+      "source": "occultism:raw_silver",
+      "recipe": "occultism:smelting_silver_ingot_from_raw",
+      "result": "occultism:silver_ingot",
+      "count": 2,
+      "position": [
+        188,
+        110,
+        180
+      ]
+    }
+  ],
+  "crafted": [
+    "occultism:silver_sword",
+    "occultism:dictionary_of_spirits",
+    "occultism:sacrificial_bowl",
+    "occultism:sacrificial_bowl",
+    "occultism:sacrificial_bowl",
+    "occultism:sacrificial_bowl",
+    "occultism:sacrificial_bowl",
+    "occultism:golden_sacrificial_bowl",
+    "occultism:chalk_white_impure",
+    "occultism:brush",
+    "occultism:book_of_binding_foliot",
+    "occultism:book_of_binding_bound_foliot"
+  ],
+  "after_reload": {
+    "silver": {
+      "minecraft:copper_ingot": 1,
+      "minecraft:iron_ingot": 1,
+      "minecraft:gold_ingot": 1,
+      "occultism:silver_sword": 1,
+      "occultism:silver_ore": 1,
+      "occultism:silver_ore_deepslate": 1,
+      "occultism:copper_dust": 1,
+      "occultism:silver_ingot": 1
+    },
+    "binding": {
+      "occultism:book_of_binding_bound_foliot": 1,
+      "occultism:brush": 1,
+      "occultism:chalk_white_impure": 1,
+      "occultism:dictionary_of_spirits": 1,
+      "occultism:golden_sacrificial_bowl": 1,
+      "occultism:sacrificial_bowl": 4
+    },
+    "dusts": {
+      "occultism:copper_dust": 1,
+      "occultism:iron_dust": 1,
+      "occultism:gold_dust": 1,
+      "occultism:silver_ore": 1,
+      "occultism:silver_ore_deepslate": 1
+    }
+  },
+  "kit_retained": true,
+  "scope": [
+    "Assisted Survival using the new a397cae native build on a copy of MaxItemRoute. The player received ingredients including intermediate materials. Recipe results came from furnaces and a crafting table. Ore blocks and extra icon samples were supplied.",
+    "Checked the paused XNet barrels, the Smite sword, all original stacks, the saved milestones and personal claims on reload. The ceremony and natural ore generation are outside this check."
+  ]
+}

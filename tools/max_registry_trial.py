@@ -1,4 +1,4 @@
-"""Reproduce the private 119.8.20–119.8.35 registration trials from reviewed Max archives.
+"""Reproduce the private 119.8.20–119.8.37 registration trials from reviewed Max archives.
 
 This writes only a pack manifest and reviewed overrides. Local or unpublished
 mod archives are never added to the pack. No network or launcher access.
@@ -53,6 +53,15 @@ AE2_FUEL_MOD_VERSION = "0.8.7-preview.13.5"
 AE2_FUEL_LOCK = ROOT / "registry/max-ae2-fuel-trial.json"
 XNET_ITEMS_VERSION = "0.1.0-experimental.119.8.35"
 XNET_ITEMS_LOCK = ROOT / "registry/max-xnet-items-trial.json"
+OCCULTISM_ART_VERSION = "0.1.0-experimental.119.8.36"
+OCCULTISM_ART_LOCK = ROOT / "registry/max-occultism-art-trial.json"
+OCCULTISM = "occultism_horizon"
+OCCULTISM_DUSTS = "infinity_occultism_dusts"
+OCCULTISM_ART_SHA = "b7fc4c3aa5a712c37d73c646a5df260d602746e24676caf354d01a272782fd3d"
+OCCULTISM_ART_SIZE = 2139596
+ATLAS_RITUAL_VERSION = "0.1.0-experimental.119.8.37"
+ATLAS_RITUAL_PROVIDER_VERSION = "0.1.14"
+ATLAS_RITUAL_LOCK = ROOT / "registry/max-atlas-ritual-trial.json"
 XNET_OVERRIDE = "overrides/resourcepacks/infinity-xnet.zip"
 AE2_FUEL_BARRELS = (
     "16k_crafting_storage", "1k_crafting_storage", "256k_crafting_storage", "4k_crafting_storage",
@@ -153,11 +162,14 @@ def zoom_pins():
     return result | {"zoom": dict(ZOOM["zoom"])}
 
 
-def check_engine(receipt, *, inscriber=False, zoom=False):
-    require(not (inscriber and zoom), "Choose one generation")
+def check_engine(receipt, *, inscriber=False, zoom=False, occultism_art=False, atlas_ritual=False):
+    require(sum((inscriber, zoom, occultism_art, atlas_ritual)) <= 1, "Choose one generation")
     expected = zoom_pins() if zoom else inscriber_pins() if inscriber else pins()
     native = (inscriber_sources() if inscriber or zoom else
               TAB["native_sources"]("apiary") | TRIAL["changed_native_sources"])
+    if occultism_art or atlas_ritual:
+        expected = atlas_ritual_pins() if atlas_ritual else occultism_art_pins()
+        native = occultism_art_lock()["native_sources"]
     require(receipt["horizon"] == TAB["metadata"]("apiary")["sdk"] and receipt["target"] == "client"
             and not receipt["external_source"] and not receipt["left_out"], "Incorrect or incomplete build")
     actual = {entry["id"]: (entry["version"], entry["sha256"]) for entry in receipt["mods"]}
@@ -611,6 +623,144 @@ def prepare_xnet_items(parent_pack_bytes):
     return result, xnet_items_lock(lock)
 
 
+def occultism_art_lock(trial=None):
+    """Validate the reviewed .36 lock and its exact official Occultism source."""
+    if trial is None:
+        require(OCCULTISM_ART_LOCK.is_file(), "Supply registry/max-occultism-art-trial.json for Max .36")
+        trial = json.loads(OCCULTISM_ART_LOCK.read_bytes())
+    require(isinstance(trial, dict) and trial.keys() == {
+        "version", "sha256", "parent_sha256", OCCULTISM, OCCULTISM_DUSTS, "native_sources",
+    }, "Invalid Occultism art lock fields")
+    occultism, dust = trial[OCCULTISM], trial[OCCULTISM_DUSTS]
+    official = {
+        "kind": "native-mod", "version": "0.14.1-alpha.1", "sha256": OCCULTISM_ART_SHA,
+        "source_sha256": "473e467ea8eec54dd94e0fc61e8394169f7b0a52527513997f67ebbac7f5419d",
+        "uses_sha256": "dd31174dd87c9206ac4765ccedaac94a368dd7e2fd51acf36bae2f1b793e2343",
+    }
+    require(occultism == official and isinstance(dust, dict) and dust.keys() == {
+        "kind", "version", "sha256",
+    } and dust["kind"] == "mod" and dust["version"] == "0.1.1",
+            "Invalid Occultism art release pins")
+    parent = xnet_items_lock()
+    previous = xnet_items_pins()
+    sources = inscriber_sources()
+    require(trial["version"] == OCCULTISM_ART_VERSION and trial["parent_sha256"] == parent["sha256"]
+            and isinstance(trial["sha256"], str) and PLAN["SHA"].fullmatch(trial["sha256"])
+            and trial["sha256"] != parent["sha256"]
+            and isinstance(dust["sha256"], str) and PLAN["SHA"].fullmatch(dust["sha256"])
+            and dust["sha256"] != previous[OCCULTISM_DUSTS]["sha256"]
+            and occultism["sha256"] != previous[OCCULTISM]["sha256"]
+            and occultism["source_sha256"] != sources[OCCULTISM]
+            and trial["native_sources"] == sources | {OCCULTISM: occultism["source_sha256"]},
+            "Invalid Occultism art parent, source or digest")
+    return trial
+
+
+def occultism_art_pins():
+    trial = occultism_art_lock()
+    official = {key: trial[OCCULTISM][key] for key in ("kind", "version", "sha256")}
+    return xnet_items_pins() | {OCCULTISM: official, OCCULTISM_DUSTS: trial[OCCULTISM_DUSTS]}
+
+
+def occultism_art_pack(parent):
+    trial = occultism_art_lock()
+    require(sha256(parent).hexdigest() == trial["parent_sha256"], "Supply the exact XNet items pack")
+    result = rewrite_atlas_pack(parent, XNET_ITEMS_VERSION, OCCULTISM_ART_VERSION,
+                                xnet_items_pins(), occultism_art_pins())
+    require(sha256(result).hexdigest() == trial["sha256"], "Occultism art pack differs from the reviewed archive")
+    return result
+
+
+def atlas_ritual_lock(trial=None):
+    """Read the opt-in .37 lock and validate it against the exact .36 parent."""
+    if trial is None:
+        require(ATLAS_RITUAL_LOCK.is_file(), "Supply registry/max-atlas-ritual-trial.json for Max .37")
+        trial = json.loads(ATLAS_RITUAL_LOCK.read_bytes())
+    require(isinstance(trial, dict) and trial.keys() == {
+        "version", "sha256", "parent_sha256", "world_registrations", "base_members_sha256",
+    }, "Invalid Atlas Ritual lock fields")
+    previous = occultism_art_pins()[WORLD_REGISTRATIONS]
+    provider = trial["world_registrations"]
+    require(trial["version"] == ATLAS_RITUAL_VERSION
+            and trial["parent_sha256"] == occultism_art_lock()["sha256"]
+            and all(isinstance(trial[name], str) and PLAN["SHA"].fullmatch(trial[name])
+                    for name in ("sha256", "base_members_sha256"))
+            and trial["sha256"] != trial["parent_sha256"]
+            and isinstance(provider, dict) and provider.keys() == previous.keys()
+            and previous["kind"] == provider["kind"] == "mod"
+            and previous["version"] == ATLAS_TRAIL_PROVIDER_VERSION
+            and provider["version"] == ATLAS_RITUAL_PROVIDER_VERSION
+            and isinstance(provider["sha256"], str) and PLAN["SHA"].fullmatch(provider["sha256"])
+            and provider["sha256"] != previous["sha256"], "Invalid Atlas Ritual lock")
+    return trial
+
+
+def atlas_ritual_pins(trial=None):
+    candidate = atlas_ritual_lock(trial)["world_registrations"]
+    return occultism_art_pins() | {WORLD_REGISTRATIONS: dict(candidate)}
+
+
+def prepare_atlas_ritual(parent_pack, parent_provider, provider, expected_provider_sha256):
+    """Return the private .37 pack and proposed lock from reviewed .36 inputs."""
+    parent = occultism_art_lock()
+    require(sha256(parent_pack).hexdigest() == parent["sha256"], "Supply the exact Occultism art pack")
+    previous = occultism_art_pins()
+    old_pin = previous[WORLD_REGISTRATIONS]
+    require(sha256(parent_provider).hexdigest() == old_pin["sha256"], "Supply the exact Atlas Trail provider")
+    proposed = sha256(provider).hexdigest()
+    require(proposed == expected_provider_sha256 and proposed != old_pin["sha256"],
+            "Atlas Ritual provider differs from its reviewed SHA-256")
+    refs = runpy.run_path(str(ROOT / "tools/max_references.py"))
+    importer = runpy.run_path(str(ROOT / "tools/max_import.py"))
+    refs["verify_gem_provider"](parent_provider)
+    mutable = {"Cargo.lock", "Cargo.toml", "horizon-mod.toml", "mod.wasm", "uses.json", "src/lib.rs"}
+    ritual_source = "src/ritual.rs"
+    with ZipFile(BytesIO(parent_provider)) as old, ZipFile(BytesIO(provider)) as new:
+        names = set(new.namelist())
+        require(new.testzip() is None and len(names) == len(new.namelist()),
+                "Invalid Atlas Ritual provider ZIP")
+        old_names = set(old.namelist())
+        require(names == old_names | {ritual_source} and ritual_source not in old_names and mutable <= old_names
+                and all(old.read(name) == new.read(name) for name in old_names - mutable),
+                "Atlas Ritual changed the World Registrations data or unrelated source files")
+        manifest = tomllib.loads(new.read("horizon-mod.toml").decode())
+        parent_manifest = tomllib.loads(old.read("horizon-mod.toml").decode())
+        require(manifest == parent_manifest | {"version": ATLAS_RITUAL_PROVIDER_VERSION, "wasm": manifest["wasm"]},
+                "Atlas Ritual changed World Registrations manifest fields other than the version and WASM receipt")
+        for name in ("Cargo.toml", "Cargo.lock"):
+            before = old.read(name).replace(b"\r\n", b"\n")
+            current = new.read(name).replace(b"\r\n", b"\n")
+            package = b'name = "infinity-expedition-atlas"\nversion = '
+            previous_version = package + b'"0.1.13"'
+            require(before.count(previous_version) == 1
+                    and current == before.replace(previous_version, package + b'"0.1.14"', 1),
+                    f"Atlas Ritual changed dependencies in {name}")
+        require(new.read(ritual_source).strip() and new.read("src/lib.rs") != old.read("src/lib.rs"),
+                "Atlas Ritual is missing its new ritual UI source")
+        wasm = new.read("mod.wasm")
+        require(wasm.startswith(b"\x00asm\x01\x00\x00\x00") and wasm != old.read("mod.wasm"),
+                "Atlas Ritual must contain a rebuilt WASM guest")
+        importer["check_wasm_metadata"](
+            WORLD_REGISTRATIONS, {"wasm": {"sdk": TAB["metadata"]("occultism-art")["sdk"]}}, manifest, new)
+        added = refs["gem_additions"](new, old_pin["version"])
+        base = refs["member_checksum"](new, names - added - {"horizon-mod.toml"})
+    pin = dict(kind="mod", version=ATLAS_RITUAL_PROVIDER_VERSION, sha256=proposed)
+    result = rewrite_atlas_pack(parent_pack, parent["version"], ATLAS_RITUAL_VERSION, previous,
+                                previous | {WORLD_REGISTRATIONS: pin})
+    lock = dict(version=ATLAS_RITUAL_VERSION, sha256=sha256(result).hexdigest(), parent_sha256=parent["sha256"],
+                world_registrations=pin, base_members_sha256=base)
+    return result, atlas_ritual_lock(lock)
+
+
+def atlas_ritual_pack(parent):
+    trial = atlas_ritual_lock()
+    require(sha256(parent).hexdigest() == trial["parent_sha256"], "Supply the exact Occultism art pack")
+    result = rewrite_atlas_pack(parent, OCCULTISM_ART_VERSION, ATLAS_RITUAL_VERSION,
+                                occultism_art_pins(), atlas_ritual_pins(trial))
+    require(sha256(result).hexdigest() == trial["sha256"], "Atlas Ritual pack differs from the reviewed archive")
+    return result
+
+
 def jade_default(parent):
     """Add the first-import Jade setting to a verified .24 pack."""
     require(sha256(parent).hexdigest() == JADE["parent_sha256"], "Supply the exact Zoom pack")
@@ -642,9 +792,13 @@ def jade_default(parent):
 
 def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, jade=False, quest_atlas=False,
           atlas_resources=False, atlas_drops=False, atlas_storage=False, atlas_terminal=False, atlas_trail=False,
-          ae2_fuel=False, xnet_items=False):
+          ae2_fuel=False, xnet_items=False, occultism_art=False, atlas_ritual=False):
     require(sum((aligned, panels, inscriber, zoom, jade, quest_atlas, atlas_resources, atlas_drops,
-                 atlas_storage, atlas_terminal, atlas_trail, ae2_fuel, xnet_items)) <= 1, "Choose one generation")
+                 atlas_storage, atlas_terminal, atlas_trail, ae2_fuel, xnet_items, occultism_art, atlas_ritual)) <= 1, "Choose one generation")
+    if atlas_ritual:
+        return atlas_ritual_pack(archive)
+    if occultism_art:
+        return occultism_art_pack(archive)
     if xnet_items:
         reviewed = xnet_items_lock()
         if sha256(archive).hexdigest() == TRIAL["parent_sha256"]:
@@ -705,7 +859,7 @@ def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("parent", type=Path, help="Reviewed Apiary pack, .29 for --atlas-drops, .30 for --atlas-storage, .31 for --atlas-terminal, .32 for --atlas-trail, .33 for --ae2-fuel, or .34 for --xnet-items")
+    parser.add_argument("parent", type=Path, help="Reviewed Apiary pack, .29 for --atlas-drops, .30 for --atlas-storage, .31 for --atlas-terminal, .32 for --atlas-trail, .33 for --ae2-fuel, .34 for --xnet-items, .35 for --occultism-art, or .36 for --atlas-ritual")
     trial = parser.add_mutually_exclusive_group()
     trial.add_argument("--aligned", action="store_true", help="Use .21 with the five recompiled WASM guests")
     trial.add_argument("--panels", action="store_true", help="Use .22 with the paired Core and Miner builds")
@@ -720,6 +874,10 @@ if __name__ == "__main__":
     trial.add_argument("--atlas-trail", action="store_true", help="Use .33 with the upgraded in-game Atlas")
     trial.add_argument("--ae2-fuel", action="store_true", help="Use .34 with the AE2 fuel definitions repair")
     trial.add_argument("--xnet-items", action="store_true", help="Use .35 with XNet item models")
+    if OCCULTISM_ART_LOCK.is_file():
+        trial.add_argument("--occultism-art", action="store_true", help="Use the reviewed .35 pack to build .36 with updated Occultism art")
+    if ATLAS_RITUAL_LOCK.is_file():
+        trial.add_argument("--atlas-ritual", action="store_true", help="Use the reviewed .36 pack to build .37 with the in-game ritual diagram")
     parser.add_argument("--output", type=Path, help="Optional new private .hpack file. Never overwrites.")
     parser.add_argument("--native-receipt", type=Path, help="Optional launcher native-mods.json after review")
     args = parser.parse_args()
@@ -727,14 +885,18 @@ if __name__ == "__main__":
                  inscriber=args.inscriber, zoom=args.zoom, jade=args.jade, quest_atlas=args.quest_atlas,
                  atlas_resources=args.atlas_resources, atlas_drops=args.atlas_drops,
                  atlas_storage=args.atlas_storage, atlas_terminal=args.atlas_terminal, atlas_trail=args.atlas_trail,
-                 ae2_fuel=args.ae2_fuel, xnet_items=args.xnet_items)
+                 ae2_fuel=args.ae2_fuel, xnet_items=args.xnet_items,
+                 occultism_art=getattr(args, "occultism_art", False),
+                 atlas_ritual=getattr(args, "atlas_ritual", False))
     if args.native_receipt:
         receipt = json.loads(args.native_receipt.read_bytes())
         print("Native projects checked",
               check_engine(receipt, inscriber=args.inscriber,
                            zoom=(args.zoom or args.jade or args.quest_atlas or args.atlas_resources
                                  or args.atlas_drops or args.atlas_storage or args.atlas_terminal or args.atlas_trail
-                                 or args.ae2_fuel or args.xnet_items)))
+                                 or args.ae2_fuel or args.xnet_items),
+                           occultism_art=getattr(args, "occultism_art", False),
+                           atlas_ritual=getattr(args, "atlas_ritual", False)))
     if args.output:
         with args.output.open("xb") as handle:
             handle.write(data)

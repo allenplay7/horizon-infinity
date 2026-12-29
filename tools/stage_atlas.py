@@ -23,9 +23,15 @@ LEGACY_VERSION = "0.1.9"
 MEKANISM_STAGE_VERSION = "0.1.11"
 AE2_STAGE_VERSION = "0.1.12"
 TRAIL_STAGE_VERSION = "0.1.13"
+RITUAL_STAGE_VERSION = "0.1.14"
 TRAIL_SOURCE = "src/trail.rs"
+RITUAL_SOURCE = "src/ritual.rs"
 TRAIL_BLOCK = re.compile(
     r"^[ \t]*// ATLAS_TRAIL_BEGIN\n(.*?)^[ \t]*// ATLAS_TRAIL_END\n",
+    re.MULTILINE | re.DOTALL,
+)
+RITUAL_BLOCK = re.compile(
+    r"^[ \t]*// ATLAS_RITUAL_BEGIN\n(.*?)^[ \t]*// ATLAS_RITUAL_END\n",
     re.MULTILINE | re.DOTALL,
 )
 DRAWER_PACK = f"assets/{MOD_ID}/resourcepacks/drawers"
@@ -84,13 +90,17 @@ def copy_payload(archive, destination):
     return len(copied)
 
 
-def source_bytes(path, source_version, stage_version, *, drawers, trail=False):
+def source_bytes(path, source_version, stage_version, *, drawers, trail=False, ritual=False):
     text = (SOURCE / path).read_text(encoding="utf-8")
     if path == "src/lib.rs":
         markers = text.count("// ATLAS_TRAIL_BEGIN") + text.count("// ATLAS_TRAIL_END")
         text, blocks = TRAIL_BLOCK.subn(r"\1" if trail else "", text)
         if 2 * blocks != markers or (trail and blocks == 0):
             raise ValueError("Expected paired Trail source markers in src/lib.rs")
+        markers = text.count("// ATLAS_RITUAL_BEGIN") + text.count("// ATLAS_RITUAL_END")
+        text, blocks = RITUAL_BLOCK.subn(r"\1" if ritual else "", text)
+        if 2 * blocks != markers or (ritual and blocks == 0):
+            raise ValueError("Expected paired Ritual source markers in src/lib.rs")
     if path in {"Cargo.toml", "Cargo.lock"} and stage_version != source_version:
         name = 'name = "infinity-expedition-atlas"\n'
         current = f'{name}version = "{source_version}"'
@@ -143,7 +153,9 @@ def stage_loot(project, archive, pins, *, mod_id, name, loot_declarations):
             target.write(data)
 
 
-def stage(pack, baseline, destination, *, storage=None, mekanism=None, ae2=None, trail=False):
+def stage(pack, baseline, destination, *, storage=None, mekanism=None, ae2=None, trail=False, ritual=False):
+    if ritual and not trail:
+        raise ValueError("--ritual requires --trail")
     if trail and (ae2 is None or mekanism is None or storage is None):
         raise ValueError("--trail requires --ae2, --mekanism and --drawers")
     if ae2 is not None and (mekanism is None or storage is None):
@@ -157,7 +169,9 @@ def stage(pack, baseline, destination, *, storage=None, mekanism=None, ae2=None,
     cargo = tomllib.loads((SOURCE / "Cargo.toml").read_text(encoding="utf-8"))
     source_version = cargo["package"]["version"]
     stage_version = source_version if storage is not None else LEGACY_VERSION
-    if trail:
+    if ritual:
+        stage_version = RITUAL_STAGE_VERSION
+    elif trail:
         stage_version = TRAIL_STAGE_VERSION
     elif ae2 is not None:
         stage_version = AE2_STAGE_VERSION
@@ -189,10 +203,15 @@ def stage(pack, baseline, destination, *, storage=None, mekanism=None, ae2=None,
         # bytes from a Git checkout or an LF-normalized source archive.
         for path in SOURCE_FILES:
             (project / path).write_bytes(
-                source_bytes(path, source_version, stage_version, drawers=storage is not None, trail=trail)
+                source_bytes(path, source_version, stage_version, drawers=storage is not None,
+                             trail=trail, ritual=ritual)
             )
         if trail:
             shutil.copyfile(SOURCE / TRAIL_SOURCE, project / TRAIL_SOURCE)
+        if ritual:
+            (project / RITUAL_SOURCE).write_bytes(
+                source_bytes(RITUAL_SOURCE, source_version, stage_version, drawers=True, trail=True, ritual=True)
+            )
         (project / "src/quests.rs").write_bytes(quests)
         project.rename(destination)
     return payload_count
@@ -211,10 +230,13 @@ def main():
                         help="Pinned AE2 archive for the Atlas 0.1.12 build with --mekanism and --drawers")
     parser.add_argument("--trail", action="store_true",
                         help="Stage the Atlas 0.1.13 Treasure UI with --ae2, --mekanism and --drawers")
+    parser.add_argument("--ritual", action="store_true",
+                        help="Stage 0.1.14 with the Arcane network ritual diagram (requires --trail)")
     args = parser.parse_args()
     try:
         count = stage(args.pack, args.baseline, args.destination,
-                      storage=args.drawers, mekanism=args.mekanism, ae2=args.ae2, trail=args.trail)
+                      storage=args.drawers, mekanism=args.mekanism, ae2=args.ae2,
+                      trail=args.trail, ritual=args.ritual)
     except (OSError, BadZipFile, KeyError, ValueError) as error:
         parser.exit(1, f"{error}\n")
     print(f"Staged Atlas sources and {count} pinned World Registrations files in {args.destination}")

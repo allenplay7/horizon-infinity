@@ -9,6 +9,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# The launcher hashes the source tree without uses.json. Pair each reviewed
+# Occultism release with its own report so a report cannot migrate across builds.
+OCCULTISM_REPORTS = {
+    "41387ff99c75cf46f34df30c0c3bf3a84443a3ed6e6c14c4c24226acca01e790":
+        "b30b101547ac9668283e045055ef3c29c4beb67ddfcb159588c323651fc2ea78",
+    "473e467ea8eec54dd94e0fc61e8394169f7b0a52527513997f67ebbac7f5419d":
+        "dd31174dd87c9206ac4765ccedaac94a368dd7e2fd51acf36bae2f1b793e2343",
+}
+
 
 def read(path):
     return json.loads(path.read_bytes())
@@ -20,9 +29,6 @@ def source_hash(root, pin=None):
         actual = hashlib.sha256(table.read_bytes()).hexdigest() if table.is_file() else None
         if actual != pin.get("uses_sha256"):
             raise ValueError(f"Changed SDK usage report for {root.name}")
-    if root.name == "occultism_horizon" and hashlib.sha256(
-            (root / "uses.json").read_bytes()).hexdigest() != "b30b101547ac9668283e045055ef3c29c4beb67ddfcb159588c323651fc2ea78":
-        raise ValueError("Changed Occultism internals report")
 
     def checked_stat(path):
         info = os.lstat(path)
@@ -57,6 +63,11 @@ def source_hash(root, pin=None):
         digest.update(len(data).to_bytes(8, "little"))
         digest.update(data)
     actual = digest.hexdigest()
+    if root.name == "occultism_horizon":
+        expected = OCCULTISM_REPORTS.get(actual)
+        report = root / "uses.json"
+        if not expected or not report.is_file() or hashlib.sha256(report.read_bytes()).hexdigest() != expected:
+            raise ValueError("Changed Occultism internals report")
     if pin and "source_sha256" in pin and actual != pin["source_sha256"]:
         raise ValueError(f"Changed source for {root.name}")
     return actual
