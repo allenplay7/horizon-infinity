@@ -1,0 +1,610 @@
+{
+  "archive_audit": {
+    "ports": {
+      "clickthrough": {
+        "all_denied_imports_reported_unused": true,
+        "built_for": "f1bb66f353cf67f2aa4665293fc75c8d91186fc7",
+        "capabilities": [
+          "registries"
+        ],
+        "changed_members": [
+          "Cargo.lock",
+          "Cargo.toml",
+          "horizon-mod.toml",
+          "mod.wasm",
+          "uses.json"
+        ],
+        "denied_imports": [
+          "ClientHost::clipboard_text",
+          "ClientHost::set_clipboard_text"
+        ],
+        "file": "clickthrough-0.3.1.hmod",
+        "fixed_id": "clickthrough",
+        "package_signature_verified": true,
+        "private_sha256": "cfe64900c31268ddb4cb623ba2738251583f309671fbbaf9faaba8097850bfeb",
+        "runtime_source_changes": [],
+        "sha256": "f5c54cd4aeb5e41de7812b78b045857d51ce4317c73e0818ac290ce9fdbb4173",
+        "side": "both",
+        "size": 2916996,
+        "used_entries": 143,
+        "version": "0.3.1"
+      },
+      "clumps": {
+        "all_denied_imports_reported_unused": true,
+        "built_for": "f1bb66f353cf67f2aa4665293fc75c8d91186fc7",
+        "capabilities": [
+          "registries"
+        ],
+        "changed_members": [
+          "Cargo.lock",
+          "Cargo.toml",
+          "horizon-mod.toml",
+          "mod.wasm",
+          "uses.json"
+        ],
+        "denied_imports": [
+          "ClientHost::clipboard_text",
+          "ClientHost::set_clipboard_text"
+        ],
+        "file": "clumps-26.3.2.hmod",
+        "fixed_id": "clumps",
+        "package_signature_verified": false,
+        "private_sha256": "f5d0dd4116070f737bfe683e778c82ab09d2a3f7d3a5b5ceb26e46cf9eb58c82",
+        "runtime_source_changes": [],
+        "sha256": "43af825f42673998c648483b5d8b74984f60c7f0b84f4df23b332aafe09f7929",
+        "side": "both",
+        "size": 2905828,
+        "used_entries": 57,
+        "version": "26.3.2"
+      },
+      "item_scroller": {
+        "all_denied_imports_reported_unused": true,
+        "built_for": "0a875da91dbb0fdcb7ba8c42c11341aa229af51a",
+        "capabilities": [
+          "registries"
+        ],
+        "changed_members": [
+          "Cargo.lock",
+          "Cargo.toml",
+          "horizon-mod.toml",
+          "mod.wasm",
+          "uses.json"
+        ],
+        "denied_imports": [
+          "ClientHost::clipboard_text",
+          "ClientHost::set_clipboard_text"
+        ],
+        "file": "item_scroller-0.5.1.hmod",
+        "fixed_id": "item_scroller",
+        "package_signature_verified": true,
+        "private_sha256": "262564e4c3ac519fb456e076ea85eda460c21d92772822c7eefbb43a9c7406a0",
+        "runtime_source_changes": [],
+        "sha256": "997fbf4f3165ff218d791ff7f6fa9821e51d7aa98e668c2e54b28cb89908facb",
+        "side": "client",
+        "size": 3028750,
+        "used_entries": 416,
+        "version": "0.5.1"
+      },
+      "nismos_better_double_doors": {
+        "all_denied_imports_reported_unused": true,
+        "built_for": "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be",
+        "capabilities": [
+          "registries"
+        ],
+        "changed_members": [
+          "Cargo.lock",
+          "Cargo.toml",
+          "horizon-mod.toml",
+          "mod.wasm",
+          "uses.json"
+        ],
+        "denied_imports": [
+          "ClientHost::clipboard_text",
+          "ClientHost::set_clipboard_text"
+        ],
+        "file": "nismos_better_double_doors-1.0.1.hmod",
+        "fixed_id": "nismos_better_double_doors",
+        "package_signature_verified": false,
+        "private_sha256": "f738d63c3c47dc736efe702d72d1656bc3ca3fed3faa518213eb70b684fcbb4b",
+        "runtime_source_changes": [],
+        "sha256": "309b65e6f4e4734cf7c135b9577d5a4d7a786db5e4b11c10f1473516bbc64be0",
+        "side": "both",
+        "size": 3042817,
+        "used_entries": 143,
+        "version": "1.0.1"
+      },
+      "right_click_crops": {
+        "all_denied_imports_reported_unused": true,
+        "built_for": "f00125f61f794aaa3d4e950d301f353b35b6ee3d",
+        "capabilities": [
+          "registries"
+        ],
+        "changed_members": [
+          "Cargo.lock",
+          "Cargo.toml",
+          "horizon-mod.toml",
+          "mod.wasm",
+          "uses.json"
+        ],
+        "denied_imports": [
+          "ClientHost::clipboard_text",
+          "ClientHost::set_clipboard_text"
+        ],
+        "file": "right_click_crops-2.0.1.hmod",
+        "fixed_id": "right_click_crops",
+        "package_signature_verified": true,
+        "private_sha256": "fd9430fede5d333f1d0b4e565b2749c72104cec15cf001e2658c72a398388b94",
+        "runtime_source_changes": [],
+        "sha256": "e6b741f6d45f0d498eaf8fddbef5a517955befbedacca0093a4a5b3e64d8b1a1",
+        "side": "both",
+        "size": 2989232,
+        "used_entries": 233,
+        "version": "2.0.1"
+      }
+    },
+    "registry_sha256": "541794a494751b20e4f38886de8976c413069f7957194940e5a45d9a331e8385",
+    "target": "official-five",
+    "target_calls_sha256": "aae30f8035f400e53e55331925fc527ccea892a0c6903305d8f8925eb9f3c723",
+    "target_loads_by_use": true
+  },
+  "client": {
+    "base": "nightly-2026-12-28-a397cae",
+    "compiled": 33,
+    "defaults": {
+      "changed": [
+        "options.txt"
+      ],
+      "missing": [],
+      "resource_packs_match": true,
+      "resource_selection": {
+        "expected": [
+          "file/elevator-chunkmap.zip",
+          "file/infinity-xnet.zip",
+          "file/infinity-layers.zip"
+        ],
+        "inactive": [],
+        "matches": true,
+        "selected": [
+          "file/elevator-chunkmap.zip",
+          "file/infinity-xnet.zip",
+          "file/infinity-layers.zip"
+        ]
+      }
+    },
+    "embedded_assets_verified": 15,
+    "enabled": 119,
+    "engine": "native-a397cae-6b9bec872f73",
+    "excluded": [],
+    "libraries": 35,
+    "runtime": {
+      "client_only": 15,
+      "enabled_mods": 119,
+      "hyacinth_verified": true,
+      "placements_verified": 6,
+      "recipe_viewer": "jei_hzn",
+      "registrations": {
+        "bound": 98,
+        "definitions": 98,
+        "originals": 4,
+        "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+      },
+      "server_set": 104,
+      "texture_layers": {
+        "declarations": 6,
+        "fallback": false,
+        "providers": [
+          "expandeddelight",
+          "farmersdelight",
+          "things",
+          "toms_storage"
+        ]
+      },
+      "toggle": "key.keyboard.keypad.0",
+      "tooltip": "jade_horizon",
+      "verified_wasm_archives": {
+        "jade_horizon": "0.1.4"
+      }
+    },
+    "version": "0.1.0-experimental.119.8.12"
+  },
+  "cold_no_game": {
+    "error": "error: ClickThrough: Incompatible WebAssembly mod: imports removed host calls (ClientHost::clipboard_text, ClientHost::set_clipboard_text) and needs a rebuild.",
+    "instances": [
+      "horizon"
+    ],
+    "search": "Works"
+  },
+  "retry_after_nightly": {
+    "after_refresh": {
+      "enabled": 86,
+      "held_native": 33,
+      "instances": 1,
+      "selected": false,
+      "verified": 119
+    },
+    "first_error": "ClickThrough",
+    "first_registered": false,
+    "game": "nightly-2026-12-28-a397cae"
+  },
+  "solo": {
+    "clickthrough": {
+      "normal": "container",
+      "sneak": "playing",
+      "title": "Chest"
+    },
+    "clumps": {
+      "collected_at": [
+        171.5,
+        110.5,
+        160.5
+      ],
+      "merged": [
+        5
+      ],
+      "remaining": 0,
+      "spawned": [
+        2,
+        3
+      ],
+      "xp": [
+        0,
+        5
+      ]
+    },
+    "crops": {
+      "after": {
+        "minecraft:wheat": 1,
+        "minecraft:wheat_seeds": 3
+      },
+      "before": {},
+      "block": "minecraft:wheat[age=0]"
+    },
+    "doors": {
+      "control": [
+        true,
+        false
+      ],
+      "paired": [
+        true,
+        true
+      ]
+    },
+    "exit": 0,
+    "mode": "assisted survival",
+    "saved": {
+      "blocks": {
+        "chest": {
+          "id": "minecraft:chest",
+          "properties": {
+            "facing": "south",
+            "type": "single",
+            "waterlogged": "false"
+          }
+        },
+        "left_door": {
+          "id": "minecraft:oak_door",
+          "properties": {
+            "facing": "south",
+            "half": "lower",
+            "hinge": "right",
+            "open": "true",
+            "powered": "false"
+          }
+        },
+        "right_door": {
+          "id": "minecraft:oak_door",
+          "properties": {
+            "facing": "south",
+            "half": "lower",
+            "hinge": "left",
+            "open": "true",
+            "powered": "false"
+          }
+        },
+        "wall_sign": {
+          "id": "minecraft:oak_wall_sign",
+          "properties": {
+            "facing": "south",
+            "waterlogged": "false"
+          }
+        },
+        "wheat": {
+          "": "minecraft:wheat"
+        }
+      },
+      "chest_items": {
+        "minecraft:stone": 3
+      },
+      "coordinates": {
+        "chest": [
+          163,
+          110,
+          160
+        ],
+        "left_door": [
+          160,
+          110,
+          158
+        ],
+        "right_door": [
+          161,
+          110,
+          158
+        ],
+        "wall_sign": [
+          163,
+          110,
+          161
+        ],
+        "wheat": [
+          157,
+          110,
+          160
+        ]
+      },
+      "inventory": {
+        "minecraft:stone": 1,
+        "minecraft:wheat": 1,
+        "minecraft:wheat_seeds": 3
+      },
+      "level_dat_sha256": "5fabb323d1c43e6ddc8d430c4ea9c3755a04bd93c8bfbe315578bc8c1480476e",
+      "world": "MaxFive",
+      "xp_total": 5
+    },
+    "scroller": {
+      "off": [
+        {
+          "chest": 4,
+          "held": 0
+        },
+        {
+          "chest": 4,
+          "held": 0
+        }
+      ],
+      "on": [
+        {
+          "chest": 4,
+          "held": 0
+        },
+        {
+          "chest": 3,
+          "held": 1
+        }
+      ]
+    }
+  },
+  "stock_cached_cli": {
+    "embedded_assets_verified": 15,
+    "enabled": 86,
+    "held_native": [
+      "bigreactors",
+      "carryon",
+      "computercraft",
+      "craftingpad",
+      "dimstorage",
+      "easymagic",
+      "elevatorid",
+      "enderstorage",
+      "expandeddelight",
+      "farmersdelight",
+      "functionalstorage",
+      "gateways",
+      "grindenchantments",
+      "integrateddynamics",
+      "ironfurnaces_foundry",
+      "jei_hzn",
+      "lootr",
+      "mekanism",
+      "mekanismtools",
+      "mininggadgets",
+      "mysticalagriculture",
+      "occultism_horizon",
+      "powah",
+      "radiantgear",
+      "rftoolsbase",
+      "rftoolsbuilder",
+      "storagedelight",
+      "things",
+      "toms_storage",
+      "trinkets",
+      "universalbonemeal",
+      "xnet",
+      "yungsbridges"
+    ],
+    "id": "horizon_infinity_max",
+    "instance": "pack:horizon_infinity_max",
+    "ok": true,
+    "registrations": {
+      "definitions": 98,
+      "originals": 4,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    },
+    "selected_version": "nightly-2026-12-28-a397cae",
+    "selection_checks": 2,
+    "sha256": "c5e53202c9c8d1ddbe033892bd9cb651cc270c6bd247d5a931ea059983cd7bc9",
+    "target": "official-five",
+    "verified": 119,
+    "version": "0.1.0-experimental.119.8.12"
+  },
+  "stock_public_cli": {
+    "discovered_editions": [
+      "horizon_infinity",
+      "horizon_infinity_max",
+      "horizon_infinity_plus"
+    ],
+    "embedded_assets_verified": 15,
+    "enabled": 86,
+    "held_native": [
+      "bigreactors",
+      "carryon",
+      "computercraft",
+      "craftingpad",
+      "dimstorage",
+      "easymagic",
+      "elevatorid",
+      "enderstorage",
+      "expandeddelight",
+      "farmersdelight",
+      "functionalstorage",
+      "gateways",
+      "grindenchantments",
+      "integrateddynamics",
+      "ironfurnaces_foundry",
+      "jei_hzn",
+      "lootr",
+      "mekanism",
+      "mekanismtools",
+      "mininggadgets",
+      "mysticalagriculture",
+      "occultism_horizon",
+      "powah",
+      "radiantgear",
+      "rftoolsbase",
+      "rftoolsbuilder",
+      "storagedelight",
+      "things",
+      "toms_storage",
+      "trinkets",
+      "universalbonemeal",
+      "xnet",
+      "yungsbridges"
+    ],
+    "id": "horizon_infinity_max",
+    "instance": "pack:horizon_infinity_max",
+    "ok": true,
+    "public_downloads": 89,
+    "public_signatures_verified": 11,
+    "registrations": {
+      "definitions": 98,
+      "originals": 4,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    },
+    "selected_version": "nightly-2026-12-28-a397cae",
+    "selection_checks": 2,
+    "sha256": "c5e53202c9c8d1ddbe033892bd9cb651cc270c6bd247d5a931ea059983cd7bc9",
+    "target": "official-five",
+    "verified": 119,
+    "version": "0.1.0-experimental.119.8.12"
+  },
+  "stock_ui": {
+    "desktop_clicks": false,
+    "launcher": "0.2.151",
+    "sha256": "c5e53202c9c8d1ddbe033892bd9cb651cc270c6bd247d5a931ea059983cd7bc9",
+    "signed_in": false,
+    "source": "ec103f73863e7c82b0de8d8499a990bf75b0d7a1",
+    "target": "0.1.0-experimental.119.8.12",
+    "theme_flags": {
+      "blocky": {
+        "enabled": 86,
+        "held_native": 33,
+        "home_selected": true,
+        "log_sha256": "6ae9692f90650444aa378ed7e1ddc10ca07d85b53c6118e71fe49833b883e8b4",
+        "originals": 4,
+        "public_downloads": 89,
+        "publisher_signatures": 11,
+        "record_at_100": true,
+        "search": "Max 119",
+        "selected_in_stock_cli": true,
+        "selected_version": "nightly-2026-12-28-a397cae",
+        "sidebar_handler": true,
+        "single_installable_result": true,
+        "verified": 119
+      },
+      "glass": {
+        "enabled": 86,
+        "held_native": 33,
+        "home_selected": true,
+        "log_sha256": "5c701ffb38de08086541aaa9eeeb342a28079da15295d70b254d7e0ed007589c",
+        "originals": 4,
+        "public_downloads": 89,
+        "publisher_signatures": 11,
+        "record_at_100": true,
+        "search": "Max 119",
+        "selected_in_stock_cli": true,
+        "selected_version": "nightly-2026-12-28-a397cae",
+        "sidebar_handler": true,
+        "single_installable_result": true,
+        "verified": 119
+      }
+    },
+    "window": "GPUI TestAppContext"
+  },
+  "upgrade": {
+    "archive_count": 119,
+    "changed": {
+      "clickthrough": {
+        "after": {
+          "kind": "mod",
+          "sha256": "f5c54cd4aeb5e41de7812b78b045857d51ce4317c73e0818ac290ce9fdbb4173",
+          "version": "0.3.1"
+        },
+        "before": {
+          "kind": "mod",
+          "sha256": "cfe64900c31268ddb4cb623ba2738251583f309671fbbaf9faaba8097850bfeb",
+          "version": "0.3.1+infinity.1"
+        }
+      },
+      "clumps": {
+        "after": {
+          "kind": "mod",
+          "sha256": "43af825f42673998c648483b5d8b74984f60c7f0b84f4df23b332aafe09f7929",
+          "version": "26.3.2"
+        },
+        "before": {
+          "kind": "mod",
+          "sha256": "f5d0dd4116070f737bfe683e778c82ab09d2a3f7d3a5b5ceb26e46cf9eb58c82",
+          "version": "26.3.2+infinity.1"
+        }
+      },
+      "item_scroller": {
+        "after": {
+          "kind": "mod",
+          "sha256": "997fbf4f3165ff218d791ff7f6fa9821e51d7aa98e668c2e54b28cb89908facb",
+          "version": "0.5.1"
+        },
+        "before": {
+          "kind": "mod",
+          "sha256": "262564e4c3ac519fb456e076ea85eda460c21d92772822c7eefbb43a9c7406a0",
+          "version": "0.5.1+infinity.1"
+        }
+      },
+      "nismos_better_double_doors": {
+        "after": {
+          "kind": "mod",
+          "sha256": "309b65e6f4e4734cf7c135b9577d5a4d7a786db5e4b11c10f1473516bbc64be0",
+          "version": "1.0.1"
+        },
+        "before": {
+          "kind": "mod",
+          "sha256": "f738d63c3c47dc736efe702d72d1656bc3ca3fed3faa518213eb70b684fcbb4b",
+          "version": "1.0.1+infinity.1"
+        }
+      },
+      "right_click_crops": {
+        "after": {
+          "kind": "mod",
+          "sha256": "e6b741f6d45f0d498eaf8fddbef5a517955befbedacca0093a4a5b3e64d8b1a1",
+          "version": "2.0.1"
+        },
+        "before": {
+          "kind": "mod",
+          "sha256": "fd9430fede5d333f1d0b4e565b2749c72104cec15cf001e2658c72a398388b94",
+          "version": "2.0.1+infinity.1"
+        }
+      }
+    },
+    "enabled_after": 85,
+    "jade_disabled": true,
+    "linked_engine_files_unchanged": true,
+    "native_consent_written": false,
+    "native_held": 33,
+    "old_active_versions_remaining": 0,
+    "preserved": {
+      "horizon-mods.txt": true,
+      "options.txt": true,
+      "saves/upgrade-marker/keep.txt": true
+    },
+    "selected": true
+  }
+}

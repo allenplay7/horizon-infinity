@@ -1085,5 +1085,35 @@
     "jei_source": "166d75b6024e1035f24ecebe3616ffe5f738eeee22ad53a0bdce8eeb978e54d5",
     "sha256": "770928b40c1483c678e24644cd09cb43b2d2adb502fd823f73325871f5109fb8",
     "version": "0.1.0-experimental.119.8.11"
+  },
+  "official-five": {
+    "base": "nightly-2026-12-28-a397cae",
+    "description": "Private Max 119 for Horizon Nightly 2026-12-28 (a397cae), Minecraft 26.4.1. Build all 33 native mods before Play.",
+    "overlay_sha256": "c659ff12d9954db94313a36fe8321ded68beb118bc836107579311874c7fedcd",
+    "sdk": "a397caeaceaf33013856fcc42e439022effa5edb",
+    "replace": {
+      "clickthrough": {
+        "version": "0.3.1",
+        "sha256": "f5c54cd4aeb5e41de7812b78b045857d51ce4317c73e0818ac290ce9fdbb4173"
+      },
+      "clumps": {
+        "version": "26.3.2",
+        "sha256": "43af825f42673998c648483b5d8b74984f60c7f0b84f4df23b332aafe09f7929"
+      },
+      "item_scroller": {
+        "version": "0.5.1",
+        "sha256": "997fbf4f3165ff218d791ff7f6fa9821e51d7aa98e668c2e54b28cb89908facb"
+      },
+      "nismos_better_double_doors": {
+        "version": "1.0.1",
+        "sha256": "309b65e6f4e4734cf7c135b9577d5a4d7a786db5e4b11c10f1473516bbc64be0"
+      },
+      "right_click_crops": {
+        "version": "2.0.1",
+        "sha256": "e6b741f6d45f0d498eaf8fddbef5a517955befbedacca0093a4a5b3e64d8b1a1"
+      }
+    },
+    "version": "0.1.0-experimental.119.8.12",
+    "sha256": "c5e53202c9c8d1ddbe033892bd9cb651cc270c6bd247d5a931ea059983cd7bc9"
   }
 }

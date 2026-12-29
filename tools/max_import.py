@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import runpy
+import shutil
 import subprocess
 import tomllib
 from urllib.parse import urlsplit
@@ -156,9 +157,46 @@ def verify_download_trust(home, public_files):
     return sum(bool(file.get("signature")) for file in public_files.values())
 
 
-def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_index=None):
+def stage_nightly(source, launcher_home, tag):
+    """Reuse a stock Windows game release in a fresh QA profile, without user state."""
+    source = Path(source).resolve(strict=True)
+    required = (".installed", "horizon-client.exe")
+    if source.name != tag or not all((source / name).is_file() and not (source / name).is_symlink()
+                                     for name in required):
+        raise ValueError(f"Expected an installed Horizon release folder named {tag}")
+    destination = launcher_home / "versions" / tag
+    destination.mkdir(parents=True)
+    for name in (*required, ".horizon-game-architecture.json", "dxcompiler.dll", "horizon-ctl.exe",
+                 "horizon-server.exe", "horizon-prepare.exe", "horizon-wasm-std.wasm", "research-lock.json"):
+        path = source / name
+        if path.is_symlink() or not path.is_file():
+            continue
+        dest = destination / name
+        # The launcher only reads release binaries during a modpack import.
+        if path.suffix in {".exe", ".dll", ".wasm"}:
+            try:
+                dest.hardlink_to(path)
+                continue
+            except OSError:
+                pass  # Different volumes or a filesystem without hard links.
+        shutil.copyfile(path, dest)
+
+
+def select_nightly(command, tag):
+    """Refresh the signed version list so the launcher can look up WASM compatibility."""
+    versions = command("versions", "versions")
+    if not any(row["tag"] == tag and row["installed"] for row in versions):
+        raise ValueError(f"Stock Horizon does not recognize the installed Nightly {tag}")
+    if (command("nightly", "settings", "selected-version", tag).get("selected_version") != tag
+            or command("settings", "settings").get("selected_version") != tag):
+        raise ValueError(f"Stock Horizon did not retain Nightly {tag}")
+
+
+def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_index=None, nightly=None):
     if target not in TARGETS:
         raise ValueError("Expected a stock Max target")
+    if target == "official-five" and nightly is None:
+        raise ValueError("The official-five target needs --nightly for Horizon's WASM compatibility check")
     launcher = Path(launcher).resolve(strict=True)
     index_path = Path(index_path).resolve(strict=True)
     output = Path(output).absolute()
@@ -198,6 +236,10 @@ def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_in
             return json.loads(result.stdout)
 
     try:
+        if nightly is not None:
+            tag = TAB["metadata"](target)["base"]
+            stage_nightly(nightly, output / "launcher", tag)
+            select_nightly(command, tag)
         fresh = command("fresh", "instance", "list")
         if any(row["id"] == INSTANCE for row in fresh):
             raise ValueError("The isolated launcher already has Max registered")
@@ -211,6 +253,8 @@ def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_in
         command("install", "mods", "install", PACK, "--source", "horizon", read_json=False)
         installed_instance(command("installed", "instance", "list"), home)
         receipt = TAB["verify_install"](home, target, data)
+        if nightly is not None:
+            receipt["selected_version"] = tag
         if public_files is not None:
             receipt["public_downloads"] = len(public_files)
             receipt["public_signatures_verified"] = verify_download_trust(home, public_files)
@@ -244,12 +288,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--launcher", type=Path, required=True)
     parser.add_argument("--index", type=Path, required=True)
+    parser.add_argument("--nightly", type=Path, help="Existing installed Windows game release folder for isolated QA")
     parser.add_argument("--public-index", type=Path, help="Reviewed snapshot used by max_catalog.py")
     parser.add_argument("--target", choices=TARGETS, default="loot")
     parser.add_argument("--output", type=Path, required=True, help="New short directory with an existing parent")
     args = parser.parse_args(argv)
     try:
-        report = smoke(args.launcher, args.index, args.target, args.output, public_index=args.public_index)
+        report = smoke(args.launcher, args.index, args.target, args.output, public_index=args.public_index,
+                       nightly=args.nightly)
     except (OSError, KeyError, TypeError, ValueError, BadZipFile) as error:
         parser.exit(1, f"Max import smoke test failed: {error}\n")
     print(json.dumps(report, indent=2))

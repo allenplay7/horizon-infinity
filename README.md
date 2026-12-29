@@ -8,7 +8,7 @@ Open **Mods → Horizon → Modpacks**, search for **Horizon Infinity**, and cho
 
 ![Infinity Core, Resonance Relay, silver ingot, refined glowstone ingot and Frontier Beacon Core](integrations/textures/infinity-items.png)
 
-**[Max 119 through Modpacks](registry/max-tab.md)** · Public Max still installs 56 mods. The [private 119.8.11 preview](registry/max-tab.md#119811-with-jei-and-jade) installs all 119 through stock Horizon Launcher 0.2.151 using 84 public releases and 35 local files. Use a fresh profile, review the 33 native mods and build them before Play. In [solo tests](tests/max-jei-grid.json), JEI filled both crafting grids and stopped offering the nine-ingot transfer in the player inventory. Jade identified the Iron Furnace after reloading. [Furnace XP](tests/max-intake.json) · [Earlier multiplayer and smithing tests](registry/max-tab.md#11989-in-multiplayer).
+**[Max 119 through Modpacks](registry/max-tab.md)** · Public Max still installs 56 mods. The [private 119.8.12 preview](registry/max-tab.md#119812-with-five-more-public-releases) uses stock Horizon Launcher 0.2.151 with 89 public releases and 30 local files. Install and select Nightly `a397cae` first. Import Max in a fresh profile, review the 33 native projects and build them before Play. [JEI and Jade](tests/max-jei-grid.json) · [Two guests and a furnace restart](tests/max-relay.json) · [Five official mod tests](tests/max-official-five.json).
 
 **[Download RC3 for full Outlands and Workshop](https://github.com/allenplay7/horizon-infinity/releases/download/v0.1.0-rc.3/Horizon-Infinity-0.1.0-rc.3.zip)** · [What changed and how to update](docs/rc3.md) · [Windows setup](docs/setup.md)
 

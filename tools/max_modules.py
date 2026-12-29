@@ -269,7 +269,7 @@ def main():
     parser.add_argument("--world-packs", type=Path,
                         help="Directory of the five locked local world ZIPs for verifying the companion")
     parser.add_argument("--target", choices=TARGETS, default="registered",
-                        help="Use grid for 119.8.11, intake for 119.8.10 or feedback for 119.8.9")
+                        help="Use official-five for 119.8.12, grid for 119.8.11 or intake for 119.8.10")
     parser.add_argument("--output", type=Path,
                         help="New directory for the 12 verified local modules in a reference-based target")
     args = parser.parse_args()
