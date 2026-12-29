@@ -1,0 +1,87 @@
+"""Assemble the offline quest map from the exact Max advancements and field guide."""
+import argparse
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "progression"
+PAGE = ROOT / "docs" / "atlas.html"
+
+
+def read(name):
+    return json.loads((SRC / name).read_bytes())
+
+
+def catalog():
+    chapters = read("atlas-routes.json")
+    guides = read("atlas-guides.json")
+    installed = read("atlas-advancements.json")
+    legacy = {g["id"]: g for c in read("chapters.json")["chapters"] for g in c["goals"]}
+    by_id = {key.partition(":")[2]: key for key in installed}
+    if len(by_id) != len(installed):
+        raise ValueError("Duplicate advancement suffix")
+    expected = set(by_id) - {"root", "quartermaster"}
+    listed = set()
+    for chapter in chapters:
+        if len(chapter["nodes"]) != 6:
+            raise ValueError("Each map needs six positions")
+        for index, goal in enumerate(chapter["nodes"]):
+            key = goal["id"]
+            parents = goal["from"]
+            if (key in listed or bool(parents) != bool(index)
+                    or any(not 0 <= n < index for n in parents)
+                    or len(set(parents)) != len(parents)):
+                raise ValueError(f"Invalid route at {key}")
+            listed.add(key)
+            guide = guides[key]
+            if len(guide["steps"]) != 3 or not all([guide["intro"], *guide["steps"], guide["tip"]]):
+                raise ValueError(f"Missing instructions for {key}")
+            goal.update(guide)
+            old = legacy.get(key, {})
+            if key in expected:
+                advancement = by_id[key]
+                data = installed[advancement]
+                if data["xp"] != old.get("xp", data["xp"]):
+                    raise ValueError(f"XP mismatch for {key}")
+                goal.update(advancement=advancement, xp=data["xp"], items=data["items"],
+                            name=data["title"], counts=data["item_counts"])
+                if old.get("lootr_claims"):
+                    goal["claims"] = old["lootr_claims"]
+            elif not old or old.get("items") or old.get("lootr_claims"):
+                raise ValueError(f"Missing advancement for {key}")
+            else:
+                goal.update(manual=old["text"], items=[], xp=0)
+            if "legacy" in old:
+                goal["legacy"] = old["legacy"]
+            if "gate" in old:
+                goal["gate"] = old["gate"]
+            if old.get("steps"):
+                goal["extra"] = {"title": old["guide"], "steps": old["steps"]}
+    if (set(guides) != listed or listed != expected | set(legacy)
+            or len(expected) != 36 or len(listed) != 48):
+        raise ValueError("Guide and Max progression no longer agree")
+    return chapters
+
+
+def render():
+    doc = (SRC / "atlas.html").read_text(encoding="utf8")
+    data = json.dumps(catalog(), ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    for key, value in [("DATA", data), *[(name, (SRC / name).read_text(encoding="utf8"))
+                                         for name in ("atlas.css", "atlas-icons.js", "atlas-machines.js", "atlas.js")]]:
+        marker = "<!-- " + key + " -->"
+        if doc.count(marker) != 1:
+            raise ValueError(f"Invalid marker {key}")
+        doc = doc.replace(marker, value)
+    return doc.encode("utf8")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    content = render()
+    if args.check:
+        if not PAGE.exists() or PAGE.read_bytes() != content:
+            parser.exit(1, "Regenerate docs/atlas.html with python tools/build_atlas.py\n")
+    else:
+        PAGE.write_bytes(content)

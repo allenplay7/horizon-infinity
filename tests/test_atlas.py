@@ -1,0 +1,129 @@
+import contextlib
+import io
+import json
+from pathlib import Path
+import re
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import build_atlas
+import build_atlas_game
+
+
+class AtlasTests(unittest.TestCase):
+    def test_route_coverage_and_rewards(self):
+        chapters = build_atlas.catalog()
+        self.assertEqual([len(chapter["nodes"]) for chapter in chapters], [6] * 8)
+        nodes = [node for chapter in chapters for node in chapter["nodes"]]
+        self.assertEqual(len({node["id"] for node in nodes}), 48)
+        installed = build_atlas.read("atlas-advancements.json")
+        actual = {node["advancement"]: node for node in nodes if "advancement" in node}
+        roots = {"infinity_expedition:root", "infinity_expedition_harvest:quartermaster"}
+        self.assertEqual(set(actual), set(installed) - roots)
+        self.assertEqual(sum(node["xp"] for node in nodes), 439)
+        for identifier, node in actual.items():
+            self.assertEqual(node["xp"], installed[identifier]["xp"], identifier)
+            self.assertEqual(node["items"], installed[identifier]["items"], identifier)
+            self.assertEqual(node["counts"], installed[identifier]["item_counts"], identifier)
+        manual = [node for node in nodes if "manual" in node]
+        self.assertEqual(len(manual), 12)
+        self.assertTrue(all(node["xp"] == 0 and not node["items"] for node in manual))
+        self.assertEqual([node["id"] for node in manual if node.get("gate")], ["closed_fuel_cycle"])
+        self.assertEqual(sorted(node["claims"] for node in nodes if "claims" in node), [1, 10, 25, 50, 100])
+        self.assertEqual(sorted(node["legacy"] for node in nodes if "legacy" in node), list(range(7)))
+
+    def test_duplicate_route_ids_are_rejected(self):
+        read = build_atlas.read
+
+        def with_duplicate(path):
+            result = read(path)
+            if path == "atlas-routes.json":
+                result[0]["nodes"][1]["id"] = result[0]["nodes"][0]["id"]
+            return result
+
+        with patch.object(build_atlas, "read", side_effect=with_duplicate), self.assertRaisesRegex(
+            ValueError, "Invalid route"
+        ):
+            build_atlas.catalog()
+
+    def test_saved_game_receipt_matches_both_catalogs(self):
+        receipt = json.loads((ROOT / "tests/max-quest-atlas.json").read_bytes())
+        lock = json.loads((ROOT / "registry/max-quest-atlas-trial.json").read_bytes())
+        self.assertEqual(receipt["sha256"], lock["sha256"])
+        self.assertEqual(receipt["version"], lock["version"])
+        quests = [node for chapter in build_atlas.catalog() for node in chapter["nodes"]]
+        auto = {node["advancement"] for node in quests if "advancement" in node}
+        guest = receipt["guest"]
+        self.assertEqual(set(guest["completed"]), auto)
+        import open_atlas
+        self.assertEqual(set(open_atlas.ADVANCEMENTS), auto)
+        self.assertEqual(guest["total_xp"], sum(node["xp"] for node in quests))
+        self.assertEqual(guest["quest_cards_opened"], len(quests))
+        self.assertEqual(guest["saved_lootr_goals"], sum("claims" in node for node in quests))
+
+    def test_browser_output_matches_catalog(self):
+        rendered = build_atlas.render()
+        self.assertEqual(build_atlas.PAGE.read_bytes(), rendered)
+        payloads = re.findall(
+            r'<script\b[^>]*\btype=["\']application/json["\'][^>]*>(.*?)</script>',
+            rendered.decode("utf-8"),
+            re.DOTALL,
+        )
+        self.assertIn(build_atlas.catalog(), [json.loads(payload) for payload in payloads])
+        for marker in ("DATA", "atlas.css", "atlas-icons.js", "atlas-machines.js", "atlas.js"):
+            self.assertNotIn(f"<!-- {marker} -->".encode(), rendered)
+
+    def test_rust_table_uses_same_catalog_and_links(self):
+        source = build_atlas_game.render().decode("utf-8")
+        blocks = source.split("            Quest {\n")[1:]
+        chapters = build_atlas.catalog()
+        routes = [(node, chapter["nodes"]) for chapter in chapters for node in chapter["nodes"]]
+        self.assertEqual(source.count("    Chapter {\n"), 8)
+        self.assertEqual(len(blocks), len(routes))
+        identifiers = re.findall(r'^\s+id: "([^"]+)",$', source, re.MULTILINE)
+        self.assertEqual(len(set(identifiers)), len(routes))
+        field_icons = []
+        for block, (node, chapter_nodes) in zip(blocks, routes, strict=True):
+            self.assertIn(f"reward_xp: {node['xp']},", block)
+            if "advancement" in node:
+                self.assertIn(f'id: "{node["advancement"]}",', block)
+            else:
+                icon = re.search(r'^\s+icon: "([^"]+)",$', block, re.MULTILINE).group(1)
+                self.assertTrue(icon.startswith("minecraft:"), node["id"])
+                self.assertNotEqual(icon, "minecraft:book")
+                field_icons.append(icon)
+            if node["from"]:
+                parent = chapter_nodes[node["from"][0]]
+                self.assertIn(f'previous: Some("{build_atlas_game.quest_id(parent)}")', block)
+            else:
+                self.assertIn("previous: None", block)
+            for item in node["items"]:
+                self.assertIn(build_atlas_game.item_requirement(item, node["counts"][item]), block)
+        self.assertEqual(len(set(field_icons)), 12)
+        self.assertIn('id: "manual:shelter"', source)
+        self.assertIn('id: "planned:closed_fuel_cycle"', source)
+        self.assertIn('previous: Some("infinity_workshop_capstone:deep_access")', source)
+        self.assertEqual(source.count("previous: None"), 8)
+
+    def test_rust_generator_writes_and_detects_stale_table(self):
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "quests.rs"
+            argv = ["build_atlas_game.py", str(output)]
+            with patch.object(sys, "argv", argv):
+                build_atlas_game.main()
+            self.assertEqual(output.read_bytes(), build_atlas_game.render())
+            with patch.object(sys, "argv", [*argv, "--check"]):
+                build_atlas_game.main()
+                output.write_text("stale", encoding="utf-8")
+                with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as failure:
+                    build_atlas_game.main()
+            self.assertEqual(failure.exception.code, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

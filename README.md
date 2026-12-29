@@ -2,6 +2,10 @@
 
 An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage network, explore new structures or start a factory.
 
+**[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [How to use it](registry/max-tab.md#quest-atlas-in-max-119826)
+
+Travel from your first camp to the Infinity Core across eight chapters. Search for a machine, pin your next craft or check which ingredients to keep together. In private Max 119.8.26, press **J** in the world to see your milestones and turn through the guide.
+
 **[Install with Horizon Launcher](registry/README.md#install-with-horizon-launcher)** · [Choose a launcher edition](registry/README.md#launcher-editions) · [Outlands mod list](registry/README.md#included-mods)
 
 Open **Mods → Horizon → Modpacks**, search for **Horizon Infinity**, and choose **Import as an instance** once. Check Home for your selected instance and its installed mods. If the catalog still offers Import, check the sidebar before importing again. On Launcher 0.2.147, use **Play** on the installed pack row because Home can still point at the previous instance.

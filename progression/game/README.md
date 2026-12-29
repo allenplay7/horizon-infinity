@@ -1,0 +1,26 @@
+# Building the in-game Atlas
+
+The Atlas runs inside `infinity_local_world_registrations` 0.1.9 for the Max 119.8.26 candidate. Its Rust UI lives under `progression/game/src`. The browser and game both use the progression catalog in `progression/`. Make milestone and guide changes there, then regenerate the browser page and stage the game build.
+
+Use Python 3.11 or newer and the local Max 119.8.25 archives. The preview cache labels the pack `042.hpack` and World Registrations `049.hmod`. Staging verifies the pack's SHA-256, then verifies the World Registrations archive against the pin inside that pack. The step layers the Rust sources and generated quest table over the original registration payload in a new local working directory. Keep that directory outside the checkout.
+
+From the pack root, with the preview cache beside it, run the following commands.
+
+```powershell
+python -B tools/stage_atlas.py ../Max119-Preview/119.8.25/files/042.hpack ../Max119-Preview/119.8.25/files/049.hmod ../atlas-build
+Set-Location ../atlas-build
+cargo-horizon-mod horizon-mod build --wasm
+```
+
+The build uses Horizon Nightly SDK `a397caeaceaf33013856fcc42e439022effa5edb`, with the matching Rust `1.99.1` toolchain used for the candidate. Use the matching Horizon CLI and SDK cache. The build writes `target/horizon-mod/infinity_local_world_registrations.hmod`. The build command generates the WASM and its manifest metadata. The stage command produces only the source build tree.
+
+Verify the inputs and generated content from the pack root.
+
+```powershell
+python -B tools/check_atlas_advancements.py ../Max119-Preview/119.8.25/files/042.hpack
+python -B tools/build_atlas.py --check
+python -B tools/build_atlas_game.py ../atlas-build/src/quests.rs --check
+python -B -m unittest discover -s tests -p test_stage_atlas.py
+```
+
+Rebuilds can reuse the local SDK and Cargo caches. The parent archive supplies all local `data/` and `assets/` entries and the original JAR references. Keep those inputs in the local build directory with their included notices.

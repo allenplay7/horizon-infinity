@@ -137,13 +137,21 @@ APIARY_PROVIDER = "7b461a7023b0e48bae3f65daffe122567b05f859f45e1a3f1b34ca052325f
 PATCH_VERSION = "0.1.8"
 PATCH_PROVIDER = "cb6860b04a28a0bf460ae2dd06f09e885668fe8beee42d359960a030b722e186"
 PATCH_ADDITIONS = "1d123b11c94a8820e69e29908694a3a8024101288fbf1783b08fa3ee3daad7b4"
-TOP_POWAH_VERSIONS = (ORCHARD_VERSION, APIARY_VERSION, PATCH_VERSION)
+QUEST_ATLAS = json.loads(
+    (Path(__file__).resolve().parents[1] / "registry/max-quest-atlas-trial.json").read_bytes()
+)
+ATLAS_VERSION = QUEST_ATLAS["world_registrations"]["version"]
+ATLAS_PROVIDER = QUEST_ATLAS["world_registrations"]["sha256"]
+PATCH_VERSIONS = (PATCH_VERSION, ATLAS_VERSION)
+APIARY_VERSIONS = (APIARY_VERSION, *PATCH_VERSIONS)
+TOP_POWAH_VERSIONS = (ORCHARD_VERSION, *APIARY_VERSIONS)
 ORCHARD_BASE_MEMBERS = "4d175e205e93e91094b709ed9fb91d56dcc948e6500db6fcdab9a6238c8f05aa"
-GARDEN_PROVIDERS = (GARDEN_PROVIDER, ORCHARD_PROVIDER, APIARY_PROVIDER, PATCH_PROVIDER)
+GARDEN_PROVIDERS = (GARDEN_PROVIDER, ORCHARD_PROVIDER, APIARY_PROVIDER, PATCH_PROVIDER, ATLAS_PROVIDER)
 STRUCTURE_PROVIDERS = (STRUCTURE_PROVIDER, *GARDEN_PROVIDERS)
 GEM_PROVIDERS = {
     GEM_PROVIDER: "0.1.2", STRUCTURE_PROVIDER: "0.1.3", GARDEN_PROVIDER: "0.1.5",
     ORCHARD_PROVIDER: ORCHARD_VERSION, APIARY_PROVIDER: APIARY_VERSION, PATCH_PROVIDER: PATCH_VERSION,
+    ATLAS_PROVIDER: ATLAS_VERSION,
 }
 REGIONS = "regions_unexplored"
 SIGNED_REGIONS = "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e"
@@ -360,9 +368,11 @@ def gem_features(package, manifest):
         raise ValueError("Changed World Registrations code, references or licensing")
     names = set(package.namelist())
     version = manifest["version"]
+    if version == ATLAS_VERSION:
+        extra.update(("src/quests.rs", "src/world.rs"))
     garden = version in (GEM_PROVIDERS[GARDEN_PROVIDER], *TOP_POWAH_VERSIONS)
-    added = apiary_additions(package) if version in (APIARY_VERSION, PATCH_VERSION) else set()
-    if version == PATCH_VERSION:
+    added = apiary_additions(package) if version in APIARY_VERSIONS else set()
+    if version in PATCH_VERSIONS:
         added.update(patch_additions(package))
     if garden:
         garden_additions(package, version=version)
@@ -377,6 +387,8 @@ def gem_features(package, manifest):
             or any(not f.startswith(prefix) or not f.endswith(".json") for f in files)):
         raise ValueError("Expected exactly 28 embedded Silent Gems definitions")
     base = ORCHARD_BASE_MEMBERS if version in TOP_POWAH_VERSIONS else GEM_MEMBERS
+    if version == ATLAS_VERSION:
+        base = QUEST_ATLAS["base_members_sha256"]
     if member_checksum(package, names - added - {"horizon-mod.toml"}) != base:
         raise ValueError("Changed original World Registrations payload")
     return {name[len(prefix):]: package.read(name) for name in files}
@@ -397,9 +409,9 @@ def verify_gem_provider(payload):
 def normalize_placements(original, package, *, garden=False, version="0.1.5"):
     """Compare every overlay record to its source-derived repair."""
     excluded = set(garden_layout(version).values()) if garden else set()
-    if version == PATCH_VERSION:
+    if version in PATCH_VERSIONS:
         excluded.update(patch_additions(package))
-    if version in (APIARY_VERSION, PATCH_VERSION):
+    if version in APIARY_VERSIONS:
         excluded.update(apiary_additions(package))
         verify_apiary_placements(original, package)
     members = structure_members(package, excluded=excluded)
@@ -463,7 +475,7 @@ def structure_placements(home):
     original = (mods / f"{STRUCTURES}.hmod").read_bytes()
     digest = sha256(provider).hexdigest()
     if digest not in STRUCTURE_PROVIDERS:
-        raise ValueError("Expected reviewed World Registrations 0.1.3, 0.1.5, 0.1.6, 0.1.7 or 0.1.8")
+        raise ValueError("Expected reviewed World Registrations 0.1.3 or 0.1.5–0.1.9")
     if sha256(original).hexdigest() != SIGNED_STRUCTURES:
         raise ValueError("Changed signed Repurposed Structures archive")
     verify_gem_provider(provider)

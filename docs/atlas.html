@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1522">
+<title>Quest Atlas · Horizon Infinity</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:dark;--ink:#0e1724;--light:#f9f4e6;--gold:#f3c378;--mint:#73dfc4;
+  --sub:#a1b1c4;--line:#27364a;--l:clamp(222px,18.5vw,300px);--r:clamp(316px,25vw,405px);
+  --pad:clamp(19px,1.7vw,31px);--serif:Georgia,"Times New Roman",serif
+}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--ink);color:var(--light);font:14px/1.48 "Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,summary,label{cursor:pointer}
+button{border:0;background:none;padding:0;transition:background .15s,color .15s;display:inline-flex;justify-content:center;align-items:center;gap:9px}
+button:hover,summary:hover{color:var(--gold)}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+a{color:var(--gold)}
+[hidden]{display:none!important}
+small,.eyebrow,#switch,summary{font:bold 10.5px/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.eyebrow{color:var(--sub);display:flex;align-items:center;gap:10px}
+.eyebrow:after{content:'';background:var(--line);height:1px;flex:1}
+.pixel{width:32px;height:32px;flex:none;filter:drop-shadow(0 2px 1px #03091788)}
+i{display:inline-flex;flex:none}
+i svg{height:18px;width:18px;vertical-align:middle}
+.line,.actions,.pair,.brand,nav,#bar,#legend,.chapterHeading,.questRow,.row,.item{display:flex;align-items:center}
+.line,.chapterHeading,.questRow,#legend{justify-content:space-between;gap:10px}
+#bar{height:74px;background:#0a111c;border-bottom:1px solid #354155;position:relative;z-index:2}
+.brand{width:var(--l);padding-left:var(--pad);gap:12px;line-height:1.1}
+.brand .pixel{width:41px;height:41px;filter:drop-shadow(0 0 9px #47dffc5b)}
+.brand h1{font:normal 26px/1.1 var(--serif)}
+.brand small{font-size:9px;letter-spacing:.18em}
+nav{height:100%;gap:27px;margin-left:calc(var(--pad) + 6px)}
+nav button{height:100%;position:relative;font-size:15px;font-weight:600;color:var(--sub)}
+nav button[aria-pressed=true]{color:var(--gold)}
+nav button[aria-pressed=true]:after{content:"";position:absolute;inset:auto -4px 0;height:2px;background:var(--gold);box-shadow:0 -3px 13px #f0ae4577}
+.actions{margin-left:auto;gap:14px;padding-right:var(--pad)}
+.actions button,.pair button,.square,#dismiss,#back,#info{border:1px solid #334055;border-radius:7px;min-height:35px;color:#c9d5e4;background:#152133;min-width:35px}
+.actions button{padding:0 14px;height:38px;font-weight:600;font-size:13px}
+#search{color:#aebbcf;background:#0d1724;font-weight:400}
+kbd{padding:0 6px;margin-left:18px;border-radius:4px;border:1px solid #364255;font-size:12px;color:#a4b6cc}
+#load{color:#f5deb5;border-color:#766044;background:#292524}
+#profile{max-width:160px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.pair button:hover,.square:hover,.actions button:hover,#dismiss:hover,#load:hover,#info:hover{color:var(--gold);border-color:var(--gold)}
+main{height:calc(100dvh - 74px);display:grid;grid-template-columns:var(--l) minmax(0,1fr) var(--r);min-height:610px}
+aside,#journal,#content{scrollbar-width:thin;scrollbar-color:#3d4e60 transparent}
+#chapters{border-right:1px solid #334055;padding-top:clamp(18px,3vh,38px);display:flex;flex-direction:column;background:#0e1724;overflow:auto}
+#chapters h2{padding:0 var(--pad);margin-bottom:14px}
+#list{display:grid;grid-template-rows:repeat(8,minmax(52px,1fr));max-height:735px;flex:1;padding:0 11px;gap:3px}
+.row{width:100%;text-align:left;justify-content:flex-start;padding:10px 12px;gap:13px;position:relative;border:1px solid transparent;border-radius:8px;line-height:1.3;color:#d7e1ea}
+.row:hover,.questRow:hover{background:#1b283a;color:white}
+.row .pixel{height:31px;width:31px}
+.row[aria-current=true]{background:linear-gradient(108deg,#393337,#23262c);border-color:#765e45;color:#ffe3b0}
+.row[aria-current=true]:before{content:'';background:var(--gold);position:absolute;left:-1px;top:19%;bottom:19%;width:3px;border-radius:0 3px 3px 0}
+.row .name{display:block;flex:1;min-width:0;font-weight:600;font-size:clamp(13px,1vw,15px)}
+.bar{display:block;height:4px;border-radius:3px;background:#303e50;overflow:hidden}
+.bar u{display:block;background:var(--mint);height:100%;border-radius:inherit}
+.row .bar{margin-top:7px;height:3px}
+.row[aria-current=true] .bar{background:#554b42}
+.row em{color:var(--sub);font:12px/1.3 "Segoe UI",system-ui;white-space:nowrap}
+#progress{margin-top:auto;padding:clamp(14px,3vh,34px) var(--pad);font-size:13px;border-top:1px solid var(--line)}
+#progress b{font:21px var(--serif);color:var(--gold)}
+#progress .bar{margin:10px 0 9px;height:5px}
+#progress p{color:var(--sub);font-size:12px}
+#area{position:relative;isolation:isolate;overflow:hidden;background:#0a1622}
+#sky,#area:after,#map,#journal{position:absolute;inset:0}
+#sky{background:url("images/atlas-valley.png") 50% 48%/cover no-repeat;z-index:-2;transition:filter .5s}
+#area:after{content:"";z-index:-1;background:linear-gradient(180deg,#070f1ed9,#0d1b2c4a 22%,#04162529 48%,#04152744 77%,#07101dd6),radial-gradient(ellipse,#040c190a 35%,#03091755)}
+#map{display:flex;flex-direction:column;overflow:auto}
+.chapterHeading{align-items:flex-start;padding:clamp(18px,3.4vh,45px) clamp(19px,2.3vw,45px) 0;text-shadow:0 2px 7px #000}
+#switch{display:flex;letter-spacing:.19em;gap:5px}
+#switch i svg{width:14px;height:14px}
+.chapterHeading h2,#journal h2{font:normal clamp(32px,3.05vw,56px)/1.14 var(--serif);letter-spacing:-.02em;color:#fff5df;margin:5px 0}
+.chapterHeading p{font-size:clamp(13px,1vw,16px);color:#e2e9f3;max-width:40em}
+.pair{gap:7px}
+.pair button,#info{background:#091524a6;border-color:#adccdb58}
+#chart{position:relative;flex:1;margin:0 auto;width:min(100%,1040px);min-height:414px;container-type:size}
+#trails{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#trails path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke:#0b1725c4;stroke-width:6}
+#trails .thread{stroke:#edd4a5;stroke-width:2;stroke-dasharray:4 6}
+#trails .lit{stroke:var(--mint);stroke-dasharray:none}
+.node{position:absolute;transform:translate(-50%,-50%);--size:clamp(48px,min(11cqh,10.5cqw),95px);width:var(--size);height:var(--size);border-radius:50%;box-shadow:0 4px 9px #000b,0 0 0 3px #071423;background:linear-gradient(#40536b,#182333 67%);border:2px solid #92a4b3;color:white}
+.node:before,.node:after{position:absolute;content:"";inset:4px;border-radius:50%;border:1px solid #ffffff3b;pointer-events:none}
+.node:after{inset:-7px;border-color:transparent}
+.node .pixel{width:66%;height:66%;transition:transform .18s}
+.node:hover .pixel,.node:focus-visible .pixel{transform:scale(1.12)}
+.node:hover{border-color:var(--gold)}
+.node.done{background:linear-gradient(#1e4c52,#0f202f);border-color:var(--mint)}
+.node[aria-pressed=true]{border-color:#ffdb8c;background:linear-gradient(#65432b,#272432);box-shadow:0 0 0 3px #412e20,0 0 22px 6px #ffb33777,0 4px 8px #071423}
+.node[aria-pressed=true]:after{border:1px solid #ffdc94}
+.node[aria-pressed=true]:before{border-color:#ffdd8d66}
+.node strong{display:none}
+.node[aria-pressed=true] strong{display:block;width:10px;height:10px;background:#ffe39a;position:absolute;top:-12px;transform:rotate(45deg);box-shadow:0 0 8px #f90;border:2px solid #8e5a24}
+.node .label{position:absolute;top:calc(100% + 8px);white-space:nowrap;padding:3px 10px 4px;background:#07111de8;border-radius:6px;box-shadow:0 1px 4px #0007;font-size:clamp(12px,2.15cqw,15px);color:#edf3fc;line-height:1.28;font-weight:600;text-shadow:0 1px 3px black}
+.node[aria-pressed=true] .label{color:#ffe5aa;background:#2d211bfa;box-shadow:0 0 0 1px #b78d52,0 2px 5px #17101c88}
+.node .badge{background:var(--mint);color:#091521;border-radius:22px;padding:3px;border:2px solid #0a1421;position:absolute;top:-4px;right:-6px}
+.badge svg{width:12px;height:12px;stroke-width:3}
+.node.pinned .badge{background:#ffd18a}
+.node.future{filter:grayscale(1)}
+#legend{padding:8px clamp(12px,2vw,36px) 14px;justify-content:center;gap:clamp(14px,2vw,34px);color:#d5deed;font-size:12px;text-shadow:0 2px 4px #000}
+#legend span{display:flex;align-items:center;gap:7px}
+#legend b{width:10px;height:10px;border:2px solid var(--gold);border-radius:50%;background:#372823}
+#legend span:nth-child(2) b{border-color:#adbdd0;background:#142031}
+#legend span:nth-child(3) b{border-color:var(--mint);background:#133337}
+#info{min-width:27px;min-height:27px;border-radius:24px;border:0}
+#details{border-left:1px solid #334055;display:flex;flex-direction:column;overflow:auto;background:linear-gradient(180deg,#162234 0%,#101a29 41%,#0f1826)}
+.body{padding:clamp(17px,2.7vh,36px) var(--pad) 20px;flex:1}
+#details .line small{display:flex;gap:7px;align-items:center;font-size:10px}
+#details h2{font:normal clamp(29px,2.3vw,41px)/1.1 var(--serif);margin:12px 0 10px}
+#details p,#content p{color:#bdc9d8;line-height:1.58}
+#details .eyebrow{margin:clamp(18px,3vh,32px) 0 12px}
+.square[aria-pressed=true]{color:var(--gold);border-color:#c79658;background:#463424}
+#back{display:none}
+#reward{font-weight:600;font-size:13px;display:inline-flex;gap:6px;align-items:center;color:var(--mint);margin-top:12px}
+#reward .pixel{width:17px;height:17px}
+.item{background:#19273a;border:1px solid #2c3d54;border-radius:7px;gap:11px;padding:6px 11px;margin:6px 0;min-height:41px;font-size:13px;font-weight:600;color:#eef2f7}
+.item .pixel{width:24px;height:24px}
+.item b{margin-left:auto;color:#cbd8e8;font-weight:500}
+.steps{display:grid;gap:12px;font-size:13.5px}
+.steps label{display:flex;align-items:flex-start;gap:11px;line-height:1.5;color:#dbe4ee}
+.steps label:hover{color:white}
+.steps label:has(:checked){color:var(--mint)}
+input[type=checkbox]{cursor:pointer;appearance:none;margin:3px 0 0;width:15px;height:15px;flex:none;border:1px solid #67809b;background:#0c1522;border-radius:4px;display:grid;place-content:center}
+input[type=checkbox]:checked{background:var(--mint);border-color:var(--mint)}
+input[type=checkbox]:checked:after{content:"";border:solid #0d1c24;border-width:0 2px 2px 0;width:4px;height:8px;transform:rotate(45deg) translate(-1px,-1px)}
+details{padding:12px 13px;margin-top:19px;border-radius:7px;font-size:13px;background:#1d2939}
+summary{line-height:1.5;font-size:11px;letter-spacing:.09em}
+details p,details ol{margin-top:8px}
+ol{padding-left:16px}
+li{margin:8px 0;color:#c9d4e1}
+.foot{margin-top:auto;padding:16px var(--pad);border-top:1px solid var(--line);background:#0d1622;text-align:center}
+.foot p{font-size:12px;margin-top:7px}
+.cta{min-height:43px;width:100%;background:linear-gradient(#ffda98,#eeb465);color:#32200f;font-weight:bold;border-radius:7px;border:1px solid #ffdd9f;box-shadow:0 2px 9px #03070f55}
+.cta:hover{background:#ffdfa5;color:#261600}
+.undo{margin-top:10px;color:var(--sub);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+#journal{padding:var(--pad);background:#0c1724ed;overflow:auto}
+#journal h2{margin:10px 0 16px}
+#journal .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{background:#233146;padding:6px 12px;border-radius:6px;font-size:13px}
+.filters button[aria-pressed=true]{color:var(--gold);background:#45382e}
+.questRow{text-align:left;width:100%;justify-content:flex-start;gap:14px;padding:12px 7px;border-bottom:1px solid #304256}
+.questRow span{flex:1}
+.questRow em{display:block;font-size:12px;font-style:normal;color:var(--sub)}
+.questRow i{color:var(--mint)}
+dialog{padding:0;max-height:84dvh;width:min(510px,94vw);background:#111d2d;border:1px solid #4b5b6d;border-radius:13px;color:inherit;box-shadow:0 22px 80px #000a}
+dialog::backdrop{background:#030a15b8;backdrop-filter:blur(4px)}
+dialog .line{padding:17px 22px;border-bottom:1px solid var(--line)}
+dialog h2{font:26px var(--serif)}
+#content{padding:18px 22px;overflow:auto;max-height:calc(84dvh - 80px)}
+#content p{margin-bottom:14px}
+#content .row{margin:4px 0}
+#content input[type=search],#content input[type=text]{width:100%;background:#0a1421;border:1px solid #425570;border-radius:7px;padding:10px 14px;font:inherit;margin:4px 0 12px}
+#content input[type=file]{width:100%;margin-top:8px}
+#content .eyebrow{margin:16px 0 8px}
+#content label{display:block;margin:12px 0}
+#error{color:#ffaf9b}
+#notice{position:fixed;z-index:4;bottom:24px;left:50%;transform:translateX(-50%);border-radius:7px;color:#ecfffa;background:#173d40;border:1px solid #427467;box-shadow:0 8px 30px #0006;padding:11px 19px;text-align:center;pointer-events:none}
+#notice:empty{display:none}
+@media(min-width:1051px) and (max-width:1210px){
+  :root{--l:203px;--r:296px;--pad:16px}
+  .row{gap:9px;padding:7px}.row .pixel{width:26px;height:26px}
+}
+@media(max-height:800px){
+  #bar{height:62px}main{height:calc(100dvh - 62px);min-height:570px}
+  .chapterHeading{padding-top:16px}.chapterHeading h2{font-size:32px}
+  #progress{padding:13px var(--pad)}#list{gap:1px}.row{padding-top:5px;padding-bottom:5px}
+  #details .eyebrow{margin:16px 0 9px}.item{padding:4px 9px;min-height:35px}
+  .body{padding-top:14px;padding-bottom:14px}#details h2{margin:5px 0 8px}#reward{margin-top:8px}
+  .steps{gap:9px}details{margin-top:13px;padding:9px 12px}.foot{padding-block:12px}
+}
+@media(max-width:1050px){
+  :root{--r:320px}
+  main{grid-template-columns:minmax(0,1fr) var(--r)}
+  #chapters{display:none}nav{margin-left:16px}.brand{width:auto}
+  #switch{border-bottom:1px dotted #e2bf77;padding-bottom:2px}
+  #search span,kbd{display:none}
+}
+@media(max-width:800px){
+  main{display:block;height:auto}
+  #area{height:calc(100svh - 63px);min-height:630px}
+  #bar{height:63px}.brand h1{font-size:20px}.brand small{font-size:8px}
+  .brand{gap:8px;padding-left:14px}
+  .brand .pixel{width:30px;height:30px}nav{gap:15px}
+  .actions{padding-right:12px;gap:8px}.actions button{padding:0 9px}
+  #details{min-height:0;border-left:0;border-top:1px solid #334055}
+  .body,.foot{margin:0 auto;width:min(100%,550px)}.body{padding-top:22px}
+  #back{display:flex;width:100%;margin:22px 0 8px}
+  #legend{padding-bottom:12px}.chapterHeading h2{font-size:33px}
+  .chapterHeading p{font-size:14px}.node{--size:clamp(44px,min(11cqh,14cqw),76px)}
+}
+@media(max-width:595px){
+  #load span,nav i,.brand small{display:none}
+  nav button{font-size:13px}.brand h1{font-size:18px}.actions button{height:33px;padding:0 7px}
+  .brand{gap:5px;padding-left:10px}.brand .pixel{width:24px;height:24px}
+  .actions{gap:5px;padding-right:8px}nav{gap:12px;margin-left:auto}
+  .pair button{min-height:30px;min-width:30px}
+  .chapterHeading{position:relative;display:block;padding:20px 16px 0}.pair{position:absolute;top:10px;right:14px}
+  .chapterHeading h2{margin-top:11px;font-size:30px}
+  .node .label{font-size:12px;padding:3px 7px;white-space:normal;width:max-content;max-width:37cqw}
+  #notice{width:89%}#chart{min-height:440px}
+}
+@media(max-width:365px){.brand .pixel{display:none}#legend{font-size:11px;gap:9px}.brand h1{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+</head>
+<body>
+<header id="bar">
+  <div class="brand"><span id="sigil"></span><div><small>Horizon Infinity</small><h1>Quest Atlas</h1></div></div>
+  <nav aria-label="Views">
+    <button id="mapTab" aria-pressed="true"><i data-icon="map"></i>Map</button>
+    <button id="journalTab" aria-pressed="false"><i data-icon="book"></i>Journal</button>
+  </nav>
+  <div class="actions">
+    <button id="search"><i data-icon="search"></i><span>Search quests</span><kbd>/</kbd></button>
+    <button id="load"><i data-icon="load"></i><span id="profile">Load progress</span></button>
+  </div>
+</header>
+<main>
+  <aside id="chapters">
+    <h2 class="eyebrow">Chapters</h2>
+    <div id="list"></div>
+    <div id="progress"></div>
+  </aside>
+  <section id="area" aria-label="Quest map">
+    <div id="sky"></div>
+    <div id="map">
+      <div class="chapterHeading">
+        <div>
+          <button id="switch"><span id="number"></span><i data-icon="down"></i></button>
+          <h2 id="title"></h2>
+          <p id="subtitle"></p>
+        </div>
+        <div class="pair">
+          <button id="prev" aria-label="Previous chapter"><i data-icon="left"></i></button>
+          <button id="next" aria-label="Next chapter"><i data-icon="right"></i></button>
+        </div>
+      </div>
+      <div id="chart"></div>
+      <div id="legend"><span><b></b>Selected</span><span><b></b>Open</span><span><b></b>Complete</span>
+        <button id="info" aria-label="How progression works"><i data-icon="help"></i></button>
+      </div>
+    </div>
+    <div id="journal" hidden></div>
+  </section>
+  <aside id="details" aria-label="Quest details"></aside>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="line"><h2 id="modalTitle"></h2><button aria-label="Close" id="dismiss"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="notice" role="status"></div>
+<noscript>Enable JavaScript for the interactive map.</noscript>
+<!-- LOCAL_SAVES -->
+<script id="catalog" type="application/json">[{"name":"First light","subtitle":"Build a camp, gather metals and put your first machines to work.","icon":"fire","hue":0,"nodes":[{"id":"camp_kit","title":"Camp kit","icon":"fire","from":[],"intro":"Put the first workbench somewhere you can find after dark.","steps":["Turn a log into planks, then make a table and sticks.","Use a wooden pickaxe to mine three cobblestone for a stone pickaxe.","Mine coal or smelt a log into charcoal to make torches."],"tip":"Make spare torches before taking the table below ground.","advancement":"infinity_expedition:camp_kit","xp":5,"items":["minecraft:crafting_table","minecraft:stone_pickaxe","minecraft:torch"],"name":"Camp kit","counts":{"minecraft:crafting_table":{"min":1},"minecraft:stone_pickaxe":{"min":1},"minecraft:torch":{"min":1}}},{"id":"shelter","title":"First shelter","icon":"house","from":[0],"intro":"Make a safe place to return to before following the ores underground.","steps":["Build inside a hill or along a wall near wood and water.","Light the entrance and leave a clear path to your bed.","Sleep once and mark the door with a waypoint or landmark."],"tip":"Put an empty chest by the door for supplies you lose often.","manual":"Build a lit shelter, make a bed and mark home on the map.","items":[],"xp":0,"legacy":0},{"id":"measured_cut","title":"An iron vein","icon":"pick","from":[0],"intro":"An iron vein can supply the first hopper and tools.","steps":["Carry torches and a stone pickaxe down a stairway you can retrace.","Mine the exposed iron and leave a pillar to mark the passage.","Smelt five raw iron and reserve the ingots for a hopper."],"tip":"A hopper also uses a chest, so bring logs back with the ore.","manual":"Mine an iron vein and leave a support pillar. Smelt enough iron for a hopper.","items":[],"xp":0,"legacy":1},{"id":"quartz_survey","title":"Quartz survey","icon":"crystal","from":[1],"intro":"Certus quartz puts your first processors within reach.","steps":["Put a compass in the Charger. Turn the Crank on top with an empty hand, pausing between turns.","Retrieve the Meteorite Compass. Look for Certus Quartz near a meteorite and mine the Mysterious Cube without Silk Touch for its presses.","Bring the presses home and use JEI to trace an Engineering Processor."],"tip":"An empty hand retrieves the compass. If it has no target, explore new chunks.","manual":"Locate certus quartz. Use the recipe viewer to trace a path to a processor.","items":[],"xp":0,"legacy":3},{"id":"conductors","title":"Conductors","icon":"ingot","from":[2],"intro":"Keep a small stock of the metals and dust used throughout the workshop.","steps":["Mine iron and copper with a stone pickaxe or better.","Take an iron pickaxe when digging deep enough to find redstone ore.","Smelt both metals and open a machine recipe to trace its ingredients."],"tip":"Press U over a material in JEI to see where it goes.","advancement":"infinity_expedition:conductors","xp":8,"items":["minecraft:iron_ingot","minecraft:copper_ingot","minecraft:redstone"],"name":"Conductors","counts":{"minecraft:iron_ingot":{"min":1},"minecraft:copper_ingot":{"min":1},"minecraft:redstone":{"min":1}}},{"id":"workshop","title":"Workshop fittings","icon":"anvil","from":[3,4],"intro":"Leave room above and below the furnace for automation.","steps":["Craft a furnace from eight cobblestone and a chest from eight planks.","Use five iron ingots and another chest to craft the hopper.","Place the chest where you can open it beside the furnace line."],"tip":"Bring a second hopper later so the line can load and unload.","advancement":"infinity_expedition:workshop","xp":8,"items":["minecraft:furnace","minecraft:hopper","minecraft:chest"],"name":"Workshop fittings","counts":{"minecraft:furnace":{"min":1},"minecraft:hopper":{"min":1},"minecraft:chest":{"min":1}}}]},{"name":"Harvest & home","subtitle":"Grow a reliable food supply and turn your harvest into travel rations.","icon":"wheat","hue":-33,"nodes":[{"id":"pack_the_bench","title":"Pack the bench","icon":"bench","from":[],"intro":"Carry a work surface and give your first base some dedicated storage.","steps":["Find both recipes in JEI before using your last oak planks.","Craft the pad and oak drawer, then take them to camp together.","Use the pad for field repairs and assign the drawer to common components."],"tip":"Keep logs and spare planks in the drawer for replenishing camp supplies.","advancement":"infinity_expedition_harvest:pack_the_bench","xp":3,"items":["craftingpad:craftingpad","storagedelight:oak_drawer"],"name":"Pack the Bench","counts":{"craftingpad:craftingpad":{"min":1},"storagedelight:oak_drawer":{"min":1}}},{"id":"field_trial","title":"Field trial","icon":"wheat","from":[0],"intro":"A modest field can keep food coming between trips.","steps":["Till rows beside water and plant wheat seeds, carrots and potatoes separately.","Harvest mature crops and replant immediately so the rows keep producing.","Set a chest at the field edge and reserve some of each crop."],"tip":"Leave walking paths between rows to make harvesting and replanting easier.","advancement":"infinity_expedition:field_trial","xp":8,"items":["minecraft:wheat","minecraft:carrot","minecraft:potato"],"name":"Field trial","counts":{"minecraft:wheat":{"min":1},"minecraft:carrot":{"min":1},"minecraft:potato":{"min":1}}},{"id":"supper_station","title":"Supper station","icon":"pot","from":[0],"intro":"Leave a corner of camp for meal prep before you run farther afield.","steps":["Place the Cutting Board beside your ingredients, with room to use a knife.","Put the Cooking Pot above a heat source where it will stay supplied.","Keep a chest nearby for raw produce and completed meals."],"tip":"Gather both workstations in your inventory before placing them for the advancement.","advancement":"infinity_expedition_harvest:supper_station","xp":4,"items":["farmersdelight:cutting_board","farmersdelight:cooking_pot"],"name":"Supper Station","counts":{"farmersdelight:cutting_board":{"min":1},"farmersdelight:cooking_pot":{"min":1}}},{"id":"compost_loop","title":"Compost loop","icon":"leaf","from":[1],"intro":"Turn spare seeds into a steady supply of bone meal.","steps":["Point an input hopper into the top of the composter for spare seeds.","Place an output hopper below and aim it into a chest.","Load the input and use the bone meal on a separate crop."],"tip":"Reserve enough seeds to replant before feeding the surplus to the composter.","manual":"Set up input and output hoppers around a composter. Convert surplus seeds into bone meal and use it on a second crop.","items":[],"xp":0},{"id":"road_rations","title":"Road rations","icon":"bread","from":[2],"intro":"Cook something you can carry between the workshop and the next ruin.","steps":["Set a Cooking Pot over a heat source and open it.","Load one cabbage and one carrot by hand. A potato or beetroot also works as the filling.","Collect the cooked Cabbage Rolls and save some for your next trip."],"tip":"This meal needs no serving bowl.","advancement":"infinity_expedition_harvest:road_rations","xp":5,"items":["farmersdelight:cabbage_rolls"],"name":"Road Rations","counts":{"farmersdelight:cabbage_rolls":{"min":1}}},{"id":"bulk_workshop","title":"Bulk workshop","icon":"crate","from":[3,4],"intro":"A drawer bank keeps bulk blocks from swallowing your digital storage.","steps":["Place the Simple Compacting Drawer next to your growing bank of drawers.","Connect the Storage Controller to the same drawer arrangement and try depositing items.","Use a single compressible material to learn what the drawer can withdraw."],"tip":"Gather both blocks in your inventory before placing them for the advancement.","advancement":"infinity_expedition_harvest:bulk_workshop","xp":7,"items":["functionalstorage:storage_controller","functionalstorage:simple_compacting_drawer"],"name":"Bulk Workshop","counts":{"functionalstorage:storage_controller":{"min":1},"functionalstorage:simple_compacting_drawer":{"min":1}}}]},{"name":"Engines & power","subtitle":"Fuel your first grid, refine alloys and keep a furnace supplied.","icon":"bolt","hue":37,"nodes":[{"id":"local_power","title":"Workshop power","icon":"bolt","from":[],"intro":"The Vibration Chamber can run a small AE2 network on solid fuel.","steps":["Build the Vibration Chamber and Energy Cell using the JEI recipe viewer.","Connect both with ME cable and load coal or charcoal into the chamber.","Let the cell charge before adding the drive and terminal."],"tip":"Keep fuel near the chamber so a long crafting job can finish.","advancement":"infinity_expedition:local_power","xp":12,"items":["ae2:vibration_chamber","ae2:energy_cell"],"name":"Workshop power","counts":{"ae2:vibration_chamber":{"min":1},"ae2:energy_cell":{"min":1}}},{"id":"foundry_upgrade","title":"Furnace upgrade","icon":"furnace","from":[0],"intro":"An iron furnace is easiest to compare before changing the rest of your line.","steps":["Surround a vanilla furnace with eight iron ingots at the crafting table.","Set the Foundry furnace beside the vanilla one with identical starting batches.","Use the same fuel in each and record time and fuel consumed."],"tip":"Keep a vanilla furnace for later comparisons with powered machines.","advancement":"infinity_expedition_frontier:foundry_upgrade","xp":12,"items":["ironfurnaces:iron_furnace"],"name":"Furnace upgrade","counts":{"ironfurnaces:iron_furnace":{"min":1}}},{"id":"heat_power","title":"Heat into power","icon":"fire","from":[0],"intro":"Store some power before sharing a line among several machines.","steps":["Put a Heat Generator beside the work area where cables can reach it.","Connect it to the energy cube with Basic Universal Cable.","Supply fuel or arrange lava safely, then check the cube for input."],"tip":"An empty cube makes a convenient gauge when setting up a new generator.","advancement":"infinity_expedition_mechanical:heat_power","xp":15,"items":["mekanismgenerators:heat_generator","mekanism:basic_universal_cable","mekanism:basic_energy_cube"],"name":"Heat into power","counts":{"mekanismgenerators:heat_generator":{"min":1},"mekanism:basic_universal_cable":{"min":1},"mekanism:basic_energy_cube":{"min":1}}},{"id":"steady_supply","title":"Steady supply","icon":"hopper","from":[1],"intro":"A simple furnace line can run while you sort your inventory.","steps":["Point one hopper into the furnace top and another into an output chest.","Place the output hopper beneath the furnace and load fuel through the side.","Insert a full stack through the top and check the chest afterward."],"tip":"Sneak while placing a hopper against a container so it faces the right way.","manual":"Feed a furnace from a hopper and collect its output in a chest. Run a stack through it unattended.","items":[],"xp":0,"legacy":2},{"id":"first_alloy","title":"First alloy","icon":"alloy","from":[2],"intro":"A little redstone infusion opens up Mekanism's next set of machines.","steps":["Craft a Metallurgic Infuser. Put one copper ingot in its processing input.","Put one redstone dust in the infusion slot on the left and one in the energy slot on the right.","Collect the Infused Alloy. Pick up the Infuser too so you carry both at once."],"tip":"One dust supplies 10 mB of infusion. The other powers the first run without a generator.","advancement":"infinity_expedition_mechanical:first_alloy","xp":12,"items":["mekanism:metallurgic_infuser","mekanism:alloy_infused"],"name":"First alloy","counts":{"mekanism:metallurgic_infuser":{"min":1},"mekanism:alloy_infused":{"min":1}}},{"id":"enrich_and_smelter","title":"Ore processing","icon":"gear","from":[3,4],"intro":"Process a small batch before sending a whole haul through Mekanism.","steps":["Carry both machines together, then connect them to workshop power.","Feed three raw iron to the Enrichment Chamber for four iron dust.","Run the dust through the Energized Smelter and collect four iron ingots."],"tip":"Configure output and input on the two touching faces before enabling auto-eject.","advancement":"infinity_expedition_mechanical:enrich_and_smelter","xp":15,"items":["mekanism:enrichment_chamber","mekanism:energized_smelter"],"name":"Ore into feedstock","counts":{"mekanism:enrichment_chamber":{"min":1},"mekanism:energized_smelter":{"min":1}}}]},{"name":"Digital storage","subtitle":"Bring a network online and teach it to craft on request.","icon":"drive","hue":-7,"nodes":[{"id":"storage_kit","title":"Storage kit","icon":"drive","from":[],"intro":"A starter drive is enough for components and frequently used materials.","steps":["Build the ME Drive, then craft a 1k item cell for it.","Connect the drive and ME Terminal to the same powered cable.","Insert the cell and check that the terminal can accept an item."],"tip":"Keep large cobblestone and dirt stocks in bulk storage to save cell capacity.","advancement":"infinity_expedition:storage_kit","xp":15,"items":["ae2:drive","ae2:item_storage_cell_1k","ae2:terminal"],"name":"Storage kit","counts":{"ae2:drive":{"min":1},"ae2:item_storage_cell_1k":{"min":1},"ae2:terminal":{"min":1}}},{"id":"first_signal","title":"First signal","icon":"terminal","from":[0],"intro":"Check the network with a small deposit you can account for.","steps":["Make sure the ME Drive has a cell and its power source is running.","Deposit a known stack size through the terminal and note the displayed count.","Withdraw part of the stack and check that the inventory count matches."],"tip":"If the terminal is dark, trace the cable back to the power source.","manual":"Power a small ME network and retrieve a stored item through a terminal.","items":[],"xp":0,"legacy":4},{"id":"routing_test","title":"Item routing","icon":"hopper","from":[0],"intro":"Bring finished goods into the network after the furnace line is reliable.","steps":["Point a hopper from the furnace underside into a small buffer chest.","Connect a powered ME Import Bus to the side of the chest.","Smelt a counted batch and check whether the terminal receives the whole output."],"tip":"Start with an empty buffer so unrelated items cannot disguise a missing ingot.","manual":"Connect an import bus to the furnace output. Confirm that its inventory empties and the terminal count rises.","items":[],"xp":0,"legacy":5},{"id":"pattern_workshop","title":"Pattern workshop","icon":"chip","from":[1],"intro":"Give the network a simple recipe before asking it for processors.","steps":["Encode a crafting pattern in the Pattern Encoding Terminal using a familiar recipe.","Put the pattern in a Pattern Provider facing a Molecular Assembler.","Connect the 1k Crafting Storage and request a small batch through your terminal."],"tip":"Leave the drawer of ingredients close by until the first job succeeds.","advancement":"infinity_expedition:pattern_workshop","xp":18,"items":["ae2:pattern_provider","ae2:molecular_assembler","ae2:1k_crafting_storage"],"name":"Pattern workshop","counts":{"ae2:pattern_provider":{"min":1},"ae2:molecular_assembler":{"min":1},"ae2:1k_crafting_storage":{"min":1}}},{"id":"shift_change","title":"Shift change","icon":"clock","from":[2],"intro":"A count at the terminal lets two players verify the same inventory.","steps":["Write down a unique item count and the storage location before leaving.","Rejoin the world and withdraw a single item to check the count changes.","Have a friend deposit that same item and verify both terminals agree."],"tip":"Use a spare stack so the workshop can keep running during the check.","manual":"Record your counts. Save and reload, then repeat the test with a second player.","items":[],"xp":0,"legacy":6},{"id":"bulk_grid","title":"Bulk grid","icon":"circuit","from":[3,4],"intro":"Make the first large craft small enough to diagnose if it stalls.","steps":["Add the 4k Crafting Storage and 16k item cell to your network.","Choose a familiar pattern and stock enough ingredients for 64 finished units.","Request the batch and compare the final terminal count with the starting count."],"tip":"Check the crafting status screen first if the output count stops rising.","advancement":"infinity_expedition:bulk_grid","xp":25,"items":["ae2:4k_crafting_storage","ae2:item_storage_cell_16k"],"name":"Bulk grid","counts":{"ae2:4k_crafting_storage":{"min":1},"ae2:item_storage_cell_16k":{"min":1}}}]},{"name":"The treasure trail","subtitle":"Follow personal loot from the first claim to a hundred caches.","icon":"chest","hue":24,"nodes":[{"id":"lootr_claim_1","title":"First claim","icon":"chest","from":[],"intro":"Start checking structure chests before leaving for the next ruin.","steps":["Look for a Lootr container in a structure such as a dungeon.","Open it yourself and take anything you want for the trip home.","Mark the entrance so you can distinguish this ruin from new ones."],"tip":"Personal claims belong to the player who opens the container.","advancement":"infinity_expedition_frontier:lootr_claim_1","xp":0,"items":[],"name":"First personal claim","counts":{},"claims":1},{"id":"shared_survey","title":"Shared survey","icon":"map","from":[0],"intro":"Two players can use the same Lootr container and compare their supplies.","steps":["Find an unopened Lootr container together and mark its structure on the map.","Open the same container and each remove one item from your personal loot.","Save and return, then compare the slot each player emptied earlier."],"tip":"Write down your own removed item before looking at your friend's result.","manual":"With a second player, locate an unopened Lootr container in a structure. Have each player open the same container and take an item. Save and return to check that each player's claimed slot stays empty.","items":[],"xp":0},{"id":"lootr_claim_10","title":"Ten claims","icon":"bronze","from":[0],"intro":"Make a short circuit through several nearby structures.","steps":["Stock food and torches, and bring a little space for loot.","Open every distinct Lootr container you encounter inside a new structure.","Mark fully searched sites before taking a different route home."],"tip":"Reopening a container you already claimed does not add another claim.","advancement":"infinity_expedition_frontier:lootr_claim_10","xp":0,"items":[],"name":"Ten personal claims","counts":{},"claims":10},{"id":"lootr_claim_25","title":"25 claims","icon":"silver","from":[2],"intro":"Follow a second route once the nearby ruins are searched.","steps":["Take a bed and portable storage before extending your search radius.","Check side rooms and upper floors before leaving each newly found site.","Mark places that still have rooms to search for a return trip."],"tip":"Track your own claims in Statistics when exploring with friends.","advancement":"infinity_expedition_frontier:lootr_claim_25","xp":0,"items":[],"name":"Twenty-five personal claims","counts":{},"claims":25},{"id":"lootr_claim_50","title":"50 claims","icon":"gold","from":[3],"intro":"Turn a distant outpost into a base for repeat expeditions.","steps":["Stock the outpost with food, spare tools and an empty drop chest.","Search fresh structures from the outpost and mark each finished site.","Unload supplies between loops so you can search a little farther."],"tip":"Give unfinished waypoints a different name from fully searched ones.","advancement":"infinity_expedition_frontier:lootr_claim_50","xp":0,"items":[],"name":"Fifty personal claims","counts":{},"claims":50},{"id":"lootr_claim_100","title":"100 claims","icon":"crown","from":[4],"intro":"Plan for several short expeditions across different parts of the map.","steps":["Link your outposts with named waypoints and plan a route beyond them.","Search unexplored areas for structures and open every eligible container you find.","Check your personal progress between loops to decide where to head next."],"tip":"Bring spare food and leave space for items you actually want to keep.","advancement":"infinity_expedition_frontier:lootr_claim_100","xp":0,"items":[],"name":"One hundred personal claims","counts":{},"claims":100}]},{"name":"Beyond the portal","subtitle":"Bind magic to your tools and reach the outer islands.","icon":"book","hue":57,"nodes":[{"id":"enchanting_basics","title":"Enchantment","icon":"book","from":[],"intro":"Use a spare book to learn what your enchanting setup offers.","steps":["Place the table near your workshops and gather lapis and a book.","Put the book and lapis in the table and choose an affordable offer.","Use an anvil to apply the enchanted book to a matching tool."],"tip":"Leave an open block of space between the table and nearby bookshelves.","advancement":"infinity_expedition:enchanting_basics","xp":12,"items":["minecraft:enchanting_table","minecraft:lapis_lazuli","minecraft:book"],"name":"Enchanter's bench","counts":{"minecraft:enchanting_table":{"min":1},"minecraft:lapis_lazuli":{"min":1},"minecraft:book":{"min":1}}},{"id":"nether_samples","title":"Nether samples","icon":"rod","from":[0],"intro":"Make the return trip easy before leaving the portal.","steps":["Record your Nether portal coordinates and bring blocks to mark the return route.","Mine exposed quartz and watch for ledges with lava below them.","Find a Nether fortress and bring a blaze rod home with the quartz."],"tip":"Fight from cover so you can step out of a Blaze's line of sight.","advancement":"infinity_expedition:nether_samples","xp":15,"items":["minecraft:quartz","minecraft:blaze_rod"],"name":"Nether samples","counts":{"minecraft:quartz":{"min":1},"minecraft:blaze_rod":{"min":1}}},{"id":"arcane_network","title":"Arcane network","icon":"potion","from":[0],"intro":"Grow Datura and craft the Dictionary of Spirits before preparing the ritual.","steps":["Purify Impure White Chalk in Spirit Fire and follow the Dictionary's Foliot pattern.","Offer a Chalk Brush, chest, dispenser and hopper in separate Sacrificial Bowls.","Bind the Foliot book with the Dictionary and activate the Golden Sacrificial Bowl."],"tip":"Cycle the Book of Calling in the air. Sneak-use it to set the base and deposit chest, then drop an item nearby.","manual":"Summon a Foliot Janitor in the Occultism native trial and have it deliver an item to your chest.","items":[],"xp":0,"extra":{"title":"Ritual steps","steps":["Craft a Dictionary of Spirits from a book and Datura Seeds. Use Spirit Fire to purify Impure White Chalk.","Follow the Dictionary's Foliot summoning pattern with White Chalk and the Golden Sacrificial Bowl. Craft a Book of Binding: Foliot and combine it with the Dictionary to bind it.","Offer a Chalk Brush, chest, dispenser and hopper in separate Sacrificial Bowls near the circle. Activate the Golden Sacrificial Bowl with the bound Foliot book.","With the Janitor's Book of Calling, use it in the air to cycle modes. Sneak-use it to set a base and then to set a chest as its deposit target. Drop an item near that base and check that the Janitor puts it in the chest."]}},{"id":"field_relay","title":"Field relay","icon":"ender","from":[1],"intro":"Set up a supply link you can open away from the workshop.","steps":["Craft the Ender Chest and Ender Pouch, then bring them to your base.","Match their color code and put a single item in the chest.","Open the pouch farther from camp and check that the item is accessible."],"tip":"Keep the pair together in your inventory before setting up the link.","advancement":"infinity_expedition_harvest:field_relay","xp":6,"items":["enderstorage:ender_chest","enderstorage:ender_pouch"],"name":"Field Relay","counts":{"enderstorage:ender_chest":{"min":1},"enderstorage:ender_pouch":{"min":1}}},{"id":"frequency_route","title":"Frequency route","icon":"portal","from":[2],"intro":"Use a dedicated route to resupply a camp away from home.","steps":["Craft the Dimensional Chest and Tablet using the recipe viewer.","Set up a shared frequency and check that the Tablet opens the chest inventory.","Send one expendable item through before stocking rare ingredients on the route."],"tip":"Write down the frequency so other routes do not mix with this one.","advancement":"infinity_expedition_harvest:frequency_route","xp":8,"items":["dimstorage:dimensional_chest","dimstorage:dimensional_tablet"],"name":"Frequency Route","counts":{"dimstorage:dimensional_chest":{"min":1},"dimstorage:dimensional_tablet":{"min":1}}},{"id":"end_expedition","title":"The End","icon":"eye","from":[3,4],"intro":"Keep a bottle of breath safe before you travel through the gateway.","steps":["Bring empty glass bottles and fill one from the perched dragon's breath cloud.","Build a guarded platform beside the gateway and use a trapdoor to crawl through.","Collect a shell in an End city and bring both items home."],"tip":"Carry a second trapdoor for the return gateway.","advancement":"infinity_expedition:end_expedition","xp":25,"items":["minecraft:dragon_breath","minecraft:shulker_shell"],"name":"End expedition","counts":{"minecraft:dragon_breath":{"min":1},"minecraft:shulker_shell":{"min":1}},"extra":{"title":"Collecting breath and using the End gateway","steps":["Bring glass bottles, building blocks and two wooden trapdoors. Keep a bottle of dragon's breath until you have a shell.","Use a bottle on the breath cloud while the dragon is perched. A cloud left by a fireball did not fill our bottles.","After the fight, build a platform with guardrails beside the small bedrock gateway. Leave a one-block passage into its center.","Stand two blocks from the center, level with the opening. Close a wooden trapdoor at head height to start crawling. Move into the opening in short steps and let each player cross separately.","On full Outlands multiplayer, a pearl can stall until someone loads the other side. If that happens, stay put and have a friend crawl through. The old pearl may teleport you then.","Collect a shulker shell in an End city. Use the second trapdoor for the trip back."]}}]},{"name":"Heavy industry","subtitle":"Run parallel furnaces, separate gases and prepare your control room.","icon":"gear","hue":-41,"nodes":[{"id":"parallel_smelter","title":"Parallel smelting","icon":"furnace","from":[],"intro":"A factory pays off when the input line keeps several slots busy.","steps":["Craft the Basic Smelting Factory and reserve enough power for several slots.","Load two slots with different valid inputs and collect each result separately.","Compare a counted batch with the standalone Energized Smelter before rebuilding the line."],"tip":"Check whether auto-sort is sharing inputs across free slots the way you expect.","advancement":"infinity_expedition_mechanical:parallel_smelter","xp":25,"items":["mekanism:basic_smelting_factory"],"name":"Parallel smelting","counts":{"mekanism:basic_smelting_factory":{"min":1}}},{"id":"split_water","title":"Split water","icon":"water","from":[0],"intro":"Choose where the oxygen will go before the separator starts filling up.","steps":["Connect water and power to the Electrolytic Separator and open its screen.","Attach a Basic Chemical Tank to the oxygen output with a Pressurized Tube.","Run a short batch and confirm hydrogen and oxygen go to separate sides."],"tip":"Keep the hydrogen side clear if a full tank stops production.","advancement":"infinity_expedition_mechanical:split_water","xp":20,"items":["mekanism:electrolytic_separator","mekanism:basic_chemical_tank"],"name":"Split water","counts":{"mekanism:electrolytic_separator":{"min":1},"mekanism:basic_chemical_tank":{"min":1}}},{"id":"uranium_sample","title":"Uranium sample","icon":"uranium","from":[0],"intro":"Keep nuclear feedstock together while you work on the other machinery.","steps":["Use JEI to find the ore and processing recipes for uranium ingots.","Smelt raw uranium or uranium dust in a furnace for your first ingot.","Label a chest and store spare ingots near your other chemical supplies."],"tip":"The advancement only tracks possession of an ingot.","advancement":"infinity_expedition_mechanical:uranium_sample","xp":12,"items":["mekanism:ingot_uranium"],"name":"Uranium sample","counts":{"mekanism:ingot_uranium":{"min":1}}},{"id":"chemical_loop","title":"Oxygen line","icon":"potion","from":[1],"intro":"Follow an iron sample through the oxygen line one stage at a time.","steps":["Supply the Purification Chamber with oxygen from the separator through a Pressurized Tube.","Process one raw iron with oxygen and collect two iron clumps.","Use JEI to follow the clumps into the next machine before scaling up."],"tip":"Keep a spare chest for intermediates until every side is configured.","manual":"Pipe oxygen to a Purification Chamber and run an iron ore sample. Keep the outputs separate until you can account for every stage.","items":[],"xp":0},{"id":"closed_fuel_cycle","title":"Fission plant","icon":"gear","from":[2],"intro":"Plan a future closed fuel cycle. Independent cooling and waste handling still need testing.","steps":["Keep your uranium stock labeled so you can find it later.","Leave spare room near the chemical workshop for future machinery.","Continue the mechanical branch while this fuel cycle is unverified."],"tip":"The uranium milestone is available and can be completed on its own.","manual":"Eventually commission a monitored fission plant with independent cooling and waste storage.","items":[],"xp":0,"gate":"Requires a compatible fission reactor and verified fuel, cooling and waste systems."},{"id":"signal_cabinet","title":"Signal cabinet","icon":"terminal","from":[0],"intro":"The first Beacon component pair combines computing and workshop storage.","steps":["Check both recipes in JEI and prepare their parts at the crafting table.","Craft the Advanced Computer and Tom's Simple Storage Crafting Terminal.","Carry both together, then store them with your other Beacon ingredients."],"tip":"Reserve these components for the Beacon if you use others in a live network.","advancement":"infinity_workshop_capstone:signal_cabinet","xp":6,"items":["computercraft:computer_advanced","toms_storage:ts.crafting_terminal"],"name":"Signal Cabinet","counts":{"computercraft:computer_advanced":{"min":1},"toms_storage:ts.crafting_terminal":{"min":1}}}]},{"name":"The Infinity Core","subtitle":"Gather the rarest components and finish the two master crafts.","icon":"core","hue":18,"nodes":[{"id":"dark_archive","title":"Dark archive","icon":"shard","from":[],"intro":"Treat an Ancient City as a supply run for the final Core.","steps":["Bring wool to build quieter paths between the ruins and nearby chests.","Sneak through the city and look for echo shards in its loot.","Take four shards home and put them aside for the Core recipe."],"tip":"Mark your way out before opening a chest deep inside the city.","advancement":"infinity_expedition:dark_archive","xp":15,"items":["minecraft:echo_shard"],"name":"Dark archive","counts":{"minecraft:echo_shard":{"min":1}}},{"id":"deep_access","title":"Deep access","icon":"pick","from":[0],"intro":"Gather the three components that take you from the workshop into the Nether.","steps":["Craft a White Elevator and set it aside for the Beacon recipe.","Combine three osmium ingots with three glowstone blocks to make three Refined Glowstone Ingots.","Use the ingots and two sticks for the pickaxe, then collect a Netherite Ingot."],"tip":"The Elevator, pickaxe and ingot must be in your inventory together.","advancement":"infinity_workshop_capstone:deep_access","xp":10,"items":["elevatorid:elevator_white","mekanismtools:refined_glowstone_pickaxe","minecraft:netherite_ingot"],"name":"Deep Access","counts":{"elevatorid:elevator_white":{"min":1},"mekanismtools:refined_glowstone_pickaxe":{"min":1},"minecraft:netherite_ingot":{"min":1}}},{"id":"engineering_stock","title":"Engineering stock","icon":"chip","from":[0],"intro":"Count the Core ingredients before starting the last crafting run.","steps":["Make two engineering processors and store them together near the workshop table.","Add four echo shards and a nether star to the same chest.","Keep the chest labeled while building the pair of Resonance Relays."],"tip":"One of each records the inventory milestone. The recipe uses the full stock.","advancement":"infinity_expedition:engineering_stock","xp":30,"items":["ae2:engineering_processor","minecraft:echo_shard","minecraft:nether_star"],"name":"Engineering stock","counts":{"ae2:engineering_processor":{"min":1},"minecraft:echo_shard":{"min":1},"minecraft:nether_star":{"min":1}}},{"id":"beacon_core","title":"Beacon Core","icon":"beacon","from":[1],"intro":"Bring the Signal Cabinet and Deep Access components to one crafting table.","steps":["Put the advanced computer above the Netherite Ingot in the middle column.","Place the terminal to the ingot's left and the White Elevator right.","Put the Refined Glowstone Pickaxe below the ingot and collect the Beacon Core."],"tip":"Open the recipe again in JEI if the result slot stays blank.","advancement":"infinity_workshop_capstone:beacon_core","xp":18,"items":["infinity_workshop_capstone:frontier_beacon_core"],"name":"Frontier Beacon Core","counts":{"infinity_workshop_capstone:frontier_beacon_core":{"min":1}}},{"id":"resonance_relay","title":"Resonance relay","icon":"circuit","from":[2],"intro":"Set up both relays in one trip to the crafting table.","steps":["Set aside four copper ingots and four redstone dust for the pair.","Make two Advanced Components from Infinity Nexus Core and open the relay recipe.","Craft both relays and store them beside the engineering stock for assembly."],"tip":"Carrying one relay records the advancement. The Core uses two.","advancement":"infinity_expedition_core:resonance_relay","xp":15,"items":["infinity_core:relay"],"name":"Resonance relay","counts":{"infinity_core:relay":{"min":1}}},{"id":"infinity_core","title":"Infinity Core","icon":"core","from":[4],"intro":"Lay out a chest beside the table so all nine inputs are close by.","steps":["Put one echo shard in each corner of the crafting grid.","Set engineering processors above and below the star in the middle column.","Add the two Resonance Relays beside the star and take the finished Core."],"tip":"Keep the Core in your inventory until the advancement appears.","advancement":"infinity_expedition_core:infinity_core","xp":50,"items":["infinity_core:infinity_core"],"name":"The Infinity Core","counts":{"infinity_core:infinity_core":{"min":1}}}]}]</script>
+<script>
+'use strict'
+// Original pixel miniatures. Each run of one color becomes a single SVG path.
+const colors={K:'0b1321',N:'263553',D:'48557a',M:'7585aa',S:'b3cbdb',W:'f7fbff',R:'b4344a',O:'f07c36',A:'ffbe4c',Y:'fff09b',B:'3384dd',C:'44dbe0',T:'16867e',G:'85d461',L:'c6f78b',P:'8547b5',V:'ce93ff',H:'8d482f',F:'d79656'}
+const sprites={
+fire:[
+'.........Y......',
+'......A.........',
+'......OAA...A...',
+'...Y..OYA.......',
+'.....OYYAA..O...',
+'...O.OYWAYA.O...',
+'..ROAAYYYOAAO...',
+'..ROOAYWYAAYAR..',
+'..ROAYWWYYAAOR..',
+'...ROAWYYYARO...',
+'....ROAAOOR.....',
+'.KFKHHORRHHHFK..',
+'KHAFHHFKFKHFAHK.',
+'.NHHFKHFHHKHHK..',
+'....KFHKKHHK....',
+'.....KK..KK.....'],
+house:[
+'...........SS...',
+'.......Y..KSN...',
+'......KAOKKDN...',
+'.....KAAORKMN...',
+'....KAAOORRKN...',
+'...KAAOOORRRK...',
+'..KAAOOHHOORRK..',
+'.KAAOOHYAHOORRK.',
+'KOOOHHHYYHHHRRRK',
+'KKHFFHFHHFHFFHKK',
+'..HYYHKKKKHYYH..',
+'..HAYHKFFKHAYH..',
+'..HFFHKFHKHFFH..',
+'..HFFHKFHKHFFH..',
+'..NDDNKHHKNDDN..',
+'.KKKKKKKKKKKKKK.'],
+pick:[
+'................',
+'......NNNNNN....',
+'....NSSSSWSMNK..',
+'...NSMDDMSWSMN..',
+'...MNKKKKFSMSSN.',
+'........FAHMDSN.',
+'.......FAHK.KSN.',
+'......FAHK..KMN.',
+'.....FAHK....NN.',
+'....FAHK.....N..',
+'...FAHK.........',
+'..FAHK..........',
+'.FAHK...........',
+'.HHK............',
+'..K.............',
+'................'],
+crystal:[
+'........K.......',
+'.......KWC......',
+'......KWWCCK....',
+'..W..KWWCCBBK...',
+'.....KWCCBBBK...',
+'...K.KWCBBBK.K..',
+'..KWCKWCBBBKWWK.',
+'.KWWCKWCBBBKCCK.',
+'.KWCCKWCBBKCCBK.',
+'.KCCBKWCBBKBBK..',
+'..KCBKCCBKBBK...',
+'...KBBKBBKBK....',
+'....KBNDDNK.....',
+'.....KNNNK......',
+'................',
+'................'],
+ingot:[
+'................',
+'................',
+'................',
+'.......NNNNNNNK.',
+'......NSWWWSSMK.',
+'.....NSWWWSSMDK.',
+'....NSWWSSMMDDK.',
+'...NSWWSSMMDKK..',
+'..NSWWSSMMDKK...',
+'.KSSSSSMMDKK....',
+'.KMSMMMDDKK.....',
+'.KDDDDDNKK......',
+'..KKKKKK........',
+'................',
+'................',
+'................'],
+anvil:[
+'................',
+'....NNNNNNNNNN..',
+'...NSWWWWWWWSSN.',
+'..KMSMSSSMMSSMN.',
+'KSSKMMMMMMDDDDN.',
+'.NSKDDDDDDDDNN..',
+'..KNDNNNNNNN....',
+'....KNMDDNN.....',
+'.....NMMDNN.....',
+'.....NSMDNN.....',
+'....NSMMDNNN....',
+'..KMSMMDDDDDN...',
+'..KDDDDNNNNNN...',
+'..KKKKKKKKKKK...',
+'................',
+'................'],
+wheat:[
+'...........Y....',
+'........A.YA....',
+'.......AY.Y.AY..',
+'.......AYA.YAA..',
+'.....Y..YFAAA...',
+'....AYY.YA.O....',
+'....AAAAYFAAA...',
+'......FAOAA.....',
+'...YA.YFAOOOO...',
+'...AAAFF........',
+'.....FGGLLGGG...',
+'..L.FGGGGT......',
+'..GFGT..........',
+'..FT............',
+'.FT.............',
+'................'],
+bench:[
+'................',
+'..KKKKKKKKKKKK..',
+'.KAAFKAAFKAAFFK.',
+'.KFFHKFFHKFFHHK.',
+'.KKKKKKKKKKKKKK.',
+'.KAAFKAAFKAAFFK.',
+'.KFFHKFFHKFFHHK.',
+'.KHHHHHHHHHHHHK.',
+'.KAFKKFFFFKKFHK.',
+'.KFFSMKFFKAMFHK.',
+'.KFFMHKFFKFFHHK.',
+'.KFFHHKFFKFFHHK.',
+'.KHHHHHHHHHHHHK.',
+'.KFFHKKKKKKFFHK.',
+'..KKK......KKK..',
+'................'],
+torch:[
+'.........Y......',
+'.......YAA......',
+'......AYYWO.....',
+'......AYYYO.....',
+'......OOAOR.....',
+'......KYYK......',
+'......KFFK......',
+'.....KAFK.......',
+'.....KFH........',
+'....KAFK........',
+'....KFH.........',
+'...KAFK.........',
+'...KFH..........',
+'..KFH...........',
+'..KK............',
+'................'],
+bolt:[
+'........YYYA....',
+'.......YYYA.....',
+'......YWWA......',
+'.....YYWAA......',
+'.....YWAA.......',
+'....YYAA........',
+'...YYWYYYYYYYO..',
+'..YYWYYYYYYAO...',
+'..AAAAAAYYAO....',
+'......AYYAO.....',
+'.....AYYAO......',
+'.....AYAO.......',
+'....AYAO........',
+'...AYO..........',
+'...AO...........',
+'...O............'],
+chest:[
+'................',
+'................',
+'..KKKKKKKKKKKK..',
+'.KYAAAAAAAAAAFK.',
+'.KAFHHHHHHHHOFK.',
+'.KAFHHHHHHHHOFK.',
+'.KFFHHKSSKHHHHK.',
+'.KKKKKSWMSKKKKK.',
+'.KAFHHKMSKHHFHK.',
+'.KAFHHHKKHHHFHK.',
+'.KAFFFFFFFFFFHK.',
+'.KAFHHHHHHHHFHK.',
+'.KFFHHHHHHHHHHK.',
+'..KKKKKKKKKKKK..',
+'................',
+'................'],
+book:[
+'................',
+'..KKK......KKK..',
+'.KYYWKK..KKWYYK.',
+'KAWYYYAKKAYYYWAK',
+'KYWFFYYAAYFFYYAK',
+'KYYYYYYAAYYYYYAK',
+'KYFHFYYAAYYFHYAK',
+'KYYYYYYAAYYYYYAK',
+'KYFFHYYAAYFFFYAK',
+'KYYYYYYAAYYYYYAK',
+'KYYAAAYAAYAAAYAK',
+'KHHHHAYAYAHHHHHK',
+'.KRRRHHHHHRRRRK.',
+'..KKKKROKKKKKK..',
+'......R.........',
+'................'],
+core:[
+'.......W........',
+'......CWC.......',
+'...C..CWC...V...',
+'...VC.CWC.CV....',
+'....BCWCWCB.....',
+'..CBTCWWWCTBC...',
+'.CCCWYWYWYWCCC..',
+'CWYWWYWWWYWWYWYC',
+'.CCCWYWYWYWCCC..',
+'..CBTCWWWCTBC...',
+'....BCWCWCB.....',
+'...VC.CWC.CV....',
+'...V..CWC..V....',
+'......CWC.......',
+'.......W........',
+'................'],
+
+pot:[
+'......S...S.....',
+'....S..W..S.....',
+'....SW....W.....',
+'.....KKKKKK.....',
+'...KKSSSSSSKK...',
+'..KWWSSSSSSSMK..',
+'.KKKKKKKKKKKKKK.',
+'KSSSSSSSSSSSSSMK',
+'KKKSMDDDDDDDMKKK',
+'..KSMDDDDDDDMK..',
+'..KSMDDDDDDMNK..',
+'..KMMDDDDDMNNK..',
+'...KDDDDMNNNK...',
+'...KKKKKKKKKK...',
+'....OOAOOAOO....',
+'...HHHHHHHHHH...'],
+leaf:[
+'.............KK.',
+'..........KKKGK.',
+'.......KKKLLLGK.',
+'.....KKLLLLGGTK.',
+'....KLLLLGLGGTK.',
+'...KLLGLGLGGGTK.',
+'..KLLLGLYGGGTK..',
+'..KLLGLYGGGGTK..',
+'.KLLLLYGGGTTK...',
+'.KGLGYGGGTTK....',
+'.KTGYGGTTKK.....',
+'..KFGTTKK.......',
+'..HFKKK.........',
+'.HF.............',
+'HH..............',
+'................'],
+bread:[
+'................',
+'................',
+'.........KKKK...',
+'.......KKYYYAK..',
+'......KAAHAAAFK.',
+'....KKYYYFAAOFK.',
+'...KYAHAFAAAOHK.',
+'..KYYYYFAAOOHK..',
+'.KYFHAAAAAOHK...',
+'KYYYFAAAOOHK....',
+'KAAAYAAOHKK.....',
+'KFAAAFOHK.......',
+'.KHFFHHK........',
+'..KKKKK.........',
+'................',
+'................'],
+furnace:[
+'.KKKKKKKKKKKKKK.',
+'.KWWSSSSMSSSMMK.',
+'.KSSMDMMMMMDMMK.',
+'.KMDKKKKKKKKDMK.',
+'.KMDKKKKKKKKDMK.',
+'.KSDDDDDDDDDDMK.',
+'.KSSSSMMMMMSSMK.',
+'.KDDDKKKKKKDDMK.',
+'.KMKKKKKKKKKKMK.',
+'.KMKKKOKKAKKKMK.',
+'.KSKRAAKOYAOKDK.',
+'.KSKOYOOAYYOHDK.',
+'.KMHAYYYYAAOHDK.',
+'.KMMDDDDMMMMDDK.',
+'.KKKKKKKKKKKKKK.',
+'................'],
+map:[
+'................',
+'..KKKK....KKKK..',
+'KKYYYYK.KKYAAAK.',
+'KYLLGGYKYCCYYYAK',
+'KAGGGGYYCCYGGYAK',
+'KYGGYAYCCYGGGYAK',
+'KYLYFYCCYYGGGYAK',
+'KYYAYCCYAHYYYYAK',
+'KYAACCYYYYRYRYAK',
+'KYCCCYGYYAYRYAAK',
+'KCCYYGGGYYRYRYAK',
+'KYGYGGGYYAYYYYAK',
+'KYYYAAAAYYYAAAAK',
+'KKKKKKAKKKKKKKAK',
+'......K.......K.',
+'................'],
+crown:[
+'.......KK.......',
+'......KYYK......',
+'..A...KAAK...A..',
+'.AYA..KAAK..AYA.',
+'.KAA.KAYYAK.AAK.',
+'.KAAYAAYYAAYAAK.',
+'..KAYAAAAAAYAK..',
+'..KAAAHHHHAAAK..',
+'..KAYHPVVPHAYK..',
+'..KAAHPWWPHAAK..',
+'..KAAAHPPHAAAK..',
+'..KHHHHHHHHHHK..',
+'..KYYYYYYYYYAK..',
+'..KFAAAAAAAAFK..',
+'...KKKKKKKKKK...',
+'................']
+}
+const variants={
+  silver:['chest',{A:'W',Y:'W',O:'M',H:'D',F:'S'}],
+  bronze:['chest',{A:'F',Y:'A',H:'R',F:'O'}],
+  gold:['chest',{H:'O',F:'A',O:'Y',A:'W'}],
+  ender:['chest',{F:'T',A:'C',H:'N',O:'P',Y:'V'}],
+  copper:['ingot',{S:'F',M:'O',D:'H',W:'Y'}],
+  redstone:['crystal',{B:'R',T:'R',C:'O',W:'A'}]
+}
+const pixelCache=new Map()
+function pixel(name){
+  if (pixelCache.has(name)) return pixelCache.get(name)
+  const [base,palette]=variants[name]||[name,{}]
+  const rows=sprites[base]||machineIcon(base)
+  if(!rows) throw Error('Missing icon '+name)
+  const paths={}
+  rows.forEach((row,y)=>{
+    for(const m of row.matchAll(/([A-Z])\1*/g)){
+      const dye=palette[m[1]]||m[1], count=m[0].length
+      paths[dye]=(paths[dye]||'')+'M'+m.index+' '+y+'h'+count+'v1h-'+count+'Z'
+    }
+  })
+  const svg='<svg class="pixel" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges">'+Object.entries(paths).map(([k,d])=>'<path fill="#'+colors[k]+'" d="'+d+'"/>').join('')+'</svg>'
+  pixelCache.set(name,svg)
+  return svg
+}
+
+const machineIcons = {
+  drive: [
+    "KKKKKKKKKK",
+    "KSSSSSSSSMDK",
+    "KSDDDDDDSMDK",
+    "KSDKKKKDSMDK",
+    "KSDKCCKDSMDK",
+    "KSDKTCKDSMDK",
+    "KSDKKKKDSMDK",
+    "KSDDDDDDSMDK",
+    "KSKKKKKKSMDK",
+    "KSKCGKAKSMDK",
+    "KSKTTKOKSMDK",
+    "KSKKKKKKSMDK",
+    "KMMMMMMMMDDK",
+    "KKKKKKKKKKKK",
+  ],
+  terminal: [
+    "KKKKKKKKKKKK",
+    "KSSSSSSSSSSMDK",
+    "KSKKKKKKKKDSDK",
+    "KSKTTTTTTKDSDK",
+    "KSKTCCCTTKDSDK",
+    "KSKTTCTLCKDSDK",
+    "KSKTTTTTTKDSDK",
+    "KSKKKKKKKKDSDK",
+    "KSSSSMMSMMMDDK",
+    "KKKKKDMKKKKKKK",
+    "KMSMDK",
+    "KKKKKKKK",
+    "KSSSDSDDMK",
+    "KKKKKKKKKK",
+  ],
+  chip: [
+    "K.K.K.K",
+    "Y.Y.Y.Y",
+    "KKKKKKKKKK",
+    "KTTTGTGTGTGK",
+    "KYTGKKKKGTYK",
+    "KTGKMSSDKGTK",
+    "KYTKMCCDKTYK",
+    "KTGKDCCDKGTK",
+    "KYTKDDDDKTYK",
+    "KTGTKKKKGTGK",
+    "KGGTTGTGTTTK",
+    "KKKKKKKKKK",
+    "O.O.O.O",
+    "K.K.K.K",
+  ],
+  circuit: [
+    "KKKKKKKKKKKK",
+    "KGGGGGGGGGTTK",
+    "KGLTGLLTLLTTK",
+    "KGTKKGTGTTOTK",
+    "KGLKMKLGTAYTK",
+    "KGLKKKLTGATTK",
+    "KGTTLTTLGTOTK",
+    "KGYLLKKTGTTTK",
+    "KGTGTKSKLLLTK",
+    "KGLTGTKKKTTTK",
+    "KGTLLGTGGTTGK",
+    "KKKKKKKKKKKKK",
+    "OYYOYYOYO",
+  ],
+  clock: [
+    "KKKK",
+    "KAAYAK",
+    "KYAAAYAK",
+    "KYAKKKKAAOK",
+    "KYAKWWWSKAAOK",
+    "KAAKWSKSMAKOK",
+    "KAAKWKSSMKOKK",
+    "KAAKWSKKMKOKK",
+    "KAAKSSSMKKOKK",
+    "KOKMMMMKOOOK",
+    "KOKKKKOOOK",
+    "KOOOOOOK",
+    "KKKKKK",
+  ],
+  crate: [
+    "KKKKKK",
+    "KYFFFFAYK",
+    "KYFFFYFFFAYK",
+    "KFFFFYFFFAYKKK",
+    "KYFYKKKHHFHFHK",
+    "KAYAAKFHHHFFHK",
+    "KFYAYKFHFFHFHK",
+    "KFYAFKFHHFHFHK",
+    "KFAAYKFFFHHFHK",
+    "KFYFFKFHHHFHHK",
+    "KYFAFKFHFFHHK",
+    "KKAAFKFHHK",
+    "KKFFKKKK",
+    "KKKK",
+  ],
+  gear: [
+    "KKK",
+    "KSSSK",
+    "KKKSSMKKK",
+    "KSMSSSSMSSMK",
+    "KSSSSMMMSSMK",
+    "KKSSKKKKMMKK",
+    "KSSMKNNKMMMMDK",
+    "KSSMKNNKMMMMDK",
+    "KKSMKKKKMDDK",
+    "KSMMMDDMMDK",
+    "KSMDDMMMDK",
+    "KKKMMMKKK",
+    "KDDDK",
+    "KKK",
+  ],
+  hopper: [
+    "KKKKKKKKKKKKKK",
+    "KSSSMMMMDDDMMK",
+    "KSMKKKKKKKKDMK",
+    "KSMKNNDNNDKDMK",
+    "KSMKKKKKKKKDMK",
+    "KSSMMMMMMMDDDK",
+    "KSSMMMMMDDDK",
+    "KSMMMMDDDK",
+    "KSMMDDDK",
+    "KSMMDDK",
+    "KSMMDDK",
+    "KMMDDK",
+    "KKKK",
+  ],
+  alloy: [
+    "KKKKKK",
+    "KYWWYYAAK",
+    "KYWWYOOAAOPK",
+    "KAYYYAARRROPK",
+    "KAYYYAARRROPKK",
+    "KOOORAARRRPPPK",
+    "KROOOORRPPPVPK",
+    "KRVRRROPPPPVPK",
+    "KRPVVVRPPPVDK",
+    "KKRRRVPPPVK",
+    "KKKRPPPK",
+    "KKKK",
+  ],
+  water: [
+    "K",
+    "KCK",
+    "KCWK",
+    "KCWWBK",
+    "KCCWCBK",
+    "KCCCCCBBK",
+    "KCCBWCCBBB",
+    "KCCBCWCCBBK",
+    "KCWWBBCCBBK",
+    "KCCBBBBBBBK",
+    "KLCBBBBBNK",
+    "KCBBBBNK",
+    "KKKKKK",
+  ],
+  uranium: [
+    "KKK",
+    "KLLLK",
+    "KLWLGK",
+    "KLWLGKTK",
+    "KKLLGTKLGK",
+    "KGLKLLGKLWGK",
+    "KGLKLLGKLWGK",
+    "KLLGKKGTKLGTKK",
+    "KGLGKKGTTKGTGK",
+    "KGLGGKGKTGGTGK",
+    "KGGTGKTKGTGGK",
+    "KKTTTKTTGTK",
+    "KKTTTK",
+    "KKK",
+  ],
+  potion: [
+    "KKKK",
+    "KFFYHK",
+    "KFHFFK",
+    "KSMDK",
+    "KSMDK",
+    "KSWMDK",
+    "KSWSDMDK",
+    "KSWSSSMMDK",
+    "KSWVCCCCVMDK",
+    "KSVVCPCCVPDK",
+    "KSVCVCCPPPDK",
+    "KSVWCCPVPDK",
+    "KMVVPPPPDK",
+    "KKKKKKKK",
+  ],
+  portal: [
+    "KKKKKK",
+    "KDDPVPDDK",
+    "KDDPVVPDDD",
+    "KDPVPPVPPDDK",
+    "KDPVPPPPVPDK",
+    "KDPVPPVPVPDK",
+    "KNPVVPVPVPDK",
+    "KNPVPPVPVPDK",
+    "KNPVVPVPPPDK",
+    "KNPVPVVPVPDK",
+    "KNPPPPVVPDDK",
+    "KDDPVPDDDK",
+    "KDDPVPDDK",
+    "KKKKKKKKKK",
+  ],
+  eye: [
+    "KKKK",
+    "KLGLGGK",
+    "KGLYLLGGTK",
+    "KGLWCLGTTGK",
+    "KGLWTTCGTTGK",
+    "KLWCTKKCBTTGK",
+    "KLWCTKWKCTTGK",
+    "KLWCTKKCBTTGK",
+    "KGLWTCGGTTGK",
+    "KGLLLCGTTGK",
+    "KGGGTGGTGK",
+    "KGTTTGK",
+    "KKKK",
+  ],
+  shard: [
+    "K",
+    "KVK",
+    "KVWPK",
+    "KPVWVK",
+    "KPVWVPPK",
+    "KPVWVVPPK",
+    "KPPVVWPPPK",
+    "KPPVVWVVPK",
+    "KPVVVPVVPPK",
+    "KPVVVPPVPK",
+    "KNPVVPPPK",
+    "KNPVPPPK",
+    "KNNPPK",
+    "KKK",
+  ],
+  rod: [
+    "Y",
+    "YCY",
+    "KYK",
+    "KYWWYK",
+    "KYWCCYK",
+    "KYCCYK",
+    "KCK",
+    "KWCK",
+    "KSCK",
+    "KWCK",
+    "KSCK",
+    "KWCK",
+    "KYSCK",
+    "KYYYYK",
+    "KKKKKK",
+  ],
+  beacon: [
+    "W",
+    "KSK",
+    "KSWCK",
+    "KSWCWCK",
+    "KKCSWCWCKK",
+    "KSSSWCWSWCCDK",
+    "KSSSMCWSDSCDK",
+    "KSSMCCWCCTCDK",
+    "KSMMKWCKTCDK",
+    "KSDMCSWKTDDK",
+    "KSMCWWCTTDDK",
+    "KSMDDNDMDDK",
+    "KKDDDDDDKK",
+    "KKKKKKKKKK",
+  ],
+};
+
+function machineIcon(name) {
+  if (!Object.hasOwn(machineIcons, name)) return null;
+  const pixels = machineIcons[name];
+  const rows = pixels.map(row => {
+    const leading = Math.floor((16 - row.length) / 2);
+    return ".".repeat(leading) + row + ".".repeat(16 - leading - row.length);
+  });
+  const leading = Math.floor((16 - rows.length) / 2);
+  const blank = ".".repeat(16);
+  return [...Array(leading).fill(blank), ...rows, ...Array(16 - leading - rows.length).fill(blank)];
+}
+
+const $=id=>document.getElementById(id)
+const svgPaths={
+  check:'M5 12l4 4L20 5',right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',down:'M6 9l6 6 6-6',
+  close:'M6 6l12 12M6 18L18 6',search:'M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0M15 15l6 6',
+  map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15M15 6v15',
+  book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14',
+  load:'M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5',pin:'M6 3h12l-2 2v5l3 4v1H5v-1l3-4V5ZM12 15v7',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3',
+  help:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M9 9a3 3 0 1 1 5 2.2Q12 12 12 14M12 17h.01',
+  star:'M12 2l2.8 6.9 7.2 3.1-7.2 3.1L12 22l-2.8-6.9L2 12l7.2-3.1Z'
+}
+function icon(id){
+  return '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+svgPaths[id]+'"/></svg></i>'
+}
+document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon))
+$('sigil').innerHTML=pixel('core')
+const html=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
+const chapters=JSON.parse($('catalog').textContent)
+const goals=chapters.flatMap((chapter,c)=>chapter.nodes.map((g,i)=>Object.assign(g,{c,i})))
+const live=goals.filter(g=>!g.gate)
+const local=JSON.parse($('local-saves')?.textContent||'[]')
+const prefix='infinity-atlas-v1/'
+const known=Array.isArray
+let ephemeral=false,alarm
+function read(key,fallback){
+  try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
+}
+function notice(text){
+  clearTimeout(alarm)
+  $('notice').textContent=text
+  alarm=setTimeout(()=>$('notice').textContent='',3500)
+}
+function write(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value))}
+  catch{if(!ephemeral)notice('Storage unavailable. Changes last until you close the page.');ephemeral=true}
+}
+function toggle(list,key){
+  if(list.includes(key)) list.splice(list.indexOf(key),1)
+  else list.push(key)
+}
+const snapshots=local.map(v=>({label:v.world+' · '+v.player,scope:'world/'+JSON.stringify([v.world,v.player]),completed:v.completed}))
+const profiles=[{label:'Personal journal',scope:'personal'},...snapshots]
+const saved=read(prefix+'imports',[])
+if(known(saved)) for(const file of saved){
+  if(typeof file?.label==='string'&&typeof file.scope==='string'&&file.scope.startsWith('file/')&&known(file.completed)) profiles.push(file)
+}
+let profile,state,selected,journal=false,filter='Pinned'
+const memory=new Map()
+function activate(next){
+  profile=next
+  const old=read('infinity-expedition-2',{}),legacy=read('infinity-expedition-1',[])
+  const current=memory.get(next.scope)||read(prefix+next.scope,{})
+  if(next.scope==='personal'&&!known(current.manual)){
+    current.manual=known(old.manual)?old.manual:live.filter(g=>Number.isInteger(g.legacy)&&legacy[g.legacy]===true).map(g=>g.id)
+    if(known(old.imported))current.imported=old.imported
+  }
+  state={manual:[],pinned:[],steps:[],imported:[]}
+  for(const key of Object.keys(state)){
+    if(known(current[key]))state[key]=current[key].filter(v=>typeof v==='string')
+  }
+  if(next.completed)state.imported=live.filter(g=>g.advancement&&next.completed.includes(g.advancement)).map(g=>g.id)
+  state.imported=state.imported.filter(k=>live.some(g=>g.advancement&&g.id===k))
+  selected=goals.find(g=>g.id===current.selected)||live.find(g=>!done(g))||goals[0]
+  journal=false
+  write(prefix+'scope',next.scope)
+  render()
+}
+const imported=g=>state.imported.includes(g.id)
+const done=g=>!g.gate&&(imported(g)||state.manual.includes(g.id))
+const pinned=g=>state.pinned.includes(g.id)
+function save(){
+  state.selected=selected.id
+  memory.set(profile.scope,state)
+  write(prefix+profile.scope,state)
+}
+function progress(items){
+  const possible=items.filter(g=>!g.gate).length,count=items.filter(done).length
+  const percent=Math.round(count*100/possible)
+  return {count,possible,percent,bar:'<span class="bar"><u style="width:'+percent+'%"></u></span>'}
+}
+function chapterRow(c){
+  const a=chapters[c],p=progress(a.nodes)
+  return '<button class="row" data-chapter="'+c+'" aria-current="'+(selected.c===c)+'">'+pixel(a.icon)+'<span class="name">'+html(a.name)+p.bar+'</span><em>'+p.count+'/'+p.possible+'</em></button>'
+}
+function choose(g,detail=false){
+  selected=g
+  journal=false
+  $('modal').close()
+  render()
+  if(matchMedia('(max-width:800px)').matches){
+    if(detail)$('details').scrollIntoView({block:'start'})
+    else scrollTo(0,0)
+  }
+}
+function chapter(c){
+  const route=chapters[(c+chapters.length)%chapters.length].nodes
+  choose(route.find(g=>!done(g)&&!g.gate)||route[0])
+}
+function drawMap(){
+  const c=selected.c,a=chapters[c]
+  $('number').textContent='Chapter '+String(c+1).padStart(2,'0')
+  $('title').textContent=a.name
+  $('subtitle').textContent=a.subtitle
+  $('sky').style.filter='hue-rotate('+a.hue+'deg)'
+  const coords=[[50,10],[24,34],[76,34],[24,60],[76,60],[50,84]]
+  if(c===4)coords.splice(0,6,[50,10],[24,34],[76,34],[76,60],[24,60],[50,84])
+  const paths=[],markers=[]
+  a.nodes.forEach((g,i)=>{
+    const [x,y]=coords[i]
+    g.from.forEach(k=>{
+      const [u,v]=coords[k],mid=(v+y)/2
+      const path='M'+u+' '+v+'C'+u+' '+mid+' '+x+' '+mid+' '+x+' '+y
+      paths.push('<path d="'+path+'"/><path d="'+path+'" class="thread '+(done(a.nodes[k])?'lit':'')+'"/>')
+    })
+    const badge=g.gate?'lock':done(g)?'check':pinned(g)?'pin':''
+    const status=badge==='lock'?'Planned':badge==='check'?'Complete':badge==='pin'?'Pinned':'Open'
+    markers.push('<button class="node '+(g.gate?'future':done(g)?'done':pinned(g)?'pinned':'')+'" style="left:'+x+'%;top:'+y+'%" data-quest="'+g.id+'" aria-pressed="'+(g===selected)+'" aria-label="'+html(g.title)+', '+status+'">'+
+      '<strong></strong>'+pixel(g.icon)+(badge?'<span class="badge">'+icon(badge)+'</span>':'')+'<span class="label">'+html(g.title)+'</span></button>')
+  })
+  $('chart').innerHTML='<svg id="trails" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+paths.join('')+'</svg>'+markers.join('')
+}
+const items={
+  crafting_table:'bench',stone_pickaxe:'pick',torch:'torch',iron_ingot:'ingot',copper_ingot:'copper',redstone:'redstone',
+  furnace:'furnace',hopper:'hopper',chest:'chest',craftingpad:'bench',oak_drawer:'crate',wheat:'wheat',carrot:'leaf',potato:'bread',
+  cutting_board:'bench',cooking_pot:'pot',storage_controller:'terminal',simple_compacting_drawer:'crate',
+  vibration_chamber:'gear',energy_cell:'bolt',heat_generator:'fire',basic_universal_cable:'circuit',basic_energy_cube:'bolt',
+  metallurgic_infuser:'furnace',alloy_infused:'alloy',enrichment_chamber:'gear',energized_smelter:'furnace',
+  drive:'drive',terminal:'terminal',item_storage_cell_1k:'chip',pattern_provider:'terminal',molecular_assembler:'gear',
+  '1k_crafting_storage':'drive',item_storage_cell_16k:'chip',enchanting_table:'book',lapis_lazuli:'crystal',
+  quartz:'crystal',blaze_rod:'rod',dimensional_chest:'ender',dragon_breath:'potion',shulker_shell:'shard',
+  electrolytic_separator:'gear',basic_chemical_tank:'water',computer_advanced:'terminal',elevator_white:'gear',
+  netherite_ingot:'ingot',engineering_processor:'chip',echo_shard:'shard',nether_star:'core'
+}
+const itemNames={drive:'ME Drive',terminal:'ME Terminal',oak_drawer:'Oak Kitchen Drawer',craftingpad:'Crafting Pad', 'ts.crafting_terminal':'Crafting Terminal',computer_advanced:'Advanced Computer',ingot_uranium:'Uranium Ingot',alloy_infused:'Infused Alloy',elevator_white:'White Elevator',item_storage_cell_1k:'1k Item Storage Cell',item_storage_cell_16k:'16k Item Storage Cell',relay:'Resonance Relay',dragon_breath:"Dragon’s Breath"}
+function itemName(key){
+  return itemNames[key]||key.replaceAll('_',' ').replace(/\b[a-z]/g,c=>c.toUpperCase())
+}
+function item(key,g){
+  const short=key.split(':')[1],min=g.counts[key].min
+  return '<div class="item" title="'+html(key)+'">'+pixel(items[short]||g.icon)+html(itemName(short))+'<b>× '+min+'</b></div>'
+}
+const heading=t=>'<h3 class="eyebrow">'+t+'</h3>'
+function detail(){
+  const g=selected
+  const status=g.gate?'Planned':imported(g)?'Complete in save':done(g)?'Marked complete':g.advancement?'In-game quest':'Field challenge'
+  const requirement=g.items.length?heading('In your inventory')+g.items.map(k=>item(k,g)).join(''):
+    heading(g.gate?'Availability':'Objective')+'<p>'+html(g.gate||g.manual||('Open '+g.claims+' personal Lootr '+(g.claims===1?'container.':'containers.')))+'</p>'
+  const pinText=pinned(g)?'Unpin quest':'Pin quest'
+  const steps=g.steps.map((s,i)=>'<label><input type="checkbox" data-step="'+i+'" '+(state.steps.includes(g.id+'/'+i)?'checked':'')+'><span>'+html(s)+'</span></label>').join('')
+  const extra=g.extra?'<details><summary>'+html(g.extra.title)+'</summary><ol>'+g.extra.steps.map(s=>'<li>'+html(s)+'</li>').join('')+'</ol></details>':''
+  const reward=g.xp?'<span id="reward">'+pixel('core')+' +'+g.xp+' XP '+(imported(g)?'earned':'in game')+'</span>':''
+  const forward=done(g)||g.gate
+  const action=forward?(live.every(done)?'Review journal':'Next open quest'):'Mark complete'
+  const caption=imported(g)?'Confirmed by your loaded save.':g.gate?'Excluded from completion.':done(g)?'Recorded in your journal.':'Journal only. Rewards come from play.'
+  $('details').innerHTML='<div class="body"><div class="line"><small>'+icon(done(g)?'check':g.gate?'lock':'star')+status+'</small><button class="square" aria-label="'+pinText+'" title="'+pinText+'" id="pin" aria-pressed="'+pinned(g)+'">'+icon('pin')+'</button></div>'+
+    '<h2>'+html(g.title)+'</h2><p>'+html(g.intro)+'</p>'+reward+requirement+heading(g.gate?'Preparation':'Walkthrough')+
+    '<div class="steps">'+steps+'</div><details><summary>Field tip</summary><p>'+html(g.tip)+'</p></details>'+extra+
+    '<button id="back">'+icon('map')+'Back to map</button></div><div class="foot"><button class="cta" id="complete">'+icon(forward?'right':'check')+action+'</button><p>'+caption+'</p>'+
+    (state.manual.includes(g.id)&&!imported(g)?'<button id="undo" class="undo">Undo completion</button>':'')+'</div>'
+  $('details').scrollTop=0
+  $('back').onclick=()=>scrollTo(0,0)
+  $('pin').onclick=()=>{
+    toggle(state.pinned,g.id)
+    render()
+    notice(pinned(g)?'Pinned to your journal':'Unpinned')
+  }
+  $('complete').onclick=()=>{
+    if(forward){
+      const index=goals.indexOf(g)
+      const next=goals.slice(index+1).concat(goals.slice(0,index)).find(x=>!x.gate&&!done(x))
+      if(next)choose(next,true)
+      else openJournal('Complete')
+    }else{
+      state.manual.push(g.id)
+      render()
+      notice(g.title+' marked complete')
+    }
+  }
+  if($('undo'))$('undo').onclick=()=>{toggle(state.manual,g.id);render()}
+}
+$('details').onchange=e=>{
+  if(e.target.matches('[data-step]')){
+    toggle(state.steps,selected.id+'/'+e.target.dataset.step)
+    save()
+  }
+}
+function result(g){
+  return '<button data-quest="'+g.id+'" class="questRow">'+pixel(g.icon)+'<span>'+html(g.title)+'<em>'+html(chapters[g.c].name)+' · '+(g.gate?'Planned':imported(g)?'In save':done(g)?'Marked complete':g.xp?g.xp+' XP':g.advancement?'Lootr':'Challenge')+'</em></span>'+icon(done(g)?'check':pinned(g)?'pin':'right')+'</button>'
+}
+function openJournal(f=filter){
+  filter=f
+  journal=true
+  render()
+  if(matchMedia('(max-width:800px)').matches)scrollTo(0,0)
+}
+function drawJournal(){
+  const tabs={Pinned:pinned,Open:g=>!done(g)&&!g.gate,Complete:done,All:()=>true}
+  const visible=goals.filter(tabs[filter])
+  const xp=live.reduce((n,g)=>n+(imported(g)?g.xp:0),0)
+  $('journal').innerHTML='<small>'+live.filter(done).length+' / '+live.length+' complete · '+xp+' XP in save</small><h2>Quest journal</h2><div class="filters">'+
+    Object.keys(tabs).map(t=>'<button aria-pressed="'+(filter===t)+'" data-filter="'+t+'">'+t+'</button>').join('')+'</div>'+
+    (visible.map(result).join('')||'<p>'+(filter==='Pinned'?'Use the pin on a quest to keep it here.':'No quests in this view yet.')+'</p>')
+}
+function render(){
+  save()
+  $('list').innerHTML=chapters.map((a,c)=>chapterRow(c)).join('')
+  const p=progress(live)
+  $('progress').innerHTML='<div class="line"><span>Overall progress</span><b>'+p.percent+'%</b></div>'+p.bar+'<p>'+p.count+' of '+p.possible+' quests complete</p>'
+  $('profile').textContent=profile===profiles[0]?'Load progress':profile.label
+  $('load').setAttribute('aria-label','Load progress')
+  $('search').setAttribute('aria-label','Search quests')
+  $('mapTab').setAttribute('aria-pressed',!journal)
+  $('journalTab').setAttribute('aria-pressed',journal)
+  $('map').hidden=journal
+  $('journal').hidden=!journal
+  if(journal)drawJournal()
+  else drawMap()
+  detail()
+}
+function dialog(title,body){
+  $('modalTitle').textContent=title
+  $('content').innerHTML=body
+  $('modal').showModal()
+  $('content').scrollTop=0
+}
+function search(){
+  dialog('Find a quest','<input type="search" placeholder="Search quests, mods or items…" aria-label="Search terms" id="terms" autocomplete="off"><div id="results"></div>')
+  $('terms').oninput=()=>{
+    const text=$('terms').value.toLowerCase().trim().split(/\s+/)
+    const found=goals.filter(g=>{
+      const source=[g.title,g.name,g.id,g.advancement,g.intro,g.tip,g.manual,...g.items,...g.steps,chapters[g.c].name].join(' ').toLowerCase()
+      return text.every(t=>source.includes(t))
+    })
+    $('results').innerHTML=found.map(result).join('')||'<p>No quests match that search.</p>'
+  }
+  $('terms').oninput()
+  $('terms').onkeydown=e=>{if(e.key==='Enter')$('results').querySelector('button')?.click()}
+  $('terms').focus()
+}
+function loadProgress(){
+  dialog('Load progress','<p>Select a journal or load a player’s advancement file. Each journal keeps separate pins and checklists on this device.</p>'+
+    profiles.map((p,i)=>'<button class="questRow" data-profile="'+i+'">'+icon(p===profile?'check':'book')+'<span>'+html(p.label)+'<em>'+(i?(p.completed.filter(k=>live.some(g=>g.advancement===k)).length+' saved milestones'):'Manual tracking')+'</em></span></button>').join('')+
+    heading('Import a snapshot')+'<p>Choose a player JSON file in your world’s <code>players/advancements</code> folder. Give it the same journal name to refresh this player’s progress.</p>'+
+    '<label>Journal name<input id="label" type="text" maxlength="64" placeholder="World and player"></label><label>Advancements file<input type="file" accept=".json,application/json" id="source"></label>'+
+    '<p>Files stay on this device. This page never changes the game or awards XP.</p><div role="alert" id="error"></div><button id="import" class="cta">Load file</button>'+
+    (state.imported.length&&profile===profiles[0]?'<button id="clear" class="undo">Clear old log import</button>':''))
+  if($('clear'))$('clear').onclick=()=>{state.imported=[];render();$('modal').close()}
+  $('import').onclick=async()=>{
+    try{
+      const file=$('source').files[0],label=$('label').value.trim()
+      if(!label)throw Error('Name the journal first.')
+      const loadButton=$('import')
+      loadButton.disabled=true
+      loadButton.textContent='Reading file…'
+      if(!file||file.size>4194304)throw Error('Choose a player JSON file up to 4 MB.')
+      const saved=JSON.parse(await file.text())
+      if(!$('modal').open||loadButton!==$('import'))return
+      if(!Number.isInteger(saved?.DataVersion)||saved.DataVersion<0)throw Error('This is not a player advancements file.')
+      const completed=live.filter(g=>g.advancement&&saved[g.advancement]?.done===true).map(g=>g.advancement)
+      const scope='file/'+label
+      const prev=profiles.find(x=>x.scope===scope)
+      const next=prev||{label,scope}
+      next.completed=completed
+      if(!prev)profiles.push(next)
+      write(prefix+'imports',profiles.filter(p=>p.scope.startsWith('file/')))
+      $('modal').close()
+      activate(next)
+      notice('Loaded '+completed.length+' saved milestones')
+    }catch(err){
+      if($('error'))$('error').textContent=err instanceof SyntaxError?'Choose a valid JSON file.':err.message
+    }finally{
+      if($('import')){
+        $('import').disabled=false
+        $('import').textContent='Load file'
+      }
+    }
+  }
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  const {quest,chapter:c,filter:f,profile:p}=b.dataset
+  if(quest)choose(goals.find(g=>g.id===quest),true)
+  if(c!==undefined)chapter(Number(c))
+  if(f)openJournal(f)
+  if(p!==undefined){$('modal').close();activate(profiles[Number(p)])}
+})
+$('mapTab').onclick=()=>choose(selected)
+$('journalTab').onclick=()=>openJournal()
+$('prev').onclick=()=>chapter(selected.c-1)
+$('next').onclick=()=>chapter(selected.c+1)
+$('switch').onclick=()=>dialog('Chapters',chapters.map((a,c)=>chapterRow(c)).join('')+'<p>'+live.filter(done).length+' of '+live.length+' quests complete</p>')
+$('dismiss').onclick=()=>$('modal').close()
+$('search').onclick=search
+$('load').onclick=loadProgress
+$('info').onclick=()=>dialog('Using the atlas',
+  '<p>Follow the dotted paths for a suggested order, or jump to any chapter. A pin keeps a quest in the Journal. Check each step as you go.</p>'+
+  '<p>Max has 36 automatic milestones worth up to 439 XP. For item goals, keep the whole list in your inventory at once. Lootr goals count personal claims and grant no XP.</p>'+
+  '<p>There are 11 additional challenges you can mark yourself. The planned fission plant is outside the 47 playable goals.</p>'+
+  '<p>Marking complete here only changes the journal. Load a player file to confirm actual milestones after playing. A loaded file is a snapshot.</p>'+
+  '<p>Press / to search. Use the arrows beside the title to browse chapters.</p><a href="quests.html">Open the classic Expedition log</a>')
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!$('modal').open){e.preventDefault();search()}
+})
+activate(profiles.find(p=>p.scope===read(prefix+'scope',null))||snapshots[0]||profiles[0])
+
+</script>
+</body>
+</html>

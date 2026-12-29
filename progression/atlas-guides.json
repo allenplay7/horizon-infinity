@@ -1,0 +1,434 @@
+{
+  "shelter": {
+    "intro": "Make a safe place to return to before following the ores underground.",
+    "steps": [
+      "Build inside a hill or along a wall near wood and water.",
+      "Light the entrance and leave a clear path to your bed.",
+      "Sleep once and mark the door with a waypoint or landmark."
+    ],
+    "tip": "Put an empty chest by the door for supplies you lose often."
+  },
+  "camp_kit": {
+    "intro": "Put the first workbench somewhere you can find after dark.",
+    "steps": [
+      "Turn a log into planks, then make a table and sticks.",
+      "Use a wooden pickaxe to mine three cobblestone for a stone pickaxe.",
+      "Mine coal or smelt a log into charcoal to make torches."
+    ],
+    "tip": "Make spare torches before taking the table below ground."
+  },
+  "measured_cut": {
+    "intro": "An iron vein can supply the first hopper and tools.",
+    "steps": [
+      "Carry torches and a stone pickaxe down a stairway you can retrace.",
+      "Mine the exposed iron and leave a pillar to mark the passage.",
+      "Smelt five raw iron and reserve the ingots for a hopper."
+    ],
+    "tip": "A hopper also uses a chest, so bring logs back with the ore."
+  },
+  "conductors": {
+    "intro": "Keep a small stock of the metals and dust used throughout the workshop.",
+    "steps": [
+      "Mine iron and copper with a stone pickaxe or better.",
+      "Take an iron pickaxe when digging deep enough to find redstone ore.",
+      "Smelt both metals and open a machine recipe to trace its ingredients."
+    ],
+    "tip": "Press U over a material in JEI to see where it goes."
+  },
+  "quartz_survey": {
+    "intro": "Certus quartz puts your first processors within reach.",
+    "steps": [
+      "Put a compass in the Charger. Turn the Crank on top with an empty hand, pausing between turns.",
+      "Retrieve the Meteorite Compass. Look for Certus Quartz near a meteorite and mine the Mysterious Cube without Silk Touch for its presses.",
+      "Bring the presses home and use JEI to trace an Engineering Processor."
+    ],
+    "tip": "An empty hand retrieves the compass. If it has no target, explore new chunks."
+  },
+  "workshop": {
+    "intro": "Leave room above and below the furnace for automation.",
+    "steps": [
+      "Craft a furnace from eight cobblestone and a chest from eight planks.",
+      "Use five iron ingots and another chest to craft the hopper.",
+      "Place the chest where you can open it beside the furnace line."
+    ],
+    "tip": "Bring a second hopper later so the line can load and unload."
+  },
+  "foundry_upgrade": {
+    "intro": "An iron furnace is easiest to compare before changing the rest of your line.",
+    "steps": [
+      "Surround a vanilla furnace with eight iron ingots at the crafting table.",
+      "Set the Foundry furnace beside the vanilla one with identical starting batches.",
+      "Use the same fuel in each and record time and fuel consumed."
+    ],
+    "tip": "Keep a vanilla furnace for later comparisons with powered machines."
+  },
+  "first_alloy": {
+    "intro": "A little redstone infusion opens up Mekanism's next set of machines.",
+    "steps": [
+      "Craft a Metallurgic Infuser. Put one copper ingot in its processing input.",
+      "Put one redstone dust in the infusion slot on the left and one in the energy slot on the right.",
+      "Collect the Infused Alloy. Pick up the Infuser too so you carry both at once."
+    ],
+    "tip": "One dust supplies 10 mB of infusion. The other powers the first run without a generator."
+  },
+  "local_power": {
+    "intro": "The Vibration Chamber can run a small AE2 network on solid fuel.",
+    "steps": [
+      "Build the Vibration Chamber and Energy Cell using the JEI recipe viewer.",
+      "Connect both with ME cable and load coal or charcoal into the chamber.",
+      "Let the cell charge before adding the drive and terminal."
+    ],
+    "tip": "Keep fuel near the chamber so a long crafting job can finish."
+  },
+  "heat_power": {
+    "intro": "Store some power before sharing a line among several machines.",
+    "steps": [
+      "Put a Heat Generator beside the work area where cables can reach it.",
+      "Connect it to the energy cube with Basic Universal Cable.",
+      "Supply fuel or arrange lava safely, then check the cube for input."
+    ],
+    "tip": "An empty cube makes a convenient gauge when setting up a new generator."
+  },
+  "steady_supply": {
+    "intro": "A simple furnace line can run while you sort your inventory.",
+    "steps": [
+      "Point one hopper into the furnace top and another into an output chest.",
+      "Place the output hopper beneath the furnace and load fuel through the side.",
+      "Insert a full stack through the top and check the chest afterward."
+    ],
+    "tip": "Sneak while placing a hopper against a container so it faces the right way."
+  },
+  "enrich_and_smelter": {
+    "intro": "Process a small batch before sending a whole haul through Mekanism.",
+    "steps": [
+      "Carry both machines together, then connect them to workshop power.",
+      "Feed three raw iron to the Enrichment Chamber for four iron dust.",
+      "Run the dust through the Energized Smelter and collect four iron ingots."
+    ],
+    "tip": "Configure output and input on the two touching faces before enabling auto-eject."
+  },
+  "storage_kit": {
+    "intro": "A starter drive is enough for components and frequently used materials.",
+    "steps": [
+      "Build the ME Drive, then craft a 1k item cell for it.",
+      "Connect the drive and ME Terminal to the same powered cable.",
+      "Insert the cell and check that the terminal can accept an item."
+    ],
+    "tip": "Keep large cobblestone and dirt stocks in bulk storage to save cell capacity."
+  },
+  "first_signal": {
+    "intro": "Check the network with a small deposit you can account for.",
+    "steps": [
+      "Make sure the ME Drive has a cell and its power source is running.",
+      "Deposit a known stack size through the terminal and note the displayed count.",
+      "Withdraw part of the stack and check that the inventory count matches."
+    ],
+    "tip": "If the terminal is dark, trace the cable back to the power source."
+  },
+  "routing_test": {
+    "intro": "Bring finished goods into the network after the furnace line is reliable.",
+    "steps": [
+      "Point a hopper from the furnace underside into a small buffer chest.",
+      "Connect a powered ME Import Bus to the side of the chest.",
+      "Smelt a counted batch and check whether the terminal receives the whole output."
+    ],
+    "tip": "Start with an empty buffer so unrelated items cannot disguise a missing ingot."
+  },
+  "pattern_workshop": {
+    "intro": "Give the network a simple recipe before asking it for processors.",
+    "steps": [
+      "Encode a crafting pattern in the Pattern Encoding Terminal using a familiar recipe.",
+      "Put the pattern in a Pattern Provider facing a Molecular Assembler.",
+      "Connect the 1k Crafting Storage and request a small batch through your terminal."
+    ],
+    "tip": "Leave the drawer of ingredients close by until the first job succeeds."
+  },
+  "shift_change": {
+    "intro": "A count at the terminal lets two players verify the same inventory.",
+    "steps": [
+      "Write down a unique item count and the storage location before leaving.",
+      "Rejoin the world and withdraw a single item to check the count changes.",
+      "Have a friend deposit that same item and verify both terminals agree."
+    ],
+    "tip": "Use a spare stack so the workshop can keep running during the check."
+  },
+  "split_water": {
+    "intro": "Choose where the oxygen will go before the separator starts filling up.",
+    "steps": [
+      "Connect water and power to the Electrolytic Separator and open its screen.",
+      "Attach a Basic Chemical Tank to the oxygen output with a Pressurized Tube.",
+      "Run a short batch and confirm hydrogen and oxygen go to separate sides."
+    ],
+    "tip": "Keep the hydrogen side clear if a full tank stops production."
+  },
+  "chemical_loop": {
+    "intro": "Follow an iron sample through the oxygen line one stage at a time.",
+    "steps": [
+      "Supply the Purification Chamber with oxygen from the separator through a Pressurized Tube.",
+      "Process one raw iron with oxygen and collect two iron clumps.",
+      "Use JEI to follow the clumps into the next machine before scaling up."
+    ],
+    "tip": "Keep a spare chest for intermediates until every side is configured."
+  },
+  "field_trial": {
+    "intro": "A modest field can keep food coming between trips.",
+    "steps": [
+      "Till rows beside water and plant wheat seeds, carrots and potatoes separately.",
+      "Harvest mature crops and replant immediately so the rows keep producing.",
+      "Set a chest at the field edge and reserve some of each crop."
+    ],
+    "tip": "Leave walking paths between rows to make harvesting and replanting easier."
+  },
+  "compost_loop": {
+    "intro": "Turn spare seeds into a steady supply of bone meal.",
+    "steps": [
+      "Point an input hopper into the top of the composter for spare seeds.",
+      "Place an output hopper below and aim it into a chest.",
+      "Load the input and use the bone meal on a separate crop."
+    ],
+    "tip": "Reserve enough seeds to replant before feeding the surplus to the composter."
+  },
+  "enchanting_basics": {
+    "intro": "Use a spare book to learn what your enchanting setup offers.",
+    "steps": [
+      "Place the table near your workshops and gather lapis and a book.",
+      "Put the book and lapis in the table and choose an affordable offer.",
+      "Use an anvil to apply the enchanted book to a matching tool."
+    ],
+    "tip": "Leave an open block of space between the table and nearby bookshelves."
+  },
+  "arcane_network": {
+    "intro": "Grow Datura and craft the Dictionary of Spirits before preparing the ritual.",
+    "steps": [
+      "Purify Impure White Chalk in Spirit Fire and follow the Dictionary's Foliot pattern.",
+      "Offer a Chalk Brush, chest, dispenser and hopper in separate Sacrificial Bowls.",
+      "Bind the Foliot book with the Dictionary and activate the Golden Sacrificial Bowl."
+    ],
+    "tip": "Cycle the Book of Calling in the air. Sneak-use it to set the base and deposit chest, then drop an item nearby."
+  },
+  "nether_samples": {
+    "intro": "Make the return trip easy before leaving the portal.",
+    "steps": [
+      "Record your Nether portal coordinates and bring blocks to mark the return route.",
+      "Mine exposed quartz and watch for ledges with lava below them.",
+      "Find a Nether fortress and bring a blaze rod home with the quartz."
+    ],
+    "tip": "Fight from cover so you can step out of a Blaze's line of sight."
+  },
+  "shared_survey": {
+    "intro": "Two players can use the same Lootr container and compare their supplies.",
+    "steps": [
+      "Find an unopened Lootr container together and mark its structure on the map.",
+      "Open the same container and each remove one item from your personal loot.",
+      "Save and return, then compare the slot each player emptied earlier."
+    ],
+    "tip": "Write down your own removed item before looking at your friend's result."
+  },
+  "lootr_claim_1": {
+    "intro": "Start checking structure chests before leaving for the next ruin.",
+    "steps": [
+      "Look for a Lootr container in a structure such as a dungeon.",
+      "Open it yourself and take anything you want for the trip home.",
+      "Mark the entrance so you can distinguish this ruin from new ones."
+    ],
+    "tip": "Personal claims belong to the player who opens the container."
+  },
+  "lootr_claim_10": {
+    "intro": "Make a short circuit through several nearby structures.",
+    "steps": [
+      "Stock food and torches, and bring a little space for loot.",
+      "Open every distinct Lootr container you encounter inside a new structure.",
+      "Mark fully searched sites before taking a different route home."
+    ],
+    "tip": "Reopening a container you already claimed does not add another claim."
+  },
+  "lootr_claim_25": {
+    "intro": "Follow a second route once the nearby ruins are searched.",
+    "steps": [
+      "Take a bed and portable storage before extending your search radius.",
+      "Check side rooms and upper floors before leaving each newly found site.",
+      "Mark places that still have rooms to search for a return trip."
+    ],
+    "tip": "Track your own claims in Statistics when exploring with friends."
+  },
+  "lootr_claim_50": {
+    "intro": "Turn a distant outpost into a base for repeat expeditions.",
+    "steps": [
+      "Stock the outpost with food, spare tools and an empty drop chest.",
+      "Search fresh structures from the outpost and mark each finished site.",
+      "Unload supplies between loops so you can search a little farther."
+    ],
+    "tip": "Give unfinished waypoints a different name from fully searched ones."
+  },
+  "lootr_claim_100": {
+    "intro": "Plan for several short expeditions across different parts of the map.",
+    "steps": [
+      "Link your outposts with named waypoints and plan a route beyond them.",
+      "Search unexplored areas for structures and open every eligible container you find.",
+      "Check your personal progress between loops to decide where to head next."
+    ],
+    "tip": "Bring spare food and leave space for items you actually want to keep."
+  },
+  "end_expedition": {
+    "intro": "Keep a bottle of breath safe before you travel through the gateway.",
+    "steps": [
+      "Bring empty glass bottles and fill one from the perched dragon's breath cloud.",
+      "Build a guarded platform beside the gateway and use a trapdoor to crawl through.",
+      "Collect a shell in an End city and bring both items home."
+    ],
+    "tip": "Carry a second trapdoor for the return gateway."
+  },
+  "dark_archive": {
+    "intro": "Treat an Ancient City as a supply run for the final Core.",
+    "steps": [
+      "Bring wool to build quieter paths between the ruins and nearby chests.",
+      "Sneak through the city and look for echo shards in its loot.",
+      "Take four shards home and put them aside for the Core recipe."
+    ],
+    "tip": "Mark your way out before opening a chest deep inside the city."
+  },
+  "uranium_sample": {
+    "intro": "Keep nuclear feedstock together while you work on the other machinery.",
+    "steps": [
+      "Use JEI to find the ore and processing recipes for uranium ingots.",
+      "Smelt raw uranium or uranium dust in a furnace for your first ingot.",
+      "Label a chest and store spare ingots near your other chemical supplies."
+    ],
+    "tip": "The advancement only tracks possession of an ingot."
+  },
+  "closed_fuel_cycle": {
+    "intro": "Plan a future closed fuel cycle. Independent cooling and waste handling still need testing.",
+    "steps": [
+      "Keep your uranium stock labeled so you can find it later.",
+      "Leave spare room near the chemical workshop for future machinery.",
+      "Continue the mechanical branch while this fuel cycle is unverified."
+    ],
+    "tip": "The uranium milestone is available and can be completed on its own."
+  },
+  "bulk_grid": {
+    "intro": "Make the first large craft small enough to diagnose if it stalls.",
+    "steps": [
+      "Add the 4k Crafting Storage and 16k item cell to your network.",
+      "Choose a familiar pattern and stock enough ingredients for 64 finished units.",
+      "Request the batch and compare the final terminal count with the starting count."
+    ],
+    "tip": "Check the crafting status screen first if the output count stops rising."
+  },
+  "parallel_smelter": {
+    "intro": "A factory pays off when the input line keeps several slots busy.",
+    "steps": [
+      "Craft the Basic Smelting Factory and reserve enough power for several slots.",
+      "Load two slots with different valid inputs and collect each result separately.",
+      "Compare a counted batch with the standalone Energized Smelter before rebuilding the line."
+    ],
+    "tip": "Check whether auto-sort is sharing inputs across free slots the way you expect."
+  },
+  "engineering_stock": {
+    "intro": "Count the Core ingredients before starting the last crafting run.",
+    "steps": [
+      "Make two engineering processors and store them together near the workshop table.",
+      "Add four echo shards and a nether star to the same chest.",
+      "Keep the chest labeled while building the pair of Resonance Relays."
+    ],
+    "tip": "One of each records the inventory milestone. The recipe uses the full stock."
+  },
+  "resonance_relay": {
+    "intro": "Set up both relays in one trip to the crafting table.",
+    "steps": [
+      "Set aside four copper ingots and four redstone dust for the pair.",
+      "Make two Advanced Components from Infinity Nexus Core and open the relay recipe.",
+      "Craft both relays and store them beside the engineering stock for assembly."
+    ],
+    "tip": "Carrying one relay records the advancement. The Core uses two."
+  },
+  "infinity_core": {
+    "intro": "Lay out a chest beside the table so all nine inputs are close by.",
+    "steps": [
+      "Put one echo shard in each corner of the crafting grid.",
+      "Set engineering processors above and below the star in the middle column.",
+      "Add the two Resonance Relays beside the star and take the finished Core."
+    ],
+    "tip": "Keep the Core in your inventory until the advancement appears."
+  },
+  "bulk_workshop": {
+    "intro": "A drawer bank keeps bulk blocks from swallowing your digital storage.",
+    "steps": [
+      "Place the Simple Compacting Drawer next to your growing bank of drawers.",
+      "Connect the Storage Controller to the same drawer arrangement and try depositing items.",
+      "Use a single compressible material to learn what the drawer can withdraw."
+    ],
+    "tip": "Gather both blocks in your inventory before placing them for the advancement."
+  },
+  "field_relay": {
+    "intro": "Set up a supply link you can open away from the workshop.",
+    "steps": [
+      "Craft the Ender Chest and Ender Pouch, then bring them to your base.",
+      "Match their color code and put a single item in the chest.",
+      "Open the pouch farther from camp and check that the item is accessible."
+    ],
+    "tip": "Keep the pair together in your inventory before setting up the link."
+  },
+  "frequency_route": {
+    "intro": "Use a dedicated route to resupply a camp away from home.",
+    "steps": [
+      "Craft the Dimensional Chest and Tablet using the recipe viewer.",
+      "Set up a shared frequency and check that the Tablet opens the chest inventory.",
+      "Send one expendable item through before stocking rare ingredients on the route."
+    ],
+    "tip": "Write down the frequency so other routes do not mix with this one."
+  },
+  "pack_the_bench": {
+    "intro": "Carry a work surface and give your first base some dedicated storage.",
+    "steps": [
+      "Find both recipes in JEI before using your last oak planks.",
+      "Craft the pad and oak drawer, then take them to camp together.",
+      "Use the pad for field repairs and assign the drawer to common components."
+    ],
+    "tip": "Keep logs and spare planks in the drawer for replenishing camp supplies."
+  },
+  "road_rations": {
+    "intro": "Cook something you can carry between the workshop and the next ruin.",
+    "steps": [
+      "Set a Cooking Pot over a heat source and open it.",
+      "Load one cabbage and one carrot by hand. A potato or beetroot also works as the filling.",
+      "Collect the cooked Cabbage Rolls and save some for your next trip."
+    ],
+    "tip": "This meal needs no serving bowl."
+  },
+  "supper_station": {
+    "intro": "Leave a corner of camp for meal prep before you run farther afield.",
+    "steps": [
+      "Place the Cutting Board beside your ingredients, with room to use a knife.",
+      "Put the Cooking Pot above a heat source where it will stay supplied.",
+      "Keep a chest nearby for raw produce and completed meals."
+    ],
+    "tip": "Gather both workstations in your inventory before placing them for the advancement."
+  },
+  "signal_cabinet": {
+    "intro": "The first Beacon component pair combines computing and workshop storage.",
+    "steps": [
+      "Check both recipes in JEI and prepare their parts at the crafting table.",
+      "Craft the Advanced Computer and Tom's Simple Storage Crafting Terminal.",
+      "Carry both together, then store them with your other Beacon ingredients."
+    ],
+    "tip": "Reserve these components for the Beacon if you use others in a live network."
+  },
+  "deep_access": {
+    "intro": "Gather the three components that take you from the workshop into the Nether.",
+    "steps": [
+      "Craft a White Elevator and set it aside for the Beacon recipe.",
+      "Combine three osmium ingots with three glowstone blocks to make three Refined Glowstone Ingots.",
+      "Use the ingots and two sticks for the pickaxe, then collect a Netherite Ingot."
+    ],
+    "tip": "The Elevator, pickaxe and ingot must be in your inventory together."
+  },
+  "beacon_core": {
+    "intro": "Bring the Signal Cabinet and Deep Access components to one crafting table.",
+    "steps": [
+      "Put the advanced computer above the Netherite Ingot in the middle column.",
+      "Place the terminal to the ingot's left and the White Elevator right.",
+      "Put the Refined Glowstone Pickaxe below the ingot and collect the Beacon Core."
+    ],
+    "tip": "Open the recipe again in JEI if the result slot stays blank."
+  }
+}

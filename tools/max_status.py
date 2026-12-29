@@ -23,6 +23,7 @@ IMPORT_HINTS = {
     "inscriber": "Open the isolated launcher with the private Inscriber test catalog.",
     "zoom": "Open the isolated launcher with the private Zoom test catalog.",
     "jade": "Open the isolated launcher with the private Jade test catalog.",
+    "quest-atlas": "Open the isolated launcher with the private Quest Atlas test catalog.",
 }
 VERSION = TRIAL["TRIAL"]["panels"]["version"]
 PACK = TAB["PACK_ID"]

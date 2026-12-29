@@ -1,0 +1,1553 @@
+{
+  "infinity_expedition:bulk_grid": {
+    "title": "Bulk grid",
+    "description": "Mass production · Have in inventory: 4k crafting storage, item storage cell 16k.",
+    "icon": "ae2:4k_crafting_storage",
+    "xp": 25,
+    "items": [
+      "ae2:4k_crafting_storage",
+      "ae2:item_storage_cell_16k"
+    ],
+    "item_counts": {
+      "ae2:4k_crafting_storage": {
+        "min": 1
+      },
+      "ae2:item_storage_cell_16k": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "ae2:4k_crafting_storage"
+            },
+            {
+              "items": "ae2:item_storage_cell_16k"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 25
+    }
+  },
+  "infinity_expedition:camp_kit": {
+    "title": "Camp kit",
+    "description": "Getting started · Have in inventory: crafting table, stone pickaxe, torch.",
+    "icon": "minecraft:crafting_table",
+    "xp": 5,
+    "items": [
+      "minecraft:crafting_table",
+      "minecraft:stone_pickaxe",
+      "minecraft:torch"
+    ],
+    "item_counts": {
+      "minecraft:crafting_table": {
+        "min": 1
+      },
+      "minecraft:stone_pickaxe": {
+        "min": 1
+      },
+      "minecraft:torch": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "minecraft:crafting_table"
+            },
+            {
+              "items": "minecraft:stone_pickaxe"
+            },
+            {
+              "items": "minecraft:torch"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 5
+    }
+  },
+  "infinity_expedition:conductors": {
+    "title": "Conductors",
+    "description": "Resource gathering · Have in inventory: iron ingot, copper ingot, redstone.",
+    "icon": "minecraft:iron_ingot",
+    "xp": 8,
+    "items": [
+      "minecraft:iron_ingot",
+      "minecraft:copper_ingot",
+      "minecraft:redstone"
+    ],
+    "item_counts": {
+      "minecraft:iron_ingot": {
+        "min": 1
+      },
+      "minecraft:copper_ingot": {
+        "min": 1
+      },
+      "minecraft:redstone": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "minecraft:iron_ingot"
+            },
+            {
+              "items": "minecraft:copper_ingot"
+            },
+            {
+              "items": "minecraft:redstone"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 8
+    }
+  },
+  "infinity_expedition:dark_archive": {
+    "title": "Dark archive",
+    "description": "Exploration and dimensions · Have in inventory: echo shard.",
+    "icon": "minecraft:echo_shard",
+    "xp": 15,
+    "items": [
+      "minecraft:echo_shard"
+    ],
+    "item_counts": {
+      "minecraft:echo_shard": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "minecraft:echo_shard"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 15
+    }
+  },
+  "infinity_expedition:enchanting_basics": {
+    "title": "Enchanter's bench",
+    "description": "Magic · Have in inventory: enchanting table, lapis lazuli, book.",
+    "icon": "minecraft:enchanting_table",
+    "xp": 12,
+    "items": [
+      "minecraft:enchanting_table",
+      "minecraft:lapis_lazuli",
+      "minecraft:book"
+    ],
+    "item_counts": {
+      "minecraft:enchanting_table": {
+        "min": 1
+      },
+      "minecraft:lapis_lazuli": {
+        "min": 1
+      },
+      "minecraft:book": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "minecraft:enchanting_table"
+            },
+            {
+              "items": "minecraft:lapis_lazuli"
+            },
+            {
+              "items": "minecraft:book"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 12
+    }
+  },
+  "infinity_expedition:end_expedition": {
+    "title": "End expedition",
+    "description": "Exploration and dimensions · Have in inventory: dragon breath, shulker shell.",
+    "icon": "minecraft:dragon_breath",
+    "xp": 25,
+    "items": [
+      "minecraft:dragon_breath",
+      "minecraft:shulker_shell"
+    ],
+    "item_counts": {
+      "minecraft:dragon_breath": {
+        "min": 1
+      },
+      "minecraft:shulker_shell": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "minecraft:dragon_breath"
+            },
+            {
+              "items": "minecraft:shulker_shell"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 25
+    }
+  },
+  "infinity_expedition:engineering_stock": {
+    "title": "Engineering stock",
+    "description": "Endgame crafting · Have in inventory: engineering processor, echo shard, nether star.",
+    "icon": "ae2:engineering_processor",
+    "xp": 30,
+    "items": [
+      "ae2:engineering_processor",
+      "minecraft:echo_shard",
+      "minecraft:nether_star"
+    ],
+    "item_counts": {
+      "ae2:engineering_processor": {
+        "min": 1
+      },
+      "minecraft:echo_shard": {
+        "min": 1
+      },
+      "minecraft:nether_star": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "ae2:engineering_processor"
+            },
+            {
+              "items": "minecraft:echo_shard"
+            },
+            {
+              "items": "minecraft:nether_star"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 30
+    }
+  },
+  "infinity_expedition:field_trial": {
+    "title": "Field trial",
+    "description": "Agriculture · Have in inventory: wheat, carrot, potato.",
+    "icon": "minecraft:wheat",
+    "xp": 8,
+    "items": [
+      "minecraft:wheat",
+      "minecraft:carrot",
+      "minecraft:potato"
+    ],
+    "item_counts": {
+      "minecraft:wheat": {
+        "min": 1
+      },
+      "minecraft:carrot": {
+        "min": 1
+      },
+      "minecraft:potato": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "minecraft:wheat"
+            },
+            {
+              "items": "minecraft:carrot"
+            },
+            {
+              "items": "minecraft:potato"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 8
+    }
+  },
+  "infinity_expedition:local_power": {
+    "title": "Workshop power",
+    "description": "Power generation · Have in inventory: vibration chamber, energy cell.",
+    "icon": "ae2:vibration_chamber",
+    "xp": 12,
+    "items": [
+      "ae2:vibration_chamber",
+      "ae2:energy_cell"
+    ],
+    "item_counts": {
+      "ae2:vibration_chamber": {
+        "min": 1
+      },
+      "ae2:energy_cell": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "ae2:vibration_chamber"
+            },
+            {
+              "items": "ae2:energy_cell"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 12
+    }
+  },
+  "infinity_expedition:nether_samples": {
+    "title": "Nether samples",
+    "description": "Exploration and dimensions · Have in inventory: quartz, blaze rod.",
+    "icon": "minecraft:quartz",
+    "xp": 15,
+    "items": [
+      "minecraft:quartz",
+      "minecraft:blaze_rod"
+    ],
+    "item_counts": {
+      "minecraft:quartz": {
+        "min": 1
+      },
+      "minecraft:blaze_rod": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "minecraft:quartz"
+            },
+            {
+              "items": "minecraft:blaze_rod"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 15
+    }
+  },
+  "infinity_expedition:pattern_workshop": {
+    "title": "Pattern workshop",
+    "description": "Advanced automation · Have in inventory: pattern provider, molecular assembler, 1k crafting storage.",
+    "icon": "ae2:pattern_provider",
+    "xp": 18,
+    "items": [
+      "ae2:pattern_provider",
+      "ae2:molecular_assembler",
+      "ae2:1k_crafting_storage"
+    ],
+    "item_counts": {
+      "ae2:pattern_provider": {
+        "min": 1
+      },
+      "ae2:molecular_assembler": {
+        "min": 1
+      },
+      "ae2:1k_crafting_storage": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "ae2:pattern_provider"
+            },
+            {
+              "items": "ae2:molecular_assembler"
+            },
+            {
+              "items": "ae2:1k_crafting_storage"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 18
+    }
+  },
+  "infinity_expedition:root": {
+    "title": "Infinity Expedition",
+    "description": "Collect a workshop kit and survey the frontier.",
+    "icon": "minecraft:compass",
+    "xp": 0,
+    "items": [],
+    "item_counts": {},
+    "parent": null,
+    "criteria": {
+      "joined": {
+        "trigger": "minecraft:tick"
+      }
+    },
+    "requirements": [
+      [
+        "joined"
+      ]
+    ],
+    "rewards": {}
+  },
+  "infinity_expedition:storage_kit": {
+    "title": "Storage kit",
+    "description": "Digital storage · Have in inventory: drive, item storage cell 1k, terminal.",
+    "icon": "ae2:drive",
+    "xp": 15,
+    "items": [
+      "ae2:drive",
+      "ae2:item_storage_cell_1k",
+      "ae2:terminal"
+    ],
+    "item_counts": {
+      "ae2:drive": {
+        "min": 1
+      },
+      "ae2:item_storage_cell_1k": {
+        "min": 1
+      },
+      "ae2:terminal": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "ae2:drive"
+            },
+            {
+              "items": "ae2:item_storage_cell_1k"
+            },
+            {
+              "items": "ae2:terminal"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 15
+    }
+  },
+  "infinity_expedition:workshop": {
+    "title": "Workshop fittings",
+    "description": "Basic machinery · Have in inventory: furnace, hopper, chest.",
+    "icon": "minecraft:furnace",
+    "xp": 8,
+    "items": [
+      "minecraft:furnace",
+      "minecraft:hopper",
+      "minecraft:chest"
+    ],
+    "item_counts": {
+      "minecraft:furnace": {
+        "min": 1
+      },
+      "minecraft:hopper": {
+        "min": 1
+      },
+      "minecraft:chest": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "minecraft:furnace"
+            },
+            {
+              "items": "minecraft:hopper"
+            },
+            {
+              "items": "minecraft:chest"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 8
+    }
+  },
+  "infinity_expedition_core:infinity_core": {
+    "title": "The Infinity Core",
+    "description": "The Infinity Core · Have in inventory: infinity core.",
+    "icon": "infinity_core:infinity_core",
+    "xp": 50,
+    "items": [
+      "infinity_core:infinity_core"
+    ],
+    "item_counts": {
+      "infinity_core:infinity_core": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "infinity_core:infinity_core"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 50
+    }
+  },
+  "infinity_expedition_core:resonance_relay": {
+    "title": "Resonance relay",
+    "description": "Endgame crafting · Have in inventory: relay.",
+    "icon": "infinity_core:relay",
+    "xp": 15,
+    "items": [
+      "infinity_core:relay"
+    ],
+    "item_counts": {
+      "infinity_core:relay": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "infinity_core:relay"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 15
+    }
+  },
+  "infinity_expedition_frontier:foundry_upgrade": {
+    "title": "Furnace upgrade",
+    "description": "Basic machinery · Have in inventory: iron furnace.",
+    "icon": "ironfurnaces:iron_furnace",
+    "xp": 12,
+    "items": [
+      "ironfurnaces:iron_furnace"
+    ],
+    "item_counts": {
+      "ironfurnaces:iron_furnace": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "ironfurnaces:iron_furnace"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 12
+    }
+  },
+  "infinity_expedition_frontier:lootr_claim_1": {
+    "title": "First personal claim",
+    "description": "Open your first unclaimed Lootr container and receive a personal inventory.",
+    "icon": "minecraft:chest",
+    "xp": 0,
+    "items": [],
+    "item_counts": {},
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "personal_claims": {
+        "trigger": "minecraft:tick",
+        "conditions": {
+          "player": {
+            "type": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:type_specific/player": {
+                "stats": [
+                  {
+                    "type": "minecraft:custom",
+                    "stat": "lootr:looted",
+                    "value": {
+                      "min": 1
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "requirements": [
+      [
+        "personal_claims"
+      ]
+    ],
+    "rewards": {}
+  },
+  "infinity_expedition_frontier:lootr_claim_10": {
+    "title": "Ten personal claims",
+    "description": "Reach ten personal Lootr claims.",
+    "icon": "minecraft:chest",
+    "xp": 0,
+    "items": [],
+    "item_counts": {},
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "personal_claims": {
+        "trigger": "minecraft:tick",
+        "conditions": {
+          "player": {
+            "type": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:type_specific/player": {
+                "stats": [
+                  {
+                    "type": "minecraft:custom",
+                    "stat": "lootr:looted",
+                    "value": {
+                      "min": 10
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "requirements": [
+      [
+        "personal_claims"
+      ]
+    ],
+    "rewards": {}
+  },
+  "infinity_expedition_frontier:lootr_claim_100": {
+    "title": "One hundred personal claims",
+    "description": "Reach one hundred personal Lootr claims.",
+    "icon": "minecraft:chest",
+    "xp": 0,
+    "items": [],
+    "item_counts": {},
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "personal_claims": {
+        "trigger": "minecraft:tick",
+        "conditions": {
+          "player": {
+            "type": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:type_specific/player": {
+                "stats": [
+                  {
+                    "type": "minecraft:custom",
+                    "stat": "lootr:looted",
+                    "value": {
+                      "min": 100
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "requirements": [
+      [
+        "personal_claims"
+      ]
+    ],
+    "rewards": {}
+  },
+  "infinity_expedition_frontier:lootr_claim_25": {
+    "title": "Twenty-five personal claims",
+    "description": "Reach twenty-five personal Lootr claims.",
+    "icon": "minecraft:chest",
+    "xp": 0,
+    "items": [],
+    "item_counts": {},
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "personal_claims": {
+        "trigger": "minecraft:tick",
+        "conditions": {
+          "player": {
+            "type": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:type_specific/player": {
+                "stats": [
+                  {
+                    "type": "minecraft:custom",
+                    "stat": "lootr:looted",
+                    "value": {
+                      "min": 25
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "requirements": [
+      [
+        "personal_claims"
+      ]
+    ],
+    "rewards": {}
+  },
+  "infinity_expedition_frontier:lootr_claim_50": {
+    "title": "Fifty personal claims",
+    "description": "Reach fifty personal Lootr claims.",
+    "icon": "minecraft:chest",
+    "xp": 0,
+    "items": [],
+    "item_counts": {},
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "personal_claims": {
+        "trigger": "minecraft:tick",
+        "conditions": {
+          "player": {
+            "type": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "minecraft:type_specific/player": {
+                "stats": [
+                  {
+                    "type": "minecraft:custom",
+                    "stat": "lootr:looted",
+                    "value": {
+                      "min": 50
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "requirements": [
+      [
+        "personal_claims"
+      ]
+    ],
+    "rewards": {}
+  },
+  "infinity_expedition_harvest:bulk_workshop": {
+    "title": "Bulk Workshop",
+    "description": "Make a Storage Controller and a Simple Compacting Drawer. Keep both in your inventory before fitting them.",
+    "icon": "functionalstorage:storage_controller",
+    "xp": 7,
+    "items": [
+      "functionalstorage:storage_controller",
+      "functionalstorage:simple_compacting_drawer"
+    ],
+    "item_counts": {
+      "functionalstorage:storage_controller": {
+        "min": 1
+      },
+      "functionalstorage:simple_compacting_drawer": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition_harvest:quartermaster",
+    "criteria": {
+      "kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "functionalstorage:storage_controller"
+            },
+            {
+              "items": "functionalstorage:simple_compacting_drawer"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 7
+    }
+  },
+  "infinity_expedition_harvest:field_relay": {
+    "title": "Field Relay",
+    "description": "Bring an Ender Chest and an Ender Pouch for a supply cache you can reach away from camp.",
+    "icon": "enderstorage:ender_chest",
+    "xp": 6,
+    "items": [
+      "enderstorage:ender_chest",
+      "enderstorage:ender_pouch"
+    ],
+    "item_counts": {
+      "enderstorage:ender_chest": {
+        "min": 1
+      },
+      "enderstorage:ender_pouch": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition_harvest:quartermaster",
+    "criteria": {
+      "kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "enderstorage:ender_chest"
+            },
+            {
+              "items": "enderstorage:ender_pouch"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 6
+    }
+  },
+  "infinity_expedition_harvest:frequency_route": {
+    "title": "Frequency Route",
+    "description": "Build a Dimensional Chest and a Dimensional Tablet. Check both items before setting up the route.",
+    "icon": "dimstorage:dimensional_chest",
+    "xp": 8,
+    "items": [
+      "dimstorage:dimensional_chest",
+      "dimstorage:dimensional_tablet"
+    ],
+    "item_counts": {
+      "dimstorage:dimensional_chest": {
+        "min": 1
+      },
+      "dimstorage:dimensional_tablet": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition_harvest:quartermaster",
+    "criteria": {
+      "kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "dimstorage:dimensional_chest"
+            },
+            {
+              "items": "dimstorage:dimensional_tablet"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 8
+    }
+  },
+  "infinity_expedition_harvest:pack_the_bench": {
+    "title": "Pack the Bench",
+    "description": "Craft a Crafting Pad and an oak kitchen drawer. Keep both in your inventory before setting up your camp.",
+    "icon": "craftingpad:craftingpad",
+    "xp": 3,
+    "items": [
+      "craftingpad:craftingpad",
+      "storagedelight:oak_drawer"
+    ],
+    "item_counts": {
+      "craftingpad:craftingpad": {
+        "min": 1
+      },
+      "storagedelight:oak_drawer": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition_harvest:quartermaster",
+    "criteria": {
+      "kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "craftingpad:craftingpad"
+            },
+            {
+              "items": "storagedelight:oak_drawer"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 3
+    }
+  },
+  "infinity_expedition_harvest:quartermaster": {
+    "title": "Harvest Quartermaster",
+    "description": "Build a portable workshop, cook a packed meal, and keep supplies within reach at both ends of an expedition.",
+    "icon": "minecraft:bundle",
+    "xp": 0,
+    "items": [],
+    "item_counts": {},
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "ready": {
+        "trigger": "minecraft:tick"
+      }
+    },
+    "requirements": [
+      [
+        "ready"
+      ]
+    ],
+    "rewards": {}
+  },
+  "infinity_expedition_harvest:road_rations": {
+    "title": "Road Rations",
+    "description": "Heat the pot and cook Cabbage Rolls from cabbage and an accepted filling. Pack a roll for the road.",
+    "icon": "farmersdelight:cabbage_rolls",
+    "xp": 5,
+    "items": [
+      "farmersdelight:cabbage_rolls"
+    ],
+    "item_counts": {
+      "farmersdelight:cabbage_rolls": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition_harvest:supper_station",
+    "criteria": {
+      "kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "farmersdelight:cabbage_rolls"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 5
+    }
+  },
+  "infinity_expedition_harvest:supper_station": {
+    "title": "Supper Station",
+    "description": "Bring a Cutting Board and a Cooking Pot to camp. Keep both in your inventory to check the kit.",
+    "icon": "farmersdelight:cutting_board",
+    "xp": 4,
+    "items": [
+      "farmersdelight:cutting_board",
+      "farmersdelight:cooking_pot"
+    ],
+    "item_counts": {
+      "farmersdelight:cutting_board": {
+        "min": 1
+      },
+      "farmersdelight:cooking_pot": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition_harvest:quartermaster",
+    "criteria": {
+      "kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "farmersdelight:cutting_board"
+            },
+            {
+              "items": "farmersdelight:cooking_pot"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 4
+    }
+  },
+  "infinity_expedition_mechanical:enrich_and_smelter": {
+    "title": "Ore into feedstock",
+    "description": "Automated processing · Have in inventory: enrichment chamber, energized smelter.",
+    "icon": "mekanism:enrichment_chamber",
+    "xp": 15,
+    "items": [
+      "mekanism:enrichment_chamber",
+      "mekanism:energized_smelter"
+    ],
+    "item_counts": {
+      "mekanism:enrichment_chamber": {
+        "min": 1
+      },
+      "mekanism:energized_smelter": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "mekanism:enrichment_chamber"
+            },
+            {
+              "items": "mekanism:energized_smelter"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 15
+    }
+  },
+  "infinity_expedition_mechanical:first_alloy": {
+    "title": "First alloy",
+    "description": "Basic machinery · Have in inventory: metallurgic infuser, alloy infused.",
+    "icon": "mekanism:metallurgic_infuser",
+    "xp": 12,
+    "items": [
+      "mekanism:metallurgic_infuser",
+      "mekanism:alloy_infused"
+    ],
+    "item_counts": {
+      "mekanism:metallurgic_infuser": {
+        "min": 1
+      },
+      "mekanism:alloy_infused": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "mekanism:metallurgic_infuser"
+            },
+            {
+              "items": "mekanism:alloy_infused"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 12
+    }
+  },
+  "infinity_expedition_mechanical:heat_power": {
+    "title": "Heat into power",
+    "description": "Power generation · Have in inventory: heat generator, basic universal cable, basic energy cube.",
+    "icon": "mekanismgenerators:heat_generator",
+    "xp": 15,
+    "items": [
+      "mekanismgenerators:heat_generator",
+      "mekanism:basic_universal_cable",
+      "mekanism:basic_energy_cube"
+    ],
+    "item_counts": {
+      "mekanismgenerators:heat_generator": {
+        "min": 1
+      },
+      "mekanism:basic_universal_cable": {
+        "min": 1
+      },
+      "mekanism:basic_energy_cube": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "mekanismgenerators:heat_generator"
+            },
+            {
+              "items": "mekanism:basic_universal_cable"
+            },
+            {
+              "items": "mekanism:basic_energy_cube"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 15
+    }
+  },
+  "infinity_expedition_mechanical:parallel_smelter": {
+    "title": "Parallel smelting",
+    "description": "Mass production · Have in inventory: basic smelting factory.",
+    "icon": "mekanism:basic_smelting_factory",
+    "xp": 25,
+    "items": [
+      "mekanism:basic_smelting_factory"
+    ],
+    "item_counts": {
+      "mekanism:basic_smelting_factory": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "mekanism:basic_smelting_factory"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 25
+    }
+  },
+  "infinity_expedition_mechanical:split_water": {
+    "title": "Split water",
+    "description": "Chemical engineering · Have in inventory: electrolytic separator, basic chemical tank.",
+    "icon": "mekanism:electrolytic_separator",
+    "xp": 20,
+    "items": [
+      "mekanism:electrolytic_separator",
+      "mekanism:basic_chemical_tank"
+    ],
+    "item_counts": {
+      "mekanism:electrolytic_separator": {
+        "min": 1
+      },
+      "mekanism:basic_chemical_tank": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "mekanism:electrolytic_separator"
+            },
+            {
+              "items": "mekanism:basic_chemical_tank"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 20
+    }
+  },
+  "infinity_expedition_mechanical:uranium_sample": {
+    "title": "Uranium sample",
+    "description": "Nuclear technology · Have in inventory: ingot uranium.",
+    "icon": "mekanism:ingot_uranium",
+    "xp": 12,
+    "items": [
+      "mekanism:ingot_uranium"
+    ],
+    "item_counts": {
+      "mekanism:ingot_uranium": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected_kit": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "mekanism:ingot_uranium"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected_kit"
+      ]
+    ],
+    "rewards": {
+      "experience": 12
+    }
+  },
+  "infinity_workshop_capstone:beacon_core": {
+    "title": "Frontier Beacon Core",
+    "description": "Assemble the five parts into one Frontier Beacon Core.",
+    "icon": "infinity_workshop_capstone:frontier_beacon_core",
+    "xp": 18,
+    "items": [
+      "infinity_workshop_capstone:frontier_beacon_core"
+    ],
+    "item_counts": {
+      "infinity_workshop_capstone:frontier_beacon_core": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_workshop_capstone:deep_access",
+    "criteria": {
+      "collected": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "infinity_workshop_capstone:frontier_beacon_core"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected"
+      ]
+    ],
+    "rewards": {
+      "experience": 18
+    }
+  },
+  "infinity_workshop_capstone:deep_access": {
+    "title": "Deep Access",
+    "description": "Carry a White Elevator, a Refined Glowstone Pickaxe and a Netherite Ingot.",
+    "icon": "elevatorid:elevator_white",
+    "xp": 10,
+    "items": [
+      "elevatorid:elevator_white",
+      "mekanismtools:refined_glowstone_pickaxe",
+      "minecraft:netherite_ingot"
+    ],
+    "item_counts": {
+      "elevatorid:elevator_white": {
+        "min": 1
+      },
+      "mekanismtools:refined_glowstone_pickaxe": {
+        "min": 1
+      },
+      "minecraft:netherite_ingot": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_workshop_capstone:signal_cabinet",
+    "criteria": {
+      "collected": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "elevatorid:elevator_white"
+            },
+            {
+              "items": "mekanismtools:refined_glowstone_pickaxe"
+            },
+            {
+              "items": "minecraft:netherite_ingot"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected"
+      ]
+    ],
+    "rewards": {
+      "experience": 10
+    }
+  },
+  "infinity_workshop_capstone:signal_cabinet": {
+    "title": "Signal Cabinet",
+    "description": "Build an Advanced Computer and a Crafting Terminal. Carry them together.",
+    "icon": "computercraft:computer_advanced",
+    "xp": 6,
+    "items": [
+      "computercraft:computer_advanced",
+      "toms_storage:ts.crafting_terminal"
+    ],
+    "item_counts": {
+      "computercraft:computer_advanced": {
+        "min": 1
+      },
+      "toms_storage:ts.crafting_terminal": {
+        "min": 1
+      }
+    },
+    "parent": "infinity_expedition:root",
+    "criteria": {
+      "collected": {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {
+          "items": [
+            {
+              "items": "computercraft:computer_advanced"
+            },
+            {
+              "items": "toms_storage:ts.crafting_terminal"
+            }
+          ]
+        }
+      }
+    },
+    "requirements": [
+      [
+        "collected"
+      ]
+    ],
+    "rewards": {
+      "experience": 6
+    }
+  }
+}

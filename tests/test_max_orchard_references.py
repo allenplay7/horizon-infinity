@@ -74,7 +74,9 @@ class OrchardReferencesTests(unittest.TestCase):
         for other in ("0.1.8", "0.1.9"):
             with self.subTest(version=other), self.assertRaises(ValueError):
                 self.check(orchard.items(), dict(meta, version=other), locks)
-        self.assertNotIn("0.1.9", REFS["GEM_PROVIDERS"].values())
+        atlas = REFS["QUEST_ATLAS"]["world_registrations"]
+        self.assertEqual(REFS["GEM_PROVIDERS"][atlas["sha256"]], "0.1.9")
+        self.assertIn(atlas["sha256"], REFS["STRUCTURE_PROVIDERS"])
 
     def test_powah_member_must_be_moved_or_absent(self):
         orchard, _, meta, locks = fixture()

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1522">
+<title>Quest Atlas · Horizon Infinity</title>
+<style>
+<!-- atlas.css -->
+</style>
+</head>
+<body>
+<header id="bar">
+  <div class="brand"><span id="sigil"></span><div><small>Horizon Infinity</small><h1>Quest Atlas</h1></div></div>
+  <nav aria-label="Views">
+    <button id="mapTab" aria-pressed="true"><i data-icon="map"></i>Map</button>
+    <button id="journalTab" aria-pressed="false"><i data-icon="book"></i>Journal</button>
+  </nav>
+  <div class="actions">
+    <button id="search"><i data-icon="search"></i><span>Search quests</span><kbd>/</kbd></button>
+    <button id="load"><i data-icon="load"></i><span id="profile">Load progress</span></button>
+  </div>
+</header>
+<main>
+  <aside id="chapters">
+    <h2 class="eyebrow">Chapters</h2>
+    <div id="list"></div>
+    <div id="progress"></div>
+  </aside>
+  <section id="area" aria-label="Quest map">
+    <div id="sky"></div>
+    <div id="map">
+      <div class="chapterHeading">
+        <div>
+          <button id="switch"><span id="number"></span><i data-icon="down"></i></button>
+          <h2 id="title"></h2>
+          <p id="subtitle"></p>
+        </div>
+        <div class="pair">
+          <button id="prev" aria-label="Previous chapter"><i data-icon="left"></i></button>
+          <button id="next" aria-label="Next chapter"><i data-icon="right"></i></button>
+        </div>
+      </div>
+      <div id="chart"></div>
+      <div id="legend"><span><b></b>Selected</span><span><b></b>Open</span><span><b></b>Complete</span>
+        <button id="info" aria-label="How progression works"><i data-icon="help"></i></button>
+      </div>
+    </div>
+    <div id="journal" hidden></div>
+  </section>
+  <aside id="details" aria-label="Quest details"></aside>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="line"><h2 id="modalTitle"></h2><button aria-label="Close" id="dismiss"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="notice" role="status"></div>
+<noscript>Enable JavaScript for the interactive map.</noscript>
+<!-- LOCAL_SAVES -->
+<script id="catalog" type="application/json"><!-- DATA --></script>
+<script>
+'use strict'
+<!-- atlas-icons.js -->
+<!-- atlas-machines.js -->
+<!-- atlas.js -->
+</script>
+</body>
+</html>

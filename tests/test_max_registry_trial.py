@@ -25,6 +25,26 @@ def engine():
 
 
 class TestRegistryTrial(unittest.TestCase):
+    def test_quest_atlas_preserves_jade_pins_except_world_registrations(self):
+        key = TOOL["WORLD_REGISTRATIONS"]
+        previous = TAB["pins"]("jade")
+        current = TAB["pins"]("quest-atlas")
+        self.assertEqual(len(previous), 119)
+        self.assertEqual(current.keys(), previous.keys())
+        self.assertEqual({name for name in previous if current[name] != previous[name]}, {key})
+        self.assertEqual(previous[key]["version"], "0.1.8")
+        self.assertEqual(current[key]["version"], "0.1.9")
+        self.assertEqual(current[key]["kind"], "mod")
+        self.assertEqual(TAB["native_sources"]("quest-atlas"), TAB["native_sources"]("jade"))
+        jade = TAB["metadata"]("jade")
+        atlas = TAB["metadata"]("quest-atlas")
+        self.assertEqual(jade["sha256"], TOOL["QUEST_ATLAS"]["parent_sha256"])
+        self.assertEqual(atlas, jade | {field: TOOL["QUEST_ATLAS"][field] for field in ("version", "sha256")})
+        with self.assertRaisesRegex(ValueError, "exact Jade pack"):
+            TOOL["quest_atlas_pack"](b"wrong archive")
+        with self.assertRaisesRegex(ValueError, "one generation"):
+            TOOL["build"](b"", jade=True, quest_atlas=True)
+
     def test_preserves_the_project_set(self):
         old = TAB["pins"]("apiary")
         new = TOOL["pins"]()

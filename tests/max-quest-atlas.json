@@ -1,0 +1,81 @@
+{
+  "version": "0.1.0-experimental.119.8.26",
+  "sha256": "0fbd1e425367a4f1e6714589c0bbc7c8a2bc7d00d21b51f1e6fc99df498e6f2f",
+  "game": "26.4.1",
+  "engine": "a397cae",
+  "launcher": "0.2.158",
+  "stock_cli": {
+    "selection_checks": 2,
+    "verified": 119,
+    "enabled": 86,
+    "public_matches": 93,
+    "public_signatures_verified": 11,
+    "discovered_editions": [
+      "horizon_infinity",
+      "horizon_infinity_max",
+      "horizon_infinity_plus"
+    ],
+    "instance_pin": "nightly-2026-12-28-a397cae"
+  },
+  "native_held": 33,
+  "guest": {
+    "saved_mod_versions": 119,
+    "world_folder": "MaxAtlas",
+    "position": [
+      160.5,
+      110.0,
+      160.5
+    ],
+    "ready_native": 33,
+    "chapters": 8,
+    "quest_cards_opened": 48,
+    "saved_inventory_goals": 31,
+    "total_xp": 439,
+    "lootr_claims": 100,
+    "saved_lootr_goals": 5,
+    "completed": [
+      "infinity_expedition:bulk_grid",
+      "infinity_expedition:camp_kit",
+      "infinity_expedition:conductors",
+      "infinity_expedition:dark_archive",
+      "infinity_expedition:enchanting_basics",
+      "infinity_expedition:end_expedition",
+      "infinity_expedition:engineering_stock",
+      "infinity_expedition:field_trial",
+      "infinity_expedition:local_power",
+      "infinity_expedition:nether_samples",
+      "infinity_expedition:pattern_workshop",
+      "infinity_expedition:storage_kit",
+      "infinity_expedition:workshop",
+      "infinity_expedition_core:infinity_core",
+      "infinity_expedition_core:resonance_relay",
+      "infinity_expedition_frontier:foundry_upgrade",
+      "infinity_expedition_frontier:lootr_claim_1",
+      "infinity_expedition_frontier:lootr_claim_10",
+      "infinity_expedition_frontier:lootr_claim_100",
+      "infinity_expedition_frontier:lootr_claim_25",
+      "infinity_expedition_frontier:lootr_claim_50",
+      "infinity_expedition_harvest:bulk_workshop",
+      "infinity_expedition_harvest:field_relay",
+      "infinity_expedition_harvest:frequency_route",
+      "infinity_expedition_harvest:pack_the_bench",
+      "infinity_expedition_harvest:road_rations",
+      "infinity_expedition_harvest:supper_station",
+      "infinity_expedition_mechanical:enrich_and_smelter",
+      "infinity_expedition_mechanical:first_alloy",
+      "infinity_expedition_mechanical:heat_power",
+      "infinity_expedition_mechanical:parallel_smelter",
+      "infinity_expedition_mechanical:split_water",
+      "infinity_expedition_mechanical:uranium_sample",
+      "infinity_workshop_capstone:beacon_core",
+      "infinity_workshop_capstone:deep_access",
+      "infinity_workshop_capstone:signal_cabinet"
+    ]
+  },
+  "scope": [
+    "Item grants triggered inventory goals. A grid of 100 separate seeded Lootr chests triggered personal claims.",
+    "The final binary reopened the resulting save. Each card and its guide control accepted clicks. The game retained all progress after closing the menu.",
+    "A separate stock launcher profile verified installation. The guest reused an existing native build.",
+    "The browser rendered 48 cards on desktop and mobile. The same save yielded 36 complete and 11 open goals. The planned fission plant is excluded."
+  ]
+}

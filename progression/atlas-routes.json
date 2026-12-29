@@ -1,0 +1,98 @@
+[
+  {
+    "name": "First light", "subtitle": "Build a camp, gather metals and put your first machines to work.",
+    "icon": "fire", "hue": 0,
+    "nodes": [
+      {"id":"camp_kit","title":"Camp kit","icon":"fire","from":[]},
+      {"id":"shelter","title":"First shelter","icon":"house","from":[0]},
+      {"id":"measured_cut","title":"An iron vein","icon":"pick","from":[0]},
+      {"id":"quartz_survey","title":"Quartz survey","icon":"crystal","from":[1]},
+      {"id":"conductors","title":"Conductors","icon":"ingot","from":[2]},
+      {"id":"workshop","title":"Workshop fittings","icon":"anvil","from":[3,4]}
+    ]
+  },
+  {
+    "name": "Harvest & home", "subtitle": "Grow a reliable food supply and turn your harvest into travel rations.",
+    "icon": "wheat", "hue": -33,
+    "nodes": [
+      {"id":"pack_the_bench","title":"Pack the bench","icon":"bench","from":[]},
+      {"id":"field_trial","title":"Field trial","icon":"wheat","from":[0]},
+      {"id":"supper_station","title":"Supper station","icon":"pot","from":[0]},
+      {"id":"compost_loop","title":"Compost loop","icon":"leaf","from":[1]},
+      {"id":"road_rations","title":"Road rations","icon":"bread","from":[2]},
+      {"id":"bulk_workshop","title":"Bulk workshop","icon":"crate","from":[3,4]}
+    ]
+  },
+  {
+    "name": "Engines & power", "subtitle": "Fuel your first grid, refine alloys and keep a furnace supplied.",
+    "icon": "bolt", "hue": 37,
+    "nodes": [
+      {"id":"local_power","title":"Workshop power","icon":"bolt","from":[]},
+      {"id":"foundry_upgrade","title":"Furnace upgrade","icon":"furnace","from":[0]},
+      {"id":"heat_power","title":"Heat into power","icon":"fire","from":[0]},
+      {"id":"steady_supply","title":"Steady supply","icon":"hopper","from":[1]},
+      {"id":"first_alloy","title":"First alloy","icon":"alloy","from":[2]},
+      {"id":"enrich_and_smelter","title":"Ore processing","icon":"gear","from":[3,4]}
+    ]
+  },
+  {
+    "name": "Digital storage", "subtitle": "Bring a network online and teach it to craft on request.",
+    "icon": "drive", "hue": -7,
+    "nodes": [
+      {"id":"storage_kit","title":"Storage kit","icon":"drive","from":[]},
+      {"id":"first_signal","title":"First signal","icon":"terminal","from":[0]},
+      {"id":"routing_test","title":"Item routing","icon":"hopper","from":[0]},
+      {"id":"pattern_workshop","title":"Pattern workshop","icon":"chip","from":[1]},
+      {"id":"shift_change","title":"Shift change","icon":"clock","from":[2]},
+      {"id":"bulk_grid","title":"Bulk grid","icon":"circuit","from":[3,4]}
+    ]
+  },
+  {
+    "name": "The treasure trail", "subtitle": "Follow personal loot from the first claim to a hundred caches.",
+    "icon": "chest", "hue": 24,
+    "nodes": [
+      {"id":"lootr_claim_1","title":"First claim","icon":"chest","from":[]},
+      {"id":"shared_survey","title":"Shared survey","icon":"map","from":[0]},
+      {"id":"lootr_claim_10","title":"Ten claims","icon":"bronze","from":[0]},
+      {"id":"lootr_claim_25","title":"25 claims","icon":"silver","from":[2]},
+      {"id":"lootr_claim_50","title":"50 claims","icon":"gold","from":[3]},
+      {"id":"lootr_claim_100","title":"100 claims","icon":"crown","from":[4]}
+    ]
+  },
+  {
+    "name": "Beyond the portal", "subtitle": "Bind magic to your tools and reach the outer islands.",
+    "icon": "book", "hue": 57,
+    "nodes": [
+      {"id":"enchanting_basics","title":"Enchantment","icon":"book","from":[]},
+      {"id":"nether_samples","title":"Nether samples","icon":"rod","from":[0]},
+      {"id":"arcane_network","title":"Arcane network","icon":"potion","from":[0]},
+      {"id":"field_relay","title":"Field relay","icon":"ender","from":[1]},
+      {"id":"frequency_route","title":"Frequency route","icon":"portal","from":[2]},
+      {"id":"end_expedition","title":"The End","icon":"eye","from":[3,4]}
+    ]
+  },
+  {
+    "name": "Heavy industry", "subtitle": "Run parallel furnaces, separate gases and prepare your control room.",
+    "icon": "gear", "hue": -41,
+    "nodes": [
+      {"id":"parallel_smelter","title":"Parallel smelting","icon":"furnace","from":[]},
+      {"id":"split_water","title":"Split water","icon":"water","from":[0]},
+      {"id":"uranium_sample","title":"Uranium sample","icon":"uranium","from":[0]},
+      {"id":"chemical_loop","title":"Oxygen line","icon":"potion","from":[1]},
+      {"id":"closed_fuel_cycle","title":"Fission plant","icon":"gear","from":[2]},
+      {"id":"signal_cabinet","title":"Signal cabinet","icon":"terminal","from":[0]}
+    ]
+  },
+  {
+    "name": "The Infinity Core", "subtitle": "Gather the rarest components and finish the two master crafts.",
+    "icon": "core", "hue": 18,
+    "nodes": [
+      {"id":"dark_archive","title":"Dark archive","icon":"shard","from":[]},
+      {"id":"deep_access","title":"Deep access","icon":"pick","from":[0]},
+      {"id":"engineering_stock","title":"Engineering stock","icon":"chip","from":[0]},
+      {"id":"beacon_core","title":"Beacon Core","icon":"beacon","from":[1]},
+      {"id":"resonance_relay","title":"Resonance relay","icon":"circuit","from":[2]},
+      {"id":"infinity_core","title":"Infinity Core","icon":"core","from":[4]}
+    ]
+  }
+]

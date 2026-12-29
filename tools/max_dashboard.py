@@ -90,7 +90,7 @@ def render(report):
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header><nav aria-label="Site"><a href="index.html">Horizon Infinity</a><a href="{SOURCE}">Source on GitHub</a></nav></header>
+  <header><nav aria-label="Site"><a href="index.html">Horizon Infinity</a><a href="atlas.html">Quest Atlas</a><a href="{SOURCE}">Source on GitHub</a></nav></header>
   <main id="main">
     <section class="hero" aria-labelledby="page-title">
       <h1 id="page-title">Max 119 registry status</h1>

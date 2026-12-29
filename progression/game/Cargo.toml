@@ -1,0 +1,13 @@
+[package]
+name = "infinity-expedition-atlas"
+version = "0.1.9"
+edition = "2024"
+
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+
+[package.metadata.horizon]
+sdk = "a397caeaceaf33013856fcc42e439022effa5edb"
+
+[lib]
+crate-type = ["cdylib", "rlib"]

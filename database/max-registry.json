@@ -1,7 +1,7 @@
 {
   "current": {
     "id": "horizon_infinity_max",
-    "candidate": "0.1.0-experimental.119.8.25",
+    "candidate": "0.1.0-experimental.119.8.26",
     "base": "nightly-2026-12-28-a397cae",
     "public_version": "0.1.0-rc.1",
     "listed": false,
@@ -88,7 +88,7 @@
       },
       "infinity_local_world_registrations": {
         "reason": "unlisted",
-        "required": "0.1.8",
+        "required": "0.1.9",
         "current": null,
         "owners": []
       },
@@ -204,7 +204,7 @@
       }
     },
     "invalid_registry_versions": {},
-    "index_sha256": "367f6ac7abe3f187bdcecabd388c5ff02b633389beb044d65aa9addc33376c4d",
+    "index_sha256": "1d22007d71e7861e3c902f94f50d26e9e699abeb4d5940b57c4179f72552a594",
     "editions": [
       {
         "id": "horizon_infinity",
@@ -653,7 +653,7 @@
         "id": "infinity_local_world_registrations",
         "name": "infinity_local_world_registrations",
         "kind": "mod",
-        "required": "0.1.8",
+        "required": "0.1.9",
         "current": null,
         "reason": "unlisted",
         "signing_key_registered": false
@@ -768,7 +768,7 @@
       },
       {
         "id": "jei_hzn",
-        "name": "Hipped\u00b4s Just Enough Items for Horizon",
+        "name": "Hipped´s Just Enough Items for Horizon",
         "kind": "native-mod",
         "required": "0.10.16",
         "current": "0.10.12",

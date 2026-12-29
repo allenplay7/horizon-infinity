@@ -1,4 +1,4 @@
-"""Reproduce the private 119.8.20–119.8.25 registration trials from the locked Apiary pack.
+"""Reproduce the private 119.8.20–119.8.26 registration trials from the locked Apiary pack.
 
 This writes only a pack manifest and reviewed overrides. Local or unpublished
 mod archives are never added to the pack. No network or launcher access.
@@ -38,6 +38,8 @@ JADE = {
     "parent_sha256": ZOOM["sha256"],
 }
 JADE_SCALE = "overrides/horizon-mods/.horizon-mod-data/jade_horizon/scale"
+QUEST_ATLAS = json.loads((ROOT / "registry/max-quest-atlas-trial.json").read_bytes())
+WORLD_REGISTRATIONS = "infinity_local_world_registrations"
 
 
 def pins(trial=TRIAL):
@@ -164,6 +166,43 @@ def jade_pins():
     return zoom_pins()
 
 
+def quest_atlas_pins():
+    result = jade_pins()
+    previous = result[WORLD_REGISTRATIONS]
+    candidate = QUEST_ATLAS["world_registrations"]
+    require(QUEST_ATLAS["parent_sha256"] == JADE["sha256"]
+            and previous["kind"] == candidate["kind"] == "mod"
+            and previous["version"] == "0.1.8" and candidate["version"] == "0.1.9"
+            and PLAN["SHA"].fullmatch(candidate["sha256"]) and candidate["sha256"] != previous["sha256"],
+            "Invalid Quest Atlas trial lock")
+    return result | {WORLD_REGISTRATIONS: dict(candidate)}
+
+
+def quest_atlas_pack(parent):
+    """Update only the pack version and the World Registrations pin in the .25 archive."""
+    require(sha256(parent).hexdigest() == QUEST_ATLAS["parent_sha256"], "Supply the exact Jade pack")
+    expected = quest_atlas_pins()
+    previous = jade_pins()[WORLD_REGISTRATIONS]
+    candidate = expected[WORLD_REGISTRATIONS]
+    old = f'id = "{WORLD_REGISTRATIONS}"\nversion = "{previous["version"]}"\nsha256 = "{previous["sha256"]}"'
+    new = f'id = "{WORLD_REGISTRATIONS}"\nversion = "{candidate["version"]}"\nsha256 = "{candidate["sha256"]}"'
+    output = BytesIO()
+    with ZipFile(BytesIO(parent)) as source, ZipFile(output, "w") as target:
+        target.comment = source.comment
+        for member in source.infolist():
+            data = source.read(member)
+            if member.filename == MANIFEST:
+                manifest = data.decode()
+                require(manifest.count(old) == manifest.count(JADE["version"]) == 1,
+                        "Unexpected Jade pack manifest")
+                manifest = manifest.replace(old, new).replace(JADE["version"], QUEST_ATLAS["version"])
+                data = manifest.encode()
+            target.writestr(copy(member), data)
+    result = output.getvalue()
+    require(sha256(result).hexdigest() == QUEST_ATLAS["sha256"], "Quest Atlas pack differs from the reviewed archive")
+    return result
+
+
 def jade_default(parent):
     """Add the first-import Jade setting to a verified .24 pack."""
     require(sha256(parent).hexdigest() == JADE["parent_sha256"], "Supply the exact Zoom pack")
@@ -193,8 +232,10 @@ def jade_default(parent):
     return result
 
 
-def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, jade=False):
-    require(sum((aligned, panels, inscriber, zoom, jade)) <= 1, "Choose one generation")
+def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, jade=False, quest_atlas=False):
+    require(sum((aligned, panels, inscriber, zoom, jade, quest_atlas)) <= 1, "Choose one generation")
+    if quest_atlas:
+        return quest_atlas_pack(build(archive, jade=True))
     if jade:
         return jade_default(build(archive, zoom=True))
     if zoom:
@@ -231,14 +272,16 @@ if __name__ == "__main__":
     trial.add_argument("--inscriber", action="store_true", help="Use .23 with the Inscriber JEI preview")
     trial.add_argument("--zoom", action="store_true", help="Use .24 with Zoom 3.1.0")
     trial.add_argument("--jade", action="store_true", help="Use .25 with the compact Jade default")
+    trial.add_argument("--quest-atlas", action="store_true", help="Use .26 with the in-game Quest Atlas")
     parser.add_argument("--output", type=Path, help="Optional new private .hpack file. Never overwrites.")
     parser.add_argument("--native-receipt", type=Path, help="Optional launcher native-mods.json after review")
     args = parser.parse_args()
     data = build(args.apiary.read_bytes(), aligned=args.aligned, panels=args.panels,
-                 inscriber=args.inscriber, zoom=args.zoom, jade=args.jade)
+                 inscriber=args.inscriber, zoom=args.zoom, jade=args.jade, quest_atlas=args.quest_atlas)
     if args.native_receipt:
         receipt = json.loads(args.native_receipt.read_bytes())
-        print("Native projects checked", check_engine(receipt, inscriber=args.inscriber, zoom=args.zoom or args.jade))
+        print("Native projects checked",
+              check_engine(receipt, inscriber=args.inscriber, zoom=args.zoom or args.jade or args.quest_atlas))
     if args.output:
         with args.output.open("xb") as handle:
             handle.write(data)

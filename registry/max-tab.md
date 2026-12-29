@@ -2,6 +2,24 @@
 
 **30 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
 
+## Quest Atlas in Max 119.8.26
+
+**[Explore the map](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [Offline version](../docs/atlas.html) · [Game module source](../progression/game) · [Exact trial locks](max-quest-atlas-trial.json) · [Test results](../tests/max-quest-atlas.json)
+
+Press **J** in a world to open the Expedition Atlas. Use the large arrows or the left and right keys to change chapters. Select an item, then use the small arrows below its objective for the field guide. Press **J** or **Esc** to return. Change the binding under Controls if needed. The first movement tutorial can temporarily cover Close.
+
+There are **36 automatic milestones**. For Camp kit, carry a crafting table, a stone pickaxe and a torch together for five XP. The game tracks 31 inventory milestones worth 439 XP in total. The five Lootr milestones count distinct personal claims and give no XP. The 11 field challenges are self-checks. The planned fission plant is excluded from the 47 playable goals.
+
+Open the companion map for search, pins and step checklists. The lines suggest an order. You can take another route. Choose **Load progress**, give this player a journal name and select their JSON file from the world’s `players/advancements` folder. Reuse the same name to refresh it. The browser records manual progress locally. Only the game awards XP. A loaded save is a snapshot.
+
+With the source checkout, run `python tools/open_atlas.py --home PATH_TO_INSTANCE_HOME` to read saved worlds into a separate local page. The page can contain world names and shortened player identifiers. Keep it private. To use the guide without saves, open `docs/atlas.html` with its adjacent `images` directory.
+
+On the QA computer, **Open Max 119.8.26 test** opens the private three-edition catalog in Horizon Launcher. Choose Max and Import, then select the installed instance in Home. Check **Installed mods 119**. In Installation use Nightly **a397cae**. Review and build the 33 native projects before playing. A fresh profile starts with 86 content mods enabled. Existing profiles and worlds stay separate. The public Max entry has 56 mods and does not include this in-game screen.
+
+World Registrations 0.1.9 adds the screen. The other 118 archives, original world data registrations and pack settings match .25. Fresh stock CLI import on 0.2.158 verified all 119 files and selected the pinned instance twice. The in-game test used a separate guest save with the existing native build. Testers supplied items to check inventory triggers and opened 100 seeded chests for the Lootr goals. These checks cover completion, XP and save persistence. Some crafting routes and multiplayer screens still need testing.
+
+Use `--target quest-atlas` for the catalog, import and status tools. Rebuild the pack with `python tools/max_registry_trial.py PATH_TO_APIARY --quest-atlas --output max-26.hpack`. That command requires the exact private .18 Apiary pack. The resulting pack names the required archives. It cannot supply unpublished releases.
+
 ## Max 119.8.25 on stock 0.2.158
 
 The [private .25 trial](../tests/max-jade-scale.json) keeps the same 119 archives, including JEI 0.10.16, Jade 0.1.4 and Zoom 3.1.0. Only the pack version and one first-install setting changed. At 1280 × 720, the default Jade Size 0.5 leaves the full Inscriber tooltip visible beside the movement tutorial. For larger text use **Options → Mods → Jade for Horizon → Config**. A registered upgrade retains existing settings. An older instance with no saved size keeps Jade's own default.
