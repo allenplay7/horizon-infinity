@@ -1,6 +1,6 @@
 # Max 119 in Horizon Modpacks
 
-**29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
+**30 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
 
 ## Max 119.8.24 on stock 0.2.156
 
@@ -17,6 +17,19 @@ Only Zoom changed, from 3.0.5 to 3.1.0 for the current Nightly. All 33 native so
 The first offscreen trial omitted six inventory and totem preferences. All three recorded HUD checks repeated the tests after restoring them and verifying resource pack order. Gameplay used a guest and prepared local resources. This check did not include authenticated Play or a fresh native compilation. The [multiplayer retest](../tests/max-zoom.json) used the same .24 client with a local account-free guest and the .157 launcher supervising the server. The 104 server projects match .23 because Zoom is client-only. Before and after a full server restart the client kept its hotbar selection, Jade identified the machine and JEI showed five lookups from actual produced stacks. U on a Silicon Press returned both machine uses. R on a Calculation Press worked inside the Inscriber. Both saves retained all 13 item types. There were zero network decode errors. This test used a single guest. The original powered production run was on .23.
 
 Maintainers can reproduce the .24 archive with `tools/max_registry_trial.py --zoom` and the original Apiary input. Use `--target zoom` with the catalog, import, status and upgrade tools. The reviewed public snapshot digest and pack hash are in the test results. Existing targets remain available.
+
+### Tracking a direct Modpacks install
+
+The [public package comparison](https://allenplay7.github.io/horizon-infinity/max.html) separates the three listed editions from the 119-file candidate. Search for `jei_hzn` or `jade_horizon` to compare the tested files with the first public release. An older exact match still counts. A new first release needs a compatibility test before it replaces a pin.
+
+The scheduled `python tools/watch-max.py` check writes the current candidate first under `current` in [max-registry.json](../database/max-registry.json) and retains earlier comparisons. Regenerate the page with `python tools/generate-dashboard.py`. The watcher reads the public registry over HTTPS. For release review, take the SHA-256 from the public registry envelope after Horizon's `verify-list` succeeds. Supply the exact snapshot and that digest. The watcher compares the digest and checks metadata. Horizon verifies the downloaded archives and publisher signatures during import.
+
+```powershell
+python tools/watch-max.py --target zoom --index $snapshot --index-sha256 $verifiedDigest --owner-plan $ownerReport --output $comparison --require-public
+python tools/watch-max.py --target zoom --index $cachedIndex --installed-home $instanceHome --output $localReport --require-listed
+```
+
+The first check requires all public files and the exact pack listing. It writes a report and exits with code 1 while releases are missing. The second checks the selected test catalog and the installed files. It also reports how many mods are enabled and how many were held during import. Keep local reports private. Before Play, check the compiled native build separately with `tools/max_status.py`.
 
 ## Max 119.8.23 install checks
 
@@ -748,7 +761,7 @@ python tools/max_jade.py $freshPackHome $clientLog --toggle $shownPng $hiddenPng
 python tools/max_overlays.py $freshPackHome $clientLog --world MaxFoundry --tab-build $nativeReceipt --registered
 ```
 
-`watch-max.py --require-listed` fails until every exact archive and the pack are listed. `max_modules.py --world-packs DIR` also verifies the separate registration companion from its five locked inputs. The last overlay check requires a world created with all 14 ZIPs. Use `registered` for rc.119.2, `seeded` for the proposed world ZIP integration, `repaired` for experimental.119.5, `terrain` for experimental.119.6, `loot` for experimental.119.7, `placement` for experimental.119.7.1, `station` for experimental.119.8, `art` for experimental.119.8.1, `hyacinth` for experimental.119.8.2, `references` for experimental.119.8.3 `preflight` for experimental.119.8.4 and `flowers` for experimental.119.8.4.flowers.2. The earlier tests use `full`, `cold` and `worlds`. Keep private archives, source trees and test catalogs local.
+`watch-max.py --require-listed` checks the selected catalog, including private tests. Use `--require-public` for a public release. `max_modules.py --world-packs DIR` also verifies the separate registration companion from its five locked inputs. The last overlay check requires a world created with all 14 ZIPs. Use `registered` for rc.119.2, `seeded` for the proposed world ZIP integration, `repaired` for experimental.119.5, `terrain` for experimental.119.6, `loot` for experimental.119.7, `placement` for experimental.119.7.1, `station` for experimental.119.8, `art` for experimental.119.8.1, `hyacinth` for experimental.119.8.2, `references` for experimental.119.8.3 `preflight` for experimental.119.8.4 and `flowers` for experimental.119.8.4.flowers.2. The earlier tests use `full`, `cold` and `worlds`. Keep private archives, source trees and test catalogs local.
 
 
 ### Checking Powah drops

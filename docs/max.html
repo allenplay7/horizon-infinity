@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Horizon Infinity Max public Modpacks and exact package availability.">
+  <title>Max 119 registry status | Horizon Infinity</title>
+  <style>
+[hidden]{display:none!important}
+:root{color-scheme:dark;--surface:#182638;--canvas:#111b29;--ink:#eff5ff;--muted:#b8c8dc;--line:#4b627c;--link:#8cead6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+header,main,footer{width:min(100% - 2rem,72rem);margin-inline:auto}
+header nav,.section-header{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+header{padding-block:1.25rem;border-bottom:1px solid var(--line)}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #ffdd83;outline-offset:3px}
+.skip{position:absolute;inset:1rem auto auto 1rem;z-index:1;background:var(--canvas);padding:.65rem;transform:translateY(-180%)}
+.skip:focus{transform:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero{padding-block:clamp(1.5rem,5vw,4rem) 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,5vw,4rem);line-height:1.1;letter-spacing:-.035em}
+h2{font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.2}
+h3{font-size:1rem}
+.lead{font-size:1.25rem;color:var(--link);font-weight:650;margin-top:.85rem}
+p{color:var(--muted);margin-top:.375rem}
+section{margin-bottom:2.25rem}
+.metrics,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;margin:1rem 0 0;padding:0}
+.metrics li,.edition,.spotlight{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1rem;list-style:none}
+.metrics span{display:block;font-weight:750;font-size:1.85rem;line-height:1.1;margin-bottom:.45rem}
+small{display:block;color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}
+.edition-release{font-variant-numeric:tabular-nums;color:var(--ink)}
+.filters{display:grid;grid-template-columns: minmax(0,2fr) minmax(0,1fr);gap:.75rem;margin:1.1rem 0 .6rem}
+label{display:block;font-weight:650;margin-bottom:.25rem}
+input,select{width:100%;min-height:2.75rem;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:.375rem;padding:.45rem .65rem}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:.65rem;margin-top:.6rem}
+table{border-collapse:collapse;width:100%;min-width:45rem;text-align:left}
+thead{background:var(--surface)}
+th,td{padding:.65rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child>*{border-bottom:0}
+tbody th{width:24%}
+td,th{overflow-wrap:anywhere}
+.status{font-weight:650}
+.matched{color:var(--link)}
+.missing{color:#ffdc8e}
+footer{border-top:1px solid var(--line);padding-block:1rem 2rem;color:var(--muted);font-size:.875rem}
+footer code{overflow-wrap:anywhere}
+@media(max-width:38rem){.filters{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav aria-label="Site"><a href="index.html">Horizon Infinity</a><a href="https://github.com/allenplay7/horizon-infinity">Source on GitHub</a></nav></header>
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Max 119 registry status</h1>
+      <p class="lead">Max 119 is a private catalog test</p>
+      <p>The 119-package build can be tested through Horizon Launcher with a private catalog. Check the public edition counts below before importing.</p>
+      <ul class="metrics" aria-label="Registry summary">
+        <li><span>56</span>Public Max client packages<small>0.1.0-rc.1</small></li>
+        <li><span>93 of 119</span>Exact public pins<small>Candidate 0.1.0-experimental.119.8.24</small></li>
+        <li><span>26</span>Missing exact public pins</li>
+      </ul>
+    </section>
+    <section aria-labelledby="editions-title">
+      <div class="section-header"><h2 id="editions-title">Public Modpacks editions</h2><a href="https://github.com/allenplay7/horizon-infinity/blob/main/registry/README.md#launcher-editions">Launcher install guide</a></div>
+      <div class="grid"><article class="edition">
+      <h3>Outlands</h3>
+      <p class="edition-release">0.1.0-rc.4</p>
+      <p>49 client packages</p>
+    </article><article class="edition">
+      <h3>Plus</h3>
+      <p class="edition-release">0.1.0-rc.1</p>
+      <p>52 client packages</p>
+    </article><article class="edition">
+      <h3>Max</h3>
+      <p class="edition-release">0.1.0-rc.1</p>
+      <p>56 client packages</p>
+    </article></div>
+    </section>
+    <section aria-labelledby="integration-title">
+      <div class="section-header"><h2 id="integration-title">Recipe viewer and block tooltips</h2><a href="https://github.com/allenplay7/horizon-infinity/blob/main/registry/max-tab.md">Max 119 test guide</a></div>
+      <div class="grid"><article class="spotlight">
+      <h3>JEI</h3><p>Exact public release pending · 0.10.16</p>
+    </article><article class="spotlight">
+      <h3>Jade</h3><p>Exact public match · 0.1.4</p>
+    </article></div>
+    </section>
+    <section aria-labelledby="lock-title">
+      <h2 id="lock-title">Candidate package pins</h2>
+      <p>An exact match checks the required version and archive checksum. First-listed releases may target a different game or SDK.</p>
+      <div id="filters" class="filters" hidden>
+        <div><label for="query">Search packages</label><input type="search" id="query" placeholder="Name, ID or version" aria-controls="package-rows"></div>
+        <div><label for="filter">Show</label><select id="filter" aria-controls="package-rows">
+          <option value="all">All packages</option>
+          <option value="matched">Exact public matches</option>
+          <option value="missing">Missing exact pins</option>
+          <option value="other">Different first-listed version</option>
+        </select></div>
+      </div>
+      <p id="results" role="status">119 packages shown</p>
+      <div class="scroll" role="region" aria-label="Candidate package pins table" tabindex="0">
+        <table>
+          <caption class="sr-only">Max candidate packages and their exact public registry status</caption>
+          <thead><tr><th scope="col">Package</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">First listed</th><th scope="col">Registry status</th><th scope="col">Signing</th></tr></thead>
+          <tbody id="package-rows"><tr data-state="matched" data-other="0">
+      <th scope="row">Additional Lights<small>additional_lights</small></th>
+      <td>Mod</td>
+      <td>3.1.5</td>
+      <td>3.1.5</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="1">
+      <th scope="row">Applied Energistics 2 (unofficial Horizon port)<small>ae2_horizon</small></th>
+      <td>Mod</td>
+      <td>0.8.7-preview.13.3</td>
+      <td>0.8.7-preview.13.2</td>
+      <td><span class="status missing">Missing exact pin</span><small>Required version is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="1">
+      <th scope="row">AppleSkin +<small>appleskin_plus</small></th>
+      <td>Mod</td>
+      <td>2.0.1</td>
+      <td>2.0.4</td>
+      <td><span class="status matched">Exact match</span><small>Different first-listed release</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">AutoPickup<small>autopickup</small></th>
+      <td>Mod</td>
+      <td>1.4.21</td>
+      <td>1.4.21</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">YUNG&#x27;s Better Desert Temples<small>betterdeserttemples</small></th>
+      <td>Mod</td>
+      <td>0.2.4</td>
+      <td>0.2.4</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">YUNG&#x27;s Better End Island<small>betterendisland</small></th>
+      <td>Mod</td>
+      <td>0.2.2</td>
+      <td>0.2.2</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">YUNG&#x27;s Better Nether Fortresses<small>betterfortresses</small></th>
+      <td>Mod</td>
+      <td>0.2.4</td>
+      <td>0.2.4</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">YUNG&#x27;s Better Jungle Temples<small>betterjungletemples</small></th>
+      <td>Mod</td>
+      <td>0.2.0</td>
+      <td>0.2.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">YUNG&#x27;s Better Ocean Monuments<small>betteroceanmonuments</small></th>
+      <td>Mod</td>
+      <td>0.2.2</td>
+      <td>0.2.2</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="1">
+      <th scope="row">Better Ping Display<small>betterpingdisplay</small></th>
+      <td>Mod</td>
+      <td>1.0.2</td>
+      <td>1.0.5</td>
+      <td><span class="status matched">Exact match</span><small>Different first-listed release</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">YUNG&#x27;s Better Strongholds<small>betterstrongholds</small></th>
+      <td>Mod</td>
+      <td>0.2.6</td>
+      <td>0.2.6</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">YUNG&#x27;s Better Witch Huts<small>betterwitchhuts</small></th>
+      <td>Mod</td>
+      <td>0.2.0</td>
+      <td>0.2.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Extreme Reactors<small>bigreactors</small></th>
+      <td>Native mod</td>
+      <td>0.2.38</td>
+      <td>0.2.38</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Block Meter<small>blockmeter</small></th>
+      <td>Mod</td>
+      <td>0.1.0</td>
+      <td>0.1.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>Registered owner key</td>
+    </tr><tr data-state="matched" data-other="1">
+      <th scope="row">Boat Item View<small>boatiview</small></th>
+      <td>Mod</td>
+      <td>1.0.3</td>
+      <td>1.0.6</td>
+      <td><span class="status matched">Exact match</span><small>Different first-listed release</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Carry On<small>carryon</small></th>
+      <td>Native mod</td>
+      <td>0.3.2</td>
+      <td>0.3.2</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="1">
+      <th scope="row">Chunk Map<small>chunkmap</small></th>
+      <td>Mod</td>
+      <td>0.3.1</td>
+      <td>0.3.0</td>
+      <td><span class="status missing">Missing exact pin</span><small>Required version is absent from the public catalog</small></td>
+      <td>Registered owner key</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">ClickThrough<small>clickthrough</small></th>
+      <td>Mod</td>
+      <td>0.3.1</td>
+      <td>0.3.1</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>Registered owner key</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Clumps<small>clumps</small></th>
+      <td>Mod</td>
+      <td>26.3.2</td>
+      <td>26.3.2</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="1">
+      <th scope="row">Compact Blocks<small>compact_blocks</small></th>
+      <td>Mod</td>
+      <td>0.1.0</td>
+      <td>0.1.1</td>
+      <td><span class="status matched">Exact match</span><small>Different first-listed release</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">CC: Tweaked<small>computercraft</small></th>
+      <td>Native mod</td>
+      <td>0.2.88</td>
+      <td>0.2.88</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Crafting Pad<small>craftingpad</small></th>
+      <td>Native mod</td>
+      <td>0.4.2</td>
+      <td>0.4.2</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Crate Delight<small>cratedelight</small></th>
+      <td>Mod</td>
+      <td>26.7.1-horizon.3</td>
+      <td>26.7.1-horizon.3</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Crystalix<small>crystalix</small></th>
+      <td>Mod</td>
+      <td>0.2.3</td>
+      <td>0.2.3</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Day Counter<small>day_counter</small></th>
+      <td>Mod</td>
+      <td>1.0.0</td>
+      <td>1.0.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>Registered owner key</td>
+    </tr><tr data-state="missing" data-other="1">
+      <th scope="row">DimStorage<small>dimstorage</small></th>
+      <td>Native mod</td>
+      <td>0.2.38</td>
+      <td>0.2.37</td>
+      <td><span class="status missing">Missing exact pin</span><small>Required version is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="1">
+      <th scope="row">Durability Viewer<small>durabilityviewer</small></th>
+      <td>Mod</td>
+      <td>1.13.2</td>
+      <td>1.13.1</td>
+      <td><span class="status missing">Missing exact pin</span><small>Required version is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Easy Magic<small>easymagic</small></th>
+      <td>Native mod</td>
+      <td>0.4.4</td>
+      <td>0.4.4</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">ElevatorMod<small>elevatorid</small></th>
+      <td>Native mod</td>
+      <td>0.2.19</td>
+      <td>0.2.19</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="1">
+      <th scope="row">Enchantment Descriptions<small>ench_desc</small></th>
+      <td>Mod</td>
+      <td>1.0.5</td>
+      <td>1.0.8</td>
+      <td><span class="status matched">Exact match</span><small>Different first-listed release</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">EnderStorage<small>enderstorage</small></th>
+      <td>Native mod</td>
+      <td>0.2.26</td>
+      <td>0.2.26</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">End&#x27;s Delight<small>ends_delight</small></th>
+      <td>Mod</td>
+      <td>2.5-horizon.5</td>
+      <td>2.5-horizon.5</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Expanded Delight<small>expandeddelight</small></th>
+      <td>Native mod</td>
+      <td>0.6.2</td>
+      <td>0.6.2</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Factory Blocks<small>factory_blocks</small></th>
+      <td>Mod</td>
+      <td>1.4.2</td>
+      <td>1.4.2</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Farmer&#x27;s Delight<small>farmersdelight</small></th>
+      <td>Native mod</td>
+      <td>0.5.6</td>
+      <td>0.5.6</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Flesh to Leather<small>flesh_to_leather</small></th>
+      <td>Mod</td>
+      <td>1.0.0</td>
+      <td>1.0.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>Registered owner key</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">FPS Counter<small>fps_overlay</small></th>
+      <td>Mod</td>
+      <td>3.0.4</td>
+      <td>3.0.4</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Functional Storage<small>functionalstorage</small></th>
+      <td>Native mod</td>
+      <td>0.2.31</td>
+      <td>0.2.31</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Gateways to Eternity<small>gateways</small></th>
+      <td>Native mod</td>
+      <td>0.2.37</td>
+      <td>0.2.37</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Vein Miner<small>gearbox_veinminer</small></th>
+      <td>Mod</td>
+      <td>0.1.3</td>
+      <td>0.1.3</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>Registered owner key</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Grind Enchantments<small>grindenchantments</small></th>
+      <td>Native mod</td>
+      <td>0.4.3</td>
+      <td>0.4.3</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="0">
+      <th scope="row">infinity_core<small>infinity_core</small></th>
+      <td>Mod</td>
+      <td>0.1.2-ae2qa.1</td>
+      <td>Unlisted</td>
+      <td><span class="status missing">Missing exact pin</span><small>Project is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="0">
+      <th scope="row">infinity_expedition<small>infinity_expedition</small></th>
+      <td>Mod</td>
+      <td>0.1.1-ae2qa.1</td>
+      <td>Unlisted</td>
+      <td><span class="status missing">Missing exact pin</span><small>Project is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="0">
+      <th scope="row">infinity_expedition_core<small>infinity_expedition_core</small></th>
+      <td>Mod</td>
+      <td>0.1.2-ae2qa.1</td>
+      <td>Unlisted</td>
+      <td><span class="status missing">Missing exact pin</span><small>Project is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="0">
+      <th scope="row">infinity_expedition_frontier<small>infinity_expedition_frontier</small></th>
+      <td>Mod</td>
+      <td>0.1.3-ae2qa.1</td>
+      <td>Unlisted</td>
+      <td><span class="status missing">Missing exact pin</span><small>Project is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="0">
+      <th scope="row">infinity_expedition_harvest<small>infinity_expedition_harvest</small></th>
+      <td>Mod</td>
+      <td>0.1.2</td>
+      <td>Unlisted</td>
+      <td><span class="status missing">Missing exact pin</span><small>Project is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="0">
+      <th scope="row">infinity_expedition_mechanical<small>infinity_expedition_mechanical</small></th>
+      <td>Mod</td>
+      <td>0.1.1</td>
+      <td>Unlisted</td>
+      <td><span class="status missing">Missing exact pin</span><small>Project is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="0">
+      <th scope="row">infinity_local_world_registrations<small>infinity_local_world_registrations</small></th>
+      <td>Mod</td>
+      <td>0.1.8</td>
+      <td>Unlisted</td>
+      <td><span class="status missing">Missing exact pin</span><small>Project is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="0">
+      <th scope="row">infinity_materials<small>infinity_materials</small></th>
+      <td>Mod</td>
+      <td>0.1.3</td>
+      <td>Unlisted</td>
+      <td><span class="status missing">Missing exact pin</span><small>Project is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="1">
+      <th scope="row">Infinity Nexus Core<small>infinity_nexus_core</small></th>
+      <td>Mod</td>
+      <td>1.0.3</td>
+      <td>1.0.2</td>
+      <td><span class="status missing">Missing exact pin</span><small>Required version is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="1">
+      <th scope="row">Infinity Nexus Miner<small>infinity_nexus_miner</small></th>
+      <td>Mod</td>
+      <td>1.0.5</td>
+      <td>1.0.3</td>
+      <td><span class="status missing">Missing exact pin</span><small>Required version is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="0">
+      <th scope="row">infinity_occultism_dusts<small>infinity_occultism_dusts</small></th>
+      <td>Mod</td>
+      <td>0.1.0</td>
+      <td>Unlisted</td>
+      <td><span class="status missing">Missing exact pin</span><small>Project is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="0">
+      <th scope="row">infinity_power<small>infinity_power</small></th>
+      <td>Mod</td>
+      <td>0.1.0</td>
+      <td>Unlisted</td>
+      <td><span class="status missing">Missing exact pin</span><small>Project is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="0">
+      <th scope="row">infinity_workshop<small>infinity_workshop</small></th>
+      <td>Mod</td>
+      <td>0.1.2</td>
+      <td>Unlisted</td>
+      <td><span class="status missing">Missing exact pin</span><small>Project is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="0">
+      <th scope="row">infinity_workshop_capstone<small>infinity_workshop_capstone</small></th>
+      <td>Mod</td>
+      <td>0.1.2</td>
+      <td>Unlisted</td>
+      <td><span class="status missing">Missing exact pin</span><small>Project is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Integrated Dynamics<small>integrateddynamics</small></th>
+      <td>Native mod</td>
+      <td>0.2.49</td>
+      <td>0.2.49</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Inventory HUD Next<small>inventory_hud_next</small></th>
+      <td>Mod</td>
+      <td>1.0.0</td>
+      <td>1.0.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="1">
+      <th scope="row">Iron Furnaces: Foundry Edition<small>ironfurnaces_foundry</small></th>
+      <td>Native mod</td>
+      <td>0.3.5-dev.18</td>
+      <td>0.3.4</td>
+      <td><span class="status missing">Missing exact pin</span><small>Required version is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Item Scroller<small>item_scroller</small></th>
+      <td>Mod</td>
+      <td>0.5.1</td>
+      <td>0.5.1</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>Registered owner key</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Jade for Horizon<small>jade_horizon</small></th>
+      <td>Mod</td>
+      <td>0.1.4</td>
+      <td>0.1.4</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="1">
+      <th scope="row">Hipped´s Just Enough Items for Horizon<small>jei_hzn</small></th>
+      <td>Native mod</td>
+      <td>0.10.16</td>
+      <td>0.10.12</td>
+      <td><span class="status missing">Missing exact pin</span><small>Required version is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Karak Tea<small>karak_house</small></th>
+      <td>Mod</td>
+      <td>0.2.0</td>
+      <td>0.2.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>Registered owner key</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Kotost Gems<small>kotost_gems</small></th>
+      <td>Mod</td>
+      <td>0.2.0</td>
+      <td>0.2.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Kotost Mage Items<small>kotost_mage_items</small></th>
+      <td>Mod</td>
+      <td>0.6.2</td>
+      <td>0.6.2</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Librarian Filter<small>librarian_filter</small></th>
+      <td>Mod</td>
+      <td>0.1.0</td>
+      <td>0.1.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="1">
+      <th scope="row">Lootr for Horizon<small>lootr</small></th>
+      <td>Native mod</td>
+      <td>0.4.8</td>
+      <td>0.4.7</td>
+      <td><span class="status missing">Missing exact pin</span><small>Required version is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Macaw&#x27;s Doors<small>mcwdoors</small></th>
+      <td>Mod</td>
+      <td>0.1.0</td>
+      <td>0.1.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Macaw&#x27;s Fences and Walls<small>mcwfences</small></th>
+      <td>Mod</td>
+      <td>1.0.1</td>
+      <td>1.0.1</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Macaw&#x27;s Paths and Pavings<small>mcwpaths</small></th>
+      <td>Mod</td>
+      <td>0.1.0</td>
+      <td>0.1.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Macaw&#x27;s Trapdoors<small>mcwtrpdoors</small></th>
+      <td>Mod</td>
+      <td>1.1.5</td>
+      <td>1.1.5</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="1">
+      <th scope="row">Mekanism<small>mekanism</small></th>
+      <td>Native mod</td>
+      <td>0.4.1</td>
+      <td>0.2.69</td>
+      <td><span class="status missing">Missing exact pin</span><small>Required version is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Mekanism: Tools<small>mekanismtools</small></th>
+      <td>Native mod</td>
+      <td>0.2.9</td>
+      <td>0.2.9</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Mining Gadgets<small>mininggadgets</small></th>
+      <td>Native mod</td>
+      <td>0.2.25</td>
+      <td>0.2.25</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">MoStructures<small>mostructures</small></th>
+      <td>Mod</td>
+      <td>0.1.1</td>
+      <td>0.1.1</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">MVS - Moog&#x27;s Voyager Structures<small>mvs</small></th>
+      <td>Mod</td>
+      <td>0.1.0</td>
+      <td>0.1.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="1">
+      <th scope="row">Mystical Agriculture<small>mysticalagriculture</small></th>
+      <td>Native mod</td>
+      <td>0.2.47</td>
+      <td>0.2.46</td>
+      <td><span class="status missing">Missing exact pin</span><small>Required version is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Nether&#x27;s Delight Refabricated<small>nethersdelight</small></th>
+      <td>Mod</td>
+      <td>4.1.1-horizon.5</td>
+      <td>4.1.1-horizon.5</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Nether Star Crafting<small>netherstarrecipe</small></th>
+      <td>Mod</td>
+      <td>1.0.0</td>
+      <td>1.0.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Nismo&#x27;s Better Double Doors<small>nismos_better_double_doors</small></th>
+      <td>Mod</td>
+      <td>1.0.1</td>
+      <td>1.0.1</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="1">
+      <th scope="row">Occultism<small>occultism_horizon</small></th>
+      <td>Native mod</td>
+      <td>0.14.0-alpha.1</td>
+      <td>0.12.2-alpha.1</td>
+      <td><span class="status missing">Missing exact pin</span><small>Required version is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Ocean&#x27;s Delight<small>oceansdelight</small></th>
+      <td>Mod</td>
+      <td>1.0.2-horizon.4</td>
+      <td>1.0.2-horizon.4</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="1">
+      <th scope="row">Papillon Combat Animations<small>papillon_combat</small></th>
+      <td>Mod</td>
+      <td>1.0.0</td>
+      <td>1.1.0</td>
+      <td><span class="status matched">Exact match</span><small>Different first-listed release</small></td>
+      <td>Registered owner key</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Papillon Compass<small>papillon_compass</small></th>
+      <td>Mod</td>
+      <td>1.0.0</td>
+      <td>1.0.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>Registered owner key</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Particle Rain (unofficial port)<small>particlerain</small></th>
+      <td>Mod</td>
+      <td>0.1.0</td>
+      <td>0.1.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Powah<small>powah</small></th>
+      <td>Native mod</td>
+      <td>0.2.78</td>
+      <td>0.2.78</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Radiant Gear<small>radiantgear</small></th>
+      <td>Native mod</td>
+      <td>0.4.3</td>
+      <td>0.4.3</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="1">
+      <th scope="row">Refined Storage Horizon<small>refined_storage_horizon</small></th>
+      <td>Mod</td>
+      <td>2.1.10</td>
+      <td>2.1.9</td>
+      <td><span class="status missing">Missing exact pin</span><small>Required version is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Regions Unexplored<small>regions_unexplored</small></th>
+      <td>Mod</td>
+      <td>0.5.12</td>
+      <td>0.5.12</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Repurposed Structures<small>repurposed_structures</small></th>
+      <td>Mod</td>
+      <td>0.1.11</td>
+      <td>0.1.11</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">RFTools Base<small>rftoolsbase</small></th>
+      <td>Native mod</td>
+      <td>0.2.34</td>
+      <td>0.2.34</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="missing" data-other="1">
+      <th scope="row">RFTools Builder<small>rftoolsbuilder</small></th>
+      <td>Native mod</td>
+      <td>0.2.40</td>
+      <td>0.2.39</td>
+      <td><span class="status missing">Missing exact pin</span><small>Required version is absent from the public catalog</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Right-Click Crops<small>right_click_crops</small></th>
+      <td>Mod</td>
+      <td>2.0.1</td>
+      <td>2.0.1</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>Registered owner key</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Salvage<small>salvage</small></th>
+      <td>Mod</td>
+      <td>1.2.0</td>
+      <td>1.2.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>Registered owner key</td>
+    </tr><tr data-state="matched" data-other="1">
+      <th scope="row">Shulker Box Tooltip<small>shulkerboxtooltip_hzn</small></th>
+      <td>Mod</td>
+      <td>1.0.3</td>
+      <td>1.0.6</td>
+      <td><span class="status matched">Exact match</span><small>Different first-listed release</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Silent&#x27;s Gems<small>silentgems</small></th>
+      <td>Mod</td>
+      <td>5.2.0</td>
+      <td>5.2.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Silk touch spawners<small>silk_spawners</small></th>
+      <td>Mod</td>
+      <td>1.3.0</td>
+      <td>1.3.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Simply Light<small>simplylight</small></th>
+      <td>Mod</td>
+      <td>0.2.3</td>
+      <td>0.2.3</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Smooth Swapping<small>smooth_swapping</small></th>
+      <td>Mod</td>
+      <td>1.0.0</td>
+      <td>1.0.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="1">
+      <th scope="row">SnapLook<small>snaplook</small></th>
+      <td>Mod</td>
+      <td>0.1.1</td>
+      <td>0.1.2</td>
+      <td><span class="status matched">Exact match</span><small>Different first-listed release</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Storage Delight<small>storagedelight</small></th>
+      <td>Native mod</td>
+      <td>0.2.7</td>
+      <td>0.2.7</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Things<small>things</small></th>
+      <td>Native mod</td>
+      <td>0.4.4</td>
+      <td>0.4.4</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Tom&#x27;s Simple Storage<small>toms_storage</small></th>
+      <td>Native mod</td>
+      <td>0.4.1</td>
+      <td>0.4.1</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="1">
+      <th scope="row">Totem Counter<small>totemcounter</small></th>
+      <td>Mod</td>
+      <td>1.1.8</td>
+      <td>1.2.1</td>
+      <td><span class="status matched">Exact match</span><small>Different first-listed release</small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Wearable lanterns<small>trinketlantern</small></th>
+      <td>Mod</td>
+      <td>1.0.1-horizon.3</td>
+      <td>1.0.1-horizon.3</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Trinkets<small>trinkets</small></th>
+      <td>Native mod</td>
+      <td>0.4.5</td>
+      <td>0.4.5</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Underground Villages Mod<small>underground_villages</small></th>
+      <td>Mod</td>
+      <td>0.1.2</td>
+      <td>0.1.2</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Universal Bone Meal<small>universalbonemeal</small></th>
+      <td>Native mod</td>
+      <td>0.4.3</td>
+      <td>0.4.3</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">useful armory<small>useful_armory</small></th>
+      <td>Mod</td>
+      <td>0.1.6</td>
+      <td>0.1.6</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Vast Compressed<small>vastcompressed</small></th>
+      <td>Mod</td>
+      <td>0.1.1</td>
+      <td>0.1.1</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Vast Depths<small>vastdepths</small></th>
+      <td>Mod</td>
+      <td>0.4.2</td>
+      <td>0.4.2</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Vast Ores<small>vastores</small></th>
+      <td>Mod</td>
+      <td>0.4.1</td>
+      <td>0.4.1</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Vast Star<small>vaststar</small></th>
+      <td>Mod</td>
+      <td>0.1.1</td>
+      <td>0.1.1</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Vast Unify<small>vastunify</small></th>
+      <td>Mod</td>
+      <td>0.1.0</td>
+      <td>0.1.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">More Villages<small>villages</small></th>
+      <td>Mod</td>
+      <td>1.0.0</td>
+      <td>1.0.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Wild Ruins<small>wildruins</small></th>
+      <td>Mod</td>
+      <td>1.0.0</td>
+      <td>1.0.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">XNet<small>xnet</small></th>
+      <td>Native mod</td>
+      <td>0.2.51</td>
+      <td>0.2.51</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Xtones Reworked<small>xtonesreworked</small></th>
+      <td>Mod</td>
+      <td>1.1.1-1.21.1</td>
+      <td>1.1.1-1.21.1</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">YUNG&#x27;s Bridges<small>yungsbridges</small></th>
+      <td>Native mod</td>
+      <td>0.4.3</td>
+      <td>0.4.3</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr><tr data-state="matched" data-other="0">
+      <th scope="row">Zoom<small>zoom</small></th>
+      <td>Mod</td>
+      <td>3.1.0</td>
+      <td>3.1.0</td>
+      <td><span class="status matched">Exact match</span><small></small></td>
+      <td>—</td>
+    </tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer>Public catalog index SHA-256 <code>40d9bf356a34de73900f0fb216e6275d63d22fefb2e9bf84e872c1c2e973cc97</code></footer>
+  <script>
+const query = document.getElementById("query");
+const filter = document.getElementById("filter");
+const results = document.getElementById("results");
+const rows = [...document.querySelectorAll("#package-rows tr")];
+function update() {
+  const words = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  let count = 0;
+  for (const row of rows) {
+    const text = row.textContent.toLowerCase();
+    const status = filter.value;
+    const shown = (status === "all" || row.dataset.state === status ||
+      (status === "other" && row.dataset.other === "1")) &&
+      words.every(word => text.includes(word));
+    row.hidden = !shown;
+    if (shown) count++;
+  }
+  results.textContent = count ? `${count} of ${rows.length} packages shown` : "No packages match.";
+}
+document.getElementById("filters").hidden = false;
+query.addEventListener("input", update);
+filter.addEventListener("change", update);
+</script>
+</body>
+</html>

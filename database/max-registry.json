@@ -1,4 +1,1307 @@
 {
+  "current": {
+    "id": "horizon_infinity_max",
+    "candidate": "0.1.0-experimental.119.8.24",
+    "base": "nightly-2026-12-28-a397cae",
+    "public_version": "0.1.0-rc.1",
+    "listed": false,
+    "expected": 119,
+    "matched": 93,
+    "counts": {
+      "mod": {
+        "expected": 86,
+        "matched": 68
+      },
+      "native-mod": {
+        "expected": 33,
+        "matched": 25
+      }
+    },
+    "gaps": {
+      "ae2_horizon": {
+        "reason": "version",
+        "required": "0.8.7-preview.13.3",
+        "current": "0.8.7-preview.13.2",
+        "owners": [
+          "gtlux34"
+        ]
+      },
+      "chunkmap": {
+        "reason": "version",
+        "required": "0.3.1",
+        "current": "0.3.0",
+        "owners": [
+          "HerculeWu"
+        ]
+      },
+      "dimstorage": {
+        "reason": "version",
+        "required": "0.2.38",
+        "current": "0.2.37",
+        "owners": [
+          "AdLf0208"
+        ]
+      },
+      "durabilityviewer": {
+        "reason": "version",
+        "required": "1.13.2",
+        "current": "1.13.1",
+        "owners": [
+          "GoldenRose01"
+        ]
+      },
+      "infinity_core": {
+        "reason": "unlisted",
+        "required": "0.1.2-ae2qa.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_expedition": {
+        "reason": "unlisted",
+        "required": "0.1.1-ae2qa.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_expedition_core": {
+        "reason": "unlisted",
+        "required": "0.1.2-ae2qa.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_expedition_frontier": {
+        "reason": "unlisted",
+        "required": "0.1.3-ae2qa.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_expedition_harvest": {
+        "reason": "unlisted",
+        "required": "0.1.2",
+        "current": null,
+        "owners": []
+      },
+      "infinity_expedition_mechanical": {
+        "reason": "unlisted",
+        "required": "0.1.1",
+        "current": null,
+        "owners": []
+      },
+      "infinity_local_world_registrations": {
+        "reason": "unlisted",
+        "required": "0.1.8",
+        "current": null,
+        "owners": []
+      },
+      "infinity_materials": {
+        "reason": "unlisted",
+        "required": "0.1.3",
+        "current": null,
+        "owners": []
+      },
+      "infinity_nexus_core": {
+        "reason": "version",
+        "required": "1.0.3",
+        "current": "1.0.2",
+        "owners": [
+          "Reaviik"
+        ]
+      },
+      "infinity_nexus_miner": {
+        "reason": "version",
+        "required": "1.0.5",
+        "current": "1.0.3",
+        "owners": [
+          "Reaviik"
+        ]
+      },
+      "infinity_occultism_dusts": {
+        "reason": "unlisted",
+        "required": "0.1.0",
+        "current": null,
+        "owners": []
+      },
+      "infinity_power": {
+        "reason": "unlisted",
+        "required": "0.1.0",
+        "current": null,
+        "owners": []
+      },
+      "infinity_workshop": {
+        "reason": "unlisted",
+        "required": "0.1.2",
+        "current": null,
+        "owners": []
+      },
+      "infinity_workshop_capstone": {
+        "reason": "unlisted",
+        "required": "0.1.2",
+        "current": null,
+        "owners": []
+      },
+      "ironfurnaces_foundry": {
+        "reason": "version",
+        "required": "0.3.5-dev.18",
+        "current": "0.3.4",
+        "owners": [
+          "allenplay7"
+        ]
+      },
+      "jei_hzn": {
+        "reason": "version",
+        "required": "0.10.16",
+        "current": "0.10.12",
+        "owners": [
+          "HippedPainter68"
+        ]
+      },
+      "lootr": {
+        "reason": "version",
+        "required": "0.4.8",
+        "current": "0.4.7",
+        "owners": [
+          "allenplay7"
+        ]
+      },
+      "mekanism": {
+        "reason": "version",
+        "required": "0.4.1",
+        "current": "0.2.69",
+        "owners": [
+          "AdLf0208"
+        ]
+      },
+      "mysticalagriculture": {
+        "reason": "version",
+        "required": "0.2.47",
+        "current": "0.2.46",
+        "owners": [
+          "AdLf0208"
+        ]
+      },
+      "occultism_horizon": {
+        "reason": "version",
+        "required": "0.14.0-alpha.1",
+        "current": "0.12.2-alpha.1",
+        "owners": [
+          "Dawnforger"
+        ]
+      },
+      "refined_storage_horizon": {
+        "reason": "version",
+        "required": "2.1.10",
+        "current": "2.1.9",
+        "owners": [
+          "redere1234"
+        ]
+      },
+      "rftoolsbuilder": {
+        "reason": "version",
+        "required": "0.2.40",
+        "current": "0.2.39",
+        "owners": [
+          "AdLf0208"
+        ]
+      }
+    },
+    "invalid_registry_versions": {},
+    "index_sha256": "40d9bf356a34de73900f0fb216e6275d63d22fefb2e9bf84e872c1c2e973cc97",
+    "editions": [
+      {
+        "id": "horizon_infinity",
+        "name": "Outlands",
+        "version": "0.1.0-rc.4",
+        "count": 49
+      },
+      {
+        "id": "horizon_infinity_plus",
+        "name": "Plus",
+        "version": "0.1.0-rc.1",
+        "count": 52
+      },
+      {
+        "id": "horizon_infinity_max",
+        "name": "Max",
+        "version": "0.1.0-rc.1",
+        "count": 56
+      }
+    ],
+    "files": [
+      {
+        "id": "additional_lights",
+        "name": "Additional Lights",
+        "kind": "mod",
+        "required": "3.1.5",
+        "current": "3.1.5",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "ae2_horizon",
+        "name": "Applied Energistics 2 (unofficial Horizon port)",
+        "kind": "mod",
+        "required": "0.8.7-preview.13.3",
+        "current": "0.8.7-preview.13.2",
+        "reason": "version",
+        "signing_key_registered": false
+      },
+      {
+        "id": "appleskin_plus",
+        "name": "AppleSkin +",
+        "kind": "mod",
+        "required": "2.0.1",
+        "current": "2.0.4",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "autopickup",
+        "name": "AutoPickup",
+        "kind": "mod",
+        "required": "1.4.21",
+        "current": "1.4.21",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "betterdeserttemples",
+        "name": "YUNG's Better Desert Temples",
+        "kind": "mod",
+        "required": "0.2.4",
+        "current": "0.2.4",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "betterendisland",
+        "name": "YUNG's Better End Island",
+        "kind": "mod",
+        "required": "0.2.2",
+        "current": "0.2.2",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "betterfortresses",
+        "name": "YUNG's Better Nether Fortresses",
+        "kind": "mod",
+        "required": "0.2.4",
+        "current": "0.2.4",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "betterjungletemples",
+        "name": "YUNG's Better Jungle Temples",
+        "kind": "mod",
+        "required": "0.2.0",
+        "current": "0.2.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "betteroceanmonuments",
+        "name": "YUNG's Better Ocean Monuments",
+        "kind": "mod",
+        "required": "0.2.2",
+        "current": "0.2.2",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "betterpingdisplay",
+        "name": "Better Ping Display",
+        "kind": "mod",
+        "required": "1.0.2",
+        "current": "1.0.5",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "betterstrongholds",
+        "name": "YUNG's Better Strongholds",
+        "kind": "mod",
+        "required": "0.2.6",
+        "current": "0.2.6",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "betterwitchhuts",
+        "name": "YUNG's Better Witch Huts",
+        "kind": "mod",
+        "required": "0.2.0",
+        "current": "0.2.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "bigreactors",
+        "name": "Extreme Reactors",
+        "kind": "native-mod",
+        "required": "0.2.38",
+        "current": "0.2.38",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "blockmeter",
+        "name": "Block Meter",
+        "kind": "mod",
+        "required": "0.1.0",
+        "current": "0.1.0",
+        "reason": null,
+        "signing_key_registered": true
+      },
+      {
+        "id": "boatiview",
+        "name": "Boat Item View",
+        "kind": "mod",
+        "required": "1.0.3",
+        "current": "1.0.6",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "carryon",
+        "name": "Carry On",
+        "kind": "native-mod",
+        "required": "0.3.2",
+        "current": "0.3.2",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "chunkmap",
+        "name": "Chunk Map",
+        "kind": "mod",
+        "required": "0.3.1",
+        "current": "0.3.0",
+        "reason": "version",
+        "signing_key_registered": true
+      },
+      {
+        "id": "clickthrough",
+        "name": "ClickThrough",
+        "kind": "mod",
+        "required": "0.3.1",
+        "current": "0.3.1",
+        "reason": null,
+        "signing_key_registered": true
+      },
+      {
+        "id": "clumps",
+        "name": "Clumps",
+        "kind": "mod",
+        "required": "26.3.2",
+        "current": "26.3.2",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "compact_blocks",
+        "name": "Compact Blocks",
+        "kind": "mod",
+        "required": "0.1.0",
+        "current": "0.1.1",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "computercraft",
+        "name": "CC: Tweaked",
+        "kind": "native-mod",
+        "required": "0.2.88",
+        "current": "0.2.88",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "craftingpad",
+        "name": "Crafting Pad",
+        "kind": "native-mod",
+        "required": "0.4.2",
+        "current": "0.4.2",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "cratedelight",
+        "name": "Crate Delight",
+        "kind": "mod",
+        "required": "26.7.1-horizon.3",
+        "current": "26.7.1-horizon.3",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "crystalix",
+        "name": "Crystalix",
+        "kind": "mod",
+        "required": "0.2.3",
+        "current": "0.2.3",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "day_counter",
+        "name": "Day Counter",
+        "kind": "mod",
+        "required": "1.0.0",
+        "current": "1.0.0",
+        "reason": null,
+        "signing_key_registered": true
+      },
+      {
+        "id": "dimstorage",
+        "name": "DimStorage",
+        "kind": "native-mod",
+        "required": "0.2.38",
+        "current": "0.2.37",
+        "reason": "version",
+        "signing_key_registered": false
+      },
+      {
+        "id": "durabilityviewer",
+        "name": "Durability Viewer",
+        "kind": "mod",
+        "required": "1.13.2",
+        "current": "1.13.1",
+        "reason": "version",
+        "signing_key_registered": false
+      },
+      {
+        "id": "easymagic",
+        "name": "Easy Magic",
+        "kind": "native-mod",
+        "required": "0.4.4",
+        "current": "0.4.4",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "elevatorid",
+        "name": "ElevatorMod",
+        "kind": "native-mod",
+        "required": "0.2.19",
+        "current": "0.2.19",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "ench_desc",
+        "name": "Enchantment Descriptions",
+        "kind": "mod",
+        "required": "1.0.5",
+        "current": "1.0.8",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "enderstorage",
+        "name": "EnderStorage",
+        "kind": "native-mod",
+        "required": "0.2.26",
+        "current": "0.2.26",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "ends_delight",
+        "name": "End's Delight",
+        "kind": "mod",
+        "required": "2.5-horizon.5",
+        "current": "2.5-horizon.5",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "expandeddelight",
+        "name": "Expanded Delight",
+        "kind": "native-mod",
+        "required": "0.6.2",
+        "current": "0.6.2",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "factory_blocks",
+        "name": "Factory Blocks",
+        "kind": "mod",
+        "required": "1.4.2",
+        "current": "1.4.2",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "farmersdelight",
+        "name": "Farmer's Delight",
+        "kind": "native-mod",
+        "required": "0.5.6",
+        "current": "0.5.6",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "flesh_to_leather",
+        "name": "Flesh to Leather",
+        "kind": "mod",
+        "required": "1.0.0",
+        "current": "1.0.0",
+        "reason": null,
+        "signing_key_registered": true
+      },
+      {
+        "id": "fps_overlay",
+        "name": "FPS Counter",
+        "kind": "mod",
+        "required": "3.0.4",
+        "current": "3.0.4",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "functionalstorage",
+        "name": "Functional Storage",
+        "kind": "native-mod",
+        "required": "0.2.31",
+        "current": "0.2.31",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "gateways",
+        "name": "Gateways to Eternity",
+        "kind": "native-mod",
+        "required": "0.2.37",
+        "current": "0.2.37",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "gearbox_veinminer",
+        "name": "Vein Miner",
+        "kind": "mod",
+        "required": "0.1.3",
+        "current": "0.1.3",
+        "reason": null,
+        "signing_key_registered": true
+      },
+      {
+        "id": "grindenchantments",
+        "name": "Grind Enchantments",
+        "kind": "native-mod",
+        "required": "0.4.3",
+        "current": "0.4.3",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "infinity_core",
+        "name": "infinity_core",
+        "kind": "mod",
+        "required": "0.1.2-ae2qa.1",
+        "current": null,
+        "reason": "unlisted",
+        "signing_key_registered": false
+      },
+      {
+        "id": "infinity_expedition",
+        "name": "infinity_expedition",
+        "kind": "mod",
+        "required": "0.1.1-ae2qa.1",
+        "current": null,
+        "reason": "unlisted",
+        "signing_key_registered": false
+      },
+      {
+        "id": "infinity_expedition_core",
+        "name": "infinity_expedition_core",
+        "kind": "mod",
+        "required": "0.1.2-ae2qa.1",
+        "current": null,
+        "reason": "unlisted",
+        "signing_key_registered": false
+      },
+      {
+        "id": "infinity_expedition_frontier",
+        "name": "infinity_expedition_frontier",
+        "kind": "mod",
+        "required": "0.1.3-ae2qa.1",
+        "current": null,
+        "reason": "unlisted",
+        "signing_key_registered": false
+      },
+      {
+        "id": "infinity_expedition_harvest",
+        "name": "infinity_expedition_harvest",
+        "kind": "mod",
+        "required": "0.1.2",
+        "current": null,
+        "reason": "unlisted",
+        "signing_key_registered": false
+      },
+      {
+        "id": "infinity_expedition_mechanical",
+        "name": "infinity_expedition_mechanical",
+        "kind": "mod",
+        "required": "0.1.1",
+        "current": null,
+        "reason": "unlisted",
+        "signing_key_registered": false
+      },
+      {
+        "id": "infinity_local_world_registrations",
+        "name": "infinity_local_world_registrations",
+        "kind": "mod",
+        "required": "0.1.8",
+        "current": null,
+        "reason": "unlisted",
+        "signing_key_registered": false
+      },
+      {
+        "id": "infinity_materials",
+        "name": "infinity_materials",
+        "kind": "mod",
+        "required": "0.1.3",
+        "current": null,
+        "reason": "unlisted",
+        "signing_key_registered": false
+      },
+      {
+        "id": "infinity_nexus_core",
+        "name": "Infinity Nexus Core",
+        "kind": "mod",
+        "required": "1.0.3",
+        "current": "1.0.2",
+        "reason": "version",
+        "signing_key_registered": false
+      },
+      {
+        "id": "infinity_nexus_miner",
+        "name": "Infinity Nexus Miner",
+        "kind": "mod",
+        "required": "1.0.5",
+        "current": "1.0.3",
+        "reason": "version",
+        "signing_key_registered": false
+      },
+      {
+        "id": "infinity_occultism_dusts",
+        "name": "infinity_occultism_dusts",
+        "kind": "mod",
+        "required": "0.1.0",
+        "current": null,
+        "reason": "unlisted",
+        "signing_key_registered": false
+      },
+      {
+        "id": "infinity_power",
+        "name": "infinity_power",
+        "kind": "mod",
+        "required": "0.1.0",
+        "current": null,
+        "reason": "unlisted",
+        "signing_key_registered": false
+      },
+      {
+        "id": "infinity_workshop",
+        "name": "infinity_workshop",
+        "kind": "mod",
+        "required": "0.1.2",
+        "current": null,
+        "reason": "unlisted",
+        "signing_key_registered": false
+      },
+      {
+        "id": "infinity_workshop_capstone",
+        "name": "infinity_workshop_capstone",
+        "kind": "mod",
+        "required": "0.1.2",
+        "current": null,
+        "reason": "unlisted",
+        "signing_key_registered": false
+      },
+      {
+        "id": "integrateddynamics",
+        "name": "Integrated Dynamics",
+        "kind": "native-mod",
+        "required": "0.2.49",
+        "current": "0.2.49",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "inventory_hud_next",
+        "name": "Inventory HUD Next",
+        "kind": "mod",
+        "required": "1.0.0",
+        "current": "1.0.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "ironfurnaces_foundry",
+        "name": "Iron Furnaces: Foundry Edition",
+        "kind": "native-mod",
+        "required": "0.3.5-dev.18",
+        "current": "0.3.4",
+        "reason": "version",
+        "signing_key_registered": false
+      },
+      {
+        "id": "item_scroller",
+        "name": "Item Scroller",
+        "kind": "mod",
+        "required": "0.5.1",
+        "current": "0.5.1",
+        "reason": null,
+        "signing_key_registered": true
+      },
+      {
+        "id": "jade_horizon",
+        "name": "Jade for Horizon",
+        "kind": "mod",
+        "required": "0.1.4",
+        "current": "0.1.4",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "jei_hzn",
+        "name": "Hipped\u00b4s Just Enough Items for Horizon",
+        "kind": "native-mod",
+        "required": "0.10.16",
+        "current": "0.10.12",
+        "reason": "version",
+        "signing_key_registered": false
+      },
+      {
+        "id": "karak_house",
+        "name": "Karak Tea",
+        "kind": "mod",
+        "required": "0.2.0",
+        "current": "0.2.0",
+        "reason": null,
+        "signing_key_registered": true
+      },
+      {
+        "id": "kotost_gems",
+        "name": "Kotost Gems",
+        "kind": "mod",
+        "required": "0.2.0",
+        "current": "0.2.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "kotost_mage_items",
+        "name": "Kotost Mage Items",
+        "kind": "mod",
+        "required": "0.6.2",
+        "current": "0.6.2",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "librarian_filter",
+        "name": "Librarian Filter",
+        "kind": "mod",
+        "required": "0.1.0",
+        "current": "0.1.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "lootr",
+        "name": "Lootr for Horizon",
+        "kind": "native-mod",
+        "required": "0.4.8",
+        "current": "0.4.7",
+        "reason": "version",
+        "signing_key_registered": false
+      },
+      {
+        "id": "mcwdoors",
+        "name": "Macaw's Doors",
+        "kind": "mod",
+        "required": "0.1.0",
+        "current": "0.1.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "mcwfences",
+        "name": "Macaw's Fences and Walls",
+        "kind": "mod",
+        "required": "1.0.1",
+        "current": "1.0.1",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "mcwpaths",
+        "name": "Macaw's Paths and Pavings",
+        "kind": "mod",
+        "required": "0.1.0",
+        "current": "0.1.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "mcwtrpdoors",
+        "name": "Macaw's Trapdoors",
+        "kind": "mod",
+        "required": "1.1.5",
+        "current": "1.1.5",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "mekanism",
+        "name": "Mekanism",
+        "kind": "native-mod",
+        "required": "0.4.1",
+        "current": "0.2.69",
+        "reason": "version",
+        "signing_key_registered": false
+      },
+      {
+        "id": "mekanismtools",
+        "name": "Mekanism: Tools",
+        "kind": "native-mod",
+        "required": "0.2.9",
+        "current": "0.2.9",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "mininggadgets",
+        "name": "Mining Gadgets",
+        "kind": "native-mod",
+        "required": "0.2.25",
+        "current": "0.2.25",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "mostructures",
+        "name": "MoStructures",
+        "kind": "mod",
+        "required": "0.1.1",
+        "current": "0.1.1",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "mvs",
+        "name": "MVS - Moog's Voyager Structures",
+        "kind": "mod",
+        "required": "0.1.0",
+        "current": "0.1.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "mysticalagriculture",
+        "name": "Mystical Agriculture",
+        "kind": "native-mod",
+        "required": "0.2.47",
+        "current": "0.2.46",
+        "reason": "version",
+        "signing_key_registered": false
+      },
+      {
+        "id": "nethersdelight",
+        "name": "Nether's Delight Refabricated",
+        "kind": "mod",
+        "required": "4.1.1-horizon.5",
+        "current": "4.1.1-horizon.5",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "netherstarrecipe",
+        "name": "Nether Star Crafting",
+        "kind": "mod",
+        "required": "1.0.0",
+        "current": "1.0.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "nismos_better_double_doors",
+        "name": "Nismo's Better Double Doors",
+        "kind": "mod",
+        "required": "1.0.1",
+        "current": "1.0.1",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "occultism_horizon",
+        "name": "Occultism",
+        "kind": "native-mod",
+        "required": "0.14.0-alpha.1",
+        "current": "0.12.2-alpha.1",
+        "reason": "version",
+        "signing_key_registered": false
+      },
+      {
+        "id": "oceansdelight",
+        "name": "Ocean's Delight",
+        "kind": "mod",
+        "required": "1.0.2-horizon.4",
+        "current": "1.0.2-horizon.4",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "papillon_combat",
+        "name": "Papillon Combat Animations",
+        "kind": "mod",
+        "required": "1.0.0",
+        "current": "1.1.0",
+        "reason": null,
+        "signing_key_registered": true
+      },
+      {
+        "id": "papillon_compass",
+        "name": "Papillon Compass",
+        "kind": "mod",
+        "required": "1.0.0",
+        "current": "1.0.0",
+        "reason": null,
+        "signing_key_registered": true
+      },
+      {
+        "id": "particlerain",
+        "name": "Particle Rain (unofficial port)",
+        "kind": "mod",
+        "required": "0.1.0",
+        "current": "0.1.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "powah",
+        "name": "Powah",
+        "kind": "native-mod",
+        "required": "0.2.78",
+        "current": "0.2.78",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "radiantgear",
+        "name": "Radiant Gear",
+        "kind": "native-mod",
+        "required": "0.4.3",
+        "current": "0.4.3",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "refined_storage_horizon",
+        "name": "Refined Storage Horizon",
+        "kind": "mod",
+        "required": "2.1.10",
+        "current": "2.1.9",
+        "reason": "version",
+        "signing_key_registered": false
+      },
+      {
+        "id": "regions_unexplored",
+        "name": "Regions Unexplored",
+        "kind": "mod",
+        "required": "0.5.12",
+        "current": "0.5.12",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "repurposed_structures",
+        "name": "Repurposed Structures",
+        "kind": "mod",
+        "required": "0.1.11",
+        "current": "0.1.11",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "rftoolsbase",
+        "name": "RFTools Base",
+        "kind": "native-mod",
+        "required": "0.2.34",
+        "current": "0.2.34",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "rftoolsbuilder",
+        "name": "RFTools Builder",
+        "kind": "native-mod",
+        "required": "0.2.40",
+        "current": "0.2.39",
+        "reason": "version",
+        "signing_key_registered": false
+      },
+      {
+        "id": "right_click_crops",
+        "name": "Right-Click Crops",
+        "kind": "mod",
+        "required": "2.0.1",
+        "current": "2.0.1",
+        "reason": null,
+        "signing_key_registered": true
+      },
+      {
+        "id": "salvage",
+        "name": "Salvage",
+        "kind": "mod",
+        "required": "1.2.0",
+        "current": "1.2.0",
+        "reason": null,
+        "signing_key_registered": true
+      },
+      {
+        "id": "shulkerboxtooltip_hzn",
+        "name": "Shulker Box Tooltip",
+        "kind": "mod",
+        "required": "1.0.3",
+        "current": "1.0.6",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "silentgems",
+        "name": "Silent's Gems",
+        "kind": "mod",
+        "required": "5.2.0",
+        "current": "5.2.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "silk_spawners",
+        "name": "Silk touch spawners",
+        "kind": "mod",
+        "required": "1.3.0",
+        "current": "1.3.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "simplylight",
+        "name": "Simply Light",
+        "kind": "mod",
+        "required": "0.2.3",
+        "current": "0.2.3",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "smooth_swapping",
+        "name": "Smooth Swapping",
+        "kind": "mod",
+        "required": "1.0.0",
+        "current": "1.0.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "snaplook",
+        "name": "SnapLook",
+        "kind": "mod",
+        "required": "0.1.1",
+        "current": "0.1.2",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "storagedelight",
+        "name": "Storage Delight",
+        "kind": "native-mod",
+        "required": "0.2.7",
+        "current": "0.2.7",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "things",
+        "name": "Things",
+        "kind": "native-mod",
+        "required": "0.4.4",
+        "current": "0.4.4",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "toms_storage",
+        "name": "Tom's Simple Storage",
+        "kind": "native-mod",
+        "required": "0.4.1",
+        "current": "0.4.1",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "totemcounter",
+        "name": "Totem Counter",
+        "kind": "mod",
+        "required": "1.1.8",
+        "current": "1.2.1",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "trinketlantern",
+        "name": "Wearable lanterns",
+        "kind": "mod",
+        "required": "1.0.1-horizon.3",
+        "current": "1.0.1-horizon.3",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "trinkets",
+        "name": "Trinkets",
+        "kind": "native-mod",
+        "required": "0.4.5",
+        "current": "0.4.5",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "underground_villages",
+        "name": "Underground Villages Mod",
+        "kind": "mod",
+        "required": "0.1.2",
+        "current": "0.1.2",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "universalbonemeal",
+        "name": "Universal Bone Meal",
+        "kind": "native-mod",
+        "required": "0.4.3",
+        "current": "0.4.3",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "useful_armory",
+        "name": "useful armory",
+        "kind": "mod",
+        "required": "0.1.6",
+        "current": "0.1.6",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "vastcompressed",
+        "name": "Vast Compressed",
+        "kind": "mod",
+        "required": "0.1.1",
+        "current": "0.1.1",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "vastdepths",
+        "name": "Vast Depths",
+        "kind": "mod",
+        "required": "0.4.2",
+        "current": "0.4.2",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "vastores",
+        "name": "Vast Ores",
+        "kind": "mod",
+        "required": "0.4.1",
+        "current": "0.4.1",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "vaststar",
+        "name": "Vast Star",
+        "kind": "mod",
+        "required": "0.1.1",
+        "current": "0.1.1",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "vastunify",
+        "name": "Vast Unify",
+        "kind": "mod",
+        "required": "0.1.0",
+        "current": "0.1.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "villages",
+        "name": "More Villages",
+        "kind": "mod",
+        "required": "1.0.0",
+        "current": "1.0.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "wildruins",
+        "name": "Wild Ruins",
+        "kind": "mod",
+        "required": "1.0.0",
+        "current": "1.0.0",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "xnet",
+        "name": "XNet",
+        "kind": "native-mod",
+        "required": "0.2.51",
+        "current": "0.2.51",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "xtonesreworked",
+        "name": "Xtones Reworked",
+        "kind": "mod",
+        "required": "1.1.1-1.21.1",
+        "current": "1.1.1-1.21.1",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "yungsbridges",
+        "name": "YUNG's Bridges",
+        "kind": "native-mod",
+        "required": "0.4.3",
+        "current": "0.4.3",
+        "reason": null,
+        "signing_key_registered": false
+      },
+      {
+        "id": "zoom",
+        "name": "Zoom",
+        "kind": "mod",
+        "required": "3.1.0",
+        "current": "3.1.0",
+        "reason": null,
+        "signing_key_registered": false
+      }
+    ],
+    "signed_matches": 11,
+    "pack_problem": "version",
+    "public_ready": false
+  },
   "id": "horizon_infinity_max",
   "candidate": "0.1.0-rc.119.2",
   "base": "nightly-2026-12-28-0ee5716",

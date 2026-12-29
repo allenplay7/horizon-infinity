@@ -1,6 +1,7 @@
 import argparse
 import json,html
 from pathlib import Path
+from max_dashboard import render as render_max
 from public_release import (
     ALTERNATIVES, LATER_PROFILE_EVIDENCE, harvest_packages, select, tested_profiles, verified_windows,
     world_candidates,
@@ -39,7 +40,13 @@ if not release["preview"]:
         page += (f'<li><a href="{e(repository + guide)}">{e(name)}</a> · '
                  f'{client} client / {server} server archives · {e(setup)} · '
                  f'<a href="{e(repository + receipt)}">Test record</a></li>')
-    page += '</ul><h2>ATM10 port tracker</h2>'
+    page += '</ul>'
+    if args.output.resolve() == (root / "docs/index.html").resolve():
+        report = read("database/max-registry.json")["current"]
+        (root / "docs/max.html").write_text(render_max(report), "utf8", newline="\n")
+        page += ('<p><a href="max.html">Check Max 119 in Horizon Modpacks</a> · '
+                 f'{report["matched"]} of {report["expected"]} exact packages in the public catalog.</p>')
+    page += '<h2>ATM10 port tracker</h2>'
 page+=f'<p><a href="quests.html">Expedition log</a> · Unofficial · <a href="{e(original["source"])}">ATM10 {e(original["version"])}</a> · {total} projects · {len(ports)-len(world_candidates())} registry mods · {len(world_candidates())} world packs · Minecraft {e(release["game"])}</p><nav><a href="https://github.com/allenplay7/horizon-infinity/archive/refs/heads/main.zip">Download Outlands</a> · <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/setup.md">Install</a> · <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/outlands-multiplayer.md">Two-player results</a> · <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/ports/included.md">Included</a> · <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/ports/available.md">Available ports</a> · <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/ports/missing.md">Missing ports</a> · <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/limitations.md">Limitations</a> · <a href="https://github.com/allenplay7/horizon-infinity/blob/main/docs/content.md">Data packs</a></nav><section>'
 for title,n in metrics.items():page+=f'<article><small>{title}</small><b>{n}</b>{100*n/total:.1f}%</article>'
 profile_label = 'Preview archive' if release['preview'] else 'Experimental archive'
