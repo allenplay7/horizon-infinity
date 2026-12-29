@@ -26,7 +26,7 @@ For public distribution, [26 dependencies](../database/max-registry.json) still 
 
 ## Registry tests with all 119 mods
 
-**119.8.20 and 119.8.21 are isolated tests.** The public listing still offers 56 mods and the private player shortcut remains on 119.8.18. Search **Horizon Infinity: Max** in the public catalog. The **Max 119** search depends on extra words in the private listing.
+**119.8.20 through 119.8.22 are isolated tests.** The public listing still offers 56 mods and the private player shortcut remains on 119.8.18. Search **Horizon Infinity: Max** in the public catalog. The **Max 119** search depends on extra words in the private listing.
 
 The [registration results](../tests/max-registry-trial.json) cover one pack and all 119 dependencies. The launcher and the public registry check different things. Horizon can install a private catalog before every dependency is available to the public.
 
@@ -35,6 +35,7 @@ The [registration results](../tests/max-registry-trial.json) cover one pack and 
 | 119.8.19 | 93 | 26 | Six versions contain unsupported build suffixes. Three more use existing public versions for different files. |
 | 119.8.20 | 93 | 26 | All nine naming problems are resolved. Chunk Map 0.3.1 requires its publisher’s signature. |
 | 119.8.21 | 93 | 26 | Five WASM archives were rebuilt from versioned source. The same signature is required. |
+| 119.8.22 | 93 | 26 | The two Nexus builds are paired. The 26 missing public releases still include Chunk Map. |
 | Diagnostic control | 94 | 25 | The stock checks and registry build passed with the signed public Chunk Map 0.3.0. |
 
 The 119.8.20 pack uses the original 119 project IDs. It changes sixteen archives from 119.8.19. These include five native projects, five WASM projects, five dependent data modules and World Registrations 0.1.8. The ten pack overrides are byte-identical. The JEI change restores the original notice and changes its native approval digest. Jade remains the public 0.1.4. The five retagged WASM files keep their previous compiled payloads and older Cargo versions. The private 119.8.21 trial rebuilt those five projects. It keeps the same 119 versions and native sources. Only Chunk Map, Durability Viewer, Infinity Nexus Core, Infinity Nexus Miner and Refined Storage have new archives. The Core module now declares 632 uses and Miner’s link matches the rebuilt Core by SHA-512. All five passed Horizon’s package and compatibility checks. The project owners still need to release their own final builds.
@@ -42,6 +43,10 @@ The 119.8.20 pack uses the original 119 project IDs. It changes sixteen archives
 **Blocky import.** A fresh automated Blocky window loaded all 119 archives from the private 119.8.21 catalog. Horizon had registered the pack by 100% and opened it on Home. A separate stock process still had it selected. This test left native consent untouched.
 
 **Client checks.** The [119.8.21 results](../tests/max-aligned.json) cover a fresh import, separate QA approval, the game and the reopened save. The launcher reused the same approved 33-project native build from 119.8.20. Each save contained all 119 versions. At a crafting table, **R** on an AE2 Inscriber sample and the JEI transfer button filled the eight expected slots. Taking the result added one Inscriber. **R** on apple juice and **U** on a bottle also opened the expected views. Jade identified the Refined Storage controller and Nexus Miner. **Numpad 0** hid and restored the HUD. Test commands supplied the materials and placed the machines. This checks their interfaces and persistence. Production automation still needs testing.
+
+**119.8.22 compatibility trial.** The Miner now reserves space for the status panel in both menus. It uses the existing screen exclusion hook that JEI reads. The Miner 1.0.5 build requires its matching Core binary. Although both Core builds are 1.0.3, their compiled modules differ. The first pairing check rejected the older Core. The matching pair passed Horizon’s archive and compatibility checks. The new lock keeps the 119 projects, 33 native sources and ten overrides.
+
+The [launcher results](../tests/max-panels.json) cover two separate installs with all 119 mod files cached locally. A Glass window using the 0.2.151 harness retained the new instance at 100%. A separate stock 0.2.154 CLI install verified the 11 signed files and 98 world registration selectors. CLI users must select the new instance. After explicit QA approval, 0.2.154 reused the entire 33-project native build. With the default JEI background at 1280 × 720, toggling the ingredient list changed zero pixels inside either status area. The items below the panel still changed, and all inventory slots stayed intact. The long Component label can still touch the right edge. These checks used unpowered, unlinked machines. Optional opaque backgrounds and linked-coordinate text remain unverified. The .22 trial is private. It changes neither the convenience shortcut nor the public catalog.
 
 **Server checks on 119.8.20.** Two AE2 requests shared an Iron Furnace. Both survived a restart with two ingots ready. The system delivered exactly one ingot to each chest. A second restart preserved the result. The test used the dedicated server subset of 104 projects. It did not repeat the [two-player XP test](../tests/max-shared-furnace-apiary.json).
 
@@ -60,6 +65,8 @@ Use the [trial lock](max-submission.json) and the original Apiary pack. Both Pyt
 ```powershell
 python tools/max_registry_trial.py $apiaryPack --output $newPack
 python tools/max_registry_trial.py $apiaryPack --aligned --output $newAlignedPack
+python tools/max_registry_trial.py $apiaryPack --panels --output $newPanelPack
+python tools/max_registry_plan.py $newPanelPack $verifiedIndex --index-sha256 $signedDigest --require-public
 python tools/max_registry_plan.py $newAlignedPack $verifiedIndex --index-sha256 $signedDigest --require-public
 python tools/max_registry_plan.py $newPack $verifiedIndex --index-sha256 $signedDigest --installed-home $freshHome
 python tools/max_registry_plan.py $newPack $verifiedIndex --index-sha256 $signedDigest --require-public

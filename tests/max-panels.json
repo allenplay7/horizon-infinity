@@ -1,0 +1,112 @@
+{
+  "published": false,
+  "authorization_claimed": false,
+  "nightly": "a397cae",
+  "version": "0.1.0-experimental.119.8.22",
+  "pack_sha256": "c50fecb880fb88b42b5c495d1a1994311ee63edb51c41b3b6cc73ebc4ec0cecc",
+  "cached_index_sha256": "81dae1afaaf0de219bcc5a9156ebff33934c1125b7f5fec93702933817e2d6e6",
+  "changed_pins": [
+    "infinity_nexus_core",
+    "infinity_nexus_miner"
+  ],
+  "public": {
+    "public_index_sha256": "e38ac7474a1d5afc2df4f81e681751b65878f1cf12e6245c2a66fcb08ab7a758",
+    "expected": 119,
+    "matched": 93,
+    "reasons": {
+      "unlisted": 12,
+      "version": 14
+    },
+    "owner_signatures": [
+      "chunkmap"
+    ],
+    "public_matches_all": false
+  },
+  "window": {
+    "theme": "glass",
+    "verified": 119,
+    "enabled": 86,
+    "held": 33,
+    "local_downloads": 119,
+    "public_downloads": 0,
+    "signatures_verified": 11,
+    "record_at_100": true,
+    "selected_in_stock_cli": true,
+    "sidebar_handler": true,
+    "trust_modified": false,
+    "launcher": "0.2.151",
+    "harness": "GPUI TestAppContext"
+  },
+  "cli": {
+    "launcher": "0.2.154",
+    "verified": 119,
+    "enabled": 86,
+    "held": 33,
+    "local_files": 119,
+    "public_files": 0,
+    "signed_public": 11,
+    "refs": {
+      "definitions": 98,
+      "originals": 4,
+      "patch_members": 15,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    },
+    "selected_at_import": "horizon",
+    "selection_checks": 2,
+    "trust_modified": false
+  },
+  "after_review": {
+    "verified": 119,
+    "enabled": 119,
+    "compiled": 33,
+    "native_libraries": 35,
+    "left_out": [],
+    "log_confirms_reuse": true
+  },
+  "client": {
+    "backup_entries_verified": 34,
+    "source_unchanged": true,
+    "exit": 0,
+    "saved_versions": 119,
+    "jei_result": "ae2:inscriber",
+    "jei_net_output": 1,
+    "inventory_restored": true,
+    "miner_slots_unchanged": true,
+    "miner_powered": false,
+    "miner_linked": false,
+    "jade_restored": {
+      "size": [
+        1280,
+        720
+      ],
+      "title_pixels": 531,
+      "mod_name_pixels": 1863,
+      "panel_pixels": 5768
+    },
+    "scale": "1280x720",
+    "jei_background": "default",
+    "comparison_method": "Compare JEI visible and Ctrl+O hidden in the rightmost 350 pixels. Count pixels changing by more than 40 in any RGB channel. Sample rows 125 to 484 for Miner, 125 to 394 for Compact Miner and 512 to 614 for the item list.",
+    "pixel_differences": {
+      "old": {
+        "status": 27106,
+        "items_below": 10204
+      },
+      "miner-clean": {
+        "status": 0,
+        "items_below": 10719
+      },
+      "miner-restored": {
+        "status": 0,
+        "items_below": 10719
+      },
+      "compact-clean": {
+        "status": 0,
+        "items_below": 6211
+      },
+      "compact-restored": {
+        "status": 0,
+        "items_below": 6211
+      }
+    }
+  }
+}

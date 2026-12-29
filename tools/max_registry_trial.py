@@ -1,4 +1,4 @@
-"""Reproduce the private 119.8.20 or 119.8.21 registration trial from the locked Apiary pack.
+"""Reproduce the private 119.8.20–119.8.22 registration trials from the locked Apiary pack.
 
 This writes only a pack manifest and the original overrides. Local or unpublished
 mod archives are never added to the pack. No network or launcher access.
@@ -58,6 +58,24 @@ def aligned_pins():
     return result
 
 
+def panel_pins(pair=None):
+    """The new Miner needs the rebuilt Core even though its version did not change."""
+    pair = TRIAL["panels"]["wasm"] if pair is None else pair
+    result = aligned_pins()
+    core, miner = "infinity_nexus_core", "infinity_nexus_miner"
+    require(set(pair) == {core, miner}, "Install the matching Core and Miner together")
+    require(pair[miner]["linked_core"] == pair[core]["wasm_sha512"], "Miner targets a different Core")
+    for key, version in ((core, result[core]["version"]), (miner, "1.0.5")):
+        row = pair[key]
+        require(row["version"] == version and PLAN["SHA"].fullmatch(row["sha256"])
+                and row["sha256"] != result[key]["sha256"]
+                and re.fullmatch("[0-9a-f]{128}", row["wasm_sha512"])
+                and row["wasm_sha512"] != TRIAL["aligned"]["wasm"][key]["wasm_sha512"]
+                and row["uses"] > 0, f"Invalid panel rebuild: {key}")
+        result[key] = dict(result[key], sha256=row["sha256"], version=version)
+    return result
+
+
 def check_engine(receipt):
     expected = pins()
     native = TAB["native_sources"]("apiary") | TRIAL["changed_native_sources"]
@@ -91,9 +109,14 @@ def edit(text, expected, version=TRIAL["version"]):
     return text
 
 
-def build(archive, *, aligned=False):
-    choice = TRIAL["aligned"] if aligned else TRIAL
-    expected = aligned_pins() if aligned else pins()
+def build(archive, *, aligned=False, panels=False):
+    require(not (aligned and panels), "Choose one generation")
+    if panels:
+        choice, expected = TRIAL["panels"], panel_pins()
+    elif aligned:
+        choice, expected = TRIAL["aligned"], aligned_pins()
+    else:
+        choice, expected = TRIAL, pins()
     require(sha256(archive).hexdigest() == TRIAL["parent_sha256"], "Supply the exact Apiary pack")
     output = BytesIO()
     with ZipFile(BytesIO(archive)) as source, ZipFile(output, "w") as target:
@@ -110,14 +133,17 @@ def build(archive, *, aligned=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("apiary", type=Path)
-    parser.add_argument("--aligned", action="store_true", help="Use .21 with the five recompiled WASM guests")
+    trial = parser.add_mutually_exclusive_group()
+    trial.add_argument("--aligned", action="store_true", help="Use .21 with the five recompiled WASM guests")
+    trial.add_argument("--panels", action="store_true", help="Use .22 with the paired Core and Miner builds")
     parser.add_argument("--output", type=Path, help="Optional new private .hpack file. Never overwrites.")
     parser.add_argument("--native-receipt", type=Path, help="Optional launcher native-mods.json after review")
     args = parser.parse_args()
-    data = build(args.apiary.read_bytes(), aligned=args.aligned)
+    data = build(args.apiary.read_bytes(), aligned=args.aligned, panels=args.panels)
     if args.native_receipt:
         print("Native projects checked", check_engine(json.loads(args.native_receipt.read_bytes())))
     if args.output:
         with args.output.open("xb") as handle:
             handle.write(data)
-    print((TRIAL["aligned"] if args.aligned else TRIAL)["version"], sha256(data).hexdigest())
+    version = TRIAL["panels"] if args.panels else TRIAL["aligned"] if args.aligned else TRIAL
+    print(version["version"], sha256(data).hexdigest())

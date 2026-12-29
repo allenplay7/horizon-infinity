@@ -110,6 +110,45 @@ class TestRegistryTrial(unittest.TestCase):
             self.assertEqual(server["stages"][phase]["pending"], [0, 0])
             self.assertEqual(server["stages"][phase]["chests"], [1, 1])
 
+    def test_miner_panels_preserve_all_native_pins_and_require_matching_core(self):
+        previous = TOOL["aligned_pins"]()
+        updated = TOOL["panel_pins"]()
+        self.assertEqual(previous.keys(), updated.keys())
+        core, miner = "infinity_nexus_core", "infinity_nexus_miner"
+        self.assertEqual({k for k in previous if updated[k] != previous[k]}, {core, miner})
+        self.assertEqual({k for k in previous if updated[k]["version"] != previous[k]["version"]}, {miner})
+        self.assertEqual(updated[miner]["version"], "1.0.5")
+        self.assertEqual(updated[core]["version"], "1.0.3")
+        self.assertEqual(TOOL["aligned_pins"](), previous)
+        self.assertEqual(TOOL["check_engine"](engine()), 33)
+        pair = deepcopy(TRIAL["panels"]["wasm"])
+        pair[core] = TRIAL["aligned"]["wasm"][core]
+        with self.assertRaisesRegex(ValueError, "different Core"):
+            TOOL["panel_pins"](pair)
+        with self.assertRaisesRegex(ValueError, "matching Core"):
+            TOOL["panel_pins"]({miner: pair[miner]})
+        with self.assertRaisesRegex(ValueError, "one generation"):
+            TOOL["build"](b"", aligned=True, panels=True)
+
+    def test_overlay_and_launcher_evidence(self):
+        report = json.loads(Path(__file__).with_name("max-panels.json").read_bytes())
+        self.assertEqual(report["pack_sha256"], TRIAL["panels"]["sha256"])
+        self.assertEqual(report["changed_pins"], sorted(TRIAL["panels"]["wasm"]))
+        self.assertFalse(report["published"] or report["public"]["public_matches_all"])
+        self.assertTrue(report["window"]["record_at_100"] and report["window"]["selected_in_stock_cli"])
+        self.assertEqual(report["window"]["local_downloads"], 119)
+        self.assertEqual(report["cli"]["local_files"], 119)
+        self.assertEqual(report["after_review"]["enabled"], report["client"]["saved_versions"])
+        self.assertEqual(report["client"]["saved_versions"], 119)
+        self.assertTrue(report["client"]["miner_slots_unchanged"])
+        pixels = report["client"]["pixel_differences"]
+        self.assertGreater(pixels["old"]["status"], 10000)
+        for label in ("miner", "compact"):
+            for stage in ("clean", "restored"):
+                diff = pixels[label + "-" + stage]
+                self.assertEqual(diff["status"], 0)
+                self.assertGreater(diff["items_below"], 2000)
+
     def test_mutated_trial(self):
         for field, value in (("kind", "mod"), ("version", "0.10.15+test"), ("sha256", "bad")):
             damaged = deepcopy(TRIAL)

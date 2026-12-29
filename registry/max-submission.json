@@ -37,6 +37,25 @@
     "mysticalagriculture": "f78d9bd7620daf58a2639c9218808749aab3fa46fd2e020829933b62bf392dd7",
     "rftoolsbuilder": "0718a786c7ba7ab96affa5df0148dc9635f770e483b80a9f20eba1e3e0076006"
   },
+  "panels": {
+    "sha256": "c50fecb880fb88b42b5c495d1a1994311ee63edb51c41b3b6cc73ebc4ec0cecc",
+    "version": "0.1.0-experimental.119.8.22",
+    "wasm": {
+      "infinity_nexus_core": {
+        "sha256": "f6284b0ab5dbb6b6b937f2f2e1771976c4ceeb2d88d93a627491bd8d4d292f84",
+        "uses": 632,
+        "version": "1.0.3",
+        "wasm_sha512": "fd8a095ccfe31f6d8a5ea3856dbc41fbc1d0f316f4268aa47fb58803ea06ef4f298cdb908965e671fd035e6609b0af663fe5ed2963e6b14402d11d2df7d0a091"
+      },
+      "infinity_nexus_miner": {
+        "linked_core": "fd8a095ccfe31f6d8a5ea3856dbc41fbc1d0f316f4268aa47fb58803ea06ef4f298cdb908965e671fd035e6609b0af663fe5ed2963e6b14402d11d2df7d0a091",
+        "sha256": "f94a19dc55aece461157cc7bf0725d3fb1a0c3cc0b70c3f0d41866bcae22c12d",
+        "uses": 831,
+        "version": "1.0.5",
+        "wasm_sha512": "7e031d127f7a47d366030c815754293b25301c53ad943f1f36bbfc904269dbf35da7b6938329db4f57a550c953f063e644d504d2865ed11185bde27ef0c0aa72"
+      }
+    }
+  },
   "parent": "apiary",
   "parent_sha256": "10205de9ce93ee904e0e5bf233516c8eb54fe8176c9ec550709a4de1c9e4b375",
   "replace": {
