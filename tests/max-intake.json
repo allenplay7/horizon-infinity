@@ -1,0 +1,318 @@
+{
+  "version": "0.1.0-experimental.119.8.10",
+  "sha256": "c92bc6f8003d0a41673b0140b8ab4e9ec85c5b3eb26d351b30184ad8699d3cb5",
+  "catalog": "private",
+  "launcher": "0.2.151",
+  "game": "26.4.1",
+  "base": "nightly-2026-12-28-a397cae",
+  "public_snapshot_sha256": "67278d76374d9bbc2ccda2aff8087569da51f65523e714c2fdb2cbf65207fa9f",
+  "changed": [
+    "infinity_core",
+    "infinity_expedition_core",
+    "infinity_expedition_frontier",
+    "infinity_expedition_harvest",
+    "infinity_local_world_registrations",
+    "infinity_materials",
+    "infinity_workshop",
+    "infinity_workshop_capstone",
+    "ironfurnaces_foundry",
+    "lootr"
+  ],
+  "stock_cli": {
+    "instance": "pack:horizon_infinity_max",
+    "selection_checks": 2,
+    "verified": 119,
+    "enabled": 86,
+    "embedded_assets_verified": 15,
+    "registrations": {
+      "originals": 4,
+      "definitions": 98,
+      "sha256": "3da2c22a6cbdea1cf75f4216128c846cbc61ab092e0becbd53789d53b5496a7f"
+    },
+    "public_downloads": 84,
+    "public_signatures_verified": 8,
+    "discovered_editions": [
+      "horizon_infinity",
+      "horizon_infinity_max",
+      "horizon_infinity_plus"
+    ],
+    "native_held_for_approval": 33
+  },
+  "registry": {
+    "checker_revision": "ee172b7b26ebc080a62d0914363e5e3c4de68c84",
+    "checker_sha256": "0a61f9c727709b7d3218e23b371fb91e9d864048ea09e5e45a8bde59d84063a7",
+    "staged": 12,
+    "built": [
+      "infinity_core",
+      "infinity_expedition",
+      "infinity_expedition_core",
+      "infinity_expedition_frontier",
+      "infinity_expedition_harvest",
+      "infinity_local_world_registrations",
+      "infinity_power"
+    ],
+    "blocked": [
+      "infinity_expedition_mechanical",
+      "infinity_materials",
+      "infinity_occultism_dusts",
+      "infinity_workshop",
+      "infinity_workshop_capstone"
+    ],
+    "missing_in_full_build": {
+      "mekanism": [
+        "=0.4.0+hz.0342a42"
+      ],
+      "occultism_horizon": [
+        "=0.14.0-alpha.1"
+      ]
+    },
+    "unpublished_providers": [
+      "ironfurnaces_foundry",
+      "lootr"
+    ],
+    "public_providers": 14,
+    "in_range_but_not_max": [
+      "ae2_horizon",
+      "dimstorage",
+      "infinity_nexus_core",
+      "powah"
+    ],
+    "index_size": 23,
+    "published": false
+  },
+  "search": {
+    "unmodified": {
+      "max_visible": true,
+      "supplied": 0,
+      "kept_rc1": true
+    },
+    "pack-only": {
+      "max_visible": false,
+      "supplied": 0,
+      "kept_rc1": false
+    },
+    "with-rc1": {
+      "max_visible": true,
+      "supplied": 0,
+      "kept_rc1": true
+    },
+    "two-ports": {
+      "max_visible": false,
+      "supplied": 2,
+      "kept_rc1": false
+    },
+    "twelve-only": {
+      "max_visible": false,
+      "supplied": 12,
+      "kept_rc1": false
+    },
+    "all-fourteen": {
+      "max_visible": false,
+      "supplied": 14,
+      "kept_rc1": false
+    },
+    "unsigned-new-versions": {
+      "max_visible": false,
+      "supplied": 16,
+      "kept_rc1": false
+    },
+    "except-three-and-signed": {
+      "max_visible": false,
+      "supplied": 28,
+      "kept_rc1": false
+    },
+    "except-signed": {
+      "max_visible": false,
+      "supplied": 31,
+      "kept_rc1": false
+    },
+    "private-control": {
+      "max_visible": true,
+      "supplied": 35,
+      "kept_rc1": false
+    }
+  },
+  "fallback_with_owner_candidates": {
+    "source": "Local read-only byte cache of 56 public downloads and RC1, pinned hashes and signatures retained",
+    "launcher": "0.2.151",
+    "versions_in_order": [
+      "0.1.0-experimental.119.8.10",
+      "0.1.0-rc.1"
+    ],
+    "missing_for_first": 33,
+    "found_once": true,
+    "registered": "pack:horizon_infinity_max",
+    "installed": "0.1.0-rc.1",
+    "verified": 56,
+    "sha256": "cc908c2aaf38029c7620e5b527a024a7020612d7bcf3b85c9fd052caeaa4a127"
+  },
+  "window_tests": {
+    "launcher": "0.2.151",
+    "source": "ec103f73863e7c82b0de8d8499a990bf75b0d7a1",
+    "target": "0.1.0-experimental.119.8.10",
+    "sha256": "c92bc6f8003d0a41673b0140b8ab4e9ec85c5b3eb26d351b30184ad8699d3cb5",
+    "window": "GPUI TestAppContext",
+    "signed_in": false,
+    "desktop_clicks": false,
+    "theme_flags": {
+      "glass": {
+        "search": "Max 119",
+        "single_installable_result": true,
+        "record_at_100": true,
+        "home_selected": true,
+        "sidebar_handler": true,
+        "selected_in_stock_cli": true,
+        "verified": 119,
+        "enabled": 86,
+        "held_native": 33,
+        "originals": 4,
+        "log_sha256": "bb770a58483057401afb07cce2c8081207f2595824a575b53b3303e30a11887e"
+      },
+      "blocky": {
+        "search": "Max 119",
+        "single_installable_result": true,
+        "record_at_100": true,
+        "home_selected": true,
+        "sidebar_handler": true,
+        "selected_in_stock_cli": true,
+        "verified": 119,
+        "enabled": 86,
+        "held_native": 33,
+        "originals": 4,
+        "log_sha256": "b01454cf37ca4928ca199856a9e466ea25da1beed59bc58f63e00bf2bb30fff2"
+      }
+    }
+  },
+  "windows_client": {
+    "version": "0.1.0-experimental.119.8.10",
+    "engine": "native-a397cae-de9110937193",
+    "compiled": 33,
+    "libraries": 35,
+    "enabled": 119,
+    "excluded": [],
+    "verified": 119,
+    "jei_archive": "9b2c6e0617d621b09bef613dd36329d2ff17d30102544ee5997ad9d58d1d0a36",
+    "jei_sha256": "0eae54e370035f7d7a0640471431b0290e2502220c892ce790423798d8dcdc6f",
+    "foundry": {
+      "version": "0.3.5-dev.18",
+      "target": "client",
+      "sdk": "a397caeaceaf33013856fcc42e439022effa5edb",
+      "package_sha256": "1b5bfe1a241ef4848e79787081603bd5081b73bc85cfa982e4def227c65729d3",
+      "source_sha256": "718d24920ca870a405c5b7eeb99abc3e18f766e81b53db1b00b666dac800f610",
+      "foundry_files": 585,
+      "foundry_library_sha256": "969f145554f015d80eeef40561509a4a28815108dc561a6d44cb490d506cf60b",
+      "native_mods": 33,
+      "checked_libraries": 35
+    },
+    "lootr": {
+      "archive_sha256": "ce0921996e32a212b015d0bdf03e24571cb28d156c99b8ea8bbcaeafcabc321f",
+      "source_sha256": "56c3cecd7f0ce09229edde8a66646f0f412cc796bbc827d5ff5a415645048e61",
+      "exported_files": 115,
+      "library": "lootr_horizon.dll",
+      "library_sha256": "add226b9301ed95cf9086028c7a03ef018cd8dc7798e997475bc4b59b07d6cdd"
+    }
+  },
+  "solo": {
+    "world": "MaxIntake",
+    "mode": "assisted Survival",
+    "recipe_grids": {
+      "inventory-2x2": {
+        "grid": 2,
+        "materials": {
+          "minecraft:oak_planks": 4
+        },
+        "collected": "minecraft:crafting_table",
+        "added": 1,
+        "grid_sha256": "f31f27f5109ad1d7969ce8e92820e9f396b607319dcce65265745ac5dbcfecfc",
+        "collected_sha256": "a5396bd8dcd4725720e6406f1c9a9d59bb9cd09671c8b0be2887a1dd8324c2b5",
+        "click": [
+          283,
+          117
+        ],
+        "input": "recorded controller click"
+      },
+      "table-3x3": {
+        "grid": 3,
+        "materials": {
+          "minecraft:iron_ingot": 9
+        },
+        "collected": "minecraft:iron_block",
+        "added": 1,
+        "grid_sha256": "b47b1178e3a0cfc108dd146e95d149874fcc21b6e67ac8874b891a4631d935f0",
+        "collected_sha256": "ee764fc1283ca1c3c8b074473a2ae528298f45e40d94337f132c24b092447251",
+        "click": [
+          283,
+          183
+        ],
+        "input": "live controller click outside the file trace"
+      }
+    },
+    "jade": {
+      "block": "ironfurnaces:iron_furnace",
+      "toggle": "visible, hidden, visible",
+      "restart_screenshot": "loading terrain",
+      "initial": {
+        "enabled_mods": 119,
+        "tooltip": "jade_horizon",
+        "toggle": "key.keyboard.keypad.0",
+        "recipe_viewer": "jei_hzn",
+        "verified_wasm_archives": {
+          "jade_horizon": "0.1.4"
+        },
+        "pixels": {
+          "size": [
+            1280,
+            720
+          ],
+          "title_pixels": 1216,
+          "mod_name_pixels": 1269,
+          "panel_pixels": 81132
+        }
+      }
+    },
+    "foundry": {
+      "ingots": 8,
+      "payout": {
+        "before": 0,
+        "after": 6,
+        "delta": 6
+      },
+      "empty_after_restart": true
+    },
+    "reopened": {
+      "inventory": {
+        "minecraft:crafting_table": 3,
+        "minecraft:iron_block": 2,
+        "minecraft:iron_ingot": 17
+      },
+      "xp": 6
+    },
+    "stations": [
+      {
+        "position": [
+          158,
+          110,
+          160
+        ],
+        "block": "minecraft:crafting_table",
+        "chunk_sha256": "d4f89d583d4edf6aefc1bd42a8aacfdfe7950d5409d1b25cf2de8375b929f5a8"
+      },
+      {
+        "position": [
+          160,
+          110,
+          162
+        ],
+        "block": "ironfurnaces:iron_furnace",
+        "chunk_sha256": "98ca21b0887e9505827b33d9ba80b5e0835792e74cd37b3b86bdaf825abf27fc",
+        "empty": true
+      }
+    ],
+    "position": [
+      160.5,
+      110.0,
+      160.5
+    ],
+    "player_nbt_sha256": "56fc45fe04eac86260e131bf163c37e2785650d2b10fc2bd631f3a63a5414310"
+  }
+}

@@ -970,5 +970,59 @@
       }
     },
     "jei_source": "0eae54e370035f7d7a0640471431b0290e2502220c892ce790423798d8dcdc6f"
+  },
+  "intake": {
+    "base": "nightly-2026-12-28-a397cae",
+    "description": "Private Max 119 for Horizon Nightly 2026-12-28 (a397cae), Minecraft 26.4.1. Build all 33 native mods before Play.",
+    "native_sources": {
+      "ironfurnaces_foundry": "718d24920ca870a405c5b7eeb99abc3e18f766e81b53db1b00b666dac800f610",
+      "lootr": "56c3cecd7f0ce09229edde8a66646f0f412cc796bbc827d5ff5a415645048e61"
+    },
+    "overlay_sha256": "c659ff12d9954db94313a36fe8321ded68beb118bc836107579311874c7fedcd",
+    "replace": {
+      "infinity_core": {
+        "sha256": "5384d8477775b933d6648a8edff2421e830bb38277d39f5ab1ff32e417a1e8ad",
+        "version": "0.1.1"
+      },
+      "infinity_expedition_core": {
+        "sha256": "3bd37493602e95e2fd7098565be262eb0cccf37962e7bfb8079a08d2b16917ef",
+        "version": "0.1.1"
+      },
+      "infinity_expedition_frontier": {
+        "sha256": "6756516e1bcdc1de0d146ed6cba6fe8e5260814f928800ecae0904a1bbe96026",
+        "version": "0.1.2"
+      },
+      "infinity_expedition_harvest": {
+        "sha256": "572082dcc455d6bebe7709ad491e029bf6d2bbe684fbad40a61c91fa79c4a3a4",
+        "version": "0.1.1"
+      },
+      "infinity_local_world_registrations": {
+        "sha256": "5a22478cdb182465516504677ddc00589b3f9a65dd4109358246e0085d78b371",
+        "version": "0.1.1"
+      },
+      "infinity_materials": {
+        "sha256": "39f5e5204f2079c7ffe34448365cfcdf925ade33a158ba574f6664d0944cf94c",
+        "version": "0.1.2"
+      },
+      "infinity_workshop": {
+        "sha256": "711f0ee303028d3f455d09dc199e138781b61831b936d63a30af3f6526304fe7",
+        "version": "0.1.1"
+      },
+      "infinity_workshop_capstone": {
+        "sha256": "a16f136fdfaf767aa9b0a165d2c980fa72c868409ba5ab044f41c4d1a3a3240e",
+        "version": "0.1.1"
+      },
+      "ironfurnaces_foundry": {
+        "sha256": "1b5bfe1a241ef4848e79787081603bd5081b73bc85cfa982e4def227c65729d3",
+        "version": "0.3.5-dev.18"
+      },
+      "lootr": {
+        "sha256": "ce0921996e32a212b015d0bdf03e24571cb28d156c99b8ea8bbcaeafcabc321f",
+        "version": "0.4.8"
+      }
+    },
+    "sdk": "a397caeaceaf33013856fcc42e439022effa5edb",
+    "sha256": "c92bc6f8003d0a41673b0140b8ab4e9ec85c5b3eb26d351b30184ad8699d3cb5",
+    "version": "0.1.0-experimental.119.8.10"
   }
 }

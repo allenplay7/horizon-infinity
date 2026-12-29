@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 TAB = runpy.run_path(str(HERE / "max_tab.py"))
 PACK = TAB["PACK_ID"]
 # Independently verified registry snapshot. A new catalog requires renewed review.
-SNAPSHOT = "28e09971b9ca235fc20c43dba70fc9ebc79ef31216fe30b2a1d3191a20b87988"
+SNAPSHOT = "67278d76374d9bbc2ccda2aff8087569da51f65523e714c2fdb2cbf65207fa9f"
 RELEASES = "https://github.com/horizon-rust/horizon-mods/releases/download/"
 TARGETS = ("unified", *TAB["NIGHTLY_TARGETS"])
 

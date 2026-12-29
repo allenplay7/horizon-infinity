@@ -48,7 +48,9 @@ def compare(index, target="registered"):
     return dict(id=key, candidate=candidate["version"], base=candidate["base"],
                 public_version=versions[0]["version"] if versions else None,
                 listed=bool(matches), expected=len(expected), matched=len(expected) - len(missing),
-                counts=result, gaps=gaps)
+                counts=result, gaps=gaps,
+                invalid_registry_versions={k: p["version"] for k, p in sorted((expected | {key: candidate}).items())
+                                           if not TAB["registry_version"](p["version"])})
 
 
 def summarize_trial(baseline, trial):
@@ -76,7 +78,7 @@ def main():
     parser.add_argument("--index", type=Path, help="Use a saved Horizon catalog")
     parser.add_argument("--output", type=Path, help="Save a report to this path instead of database/")
     parser.add_argument("--target", choices=TAB["STOCK_TARGETS"], default="registered",
-                        help="Use feedback for the 119.8.9 trial or valor for 119.8.8")
+                        help="Use intake for 119.8.10 or feedback for 119.8.9")
     parser.add_argument("--require-listed", action="store_true", help="Require all exact pins and the Max entry")
     parser.add_argument("--installed-home", type=Path,
                         help="Also verify a launcher import against the catalog and all installed files")
@@ -100,6 +102,8 @@ def main():
             detail = summarize_trial(report, other)
             if target not in TAB["PREFLIGHT_TARGETS"]:
                 del detail["changed_gaps"], detail["reasons"]
+            if target in TAB["FEEDBACK_TARGETS"]:
+                detail["invalid_registry_versions"] = other["invalid_registry_versions"]
             report[section] = detail
     filename = "max-registry.json" if args.target == "registered" else f"max-{args.target}.json"
     output = args.output or ROOT / "database" / filename
@@ -111,6 +115,9 @@ def main():
             detail = report[target]
             print(f"Max {detail['candidate']} matches {detail['matched']}/{report['expected']}. "
                   f"Candidate listed: {detail['listed']}. Remaining gaps: {detail['reasons']}")
+    if report["invalid_registry_versions"]:
+        print(f'Horizon registry build rejects {len(report["invalid_registry_versions"])} version names. '
+              'See invalid_registry_versions in the report.')
     if "installed" in report:
         print(f"Verified installed Max {report['installed']['version']} with {report['installed']['verified']} mods.")
     for key, gap in report["gaps"].items():

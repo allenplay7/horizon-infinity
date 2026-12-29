@@ -30,7 +30,9 @@ PLACEMENT_FEATURES = {
     "regions_unexplored": ("mineral_pool", "moss_patch_with_water", "moss_patch_with_water_rare",
                           "moss_patch_with_water_uncommon"),
 }
-VALOR_TARGETS = ("valor", "feedback")
+FEEDBACK_TARGETS = ("feedback", "intake")
+VALOR_TARGETS = ("valor", *FEEDBACK_TARGETS)
+INTAKE_PORTS = {"ironfurnaces_foundry", "lootr"}
 NIGHTLY_TARGETS = ("nightly", *VALOR_TARGETS)
 FLOWERS_TARGETS = ("flowers", "unified", *NIGHTLY_TARGETS)
 ATLAS_TARGETS = ("atlas", "unified", *NIGHTLY_TARGETS)
@@ -42,10 +44,17 @@ STATION_TARGETS = ("station", *ART_TARGETS)
 PLACEMENT_TARGETS = ("placement", *STATION_TARGETS)
 ART_PROVIDERS = {"infinity_core", "infinity_expedition_core", "infinity_materials",
                  "infinity_workshop", "infinity_workshop_capstone"}
+INTAKE_MODULES = ART_PROVIDERS | {NIGHTLY_HARVEST, "infinity_expedition_frontier",
+                                  "infinity_local_world_registrations"}
 LOOT = ("loot", *PLACEMENT_TARGETS)
 REPAIRED = ("repaired", "terrain", *LOOT)
 CURRENT_SDK = ("registered", "seeded", *REPAIRED)
 STOCK_TARGETS = ("registered", *REPAIRED)
+
+
+def registry_version(value):
+    """Horizon registry::plain_version, distinct from the private launcher's parser."""
+    return bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", value))
 
 
 def pins(target):
@@ -165,12 +174,23 @@ def pins(target):
                 or any(p["sha256"] == content[k]["sha256"] for k, p in patch.items())):
             raise ValueError("Expected the public Vast Star and revised Capstone pair")
         content = content | patch
-    if target == "feedback":
-        patch = LOCK[target]["replace"]
+    if target in FEEDBACK_TARGETS:
+        patch = LOCK["feedback"]["replace"]
         if (patch.keys() != {"jei_hzn"} or "jei_hzn" not in native
                 or any(patch["jei_hzn"][f] == native["jei_hzn"][f] for f in ("version", "sha256"))):
             raise ValueError("Expected a new native JEI version and archive only")
         native = native | patch
+    if target == "intake":
+        patch = LOCK[target]["replace"]
+        prior = native | content
+        updated = INTAKE_PORTS | INTAKE_MODULES
+        if (patch.keys() != updated or not INTAKE_PORTS <= native.keys()
+                or not INTAKE_MODULES <= content.keys()
+                or any("+" not in prior[k]["version"] or p["sha256"] == prior[k]["sha256"]
+                       or not registry_version(p["version"]) for k, p in patch.items())):
+            raise ValueError("Expected eight Infinity modules and two native releases with plain versions")
+        native.update({k: patch[k] for k in INTAKE_PORTS})
+        content.update({k: patch[k] for k in INTAKE_MODULES})
     result = {}
     for key, pin in sorted((content | native).items()):
         if (set(pin) != {"version", "sha256"} or not pin["version"]
@@ -341,10 +361,10 @@ def native_sources(target):
     if target in STATION_TARGETS:
         baseline = "preflight" if target in PREFLIGHT_TARGETS else "station"
         digest = LOCK[baseline]["jei_source"]
-        if target == "feedback":
-            if digest == LOCK[target]["jei_source"]:
+        if target in FEEDBACK_TARGETS:
+            if digest == LOCK["feedback"]["jei_source"]:
                 raise ValueError("Expected updated JEI feedback sources")
-            digest = LOCK[target]["jei_source"]
+            digest = LOCK["feedback"]["jei_source"]
         if not re.fullmatch("[a-f0-9]{64}", digest):
             raise ValueError("Invalid JEI station source hash")
         result["jei_hzn"] = digest
@@ -361,6 +381,13 @@ def native_sources(target):
                 or any(not re.fullmatch("[a-f0-9]{64}", digest) or digest == result[key]
                        for key, digest in hashes.items())):
             raise ValueError("Invalid Nightly native source hash")
+        result.update(hashes)
+    if target == "intake":
+        hashes = LOCK[target]["native_sources"]
+        if (hashes.keys() != INTAKE_PORTS
+                or any(not re.fullmatch("[a-f0-9]{64}", digest) or digest == result[key]
+                       for key, digest in hashes.items())):
+            raise ValueError("Expected new Foundry and Lootr sources")
         result.update(hashes)
     return result
 

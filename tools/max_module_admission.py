@@ -105,12 +105,14 @@ def plan(dependencies, pins, index):
         batches.append(batch)
         pending.difference_update(batch)
     return dict(matched=len(pins) - len(missing), modules=status,
+                invalid_module_versions={k: pins[k]["version"] for k in sorted(dependencies)
+                                         if not TAB["registry_version"](pins[k]["version"])},
                 proposed_order_after_clearance=batches)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target", choices=MODULES["REFERENCE_TARGETS"], default="feedback")
+    parser.add_argument("--target", choices=MODULES["REFERENCE_TARGETS"], default="intake")
     parser.add_argument("--modules", type=Path, required=True, help="Fresh max_modules.py export")
     parser.add_argument("--checks", type=Path, required=True, help="Raw checker outputs named <id>.json")
     parser.add_argument("--index", type=Path, required=True, help="Previously verified public Horizon index")

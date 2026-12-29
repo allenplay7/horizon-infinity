@@ -153,7 +153,41 @@ def with_valor(payload):
     return stream.getvalue()
 
 
-REFERENCE_TARGETS = ("unified", "nightly", "valor", "feedback")
+def for_intake(payload, pins):
+    """Retag our eight preview archives and their exact sibling requirements.
+
+    Keep all third-party references, including the four original download
+    versions in [[jar]], verbatim. Only normalize our own dependency ranges.
+    """
+    with ZipFile(BytesIO(payload)) as original:
+        member = "horizon-mod.toml"
+        text = original.read(member).decode("utf-8")
+        manifest = tomllib.loads(text)
+        key = manifest["id"]
+        if key not in MODULES | {WORLD_REGISTRATIONS}:
+            raise ValueError(f"Not an Infinity module: {key}")
+        version = pins[key]["version"]
+        if manifest["version"] == version:
+            return payload
+        changes = {"version": (manifest["version"], version)}
+        for provider, rule in manifest.get("dependencies", {}).items():
+            if provider in MODULES | {"lootr", "ironfurnaces_foundry"} and rule.startswith("="):
+                changes[provider] = (rule, "=" + pins[provider]["version"])
+        for field, (old, new) in changes.items():
+            source = f'{field} = "{old}"'
+            if text.splitlines().count(source) != 1 or text.count(source) != 1:
+                raise ValueError(f"Ambiguous release field {field} in {key}")
+            text = text.replace(source, f'{field} = "{new}"')
+        stream = BytesIO()
+        with ZipFile(stream, "w") as rebuilt:
+            rebuilt.comment = original.comment
+            for info in original.infolist():
+                data = text.encode() if info.filename == member else original.read(info)
+                rebuilt.writestr(copy(info), data)
+        return stream.getvalue()
+
+
+REFERENCE_TARGETS = ("unified", "nightly", "valor", "feedback", "intake")
 TARGETS = ("registered", "loot", "art", *REFERENCE_TARGETS)
 
 
@@ -190,6 +224,9 @@ def verify(world_packs=None, *, target="registered", output=None):
             payloads = [with_valor(raw) for raw in payloads]
     if references:
         payloads.append(load_tool("tools/max_references.py")["build_references"]())
+    if target == "intake":
+        with locked_compression():
+            payloads = [for_intake(raw, pins) for raw in payloads]
     if world_packs is not None:
         world = load_tool("tools/world-registrations.py")
         lock = json.loads((ROOT / "pack/world-packs.json").read_bytes())
@@ -224,7 +261,7 @@ def main():
     parser.add_argument("--world-packs", type=Path,
                         help="Directory of the five locked local world ZIPs for verifying the companion")
     parser.add_argument("--target", choices=TARGETS, default="registered",
-                        help="Use feedback for the 119.8.9 trial or valor for 119.8.8")
+                        help="Use intake for 119.8.10 or feedback for 119.8.9")
     parser.add_argument("--output", type=Path,
                         help="New directory for the 12 verified local modules in a reference-based target")
     args = parser.parse_args()
