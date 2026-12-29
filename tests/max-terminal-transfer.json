@@ -1,0 +1,334 @@
+{
+  "version": "0.1.0-experimental.119.8.32",
+  "sha256": "75dc2d89fd9ad80e8d68dddb8668e7a7f8a7ea74e9fde68e2d4ff265a07f8147",
+  "engine": "a397cae",
+  "stock_cli": {
+    "launcher": "0.2.161",
+    "selection_checks": 2,
+    "instance_pin": "nightly-2026-12-28-a397cae",
+    "verified": 119,
+    "enabled": 86,
+    "cached_mods": 119,
+    "public_matches": 93,
+    "public_signatures_verified": 11,
+    "namespaces_verified": 126,
+    "native_held": 33
+  },
+  "upgrade": {
+    "from_version": "0.1.0-experimental.119.8.31",
+    "installed": 119,
+    "pin": "nightly-2026-12-28-a397cae",
+    "result": "pass",
+    "changed_pins": {
+      "ae2_horizon": {
+        "kind": "mod",
+        "version": "0.8.7-preview.13.4",
+        "sha256": "7c9e4ca1cb9f58f5761e4959acf06c6402cd9d2b0a15914cf2d8951679130ff3"
+      },
+      "infinity_core": {
+        "kind": "mod",
+        "version": "0.1.2-ae2qa.2",
+        "sha256": "6b8499e0ff3dae1434405d8d652d97487c1322a3337e99f95a3481f5db4247fa"
+      },
+      "infinity_expedition": {
+        "kind": "mod",
+        "version": "0.1.1-ae2qa.2",
+        "sha256": "efb75e6fe1ec63adb19c7a7d898e1d1bb555dba81b26f7e2b082662fd3c17008"
+      },
+      "infinity_expedition_core": {
+        "kind": "mod",
+        "version": "0.1.2-ae2qa.2",
+        "sha256": "c8ce6e176fc84929e2232d88d798ccf39c189463235f84601fcc70a583685bb2"
+      },
+      "infinity_expedition_frontier": {
+        "kind": "mod",
+        "version": "0.1.3-ae2qa.2",
+        "sha256": "c2042aa025a671e9a8d631c9e7837688b6a658bbab5033be6ed1007648284b08"
+      },
+      "infinity_expedition_harvest": {
+        "kind": "mod",
+        "version": "0.1.2-ae2qa.2",
+        "sha256": "0cade5a61e4178fe333439e52a450667107e22c9f4070dce92e827fa9354c699"
+      },
+      "infinity_expedition_mechanical": {
+        "kind": "mod",
+        "version": "0.1.1-ae2qa.2",
+        "sha256": "802efe88c56c1aaf47b334e3d5109230f3e237106113d0895bc751aa7f949b23"
+      },
+      "infinity_workshop_capstone": {
+        "kind": "mod",
+        "version": "0.1.2-ae2qa.2",
+        "sha256": "fd5d07c920ef165cf807d08424c400d8d4ed5b62edc5c3b2411274f7387e4e23"
+      }
+    },
+    "defaults_match": true
+  },
+  "before": {
+    "saved_mods": 119,
+    "registrations": "0.1.12",
+    "xp": 187,
+    "completed": [
+      "infinity_expedition:bulk_grid",
+      "infinity_expedition:camp_kit",
+      "infinity_expedition:conductors",
+      "infinity_expedition:field_trial",
+      "infinity_expedition:local_power",
+      "infinity_expedition:pattern_workshop",
+      "infinity_expedition:storage_kit",
+      "infinity_expedition:workshop",
+      "infinity_expedition_frontier:foundry_upgrade",
+      "infinity_expedition_harvest:bulk_workshop",
+      "infinity_expedition_harvest:pack_the_bench",
+      "infinity_expedition_harvest:road_rations",
+      "infinity_expedition_harvest:supper_station",
+      "infinity_expedition_mechanical:enrich_and_smelter",
+      "infinity_expedition_mechanical:first_alloy",
+      "infinity_expedition_mechanical:heat_power"
+    ]
+  },
+  "after": {
+    "saved_mods": 119,
+    "registrations": "0.1.12",
+    "xp": 187,
+    "completed": [
+      "infinity_expedition:bulk_grid",
+      "infinity_expedition:camp_kit",
+      "infinity_expedition:conductors",
+      "infinity_expedition:field_trial",
+      "infinity_expedition:local_power",
+      "infinity_expedition:pattern_workshop",
+      "infinity_expedition:storage_kit",
+      "infinity_expedition:workshop",
+      "infinity_expedition_frontier:foundry_upgrade",
+      "infinity_expedition_harvest:bulk_workshop",
+      "infinity_expedition_harvest:pack_the_bench",
+      "infinity_expedition_harvest:road_rations",
+      "infinity_expedition_harvest:supper_station",
+      "infinity_expedition_mechanical:enrich_and_smelter",
+      "infinity_expedition_mechanical:first_alloy",
+      "infinity_expedition_mechanical:heat_power"
+    ]
+  },
+  "grid": {
+    "ghost-filled": {
+      "336": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "337": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "339": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "340": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "345": [
+        "minecraft:crafting_table",
+        1
+      ]
+    },
+    "pattern-complete": {
+      "336": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "337": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "339": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "340": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "345": [
+        "minecraft:crafting_table",
+        1
+      ],
+      "348": [
+        "ae2:crafting_pattern",
+        1
+      ]
+    },
+    "table-filled": {
+      "336": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "337": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "339": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "340": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "345": [
+        "minecraft:crafting_table",
+        1
+      ]
+    },
+    "oak-jei": {
+      "336": [
+        "minecraft:oak_log",
+        1
+      ],
+      "345": [
+        "minecraft:oak_planks",
+        4
+      ]
+    },
+    "storage-filled": {
+      "336": [
+        "ae2:crafting_unit",
+        1
+      ],
+      "337": [
+        "ae2:cell_component_1k",
+        1
+      ],
+      "345": [
+        "ae2:1k_crafting_storage",
+        1
+      ]
+    },
+    "cold-reload": {
+      "336": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "337": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "339": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "340": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "345": [
+        "minecraft:crafting_table",
+        1
+      ]
+    },
+    "no-log": {},
+    "repeat-transfer": {
+      "336": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "337": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "339": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "340": [
+        "minecraft:oak_planks",
+        1
+      ],
+      "345": [
+        "minecraft:crafting_table",
+        1
+      ]
+    },
+    "returned": {}
+  },
+  "stock": {
+    "ghost-filled": {
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 64
+    },
+    "table-filled": {
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 60
+    },
+    "table-made": {
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 56
+    },
+    "grid-cleared": {
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 60
+    },
+    "oak-done": {
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 60
+    },
+    "tables-done": {
+      "minecraft:crafting_table": 2,
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 56
+    },
+    "storage-made": {
+      "minecraft:crafting_table": 2,
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 56
+    },
+    "after-reload": {
+      "minecraft:crafting_table": 2,
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 56
+    },
+    "no-log": {
+      "minecraft:crafting_table": 2,
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 56
+    },
+    "repeat-transfer": {
+      "minecraft:crafting_table": 2,
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 52
+    },
+    "returned": {
+      "minecraft:crafting_table": 2,
+      "minecraft:diamond": 11,
+      "minecraft:gold_ingot": 8,
+      "minecraft:oak_planks": 56
+    }
+  },
+  "patterns": [
+    "minecraft:oak_planks",
+    "minecraft:crafting_table"
+  ],
+  "final_counts": {
+    "ae2:1k_crafting_storage": 2,
+    "ae2:fluix_glass_cable": 1,
+    "minecraft:crafting_table": 1,
+    "minecraft:diamond": 11,
+    "minecraft:glass": 64,
+    "minecraft:iron_pickaxe": 1
+  },
+  "scope": [
+    "Assisted Survival copy of the stopped .31 workshop using the same native build. Supplied one oak log, a Crafting Unit and a 1k component. Preserved previous saves. Both sessions opened the Pattern Encoding Terminal first. No mod group stoppage or trap in either log.",
+    "JEI plus fills the Crafting Terminal with real ingredients. Taking a table automatically refilled the grid. The up arrow returned the four spare planks to storage. JEI plus filled a ghost recipe in the encoder, where only a blank pattern was spent.",
+    "Shift change still needs two players. Stock launcher CLI tests used the local catalog. No public 119-mod release or fresh native build is implied."
+  ]
+}

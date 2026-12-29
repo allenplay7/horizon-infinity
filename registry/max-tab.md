@@ -2,6 +2,20 @@
 
 **30 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
 
+## JEI and ME terminals in Max 119.8.32
+
+**[Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [Digital storage walkthrough](#digital-storage-in-max-119831) · [Test results](../tests/max-terminal-transfer.json) · [Eight updated files](max-atlas-terminal-trial.json)
+
+The .32 private preview changes how AE2 handles JEI transfers. Opening a crafting interface used to request the entire crafting recipe list. That could stop AE2 before the menu finished drawing. The new build reads the selected shaped or shapeless crafting recipe and checks the game’s recipe match before moving ingredients. It skips unsupported crafting recipes. Stonecutting and smithing still use their previous lookup.
+
+1. Open a powered **Pattern Encoding Terminal**. Search JEI for a crafting table, open its recipe, click **+** and press **Esc** once to close the recipe view. Four planks should appear in the preview. Put in a Blank Pattern and choose the down arrow. Move the pattern into a Pattern Provider next to a Molecular Assembler.
+2. Try the same recipe in an **ME Crafting Terminal**. This time the four planks come out of your stock. Take one crafting table. The grid can refill immediately. Use the small **up arrow** to send spare ingredients back to storage.
+3. To make planks in the Crafting Terminal, use **+** beside the result showing **four** planks. The nine-plank result requires a compressed block. You can also press **R** on a 1k Crafting Storage item to load its recipe with a Crafting Unit and 1k component available.
+
+The two test sessions opened the encoder first. The draft, two patterns and all 16 milestones survived a restart. With no log, the transfer left storage and the grid alone. We also used the new pattern to order two crafting tables, which consumed eight planks. We left the CPU screen closed. If a terminal ever opens blank, save and restart before moving items or ordering again.
+
+Use **Open Max 119.8.32 test** on the QA computer. Choose Max .32 in Modpacks and import once into the separate Max1832 profile. Pin **a397cae** and review the native projects. Stock Launcher 0.2.161’s CLI verified all 119 packages on a fresh import and an upgrade from .31. Both kept 33 native projects disabled. The in-game checks used the existing native build in a separate profile. AE2 and seven dependent manifests changed. No mod IDs were removed.
+
 ## Digital storage in Max 119.8.31
 
 **[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [Storage test results](../tests/max-digital-storage.json) · [Pack hashes](max-atlas-storage-trial.json)

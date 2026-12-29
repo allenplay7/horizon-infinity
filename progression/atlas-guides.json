@@ -251,7 +251,8 @@
       "steps": [
         "Open the ME Crafting Terminal first, then close it and give the network a few seconds. Open the Pattern Encoding Terminal and choose the crafting table tab.",
         "Shift-click a Blank Pattern into the terminal. Pick up an oak log, click a grid square and put the log back. Check the preview for four planks, then click the down arrow.",
-        "Take the encoded pattern. Put it in the Pattern Provider beside the Molecular Assembler. The provider can send to all sides."
+        "Take the encoded pattern. Put it in the Pattern Provider beside the Molecular Assembler. The provider can send to all sides.",
+        "In Max 119.8.32, try a crafting table through JEI. Select the table recipe, press + and close JEI with Esc once. Four planks should appear in the pattern preview. Only the blank is consumed when you encode."
       ]
     },
     "caution": "Mining an ME Chest or Pattern Encoding Terminal can destroy it in Max 119.8.30. The .31 repair covers empty blocks. Empty machines and remove cells before moving them."
@@ -453,7 +454,8 @@
       "steps": [
         "For a simple test, connect one 4k Crafting Storage block and use the oak plank pattern. Deposit 16 oak logs and keep the network free of oak planks.",
         "In the ME Crafting Terminal, select the planks marked with a plus. Enter 64 and choose Next. The plan should show 16 available logs and 64 planks to craft.",
-        "Choose Automatic and press Start once. Leave the CPU screen closed. Wait for 64 stored planks and zero logs, then check the count again after rejoining."
+        "Choose Automatic and press Start once. Leave the CPU screen closed. Wait for 64 stored planks and zero logs, then check the count again after rejoining.",
+        "To craft by hand in .32, use JEI’s + in the Crafting Terminal. Choose the four-plank recipe for a log. The nine-plank recipe needs a compressed block. After crafting, the grid may refill. Use the up arrow to send leftovers back."
       ]
     },
     "caution": "If a terminal opens blank, close it and save before restarting. Check your storage and any active job before ordering again. Never open a busy CPU to check on a stalled order in this preview."

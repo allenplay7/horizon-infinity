@@ -16,6 +16,39 @@ import build_atlas_game
 
 
 class AtlasTests(unittest.TestCase):
+    def test_terminal_recipe_transfers_spend_real_ingredients_only_when_crafting(self):
+        report = json.loads((ROOT / "tests/max-terminal-transfer.json").read_bytes())
+        lock = json.loads((ROOT / "registry/max-atlas-terminal-trial.json").read_bytes())
+        self.assertEqual((report["sha256"], report["version"]), (lock["sha256"], lock["version"]))
+        self.assertEqual(report["upgrade"]["changed_pins"], {"ae2_horizon": lock["ae2"]} | lock["consumers"])
+        self.assertTrue(report["upgrade"]["defaults_match"])
+        self.assertEqual(report["stock_cli"]["verified"], 119)
+        self.assertEqual(report["stock_cli"]["native_held"], 33)
+        self.assertEqual(report["before"], report["after"])
+        self.assertEqual(report["after"]["saved_mods"], 119)
+        self.assertEqual(report["patterns"], ["minecraft:oak_planks", "minecraft:crafting_table"])
+        grid, stock = report["grid"], report["stock"]
+        table = {i: ["minecraft:oak_planks", 1] for i in ("336", "337", "339", "340")}
+        table["345"] = ["minecraft:crafting_table", 1]
+        for name in ("ghost-filled", "table-filled", "repeat-transfer", "cold-reload"):
+            self.assertEqual(grid[name], table)
+        self.assertEqual(grid["pattern-complete"], table | {"348": ["ae2:crafting_pattern", 1]})
+        self.assertEqual(grid["oak-jei"], {"336": ["minecraft:oak_log", 1], "345": ["minecraft:oak_planks", 4]})
+        self.assertEqual(grid["storage-filled"], {"336": ["ae2:crafting_unit", 1],
+                                                 "337": ["ae2:cell_component_1k", 1],
+                                                 "345": ["ae2:1k_crafting_storage", 1]})
+        self.assertEqual(report["final_counts"]["ae2:1k_crafting_storage"], 2)
+        self.assertEqual(report["final_counts"]["minecraft:crafting_table"], 1)
+        self.assertEqual(grid["no-log"], {})
+        self.assertEqual(grid["returned"], {})
+        for key, count in (("ghost-filled", 64), ("table-filled", 60), ("table-made", 56),
+                           ("grid-cleared", 60), ("oak-done", 60), ("repeat-transfer", 52)):
+            self.assertEqual(stock[key]["minecraft:oak_planks"], count)
+        final = {"minecraft:crafting_table": 2, "minecraft:diamond": 11,
+                 "minecraft:gold_ingot": 8, "minecraft:oak_planks": 56}
+        for key in ("tables-done", "storage-made", "after-reload", "no-log", "returned"):
+            self.assertEqual(stock[key], final)
+
     def test_digital_storage_crafting_routing_and_recovery(self):
         report = json.loads((ROOT / "tests/max-digital-storage.json").read_bytes())
         lock = json.loads((ROOT / "registry/max-atlas-storage-trial.json").read_bytes())

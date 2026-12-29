@@ -174,6 +174,62 @@ class TestRegistryTrial(unittest.TestCase):
         if apiary.is_file():
             self.assertEqual(TOOL["build"](apiary.read_bytes(), atlas_storage=True), data)
 
+    def test_atlas_terminal_only_updates_ae2_and_consumers(self):
+        key = TOOL["AE2"]
+        previous = TAB["pins"]("atlas-storage")
+        lock = TOOL["ATLAS_TERMINAL"]
+        current = TAB["pins"]("atlas-terminal")
+        self.assertEqual(len(previous), 119)
+        self.assertEqual(len(lock["consumers"]), 7)
+        self.assertEqual(current, previous | {key: lock["ae2"]} | lock["consumers"])
+        for project, pin in lock["consumers"].items():
+            self.assertEqual(pin["version"], previous[project]["version"].removesuffix("-ae2qa.1") + "-ae2qa.2")
+            self.assertNotEqual(pin["sha256"], previous[project]["sha256"])
+        self.assertEqual(previous[key]["version"], "0.8.7-preview.13.3")
+        self.assertEqual(lock["ae2"]["version"], "0.8.7-preview.13.4")
+        self.assertEqual(current[TOOL["WORLD_REGISTRATIONS"]]["version"], "0.1.12")
+        self.assertEqual(TAB["native_sources"]("atlas-terminal"), TAB["native_sources"]("atlas-storage"))
+        parent = TAB["metadata"]("atlas-storage")
+        self.assertEqual(lock["parent_sha256"], parent["sha256"])
+        self.assertEqual(TAB["metadata"]("atlas-terminal"),
+                         parent | {field: lock[field] for field in ("version", "sha256")})
+        with self.assertRaisesRegex(ValueError, "exact Atlas storage pack"):
+            TOOL["build"](b"wrong archive", atlas_terminal=True)
+        with self.assertRaisesRegex(ValueError, "one generation"):
+            TOOL["build"](b"", atlas_terminal=True, atlas_storage=True)
+
+    def test_atlas_terminal_rejects_missing_consumers_and_wrong_versions(self):
+        pins = TOOL["atlas_terminal_pins"]
+        lock = TOOL["ATLAS_TERMINAL"]
+        for changes, error in (
+            ({}, "consumer set"),
+            (lock["consumers"] | {"infinity_core": lock["consumers"]["infinity_core"] | {"version": "0.1.99"}},
+             "consumer lock: infinity_core"),
+        ):
+            with self.subTest(error=error), patch.dict(pins.__globals__, ATLAS_TERMINAL=lock | {"consumers": changes}):
+                with self.assertRaisesRegex(ValueError, error):
+                    pins()
+
+    def test_atlas_terminal_rebuilds_from_direct_parent_and_apiary(self):
+        previews = Path(__file__).resolve().parents[2] / "Max119-Preview"
+        parent = previews / "119.8.31/files/042.hpack"
+        if not parent.is_file():
+            self.skipTest("Private .31 preview is not installed")
+        data = TOOL["build"](parent.read_bytes(), atlas_terminal=True)
+        self.assertEqual(sha256(data).hexdigest(), TOOL["ATLAS_TERMINAL"]["sha256"])
+        with ZipFile(parent) as before, ZipFile(BytesIO(data)) as after:
+            self.assertEqual(before.namelist(), after.namelist())
+            self.assertEqual([path for path in before.namelist()
+                              if before.read(path) != after.read(path)], ["horizon-modpack.toml"])
+            manifest = tomllib.loads(after.read("horizon-modpack.toml").decode())
+            self.assertEqual(manifest["version"], TOOL["ATLAS_TERMINAL"]["version"])
+            self.assertEqual({row["id"]: (row["version"], row["sha256"]) for row in manifest["mods"]},
+                             {key: (row["version"], row["sha256"])
+                              for key, row in TAB["pins"]("atlas-terminal").items()})
+        apiary = previews / "119.8.18/files/horizon_infinity_max-0.1.0-experimental.119.8.18.hpack"
+        if apiary.is_file():
+            self.assertEqual(TOOL["build"](apiary.read_bytes(), atlas_terminal=True), data)
+
     def test_preserves_the_project_set(self):
         old = TAB["pins"]("apiary")
         new = TOOL["pins"]()

@@ -2,9 +2,9 @@
 
 An unofficial modpack for Horizon, inspired by All the Mods 10. Build a storage network, explore new structures or start a factory.
 
-**[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [How to use it](registry/max-tab.md#digital-storage-in-max-119831)
+**[Open the Quest Atlas](https://allenplay7.github.io/horizon-infinity/atlas.html)** · [How to use it](registry/max-tab.md#jei-and-me-terminals-in-max-119832)
 
-Travel from your first camp to the Infinity Core across eight chapters. Search for a machine, pin your next craft or check which ingredients to keep together. Open **Camp kit → Crafting recipes** to see the grid. Select an ingredient to highlight its slots. Follow the links to craft ingredients, then return to the original grid. There are 43 illustrated recipes across 16 quest groups. In private Max 119.8.31, press **J** in the world to see your milestones and turn through the guide. Pin unfinished quests in the browser and open **Journal → Packing list** to see what to carry. [Compare two players’ progress](progression/multiplayer-atlas.md) after a co-op session.
+Travel from your first camp to the Infinity Core across eight chapters. Search for a machine, pin your next craft or check which ingredients to keep together. Open **Camp kit → Crafting recipes** to see the grid. Select an ingredient to highlight its slots. Follow the links to craft ingredients, then return to the original grid. There are 43 illustrated recipes across 16 quest groups. In private Max 119.8.32, press **J** in the world to see your milestones and turn through the guide. Pin unfinished quests in the browser and open **Journal → Packing list** to see what to carry. [Compare two players’ progress](progression/multiplayer-atlas.md) after a co-op session.
 
 **[Install with Horizon Launcher](registry/README.md#install-with-horizon-launcher)** · [Choose a launcher edition](registry/README.md#launcher-editions) · [Outlands mod list](registry/README.md#included-mods)
 
@@ -15,6 +15,8 @@ Open **Mods → Horizon → Modpacks**, search for **Horizon Infinity**, and cho
 **[Max 119 through Modpacks](registry/max-tab.md)** · [Check all 119 package versions](https://allenplay7.github.io/horizon-infinity/max.html)
 
 Public Max has 56 mods. The private 119-mod test uses Horizon's own Modpacks tab with a local catalog. Of the 119 files, 93 have exact public matches. The remaining 26 still require local copies. The public listing and the source archive cannot install the private test.
+
+[Max 119.8.32](registry/max-tab.md#jei-and-me-terminals-in-max-119832) changes how AE2 looks up JEI recipes. In a powered ME Crafting Terminal or Pattern Encoding Terminal, select a recipe in JEI, click **+** and press **Esc** once. The [test](tests/max-terminal-transfer.json) checked actual ingredient counts, pattern encoding and a two-table order across a restart.
 
 [Max 119.8.31](registry/max-tab.md#digital-storage-in-max-119831) repairs 90 AE2 block drops. The [storage test](tests/max-digital-storage.json) followed eight gold ingots from the furnace into the drive and turned 16 logs into 64 planks on request. The chapter gives 58 milestone XP. If a terminal opens blank, save and restart before moving items.
 
