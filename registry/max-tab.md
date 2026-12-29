@@ -20,6 +20,8 @@ The [new test](../tests/max-orchard.json) retains the same 119 IDs. The launcher
 - **Repurposed Structures.** Four missing definitions now supply cobblestone piles, large ferns, tall grass and lily of the valley. Both double plants failed to grow under a solid roof as expected. There are still 78 unresolved placement warnings for this mod.
 - **JEI and Jade.** Hover an item and use R for recipes or U for uses. The transfer button fills a 2×2 player grid or a 3×3 crafting table when the recipe fits. Cooking Pot and Juicer recipes are display-only. Load those stations by hand. Point at a block and press Numpad 0 to toggle Jade.
 
+In a [multiplayer test on 119.8.17](../tests/max-relay-orchard.json), two local guests joined a dedicated server one at a time. The first loaded eight raw iron and one coal in a Foundry iron furnace. The server saved and stopped 17 ticks into the first 160-tick smelt. After restarting, the second guest collected all eight ingots and gained 6 XP. Clicking the empty output again yielded nothing. Jade showed the furnace tooltip, hid it and restored it. The player opened uses and recipes in JEI, transferred four supplied planks into the player grid and used the eight ingots plus one supplied ingot at the crafting table. Both crafted items persisted in the player save. Both clients loaded the exact 119 mods and both server runs loaded the 104 server-side mods.
+
 The signed AE2 0.8.7-preview.13.2 release targets a different WASM layout. The 119.8.16 compatibility experiment stopped before launch. Keep the working AE2 archive until there is a compatible rebuild. No mod was removed.
 
 ## JEI, Jade and the Juicer in 119.8.14

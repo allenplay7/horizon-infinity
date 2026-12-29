@@ -1,4 +1,4 @@
-"""Regression evidence from the Max 119.8.11 and 119.8.12 two-guest dedicated restarts."""
+"""Regression evidence from the Max dedicated restarts with two successive players."""
 from hashlib import sha256
 import json
 import math
@@ -19,6 +19,9 @@ def digest(value):
 
 
 class RelayChecks:
+    jei_version = "0.10.14"
+    expected_wasm = {}
+
     def test_both_sessions_loaded_the_exact_sided_lock(self):
         target = self.record["target"]
         self.assertEqual(target, self.target)
@@ -42,7 +45,7 @@ class RelayChecks:
         self.assertTrue(client_only <= pins.keys() - native.keys())
         server = pins.keys() - client_only
         self.assertTrue({"ironfurnaces_foundry", "jei_hzn", "jade_horizon"} <= server)
-        self.assertEqual(runtime["jei"]["version"], "0.10.14")
+        self.assertEqual(runtime["jei"]["version"], self.jei_version)
         self.assertEqual(runtime["jei"], {"version": pins["jei_hzn"]["version"],
                                           "archive_sha256": pins["jei_hzn"]["sha256"]})
         self.assertEqual([(r["phase"], r["guest_role"]) for r in runtime["runs"]],
@@ -56,6 +59,7 @@ class RelayChecks:
                         "loaded_ids_sha256": digest(sorted(ids)),
                         "resolved_pins_sha256": digest(lock),
                         "exit": 0,
+                        **self.expected_wasm.get(role, {}),
                     })
 
     def test_closed_mid_smelt_resumed_and_paid_the_other_player_once(self):
@@ -112,19 +116,7 @@ class MaxRelay(RelayChecks, unittest.TestCase):
     expected_inventory = {BLOCK: 2}
 
 
-class MaxRelayFive(RelayChecks, unittest.TestCase):
-    target = "official-five"
-    record = json.loads(Path(__file__).with_name("max-relay-five.json").read_bytes())
-    expected_inventory = {BLOCK: 2, TABLE: 2}
-
-    def test_previous_world_and_official_archives(self):
-        source = self.record["copy"]
-        self.assertEqual(source["from_version"], MaxRelay.record["version"])
-        self.assertTrue(source["original_unchanged"] and source["prior_saved_players_untouched"])
-        self.assertEqual(source["original_files"], 37)
-        self.assertNotEqual(self.record["fixture"]["furnace"], MaxRelay.record["fixture"]["furnace"])
-        self.assertEqual(self.record["runtime"]["five_official_wasm"], TAB["LOCK"][self.target]["replace"])
-
+class PersonalGridChecks:
     def test_uses_and_personal_grid(self):
         uses = self.record["jei_uses"]
         self.assertEqual((uses["key"], uses["item"]), ("u", "minecraft:oak_planks"))
@@ -138,6 +130,28 @@ class MaxRelayFive(RelayChecks, unittest.TestCase):
         self.assertIs(craft["normal_take"], True)
         self.assertEqual(craft["after_craft_slots"], {})
         self.assertEqual(craft["after_craft_inventory"], {TABLE: 2, BLOCK: 1, IRON: 8})
+
+
+class MaxRelayFive(RelayChecks, PersonalGridChecks, unittest.TestCase):
+    target = "official-five"
+    record = json.loads(Path(__file__).with_name("max-relay-five.json").read_bytes())
+    expected_inventory = {BLOCK: 2, TABLE: 2}
+
+    def test_previous_world_and_official_archives(self):
+        source = self.record["copy"]
+        self.assertEqual(source["from_version"], MaxRelay.record["version"])
+        self.assertTrue(source["original_unchanged"] and source["prior_saved_players_untouched"])
+        self.assertEqual(source["original_files"], 37)
+        self.assertNotEqual(self.record["fixture"]["furnace"], MaxRelay.record["fixture"]["furnace"])
+        self.assertEqual(self.record["runtime"]["five_official_wasm"], TAB["LOCK"][self.target]["replace"])
+
+
+class MaxRelayOrchard(RelayChecks, PersonalGridChecks, unittest.TestCase):
+    target = "orchard"
+    record = json.loads(Path(__file__).with_name("max-relay-orchard.json").read_bytes())
+    expected_inventory = {BLOCK: 2, TABLE: 2}
+    jei_version = "0.10.15"
+    expected_wasm = {"server": {"wasm": 16}, "guest": {"wasm": 31}}
 
 
 if __name__ == "__main__":
