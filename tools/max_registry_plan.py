@@ -84,13 +84,13 @@ def classify(pins, index):
 
 
 def check_install(home, pins, index, report, pack_bytes):
-    record = json.loads((home.parent / "pack.json").read_bytes())
+    registered = runpy.run_path(str(Path(__file__).with_name("max_registered.py")))
+    record = registered["read"](home.parent / "pack.json")
     require(record["id"] == PACK and record["sha256"] == sha256(pack_bytes).hexdigest()
             and record["version"] == report["version"], "Installed Max record differs")
     require(sorted(record["mods"]) == sorted(f'{key} {p["version"]}' for key, p in pins.items()),
             "Installed version list differs")
-    archive, = home.parent.glob("*.hpack")
-    require(archive.read_bytes() == pack_bytes, "Registered Max archive differs")
+    require(registered["registered_archive"](home, record) == pack_bytes, "Registered Max archive differs")
     require(not any(TAB["override_differences"](home, pack_bytes).values()), "Changed or missing overrides")
     for kind, folder in (("mod", "horizon-mods"), ("native-mod", "horizon-native-mods")):
         paths = {p.stem: p for p in (home / folder).glob("*.hmod")}

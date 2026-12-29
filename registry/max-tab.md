@@ -38,6 +38,26 @@ The separate QA build enabled 119 mods and compiled all 33 native projects. **R*
 
 The dedicated test used one guest per session and the 104 server-side projects. With supplied ingredients and a Creative Energy Cell, the machine produced one Logic Processor. Retrying collection produced no duplicate. Two processors including the inherited one, an empty Inscriber and the adjacent cell persisted through reconnect. Both source worlds remained unchanged. The solo save recorded all 119 versions. Each world load still logged 68 unresolved feature references for Repurposed Structures 0.1.11. The test did not cover every structure or recipe.
 
+### All 15 powered Inscriber recipes
+
+The [dedicated run](../tests/max-inscriber-cycles.json) covered each fixed output displayed by JEI. Commands supplied raw materials and one of each press. A Creative Energy Cell powered the machine. The guest handled the real menu slots. The Inscriber produced its own printed circuits and silicon for all six processor assemblies.
+
+| Operation | Standard | Reversed plates | Total |
+| --- | ---: | ---: | ---: |
+| Print logic, engineering and calculation circuits | 3 | 3 | 6 |
+| Print silicon | 3 | 3 | 6 |
+| Assemble processors | 3 | 3 | 6 |
+| Copy the four presses with iron blocks | 4 | 4 | 8 |
+| Grind dusts in the center slot | 4 | 0 | 4 |
+
+The 30 cycles cover 26 distinct layouts. Four extra silicon prints supplied the assemblies. Each collection yielded one result. Trying the empty output slot a second time never changed the inventory. The save, reconnect and second save matched, with four Logic Processors including the two at the start, two Engineering Processors, two Calculation Processors, three of each press and four different dusts. The test used the canonical ingredient IDs without speed cards or a Name Press.
+
+Run `python tools/max_inscriber.py tests/max-inscriber-cycles.json` to check the slots, supplied inputs, press returns, collection retries and saved counts. This validates recorded gameplay. It does not run a new server.
+
+### Checking an upgraded instance
+
+Horizon may retain two pack archives when updating in place. `tools/max_registry_plan.py --installed-home` now reads the archive registered in `pack.json` and checks its bytes against the requested build. Leaving the previous archive on disk is safe. An older archive cannot substitute for an absent or damaged active one. Four isolated profiles, including a graphical upgrade and a repeated CLI import, verified all 119 installed files and 11 signatures. The public release check still fails with 26 missing matches.
+
 ## Max 119.8.22 on the test PC
 
 The separate **Open Max 119.8.22 test** shortcut opens stock Horizon Launcher 0.2.154 in a private Max1822 profile. It points Horizon at a local catalog for that process. Horizon performs the import. No separate installer is required. The [three entries](../tests/max-three-editions.json) are Outlands RC4 (49), Plus RC1 (52) and the private Max test (119). Keep the catalog folder in place. It holds the Max pack and all 119 of its mod archives for this machine. The original **Max1818** preview remains available separately.

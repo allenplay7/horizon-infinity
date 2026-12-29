@@ -317,9 +317,12 @@ def check_selection(home, data):
             "inactive": [name for name in expected if name not in selected]}
 
 
-def check_overrides(home, row, *, require_resources=False):
-    """Report first-install defaults separately from a successful mod build."""
-    filename = f"{PACK}-{row['version']}.hpack"
+def registered_archive(home, row):
+    """Read the active Max archive. Horizon keeps older versions on in-place upgrades."""
+    version = row["version"]
+    if not isinstance(version, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]*", version):
+        raise ValueError("Invalid Max archive version")
+    filename = f"{PACK}-{version}.hpack"
     path = home.parent / filename
     # Two local trials used short Windows names. Never use these to mask
     # a damaged file, a link or a different pack version.
@@ -332,6 +335,12 @@ def check_overrides(home, row, *, require_resources=False):
     data = NATIVE["regular"](path).read_bytes()
     if sha256(data).hexdigest() != row["sha256"]:
         raise ValueError("Installed pack archive differs from the reviewed Max version")
+    return data
+
+
+def check_overrides(home, row, *, require_resources=False):
+    """Report first-install defaults separately from a successful mod build."""
+    data = registered_archive(home, row)
     differences = TAB["override_differences"](home, data)
     resources = [path for paths in differences.values() for path in paths
                  if path.startswith("resourcepacks/") and path.endswith(".zip")]

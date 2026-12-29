@@ -1,8 +1,10 @@
+from hashlib import sha256
 import json
 from pathlib import Path
 import runpy
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 
 TOOL = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/max_registry_plan.py"))
@@ -117,3 +119,57 @@ class TestReleasePlan(unittest.TestCase):
             path.write_text(json.dumps(index()), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "digest"):
                 TOOL["plan"](path.with_name("missing.hpack"), path, "0" * 64)
+
+
+class RegisteredPackSelection(unittest.TestCase):
+    def setUp(self):
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        self.home = Path(root.name) / "home"
+        self.home.mkdir()
+        self.current = self.home.parent / f"{PACK}-1.1.0.hpack"
+        self.old = self.home.parent / f"{PACK}-1.0.0.hpack"
+        self.old.write_bytes(b"previous")
+        self.current.write_bytes(b"active")
+        self.row = {"version": "1.1.0", "sha256": sha256(b"active").hexdigest()}
+        self.read = runpy.run_path(str(Path(TOOL["__file__"]).with_name("max_registered.py")))["registered_archive"]
+
+    def test_old_archive_does_not_obscure_the_selected_one(self):
+        self.assertEqual(self.read(self.home, self.row), b"active")
+        self.assertEqual(self.old.read_bytes(), b"previous")
+
+    def test_in_place_update_checks_live_pack_and_mod_despite_old_archive(self):
+        mods = self.home / "horizon-mods"
+        mods.mkdir()
+        with ZipFile(self.current, "w") as pack:
+            pack.writestr("overrides/options.txt", "test")
+        (self.home / "options.txt").write_text("test", encoding="utf-8")
+        mod = mods / "sample.hmod"
+        with ZipFile(mod, "w") as archive:
+            archive.writestr("horizon-mod.toml", 'id="sample"\nversion="1.0.0"\n')
+        digest = sha256(mod.read_bytes()).hexdigest()
+        data = self.current.read_bytes()
+        row = dict(self.row, id=PACK, mods=["sample 1.0.0"], sha256=sha256(data).hexdigest())
+        (self.home.parent / "pack.json").write_text(json.dumps(row), encoding="utf-8")
+        entries = [dict(project="sample", verdict="Unsigned")]
+        (self.home / "mod-browser.json").write_text(json.dumps(dict(entries=entries)), encoding="utf-8")
+        args = (self.home, {"sample": dict(PIN, sha256=digest)}, index(project(sha=digest)),
+                dict(version="1.1.0", missing={}, signed_matches=0), data)
+        self.assertEqual(TOOL["check_install"](*args)["verified_files"], 1)
+        mod.write_bytes(b"damaged")
+        with self.assertRaisesRegex(ValueError, "Changed file: sample"):
+            TOOL["check_install"](*args)
+
+    def test_other_file_cannot_mask_a_missing_or_corrupt_install(self):
+        self.old.write_bytes(b"active")
+        self.current.write_bytes(b"wrong")
+        with self.assertRaisesRegex(ValueError, "archive differs"):
+            self.read(self.home, self.row)
+        self.current.unlink()
+        with self.assertRaises(ValueError):
+            self.read(self.home, self.row)
+
+    def test_version_is_a_label_not_a_path(self):
+        for value in ("../1.1.0", "nested/1", "1:2", None):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "archive version"):
+                self.read(self.home, dict(self.row, version=value))
