@@ -1,0 +1,95 @@
+{
+  "launcher": "0.2.154",
+  "stock_sha256": "2aae1e17f62d07b4d6a1982017678ba9257cb733e52ab5e104bcf579043638fc",
+  "version": "0.1.0-experimental.119.8.23",
+  "pack_sha256": "05f5e61d8004e997fcab3a1c4b493001f885fb1671a139bbea168e06853a8970",
+  "method": "stock CLI",
+  "private": true,
+  "official_snapshot": "e38ac7474a1d5afc2df4f81e681751b65878f1cf12e6245c2a66fcb08ab7a758",
+  "prior_catalog_sha256": "241257b9893c3eed115b8739545e34fd11a5c87301196e534189736a486b775a",
+  "fresh": {
+    "cached": {
+      "catalog_sha256": "373832620345fe4668640bdf045dd510e520d95ee0a36385642ceaca790395c9",
+      "public_archives": 0,
+      "cached_archives": 119,
+      "signature_verdicts": 11,
+      "enabled": 86,
+      "native_held": 33,
+      "archives": 119,
+      "originals": 4,
+      "definitions": 98,
+      "art_files": 15,
+      "selection_checks": 2,
+      "editions": [
+        "horizon_infinity",
+        "horizon_infinity_max",
+        "horizon_infinity_plus"
+      ]
+    },
+    "mixed": {
+      "catalog_sha256": "dd895ebc306394d7366a04f441535a3a21808eab311f38683097dff266d5ba21",
+      "public_archives": 93,
+      "cached_archives": 26,
+      "signature_verdicts": 11,
+      "enabled": 86,
+      "native_held": 33,
+      "archives": 119,
+      "originals": 4,
+      "definitions": 98,
+      "art_files": 15,
+      "selection_checks": 2,
+      "editions": [
+        "horizon_infinity",
+        "horizon_infinity_max",
+        "horizon_infinity_plus"
+      ]
+    }
+  },
+  "upgrade": [
+    {
+      "phase": "panels",
+      "selected": true,
+      "pinned": "nightly-2026-12-28-a397cae",
+      "max_instances": 1,
+      "max_homes": 1,
+      "pack_archives": 1,
+      "native_enabled": 0,
+      "enabled": 86,
+      "held_at_import": 33,
+      "verified": 119,
+      "jei_matches": true,
+      "stale_jei_copy": false,
+      "native_permission_changed": false
+    },
+    {
+      "phase": "upgrade",
+      "selected": true,
+      "pinned": "nightly-2026-12-28-a397cae",
+      "max_instances": 1,
+      "max_homes": 1,
+      "pack_archives": 2,
+      "native_enabled": 0,
+      "enabled": 86,
+      "held_at_import": 0,
+      "verified": 119,
+      "jei_matches": true,
+      "stale_jei_copy": false,
+      "native_permission_changed": false
+    },
+    {
+      "phase": "reimport",
+      "selected": true,
+      "pinned": "nightly-2026-12-28-a397cae",
+      "max_instances": 1,
+      "max_homes": 1,
+      "pack_archives": 2,
+      "native_enabled": 0,
+      "enabled": 86,
+      "held_at_import": 0,
+      "verified": 119,
+      "jei_matches": true,
+      "stale_jei_copy": false,
+      "native_permission_changed": false
+    }
+  ]
+}

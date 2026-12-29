@@ -2,6 +2,26 @@
 
 **29 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The signed catalog contains 93 of the 119 exact files in the latest test. The other 26 need matching releases, including the tested JEI version. Jade already matches.
 
+## Max 119.8.23 install checks
+
+The [Inscriber trial](max-inscriber-trial.json) keeps the same 119 IDs as 119.8.22. JEI changes from 0.10.15 to 0.10.16. The other 118 archives and all ten overrides stay identical. The private catalog has three entries, Outlands RC4 (49), Plus RC1 (52) and Max (119). The default Horizon catalog still offers Max RC1 (56).
+
+**Stock launcher 0.2.154.** The [fresh import results](../tests/max-inscriber-import.json) cover 119 cached mod files and a second test with 93 public downloads plus 26 local files. Each used the stock CLI, verified all 119 hashes and 11 publisher signatures, checked four original downloads and 98 registrations, and selected the installed instance twice. Both left the 33 native projects off. The graphical import check below is for .22.
+
+**Updating in place.** A separate CLI test used an isolated profile with no saves or native approval. It pinned Nightly a397cae, imported .23 over .22 and repeated the .23 import. One Max instance remained selected. The .22 pack archive stayed on disk. Its JEI file was replaced correctly. The historical hold count fell from 33 to zero while all 33 native mods remained disabled. Check **Mods** and **Build** before Play. A switch alone cannot validate the compiled JEI version. The earlier .22 native build has a different source hash.
+
+The following maintainer commands reproduce the three-edition import checks with the reviewed snapshot, cached local catalog, official launcher and installed Nightly. Use new short output directories. These commands leave native approval and gameplay untouched.
+
+```powershell
+python tools/max_catalog.py --target inscriber --public $snapshot --local $privateIndex --cached --output $cachedIndex
+python tools/max_import.py --target inscriber --launcher $launcher --nightly $nightly --public-index $snapshot --index $cachedIndex --cached --output $cachedTest
+python tools/max_catalog.py --target inscriber --public $snapshot --local $privateIndex --compact --output $mixedIndex
+python tools/max_import.py --target inscriber --launcher $launcher --nightly $nightly --public-index $snapshot --index $mixedIndex --output $mixedTest
+python tools/max_status.py $instanceHome $launcherHome --target inscriber
+```
+
+The private test catalog contains machine-specific locations. Keep these files local. The tested 0.10.16 requires a release from [JEI’s publisher](https://github.com/HippedPainter68/hippeds-jei/pull/2) before this build can go through the default catalog. The exact public count remains 93. Chunk Map 0.3.1 still requires its owner’s signature in a full local registry rehearsal. The signed 0.3.0 diagnostic control passes and lacks the newer paging and HUD changes.
+
 ## Max 119.8.22 on the test PC
 
 The separate **Open Max 119.8.22 test** shortcut opens stock Horizon Launcher 0.2.154 in a private Max1822 profile. It points Horizon at a local catalog for that process. Horizon performs the import. No separate installer is required. The [three entries](../tests/max-three-editions.json) are Outlands RC4 (49), Plus RC1 (52) and the private Max test (119). Keep the catalog folder in place. It holds the Max pack and all 119 of its mod archives for this machine. The original **Max1818** preview remains available separately.

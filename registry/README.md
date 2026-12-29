@@ -6,7 +6,7 @@ Explore villages, collect metals from Vast Ores and carry a quarry's worth of st
 
 ## Launcher editions
 
-We maintain three separate launcher IDs. Each edition gets its own settings and saves. The [Plus and Max release candidates](https://github.com/allenplay7/horizon-infinity/releases/tag/launcher-0.1.0-rc.1) are live alongside Outlands following [registry PR #4284](https://github.com/horizon-rust/horizon-mods/pull/4284). For the full set of 119, use the [separate Max installer](../docs/max.md) and keep its saves in the new instance.
+We maintain three separate launcher IDs. Each edition gets its own settings and saves. The [Plus and Max release candidates](https://github.com/allenplay7/horizon-infinity/releases/tag/launcher-0.1.0-rc.1) are live alongside Outlands following [registry PR #4284](https://github.com/horizon-rust/horizon-mods/pull/4284). The [119-mod launcher trial](max-tab.md) uses a private catalog on the test PC. Its files are unavailable in the default Modpacks tab until the remaining releases are published. The [earlier separate Max installer](../docs/max.md) uses its own profile.
 
 | Search for | Mods | Who should choose it |
 | --- | ---: | --- |
@@ -19,8 +19,8 @@ The catalog requires published mod versions. [Why Max has fewer mods than Worksh
 ## Install with Horizon Launcher
 
 1. Open **Mods → Horizon → Modpacks**. Search for **Horizon Infinity**. Choose **Horizon Infinity: Outlands** for the most tested build. The [official listing](https://github.com/horizon-rust/horizon-mods/blob/main/mods/horizon_infinity.toml) now offers **0.1.0-rc.4**. If you see RC2, check whether you are looking at an existing installation. Read [Updating RC2 to RC4](#updating-rc2-to-rc4) before importing over it.
-2. Choose **Import as an instance** once. The catalog can still show Import at 100%. Scroll down the **Modpacks** page to the installed packs and find the edition you imported. Its sidebar icon can take you straight back to this page.
-3. Choose **Play** on the installed row. The Home button can still start the previously selected instance. Use **Minecraft 26.4.1**. Outlands launched on **2026-12-25** (`0342a42`) and **2026-12-28** (`0ee5716`). We tested Plus and Max on the latter build. Start a new world and keep saves from other editions separate.
+2. Choose **Import as an instance** once. Wait for registration, then check your selected instance and **Installed mods** on Home. The catalog can still show Import at 100%. The [sidebar selection fix](https://github.com/horizon-rust/horizon/pull/30575) is included in 0.2.154. On 0.2.147, scroll down the **Modpacks** page to the installed packs.
+3. Check the selected edition before pressing **Play**. On 0.2.147, use **Play** on the installed row because Home can still start the previously selected instance. Use **Minecraft 26.4.1**. Outlands launched on **2026-12-25** (`0342a42`) and **2026-12-28** (`0ee5716`). We tested Plus and Max on the latter build. Start a new world and keep saves from other editions separate.
 
 No Python, script, ZIP or separate installer is needed for a listed pack. A downloaded `.hpack` is a registry archive. The launcher's **Import a pack file** picker accepts different formats.
 

@@ -152,3 +152,58 @@ class TestMaxStatus(unittest.TestCase):
         self.record.write_text("not-json-sensitive-string")
         self.assertNotIn("sensitive", self.step("files"))
         self.check.assert_not_called()
+
+    def test_panels_and_inscriber_cannot_be_audited_as_each_other(self):
+        panels = STATUS["VERSION"]
+        inscriber = STATUS["TAB"]["metadata"]("inscriber")["version"]
+        for target, installed, expected in (("panels", inscriber, panels), ("inscriber", panels, inscriber)):
+            with self.subTest(target=target):
+                self.write_record(installed)
+                result = status(self.home, self.launcher, target)
+                self.assertEqual((result["stage"], result["version"], result["ready"]), ("edition", expected, False))
+                self.assertIn(expected.removeprefix("0.1.0-experimental."), result["action"])
+        self.mock.assert_not_called()
+        self.check.assert_not_called()
+
+    def test_inscriber_status_uses_the_requested_release_for_each_check(self):
+        self.record.unlink()
+        result = status(self.home, self.launcher, "inscriber")
+        self.assertEqual(result["stage"], "import")
+        self.assertIn("private Inscriber test catalog", result["action"])
+        self.assertIn("119.8.23", result["action"])
+        self.assertNotIn("119.8.22", result["action"])
+        self.write_record(result["version"])
+        ready = status(self.home, self.launcher, "inscriber")
+        self.assertTrue(ready["ready"])
+        self.mock.assert_called_once_with(self.home, "inscriber")
+        status.__globals__["verify_inputs"].assert_called_once_with(self.home, "inscriber")
+        self.check.assert_called_once_with(self.home, self.launcher, None, "inscriber")
+
+    def test_exact_jei_build_digests_cannot_be_exchanged(self):
+        trial = STATUS["TRIAL"]["TRIAL"]
+        tab = STATUS["TAB"]
+        previous = tab["native_sources"]("apiary") | trial["changed_native_sources"]
+        sources = {"panels": previous, "inscriber": tab["native_sources"]("inscriber")}
+        self.assertEqual(previous.keys(), sources["inscriber"].keys())
+        self.assertEqual({k for k, v in previous.items() if v != sources["inscriber"][k]}, {"jei_hzn"})
+        tag = "native-a397cae-123456789abc"
+        folder = self.launcher / "versions" / tag
+        folder.mkdir(parents=True)
+        base = folder.parent / STATUS["NIGHTLY"]
+        base.mkdir()
+        (base / ".installed").touch()
+        (folder / ".installed").touch()
+        (folder / "horizon-client.exe").write_bytes(b"client")
+        for same, other in (("panels", "inscriber"), ("inscriber", "panels")):
+            with self.subTest(receipt=same):
+                pins, meta = STATUS["UPGRADE"]["target_lock"](same)
+                receipt = dict(external_source=False, target="client", base=meta["base"], horizon=meta["sdk"],
+                               horizon_mixins=meta["mixins"], profile="optimized", route="prebuilt",
+                               left_out=[], libraries=[], mods=[dict(id=k, version=pins[k]["version"], sha256=v)
+                                                             for k, v in sources[same].items()])
+                (folder / "native-mods.json").write_text(json.dumps(receipt), encoding="utf-8")
+                with patch.dict(STATUS["REGISTERED"], check_build=Mock()) as registered:
+                    self.assertEqual(STATUS["verify_build"](self.home, self.launcher, tag, same)["projects"], 33)
+                    with self.assertRaisesRegex(ValueError, "Incomplete or changed native build"):
+                        STATUS["verify_build"](self.home, self.launcher, tag, other)
+                    registered["check_build"].assert_called_once()

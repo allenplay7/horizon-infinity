@@ -16,7 +16,8 @@ from zipfile import BadZipFile, ZipFile
 TAB = runpy.run_path(str(Path(__file__).with_name("max_tab.py")))
 PACK = TAB["PACK_ID"]
 INSTANCE = f"pack:{PACK}"
-TARGETS = TAB["STOCK_TARGETS"]
+TRIAL_TARGETS = ("panels", "inscriber")
+TARGETS = (*TAB["STOCK_TARGETS"], *TRIAL_TARGETS)
 COUNTS = {"mod": 86, "native-mod": 33}
 
 
@@ -96,8 +97,8 @@ def preflight(index, target, *, public_files=None):
     public_files = public_files or {}
     expected = TAB["pins"](target)
     meta = TAB["metadata"](target)
-    # The panel trial inherits the full Apiary preflight, with its own file locks.
-    checks = "apiary" if target == "panels" else target
+    # The later trials inherit the full Apiary preflight, with their own file locks.
+    checks = "apiary" if target in TRIAL_TARGETS else target
     if Counter(pin["kind"] for pin in expected.values()) != COUNTS:
         raise ValueError("The target must lock 86 content and 33 native mods")
     pack_pin = {"kind": "modpack", "version": meta["version"], "sha256": meta["sha256"]}
@@ -240,10 +241,13 @@ def select_nightly(command, tag):
         raise ValueError(f"Stock Horizon did not retain Nightly {tag}")
 
 
-def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_index=None, nightly=None):
+def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_index=None, nightly=None,
+          cached=False):
     if target not in TARGETS:
         raise ValueError("Expected a stock Max target")
-    if target in TAB["PUBLIC_WASM_TARGETS"] and nightly is None:
+    if cached and (target not in TRIAL_TARGETS or public_index is None):
+        raise ValueError("Cached imports require panels or inscriber and the reviewed --public-index")
+    if (target in TAB["PUBLIC_WASM_TARGETS"] or target in TRIAL_TARGETS) and nightly is None:
         raise ValueError(f"The {target} target needs --nightly for Horizon's WASM compatibility check")
     launcher = Path(launcher).resolve(strict=True)
     index_path = Path(index_path).resolve(strict=True)
@@ -257,9 +261,10 @@ def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_in
     public_files = None
     if public_index is not None:
         helper = runpy.run_path(str(Path(__file__).with_name("max_catalog.py")))
-        snapshot = helper["verified_snapshot"](public_index)
-        public_files = helper["review"](snapshot, index, target)
-    pack, data = preflight(index, target, public_files=public_files)
+        snapshot = helper["verified_snapshot"](public_index, target)
+        public_files = helper["review"](snapshot, index, target, cached=cached)
+    # Re-read every local archive even when it has a public registry match.
+    pack, data = preflight(index, target, public_files=None if cached else public_files)
     output.mkdir()
 
     game = output / "game"
@@ -270,7 +275,7 @@ def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_in
     env = dict(os.environ, HORIZON_HOME=str(game), HORIZON_MOD_INDEX=str(isolated_index),
                HORIZON_LAUNCHER_HOME=str(output / "launcher"),
                HORIZON_LAUNCHER_LOCATION_FILE=str(output / "location.json"),
-               HORIZON_LAUNCHER_NO_SELF_UPDATE="1")
+               HORIZON_LAUNCHER_NO_SELF_UPDATE="1", HORIZON_NO_KEYCHAIN="1", HORIZON_TELEMETRY_URL="off")
     write_json(output / "preflight.json", {"target": target, "pack": PACK, **pack})
 
     def command(label, *args, read_json=True):
@@ -304,7 +309,9 @@ def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_in
         if nightly is not None:
             receipt["selected_version"] = tag
         if public_files is not None:
-            receipt["public_downloads"] = len(public_files)
+            receipt["public_downloads"] = 0 if cached else len(public_files)
+            if cached:
+                receipt.update(cached_mods=119, public_matches=len(public_files))
             receipt["public_signatures_verified"] = verify_download_trust(home, public_files)
             receipt["discovered_editions"] = sorted(found_editions)
         files_expected = TAB["pins"](target)
@@ -338,12 +345,14 @@ def main(argv=None):
     parser.add_argument("--index", type=Path, required=True)
     parser.add_argument("--nightly", type=Path, help="Existing installed Windows game release folder for isolated QA")
     parser.add_argument("--public-index", type=Path, help="Reviewed snapshot used by max_catalog.py")
+    parser.add_argument("--cached", action="store_true",
+                        help="Recheck the signed public records and all 119 local archives before import")
     parser.add_argument("--target", choices=TARGETS, default="loot")
     parser.add_argument("--output", type=Path, required=True, help="New short directory with an existing parent")
     args = parser.parse_args(argv)
     try:
         report = smoke(args.launcher, args.index, args.target, args.output, public_index=args.public_index,
-                       nightly=args.nightly)
+                       nightly=args.nightly, cached=args.cached)
     except (OSError, KeyError, TypeError, ValueError, BadZipFile) as error:
         parser.exit(1, f"Max import smoke test failed: {error}\n")
     print(json.dumps(report, indent=2))

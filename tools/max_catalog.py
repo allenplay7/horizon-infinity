@@ -5,6 +5,7 @@ does not publish a registry or change any launcher settings.
 """
 import argparse
 from collections import Counter
+from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -17,12 +18,12 @@ PACK = TAB["PACK_ID"]
 # Independently verified registry snapshot. A new catalog requires renewed review.
 SNAPSHOT = "67278d76374d9bbc2ccda2aff8087569da51f65523e714c2fdb2cbf65207fa9f"
 RELEASES = "https://github.com/horizon-rust/horizon-mods/releases/download/"
-TARGETS = ("unified", *TAB["NIGHTLY_TARGETS"], "panels")
+TARGETS = ("unified", *TAB["NIGHTLY_TARGETS"], "panels", "inscriber")
 PANEL_SNAPSHOT = "e38ac7474a1d5afc2df4f81e681751b65878f1cf12e6245c2a66fcb08ab7a758"
 
 
 def snapshot_for(target):
-    return PANEL_SNAPSHOT if target == "panels" else SNAPSHOT
+    return PANEL_SNAPSHOT if target in ("panels", "inscriber") else SNAPSHOT
 
 
 def verified_snapshot(path, target=None):
@@ -121,7 +122,7 @@ def select(public, private, target):
     return catalog, official
 
 
-def review(public, index, target):
+def review(public, index, target, *, cached=False):
     """Recreate the whole index from local releases and trusted public rows."""
     local = dict(index, projects=[])
     for project in index["projects"]:
@@ -129,6 +130,12 @@ def review(public, index, target):
         if rows:
             local["projects"].append(dict(project, versions=rows))
     reviewed, approved = select(public, local, target)
+    if cached:
+        if target not in ("panels", "inscriber"):
+            raise ValueError("Cached delivery requires a reviewed Max trial")
+        # select shares upstream version rows. Keep both evidence inputs intact.
+        reviewed = deepcopy(reviewed)
+        local_delivery(reviewed, local, TAB["pins"](target))
     if index != reviewed:
         raise ValueError("Unexpected edits to the combined catalog")
     return approved
@@ -183,8 +190,8 @@ def prepare(public_path, private_path, target, *, compact=False, cached=False):
             raise ValueError("Shortening local filenames changed the public downloads")
     check = runpy.run_path(str(HERE / "max_import.py"))
     if cached:
-        if target != "panels":
-            raise ValueError("Cached delivery requires the reviewed panels trial")
+        if target not in ("panels", "inscriber"):
+            raise ValueError("Cached delivery requires a reviewed panels or Inscriber trial")
         local_delivery(catalog, local, TAB["pins"](target))
         pack, _ = check["preflight"](catalog, target)
     else:
@@ -213,7 +220,7 @@ def main():
     delivery.add_argument("--compact", action="store_true",
                         help="Stage local mods as ID.hmod to leave more space in Windows download paths")
     delivery.add_argument("--cached", action="store_true",
-                        help="Use a complete local Max .22 cache after checking all 119 files")
+                        help="Use a complete local panels or Inscriber cache after checking all 119 files")
     args = parser.parse_args()
     try:
         raw, report = prepare(args.public, args.local, args.target, compact=args.compact, cached=args.cached)

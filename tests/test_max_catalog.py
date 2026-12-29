@@ -65,6 +65,39 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "compact"):
             CAT["prepare"](None, None, "panels", compact=True, cached=True)
 
+    def test_cached_trial_review_protects_upstream_metadata_and_sibling_versions(self):
+        fixture, downloads = self.build()
+        combined = deepcopy(fixture)
+        original = deepcopy(self.public)
+        pins = TAB["pins"]("nightly")
+        meta = TAB["metadata"]("nightly")
+        for project in combined["projects"]:
+            key = project["id"]
+            if key in downloads:
+                row = CAT["release"](project, pins[key])
+                row["file"]["url"] = "file:///cache/" + key + ".hmod"
+        # Reuse the multi-version fixture as the expected local lock.
+        with patch.dict(TAB, pins=lambda target: pins, metadata=lambda target: meta):
+            for target in ("panels", "inscriber"):
+                with self.subTest(target=target):
+                    self.assertEqual(CAT["review"](self.public, combined, target, cached=True), downloads)
+                    self.assertEqual(self.public, original)
+                    broken = deepcopy(combined)
+                    jade = next(p for p in broken["projects"] if p["id"] == "jade_horizon")
+                    CAT["release"](jade, pins["jade_horizon"])["file"]["signature"] = "wrong"
+                    with self.assertRaisesRegex(ValueError, "metadata"):
+                        CAT["review"](self.public, broken, target, cached=True)
+                    with self.assertRaisesRegex(ValueError, "every Max project"):
+                        CAT["review"](self.public, fixture, target, cached=True)
+
+    def test_cached_import_needs_an_authenticated_snapshot_and_a_nightly(self):
+        for target in ("panels", "inscriber"):
+            with self.subTest(target=target):
+                with self.assertRaisesRegex(ValueError, "public-index"):
+                    IMPORT["smoke"](None, None, target, None, cached=True)
+                with self.assertRaisesRegex(ValueError, "nightly"):
+                    IMPORT["smoke"](None, None, target, None, cached=True, public_index="unused")
+
     def test_cache_keeps_public_key_and_other_edition_version(self):
         pins = {"jade_horizon": TAB["pins"]("panels")["jade_horizon"]}
         row = deepcopy(next(p for p in self.public["projects"] if p["id"] == "jade_horizon"))

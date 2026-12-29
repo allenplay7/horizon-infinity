@@ -1,4 +1,4 @@
-"""Read-only installation and native build checks for the Max 119.8.22 trial.
+"""Read-only installation and native build checks for the Max test releases.
 
 Horizon still checks account access, game preparation and current trust at launch.
 """
@@ -17,6 +17,7 @@ REGISTERED = UPGRADE["REGISTERED"]
 TAB = UPGRADE["TAB"]
 DIRECTORY = UPGRADE["NATIVE"]["NATIVE"]["directory"]
 REGULAR = UPGRADE["NATIVE"]["regular"]
+TARGETS = ("panels", "inscriber")
 VERSION = TRIAL["TRIAL"]["panels"]["version"]
 PACK = TAB["PACK_ID"]
 NIGHTLY = TAB["metadata"]("apiary")["base"]
@@ -48,10 +49,10 @@ def review_version(launcher):
     return dict(kind="other", note=f"Max has a different version pin. {location}")
 
 
-def verify_build(home, launcher, tag):
-    meta = TAB["metadata"]("apiary")
+def verify_build(home, launcher, tag, target="panels"):
     if not isinstance(tag, str) or not NATIVE_TAG.fullmatch(tag):
         raise ValueError("The instance does not have the reviewed Nightly native build selected")
+    pins, meta = UPGRADE["target_lock"](target)
     versions = DIRECTORY(launcher / "versions")
     folder = DIRECTORY(versions / tag)
     REGULAR(folder / ".installed")
@@ -59,25 +60,30 @@ def verify_build(home, launcher, tag):
         raise ValueError("The native client executable is empty")
     REGULAR(DIRECTORY(versions / meta["base"]) / ".installed")
     receipt = REGISTERED["read"](folder / "native-mods.json")
-    TRIAL["check_engine"](receipt)
-    sources = TAB["native_sources"]("apiary") | TRIAL["TRIAL"]["changed_native_sources"]
-    pins = TRIAL["panel_pins"]()
+    if target == "panels":
+        sources = TAB["native_sources"]("apiary") | TRIAL["TRIAL"]["changed_native_sources"]
+    else:
+        sources = TAB["native_sources"](target)
+    if len(sources) != 33 or sources.keys() != {key for key, pin in pins.items() if pin["kind"] == "native-mod"}:
+        raise ValueError("Native source locks differ from the requested pack")
     native = {k: (pins[k]["version"], digest) for k, digest in sources.items()}
     REGISTERED["check_receipt"](receipt, meta, native)
     REGISTERED["check_build"](folder, receipt, native, home)
     return dict(projects=len(native), libraries=len(receipt["libraries"]), left_out=receipt["left_out"])
 
 
-def verify_inputs(home):
-    pins = TRIAL["panel_pins"]()
+def verify_inputs(home, target="panels"):
+    pins, _ = UPGRADE["target_lock"](target)
     TAB["check_wasm_dependencies"](home, pins)
     refs = runpy.run_path(str(HERE / "max_references.py"))
     checked = refs["verify"](home, pins[refs["PROVIDER"]], store=DIRECTORY(home / "jars"))
     return dict(originals=checked["originals"], definitions=checked["definitions"])
 
 
-def status(home, launcher):
-    result = dict(version=VERSION, ready=False, instance=PACK)
+def status(home, launcher, target="panels"):
+    version = TAB["metadata"](target)["version"]
+    short_version = version.removeprefix("0.1.0-experimental.")
+    result = dict(version=version, ready=False, instance=PACK)
 
     def report(stage, action):
         if stage == "review":
@@ -85,14 +91,16 @@ def status(home, launcher):
         return dict(result, stage=stage, action=action)
 
     if not (home.parent / "pack.json").is_file():
-        return report("import", "Open the Max test shortcut. In Modpacks, choose Horizon Infinity Max "
-                      "119.8.22 and Import as an instance. Wait for the install to finish.")
+        opening = ("Open the Max test shortcut." if target == "panels"
+                   else "Open the isolated launcher with the private Inscriber test catalog.")
+        return report("import", f"{opening} In Modpacks, choose Horizon Infinity Max "
+                      f"{short_version} and Import as an instance. Wait for the install to finish.")
     try:
         record = REGISTERED["read"](home.parent / "pack.json")
-        if record["id"] == PACK and record["version"] != VERSION:
+        if record["id"] == PACK and record["version"] != version:
             return report("edition", "This is a different Max release. Keep its saves in place. "
-                          "Use the separate 119.8.22 test profile.")
-        audit = UPGRADE["audit"](home, "panels")
+                          f"Use the separate {short_version} test profile.")
+        audit = UPGRADE["audit"](home, target)
     except READ_ERRORS:
         return report("files", "Could not verify the Max installation. Check the profile and pack record. "
                       "Use a fresh profile for a new import and keep the old saves.")
@@ -103,7 +111,7 @@ def status(home, launcher):
     if not UPGRADE["ready"](audit):
         return report("resources", "Check the bundled resource packs and their active order in Options.")
     try:
-        result["inputs"] = verify_inputs(home)
+        result["inputs"] = verify_inputs(home, target)
     except READ_ERRORS:
         return report("inputs", "Check the four original downloads, world registrations and linked WASM packages. "
                       "Make sure Modrinth is reachable before a fresh import.")
@@ -117,7 +125,7 @@ def status(home, launcher):
     try:
         launcher = DIRECTORY(launcher.absolute())
         tag = selected_tag(launcher)
-        result["build"] = verify_build(home, launcher, tag)
+        result["build"] = verify_build(home, launcher, tag, target)
     except READ_ERRORS:
         return report("build", f"Select Max and check {NIGHTLY}. Review the native Build result "
                       "and confirm 33 compiled with none left out. Enabled switches alone are insufficient.")
@@ -160,8 +168,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("home", type=Path, help="Max instance home directory")
     parser.add_argument("launcher", type=Path, help="Launcher home containing the versions folder")
+    parser.add_argument("--target", choices=TARGETS, default="panels", help="Reviewed release (default: panels)")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    result = status(args.home, args.launcher)
+    result = status(args.home, args.launcher, args.target)
     print(json.dumps(result, indent=2) if args.json else format_status(result))
     raise SystemExit(int(not result["ready"]))

@@ -1,4 +1,4 @@
-"""Reproduce the private 119.8.20–119.8.22 registration trials from the locked Apiary pack.
+"""Reproduce the private 119.8.20–119.8.23 registration trials from the locked Apiary pack.
 
 This writes only a pack manifest and the original overrides. Local or unpublished
 mod archives are never added to the pack. No network or launcher access.
@@ -21,6 +21,7 @@ TAB = PLAN["TAB"]
 MANIFEST = PLAN["MANIFEST"]
 require = PLAN["require"]
 TRIAL = json.loads((ROOT / "registry/max-submission.json").read_bytes())
+INSCRIBER = json.loads((ROOT / "registry/max-inscriber-trial.json").read_bytes())
 
 
 def pins(trial=TRIAL):
@@ -76,9 +77,31 @@ def panel_pins(pair=None):
     return result
 
 
-def check_engine(receipt):
-    expected = pins()
-    native = TAB["native_sources"]("apiary") | TRIAL["changed_native_sources"]
+def inscriber_pins():
+    result = panel_pins()
+    key = "jei_hzn"
+    parent = result[key]
+    candidate = INSCRIBER["jei"]
+    previous_source = TRIAL["changed_native_sources"][key]
+    require(INSCRIBER["parent_sha256"] == TRIAL["panels"]["sha256"]
+            and parent["kind"] == "native-mod" and parent["version"] == "0.10.15"
+            and candidate["version"] == "0.10.16"
+            and PLAN["SHA"].fullmatch(candidate["sha256"]) and candidate["sha256"] != parent["sha256"]
+            and PLAN["SHA"].fullmatch(candidate["source_sha256"])
+            and candidate["source_sha256"] != previous_source, "Invalid Inscriber trial lock")
+    result[key] = dict(parent, version=candidate["version"], sha256=candidate["sha256"])
+    return result
+
+
+def inscriber_sources():
+    return (TAB["native_sources"]("apiary") | TRIAL["changed_native_sources"]
+            | {"jei_hzn": INSCRIBER["jei"]["source_sha256"]})
+
+
+def check_engine(receipt, *, inscriber=False):
+    expected = inscriber_pins() if inscriber else pins()
+    native = (inscriber_sources() if inscriber else
+              TAB["native_sources"]("apiary") | TRIAL["changed_native_sources"])
     require(receipt["horizon"] == TAB["metadata"]("apiary")["sdk"] and receipt["target"] == "client"
             and not receipt["external_source"] and not receipt["left_out"], "Incorrect or incomplete build")
     actual = {entry["id"]: (entry["version"], entry["sha256"]) for entry in receipt["mods"]}
@@ -109,9 +132,11 @@ def edit(text, expected, version=TRIAL["version"]):
     return text
 
 
-def build(archive, *, aligned=False, panels=False):
-    require(not (aligned and panels), "Choose one generation")
-    if panels:
+def build(archive, *, aligned=False, panels=False, inscriber=False):
+    require(sum((aligned, panels, inscriber)) <= 1, "Choose one generation")
+    if inscriber:
+        choice, expected = INSCRIBER, inscriber_pins()
+    elif panels:
         choice, expected = TRIAL["panels"], panel_pins()
     elif aligned:
         choice, expected = TRIAL["aligned"], aligned_pins()
@@ -120,6 +145,8 @@ def build(archive, *, aligned=False, panels=False):
     require(sha256(archive).hexdigest() == TRIAL["parent_sha256"], "Supply the exact Apiary pack")
     output = BytesIO()
     with ZipFile(BytesIO(archive)) as source, ZipFile(output, "w") as target:
+        if inscriber:
+            target.comment = source.comment
         for member in source.infolist():
             data = source.read(member)
             if member.filename == MANIFEST:
@@ -136,14 +163,16 @@ if __name__ == "__main__":
     trial = parser.add_mutually_exclusive_group()
     trial.add_argument("--aligned", action="store_true", help="Use .21 with the five recompiled WASM guests")
     trial.add_argument("--panels", action="store_true", help="Use .22 with the paired Core and Miner builds")
+    trial.add_argument("--inscriber", action="store_true", help="Use .23 with the Inscriber JEI preview")
     parser.add_argument("--output", type=Path, help="Optional new private .hpack file. Never overwrites.")
     parser.add_argument("--native-receipt", type=Path, help="Optional launcher native-mods.json after review")
     args = parser.parse_args()
-    data = build(args.apiary.read_bytes(), aligned=args.aligned, panels=args.panels)
+    data = build(args.apiary.read_bytes(), aligned=args.aligned, panels=args.panels, inscriber=args.inscriber)
     if args.native_receipt:
-        print("Native projects checked", check_engine(json.loads(args.native_receipt.read_bytes())))
+        receipt = json.loads(args.native_receipt.read_bytes())
+        print("Native projects checked", check_engine(receipt, inscriber=args.inscriber))
     if args.output:
         with args.output.open("xb") as handle:
             handle.write(data)
-    version = TRIAL["panels"] if args.panels else TRIAL["aligned"] if args.aligned else TRIAL
+    version = INSCRIBER if args.inscriber else TRIAL["panels"] if args.panels else TRIAL["aligned"] if args.aligned else TRIAL
     print(version["version"], sha256(data).hexdigest())

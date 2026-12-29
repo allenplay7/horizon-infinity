@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0-experimental.119.8.23",
+  "sha256": "05f5e61d8004e997fcab3a1c4b493001f885fb1671a139bbea168e06853a8970",
+  "parent_sha256": "c50fecb880fb88b42b5c495d1a1994311ee63edb51c41b3b6cc73ebc4ec0cecc",
+  "jei": {
+    "version": "0.10.16",
+    "sha256": "5db10b9deb66beeb6303c1e7138feb152dd8222200bc39dda008999b45e3106c",
+    "source_sha256": "c5a437f70e2b8409431a6f6fdf14170272ca6fbc66d222e034ad92f6679e7607"
+  }
+}

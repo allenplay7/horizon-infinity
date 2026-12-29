@@ -68,9 +68,9 @@ def registry_version(value):
 
 
 def pins(target):
-    if target == "panels":
+    if target in ("panels", "inscriber"):
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))
-        return trial["panel_pins"]()
+        return trial["inscriber_pins" if target == "inscriber" else "panel_pins"]()
     base, _ = list(EDITIONS["editions"]())[-1]
     if base["id"] != PACK_ID:
         raise ValueError("Max edition missing")
@@ -430,6 +430,9 @@ def overlays(source, worlds, *, art=False, atlas=False, nightly=False):
 
 
 def native_sources(target):
+    if target == "inscriber":
+        trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))
+        return trial["inscriber_sources"]()
     result = LOCK["native_sources"].copy()
     if target in CURRENT_SDK:
         result.update({k: p["source_sha256"] for k, p in LOCK["registered"]["ports"].items()})
@@ -508,6 +511,9 @@ def juicer_overlay(raw):
 
 
 def metadata(target):
+    if target == "inscriber":
+        trial = json.loads((ROOT / "registry/max-inscriber-trial.json").read_bytes())
+        return metadata("panels") | {key: trial[key] for key in ("version", "sha256")}
     if target == "panels":
         trial = json.loads((ROOT / "registry/max-submission.json").read_bytes())
         return metadata("apiary") | trial["panels"]
@@ -704,6 +710,7 @@ def check_wasm_dependencies(home, expected):
 def verify_install(home, target, data):
     """Read back the registry receipt, downloaded packages, flags and fresh overrides."""
     expected = pins(target)
+    checks = "apiary" if target in ("panels", "inscriber") else target
     record = json.loads((home.parent / "pack.json").read_bytes())
     rows = json.loads((home / "mod-browser.json").read_bytes())["entries"]
     entries = {r["project"]: r for r in rows}
@@ -733,19 +740,19 @@ def verify_install(home, target, data):
             held.append(key)
     if Counter(entries[k]["title"] for k in held) != Counter(record.get("held_off", [])):
         raise ValueError("Native hold list disagrees with activation flags")
-    if target in NIGHTLY_TARGETS:
+    if checks in NIGHTLY_TARGETS:
         check_wasm_dependencies(home, expected)
     differences = override_differences(home, data)
     if any(differences.values()):
         raise ValueError(f"Max overrides differ from a fresh installation: {differences}")
-    if target in PLACEMENT_TARGETS:
-        installed_placements(home, target)
+    if checks in PLACEMENT_TARGETS:
+        installed_placements(home, checks)
     result = dict(verified=len(entries), enabled=len(enabled), held_native=held)
-    if target in ART_TARGETS:
+    if checks in ART_TARGETS:
         if (home / LOCK["art"]["removed_zip"].removeprefix("overrides/")).exists():
             raise ValueError("Legacy Infinity items resource pack exists in the fresh art profile")
         result["embedded_assets_verified"] = verify_art(art_archives(home))
-    if target in REFERENCE_TARGETS:
+    if checks in REFERENCE_TARGETS:
         result["registrations"] = references(home, expected)
     return result
 
