@@ -146,7 +146,7 @@ Before publication we also ran the [preview installer](../tools/install-registry
 
 Run `python tools/build-registry.py --check` from the project root with Python 3.11 or later. Add `--index PATH_TO_INDEX_JSON` to verify pins against a downloaded [Horizon index](https://horizon-rust.github.io/horizon-mods/index.json). Omit `--check` to build. The archive contains [the manifest](horizon-modpack.toml) and six individual values from [settings.json](settings.json). It contains no mod packages or game files.
 
-The [MIT license](LICENSE) applies to the original registry pack manifest, settings and original project icon in this directory. The manifest carries the full notice. Other project code and all third-party mods retain their own terms.
+The [MIT license](LICENSE) applies to the original registry pack manifest, settings and original project icon in this directory. The manifest carries the full notice. The [project license](../LICENSE) also covers original Infinity module material within its stated scope; third-party material and separately licensed code retain their own terms.
 
 The registry checker at `ee172b7b26ebc080a62d0914363e5e3c4de68c84` passed archive, registry review and registry check.
 
