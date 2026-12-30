@@ -23,17 +23,6 @@
   },
   {
     "java": [
-      "advancedperipherals"
-    ],
-    "name": "Advanced Peripherals",
-    "note": "",
-    "ports": [],
-    "projectID": 431725,
-    "slug": "advanced-peripherals",
-    "status": "Missing"
-  },
-  {
-    "java": [
       "advanced_ae"
     ],
     "name": "AdvancedAE",
@@ -160,17 +149,6 @@
     "ports": [],
     "projectID": 896746,
     "slug": "amendments",
-    "status": "Missing"
-  },
-  {
-    "java": [
-      "apotheosis"
-    ],
-    "name": "Apotheosis",
-    "note": "",
-    "ports": [],
-    "projectID": 313970,
-    "slug": "apotheosis",
     "status": "Missing"
   },
   {
@@ -2357,6 +2335,15 @@
     "status": "Missing"
   },
   {
+    "java": [],
+    "name": "Papyrus Config Library",
+    "note": "",
+    "ports": [],
+    "projectID": 438332,
+    "slug": "papyrus-config-lib",
+    "status": "Missing"
+  },
+  {
     "java": [
       "patchouli"
     ],
@@ -2890,15 +2877,6 @@
     "status": "Missing"
   },
   {
-    "java": [],
-    "name": "SuperMartijn642's Config Lib",
-    "note": "",
-    "ports": [],
-    "projectID": 438332,
-    "slug": "supermartijn642s-config-lib",
-    "status": "Missing"
-  },
-  {
     "java": [
       "supermartijn642corelib"
     ],
@@ -3006,17 +2984,6 @@
     "ports": [],
     "projectID": 900364,
     "slug": "towntalk",
-    "status": "Missing"
-  },
-  {
-    "java": [
-      "trashcans"
-    ],
-    "name": "Trash Cans",
-    "note": "",
-    "ports": [],
-    "projectID": 394535,
-    "slug": "trash-cans",
     "status": "Missing"
   },
   {

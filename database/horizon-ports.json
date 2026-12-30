@@ -693,12 +693,55 @@
       }
     ]
   },
+  "advancedperipherals": {
+    "kind": "native-mod",
+    "license": "Apache-2.0",
+    "name": "Advanced Peripherals",
+    "source": "https://github.com/igoriv91/advanced-peripherals-horizon",
+    "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "268bf055c0b51ff6d06d199a76c16816992c718e45986248fa27b8cacbbf0b35",
+        "size": 175606,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/advancedperipherals-0.1.0/advancedperipherals-0.1.0.hmod",
+        "version": "0.1.0"
+      }
+    ]
+  },
+  "advancement_banners": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Advancement Banners",
+    "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/advancement_banners",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "b246146a18597c1571695dc6e6b73577f516dc3ad42a86309b900315e149a8d4",
+        "size": 4329688,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/advancement_banners-1.0.0/advancement_banners-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
   "ae2_horizon": {
     "kind": "mod",
     "license": "LGPL-3.0-or-later AND CC-BY-NC-SA-3.0",
     "name": "Applied Energistics 2 (unofficial Horizon port)",
-    "source": "https://github.com/gtlux34/ae2-horizon/tree/37933a7d145de5d464c0a3faa3133ac8376ce2eb",
+    "source": "https://github.com/gtlux34/ae2-horizon/tree/843d2b3cfd7fb2fca5b338197de3a95709799080",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "e59727172ba0e78b1485a800f57bfc94beb6c7e72cea38a3c349c199c1f18445",
+        "size": 7256961,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/ae2_horizon-0.8.7-preview.13.2/ae2_horizon-0.8.7-preview.13.2.hmod",
+        "version": "0.8.7-preview.13.2"
+      },
       {
         "api": "0.2",
         "game": "26.4.1",
@@ -764,6 +807,40 @@
       }
     ]
   },
+  "agritechtwo": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Agritech (AT2)",
+    "source": "https://github.com/markinhozz1/agritech-horizon",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.3",
+        "published": "2026-12-29",
+        "sha256": "81fa08bc849b1710987c07633eaa1e05d0ec9e86d110ca7b9cad06af80078375",
+        "size": 4558917,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/agritechtwo-4.0.0/agritechtwo.hmod",
+        "version": "4.0.0"
+      }
+    ]
+  },
+  "aldeoes_lite": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Aldeões Lite",
+    "source": "https://github.com/markinhozz1/aldeoes-lite-horizon",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "8bd40df110a17e390456131c0f68843ae794b994ee7b9ea133c55a905c78243f",
+        "size": 4425140,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/aldeoes_lite-0.1.0/aldeoes_lite-0.1.0.hmod",
+        "version": "0.1.0"
+      }
+    ]
+  },
   "allthearcanistgear": {
     "kind": "native-mod",
     "license": "LGPL-3.0-or-later",
@@ -822,6 +899,49 @@
         "size": 2082364,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/ambientsounds-0.2.1/ambientsounds.hmod",
         "version": "0.2.1"
+      }
+    ]
+  },
+  "animal_feeding_trough": {
+    "kind": "native-mod",
+    "license": "CC0-1.0",
+    "name": "Animal Feeding Trough (Horizon)",
+    "source": "https://github.com/D4ntyk/feeding-trough-horizon",
+    "versions": [
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "7e470afd3f5e14366a48efcda4cf74efdc24e4c731e8bba4da089d4729ee85b8",
+        "size": 176729,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/animal_feeding_trough-1.3.1/animal_feeding_trough.hmod",
+        "version": "1.3.1"
+      }
+    ]
+  },
+  "apotheosis": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Apotheosis",
+    "source": "https://github.com/markinhozz1/apotheosis-horizon",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "0170b864eee7f5718892a993f573bd11be09f1f03e9d4d664a560bc375567d4d",
+        "size": 4390597,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/apotheosis-1.0.1/apotheosis.hmod",
+        "version": "1.0.1"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "001877aa98e266d1ccce3f19afcf202e2b7ba5441727056cb4d8649fc8df7d5e",
+        "size": 4307614,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/apotheosis-1.0.0/apotheosis.hmod",
+        "version": "1.0.0"
       }
     ]
   },
@@ -912,6 +1032,33 @@
       {
         "api": "0.2",
         "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "e97c480583681d9f9b0269be6ac7242bd1704801f4513be00e50dbc65f5de918",
+        "size": 4262139,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/appleskin_plus-2.0.4/appleskin_plus.hmod",
+        "version": "2.0.4"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "e0d65f1d8dfc8ec388ad8e0732d67691636b7438046b2978a6b6516c175650d5",
+        "size": 4287749,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/appleskin_plus-2.0.3/appleskin_plus.hmod",
+        "version": "2.0.3"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "d0f495823731adf75676096436d148aa1d2d219d5085f880e89c6e5442d41629",
+        "size": 4269866,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/appleskin_plus-2.0.2/appleskin_plus.hmod",
+        "version": "2.0.2"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
         "published": "2026-12-24",
         "sha256": "cd1d5bc41d320e9494b0274a0fdfdf5e24d76985eafa7d42527ebabc08d1ba67",
         "size": 4197266,
@@ -953,6 +1100,32 @@
         "size": 2977073,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/appleskin_plus-1.1.0/appleskin_plus.hmod",
         "version": "1.1.0"
+      }
+    ]
+  },
+  "armored_elytra": {
+    "kind": "mod",
+    "license": "GPL-3.0-only",
+    "name": "Armored Elytra",
+    "source": "https://github.com/GeddesWorks/armored-elytra-horizon",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "b9408a8015d032773713231bdf1b3f3a8ea5129f75e965193865b96d00fcedef",
+        "size": 4173727,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/armored_elytra-0.3.1/armored_elytra-0.3.1.hmod",
+        "version": "0.3.1"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "85780ea3db356b37487460f499a5528057c670f214c4c771dc29e10bc2866751",
+        "size": 4183374,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/armored_elytra-0.3.0/armored_elytra-0.3.0.hmod",
+        "version": "0.3.0"
       }
     ]
   },
@@ -1524,6 +1697,32 @@
       }
     ]
   },
+  "autohidehotbar": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Auto-Hide Hotbar",
+    "source": "https://github.com/Lostpold88/autohidehotbar-horizon",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "c8df6b2b10058fb464f16670d45e3ccddca10ac10bffe2dcf6c559c3e0e00865",
+        "size": 4240480,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/autohidehotbar-0.1.1/autohidehotbar-0.1.1.hmod",
+        "version": "0.1.1"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "2dfa1f4148c4e1fd6708ce7776fc89ffe0c73c8e6375912ce9c92a44f7ff41d9",
+        "size": 4224216,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/autohidehotbar-0.1.0/autohidehotbar-0.1.0.hmod",
+        "version": "0.1.0"
+      }
+    ]
+  },
   "autologin": {
     "kind": "native-mod",
     "license": "MIT",
@@ -1576,6 +1775,23 @@
       }
     ]
   },
+  "baconutil": {
+    "kind": "native-mod",
+    "license": "GPL-3.0-only",
+    "name": "BaconUtil",
+    "source": "https://github.com/BaconCat1/baconutil",
+    "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "8c56671dcb46684b3542c29f292e0cfd87323136e5507fe4d1bf34aa141f2e9b",
+        "size": 70162,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/baconutil-0.6.2/baconutil.hmod",
+        "version": "0.6.2"
+      }
+    ]
+  },
   "bactromod": {
     "kind": "native-mod",
     "license": "LGPL-3.0-or-later",
@@ -1608,6 +1824,15 @@
     "name": "BEBPM",
     "source": "https://github.com/lavoide/horizon-ports/tree/main/bebpm",
     "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "b714884f8169776b8959ceb445894cb039b6e1b420e295f6c472e7149725f04b",
+        "size": 7843,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/bebpm-0.4.2/bebpm.hmod",
+        "version": "0.4.2"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -1775,6 +2000,32 @@
         "size": 27553,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/better_enchants-0.1.1/better_enchants-0.1.1.hmod",
         "version": "0.1.1"
+      }
+    ]
+  },
+  "better_menu": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Better Menu",
+    "source": "https://github.com/GePandaYT/horizon-mods/tree/gepanda-source/better_menu",
+    "versions": [
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "59f065380a4cd926a333453b3e0c4c3ab610eff22c2a2dc1be5c621cfd2991ca",
+        "size": 212048,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/better_menu-1.3.2/better_menu-1.3.2.hmod",
+        "version": "1.3.2"
+      },
+      {
+        "api": "native-1/050b30414bdb49c022cc73e0bcdee6af25f6ea6a/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "c9848dd1a9f1f4490b447fdd359406d83879cbd0c4d8342b2c2b77aa0d08e820",
+        "size": 209938,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/better_menu-1.3.0/better_menu-1.3.0.hmod",
+        "version": "1.3.0"
       }
     ]
   },
@@ -2195,6 +2446,33 @@
     "name": "Better Ping Display",
     "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "6c4499e4ed514fef0ee8c986dc03b336990c67fcf460b7b7537b1dd2654d6150",
+        "size": 4199746,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betterpingdisplay-1.0.5/betterpingdisplay.hmod",
+        "version": "1.0.5"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "809863639670feb598b2ec93d26929deec6043d2961e92606a6a4ba8607b4d4f",
+        "size": 4215804,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betterpingdisplay-1.0.4/betterpingdisplay.hmod",
+        "version": "1.0.4"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "2f0796ee655f7817c48dd457b6867cb39dc77fd7215332fe2be5dce77752b05a",
+        "size": 4200978,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betterpingdisplay-1.0.3/betterpingdisplay.hmod",
+        "version": "1.0.3"
+      },
       {
         "api": "0.2",
         "game": "26.4.1",
@@ -2979,6 +3257,23 @@
       }
     ]
   },
+  "block_waypoints": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Block Waypoints",
+    "source": "https://github.com/pittigs/block-waypoints",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "a915090b9c06338105c7f64d125939bca301332b4c4b256fa42d868b8c0ecbf1",
+        "size": 4281034,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/block_waypoints-0.3.1/block_waypoints-0.3.1.hmod",
+        "version": "0.3.1"
+      }
+    ]
+  },
   "blockmeter": {
     "kind": "mod",
     "license": "MIT",
@@ -3013,12 +3308,74 @@
       }
     ]
   },
+  "blockseed": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Blockseed",
+    "source": "https://github.com/Aero-Apex/blockseed",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "90991f3a2e1a38d043c7d569da8e45a853eff8fd973db8f4a3f56fe4285e597e",
+        "size": 5245146,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/blockseed-1.0.3/blockseed-1.0.3.hmod",
+        "version": "1.0.3"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "f0ff9e9a208614fa14952452339ce5b988d47b4fa924653828d3f62b8bc66f50",
+        "size": 4737306,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/blockseed-1.0.2/blockseed-1.0.2.hmod",
+        "version": "1.0.2"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "c364622fe1fb7f38f152031aaa5c11adc8458eaa3a3f790e8c7e6dfc12dd95dc",
+        "size": 45653,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/blockseed-1.0.0/blockseed-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
   "boatiview": {
     "kind": "mod",
     "license": "LGPL-3.0-only",
     "name": "Boat Item View",
     "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "efc11ab8cc3fde792cc4822c15f11e9bd03b8b76af672253047c81663bd6fd00",
+        "size": 4368587,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/boatiview-1.0.6/boatiview.hmod",
+        "version": "1.0.6"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "4cb719a1a5dee14b94de8866c670730fd2048b387e53f7205ef6f64d160285d2",
+        "size": 4384623,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/boatiview-1.0.5/boatiview.hmod",
+        "version": "1.0.5"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "ba3c7463586ba0e2e418f13de34d4f51c75a18956946e9219ef0f2c33a50334f",
+        "size": 4370569,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/boatiview-1.0.4/boatiview.hmod",
+        "version": "1.0.4"
+      },
       {
         "api": "0.2",
         "game": "26.4.1",
@@ -3090,6 +3447,15 @@
     "source": "https://github.com/zclut/bobby-horizon",
     "versions": [
       {
+        "api": "native-1/050b30414bdb49c022cc73e0bcdee6af25f6ea6a/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "221021887a6b5db5f04100260eb6b134f8267bfa8012c0b932b5a9e8b49b00c8",
+        "size": 39983,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/bobby_horizon-0.1.5/bobby_horizon-0.1.5.hmod",
+        "version": "0.1.5"
+      },
+      {
         "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-24",
@@ -3115,6 +3481,15 @@
     "name": "Body Motion",
     "source": "https://github.com/Dbdbdndbbsbs/BodyMotion",
     "versions": [
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "4631b6cab3c8edf67b02d6ad2f9ce2ed0c2a1ad2021f45f3ba0e3253ccb82b7f",
+        "size": 179201,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/bodymotion-0.3.7/bodymotion.hmod",
+        "version": "0.3.7"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -3493,6 +3868,41 @@
       }
     ]
   },
+  "botanypots_wasm": {
+    "kind": "mod",
+    "license": "LGPL-2.1-only",
+    "name": "Botany Pots (WASM Edition)",
+    "source": "https://github.com/Simopich/horizon-botanypots",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "0c686a4b0c8198d509c0145a64a393959ad9f3b28b3923e74f2415ae48398206",
+        "size": 4578844,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/botanypots_wasm-0.2.9/botanypots_wasm.hmod",
+        "version": "0.2.9"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "6256db36fa392f1114bae4dfb1843598ce72f79df768faf921b68a4178ee65b4",
+        "size": 4606881,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/botanypots_wasm-0.2.8/botanypots_wasm.hmod",
+        "version": "0.2.8"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "8051fbde6d5dd887d8a2ae2f09361afd5e06f06695d8cee3b490395aee9becc2",
+        "size": 4606547,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/botanypots_wasm-0.2.7/botanypots_wasm.hmod",
+        "version": "0.2.7"
+      }
+    ]
+  },
   "bridgingmod": {
     "kind": "native-mod",
     "license": "MIT",
@@ -3831,6 +4241,23 @@
       }
     ]
   },
+  "buildrust": {
+    "kind": "native-mod",
+    "license": "MMPL-1.0.1",
+    "name": "BuildRust",
+    "source": "https://github.com/JonathanLStoff/buildrust",
+    "versions": [
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "b6aabb94d10daec9eb65d843c251343b9f6992beadbbca7abcd7e6dbf95fe39f",
+        "size": 2190182,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/buildrust-0.1.3/buildrust-0.1.3.hmod",
+        "version": "0.1.3"
+      }
+    ]
+  },
   "bwncr": {
     "kind": "native-mod",
     "license": "MIT",
@@ -4145,6 +4572,24 @@
     "name": "Chat Translate",
     "source": "https://github.com/Awin-G/horizon-chat-translate",
     "versions": [
+      {
+        "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-28",
+        "sha256": "48d2ddc1eb8c43b47516ec1686fe296fa09daa31e403bb7284cbad8d702903f0",
+        "size": 596201,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/chat_translate-0.1.7/chat_translate-0.1.7.hmod",
+        "version": "0.1.7"
+      },
+      {
+        "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-27",
+        "sha256": "b75dd5db87263d6eff24bc6d969bbfef5a50294f5e6cee2d63f3560e49b764a3",
+        "size": 487542,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/chat_translate-0.1.5/chat_translate-0.1.5.hmod",
+        "version": "0.1.5"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -4819,6 +5264,15 @@
     "source": "https://github.com/lunaticabs/civilization",
     "versions": [
       {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "3a01d898b204c965b26c820081dc8bceadcece7180711616746bb1d7f23a8c2f",
+        "size": 850349,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/civilization-0.2.0/civilization-0.2.0.hmod",
+        "version": "0.2.0"
+      },
+      {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-27",
@@ -5019,6 +5473,23 @@
         "size": 5351578,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/clutter-0.2.1/clutter.hmod",
         "version": "0.2.1"
+      }
+    ]
+  },
+  "cobblegen": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Cobble Gen",
+    "source": "https://github.com/Simopich/horizon-cobblegen",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "26d75f784af91300ac2d7d5cc18c4a11eb74ab2b218d214820f5cadbf88d0b92",
+        "size": 4203303,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/cobblegen-0.1.0/cobblegen.hmod",
+        "version": "0.1.0"
       }
     ]
   },
@@ -6383,6 +6854,15 @@
     "source": "https://github.com/lavoide/horizon-ports/tree/main/convenientnametags",
     "versions": [
       {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "0dda9156c3831540a42012d844361f737dfa1686373bcade73f1c2606f41c71d",
+        "size": 11072,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/convenientnametags-0.4.3/convenientnametags.hmod",
+        "version": "0.4.3"
+      },
+      {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-25",
@@ -6437,12 +6917,47 @@
       }
     ]
   },
+  "cortinas": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Cortinas",
+    "source": "https://github.com/joelr-2002/mc-curtain-mod-rust",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "3578b6ec8fec5028fc540ce71a704dd04bf4dee875ba9e7b8e581267c7d8b5b9",
+        "size": 4782951,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/cortinas-0.4.1/cortinas-0.4.1.hmod",
+        "version": "0.4.1"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "7cad8f2de83df187e1053ca6ad7252925a434062a460b59aa34eaf5dd28401fb",
+        "size": 4671562,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/cortinas-0.3.1/cortinas-0.3.1.hmod",
+        "version": "0.3.1"
+      }
+    ]
+  },
   "craftingpad": {
     "kind": "native-mod",
     "license": "MIT",
     "name": "Crafting Pad",
     "source": "https://github.com/lavoide/horizon-ports/tree/main/craftingpad",
     "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "f6086a1e518c475e08f102b5a8b8298c48ffdb20acc9db67239080bbad5b4ac2",
+        "size": 7867,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/craftingpad-0.4.2/craftingpad.hmod",
+        "version": "0.4.2"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -8022,6 +8537,23 @@
       }
     ]
   },
+  "cursors_extended": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Cursors Extended (Unofficial)",
+    "source": "https://github.com/foxena/cursors-extended-horizon",
+    "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "348acde0a52b33710bb5f0844e1342c010f1a5f0460c04912941b6b3ee48ccca",
+        "size": 11423,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/cursors_extended-1.0.0/cursors_extended-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
   "custom_skin": {
     "kind": "native-mod",
     "license": "MIT",
@@ -8114,6 +8646,50 @@
         "size": 33990,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/data_exporter-0.2.0/data_exporter-0.2.0.hmod",
         "version": "0.2.0"
+      }
+    ]
+  },
+  "dawnoftime_jp": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Dawn of Time",
+    "source": "https://github.com/glitchsnake/dawnoftime_jp",
+    "versions": [
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "0353580cab9ecc40964d7167bb5246ceeef7f69553c091ec0cc3068773fd04f5",
+        "size": 3496999,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/dawnoftime_jp-0.4.9/dawnoftime_jp-0.4.9.hmod",
+        "version": "0.4.9"
+      },
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "64151961cffa4edca84aceb4e10f64ae671384c9b27047fbb3df4d91af67d99a",
+        "size": 3497748,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/dawnoftime_jp-0.4.7/dawnoftime_jp-0.4.7.hmod",
+        "version": "0.4.7"
+      },
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "5123ae06f927f79b977790e25372549f2b59ce08e6df77079580afd1321710ff",
+        "size": 3492875,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/dawnoftime_jp-0.4.5/dawnoftime_jp-0.4.5.hmod",
+        "version": "0.4.5"
+      },
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "6c175c3078ce145c279d58147390e4c35f8f40ed7a97e5934219ec00fd3f3473",
+        "size": 3174885,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/dawnoftime_jp-0.4.4/dawnoftime_jp-0.4.4.hmod",
+        "version": "0.4.4"
       }
     ]
   },
@@ -8820,6 +9396,32 @@
       }
     ]
   },
+  "dmyxs_mob_health_bars": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "dmyx's Mob Health Bars",
+    "source": "https://github.com/kkiras/dmyxs-mob-health-bars",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "6ed3edafa41cdde913342e08ae94083b16583f401bd0463ba60c752a4453e83f",
+        "size": 4288210,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/dmyxs_mob_health_bars-0.7.1/dmyxs_mob_health_bars-0.7.1.hmod",
+        "version": "0.7.1"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "424098e128935101b0d7dff26c14854992bbd197261c38b77db8605c52590bcd",
+        "size": 4287413,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/dmyxs_mob_health_bars-0.7.0/dmyxs_mob_health_bars-0.7.0.hmod",
+        "version": "0.7.0"
+      }
+    ]
+  },
   "do_a_barrel_roll": {
     "kind": "native-mod",
     "license": "GPL-3.0-only",
@@ -8846,12 +9448,47 @@
       }
     ]
   },
+  "dreamsmenu": {
+    "kind": "native-mod",
+    "license": "All Rights Reserved",
+    "name": "Dreams Menu",
+    "source": "https://github.com/kwent1/dreams-menu-horizon",
+    "versions": [
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "bd9ad71e906b5282c5791ab62fdcabaaad105c1951bb1538791b69ade0b1bce1",
+        "size": 26041443,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/dreamsmenu-1.3.7/dreamsmenu-1.3.7-fbf1ec3.hmod",
+        "version": "1.3.7"
+      },
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "3fe58eade0278aa63409d55f007d407ff8d2cc49752317377cff436f54142c81",
+        "size": 26035302,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/dreamsmenu-1.3.6/dreamsmenu-1.3.6.hmod",
+        "version": "1.3.6"
+      }
+    ]
+  },
   "dungeon": {
     "kind": "native-mod",
     "license": "GPL-3.0-or-later",
     "name": "Dungeon Explorer",
     "source": "https://github.com/Kriby45/dungeon-horizon",
     "versions": [
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "9c9d8bd113ab3c1681b43343bf30058ff971700e5470696c2121b2a87c4ec7e0",
+        "size": 303553,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/dungeon-1.0.0/dungeon-1.0.0.hmod",
+        "version": "1.0.0"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -9435,6 +10072,15 @@
     "source": "https://github.com/lavoide/horizon-ports/tree/main/easymagic",
     "versions": [
       {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "39129c1466c88da9fc22eb53cec6215769cbf3e30e65092da8d117259126abe4",
+        "size": 22368,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/easymagic-0.4.4/easymagic.hmod",
+        "version": "0.4.4"
+      },
+      {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-25",
@@ -9503,6 +10149,23 @@
         "size": 478892,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/eg_particle_interactions-0.10.5/eg_particle_interactions-0.10.5.hmod",
         "version": "0.10.5"
+      }
+    ]
+  },
+  "elevator": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Elevator Mod",
+    "source": "https://github.com/Simopich/horizon-elevator",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "6f4b102f2ceece76d7d16f1f3c41f6c9ad82b6136288ae22b3774364c3f65a4e",
+        "size": 4289932,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/elevator-0.1.0/elevator.hmod",
+        "version": "0.1.0"
       }
     ]
   },
@@ -9752,6 +10415,15 @@
     "source": "https://github.com/lavoide/horizon-ports/tree/main/elytraslot",
     "versions": [
       {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "8b2435028cc8c52bb6c80c16b82b4ef0153ffe19ddb4df0ef642f7c1fbf0debd",
+        "size": 23993,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/elytraslot-0.4.3/elytraslot.hmod",
+        "version": "0.4.3"
+      },
+      {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-25",
@@ -9794,6 +10466,33 @@
     "name": "Enchantment Descriptions",
     "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "cc9914224c985c5072248c37aa990cc21bbdafe0ec5c8e84facfeb12863db29b",
+        "size": 4346172,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/ench_desc-1.0.8/enchantment_descriptions.hmod",
+        "version": "1.0.8"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "646ecbe4a103f24cdd9677ca6e50e7e12c17f69b0867732f78158382776cefe9",
+        "size": 4360565,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/ench_desc-1.0.7/enchantment_descriptions.hmod",
+        "version": "1.0.7"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "0f30bb438ff2beb5e07a1cf75442d7c7bd7ef04f13a1b9a558a19658afbf1986",
+        "size": 4349723,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/ench_desc-1.0.6/enchantment_descriptions.hmod",
+        "version": "1.0.6"
+      },
       {
         "api": "0.2",
         "game": "26.4.1",
@@ -10453,6 +11152,23 @@
       }
     ]
   },
+  "essence_crops": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Essence Crops",
+    "source": "https://github.com/markinhozz1/mysticalagriculture-horizon",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.3",
+        "published": "2026-12-29",
+        "sha256": "447684ee41acfe3f9f2551dcd3e1c4ae588dd7786068b0d674276f1bfefb6df3",
+        "size": 5154648,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/essence_crops-8.0.30/essence_crops.hmod",
+        "version": "8.0.30"
+      }
+    ]
+  },
   "eternal_starlight": {
     "kind": "native-mod",
     "license": "MIT",
@@ -10825,6 +11541,23 @@
         "size": 142922,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/evilcraft-0.2.1/evilcraft.hmod",
         "version": "0.2.1"
+      }
+    ]
+  },
+  "exdeorum": {
+    "kind": "mod",
+    "license": "GPL-3.0-only",
+    "name": "Ex Deorum",
+    "source": "https://github.com/Simopich/horizon-exdeorum",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "93c58ea0ea344b371f7625a12b838ae80fc2f56e583ca30184f798a0ae0e0d1c",
+        "size": 4615206,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/exdeorum-0.2.2/exdeorum.hmod",
+        "version": "0.2.2"
       }
     ]
   },
@@ -11656,6 +12389,23 @@
       }
     ]
   },
+  "fast_leaf_decay": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Fast Leaf Decay (WASM)",
+    "source": "https://github.com/Simopich/horizon-fast-leaf-decay",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "91c2f110f7009ed9697ef93face22d96843839a232be289d8495eaec03f90e89",
+        "size": 4144735,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/fast_leaf_decay-0.1.0/fast_leaf_decay.hmod",
+        "version": "0.1.0"
+      }
+    ]
+  },
   "fastleafdecay": {
     "kind": "native-mod",
     "license": "MIT",
@@ -11836,6 +12586,32 @@
         "size": 812,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/flesh_to_leather-1.0.0/flesh_to_leather-1.0.0.hmod",
         "version": "1.0.0"
+      }
+    ]
+  },
+  "flowing_capes": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Flowing Capes",
+    "source": "https://github.com/GePandaYT/horizon-mods/tree/gepanda-source/flowing_capes",
+    "versions": [
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "60639c28972930339bb03d0a774f332d88a86c102035a634a392d7ca6bec579a",
+        "size": 34291,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/flowing_capes-1.2.4/flowing_capes-1.2.4.hmod",
+        "version": "1.2.4"
+      },
+      {
+        "api": "native-1/050b30414bdb49c022cc73e0bcdee6af25f6ea6a/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "5654e0a939d5c2e5a5d56d9f4e18f06fab6959c814f8dda78d137ce4fe74f12e",
+        "size": 33582,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/flowing_capes-1.2.3/flowing_capes-1.2.3.hmod",
+        "version": "1.2.3"
       }
     ]
   },
@@ -12286,6 +13062,23 @@
       }
     ]
   },
+  "forgiving_void": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Forgiving Void",
+    "source": "https://github.com/Simopich/horizon-forgiving-void",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "b4c382f0c1fd2c09a311e866b05361cc47e7127cfb0c26712ed97db60b7a7418",
+        "size": 4141626,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/forgiving_void-0.1.0/forgiving_void.hmod",
+        "version": "0.1.0"
+      }
+    ]
+  },
   "fps_overlay": {
     "kind": "mod",
     "license": "MIT",
@@ -12621,6 +13414,15 @@
     "source": "https://github.com/hakergeniusz/freecam",
     "versions": [
       {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "f9658584f938f49fa33c491d2ed89f73b471e607815efaabe9f5197cb9004af1",
+        "size": 35613,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/freecam-0.4.1/freecam-0.4.1.hmod",
+        "version": "0.4.1"
+      },
+      {
         "api": "native-1/7ec3f5b46c2cd06bff377e8080bffef3e7edff19/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-12-15",
@@ -12628,6 +13430,23 @@
         "size": 36517,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/freecam-0.4.0/freecam-0.4.0.hmod",
         "version": "0.4.0"
+      }
+    ]
+  },
+  "freecam_lite": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Freecam",
+    "source": "https://github.com/floodedhong/freecam-lite",
+    "versions": [
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "2f1d19997a407aab8885e9cd6d11ac3e04f7b418eb477ed77551b670499b1a88",
+        "size": 15057,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/freecam_lite-0.2.0/freecam_lite.hmod",
+        "version": "0.2.0"
       }
     ]
   },
@@ -13600,12 +14419,38 @@
       }
     ]
   },
+  "grappling_hooks": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Grappling Hooks",
+    "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/grappling_hooks",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "3c7513f77d4e5d42269134bf4ac35ebd2b3fcf77a4df3dfabef9a320700db4ef",
+        "size": 4394141,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/grappling_hooks-1.0.0/grappling_hooks-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
   "grindenchantments": {
     "kind": "native-mod",
     "license": "LGPL-3.0-or-later",
     "name": "Grind Enchantments",
     "source": "https://github.com/lavoide/horizon-ports/tree/main/grindenchantments",
     "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "e7a27558b08e32d077cc4ddd7e4efac31985779f50fb924a5ee188ef23e22f25",
+        "size": 37002,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/grindenchantments-0.4.3/grindenchantments.hmod",
+        "version": "0.4.3"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -13822,6 +14667,67 @@
         "size": 38443,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/hitbox_colors-2.0.0/hitbox_colors-2.0.0.hmod",
         "version": "2.0.0"
+      }
+    ]
+  },
+  "horizon_bedwars": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Horizon BedWars & Hub",
+    "source": "https://github.com/zhuimeng1233/BedWars-for-RustMC",
+    "versions": [
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "37f507eac89970c0f3d84c852ea44495185bb693896e8300078ef901e3e2ad60",
+        "size": 298150,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/horizon_bedwars-0.3.0/horizon_bedwars-0.3.0.hmod",
+        "version": "0.3.0"
+      },
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "e645f1a0c866865627b731d2b9f597fe298465e9e3e4b32ecdad2f8fd08f6aea",
+        "size": 256494,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/horizon_bedwars-0.2.1/horizon_bedwars-0.2.1.hmod",
+        "version": "0.2.1"
+      },
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "6fa8321152cb37a07225736c7bbd537f83626fbb9c9a83a50c6740f3410d3ad9",
+        "size": 165547,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/horizon_bedwars-0.1.2/horizon_bedwars-0.1.2.hmod",
+        "version": "0.1.2"
+      }
+    ]
+  },
+  "horizon_hammers": {
+    "kind": "native-mod",
+    "license": "GPL-3.0-only",
+    "name": "Just Hammers (Horizon)",
+    "source": "https://github.com/D4ntyk/horizon-hammers",
+    "versions": [
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "859bd55a0484a464afea1bc04ae738ca9b11067fbe3d7a8769e95c477784426a",
+        "size": 90866,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/horizon_hammers-0.2.3/horizon_hammers.hmod",
+        "version": "0.2.3"
+      },
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "4c1206028b5502a0a3dae41f0cdfae8dfad2a78207e6f15a1b847999f76e9b8c",
+        "size": 90846,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/horizon_hammers-0.2.2/horizon_hammers.hmod",
+        "version": "0.2.2"
       }
     ]
   },
@@ -14358,6 +15264,15 @@
     "source": "https://github.com/Kriby45/hpa-horizon",
     "versions": [
       {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "7ded7b898145cc7fb53606e20ada52fccb027a1aa377a809d9d278c2b967b388",
+        "size": 134119,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/hpa-1.0.2/hpa-1.0.2.hmod",
+        "version": "1.0.2"
+      },
+      {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-25",
@@ -14384,6 +15299,15 @@
     "source": "https://github.com/Kriby45/hql-horizon",
     "versions": [
       {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "f2b988852cdc7833aa5619a6e30b48a2f6904c097cb47ece2840a939e0f67088",
+        "size": 2512599,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/hql-1.1.0/hql-1.1.0.hmod",
+        "version": "1.1.0"
+      },
+      {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-25",
@@ -14400,6 +15324,15 @@
     "name": "Progress: Atlas",
     "source": "https://github.com/roman25565/hub-atlas-horizon",
     "versions": [
+      {
+        "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "1127afed6923c61b719ae0528a9900ae4640ed7c80d86b50575bcd9c2f3b5f66",
+        "size": 219359,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/hub_atlas-0.4.1-hub.5/hub_atlas-0.4.1-hub.5.hmod",
+        "version": "0.4.1-hub.5"
+      },
       {
         "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -15497,6 +16430,23 @@
       }
     ]
   },
+  "info_lines": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Info Lines",
+    "source": "https://github.com/foxena/info-lines-horizon",
+    "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "fde977d051fd92c127293526132943424b7e5c33ae6b13330ef89550ecd73b47",
+        "size": 11025,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/info_lines-1.0.0/info_lines-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
   "integratedcrafting": {
     "kind": "native-mod",
     "license": "MIT",
@@ -16275,6 +17225,15 @@
       {
         "api": "0.2",
         "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "4c5a75585ad087f6369249aa89e369ada2d8e3396d29b0cb3b0fb12c041cf71d",
+        "size": 4237702,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/inventory_hud_next-1.0.1/inventory_hud_next-1.0.1.hmod",
+        "version": "1.0.1"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
         "published": "2026-12-26",
         "sha256": "95298252aa63fb76dbae4b7b31e692d2bb1533125756651eaab399468d5a52a2",
         "size": 4237493,
@@ -16342,6 +17301,15 @@
     "source": "https://github.com/lavoide/horizon-ports/tree/main/invisibleframes",
     "versions": [
       {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "6d60473cd01c92017c99feea889ca3bdba226ba1ee8bd26b478f4a1ea8fe3e1d",
+        "size": 6361,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/invisibleframes-0.4.3/invisibleframes.hmod",
+        "version": "0.4.3"
+      },
+      {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-25",
@@ -16384,6 +17352,32 @@
         "size": 34892,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/invtweaks-0.1.9/invtweaks.hmod",
         "version": "0.1.9"
+      }
+    ]
+  },
+  "iron_chests_next": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Iron Chests Next",
+    "source": "https://github.com/Reizyk/iron-chests-next",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "4f5c4931c213a9341916e37880ba007b8fc2e56da10c1506efc744ffee61af81",
+        "size": 4405319,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/iron_chests_next-1.0.1/iron_chests_next-1.0.1.hmod",
+        "version": "1.0.1"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "4a755277dd5caec518be0ac7d69c87bc3814e14f86c06e9dcaf832a8eecb94ec",
+        "size": 4241763,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/iron_chests_next-1.0.0/iron_chests_next-1.0.0.hmod",
+        "version": "1.0.0"
       }
     ]
   },
@@ -17396,6 +18390,23 @@
       }
     ]
   },
+  "kotost_appearance": {
+    "kind": "native-mod",
+    "license": "GPL-3.0-or-later",
+    "name": "Kotost Ears + Tail",
+    "source": "https://github.com/Leks2000/kotost-fieldwork/tree/433f7e15ff74bccf073d8fcfd6f64d7d7166e99e/kotost_appearance",
+    "versions": [
+      {
+        "api": "native-1/0a875da91dbb0fdcb7ba8c42c11341aa229af51a/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-29",
+        "sha256": "2e2ac4bcfc78cc2de227992f75d3bf3ba3f76bd87162f5c4ba3e18e485a57a6c",
+        "size": 9006,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_appearance-0.1.1/kotost_appearance-0.1.1.hmod",
+        "version": "0.1.1"
+      }
+    ]
+  },
   "kotost_aura": {
     "kind": "native-mod",
     "license": "MIT",
@@ -17410,6 +18421,74 @@
         "size": 91900,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_aura-0.2.1/kotost_aura.hmod",
         "version": "0.2.1"
+      }
+    ]
+  },
+  "kotost_crypts": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Kotost • Echo Vaults",
+    "source": "https://github.com/Leks2000/kotost-fieldwork/tree/31b9ab8e69df903dceb4eb2914b09648aae7f382/kotost_crypts",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.3",
+        "published": "2026-12-28",
+        "sha256": "7a5b48b72e8adb6422c4985edf9491ca5e3634b3d404e6345cdc9e0d2027c7f5",
+        "size": 7987,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_crypts-0.2.0/kotost_crypts-0.2.0.hmod",
+        "version": "0.2.0"
+      }
+    ]
+  },
+  "kotost_face": {
+    "kind": "native-mod",
+    "license": "GPL-3.0-or-later",
+    "name": "Kotost Face",
+    "source": "https://github.com/Leks2000/kotost-fieldwork/tree/433f7e15ff74bccf073d8fcfd6f64d7d7166e99e/kotost_face",
+    "versions": [
+      {
+        "api": "native-1/0a875da91dbb0fdcb7ba8c42c11341aa229af51a/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-29",
+        "sha256": "cd91565fd2fdc8cf9424e82da4bee92f8971b7a21eb1bd304bc33898d64b5982",
+        "size": 23387,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_face-0.1.1/kotost_face-0.1.1.hmod",
+        "version": "0.1.1"
+      }
+    ]
+  },
+  "kotost_firstperson": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Kotost First Person",
+    "source": "https://github.com/Leks2000/kotost-firstperson/tree/fa407d6f1b7dc1e87099afea90da87a125e69153/sdk",
+    "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "8e2dc1b1d30d3fc7da1e074c699648738a1effbe886f37252320a5d452777f65",
+        "size": 5018,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_firstperson-0.3.0/kotost_firstperson-0.3.0.hmod",
+        "version": "0.3.0"
+      }
+    ]
+  },
+  "kotost_fords": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Kotost • Lantern Fords",
+    "source": "https://github.com/Leks2000/kotost-fieldwork/tree/31b9ab8e69df903dceb4eb2914b09648aae7f382/kotost_fords",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.3",
+        "published": "2026-12-28",
+        "sha256": "d649b8d556da5e8360d2e08b6c9d9fef77089b3735a6d59676c2fd202f4413d7",
+        "size": 15186,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_fords-0.2.0/kotost_fords-0.2.0.hmod",
+        "version": "0.2.0"
       }
     ]
   },
@@ -17430,6 +18509,75 @@
       }
     ]
   },
+  "kotost_handlight": {
+    "kind": "native-mod",
+    "license": "GPL-3.0-or-later",
+    "name": "Kotost Hand Light",
+    "source": "https://github.com/Leks2000/kotost-fieldwork/tree/f4690db5c1a8fdedd0ef8f91ad54eb89186ed854/kotost_handlight",
+    "versions": [
+      {
+        "api": "native-1/0a875da91dbb0fdcb7ba8c42c11341aa229af51a/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-29",
+        "sha256": "4694164e46c020b437e74ffe871c9d2e04cf88c977743dafdd0a3b377008e10a",
+        "size": 14094,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_handlight-0.1.1/kotost_handlight-0.1.1.hmod",
+        "version": "0.1.1"
+      }
+    ]
+  },
+  "kotost_highlands": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Kotost • Ember Highlands",
+    "source": "https://github.com/Leks2000/kotost-fieldwork/tree/356596162bca377dd9a990e68aeb5104ecc5425c/kotost_highlands",
+    "versions": [
+      {
+        "api": "native-1/0a875da91dbb0fdcb7ba8c42c11341aa229af51a/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-29",
+        "sha256": "189aebb423384e9b9b6bb2b944bad0022f9dfcc8501bebc021068ae71d838cd8",
+        "size": 34812,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_highlands-0.3.3/kotost_highlands-0.3.3.hmod",
+        "version": "0.3.3"
+      },
+      {
+        "api": "native-1/0a875da91dbb0fdcb7ba8c42c11341aa229af51a/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-29",
+        "sha256": "d44a68b056457532ed10d264cd3475e77de4c9b67361f0ea0ac2109751bf5f6e",
+        "size": 17521,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_highlands-0.3.2/kotost_highlands-0.3.2.hmod",
+        "version": "0.3.2"
+      },
+      {
+        "api": "native-1/0a875da91dbb0fdcb7ba8c42c11341aa229af51a/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-28",
+        "sha256": "19f1b43c8f1b3376ccd474040a7efa07626cf8546ad4c9bf688c782db4d6a047",
+        "size": 16580,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_highlands-0.2.0/kotost_highlands-0.2.0.hmod",
+        "version": "0.2.0"
+      }
+    ]
+  },
+  "kotost_keepsakes": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Kotost • Keepsakes",
+    "source": "https://github.com/Leks2000/kotost-fieldwork/tree/31b9ab8e69df903dceb4eb2914b09648aae7f382/kotost_keepsakes",
+    "versions": [
+      {
+        "api": "native-1/0a875da91dbb0fdcb7ba8c42c11341aa229af51a/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-28",
+        "sha256": "b82d2905285e2eddcb64e2827a3f51db4815a6ec1076db9c716314d3f879c7fc",
+        "size": 24862,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_keepsakes-0.2.0/kotost_keepsakes-0.2.0.hmod",
+        "version": "0.2.0"
+      }
+    ]
+  },
   "kotost_mage_items": {
     "kind": "mod",
     "license": "MIT",
@@ -17444,6 +18592,83 @@
         "size": 8749,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_mage_items-0.6.2/kotost_mage_items-0.6.2.hmod",
         "version": "0.6.2"
+      }
+    ]
+  },
+  "kotost_mill": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Kotost • Waterworks",
+    "source": "https://github.com/Leks2000/kotost-fieldwork/tree/31b9ab8e69df903dceb4eb2914b09648aae7f382/kotost_mill",
+    "versions": [
+      {
+        "api": "native-1/0a875da91dbb0fdcb7ba8c42c11341aa229af51a/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-28",
+        "sha256": "c1acdd1764e47c127f8c3b5dea45ab9aea72b95b1b5c00fa2e26f2417dc6522c",
+        "size": 17442,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_mill-0.2.1/kotost_mill-0.2.1.hmod",
+        "version": "0.2.1"
+      }
+    ]
+  },
+  "kotost_quarters": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Kotost • Four Quarters",
+    "source": "https://github.com/Leks2000/kotost-fieldwork/tree/f4690db5c1a8fdedd0ef8f91ad54eb89186ed854/kotost_quarters",
+    "versions": [
+      {
+        "api": "native-1/0a875da91dbb0fdcb7ba8c42c11341aa229af51a/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-29",
+        "sha256": "a7ffbd8b7fd46a242ae7e77b418c2dddf3e2ca26e4cadc55c8649d3468d38500",
+        "size": 9543,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_quarters-0.2.1/kotost_quarters-0.2.1.hmod",
+        "version": "0.2.1"
+      },
+      {
+        "api": "native-1/0a875da91dbb0fdcb7ba8c42c11341aa229af51a/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-28",
+        "sha256": "d93337a3eaf8e4d1516eb6b30b64c3e8724aca092f5eee4d6c9f72f77d3092ba",
+        "size": 9270,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_quarters-0.2.0/kotost_quarters-0.2.0.hmod",
+        "version": "0.2.0"
+      }
+    ]
+  },
+  "kotost_roulette": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Kotost Roulette",
+    "source": "https://github.com/Leks2000/kotost-fieldwork/tree/f4690db5c1a8fdedd0ef8f91ad54eb89186ed854/kotost_roulette",
+    "versions": [
+      {
+        "api": "native-1/0a875da91dbb0fdcb7ba8c42c11341aa229af51a/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-29",
+        "sha256": "10b802de6caa02c14a9714f969c7e9587e9845460e5d1467bc9bb381f4f6d65a",
+        "size": 62604,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_roulette-0.2.1/kotost_roulette-0.2.1.hmod",
+        "version": "0.2.1"
+      }
+    ]
+  },
+  "kotost_skilltree": {
+    "kind": "native-mod",
+    "license": "GPL-3.0-or-later",
+    "name": "Kotost Skill Tree",
+    "source": "https://github.com/Leks2000/kotost-skilltree/tree/a778f8db1538892227b6ba78aecd6668537b2f02/sdk",
+    "versions": [
+      {
+        "api": "native-1/0a875da91dbb0fdcb7ba8c42c11341aa229af51a/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+        "game": "26.3",
+        "published": "2026-12-28",
+        "sha256": "8bcc01cf40a34c02a5f057e262628eb17582507468085bc510342e518a8cc359",
+        "size": 629671,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/kotost_skilltree-0.7.2/kotost_skilltree-0.7.2.hmod",
+        "version": "0.7.2"
       }
     ]
   },
@@ -18161,6 +19386,15 @@
     "source": "https://github.com/LOI-lots-of-items/LOI",
     "versions": [
       {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "87d8953864be68b4f4cb8446fa7b48844477c712e8a8d4b125af51bad4af5696",
+        "size": 147595,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/loi-1.1.0/loi-1.1.0.hmod",
+        "version": "1.1.0"
+      },
+      {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-12-22",
@@ -18168,6 +19402,40 @@
         "size": 98244,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/loi-1.0.0/loi-1.0.0.hmod",
         "version": "1.0.0"
+      }
+    ]
+  },
+  "loot_beams_glow": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Rarity Loot Beams",
+    "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/loot_beams_glow",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "d78f0246e393704016fdb9c6a3cf600312db4314b2e76713457a8c1351b8be84",
+        "size": 4342338,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/loot_beams_glow-1.0.0/loot_beams_glow-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "lootbags": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "LootBags",
+    "source": "https://github.com/Simopich/horizon-lootbags",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "d32763e3427b59f2b8254a230aae0c76e9ab99143d4264f5ed13a2bb4cf091a2",
+        "size": 4208870,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/lootbags-0.1.1/lootbags.hmod",
+        "version": "0.1.1"
       }
     ]
   },
@@ -18185,6 +19453,23 @@
         "size": 147039,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/lootr-0.4.7/lootr-0.4.7.hmod",
         "version": "0.4.7"
+      }
+    ]
+  },
+  "lucky_blocks": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Lucky Blocks",
+    "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/lucky_blocks",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "371be5d948ac886dfe6dbf4cdc25be33647df9dcba0df5839fe43b8ae1159892",
+        "size": 4397353,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/lucky_blocks-1.0.0/lucky_blocks-1.0.0.hmod",
+        "version": "1.0.0"
       }
     ]
   },
@@ -18236,6 +19521,32 @@
         "sha256": "2f0b6f4d7c3c2592d94d250fb2f9cbb98b26fb446bb4626ba44ddcbbe6282233",
         "size": 28569,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/magnet_inventory-0.1.0/magnet_inventory-0.1.0.hmod",
+        "version": "0.1.0"
+      }
+    ]
+  },
+  "mainframe": {
+    "kind": "native-mod",
+    "license": "Apache-2.0",
+    "name": "Mainframe",
+    "source": "https://github.com/igoriv91/mainframe-horizon",
+    "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "8ab464f9c3dfa19a43becd79b5fd82d95c81dfd5507e603429bb759b32b046b6",
+        "size": 948618,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mainframe-0.2.0/mainframe-0.2.0.hmod",
+        "version": "0.2.0"
+      },
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "cab549362999d76c527a94b5a0e825c27ed7c2f394f6d4ce692854ae38f6acfb",
+        "size": 912393,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mainframe-0.1.0/mainframe-0.1.0.hmod",
         "version": "0.1.0"
       }
     ]
@@ -18344,6 +19655,15 @@
     "name": "Pumpkins Accelerated",
     "source": "https://github.com/lavoide/horizon-ports/tree/main/mcaccel",
     "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "9d5f6a7146a1859b1e9357eb1fce6a1df644f92675338daaa63617e72ee2b474",
+        "size": 188637,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mcaccel-0.4.4/mcaccel.hmod",
+        "version": "0.4.4"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -18950,6 +20270,15 @@
     "source": "https://github.com/thomasxd24/horizon-mekanism",
     "versions": [
       {
+        "api": "native-1/32847fd831fbc510add5a2596e3350a8df2d0790/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "81e009141fabfeb00d50cab23b9160eb4b79eeef61416e47c6c837a640a11867",
+        "size": 11813883,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mekanism_horizon-0.7.0/mekanism_horizon-0.7.0.hmod",
+        "version": "0.7.0"
+      },
+      {
         "api": "native-1/4d72ee15124290ff73153c4e6ae696e730b69484/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-26",
@@ -19423,6 +20752,160 @@
       }
     ]
   },
+  "metaae2": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "MetaAE2",
+    "source": "https://github.com/Aero-Apex/blockseed/tree/main/metaae2",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "e81babde08207bf80d4bd4c40d202435fd38f765f4c916d0bcb1ff9e72db004c",
+        "size": 4405384,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/metaae2-1.0.2/metaae2-1.0.2.hmod",
+        "version": "1.0.2"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "b4a6466dba4bdfc1777815563401b083e309adee4ccbb807ba0201eddaf4585b",
+        "size": 4368024,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/metaae2-1.0.1/metaae2-1.0.1.hmod",
+        "version": "1.0.1"
+      }
+    ]
+  },
+  "metaapotheosis": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "MetaApotheosis",
+    "source": "https://github.com/Aero-Apex/blockseed/tree/main/metaapotheosis",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "55fabf608bedfa547986414388ff22c2ce099ce377ae73d4d7bdb6fb3b17e7cd",
+        "size": 4385178,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/metaapotheosis-1.0.0/metaapotheosis-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "metabees": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "MetaBees",
+    "source": "https://github.com/Aero-Apex/blockseed/tree/main/metabees",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "bcaeee7642847b7fbd275daf2149570e451f999bc14b40b728467367fbdb048c",
+        "size": 4573627,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/metabees-1.0.0/metabees-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "metagear": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "MetaGear",
+    "source": "https://github.com/Aero-Apex/blockseed/tree/main/metagear",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "b3616692856be2a5cfbaaa489d39abc67de058d832b09c2984c0f8d12729685d",
+        "size": 4243032,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/metagear-1.1.0/metagear-1.1.0.hmod",
+        "version": "1.1.0"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "f3c7b3c218c37ac6d2e37ff89f64e4a63c6cd48463c8694dcac1c0e90e1d579f",
+        "size": 4173162,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/metagear-1.0.1/metagear-1.0.1.hmod",
+        "version": "1.0.1"
+      }
+    ]
+  },
+  "metamachines": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "MetaMachines",
+    "source": "https://github.com/Aero-Apex/blockseed/tree/main/metamachines",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "f3c0b93f37a5f8b22e426074ff3876e82d204bc535792487617048f35251cc2a",
+        "size": 4356982,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/metamachines-1.0.0/metamachines-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "metamobs": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "MetaMobs",
+    "source": "https://github.com/Aero-Apex/blockseed/tree/main/metamobs",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "9e48b3ffcd657e80a201c1d20048774e2194c2d3b7cdbcad4629dbe9e632160c",
+        "size": 4333340,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/metamobs-1.0.0/metamobs-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "metapower": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "MetaPower",
+    "source": "https://github.com/Aero-Apex/blockseed/tree/main/metapower",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "0a6c4bf133d9dc38771f9554175ccd5b32a17e357ad23e5170e0fbaaa5937ff3",
+        "size": 4183328,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/metapower-1.0.1/metapower-1.0.1.hmod",
+        "version": "1.0.1"
+      }
+    ]
+  },
+  "metaseeds": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "MetaSeeds",
+    "source": "https://github.com/Aero-Apex/blockseed/tree/main/metaseeds",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "40647360311b20e1792ecf3695a008b25a5ba6cd49fb71f6c9998bd98c1cbd87",
+        "size": 4329925,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/metaseeds-1.0.0/metaseeds-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
   "mifa": {
     "kind": "mod",
     "license": "MIT",
@@ -19695,8 +21178,17 @@
     "kind": "native-mod",
     "license": "CC-BY-NC-SA-4.0",
     "name": "MineLights",
-    "source": "https://github.com/megabytesme/MineLights/tree/61dd22e0bfdf8d00de93369590b7e1da2cf9bc33/horizon",
+    "source": "https://github.com/megabytesme/MineLights/tree/71de1c7d3a52cdc071127cacd693c730ed6d899f/horizon",
     "versions": [
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "d11a066f54788f76e326c7b11663dd61a7d9b2de7ee38fc62b2a1f9895519eaf",
+        "size": 203945,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/minelights-2.4.3/minelights-2.4.3-26.4.1.hmod",
+        "version": "2.4.3"
+      },
       {
         "api": "native-1/ee172b7b26ebc080a62d0914363e5e3c4de68c84/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -19758,6 +21250,24 @@
     "name": "Minimap, Worldmap and waypoints reworked",
     "source": "https://github.com/Gurov08ruS/Minimap-Worldmap-and-waypoints-reworked",
     "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "bba8e2fd6867522efb77416e7f6776c437a262c1dfee9339720ec4d7d8e4ffc0",
+        "size": 549659,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/minimap_worldmap_waypoints_reworked-0.9.0/minimap_worldmap_waypoints_reworked-0.9.0.hmod",
+        "version": "0.9.0"
+      },
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "1ad556de3539c8f8161befd4f446eb9f9faec9f52a62fc74675f089bfd73cac8",
+        "size": 533226,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/minimap_worldmap_waypoints_reworked-0.8.3/minimap_worldmap_waypoints_reworked-0.8.3.hmod",
+        "version": "0.8.3"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.3",
@@ -20175,6 +21685,23 @@
         "size": 1817996,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mocreatures_horizon-0.11.0/mocreatures_horizon-0.11.0.hmod",
         "version": "0.11.0"
+      }
+    ]
+  },
+  "modern_house": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Modern House",
+    "source": "https://github.com/VictorAllbertho/modern-house",
+    "versions": [
+      {
+        "api": "native-1/050b30414bdb49c022cc73e0bcdee6af25f6ea6a/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "6e65d9fa8c998af37059dd0c8caedc6ae8a8fbedb1d78fd1de6daa35c8244251",
+        "size": 1135370,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/modern_house-1.0.0/modern_house.hmod",
+        "version": "1.0.0"
       }
     ]
   },
@@ -20614,6 +22141,15 @@
     "name": "Mod Menu - (Unofficial)",
     "source": "https://github.com/Kriby45/modmenu-horizon",
     "versions": [
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "ee01cee589c4e0d63da9d8458552ed543038b29a137018805cf526744befcf38",
+        "size": 214142,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/modmenu_unofficial-1.0.1/modmenu_unofficial-1.0.1.hmod",
+        "version": "1.0.1"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -21488,6 +23024,15 @@
     "source": "https://github.com/lavoide/horizon-ports/tree/main/mousewheelie",
     "versions": [
       {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "d16f89be09a1b20013900f8d55264e210484a7d6f970dc95d1e62caa2340fc99",
+        "size": 18564,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mousewheelie-0.5.1/mousewheelie.hmod",
+        "version": "0.5.1"
+      },
+      {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-25",
@@ -21556,6 +23101,32 @@
         "size": 4292651,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/musica-1.14.4/musica-1.14.4.hmod",
         "version": "1.14.4"
+      }
+    ]
+  },
+  "mutantmonsters": {
+    "kind": "mod",
+    "license": "AGPL-3.0-or-later",
+    "name": "Mutant Monsters - Horizon (development)",
+    "source": "https://github.com/gtlux34/mutant-monsters-horizon",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "e85f5aa2a3948246ecfe0289d5c8402c1383eed455fb9eebf5b45f48e90d2448",
+        "size": 4589898,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mutantmonsters-0.1.1-dev.3/mutantmonsters-0.1.1-dev.3.hmod",
+        "version": "0.1.1-dev.3"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "27b4a0b2d3289edca822f545ad830294ed41614262a99d1e8e3f979e45eaaa60",
+        "size": 4585150,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mutantmonsters-0.1.0/mutantmonsters-0.1.0.hmod",
+        "version": "0.1.0"
       }
     ]
   },
@@ -22029,6 +23600,23 @@
         "size": 1576279,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/mythicupgrades-0.2.0/mythicupgrades.hmod",
         "version": "0.2.0"
+      }
+    ]
+  },
+  "natural_disasters": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Natural Disasters",
+    "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/natural_disasters",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "c56481bbf54586b74f1cc392a296d860e96b7329bbb4245ed381af0cd9bfdae5",
+        "size": 4406489,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/natural_disasters-1.0.0/natural_disasters-1.0.0.hmod",
+        "version": "1.0.0"
       }
     ]
   },
@@ -22863,6 +24451,23 @@
       }
     ]
   },
+  "npcs_and_quests": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "NPCs, Quests & Shops",
+    "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/npcs_and_quests",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "935c764424ed9d2c276fbde65728ef22ef9d6a191af4bb659f2e646fec79b521",
+        "size": 4420010,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/npcs_and_quests-1.0.0/npcs_and_quests-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
   "obsidianequipmentrework": {
     "kind": "native-mod",
     "license": "CC0-1.0",
@@ -23110,6 +24715,15 @@
     "name": "Occultism",
     "source": "https://github.com/Dawnforger/occultism-horizon",
     "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "b7fc4c3aa5a712c37d73c646a5df260d602746e24676caf354d01a272782fd3d",
+        "size": 2139596,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/occultism_horizon-0.14.1-alpha.1/occultism_horizon-0.14.1-alpha.1.hmod",
+        "version": "0.14.1-alpha.1"
+      },
       {
         "api": "native-1/0b14f8acfd97fa2c750e42795249dcc981178ca4/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -23692,6 +25306,23 @@
       }
     ]
   },
+  "oxidized_pressure_plates": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Oxidized Pressure Plates",
+    "source": "https://github.com/JonathanLStoff/oxidized_pressure_plates",
+    "versions": [
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "1835307974598ed6c8da4a82e69c014d0cbcb1d0849007e48de2c8bd646ce5b9",
+        "size": 256181,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/oxidized_pressure_plates-0.1.10/oxidized_pressure_plates-0.1.10.hmod",
+        "version": "0.1.10"
+      }
+    ]
+  },
   "paperdoll": {
     "kind": "native-mod",
     "license": "MPL-2.0",
@@ -23727,6 +25358,33 @@
       {
         "api": "0.2",
         "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "dad48d0d8fc13f62b0f9ba0bb297ea56d0a5eb95091dade0d7b44d0fd60dfedd",
+        "size": 4466867,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_aircraft-1.1.6/papillon_aircraft-1.1.6.hmod",
+        "version": "1.1.6"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "0532d95d7132a867345b361824ba8c818ce25c9a2af14b9f509033768705fde1",
+        "size": 4302904,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_aircraft-1.1.1/papillon_aircraft-1.1.1.hmod",
+        "version": "1.1.1"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "b10530dd1dc9f95154e4beb90b26d3a615d23c3b6ef64e0f590cfd034cf20dae",
+        "size": 4303937,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_aircraft-1.1.0/papillon_aircraft-1.1.0.hmod",
+        "version": "1.1.0"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
         "published": "2026-12-26",
         "sha256": "eb60ec6ac49e3a058c2636f9e935a814047378654e8810b99d9f0073da6c79a8",
         "size": 4241038,
@@ -23741,6 +25399,15 @@
     "name": "Papillon Combat Animations",
     "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_combat",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "5805aabfe6550ba9ae6f911b7697893f669c4c4e1a88edfe9073ebecdeff3d00",
+        "size": 4374379,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_combat-1.1.5/papillon_combat-1.1.5.hmod",
+        "version": "1.1.5"
+      },
       {
         "api": "0.2",
         "game": "26.4.1",
@@ -23770,10 +25437,63 @@
       {
         "api": "0.2",
         "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "17cdd9136d53f5b69a3c6f5bd2c5f2bdae3699c372c1edbdfe5da6c573425c9f",
+        "size": 4449496,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_compass-1.0.5/papillon_compass-1.0.5.hmod",
+        "version": "1.0.5"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
         "published": "2026-12-25",
         "sha256": "3ee53bcd73ee318f55e8d0db6fc9a1a3143923752db096d4252442d04bf59530",
         "size": 4285142,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_compass-1.0.0/papillon_compass-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "papillon_end": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Papillon End Update",
+    "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_end",
+    "versions": [
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "f56247881769c7c8b14bb40690b79da5c10cbe26c59100e078db1da22bb577fd",
+        "size": 2495521,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_end-1.0.6/papillon_end-1.0.6.hmod",
+        "version": "1.0.6"
+      },
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "13fb63f6922df7496bb16e6065b919d3b23fefe77f08acb0ad027f6108dfe202",
+        "size": 2496899,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_end-1.0.3/papillon_end-1.0.3.hmod",
+        "version": "1.0.3"
+      },
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "fc297e15078ba6bf42cd53ac32e35aeaf5764b6ea2ae97bd235478741f99e925",
+        "size": 2490619,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_end-1.0.2/papillon_end-1.0.2.hmod",
+        "version": "1.0.2"
+      },
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "e464d4735ba40388e43393b2dce60d6a6d206fda82f4f0b47e6d40859880a2d9",
+        "size": 2490507,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_end-1.0.0/papillon_end-1.0.0.hmod",
         "version": "1.0.0"
       }
     ]
@@ -23784,6 +25504,42 @@
     "name": "Papillon Kill Animations",
     "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_kill",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "1b6254c50d587aa653549afb37beaf2884dd4513e8c6af4b6ef64ae133f8e8be",
+        "size": 4402536,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_kill-1.1.8/papillon_kill-1.1.8.hmod",
+        "version": "1.1.8"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "92ca0824711cf7474265e039b137a53335f9ff67042876cb49dd598cffd4487f",
+        "size": 4243891,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_kill-1.1.3/papillon_kill-1.1.3.hmod",
+        "version": "1.1.3"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "6007d57600a585c239dc1536a3c93239cce47c4e567899df2ce35ba921e2096a",
+        "size": 4238749,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_kill-1.1.2/papillon_kill-1.1.2.hmod",
+        "version": "1.1.2"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "17414b4722159dc78d48025550b9cfed5dd27ed42e5902b9d3b4138e5073e231",
+        "size": 4230694,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_kill-1.1.1/papillon_kill-1.1.1.hmod",
+        "version": "1.1.1"
+      },
       {
         "api": "0.2",
         "game": "26.4.1",
@@ -24376,6 +26132,68 @@
       }
     ]
   },
+  "polytone_plus": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Polytone Plus",
+    "source": "https://github.com/NikitaRTN/polytone-plus",
+    "versions": [
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "8827e58dfba123ccb889306bb34f628b6392543eca778cda714521539f804c94",
+        "size": 82406,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/polytone_plus-0.2.0/polytone_plus-0.2.0.hmod",
+        "version": "0.2.0"
+      },
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "4a2f479d5b551b18b03884aa99941c696e472f77a0961e4c66b0ee07f02c4300",
+        "size": 75435,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/polytone_plus-0.1.4/polytone_plus-0.1.4.hmod",
+        "version": "0.1.4"
+      },
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "f851339e2d8d5717b5201e202849ca014bfe27828a94b94c2b17862dae7fa3ae",
+        "size": 73102,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/polytone_plus-0.1.3/polytone_plus-0.1.3.hmod",
+        "version": "0.1.3"
+      },
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "0de25738f80051818e16e0bcf551c011ad4e69c63e8c14672844493814a51277",
+        "size": 69287,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/polytone_plus-0.1.2/polytone_plus-0.1.2.hmod",
+        "version": "0.1.2"
+      },
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "58fb2d7869a33bb0639e032215027b4dbe634eb22417c6908c0e5a63817f1b36",
+        "size": 67617,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/polytone_plus-0.1.1/polytone_plus-0.1.1.hmod",
+        "version": "0.1.1"
+      },
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "aeee2f9291c64bf23f3bf8d9b4dff8b4459b5ecdca77a5e0f2bdb44100d6dbbc",
+        "size": 65685,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/polytone_plus-0.1.0/polytone_plus-0.1.0.hmod",
+        "version": "0.1.0"
+      }
+    ]
+  },
   "portable_crafting": {
     "kind": "native-mod",
     "license": "MIT",
@@ -24929,6 +26747,15 @@
       {
         "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "cde12a3788801d2b201c0b6cae2f9ccb1fe9f3921f37d227d8d706d71c62347f",
+        "size": 5114,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/progress-2.3.1/progress-2.3.1.hmod",
+        "version": "2.3.1"
+      },
+      {
+        "api": "native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
         "published": "2026-12-26",
         "sha256": "d67a9b9a416ed28119ede86a1367ac44d86d6175fabbfbbf2b378711a346660d",
         "size": 5109,
@@ -24970,6 +26797,23 @@
         "size": 4470,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/progress-1.0.0/progress-1.0.0.hmod",
         "version": "1.0.0"
+      }
+    ]
+  },
+  "projectmach": {
+    "kind": "mod",
+    "license": "MIT AND CC-BY-NC-SA-4.0 AND OFL-1.1",
+    "name": "ProjecT MACH (Horizon port)",
+    "source": "https://github.com/CGSpiral/projectmach-horizon/tree/a68910a6d27ff5bb06ee8ee420030e5679690656",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "847044e30fe865b1ed5c6ecdd9fd422cf0978c2d1778141aa91c4cab5ee89efa",
+        "size": 18703437,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/projectmach-1.1.11/ProjecT.MACH.hmod",
+        "version": "1.1.11"
       }
     ]
   },
@@ -25274,6 +27118,15 @@
     "source": "https://github.com/lavoide/horizon-ports/tree/main/radiantgear",
     "versions": [
       {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "41e1f28811170500a335ec907d46d444ddc3d9a5bcd37483d0427ad2bdc4f182",
+        "size": 23476,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/radiantgear-0.4.3/radiantgear.hmod",
+        "version": "0.4.3"
+      },
+      {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-25",
@@ -25382,6 +27235,23 @@
       }
     ]
   },
+  "rarity_tooltips": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Rarity Tooltips & Item Borders",
+    "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/rarity_tooltips",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "bac5b06284b730f3a242ef8c6677fcf2ea88f30c5b22f1a4104ede13b995dee9",
+        "size": 4381957,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rarity_tooltips-1.0.0/rarity_tooltips-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
   "reach_meter": {
     "kind": "native-mod",
     "license": "MIT",
@@ -25425,12 +27295,38 @@
       }
     ]
   },
+  "realistic_drops": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Realistic Item Drops",
+    "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/realistic_drops",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "b0b1c96c223c2fab8854ccc486e485c11ca2549938e8b8ed7b0dbaefff9cbdd1",
+        "size": 4324588,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/realistic_drops-1.0.0/realistic_drops-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
   "realistic_survival": {
     "kind": "native-mod",
     "license": "GPL-3.0-only AND CC-BY-SA-4.0",
     "name": "Realistic Survival",
     "source": "https://github.com/kolann-rusty/realistic-survival",
     "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "e0fcb0fa6ed0895201528f4978de3fd95d3baf8051df1486c901c6b1f9acf2fc",
+        "size": 59984728,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/realistic_survival-0.1.0-alpha.5/realistic_survival-0.1.0-alpha.5.hmod",
+        "version": "0.1.0-alpha.5"
+      },
       {
         "api": "native-1/7ec3f5b46c2cd06bff377e8080bffef3e7edff19/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
@@ -26119,12 +28015,47 @@
       }
     ]
   },
+  "replay_cinema": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Replay Cinema",
+    "source": "https://github.com/foxena/replay-cinema-horizon",
+    "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "9c44199c486fe6cb703fa4c4171b7e52df16b7123fd28a3f2e4806bb2a2ab71c",
+        "size": 57285,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/replay_cinema-1.0.0/replay_cinema-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
   "replay_studio": {
     "kind": "mod",
     "license": "MIT",
     "name": "Replay Studio",
     "source": "https://github.com/horizon-rust/horizon-mods/tree/main/native/replay-studio",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "1a3122a3552de30857fd41b2fa33ed0aa98798b128b8817ad6fd856da8b422dd",
+        "size": 4294877,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/replay_studio-0.2.1/replay_studio-0.2.1.hmod",
+        "version": "0.2.1"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "6196d5ac1db317acb875c1b0130bf1b5bfde1667d7f09ac9838757c5294f9498",
+        "size": 4294703,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/replay_studio-0.2.0/replay_studio-0.2.0.hmod",
+        "version": "0.2.0"
+      },
       {
         "api": "0.2",
         "game": "26.3",
@@ -26249,6 +28180,15 @@
     "name": "Respect My Trims",
     "source": "https://github.com/lavoide/horizon-ports/tree/main/respectmytrims",
     "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "42f73970a71ee189835669f27e59ffed7ff7701304eb93592c1854d355d4e0c6",
+        "size": 14077,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/respectmytrims-0.4.2/respectmytrims.hmod",
+        "version": "0.4.2"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -27572,6 +29512,24 @@
     "source": "https://github.com/Reset171/RReturn",
     "versions": [
       {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "de6d8c8e8e626de7eba1588e6c6f5d5cac2cea0089ba446529488216915cf96d",
+        "size": 1271570,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rreturn-0.3.1/rreturn-0.3.1.hmod",
+        "version": "0.3.1"
+      },
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "ed39071139dc6b9eb678c07240a1c1b125d7d3be769412a266a3cbc46773dea1",
+        "size": 1263469,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rreturn-0.3.0/rreturn-0.3.0.hmod",
+        "version": "0.3.0"
+      },
+      {
         "api": "native-1/0b14f8acfd97fa2c750e42795249dcc981178ca4/e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
         "game": "26.3",
         "published": "2026-11-19",
@@ -27605,6 +29563,15 @@
     "name": "Rustematica",
     "source": "https://github.com/Unknownday/rustematica",
     "versions": [
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "2432ac02bcc65c1c8bc281f9057eb429f53a42e1df3eb7ff70a9a703b79bd656",
+        "size": 531142,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rustematica-1.4.2/rustematica-1.4.2.hmod",
+        "version": "1.4.2"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -27676,6 +29643,41 @@
         "size": 413572,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rustematica-1.0.0/rustematica-1.0.0.hmod",
         "version": "1.0.0"
+      }
+    ]
+  },
+  "rustmotes": {
+    "kind": "mod",
+    "license": "GPL-3.0",
+    "name": "Rustmotes",
+    "source": "https://github.com/kwent1/rustmotes",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "9db0d6bdd0a44c7d144e816a49230d09aa3c0a01a6183396acdfc5cdb041b73c",
+        "size": 6171209,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rustmotes-0.1.2/rustmotes-0.1.2.hmod",
+        "version": "0.1.2"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "99bbc56b9a51f9479223e4f1e3c3d59f9c02113a9779fa9b2ec6b512ff35aaee",
+        "size": 6044445,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rustmotes-0.1.1/rustmotes-0.1.1.hmod",
+        "version": "0.1.1"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "8912b3525a23b26894530d89ef3a6b0aeea63b6a0a3fb3a7ccf2c0b58d076f28",
+        "size": 6043961,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/rustmotes-0.1.0/rustmotes-0.1.0.hmod",
+        "version": "0.1.0"
       }
     ]
   },
@@ -27772,6 +29774,23 @@
         "size": 3107459,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/sandstorm-0.1.2/sandstorm-0.1.2.hmod",
         "version": "0.1.2"
+      }
+    ]
+  },
+  "scguns": {
+    "kind": "native-mod",
+    "license": "GPL-3.0-only",
+    "name": "Scorched Guns",
+    "source": "https://github.com/PasteleiroB96/Scorched-Guns-2-RUST",
+    "versions": [
+      {
+        "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "ad8a459addec7eae4a108df76d2464bdfa162951ab2ad51f9360c1a5774bc4e0",
+        "size": 426908,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/scguns-1.0.0/scguns.hmod",
+        "version": "1.0.0"
       }
     ]
   },
@@ -28880,6 +30899,23 @@
       }
     ]
   },
+  "shared_soul": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Shared Soul",
+    "source": "https://github.com/fenomp12/shared-soul",
+    "versions": [
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "a10cb7b5e825fec10c6135449fa0b68a25e7a7168b29614f5f6e39b719c74bd8",
+        "size": 56892,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/shared_soul-1.0.0/shared_soul-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
   "shield_statuses": {
     "kind": "native-mod",
     "license": "MIT",
@@ -28966,6 +31002,33 @@
       {
         "api": "0.2",
         "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "c34bf72c2e7fb291491960ece79f95c2924c7a2ea099a6e92ebf889df1182b2b",
+        "size": 4315248,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/shulkerboxtooltip_hzn-1.0.6/shulkerboxtooltip_hzn.hmod",
+        "version": "1.0.6"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "c932eff0c0ce4052e168c096f42e8810c55f56d95724a20654fc335e0c5e39a9",
+        "size": 4332756,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/shulkerboxtooltip_hzn-1.0.5/shulkerboxtooltip_hzn.hmod",
+        "version": "1.0.5"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "005674427a736fe5e7753773eda4ff2b8f36548f5847e4a722543386058270ef",
+        "size": 4320406,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/shulkerboxtooltip_hzn-1.0.4/shulkerboxtooltip_hzn.hmod",
+        "version": "1.0.4"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
         "published": "2026-12-24",
         "sha256": "380bf7ebcfbc21f890716529484c20a47a0717d640927d888dfe8a592a04a9dc",
         "size": 4245770,
@@ -28998,6 +31061,23 @@
         "size": 3482566,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/shulkerboxtooltip_hzn-1.0.0/shulkerboxtooltip_hzn.hmod",
         "version": "1.0.0"
+      }
+    ]
+  },
+  "sightline": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Sightline",
+    "source": "https://github.com/markinhozz1/jade-horizon",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.3",
+        "published": "2026-12-29",
+        "sha256": "890ddcb257be8c2e484426e31c810e99afdac69948a7eb4918d86fdb44ed68ba",
+        "size": 4245466,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/sightline-0.1.0/sightline.hmod",
+        "version": "0.1.0"
       }
     ]
   },
@@ -29421,6 +31501,32 @@
       }
     ]
   },
+  "silkspawner": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Silk Spawner",
+    "source": "https://github.com/glitchsnake/silkspawner",
+    "versions": [
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "e5ad06af6cbd5b5bc10485f2838431c1f14c26393af54b0c08f90acdc37a0852",
+        "size": 137352,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/silkspawner-0.1.1/silkspawner-0.1.1.hmod",
+        "version": "0.1.1"
+      },
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "9d338f10167cd18522f11f22fd8f85f35620955b0b5f26c6226ef4b93b10dc5f",
+        "size": 46922,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/silkspawner-0.1.0/silkspawner-0.1.0.hmod",
+        "version": "0.1.0"
+      }
+    ]
+  },
   "sillymoves": {
     "kind": "native-mod",
     "license": "MIT",
@@ -29453,6 +31559,23 @@
         "size": 106898,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/sillymoves-0.2.0/sillymoves-0.2.0.hmod",
         "version": "0.2.0"
+      }
+    ]
+  },
+  "simple_drawers": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Simple Drawers",
+    "source": "https://github.com/Simopich/horizon-drawers",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "b386fa1454ce1c03b9bbea1b54e85d8a4a844e8e9c69bbec1a98987c0e0b86b2",
+        "size": 4196775,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/simple_drawers-0.1.1/simple_drawers.hmod",
+        "version": "0.1.1"
       }
     ]
   },
@@ -29622,6 +31745,23 @@
       }
     ]
   },
+  "skin_cubes": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Skin Cubes",
+    "source": "https://github.com/Kriby45/skincubes-horizon",
+    "versions": [
+      {
+        "api": "native-1/fbf1ec3bd1fa6b7749fb4e9c66f58f94a2e6c5b6/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "5cf7690114b3dc0dcb3e3d93680d1490793bdb3e03977fb53acc3b38d9058da4",
+        "size": 12919,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/skin_cubes-1.0.0/skin_cubes-1.0.0.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
   "skins_3d": {
     "kind": "native-mod",
     "license": "MIT",
@@ -29683,6 +31823,23 @@
       }
     ]
   },
+  "sky_gadgets": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Sky Gadgets",
+    "source": "https://github.com/Simopich/horizon-sky-gadgets",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "b3c7d78b49cbe4441e2c8e85f6ff086e1abb00702250d6386f13c9fbb6d2cb33",
+        "size": 4153553,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/sky_gadgets-0.1.0/sky_gadgets.hmod",
+        "version": "0.1.0"
+      }
+    ]
+  },
   "sky_lyrics": {
     "kind": "native-mod",
     "license": "MIT",
@@ -29697,6 +31854,40 @@
         "size": 97950,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/sky_lyrics-2.0.0/sky_lyrics-2.0.0.hmod",
         "version": "2.0.0"
+      }
+    ]
+  },
+  "sky_orchards": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Sky Orchards",
+    "source": "https://github.com/Simopich/horizon-sky-orchards",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "06a9bc2895451f9382b02288123f27ca91d9d634aa5a5cd8a9cc02d341f57cab",
+        "size": 4214832,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/sky_orchards-0.1.0/sky_orchards.hmod",
+        "version": "0.1.0"
+      }
+    ]
+  },
+  "skyport": {
+    "kind": "mod",
+    "license": "LGPL-3.0-or-later",
+    "name": "skyport",
+    "source": "https://github.com/admiral1941/skyport",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "eb71d2c6acf1be060f4f0656a67554a732ffb10643795d26c8d4a13f16fd1fc2",
+        "size": 4260813,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/skyport-0.1.0/skyport-0.1.0.hmod",
+        "version": "0.1.0"
       }
     ]
   },
@@ -29924,6 +32115,15 @@
     "source": "https://github.com/lavoide/horizon-ports/tree/main/smwyg",
     "versions": [
       {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "caf994c6cf5723fdf53a553564635bc0536503bde3e0eda6e70e6ba63b2daf1b",
+        "size": 11276,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/smwyg-0.4.3/smwyg.hmod",
+        "version": "0.4.3"
+      },
+      {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-25",
@@ -29943,12 +32143,47 @@
       }
     ]
   },
+  "snad": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Snad",
+    "source": "https://github.com/Simopich/horizon-snad",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "c98c4cc1e8f3ed26f041cfba1e3f7cdaf5798e5cf6bb1dff3780b0d0f2ccf933",
+        "size": 4185791,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/snad-0.1.0/snad.hmod",
+        "version": "0.1.0"
+      }
+    ]
+  },
   "snaplook": {
     "kind": "mod",
     "license": "MIT",
     "name": "SnapLook",
-    "source": "https://github.com/Kartvya69/SnapLook/tree/v0.1.1",
+    "source": "https://github.com/Kartvya69/SnapLook/tree/v0.1.3",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "40eb6e0f525a3f3421f547b985547757690b81d16e2c7ff28935d4c1715d1889",
+        "size": 4332409,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/snaplook-0.1.3/snaplook.hmod",
+        "version": "0.1.3"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "099704cef078720510f62d2b05fbb6e94f1da0ab82b4a3885c32b5b8edf10ff5",
+        "size": 4201090,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/snaplook-0.1.2/snaplook.hmod",
+        "version": "0.1.2"
+      },
       {
         "api": "0.2",
         "game": "26.4.1",
@@ -30046,6 +32281,23 @@
         "size": 33424,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/solcarrot-0.2.1/solcarrot.hmod",
         "version": "0.2.1"
+      }
+    ]
+  },
+  "something_in_the_dark": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Something in the Dark: Cave Horror",
+    "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/something_in_the_dark",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "90915a6c05b6e50b7e9ea265ae8ecdef71d94548cacfe4959b6cc32ecd974bf2",
+        "size": 4885517,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/something_in_the_dark-1.0.0/something_in_the_dark-1.0.0.hmod",
+        "version": "1.0.0"
       }
     ]
   },
@@ -30177,6 +32429,15 @@
     "name": "Spatial GUI",
     "source": "https://github.com/liqttt/horizon-spatial-gui",
     "versions": [
+      {
+        "api": "native-1/0ee5716f88bfaa425dfff7755b64244b5e99f17d/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "f1db2256f8302429e43f935393c719aa96eed078f299e48105dcd838a62a38c6",
+        "size": 197371,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/spatial_gui-0.1.6/spatial_gui.hmod",
+        "version": "0.1.6"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -30955,6 +33216,23 @@
       }
     ]
   },
+  "terminal_baus": {
+    "kind": "native-mod",
+    "license": "MIT",
+    "name": "Terminal de Baús",
+    "source": "https://github.com/VictorAllbertho/terminal-baus",
+    "versions": [
+      {
+        "api": "native-1/050b30414bdb49c022cc73e0bcdee6af25f6ea6a/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "ecd6a6a260d194a9e646418ec01d6572de628f8b53aa2f31b0180d1a91b0a308",
+        "size": 97123,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/terminal_baus-1.0.0/terminal_baus.hmod",
+        "version": "1.0.0"
+      }
+    ]
+  },
   "terraforged": {
     "kind": "native-mod",
     "license": "MIT",
@@ -31669,6 +33947,15 @@
     "source": "https://github.com/lavoide/horizon-ports/tree/main/things",
     "versions": [
       {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "94a090f2411f65cb224082946498ca36ba02728899cc95cb4350610a6dc44232",
+        "size": 301940,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/things-0.4.4/things.hmod",
+        "version": "0.4.4"
+      },
+      {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-25",
@@ -31880,6 +34167,15 @@
     "source": "https://github.com/lavoide/horizon-ports/tree/main/tokimistoolshed",
     "versions": [
       {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "e165ffe34db2671649b8fdb7db2cc4527d14992c5cc7a92039c126db270fb308",
+        "size": 608634,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/tokimistoolshed-0.5.2/tokimistoolshed.hmod",
+        "version": "0.5.2"
+      },
+      {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-25",
@@ -31940,6 +34236,15 @@
     "name": "Too Cheap!",
     "source": "https://github.com/lavoide/horizon-ports/tree/main/toocheap",
     "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "c00aa2d5047093e418edef08fb9f8e53bc0b0e8320f5e9948e7f615312118413",
+        "size": 7293,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/toocheap-0.4.3/toocheap.hmod",
+        "version": "0.4.3"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -32192,12 +34497,56 @@
       }
     ]
   },
+  "torchmaster_wasm": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Torchmaster (WASM Edition)",
+    "source": "https://github.com/Simopich/horizon-torchmaster",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-30",
+        "sha256": "891c690110069dc846be2021b589409747e2df68b506c0443ada130055729711",
+        "size": 4259743,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/torchmaster_wasm-0.1.0/torchmaster_wasm.hmod",
+        "version": "0.1.0"
+      }
+    ]
+  },
   "totemcounter": {
     "kind": "mod",
     "license": "MIT AND MPL-2.0",
     "name": "Totem Counter",
     "source": "https://github.com/Xileon-exe/Totem-Counter_horizon",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "44739021d4078f596a0a582a14edccce4cd224280a996935b5d726ef1a6365e6",
+        "size": 4284556,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/totemcounter-1.2.1/totem_counter.hmod",
+        "version": "1.2.1"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "6e767474101cd125bc95ca27eecc5df8bbd4e8fb0bcfa87b3d74d18a1afc4a03",
+        "size": 4294821,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/totemcounter-1.2.0/totem_counter.hmod",
+        "version": "1.2.0"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "50c3699f95fac4b0bb1ff6bc508b5a0e05f50b7fac0ea2887cc028f57c810fd2",
+        "size": 4281331,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/totemcounter-1.1.9/totem_counter.hmod",
+        "version": "1.1.9"
+      },
       {
         "api": "0.2",
         "game": "26.4.1",
@@ -32512,11 +34861,46 @@
       {
         "api": "0.2",
         "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "dd3f2cdf0783b86d738abb07c7db458f900ccbe13116f1f8e6d08ef47b43838d",
+        "size": 8373924,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/transmuta-1.2.0/transmuta.hmod",
+        "version": "1.2.0"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-27",
+        "sha256": "c50850e8132e4a08989310d3463d9a23121dbdd4429afa555e8e6d21ee3e89d9",
+        "size": 6072542,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/transmuta-1.0.2/transmuta.hmod",
+        "version": "1.0.2"
+      },
+      {
+        "api": "0.2",
+        "game": "26.4.1",
         "published": "2026-12-27",
         "sha256": "f96d13817fc293a4fbe0d9cd72e47572c68b81af262c493ba8783f5aaa434e6d",
         "size": 5949366,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/transmuta-1.0.1/transmuta.hmod",
         "version": "1.0.1"
+      }
+    ]
+  },
+  "trashcans": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Trash Cans",
+    "source": "https://github.com/Simopich/horizon-trashcans",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "549fb6c3e18b0dd6cc5a9da29d87ef5dab9bf08db8f34755665cedbeeaa89b9a",
+        "size": 4203352,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/trashcans-0.1.0/trashcans.hmod",
+        "version": "0.1.0"
       }
     ]
   },
@@ -32622,6 +35006,15 @@
     "name": "Trinkets",
     "source": "https://github.com/lavoide/horizon-ports/tree/main/trinkets",
     "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "b270850724102de141ac42f2c0d897fc69374ec7dc26ad2b0e6a3e1f235f5482",
+        "size": 34011,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/trinkets-0.4.5/trinkets.hmod",
+        "version": "0.4.5"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -32735,6 +35128,23 @@
         "size": 313251,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/tweakeroo_port-0.30.2-h2/tweakeroo_port-0.30.2-h2.hmod",
         "version": "0.30.2-h2"
+      }
+    ]
+  },
+  "twerking": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Twerk It Meal",
+    "source": "https://github.com/Simopich/horizon-twerking",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "a9118ed07a6b132bd868ac0feea077ff2ff2fd19a54f709fde5e631b7191984c",
+        "size": 4181787,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/twerking-0.1.0/twerking.hmod",
+        "version": "0.1.0"
       }
     ]
   },
@@ -33100,6 +35510,15 @@
     "source": "https://github.com/lavoide/horizon-ports/tree/main/universalbonemeal",
     "versions": [
       {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "45f13441e6e9ededb9be44390475bd45e2486ae9292d62795906913a45058b90",
+        "size": 16484,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/universalbonemeal-0.4.3/universalbonemeal.hmod",
+        "version": "0.4.3"
+      },
+      {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-25",
@@ -33125,6 +35544,15 @@
     "name": "Universal Graves",
     "source": "https://github.com/lavoide/horizon-ports/tree/main/universalgraves",
     "versions": [
+      {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "bb225d2c6d9ee7e0a787ace3bf4aa34a799df44512ec7614a876913dab2099c6",
+        "size": 29324,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/universalgraves-0.4.5/universalgraves.hmod",
+        "version": "0.4.5"
+      },
       {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
@@ -33569,6 +35997,23 @@
       }
     ]
   },
+  "veinbreaker": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "Veinbreaker",
+    "source": "https://github.com/markinhozz1/veinbreaker-horizon",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.3",
+        "published": "2026-12-29",
+        "sha256": "d123e90b56beb070ef10af1b4d664e8d06c867e1461ca7dba91798a2fc5a17b3",
+        "size": 4355690,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/veinbreaker-0.1.0/veinbreaker.hmod",
+        "version": "0.1.0"
+      }
+    ]
+  },
   "veinsweep": {
     "kind": "native-mod",
     "license": "MIT",
@@ -33646,6 +36091,23 @@
         "size": 37823,
         "url": "https://github.com/horizon-rust/horizon-mods/releases/download/veinsweep-0.6.2/veinsweep-0.6.2.hmod",
         "version": "0.6.2"
+      }
+    ]
+  },
+  "viewmodel": {
+    "kind": "mod",
+    "license": "MIT",
+    "name": "View model",
+    "source": "https://github.com/caskh/view-model",
+    "versions": [
+      {
+        "api": "0.2",
+        "game": "26.3",
+        "published": "2026-12-27",
+        "sha256": "ef930f15646a78663ce262fe766b838205c91591444f7b823c8ed832cbdbfd42",
+        "size": 3417335,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/viewmodel-0.1.3/viewmodel-0.1.3.hmod",
+        "version": "0.1.3"
       }
     ]
   },
@@ -34017,6 +36479,15 @@
     "name": "Workstation Showcase",
     "source": "https://github.com/Awin-G/horizon-workstation-showcase",
     "versions": [
+      {
+        "api": "native-1/050b30414bdb49c022cc73e0bcdee6af25f6ea6a/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "ecd8503e423c7b63731e5aba8c252388c49229982952fb0346b8db0b6228bdfe",
+        "size": 128830,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/workstation_showcase-0.4.1/workstation_showcase-0.4.1.hmod",
+        "version": "0.4.1"
+      },
       {
         "api": "native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.3",
@@ -34606,6 +37077,15 @@
     "source": "https://github.com/lavoide/horizon-ports/tree/main/yungsbridges",
     "versions": [
       {
+        "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+        "game": "26.4.1",
+        "published": "2026-12-28",
+        "sha256": "e147893f793dd66b08672cd39cfbe25c099b2d1f3f5c26d89fe28f1a1d28696a",
+        "size": 76689,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/yungsbridges-0.4.3/yungsbridges.hmod",
+        "version": "0.4.3"
+      },
+      {
         "api": "native-1/0342a42bd8279d6d5ba4b06ef6f3271b797f5667/4b21053b491513f3991272cca1898e39889de06c",
         "game": "26.4.1",
         "published": "2026-12-25",
@@ -34738,6 +37218,15 @@
     "name": "Zoom",
     "source": "https://github.com/horizon-rust/horizon-mods/tree/main/native/zoom",
     "versions": [
+      {
+        "api": "0.2",
+        "game": "26.4.1",
+        "published": "2026-12-29",
+        "sha256": "25dc3941c5e3b4c4649ae823732d5b8fbb7958e99e7de8c9cb0035d53e1a5b2a",
+        "size": 4190490,
+        "url": "https://github.com/horizon-rust/horizon-mods/releases/download/zoom-3.1.0/zoom-3.1.0.hmod",
+        "version": "3.1.0"
+      },
       {
         "api": "0.2",
         "game": "26.3",

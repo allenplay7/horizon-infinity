@@ -1,11 +1,11 @@
 # Mods to port
 
-**299 of 498 ATM10 projects** have no Horizon match in the current snapshot.
+**296 of 498 ATM10 projects** have no Horizon match in the current snapshot.
 Inventory from the [ATM10 8.8 manifest](<https://www.curseforge.com/minecraft/modpacks/all-the-mods-10/files/10433859>). See [available ports and candidates](available.md) for existing matches and alternatives.
 
 The open list excludes **3 withdrawn** and **3 unnecessary** projects, listed below.
 
-## Mods with no match (294)
+## Mods with no match (291)
 
 [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z)
 
@@ -13,7 +13,6 @@ The open list excludes **3 withdrawn** and **3 unnecessary** projects, listed be
 
 - [Ad Astra](<https://www.curseforge.com/minecraft/mc-mods/ad-astra>)
 - [Ad Astra: Giselle Addon](<https://www.curseforge.com/minecraft/mc-mods/ad-astra-giselle-addon>)
-- [Advanced Peripherals](<https://www.curseforge.com/minecraft/mc-mods/advanced-peripherals>)
 - [AdvancedAE](<https://www.curseforge.com/minecraft/mc-mods/advancedae>)
 - [AE2 Import Export Card](<https://www.curseforge.com/minecraft/mc-mods/ae2-import-export-card>)
 - [AE2 Network Analyser](<https://www.curseforge.com/minecraft/mc-mods/ae2-network-analyser>)
@@ -26,7 +25,6 @@ The open list excludes **3 withdrawn** and **3 unnecessary** projects, listed be
 - [AllTheLeaks (Memory Leak Fix)](<https://www.curseforge.com/minecraft/mc-mods/alltheleaks>)
 - [Allthemodium](<https://www.curseforge.com/minecraft/mc-mods/allthemodium>)
 - [Amendments](<https://www.curseforge.com/minecraft/mc-mods/amendments>)
-- [Apotheosis](<https://www.curseforge.com/minecraft/mc-mods/apotheosis>)
 - [Apothic Attributes](<https://www.curseforge.com/minecraft/mc-mods/apothic-attributes>)
 - [Applied Flux](<https://www.curseforge.com/minecraft/mc-mods/applied-flux>)
 - [Applied Mekanistics](<https://www.curseforge.com/minecraft/mc-mods/applied-mekanistics>)
@@ -270,6 +268,7 @@ The open list excludes **3 withdrawn** and **3 unnecessary** projects, listed be
 - [Pam's HarvestCraft 2 - Food Core](<https://www.curseforge.com/minecraft/mc-mods/pams-harvestcraft-2-food-core>)
 - [Pam's HarvestCraft 2 - Food Extended](<https://www.curseforge.com/minecraft/mc-mods/pams-harvestcraft-2-food-extended>)
 - [Pam's HarvestCraft 2 - Trees](<https://www.curseforge.com/minecraft/mc-mods/pams-harvestcraft-2-trees>)
+- [Papyrus Config Library](<https://www.curseforge.com/minecraft/mc-mods/papyrus-config-lib>)
 - [Patchouli](<https://www.curseforge.com/minecraft/mc-mods/patchouli>)
 - [Placebo](<https://www.curseforge.com/minecraft/mc-mods/placebo>)
 - [playerAnimator](<https://www.curseforge.com/minecraft/mc-mods/playeranimator>)
@@ -328,7 +327,6 @@ The open list excludes **3 withdrawn** and **3 unnecessary** projects, listed be
 - [StructureOverlapless](<https://www.curseforge.com/minecraft/mc-mods/structureoverlapless>)
 - [Structurize](<https://www.curseforge.com/minecraft/mc-mods/structurize>)
 - [Stylecolonies](<https://www.curseforge.com/minecraft/mc-mods/stylecolonies>)
-- [SuperMartijn642's Config Lib](<https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib>)
 - [SuperMartijn642's Core Lib](<https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib>)
 - [Supplementaries](<https://www.curseforge.com/minecraft/mc-mods/supplementaries>)
 - [Sussy Sniffers](<https://www.curseforge.com/minecraft/mc-mods/sussy-sniffers>)
@@ -342,7 +340,6 @@ The open list excludes **3 withdrawn** and **3 unnecessary** projects, listed be
 - [Theurgy KubeJS](<https://www.curseforge.com/minecraft/mc-mods/theurgy-kubejs>)
 - [Titanium](<https://www.curseforge.com/minecraft/mc-mods/titanium>)
 - [TownTalk](<https://www.curseforge.com/minecraft/mc-mods/towntalk>)
-- [Trash Cans](<https://www.curseforge.com/minecraft/mc-mods/trash-cans>)
 - [Tree Tap](<https://www.curseforge.com/minecraft/mc-mods/treetap>)
 
 ### U

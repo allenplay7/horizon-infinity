@@ -6,6 +6,7 @@
     "https://github.com/Aglo2601/Aglo-his-QOL",
     "https://github.com/Aiken1609/uni-viewer",
     "https://github.com/AmazingCoderA/horizon-mods",
+    "https://github.com/Arkazzae/HorizonMods",
     "https://github.com/Arunika77/horizon-autofish",
     "https://github.com/AzaelMew/horizon-seedmap",
     "https://github.com/Bioneisme/wayfarer-stones",
@@ -16,16 +17,15 @@
     "https://github.com/HorizonModLab/horizon-mod-template",
     "https://github.com/IIR25/Greedy-mesher-for-minecraft-horizon-launcher",
     "https://github.com/ImJustJoshiin/e4mc-rust",
-    "https://github.com/JJHultz/JuicetersGrid-Horizon",
     "https://github.com/JKearnsl/voice-chat",
     "https://github.com/JaytMC/World-Edit-Horizon",
     "https://github.com/Joey-Einerhand/horizon-ringworld-addon-teleporters",
     "https://github.com/Joey-Einerhand/horizon-ringworld-addon-telescope",
     "https://github.com/Joey-Einerhand/horizon-ringworld-mod-claude",
     "https://github.com/Kareemsss/Cartograph-horizon",
+    "https://github.com/KlevVid1/horizon-footsteps",
     "https://github.com/Kowge/WorldEdit_Horizon",
     "https://github.com/Kr1s016/Resonatia_Horizon",
-    "https://github.com/KubePixel/horizon-mod-porter",
     "https://github.com/MILLIUMMUSIC/horizon-ae2",
     "https://github.com/MILLIUMMUSIC/horizon-create",
     "https://github.com/Mhehk/horizon-mods",
@@ -46,6 +46,7 @@
     "https://github.com/RTV0920/female-gender-mod-Minecraft-rust-edition-horizon-",
     "https://github.com/Rbg4445/create-with-horizon",
     "https://github.com/SebastianSpeitel/distant-horizons-rust",
+    "https://github.com/Sebastien-Moraz/wynntils-horizon",
     "https://github.com/Sparticle62ops/horizon-better-ping-display",
     "https://github.com/Sparticle62ops/horizon-betterhurtcam",
     "https://github.com/Sparticle62ops/horizon-cleardespawn",
@@ -60,9 +61,9 @@
     "https://github.com/UnQuis/adaptionwheel-horizon",
     "https://github.com/Union88github/horizon-mods",
     "https://github.com/Varmite/horizon-distances",
+    "https://github.com/VictorAllbertho/modern-house",
     "https://github.com/ZiQu-dev/horizon-visuality",
     "https://github.com/abuzar310/horizon-mod-ports",
-    "https://github.com/apeirs/horizon-pickup-villagers",
     "https://github.com/bdksfkks/Utilities-minecraft-horizon-mod",
     "https://github.com/chase0023/better-than-mending-horizon",
     "https://github.com/comudu/horizon-mannequin-armor",
@@ -76,8 +77,8 @@
     "https://github.com/d3grando/treefall",
     "https://github.com/degepie/horizon-plaques",
     "https://github.com/erend74/horizon-multikeybindings",
+    "https://github.com/hakergeniusz/freecam",
     "https://github.com/horizon-rust-mod-rewrites/horizon-neoforge-compat",
-    "https://github.com/huozemetou/horizon-srp-rust",
     "https://github.com/jackfynn230-sudo/goudatry-horizon",
     "https://github.com/jpfss/horizon-game",
     "https://github.com/keksi2k/horizonmatica",
@@ -86,13 +87,12 @@
     "https://github.com/leanwrldd/Create-Horizon",
     "https://github.com/madav0277-wq/Horizon-replay",
     "https://github.com/maliferen/horizon-keybind-manager",
-    "https://github.com/markinhozz1/backpacks-lite-horizon",
     "https://github.com/mrkawsaropp-cyber/Minecraft-rust-edition-economy-mod-",
-    "https://github.com/nglmercer/tiktok-live-horizon-mod",
     "https://github.com/noctivulp-ch/vulpe-horizon-mod",
     "https://github.com/promikailaminextra/horizon_modloader",
     "https://github.com/salhdhhbh/Rust-Industries",
     "https://github.com/scottbessler/horizonwalking",
+    "https://github.com/sssetheliss/horizon-qol",
     "https://github.com/steimerbyte/horizon-accurate-block-placement",
     "https://github.com/tevarindol/reelwake",
     "https://github.com/vermingov/horizon-studio",
@@ -128,9 +128,9 @@
           "registry",
           "workshop-outlands"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952",
-        "source": "https://github.com/gtlux34/ae2-horizon/tree/37933a7d145de5d464c0a3faa3133ac8376ce2eb",
+        "source": "https://github.com/gtlux34/ae2-horizon/tree/843d2b3cfd7fb2fca5b338197de3a95709799080",
         "source_status": "checked",
         "version": "0.8.7-preview.12.1"
       }
@@ -142,7 +142,7 @@
           "workshop-outlands",
           "listed"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "cd1d5bc41d320e9494b0274a0fdfdf5e24d76985eafa7d42527ebabc08d1ba67",
         "source": "https://github.com/Xileon-exe/appleskin_horizon",
         "source_status": "checked",
@@ -255,7 +255,7 @@
           "workshop-outlands",
           "listed"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "b3a0ee52c8eb5c8139517462a60416716757aedd0b7215fb7664dac7ff179d00",
         "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon",
         "source_status": "checked",
@@ -325,7 +325,7 @@
           "workshop-outlands",
           "listed"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "47c455d7c603f4fb7d2caede82e34dbe63ee2499f7f1eff52286cb41c0ecbb8b",
         "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon",
         "source_status": "checked",
@@ -360,8 +360,7 @@
       {
         "profiles": [
           "outlands",
-          "workshop-outlands",
-          "listed"
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "f5c54cd4aeb5e41de7812b78b045857d51ce4317c73e0818ac290ce9fdbb4173",
@@ -374,8 +373,7 @@
       {
         "profiles": [
           "outlands",
-          "workshop-outlands",
-          "listed"
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "43af825f42673998c648483b5d8b74984f60c7f0b84f4df23b332aafe09f7929",
@@ -415,7 +413,7 @@
         "profiles": [
           "harvest"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "17e058690546514d8ce2e8ed504f9d67caf436391b7150ccc0f218e690ce3fd5",
         "source": "https://github.com/lavoide/horizon-ports/tree/main/craftingpad",
         "source_status": "checked",
@@ -507,7 +505,7 @@
         "profiles": [
           "next-trials"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "34c164fde6abfc593ea03f97cf4ee340e80473c3b17ac83459e140298402be28",
         "source": "https://github.com/lavoide/horizon-ports/tree/main/easymagic",
         "source_status": "checked",
@@ -533,7 +531,7 @@
           "workshop-outlands",
           "listed"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "8d294d8e1c406b671f70a00ca69f44357fa4b93eb1a95180e3befc077f08dc05",
         "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon",
         "source_status": "checked",
@@ -689,7 +687,7 @@
         "profiles": [
           "next-trials"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "19f0c069883c8aa5c5f1c063e99a8d80f0d47e571fc095f3f3733f3cc3119fd5",
         "source": "https://github.com/lavoide/horizon-ports/tree/main/grindenchantments",
         "source_status": "checked",
@@ -739,7 +737,7 @@
           "workshop-outlands",
           "listed"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "95298252aa63fb76dbae4b7b31e692d2bb1533125756651eaab399468d5a52a2",
         "source": "https://github.com/Reizyk/inventory-hud-next",
         "source_status": "checked",
@@ -762,8 +760,7 @@
       {
         "profiles": [
           "outlands",
-          "workshop-outlands",
-          "listed"
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "997fbf4f3165ff218d791ff7f6fa9821e51d7aa98e668c2e54b28cb89908facb",
@@ -1048,8 +1045,7 @@
       {
         "profiles": [
           "outlands",
-          "workshop-outlands",
-          "listed"
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "309b65e6f4e4734cf7c135b9577d5a4d7a786db5e4b11c10f1473516bbc64be0",
@@ -1101,7 +1097,7 @@
           "frontier",
           "listed"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "2c70afe7ffbf71e9b2c79a86a04cc667d68af717f4f24d44a656d04740f49239",
         "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_combat",
         "source_status": "checked",
@@ -1116,7 +1112,7 @@
           "workshop-outlands",
           "listed"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "3ee53bcd73ee318f55e8d0db6fc9a1a3143923752db096d4252442d04bf59530",
         "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_compass",
         "source_status": "checked",
@@ -1154,7 +1150,7 @@
         "profiles": [
           "harvest"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "4aa230f548d0db0acb09903096327fe5808f9582af0f346dc353c154ac44683a",
         "source": "https://github.com/lavoide/horizon-ports/tree/main/radiantgear",
         "source_status": "checked",
@@ -1230,8 +1226,7 @@
         "profiles": [
           "frontier",
           "field",
-          "workshop-outlands",
-          "listed"
+          "workshop-outlands"
         ],
         "registry_status": "current",
         "sha256": "e6b741f6d45f0d498eaf8fddbef5a517955befbedacca0093a4a5b3e64d8b1a1",
@@ -1262,7 +1257,7 @@
           "workshop-outlands",
           "listed"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "380bf7ebcfbc21f890716529484c20a47a0717d640927d888dfe8a592a04a9dc",
         "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon",
         "source_status": "checked",
@@ -1333,9 +1328,9 @@
           "workshop-outlands",
           "listed"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "5b73a2f92247fb190b7df1894bf4a80b732a032c3ee0409fa80ffbc511cab387",
-        "source": "https://github.com/Kartvya69/SnapLook/tree/v0.1.1",
+        "source": "https://github.com/Kartvya69/SnapLook/tree/v0.1.3",
         "source_status": "checked",
         "version": "0.1.1"
       }
@@ -1357,7 +1352,7 @@
         "profiles": [
           "next-trials"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "ddb6bcb4fc93b23b328d68b8ad9448e752d67786bf75b3d2a480c80312701f8a",
         "source": "https://github.com/lavoide/horizon-ports/tree/main/things",
         "source_status": "checked",
@@ -1383,7 +1378,7 @@
           "workshop-outlands",
           "listed"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "81740634ec66e5a4973ada307d573ad3bd4abd22e2cc20841b93451a5f3258a2",
         "source": "https://github.com/Xileon-exe/Totem-Counter_horizon",
         "source_status": "checked",
@@ -1421,7 +1416,7 @@
         "profiles": [
           "next-trials"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "4370de9b00d277011568a7e4fc1a28fee40a286a83655f2af0bc0dd4c9fcc0b2",
         "source": "https://github.com/lavoide/horizon-ports/tree/main/trinkets",
         "source_status": "checked",
@@ -1448,7 +1443,7 @@
         "profiles": [
           "next-trials"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "8c7ec23745e56fad4256ed57ac641da12c4038a02da02e37ba334d86003dd41b",
         "source": "https://github.com/lavoide/horizon-ports/tree/main/universalbonemeal",
         "source_status": "checked",
@@ -1642,7 +1637,7 @@
         "profiles": [
           "next-trials"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "afd0948c51c5afeda7c4cfb061a1fa912df5b9e2fdd72c96fc8661ca3e1ae4f2",
         "source": "https://github.com/lavoide/horizon-ports/tree/main/yungsbridges",
         "source_status": "checked",
@@ -1656,7 +1651,7 @@
           "workshop-outlands",
           "listed"
         ],
-        "registry_status": "current",
+        "registry_status": "registry_drift",
         "sha256": "f56b90e6af96e0b79fda53ffe61d7b3da4b2ff702120abd45162c70184eb452e",
         "source": "https://github.com/horizon-rust/horizon-mods/tree/main/native/zoom",
         "source_status": "checked",
@@ -1680,6 +1675,16 @@
     "ae2_horizon": [
       {
         "prerelease": true,
+        "source": "https://github.com/gtlux34/ae2-horizon/releases/tag/v0.8.7-preview.14",
+        "tag": "v0.8.7-preview.14"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/gtlux34/ae2-horizon/releases/tag/v0.8.7-preview.13.2",
+        "tag": "v0.8.7-preview.13.2"
+      },
+      {
+        "prerelease": true,
         "source": "https://github.com/gtlux34/ae2-horizon/releases/tag/v0.8.7-preview.12.1",
         "tag": "v0.8.7-preview.12.1"
       },
@@ -1692,19 +1697,24 @@
         "prerelease": true,
         "source": "https://github.com/gtlux34/ae2-horizon/releases/tag/v0.8.7-preview.9",
         "tag": "v0.8.7-preview.9"
-      },
-      {
-        "prerelease": true,
-        "source": "https://github.com/gtlux34/ae2-horizon/releases/tag/v0.8.7-preview.10",
-        "tag": "v0.8.7-preview.10"
-      },
-      {
-        "prerelease": true,
-        "source": "https://github.com/gtlux34/ae2-horizon/releases/tag/v0.8.7-preview.6.1",
-        "tag": "v0.8.7-preview.6.1"
       }
     ],
     "appleskin_plus": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/appleskin_horizon/releases/tag/v2.0.4",
+        "tag": "v2.0.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/appleskin_horizon/releases/tag/v2.0.3",
+        "tag": "v2.0.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/appleskin_horizon/releases/tag/v2.0.2",
+        "tag": "v2.0.2"
+      },
       {
         "prerelease": false,
         "source": "https://github.com/Xileon-exe/appleskin_horizon/releases/tag/v2.0.1",
@@ -1714,21 +1724,6 @@
         "prerelease": false,
         "source": "https://github.com/Xileon-exe/appleskin_horizon/releases/tag/v2.0.0",
         "tag": "v2.0.0"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/appleskin_horizon/releases/tag/v1.1.5",
-        "tag": "v1.1.5"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/appleskin_horizon/releases/tag/v1.1.4",
-        "tag": "v1.1.4"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/appleskin_horizon/releases/tag/v1.1.1",
-        "tag": "v1.1.1"
       }
     ],
     "arsenal": [
@@ -1868,6 +1863,21 @@
     "betterpingdisplay": [
       {
         "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon/releases/tag/v1.0.5",
+        "tag": "v1.0.5"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon/releases/tag/v1.0.4",
+        "tag": "v1.0.4"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon/releases/tag/v1.0.3",
+        "tag": "v1.0.3"
+      },
+      {
+        "prerelease": false,
         "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon/releases/tag/v1.0.2",
         "tag": "v1.0.2"
       },
@@ -1875,16 +1885,6 @@
         "prerelease": false,
         "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon/releases/tag/v1.0.1",
         "tag": "v1.0.1"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon/releases/tag/v1.0.0",
-        "tag": "v1.0.0"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/Better-Ping-Display_horizon/releases/tag/v0.1.3",
-        "tag": "v0.1.3"
       }
     ],
     "betterstrongholds": [
@@ -1958,6 +1958,21 @@
     "boatiview": [
       {
         "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon/releases/tag/v1.0.6",
+        "tag": "v1.0.6"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon/releases/tag/v1.0.5",
+        "tag": "v1.0.5"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon/releases/tag/v1.0.4",
+        "tag": "v1.0.4"
+      },
+      {
+        "prerelease": false,
         "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon/releases/tag/v1.0.3",
         "tag": "v1.0.3"
       },
@@ -1965,48 +1980,33 @@
         "prerelease": false,
         "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon/releases/tag/v1.0.2",
         "tag": "v1.0.2"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon/releases/tag/v1.0.1",
-        "tag": "v1.0.1"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon/releases/tag/v1.0.0",
-        "tag": "v1.0.0"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/Boat-Item-View_horizon/releases/tag/v0.1.4",
-        "tag": "v0.1.4"
       }
     ],
     "carryon": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "chunkmap": [
@@ -2053,28 +2053,28 @@
     "compact_blocks": [
       {
         "prerelease": false,
-        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/world_map_waypoints-v0.2.1",
-        "tag": "world_map_waypoints-v0.2.1"
+        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/world_map_waypoints-v0.3.0",
+        "tag": "world_map_waypoints-v0.3.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/tree_feller-v0.2.0",
-        "tag": "tree_feller-v0.2.0"
+        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/waila-v0.1.1",
+        "tag": "waila-v0.1.1"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/mobs_arena-v0.2.1",
-        "tag": "mobs_arena-v0.2.1"
+        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/tree_feller-v0.2.1",
+        "tag": "tree_feller-v0.2.1"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/compact_blocks-v0.1.0",
-        "tag": "compact_blocks-v0.1.0"
+        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/smart_inventory-v0.1.1",
+        "tag": "smart_inventory-v0.1.1"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/colored_bars-v0.1.0",
-        "tag": "colored_bars-v0.1.0"
+        "source": "https://github.com/gutirodrii/horizon-mods-src/releases/tag/shulker_preview-v0.1.1",
+        "tag": "shulker_preview-v0.1.1"
       }
     ],
     "computercraft": [
@@ -2107,55 +2107,55 @@
     "craftingpad": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "cratedelight": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "crystalix": [
@@ -2235,28 +2235,28 @@
     "easymagic": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "elevatorid": [
@@ -2289,6 +2289,21 @@
     "ench_desc": [
       {
         "prerelease": false,
+        "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.8",
+        "tag": "v1.0.8"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.7",
+        "tag": "v1.0.7"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.6",
+        "tag": "v1.0.6"
+      },
+      {
+        "prerelease": false,
         "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.5",
         "tag": "v1.0.5"
       },
@@ -2296,21 +2311,6 @@
         "prerelease": false,
         "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.4",
         "tag": "v1.0.4"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.3",
-        "tag": "v1.0.3"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.2",
-        "tag": "v1.0.2"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/enchantment-descriptions_horizon/releases/tag/v1.0.1",
-        "tag": "v1.0.1"
       }
     ],
     "enderstorage": [
@@ -2343,55 +2343,55 @@
     "ends_delight": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "expandeddelight": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "factory_blocks": [
@@ -2404,56 +2404,56 @@
     "farmersdelight": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "flesh_to_leather": [],
     "fps_overlay": [
       {
         "prerelease": false,
-        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/world_map_waypoints-0.3.0",
-        "tag": "world_map_waypoints-0.3.0"
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/torchmaster_wasm-0.1.0",
+        "tag": "torchmaster_wasm-0.1.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/waila-0.1.1",
-        "tag": "waila-0.1.1"
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/something_in_the_dark-1.0.0",
+        "tag": "something_in_the_dark-1.0.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/veinsweep-0.6.9",
-        "tag": "veinsweep-0.6.9"
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/sky_orchards-0.1.0",
+        "tag": "sky_orchards-0.1.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/tree_feller-0.2.1",
-        "tag": "tree_feller-0.2.1"
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/sky_gadgets-0.1.0",
+        "tag": "sky_gadgets-0.1.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/transmuta-1.0.1",
-        "tag": "transmuta-1.0.1"
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/skin_cubes-1.0.0",
+        "tag": "skin_cubes-1.0.0"
       }
     ],
     "functionalstorage": [
@@ -2552,28 +2552,28 @@
     "grindenchantments": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "infinity_nexus_core": [
@@ -2633,6 +2633,11 @@
     "integrateddynamics": [
       {
         "prerelease": false,
+        "source": "https://github.com/AdLf0208/integrated_dynamics/releases/tag/integrateddynamics-0.2.50",
+        "tag": "integrateddynamics-0.2.50"
+      },
+      {
+        "prerelease": false,
         "source": "https://github.com/AdLf0208/integrated_dynamics/releases/tag/integrateddynamics-0.2.49",
         "tag": "integrateddynamics-0.2.49"
       },
@@ -2650,14 +2655,14 @@
         "prerelease": false,
         "source": "https://github.com/AdLf0208/integrated_dynamics/releases/tag/integrateddynamics-0.2.45",
         "tag": "integrateddynamics-0.2.45"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/AdLf0208/integrated_dynamics/releases/tag/integrateddynamics-0.2.44",
-        "tag": "integrateddynamics-0.2.44"
       }
     ],
     "inventory_hud_next": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Reizyk/inventory-hud-next/releases/tag/v1.0.1",
+        "tag": "v1.0.1"
+      },
       {
         "prerelease": false,
         "source": "https://github.com/Reizyk/inventory-hud-next/releases/tag/v1.0.0",
@@ -2782,6 +2787,11 @@
     "kotost_gems": [
       {
         "prerelease": false,
+        "source": "https://github.com/Leks2000/kotost-skilltree/releases/tag/v0.7.2",
+        "tag": "v0.7.2"
+      },
+      {
+        "prerelease": false,
         "source": "https://github.com/Leks2000/kotost-skilltree/releases/tag/v0.2.0",
         "tag": "v0.2.0"
       },
@@ -2873,18 +2883,28 @@
     "mekanism": [
       {
         "prerelease": true,
-        "source": "https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.2",
-        "tag": "v0.1.0-experimental.2"
+        "source": "https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-rc.4",
+        "tag": "v0.1.0-rc.4"
       },
       {
         "prerelease": true,
-        "source": "https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-experimental.1",
-        "tag": "v0.1.0-experimental.1"
+        "source": "https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-rc.3",
+        "tag": "v0.1.0-rc.3"
       },
       {
         "prerelease": true,
-        "source": "https://github.com/allenplay7/horizon-infinity/releases/tag/native-input-0342a42",
-        "tag": "native-input-0342a42"
+        "source": "https://github.com/allenplay7/horizon-infinity/releases/tag/launcher-0.1.0-rc.1",
+        "tag": "launcher-0.1.0-rc.1"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-rc.2",
+        "tag": "v0.1.0-rc.2"
+      },
+      {
+        "prerelease": true,
+        "source": "https://github.com/allenplay7/horizon-infinity/releases/tag/v0.1.0-rc.1",
+        "tag": "v0.1.0-rc.1"
       }
     ],
     "mekanismtools": [
@@ -3012,28 +3032,28 @@
     "nethersdelight": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "netherstarrecipe": [
@@ -3058,6 +3078,11 @@
     "occultism_horizon": [
       {
         "prerelease": true,
+        "source": "https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.14.1-alpha.1",
+        "tag": "v0.14.1-alpha.1"
+      },
+      {
+        "prerelease": true,
         "source": "https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.14.0-alpha.1",
         "tag": "v0.14.0-alpha.1"
       },
@@ -3075,92 +3100,87 @@
         "prerelease": true,
         "source": "https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.12.2-alpha.1",
         "tag": "v0.12.2-alpha.1"
-      },
-      {
-        "prerelease": true,
-        "source": "https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.12.1-alpha.1",
-        "tag": "v0.12.1-alpha.1"
       }
     ],
     "oceansdelight": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "papillon_combat": [
       {
         "prerelease": false,
-        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_kill-1.1.0",
-        "tag": "papillon_kill-1.1.0"
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/something_in_the_dark-1.0.0",
+        "tag": "something_in_the_dark-1.0.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_combat-1.1.0",
-        "tag": "papillon_combat-1.1.0"
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/realistic_drops-1.0.0",
+        "tag": "realistic_drops-1.0.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/1.0.7",
-        "tag": "1.0.7"
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/rarity_tooltips-1.0.0",
+        "tag": "rarity_tooltips-1.0.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_kill-1.0.0",
-        "tag": "papillon_kill-1.0.0"
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_kill-1.1.8",
+        "tag": "papillon_kill-1.1.8"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_compass-1.0.0",
-        "tag": "papillon_compass-1.0.0"
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_end-1.0.6",
+        "tag": "papillon_end-1.0.6"
       }
     ],
     "papillon_compass": [
       {
         "prerelease": false,
-        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_kill-1.1.0",
-        "tag": "papillon_kill-1.1.0"
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/something_in_the_dark-1.0.0",
+        "tag": "something_in_the_dark-1.0.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_combat-1.1.0",
-        "tag": "papillon_combat-1.1.0"
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/realistic_drops-1.0.0",
+        "tag": "realistic_drops-1.0.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/1.0.7",
-        "tag": "1.0.7"
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/rarity_tooltips-1.0.0",
+        "tag": "rarity_tooltips-1.0.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_kill-1.0.0",
-        "tag": "papillon_kill-1.0.0"
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_kill-1.1.8",
+        "tag": "papillon_kill-1.1.8"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_compass-1.0.0",
-        "tag": "papillon_compass-1.0.0"
+        "source": "https://github.com/fluxxy33/fluxxy-pvp-pack/releases/tag/papillon_end-1.0.6",
+        "tag": "papillon_end-1.0.6"
       }
     ],
     "particlerain": [
@@ -3200,55 +3220,55 @@
     "radiantgear": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "refined_storage_horizon": [
       {
         "prerelease": false,
-        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.4.0",
-        "tag": "v2.4.0"
+        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.6.4",
+        "tag": "v2.6.4"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.3.1",
-        "tag": "v2.3.1"
+        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.6.1",
+        "tag": "v2.6.1"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.3.0",
-        "tag": "v2.3.0"
+        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.6.0",
+        "tag": "v2.6.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.1.9",
-        "tag": "v2.1.9"
+        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.5.0",
+        "tag": "v2.5.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.1.8",
-        "tag": "v2.1.8"
+        "source": "https://github.com/redere1234/refined-storage-horizon/releases/tag/v2.4.3",
+        "tag": "v2.4.3"
       }
     ],
     "regions_unexplored": [
@@ -3386,6 +3406,21 @@
     "shulkerboxtooltip_hzn": [
       {
         "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.6",
+        "tag": "v1.0.6"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.5",
+        "tag": "v1.0.5"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.4",
+        "tag": "v1.0.4"
+      },
+      {
+        "prerelease": false,
         "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.3",
         "tag": "v1.0.3"
       },
@@ -3393,21 +3428,6 @@
         "prerelease": false,
         "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.2",
         "tag": "v1.0.2"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.1",
-        "tag": "v1.0.1"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v1.0.0",
-        "tag": "v1.0.0"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon/releases/tag/v0.1.11",
-        "tag": "v0.1.11"
       }
     ],
     "silentgems": [
@@ -3481,6 +3501,16 @@
     "snaplook": [
       {
         "prerelease": false,
+        "source": "https://github.com/Kartvya69/SnapLook/releases/tag/v0.1.3",
+        "tag": "v0.1.3"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Kartvya69/SnapLook/releases/tag/v0.1.2",
+        "tag": "v0.1.2"
+      },
+      {
+        "prerelease": false,
         "source": "https://github.com/Kartvya69/SnapLook/releases/tag/v0.1.1",
         "tag": "v0.1.1"
       },
@@ -3520,58 +3550,73 @@
     "things": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "toms_storage": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "totemcounter": [
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.2.1",
+        "tag": "v1.2.1"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.2.0",
+        "tag": "v1.2.0"
+      },
+      {
+        "prerelease": false,
+        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.9",
+        "tag": "v1.1.9"
+      },
       {
         "prerelease": false,
         "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.8",
@@ -3581,21 +3626,6 @@
         "prerelease": false,
         "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.7",
         "tag": "v1.1.7"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.6",
-        "tag": "v1.1.6"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.5",
-        "tag": "v1.1.5"
-      },
-      {
-        "prerelease": false,
-        "source": "https://github.com/Xileon-exe/Totem-Counter_horizon/releases/tag/v1.1.4",
-        "tag": "v1.1.4"
       }
     ],
     "towns_and_towers_horizon": [
@@ -3608,55 +3638,55 @@
     "trinketlantern": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "trinkets": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "underground_villages": [
@@ -3679,28 +3709,28 @@
     "universalbonemeal": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "useful_armory": [
@@ -3967,59 +3997,95 @@
     "yungsbridges": [
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.2",
-        "tag": "yungsbridges-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/yungsbridges-v0.4.3",
+        "tag": "yungsbridges-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.4",
-        "tag": "universalgraves-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalgraves-v0.4.5",
+        "tag": "universalgraves-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.2",
-        "tag": "universalbonemeal-v0.4.2"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/universalbonemeal-v0.4.3",
+        "tag": "universalbonemeal-v0.4.3"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.4",
-        "tag": "trinkets-v0.4.4"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinkets-v0.4.5",
+        "tag": "trinkets-v0.4.5"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/lavoide/horizon-ports/releases/tag/trinketlantern-v1.0.1-horizon.3",
-        "tag": "trinketlantern-v1.0.1-horizon.3"
+        "source": "https://github.com/lavoide/horizon-ports/releases/tag/toocheap-v0.4.3",
+        "tag": "toocheap-v0.4.3"
       }
     ],
     "zoom": [
       {
         "prerelease": false,
-        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/world_map_waypoints-0.3.0",
-        "tag": "world_map_waypoints-0.3.0"
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/torchmaster_wasm-0.1.0",
+        "tag": "torchmaster_wasm-0.1.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/waila-0.1.1",
-        "tag": "waila-0.1.1"
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/something_in_the_dark-1.0.0",
+        "tag": "something_in_the_dark-1.0.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/veinsweep-0.6.9",
-        "tag": "veinsweep-0.6.9"
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/sky_orchards-0.1.0",
+        "tag": "sky_orchards-0.1.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/tree_feller-0.2.1",
-        "tag": "tree_feller-0.2.1"
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/sky_gadgets-0.1.0",
+        "tag": "sky_gadgets-0.1.0"
       },
       {
         "prerelease": false,
-        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/transmuta-1.0.1",
-        "tag": "transmuta-1.0.1"
+        "source": "https://github.com/horizon-rust/horizon-mods/releases/tag/skin_cubes-1.0.0",
+        "tag": "skin_cubes-1.0.0"
       }
     ]
   },
   "updates": {
+    "ae2_horizon": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "e59727172ba0e78b1485a800f57bfc94beb6c7e72cea38a3c349c199c1f18445",
+      "size": 7256961,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/ae2_horizon-0.8.7-preview.13.2/ae2_horizon-0.8.7-preview.13.2.hmod",
+      "version": "0.8.7-preview.13.2"
+    },
+    "appleskin_plus": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "e97c480583681d9f9b0269be6ac7242bd1704801f4513be00e50dbc65f5de918",
+      "size": 4262139,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/appleskin_plus-2.0.4/appleskin_plus.hmod",
+      "version": "2.0.4"
+    },
+    "betterpingdisplay": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "6c4499e4ed514fef0ee8c986dc03b336990c67fcf460b7b7537b1dd2654d6150",
+      "size": 4199746,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/betterpingdisplay-1.0.5/betterpingdisplay.hmod",
+      "version": "1.0.5"
+    },
+    "boatiview": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "efc11ab8cc3fde792cc4822c15f11e9bd03b8b76af672253047c81663bd6fd00",
+      "size": 4368587,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/boatiview-1.0.6/boatiview.hmod",
+      "version": "1.0.6"
+    },
     "compact_blocks": {
       "api": "0.2",
       "game": "26.4.1",
@@ -4028,6 +4094,42 @@
       "size": 133133,
       "url": "https://github.com/horizon-rust/horizon-mods/releases/download/compact_blocks-0.1.1/compact_blocks-0.1.1.hmod",
       "version": "0.1.1"
+    },
+    "craftingpad": {
+      "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "f6086a1e518c475e08f102b5a8b8298c48ffdb20acc9db67239080bbad5b4ac2",
+      "size": 7867,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/craftingpad-0.4.2/craftingpad.hmod",
+      "version": "0.4.2"
+    },
+    "easymagic": {
+      "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "39129c1466c88da9fc22eb53cec6215769cbf3e30e65092da8d117259126abe4",
+      "size": 22368,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/easymagic-0.4.4/easymagic.hmod",
+      "version": "0.4.4"
+    },
+    "ench_desc": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "cc9914224c985c5072248c37aa990cc21bbdafe0ec5c8e84facfeb12863db29b",
+      "size": 4346172,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/ench_desc-1.0.8/enchantment_descriptions.hmod",
+      "version": "1.0.8"
+    },
+    "grindenchantments": {
+      "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "e7a27558b08e32d077cc4ddd7e4efac31985779f50fb924a5ee188ef23e22f25",
+      "size": 37002,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/grindenchantments-0.4.3/grindenchantments.hmod",
+      "version": "0.4.3"
     },
     "infinity_nexus_core": {
       "api": "0.2",
@@ -4047,14 +4149,113 @@
       "url": "https://github.com/horizon-rust/horizon-mods/releases/download/infinity_nexus_miner-1.0.3/infinity_nexus_miner.hmod",
       "version": "1.0.3"
     },
+    "inventory_hud_next": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-30",
+      "sha256": "4c5a75585ad087f6369249aa89e369ada2d8e3396d29b0cb3b0fb12c041cf71d",
+      "size": 4237702,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/inventory_hud_next-1.0.1/inventory_hud_next-1.0.1.hmod",
+      "version": "1.0.1"
+    },
     "papillon_combat": {
       "api": "0.2",
       "game": "26.4.1",
-      "published": "2026-12-26",
-      "sha256": "2c70afe7ffbf71e9b2c79a86a04cc667d68af717f4f24d44a656d04740f49239",
-      "size": 4212972,
-      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_combat-1.1.0/papillon_combat-1.1.0.hmod",
-      "version": "1.1.0"
+      "published": "2026-12-30",
+      "sha256": "5805aabfe6550ba9ae6f911b7697893f669c4c4e1a88edfe9073ebecdeff3d00",
+      "size": 4374379,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_combat-1.1.5/papillon_combat-1.1.5.hmod",
+      "version": "1.1.5"
+    },
+    "papillon_compass": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-30",
+      "sha256": "17cdd9136d53f5b69a3c6f5bd2c5f2bdae3699c372c1edbdfe5da6c573425c9f",
+      "size": 4449496,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/papillon_compass-1.0.5/papillon_compass-1.0.5.hmod",
+      "version": "1.0.5"
+    },
+    "radiantgear": {
+      "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "41e1f28811170500a335ec907d46d444ddc3d9a5bcd37483d0427ad2bdc4f182",
+      "size": 23476,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/radiantgear-0.4.3/radiantgear.hmod",
+      "version": "0.4.3"
+    },
+    "shulkerboxtooltip_hzn": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "c34bf72c2e7fb291491960ece79f95c2924c7a2ea099a6e92ebf889df1182b2b",
+      "size": 4315248,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/shulkerboxtooltip_hzn-1.0.6/shulkerboxtooltip_hzn.hmod",
+      "version": "1.0.6"
+    },
+    "snaplook": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-29",
+      "sha256": "40eb6e0f525a3f3421f547b985547757690b81d16e2c7ff28935d4c1715d1889",
+      "size": 4332409,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/snaplook-0.1.3/snaplook.hmod",
+      "version": "0.1.3"
+    },
+    "things": {
+      "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "94a090f2411f65cb224082946498ca36ba02728899cc95cb4350610a6dc44232",
+      "size": 301940,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/things-0.4.4/things.hmod",
+      "version": "0.4.4"
+    },
+    "totemcounter": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "44739021d4078f596a0a582a14edccce4cd224280a996935b5d726ef1a6365e6",
+      "size": 4284556,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/totemcounter-1.2.1/totem_counter.hmod",
+      "version": "1.2.1"
+    },
+    "trinkets": {
+      "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "b270850724102de141ac42f2c0d897fc69374ec7dc26ad2b0e6a3e1f235f5482",
+      "size": 34011,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/trinkets-0.4.5/trinkets.hmod",
+      "version": "0.4.5"
+    },
+    "universalbonemeal": {
+      "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "45f13441e6e9ededb9be44390475bd45e2486ae9292d62795906913a45058b90",
+      "size": 16484,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/universalbonemeal-0.4.3/universalbonemeal.hmod",
+      "version": "0.4.3"
+    },
+    "yungsbridges": {
+      "api": "native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c",
+      "game": "26.4.1",
+      "published": "2026-12-28",
+      "sha256": "e147893f793dd66b08672cd39cfbe25c099b2d1f3f5c26d89fe28f1a1d28696a",
+      "size": 76689,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/yungsbridges-0.4.3/yungsbridges.hmod",
+      "version": "0.4.3"
+    },
+    "zoom": {
+      "api": "0.2",
+      "game": "26.4.1",
+      "published": "2026-12-29",
+      "sha256": "25dc3941c5e3b4c4649ae823732d5b8fbb7958e99e7de8c9cb0035d53e1a5b2a",
+      "size": 4190490,
+      "url": "https://github.com/horizon-rust/horizon-mods/releases/download/zoom-3.1.0/zoom-3.1.0.hmod",
+      "version": "3.1.0"
     }
   },
   "upstream_native": {
@@ -4087,19 +4288,27 @@
     ],
     "mekanism": [
       {
-        "newer_releases": [],
-        "pinned_digest_verified": true,
         "pinned_tag": "native-input-0342a42",
-        "status": "no_newer_release_seen",
+        "recent_matching_releases": [],
+        "status": "pinned_release_not_seen",
         "version": "0.4.0+hz.0342a42"
       }
     ],
     "occultism_horizon": [
       {
-        "newer_releases": [],
+        "newer_releases": [
+          {
+            "assets": [
+              "occultism_horizon-0.14.1-alpha.1.hmod"
+            ],
+            "prerelease": true,
+            "source": "https://github.com/Dawnforger/occultism-horizon/releases/tag/v0.14.1-alpha.1",
+            "tag": "v0.14.1-alpha.1"
+          }
+        ],
         "pinned_digest_verified": true,
         "pinned_tag": "v0.14.0-alpha.1",
-        "status": "no_newer_release_seen",
+        "status": "release_leads",
         "version": "0.14.0-alpha.1"
       }
     ]
