@@ -3178,6 +3178,15 @@
       "url": "https://www.curseforge.com/minecraft/mc-mods/pams-harvestcraft-2-trees"
     },
     {
+      "fileID": 5546996,
+      "isLocked": false,
+      "name": "Papyrus Config Library",
+      "projectID": 438332,
+      "required": true,
+      "slug": "papyrus-config-lib",
+      "url": "https://www.curseforge.com/minecraft/mc-mods/papyrus-config-lib"
+    },
+    {
       "fileID": 7730942,
       "isLocked": false,
       "name": "Patchouli",
@@ -3941,15 +3950,6 @@
       "required": true,
       "slug": "super-factory-manager",
       "url": "https://www.curseforge.com/minecraft/mc-mods/super-factory-manager"
-    },
-    {
-      "fileID": 5546996,
-      "isLocked": false,
-      "name": "SuperMartijn642's Config Lib",
-      "projectID": 438332,
-      "required": true,
-      "slug": "supermartijn642s-config-lib",
-      "url": "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib"
     },
     {
       "fileID": 10414239,

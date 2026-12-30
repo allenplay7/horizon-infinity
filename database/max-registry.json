@@ -196,7 +196,7 @@
       }
     },
     "invalid_registry_versions": {},
-    "index_sha256": "11c8b077b956c1650c77d2d2e45ade33e7c405d9bb4c42192d61f717208a7ad5",
+    "index_sha256": "a465d551a26dafed0fb8c29353f03254d8ffc4dc9b133c41093d67d550b53c8e",
     "editions": [
       {
         "id": "horizon_infinity",
@@ -952,7 +952,7 @@
         "name": "Papillon Combat Animations",
         "kind": "mod",
         "required": "1.0.0",
-        "current": "1.1.0",
+        "current": "1.1.5",
         "reason": null,
         "signing_key_registered": true
       },
@@ -961,7 +961,7 @@
         "name": "Papillon Compass",
         "kind": "mod",
         "required": "1.0.0",
-        "current": "1.0.0",
+        "current": "1.0.5",
         "reason": null,
         "signing_key_registered": true
       },

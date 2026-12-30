@@ -77,10 +77,12 @@
     ],
     "name": "Advanced Peripherals",
     "note": "",
-    "ports": [],
+    "ports": [
+      "advancedperipherals"
+    ],
     "projectID": 431725,
     "slug": "advanced-peripherals",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -271,10 +273,12 @@
     ],
     "name": "Apotheosis",
     "note": "",
-    "ports": [],
+    "ports": [
+      "apotheosis"
+    ],
     "projectID": 313970,
     "slug": "apotheosis",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
@@ -762,7 +766,8 @@
     "name": "Botany Pots",
     "note": "",
     "ports": [
-      "botanypots"
+      "botanypots",
+      "botanypots_wasm"
     ],
     "projectID": 353928,
     "slug": "botany-pots",
@@ -4097,6 +4102,15 @@
     "status": "Missing"
   },
   {
+    "java": [],
+    "name": "Papyrus Config Library",
+    "note": "",
+    "ports": [],
+    "projectID": 438332,
+    "slug": "papyrus-config-lib",
+    "status": "Missing"
+  },
+  {
     "java": [
       "patchouli"
     ],
@@ -5099,15 +5113,6 @@
     "status": "Experimental"
   },
   {
-    "java": [],
-    "name": "SuperMartijn642's Config Lib",
-    "note": "",
-    "ports": [],
-    "projectID": 438332,
-    "slug": "supermartijn642s-config-lib",
-    "status": "Missing"
-  },
-  {
     "java": [
       "supermartijn642corelib"
     ],
@@ -5315,7 +5320,8 @@
     "name": "Torchmaster",
     "note": "",
     "ports": [
-      "torchmaster"
+      "torchmaster",
+      "torchmaster_wasm"
     ],
     "projectID": 254268,
     "slug": "torchmaster",
@@ -5365,10 +5371,12 @@
     ],
     "name": "Trash Cans",
     "note": "",
-    "ports": [],
+    "ports": [
+      "trashcans"
+    ],
     "projectID": 394535,
     "slug": "trash-cans",
-    "status": "Missing"
+    "status": "Experimental"
   },
   {
     "java": [
