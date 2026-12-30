@@ -14,11 +14,11 @@ jobs:
       matrix:
         include:
           - issue: 29712
-            sha: ea0813e8ec80d69a62e59c0db3595c2941b253f3
+            sha: 4961e5c33915ecf642f449be14fdc4d8a793ae0d
           - issue: 29713
-            sha: 5d817a6441b0244ef8f3ed7c3890b30a0c48ba2f
+            sha: 6e0ae1515b944cc12fbabb2e5e67bd0ed2c8efe5
     env:
-      REVIEW_BASE: 42ff4a523094b537a94fd24d7ad9fbe9fc6c2422
+      REVIEW_BASE: 02d89ac248db5a6711d14b6dcb336e08a52f7cc0
       CARGO_INCREMENTAL: '0'
       RUSTUP_TOOLCHAIN: stable
       HORIZON_NO_SCCACHE: '1'
@@ -122,10 +122,10 @@ jobs:
       matrix:
         include:
           - issue: 29712
-            sha: ea0813e8ec80d69a62e59c0db3595c2941b253f3
+            sha: 4961e5c33915ecf642f449be14fdc4d8a793ae0d
           - issue: 29713
-            sha: 5d817a6441b0244ef8f3ed7c3890b30a0c48ba2f
+            sha: 6e0ae1515b944cc12fbabb2e5e67bd0ed2c8efe5
     uses: ./.github/workflows/worldgen-author-check.yml
     with:
       candidate: ${{ matrix.sha }}
-      base: 42ff4a523094b537a94fd24d7ad9fbe9fc6c2422
+      base: 02d89ac248db5a6711d14b6dcb336e08a52f7cc0
