@@ -16,7 +16,7 @@ All three modules target Horizon API 0.2 and Minecraft 26.4.1 on both client and
 - [Expedition chapters](../../progression/chapters.json) and the [advancement builder](../../tools/quests.py) supply the milestones.
 - The [Max builder](../../tools/max_registry_content.py) combines these sources, updates the Core dependency for the two extra milestones and writes the new pack. It embeds no third-party mod archives in the pack.
 
-See the [project license](../../LICENSE) for the current terms. The registry manifest license alone does not grant permission to redistribute these modules or their sprites. Draft records use a pending license identifier by default.
+See the [project license](../../LICENSE) for the MIT grant covering original Infinity module code, data and sprites owned by the project. Third-party material retains its own terms. Draft records still use a pending license identifier by default; use `--approved-mit` only after reviewing the particular payload and confirming its material is covered by the grant. Include all applicable notices with any distribution.
 
 ## Build and check a private copy
 
