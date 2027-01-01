@@ -27,7 +27,9 @@ In private Max 119.8.38, press **J → 6** and open **Arcane network**. Press **
 
 In our [two-station test](../tests/max-crusher-concurrent.json) the Janitor delivered a prismarine shard between the iron pickup and dust drop. In a [separate test](../tests/max-crusher-guests.json) one player supplied iron and another collected the dust. Both used existing spirits with the summoner offline on a local dedicated server. We supplied the inputs and used teleports.
 
-**Returning after a disconnect** — Go back to both circles and wait until the spirits appear before dropping new items. In our [reconnect test](../tests/max-crusher-rejoin.json) both areas unloaded, one guest left and rejoined, and both spirits worked again after the guests returned. The pickup check timed out because the player stood 0.375 blocks higher than expected. The saved chest held the shard and the player's saved inventory held two iron dust. We haven't tested summoning new spirits together or processing items while away.
+**Returning after a disconnect** — Go back to both circles and wait until the spirits appear before dropping new items. In our [live reconnect test](../tests/max-crusher-rejoin-live.json), both areas unloaded and one guest left and rejoined. After the players returned, the Janitor delivered a shard in about 8 seconds. The other guest collected both iron dust about 24 seconds into the test. The chest and both inventories matched after shutdown.
+
+Our [first run](../tests/max-crusher-rejoin.json) timed out on a height difference of 0.375 blocks even though the save contained the right items. The repeat checked both proximity and the exact inventory. We supplied the drops after returning. We haven't tested summoning new spirits together or processing items while away.
 
 ## Track personal loot
 

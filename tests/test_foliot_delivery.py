@@ -1,6 +1,7 @@
 """Compare the two guides with the ritual used for the saved delivery test."""
 from collections import Counter
 import json
+import math
 from pathlib import Path
 import re
 import unittest
@@ -96,6 +97,26 @@ class FoliotDeliveryTests(unittest.TestCase):
         times = trial["seconds"]
         self.assertLess(times["iron_taken"], times["delivered_shard"])
         self.assertLess(times["delivered_shard"], times["two_dust"])
+
+    def test_reconnect_replay_checks_live_pickup_and_save(self):
+        first = load("tests/max-crusher-rejoin.json")
+        replay = load("tests/max-crusher-rejoin-live.json")
+        for key in ("version", "sha256", "engine", "server_mods", "client_mods", "guests",
+                    "connected_after_quit", "rejoined", "restored_location", "observed", "after", "saved_inventories"):
+            self.assertEqual(replay[key], first[key], key)
+        for key in ("owner_offline", "owner_data_unchanged", "previous_worlds_preserved",
+                    "all_exits_clean", "config_restored"):
+            self.assertIs(replay[key], True, key)
+        self.assertEqual(replay["decode_errors"], 0)
+        times = replay["seconds"]
+        events = ("threw_iron", "iron_taken", "threw_shard", "both_spirits_seen", "delivered_shard",
+                  "crusher_still_processing", "two_dust", "collected")
+        for first_event, second in zip(events, events[1:]):
+            self.assertLess(times[first_event], times[second])
+        target, live, saved = (replay["pickup"][key] for key in ("target", "observed", "saved"))
+        self.assertLessEqual(math.hypot(target[0] - live[0], target[2] - live[2]), 0.75)
+        self.assertLessEqual(abs(target[1] - live[1]), 0.75)
+        self.assertLess(math.dist(live, saved), 0.75)
 
     def test_crusher_consumes_the_listed_offerings_and_doubles_three_metals(self):
         guide = load("tests/max-foliot-crusher.json")
