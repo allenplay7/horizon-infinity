@@ -1,0 +1,43 @@
+{
+  "version": "0.1.0-experimental.119.8.38",
+  "sha256": "01be0ded3fee004f08b36bbdb8d1c26ad5929640ce944165a4116ec828ceb26d",
+  "base": "nightly-2026-12-28-a397cae",
+  "interface": "CLI",
+  "catalog": "private",
+  "drive": "Windows",
+  "observation": {
+    "archive": "infinity_expedition_mechanical-0.1.1-ae2qa.3.hmod",
+    "stage": 46,
+    "final_units": 247,
+    "temporary_units": 260,
+    "registered_after_failure": false,
+    "os_error": 3
+  },
+  "runs": [
+    {
+      "launcher": "0.2.179",
+      "launcher_sha256": "c4b8aed0807f77f1fabd5f996f00ac749f2640fbfafa1567f362d7a5ee769ae9",
+      "mode": "retry",
+      "game_units": 116,
+      "verified": 119,
+      "enabled": 86,
+      "native_held": 33,
+      "selected_after_import": false,
+      "selected_after_restart": true,
+      "pin_retained": true
+    },
+    {
+      "launcher": "0.2.180",
+      "launcher_sha256": "66ea0a7b2fa9d4b6fa85a6fa29c3168d100ba063eee93948c0d92130db9b31ae",
+      "mode": "fresh",
+      "game_units": 116,
+      "verified": 119,
+      "enabled": 86,
+      "native_held": 33,
+      "selected_after_import": false,
+      "selected_after_restart": true,
+      "pin_retained": true
+    }
+  ],
+  "scope": "Stock Windows CLI against the Max .38 catalog. The retry used the same unregistered profile. Both imports used an extended-length game path, followed by explicit selection and another process using the ordinary path. No login or native approval. The temporary filename length was confirmed separately with the matching Rust download functions."
+}

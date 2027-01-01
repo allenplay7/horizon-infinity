@@ -2,7 +2,7 @@
 from hashlib import sha256, sha512
 from io import BytesIO
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import runpy
 from subprocess import CompletedProcess
 from tempfile import TemporaryDirectory
@@ -11,6 +11,72 @@ from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
 TOOL = runpy.run_path(str(Path(__file__).resolve().parents[1] / "tools/max_import.py"))
+
+
+class MaxDownloadPathTests(unittest.TestCase):
+    def setUp(self):
+        self.leaf = "infinity_expedition_mechanical-0.1.1-ae2qa.3.hmod"
+        self.index = {"projects": [{"kind": "mod", "versions": [{"file": {"name": self.leaf}}]}]}
+
+    def test_long_path_retry_and_new_install_match_the_current_trial(self):
+        report = json.loads((Path(__file__).parent / "max-import-windows.json").read_bytes())
+        candidate = TOOL["TAB"]["metadata"]("atlas-crusher")
+        for key in ("version", "sha256", "base"):
+            self.assertEqual(report[key], candidate[key])
+        self.assertEqual((report["catalog"], report["interface"]), ("private", "CLI"))
+        failure = report["observation"]
+        self.assertEqual(failure["archive"], self.leaf)
+        self.assertFalse(failure["registered_after_failure"])
+        self.assertEqual((failure["stage"], failure["final_units"], failure["temporary_units"]), (46, 247, 260))
+        self.assertEqual([(r["mode"], r["launcher"]) for r in report["runs"]],
+                         [("retry", "0.2.179"), ("fresh", "0.2.180")])
+        for row in report["runs"]:
+            self.assertEqual((row["game_units"], row["verified"], row["enabled"], row["native_held"]),
+                             (116, 119, 86, 33))
+            self.assertFalse(row["selected_after_import"])
+            self.assertTrue(row["selected_after_restart"] and row["pin_retained"])
+
+    def test_temporary_file_can_exceed_the_limit_when_destination_fits(self):
+        game = PureWindowsPath("C:/" + "a" * 108 + "/game")
+        folder = game / "horizon-packs" / TOOL["PACK"] / "home/mod-browser/downloads/.tmpXXXXXX/step-46"
+        self.assertEqual(len(str(folder / self.leaf)), 247)
+        self.assertEqual(len(str(folder / f".{self.leaf}.XXXXXX.part")), 260)
+        extended = TOOL["windows_game_path"](game, self.index)
+        self.assertEqual(extended, "\\\\?\\" + str(game))
+        self.assertEqual(TOOL["windows_game_path"](PureWindowsPath(extended), self.index), extended)
+
+    def test_count_windows_code_units_and_allow_three_digit_steps(self):
+        plain = PureWindowsPath("C:/" + "a" * 106 + "/game")
+        pair = PureWindowsPath("C:/" + "a" * 105 + "\U0001f320/game")
+        self.assertEqual(len(str(plain)), len(str(pair)))
+        self.assertEqual(TOOL["windows_game_path"](plain, self.index), str(plain))
+        self.assertEqual(TOOL["windows_game_path"](pair, self.index), "\\\\?\\" + str(pair))
+
+    def test_short_game_and_network_paths_keep_their_spelling(self):
+        for path in ("C:/Players/Max1838/game", "//test/share/" + "a" * 115):
+            root = PureWindowsPath(path)
+            self.assertEqual(TOOL["windows_game_path"](root, self.index), str(root))
+
+    def test_same_folder_accepts_the_launcher_path_without_accepting_missing_locations(self):
+        with TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            other = Mock()
+            other.resolve.return_value = Path(tmp) / "other-spelling"
+            other.is_dir.return_value = True
+            other.samefile.return_value = True
+            self.assertTrue(TOOL["same_home"](other, home))
+            other.samefile.assert_called_once_with(home)
+            other.samefile.side_effect = FileNotFoundError()
+            self.assertFalse(TOOL["same_home"](other, home))
+
+    def test_reject_directory_mismatch_even_if_final_component_matches(self):
+        with TemporaryDirectory() as tmp:
+            left, right = (Path(tmp) / part / "home" for part in ("one", "two"))
+            left.mkdir(parents=True)
+            right.mkdir(parents=True)
+            row = {"id": TOOL["INSTANCE"], "kind": "pack", "home": str(left)}
+            with self.assertRaisesRegex(ValueError, "unexpected directory"):
+                TOOL["installed_instance"]([row], right)
 
 
 class MaxNightlyPinTests(unittest.TestCase):

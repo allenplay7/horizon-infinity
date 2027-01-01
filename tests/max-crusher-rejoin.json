@@ -1,0 +1,55 @@
+{
+  "version": "0.1.0-experimental.119.8.38",
+  "sha256": "01be0ded3fee004f08b36bbdb8d1c26ad5929640ce944165a4116ec828ceb26d",
+  "engine": "native-a397cae-3a0ed59ad36f",
+  "server_mods": 104,
+  "client_mods": 119,
+  "guests": [
+    "CrusherFeeder",
+    "CrusherCollector"
+  ],
+  "connected_after_quit": [
+    "CrusherFeeder"
+  ],
+  "rejoined": "CrusherCollector",
+  "restored_location": [
+    9.5,
+    239,
+    185.5
+  ],
+  "owner_offline": true,
+  "owner_data_unchanged": true,
+  "all_exits_clean": true,
+  "decode_errors": 0,
+  "observed": [
+    "01-initial-load",
+    "02-unloaded",
+    "03-unloaded-after-disconnect",
+    "04-unloaded-after-rejoin",
+    "05-reloaded"
+  ],
+  "after": {
+    "minecraft:amethyst_shard": 1,
+    "minecraft:emerald": 1,
+    "minecraft:wheat_seeds": 2,
+    "occultism:otherworld_sapling": 1,
+    "minecraft:prismarine_shard": 1
+  },
+  "saved_inventories": {
+    "CrusherFeeder": {
+      "mekanism:dust_iron": 2
+    },
+    "CrusherCollector": {}
+  },
+  "seconds": {
+    "threw_iron": 0.04,
+    "iron_taken": 7.397,
+    "threw_shard": 7.537,
+    "both_spirits_seen": 9.382,
+    "delivered_shard": 12.267,
+    "crusher_still_processing": 12.284,
+    "two_dust": 26.746
+  },
+  "live_check": "Timed out waiting for the exact pickup position. The saved player stood 0.375 blocks above the target. Verified the actual deposit and pickup from disk after shutdown.",
+  "scope": "Dedicated local Survival copy with supplied raw iron, a shard, teleports and a remote glass shelter. Two spirits reloaded after the guests returned. No claim of processing while unloaded."
+}

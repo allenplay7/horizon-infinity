@@ -80,6 +80,23 @@ class FoliotDeliveryTests(unittest.TestCase):
         for first, second in zip(events, events[1:]):
             self.assertLess(times[first], times[second])
 
+    def test_guests_return_to_both_stations_after_chunk_unload_and_rejoin(self):
+        trial = load("tests/max-crusher-rejoin.json")
+        prior = load("tests/max-crusher-concurrent.json")
+        for key in ("version", "sha256", "engine", "server_mods", "after"):
+            self.assertEqual(trial[key], prior[key])
+        self.assertEqual(trial["observed"], ["01-initial-load", "02-unloaded", "03-unloaded-after-disconnect",
+                                              "04-unloaded-after-rejoin", "05-reloaded"])
+        self.assertEqual((trial["client_mods"], trial["decode_errors"]), (119, 0))
+        self.assertTrue(trial["owner_offline"] and trial["owner_data_unchanged"] and trial["all_exits_clean"])
+        crusher_guest = prior["crusher"]["feeder"]
+        self.assertEqual(trial["connected_after_quit"], [crusher_guest])
+        self.assertEqual(trial["rejoined"], prior["janitor_guest"])
+        self.assertEqual(trial["saved_inventories"], {crusher_guest: prior["crusher"]["output"], trial["rejoined"]: {}})
+        times = trial["seconds"]
+        self.assertLess(times["iron_taken"], times["delivered_shard"])
+        self.assertLess(times["delivered_shard"], times["two_dust"])
+
     def test_crusher_consumes_the_listed_offerings_and_doubles_three_metals(self):
         guide = load("tests/max-foliot-crusher.json")
         for key in ("engine", "version", "sha256", "pattern"):

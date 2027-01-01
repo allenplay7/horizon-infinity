@@ -25,7 +25,9 @@ In private Max 119.8.38, press **J → 6** and open **Arcane network**. Press **
 3. While the Crusher works, have the other player drop a single test item near the Janitor. Check the bound chest for that item.
 4. Collect the two pieces of Mekanism iron dust at the Crusher and smelt them. Use the journal to mark the Janitor challenge after checking the delivery. The Crusher is optional.
 
-In our [two-station test](../tests/max-crusher-concurrent.json) the Janitor delivered a prismarine shard between the iron pickup and dust drop. In a [separate test](../tests/max-crusher-guests.json) one player supplied iron and another collected the dust. Both used existing spirits with the summoner offline on a local dedicated server. We supplied the inputs and used teleports. New summoning and unloaded areas need separate checks.
+In our [two-station test](../tests/max-crusher-concurrent.json) the Janitor delivered a prismarine shard between the iron pickup and dust drop. In a [separate test](../tests/max-crusher-guests.json) one player supplied iron and another collected the dust. Both used existing spirits with the summoner offline on a local dedicated server. We supplied the inputs and used teleports.
+
+**Returning after a disconnect** — Go back to both circles and wait until the spirits appear before dropping new items. In our [reconnect test](../tests/max-crusher-rejoin.json) both areas unloaded, one guest left and rejoined, and both spirits worked again after the guests returned. The pickup check timed out because the player stood 0.375 blocks higher than expected. The saved chest held the shard and the player's saved inventory held two iron dust. We haven't tested summoning new spirits together or processing items while away.
 
 ## Track personal loot
 

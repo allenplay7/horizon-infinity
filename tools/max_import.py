@@ -204,12 +204,45 @@ def preflight(index, target, *, public_files=None):
     return pack_pin, data
 
 
+def launcher_game_path(game, index):
+    """Allow space for Horizon's temporary downloads in deep Windows profiles."""
+    if os.name != "nt":
+        return str(game)
+    return windows_game_path(game.resolve(), index)
+
+
+def windows_game_path(game, index):
+    # A pack import writes .<archive>.<random>.part in a step directory
+    # before renaming it. Count UTF-16 code units, excluding the trailing NUL.
+    if len(game.drive) != 2 or not game.is_absolute():
+        return str(game)
+    parts = [entry.get("file", {}).get("name", "") for project in index["projects"]
+             if project["kind"] != "modpack" for entry in project["versions"]]
+    leaf = max((len(name.encode("utf-16-le")) // 2 for name in parts if isinstance(name, str)), default=0)
+    staging = game / "horizon-packs" / PACK / "home/mod-browser/downloads/.tmpXXXXXX/step-118/.XXXXXX.part"
+    # One extra dot between the archive name and the random suffix.
+    if len(str(staging).encode("utf-16-le")) // 2 + leaf + 1 >= 260:
+        return "\\\\?\\" + str(game)
+    return str(game)
+
+
+def same_home(actual, expected):
+    if actual.resolve() == expected.resolve():
+        return True
+    # Windows can report a verbatim path for the same existing directory.
+    # Check file identities instead of stripping or trusting a path prefix.
+    try:
+        return actual.is_dir() and expected.is_dir() and actual.samefile(expected)
+    except OSError:
+        return False
+
+
 def installed_instance(rows, home):
     matches = [row for row in rows if row["id"] == INSTANCE]
     if len(matches) != 1:
         raise ValueError(f"Expected one newly registered {INSTANCE} instance, found {len(matches)}")
     entry = matches[0]
-    if entry["kind"] != "pack" or Path(entry["home"]).resolve() != home.resolve():
+    if entry["kind"] != "pack" or not same_home(Path(entry["home"]), home):
         raise ValueError("Launcher registered Max in an unexpected directory")
     return entry
 
@@ -301,7 +334,7 @@ def smoke(launcher, index_path, target, output, *, run=subprocess.run, public_in
     home = game / "horizon-packs" / PACK / "home"
     isolated_index = output / "index.json"
     isolated_index.write_bytes(index_bytes)
-    env = dict(os.environ, HORIZON_HOME=str(game), HORIZON_MOD_INDEX=str(isolated_index),
+    env = dict(os.environ, HORIZON_HOME=launcher_game_path(game, index), HORIZON_MOD_INDEX=str(isolated_index),
                HORIZON_LAUNCHER_HOME=str(output / "launcher"),
                HORIZON_LAUNCHER_LOCATION_FILE=str(output / "location.json"),
                HORIZON_LAUNCHER_NO_SELF_UPDATE="1", HORIZON_NO_KEYCHAIN="1", HORIZON_TELEMETRY_URL="off")

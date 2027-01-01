@@ -6,7 +6,9 @@
 
 Run **Open Max 119.8.38 test** on the QA computer. This opens stock Launcher 0.2.179 with a private three-edition catalog and a separate **Max1838** profile. Choose **Modpacks → Horizon Infinity Max → Import as an instance** once. Select Max on the left, then check Home for 119 installed mods. Choose the Dec 28 Nightly **a397cae** under Instance settings → Installation. Review the 33 native projects before enabling and building the ones you trust. Use a new world or a copy of a save.
 
-The [clean command-line test](../tests/max-crusher-atlas.json) imported all 119 files, enabled 86 and held 33 for review. It remembered Max and the Nightly after explicit selection. A deeply nested Windows staging path failed in a .37 trial on this launcher. The private shortcut uses a short profile path. Graphical import still needs a separate check.
+**If import reaches 100% and you still see Modpacks**, check the left sidebar for Max. If it appears, select it and check Home. If it is missing and the log reports Windows error 3 in a `mod-browser/downloads` folder, try a fresh profile on a shorter local path. Keep the original profile and saves. The private shortcut already uses a short path.
+
+The [clean command-line test](../tests/max-crusher-atlas.json) imported all 119 files, enabled 86 and held 33 for review. In a [separate Windows test](../tests/max-import-windows.json), a temporary download path reached 260 characters on Launcher 0.2.179. Import stopped at step 46 before registering Max. With extended Windows paths the same profile succeeded on 0.2.179 and a fresh profile succeeded on 0.2.180. Both remembered Max and the Nightly after explicit selection. The graphical import still needs a separate check.
 
 In an isolated Survival test, the only migration prompt was for World Registrations 0.1.14 → 0.1.15. We chose **Back Up and Open** on a copy and verified the ZIP. The same spirit processed raw iron before and after restarting. Both visits used the matching native build with all 119 mods enabled. We used supplied ore, protection and faster ticks. We also checked the diagram and page controls at 1280 × 720 and 960 × 720.
 
