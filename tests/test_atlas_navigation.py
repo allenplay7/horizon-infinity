@@ -41,6 +41,30 @@ assert.ok(find('Mekanism gold dust').length>1,'Preserve matches with scattered w
 """
         subprocess.run(["node", "-"], input=script.encode(), check=True)
 
+    def test_journal_link_keeps_the_document_path_and_query(self):
+        source = (ROOT / "progression/atlas.js").read_text(encoding="utf8")
+        update = source[source.index("function render()"):source.index("  save()", source.index("function render()"))]
+        script = update + "}" + r"""
+const assert=require('node:assert/strict')
+const selected={id:'arcane_network'}
+let current={id:'camp_kit'}
+const linkedQuest=()=>current
+const location={}
+let url
+const history={replaceState(_,title,target){ url=new URL(target, 'file:///C:/Infinity/docs/').href }}
+for(const path of ['file:///C:/Journals/My%20World.html','https://example.com/party.html?world=A']){
+  location.href=path+'#quest/camp_kit'
+  render()
+  assert.equal(url,path+'#quest/arcane_network')
+}
+for(current of [undefined,selected]){
+  url=undefined
+  render()
+  assert.equal(url,undefined)
+}
+"""
+        subprocess.run(["node", "-"], input=script.encode(), check=True)
+
     def test_map_action_progress_and_empty_journal(self):
         source = (ROOT / "progression/atlas.js").read_text(encoding="utf8")
         functions = [

@@ -3670,7 +3670,12 @@ function drawJournal(){
 }
 function render(){
   if(linkedQuest()&&linkedQuest()!==selected){
-    try{history.replaceState(null,'','#quest/'+selected.id)}catch{}
+    // A saved journal's <base> points at the asset directory. Change only the document's hash.
+    try{
+      const target=new URL(location.href)
+      target.hash='quest/'+selected.id
+      history.replaceState(null,'',target.href)
+    }catch{}
   }
   save()
   $('list').innerHTML=chapters.map((a,c)=>chapterRow(c)).join('')

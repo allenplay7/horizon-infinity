@@ -317,7 +317,16 @@ async page => {
     const expectText = async text => assert((await meter.innerText()).includes(text), 'Missing counter text ' + text)
     await expectText('1 more to reach 50 claims')
     assert(await meter.locator('.earned').count() === 3, 'Only completed advancements count as awards')
+    // Saved journals load artwork from a separate base directory.
+    const journalPage = new URL(atlas.url())
+    await atlas.evaluate(() => {
+      const base = document.createElement('base')
+      base.href = new URL('./', location.href).href
+      document.head.prepend(base)
+    })
     await button('100 claims, unearned', meter).click()
+    journalPage.hash = 'quest/lootr_claim_100'
+    assert(atlas.url() === journalPage.href, 'Quest selection replaced the journal path with its asset folder')
     await button('Share quest', details).click()
     const shared = await modal.locator('#questLink').inputValue()
     assert(shared === 'https://allenplay7.github.io/horizon-infinity/atlas.html#quest/lootr_claim_100', 'Share only the public quest URL')
