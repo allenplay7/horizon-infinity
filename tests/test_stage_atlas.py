@@ -1,3 +1,4 @@
+from hashlib import sha256
 import json
 import re
 import shutil
@@ -293,13 +294,32 @@ sha256 = "{stage_atlas.sha256(path)}"
         trail = tree(self.output)
         self.assertEqual(tree(with_ritual_markers), trail)
         ritual = tree(ritual_output)
-        self.assertEqual(ritual.pop(stage_atlas.RITUAL_SOURCE),
-                         (source / stage_atlas.RITUAL_SOURCE).read_text(encoding="utf-8")
-                         .replace("\n", "\r\n").encode())
+        self.assertEqual(sha256(ritual.pop(stage_atlas.RITUAL_SOURCE)).hexdigest(),
+                         "715495dee3cc573bd6d8daef0659e4e1c4c1cc6882937308ba5b88b51c83794b")
         trail["src/lib.rs"] += b"mod ritual;\r\n"
         for path in (stage_atlas.MANIFEST, "Cargo.toml", "Cargo.lock"):
             trail[path] = trail[path].replace(b'version = "0.1.13"', b'version = "0.1.15"', 1)
         self.assertEqual(ritual, trail)
+
+    def test_coop_is_opt_in_and_historical_game_sources_stay_exact(self):
+        with self.assertRaisesRegex(ValueError, "--coop requires --ritual"):
+            stage_atlas.stage(self.pack, self.baseline, self.output, coop=True)
+        # The .38 package and the independently staged .39 build must both be reproducible.
+        expected = {
+            "0.1.15": ("7d0a3088a2819daff461f5a2868399ad9f076140422fdec061f8e156950ffed1",
+                       "715495dee3cc573bd6d8daef0659e4e1c4c1cc6882937308ba5b88b51c83794b"),
+            "0.1.16": ("90936ac5b07962e61f94b134ccedd5ec5e1b40a7c3e7f52ca75b50758b4e9591",
+                       "64dd8115b269e2d1a2172b09fa6bcc9c6faac96c8641b4364f77012811ff5fa1"),
+        }
+        cargo = tomllib.loads((stage_atlas.SOURCE / "Cargo.toml").read_text(encoding="utf-8"))
+        for version, hashes in expected.items():
+            for name, digest in zip(("src/lib.rs", stage_atlas.RITUAL_SOURCE), hashes):
+                with self.subTest(version=version, name=name):
+                    data = stage_atlas.source_bytes(
+                        name, cargo["package"]["version"], version, drawers=True, trail=True, ritual=True,
+                    )
+                    self.assertEqual(sha256(data).hexdigest(), digest)
+                    self.assertNotIn(b"ATLAS_COOP_", data)
 
     def test_ritual_board_matches_the_browser_block_positions(self):
         source = (stage_atlas.SOURCE / stage_atlas.RITUAL_SOURCE).read_text(encoding="utf-8")

@@ -18,7 +18,18 @@ Pin unfinished item quests and open **Journal → Packing list**. Each required 
 
 ## Try Arcane network together
 
-In private Max 119.8.38, press **J → 6** and open **Arcane network**. Press **↓** once for the Janitor or twice for the Crusher. In the [web guide](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network), each player can select their own spirit under **Foliot ritual guide**. Start with **Prepare**, then use **Draw** and **Offer** to check each placement. The build checklist belongs to your own journal.
+In private Max 119.8.38, press **J → 6** and open **Arcane network**. Press **↓** once for the Janitor or twice for the Crusher. In the [web guide](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network), each player can select their own spirit under **Foliot ritual guide**. Start with **Prepare**, then use **Draw** and **Offer** to check each placement. Open **Playing together** and choose **Builder** or **Summoner**. Your instructions change as you move through the steps. The build checklist belongs to your own journal.
+
+### Summon a Crusher together
+
+1. The **builder** draws the circle and places the candles and five empty bowls. Pass the iron, gold, copper and silver ingots to the summoner.
+2. The **summoner** fills all four outer bowls using the map, then uses the bound Foliot book on the golden bowl. Stay nearby for about 40 seconds.
+3. If the game says the bowls don't hold what the ritual needs, check who filled each one. The summoner can use an empty hand on a partner's bowl, put the same item back, then try the same book again.
+4. Drop a single raw iron by the new Crusher and step back. Collect the two iron dust when they appear.
+
+In our [two-player summoning test](../tests/max-foliot-summon-guests.json), the builder placed all five bowls. The game refused mixed offerings and left the book in the summoner's hand. After the summoner retrieved and replaced the iron, both players saw the spirit appear. The builder collected both dust. We supplied materials, prepared the site and used teleports on a local server.
+
+### Run two stations
 
 1. With both spirits already summoned, station one player at each circle. Our two sites were 42 blocks apart. Keep both areas loaded.
 2. Drop one raw iron near the Crusher. Pause before stepping back so the item lands where you aimed. Watch for the spirit to take it.
@@ -29,7 +40,7 @@ In our [two-station test](../tests/max-crusher-concurrent.json) the Janitor deli
 
 **Returning after a disconnect** — Go back to both circles and wait until the spirits appear before dropping new items. In our [live reconnect test](../tests/max-crusher-rejoin-live.json), both areas unloaded and one guest left and rejoined. After the players returned, the Janitor delivered a shard in about 8 seconds. The other guest collected both iron dust about 24 seconds into the test. The chest and both inventories matched after shutdown.
 
-Our [first run](../tests/max-crusher-rejoin.json) timed out on a height difference of 0.375 blocks even though the save contained the right items. The repeat checked both proximity and the exact inventory. We supplied the drops after returning. We haven't tested summoning new spirits together or processing items while away.
+Our [first run](../tests/max-crusher-rejoin.json) timed out on a height difference of 0.375 blocks even though the save contained the right items. The repeat checked both proximity and the exact inventory. We supplied the drops after returning. We haven't tested a fresh Janitor summoning with two players or processing items while away.
 
 ## Track personal loot
 

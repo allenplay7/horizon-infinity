@@ -44,7 +44,7 @@ function foliotCards(){
 function foliotKeywords(){
   return Object.values(foliotRituals).flatMap(ritual=>[
     'Foliot '+ritual.name,ritual.purpose,...Object.values(ritual.offerings).map(([,label])=>label)
-  ]).concat('Foliot ritual guide','Ore doubling',...Object.keys(crusherMetals).flatMap(metal=>['Raw '+metal,'Mekanism '+metal+' dust']))
+  ]).concat('Foliot ritual guide','Playing together','Co-op builder','Co-op summoner','Ore doubling',...Object.keys(crusherMetals).flatMap(metal=>['Raw '+metal,'Mekanism '+metal+' dust']))
 }
 // The three raw metals verified in a furnace after Foliot processing.
 // One drop at a time. The planner totals several runs, not a single stack pickup.
@@ -89,6 +89,32 @@ function bindCrusher(plan){
   input.oninput=update
   update()
 }
+function teamGuide(){
+  const role=(key,art,label)=>'<button type="button" data-duty="'+key+'" aria-controls="riteTask">'+pixel(art)+label+'</button>'
+  return '<details id="riteTeam"><summary>Playing together</summary>'+
+    '<div role="group" aria-label="Your ritual role">'+role('builder','sacrificial_bowl','Builder')+
+    role('summoner','book_of_binding_bound_foliot','Summoner')+'</div>'+
+    '<p id="riteTask" role="status"></p></details>'
+}
+function teamTask(summon,phase,role){
+  const gifts=Object.values(foliotRituals[summon].offerings).map(([,name])=>name)
+  const crusher=summon==='crusher'
+  const builder=[
+    'Make four Sacrificial Bowls, one Golden Ritual Bowl and four candles. Save 25 Otherstone for the bowls.',
+    'Draw the chalk marks and place all five bowls. Leave the four outer bowls empty for the summoner.',
+    'Hand over the '+gifts.slice(0,3).join(', ')+' and '+gifts[3]+'. Let the summoner fill all four bowls.',
+    crusher?'Once the Crusher appears, drop one raw iron nearby and step back. Collect two iron dust.':
+      'Wait for the summoner to link the chest, then drop a test item near the base and check the delivery.'
+  ]
+  const caster=[
+    'Make a fresh Book of Binding for a Foliot. Combine it with the Dictionary of Spirits and keep the bound book.',
+    'Check the layout against the map while your partner builds. You can use bowls your partner placed.',
+    'Put all four offerings in yourself. If a partner filled a bowl, use an empty hand to take the item out, then put it back. Keep the bound book for the center.',
+    'Use the bound book on the golden bowl and stay nearby. Give the ritual about 40 seconds.'+
+      (crusher?' The Crusher appears without a calling book.':' Keep a slot free for the Book of Calling.')
+  ]
+  return (role==='builder'?builder:caster)[phase]
+}
 function showFoliot(stage=1,summon='janitor',plan={metal:'iron',count:1}){
   const ritual=foliotRituals[summon]
   const title='Foliot '+ritual.name
@@ -120,11 +146,24 @@ function showFoliot(stage=1,summon='janitor',plan={metal:'iron',count:1}){
     '<div id="riteReadout" role="status"></div><div class="riteMeter"><span></span></div>'+
     '<div class="riteProgress"><b id="riteCount"></b><button id="riteReset">Reset layout</button></div></div>'+
     '<div class="riteGuide"><div class="netTabs" aria-label="Ritual steps" role="group">'+phases.map((title,i)=>'<button data-phase="'+i+'">'+title+'</button>').join('')+'</div>'+
-    '<div id="riteText"></div></div></section>')
+    teamGuide()+'<div id="riteText"></div></div></section>')
+  const roles=$('ritual').querySelectorAll('[data-duty]')
+  const team=$('riteTeam')
+  team.open=Boolean(plan.teamOpen)
+  function describeDuty(){
+    const role=plan.role||'summoner'
+    for(const button of roles)button.setAttribute('aria-pressed',button.dataset.duty===role)
+    $('riteTask').textContent=teamTask(summon,stage,role)
+  }
+  for(const button of roles)button.onclick=()=>{
+    plan.role=button.dataset.duty
+    describeDuty()
+  }
   const filters=Array.from($('ritual').querySelectorAll('[data-phase]'))
   const buttons=Array.from($('circle').querySelectorAll('button'))
   const readout=$('riteReadout')
   function reopen(next,focus,top){
+    plan.teamOpen=team.open
     showFoliot(stage,next,plan)
     $('content').scrollTop=top
     $('ritual').querySelector(focus).focus({preventScroll:true})
@@ -139,7 +178,7 @@ function showFoliot(stage=1,summon='janitor',plan={metal:'iron',count:1}){
   function refresh(){
     const placed=positions.filter(marked).length
     const total=positions.length
-    const complete=summon==='janitor'?' · Ready to summon':' · Layout checked'
+    const complete=' · Layout checked'
     $('riteCount').textContent=placed+' / '+total+' marked'+(placed===total?complete:'')
     $('ritual').querySelector('.riteMeter span').style.width=100*placed/total+'%'
     $('riteReset').disabled=!placed
@@ -171,6 +210,7 @@ function showFoliot(stage=1,summon='janitor',plan={metal:'iron',count:1}){
   const links=(...names)=>'<div class="riteBooks">'+names.map(name=>'<button data-book="'+name+'">'+pixel(name)+itemName(name)+icon('right')+'</button>').join('')+'</div>'
   function display(next){
     stage=next
+    describeDuty()
     filters.forEach((b,i)=>b.setAttribute('aria-pressed',i===stage))
     const sections=[
       '<h3>Kindle Spirit Fire</h3><p>Break grass or ferns without shears for Demon’s Dream Seeds. Plant on farmland, use bone meal on the crop and harvest the ripe fruit. Keep a seed for the Dictionary.</p>'+

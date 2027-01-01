@@ -118,6 +118,58 @@ class FoliotDeliveryTests(unittest.TestCase):
         self.assertLessEqual(abs(target[1] - live[1]), 0.75)
         self.assertLess(math.dist(live, saved), 0.75)
 
+    def test_guest_owned_offerings_reject_then_recover_without_spending_book(self):
+        trial = load("tests/max-foliot-summon-guests.json")
+        solo = load("tests/max-crusher-atlas.json")
+        for field in ("version", "sha256", "engine"):
+            self.assertEqual(trial[field], solo[field])
+        self.assertEqual((trial["server_mods"], trial["client_mods"]), (104, 119))
+        accounts = {guest["guest"]: guest for guest in trial["guests"]}
+        ritual = trial["ritual"]
+        summoner, witness = ritual["summoner"], ritual["witness"]
+        self.assertEqual(set(accounts), {summoner, witness})
+        self.assertNotEqual(summoner, witness)
+        self.assertEqual(ritual["bowls_placed_by"], witness)
+        self.assertEqual(ritual["verified_positions"], 33)
+        self.assertEqual(ritual["pattern"], self.run_data["pattern"])
+        crusher = load("tests/max-foliot-crusher.json")
+        self.assertEqual((ritual["recipe"], ritual["offerings"]), (crusher["recipe"], crusher["offerings"]))
+        offers = dict.fromkeys(ritual["offerings"], summoner)
+        split = ritual["split_attempt"]
+        self.assertEqual(split["offered_by"], offers | {"B": witness})
+        self.assertIs(split["refused"], True)
+        self.assertIs(split["offerings_unchanged"], True)
+        self.assertEqual((split["book_retained"], split["spirits_spawned"]), (1, 0))
+        self.assertEqual(ritual["recovery"], {
+            "guest": summoner, "slot": "B", "recovered": {ritual["offerings"]["B"]: 1}, "bowl_emptied": True,
+        })
+        success = ritual["successful_attempt"]
+        self.assertEqual(success["offered_by"], offers)
+        self.assertEqual((success["book_consumed"], success["empty_saved_bowls"]), (1, 5))
+        self.assertTrue(success["new_spirit"] and success["witnessed_by_both"])
+
+    def test_witness_collects_dust_from_the_new_guest_summon(self):
+        trial = load("tests/max-foliot-summon-guests.json")
+        ritual, crusher = trial["ritual"], trial["crusher"]
+        witness = ritual["witness"]
+        self.assertEqual((crusher["feeder"], crusher["collector"]), (witness, witness))
+        self.assertEqual(crusher["input"], {"minecraft:raw_iron": 1})
+        self.assertEqual(crusher["output"], {"mekanism:dust_iron": 2})
+        self.assertIs(crusher["witnessed_by_both"], True)
+        self.assertIs(crusher["item_relocated"], False)
+        self.assertEqual(trial["saved_inventories"], {ritual["summoner"]: {}, witness: crusher["output"]})
+        events = [crusher["seconds"][name] for name in ("thrown", "taken", "dust", "collected")]
+        for first, second in zip(events, events[1:]):
+            self.assertLess(first, second)
+        self.assertEqual(trial["deposit"], self.run_data["deposit"])
+        self.assertEqual(trial["before"], trial["after"])
+        for field in ("owner_offline", "owner_data_unchanged", "original_spirits_preserved",
+                      "calling_book_unchanged", "previous_worlds_preserved", "config_restored", "all_exits_clean", "saved"):
+            self.assertIs(trial[field], True)
+        for guest in trial["guests"]:
+            self.assertEqual((guest["mods"], guest["mode"], guest["decode_errors"]), (119, 0, 0))
+            self.assertIs(guest["matched_map"], True)
+
     def test_crusher_consumes_the_listed_offerings_and_doubles_three_metals(self):
         guide = load("tests/max-foliot-crusher.json")
         for key in ("engine", "version", "sha256", "pattern"):

@@ -304,15 +304,22 @@ fn draw_graph(draw: &mut dyn DrawContext, state: &mut State, layout: Layout, mou
     let completed = state.entries.iter()
         .filter(|entry| entry.progress.as_ref().is_some_and(|p| p.done))
         .count();
-    draw.text("Chapter route", [x + 8.0, y + 6.0], INK, false);
+    // ATLAS_COOP_BEGIN chapter_title
+    let title = "Chapter route";
+    let title_x = x + 8.0;
+    draw.text(title, [title_x, y + 6.0], INK, false);
+    // ATLAS_COOP_END
     let count = format!("Milestones  {completed}/{eligible}");
     let count_width = draw.text_width(&count);
     // ATLAS_TRAIL_BEGIN
     trail::chapter_progress(draw, layout.graph, eligible, completed);
     // ATLAS_TRAIL_END
-    let scale = (w - 88.0).max(45.0) / count_width;
-    let scale = scale.min(0.9);
-    draw.text_scaled(&count, [x + w - count_width * scale - 7.0, y + 6.0], TEAL, false, scale);
+    // ATLAS_COOP_BEGIN chapter_count
+    let count_right = x + w - 7.0;
+    let count_left = title_x + draw.text_width(title) + 10.0;
+    let scale = fit_scale(draw, &count, count_right - count_left, 0.9);
+    draw.text_scaled(&count, [count_right - count_width * scale, y + 6.0], TEAL, false, scale);
+    // ATLAS_COOP_END
 
     for (index, quest) in quests.iter().enumerate() {
         let node @ [nx, ny, nw, nh] = layout.node(index);

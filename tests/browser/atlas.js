@@ -225,7 +225,7 @@ async page => {
       await atlas.getByRole('searchbox').press('Enter')
     }
     for (const [terms, spirit] of [['Foliot Janitor', 'janitor'], ['foliot crusher', 'crusher'],
-                                   ['double raw copper', 'crusher'], ['Mekanism  gold dust', 'crusher']]) {
+                                   ['co-op summoner', 'crusher'], ['double raw copper', 'crusher'], ['Mekanism  gold dust', 'crusher']]) {
       await atlas.keyboard.press('/')
       await atlas.getByRole('searchbox').fill(terms)
       await atlas.getByRole('searchbox').press('Enter')
@@ -235,6 +235,17 @@ async page => {
       await atlas.keyboard.press('Enter')
       assert(await modal.locator('[data-summon="' + spirit + '"]').getAttribute('aria-pressed') === 'true', 'Wrong spirit')
       assert(await modal.locator('[data-phase="0"]').getAttribute('aria-pressed') === 'true', 'Skipped preparation')
+      if (terms === 'co-op summoner') {
+        await modal.locator('#riteTeam summary').click()
+        await modal.locator('[data-duty="builder"]').click()
+        await modal.locator('[data-phase="2"]').click()
+        await modal.locator('[data-book="sacrificial_bowl"]').first().click()
+        await modal.getByRole('button', {name: /Foliot Crusher/}).first().click()
+        const task = modal.locator('#riteTask')
+        assert(await task.isVisible() && (await task.innerText()).includes('Silver Ingot'), 'Lost builder after recipe')
+        await modal.locator('[data-duty="summoner"]').click()
+        assert(/empty hand.*put it back/.test(await task.innerText()), 'Missing offering recovery')
+      }
       await atlas.keyboard.press('Escape')
       assert(await entry.evaluate(el => document.activeElement === el), 'Lost ritual focus on close')
     }

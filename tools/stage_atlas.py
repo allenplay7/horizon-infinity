@@ -24,6 +24,26 @@ MEKANISM_STAGE_VERSION = "0.1.11"
 AE2_STAGE_VERSION = "0.1.12"
 TRAIL_STAGE_VERSION = "0.1.13"
 RITUAL_STAGE_VERSION = "0.1.15"
+COOP_STAGE_VERSION = "0.1.16"
+# The earlier versions share these lines. Keep their source bytes reproducible
+# when staging from the current in-game guide.
+PRE_COOP = {
+    "chapter_title": '    draw.text("Chapter route", [x + 8.0, y + 6.0], INK, false);\n',
+    "chapter_count": (
+        "    let scale = (w - 88.0).max(45.0) / count_width;\n"
+        "    let scale = scale.min(0.9);\n"
+        "    draw.text_scaled(&count, [x + w - count_width * scale - 7.0, y + 6.0], TEAL, false, scale);\n"
+    ),
+    "caster": (
+        '        "Put one ingot in each outer bowl.",\n'
+        '        "Bind a fresh Foliot book with the Dictionary.",\n'
+        '        "Use it on the golden bowl. Wait about 40s.",\n'
+    ),
+}
+COOP_BLOCK = re.compile(
+    r"^[ \t]*// ATLAS_COOP_BEGIN (\w+)\n(.*?)^[ \t]*// ATLAS_COOP_END\n",
+    re.MULTILINE | re.DOTALL,
+)
 TRAIL_SOURCE = "src/trail.rs"
 RITUAL_SOURCE = "src/ritual.rs"
 TRAIL_BLOCK = re.compile(
@@ -92,6 +112,13 @@ def copy_payload(archive, destination):
 
 def source_bytes(path, source_version, stage_version, *, drawers, trail=False, ritual=False):
     text = (SOURCE / path).read_text(encoding="utf-8")
+    if path in ("src/lib.rs", RITUAL_SOURCE) and ("// ATLAS_COOP_" in text or stage_version == COOP_STAGE_VERSION):
+        expected = ["caster"] if path == RITUAL_SOURCE else ["chapter_title", "chapter_count"]
+        if ([block[0] for block in COOP_BLOCK.findall(text)] != expected
+                or text.count("// ATLAS_COOP_") != 2 * len(expected)):
+            raise ValueError(f"Expected paired Co-op guide markers in {path}")
+        use_current = stage_version == COOP_STAGE_VERSION
+        text = COOP_BLOCK.sub(lambda m: m[2] if use_current else PRE_COOP[m[1]], text)
     if path == "src/lib.rs":
         markers = text.count("// ATLAS_TRAIL_BEGIN") + text.count("// ATLAS_TRAIL_END")
         text, blocks = TRAIL_BLOCK.subn(r"\1" if trail else "", text)
@@ -153,7 +180,9 @@ def stage_loot(project, archive, pins, *, mod_id, name, loot_declarations):
             target.write(data)
 
 
-def stage(pack, baseline, destination, *, storage=None, mekanism=None, ae2=None, trail=False, ritual=False):
+def stage(pack, baseline, destination, *, storage=None, mekanism=None, ae2=None, trail=False, ritual=False, coop=False):
+    if coop and not ritual:
+        raise ValueError("--coop requires --ritual")
     if ritual and not trail:
         raise ValueError("--ritual requires --trail")
     if trail and (ae2 is None or mekanism is None or storage is None):
@@ -170,7 +199,7 @@ def stage(pack, baseline, destination, *, storage=None, mekanism=None, ae2=None,
     source_version = cargo["package"]["version"]
     stage_version = source_version if storage is not None else LEGACY_VERSION
     if ritual:
-        stage_version = RITUAL_STAGE_VERSION
+        stage_version = COOP_STAGE_VERSION if coop else RITUAL_STAGE_VERSION
     elif trail:
         stage_version = TRAIL_STAGE_VERSION
     elif ae2 is not None:
@@ -232,11 +261,13 @@ def main():
                         help="Stage the Atlas 0.1.13 Treasure UI with --ae2, --mekanism and --drawers")
     parser.add_argument("--ritual", action="store_true",
                         help="Stage 0.1.15 with the Janitor and Crusher ritual diagrams (requires --trail)")
+    parser.add_argument("--coop", action="store_true",
+                        help="Stage 0.1.16 with multiplayer ritual instructions (requires --ritual)")
     args = parser.parse_args()
     try:
         count = stage(args.pack, args.baseline, args.destination,
                       storage=args.drawers, mekanism=args.mekanism, ae2=args.ae2,
-                      trail=args.trail, ritual=args.ritual)
+                      trail=args.trail, ritual=args.ritual, coop=args.coop)
     except (OSError, BadZipFile, KeyError, ValueError) as error:
         parser.exit(1, f"{error}\n")
     print(f"Staged Atlas sources and {count} pinned World Registrations files in {args.destination}")

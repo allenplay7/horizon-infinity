@@ -435,6 +435,17 @@ dialog:has(#ritual){width:min(820px,94vw);background:radial-gradient(ellipse at 
 .riteMeter span{display:block;height:4px;background:linear-gradient(90deg,#ac8ffd,#66efcf)}
 #ritual .netTabs{margin:0 0 14px}
 #ritual .netTabs button{font-size:13px;min-height:33px}
+#riteTeam{margin:0 0 10px;padding:0 10px;border:1px solid #415474;background:#172539}
+#riteTeam summary{padding:9px 0;color:#bfe8fc}
+#riteTeam summary:hover{color:var(--gold)}
+#riteTeam [role=group]{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#riteTeam button{font-weight:600;font-size:13px;padding:6px 2px;gap:5px;border-radius:6px;background:#101b2c;border:1px solid #3d506a}
+#riteTeam .pixel{width:23px;height:23px}
+#riteTeam [aria-pressed=true]{background:#204547;color:#9cf7d9;border-color:#4dac99}
+#riteTeam [data-duty=summoner][aria-pressed=true]{background:#47355f;color:#efd9ff;border-color:#a185ca}
+#riteTeam button:hover{border-color:var(--gold)}
+#riteTeam #riteTask{font-size:13px;color:#e5eefb;margin:8px 0 10px}
+@media(max-width:370px){#riteTeam button{font-size:12px}#riteTeam .pixel{width:19px;height:19px}}
 #riteText h3{font:22px var(--serif);color:#f8eada;margin:12px 0 7px}
 #content #riteText p{font-size:13px;margin:0 0 10px}
 #riteText dl{display:grid;grid-template-columns:1fr 1fr;row-gap:6px;font-size:13px;color:#d3e5ff}

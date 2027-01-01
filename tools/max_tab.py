@@ -52,6 +52,8 @@ if (ROOT / "registry/max-atlas-ritual-trial.json").is_file():
     TRIAL_TARGETS += ("atlas-ritual",)
 if (ROOT / "registry/max-atlas-crusher-trial.json").is_file():
     TRIAL_TARGETS += ("atlas-crusher",)
+if (ROOT / "registry/max-atlas-coop-trial.json").is_file():
+    TRIAL_TARGETS += ("atlas-coop",)
 FLOWERS_TARGETS = ("flowers", "unified", *NIGHTLY_TARGETS)
 ATLAS_TARGETS = ("atlas", "unified", *NIGHTLY_TARGETS)
 PREFLIGHT_TARGETS = ("preflight", "flowers", "atlas", "unified", *NIGHTLY_TARGETS)
@@ -78,7 +80,7 @@ def registry_version(value):
 def pins(target):
     if target == "drawers":
         return pins("quest-atlas")
-    if target in TRIAL_TARGETS or target in ("occultism-art", "atlas-ritual", "atlas-crusher"):
+    if target in TRIAL_TARGETS or target in ("occultism-art", "atlas-ritual", "atlas-crusher", "atlas-coop"):
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))
         name = "panel" if target == "panels" else target.replace("-", "_")
         return trial[name + "_pins"]()
@@ -441,6 +443,9 @@ def overlays(source, worlds, *, art=False, atlas=False, nightly=False):
 
 
 def native_sources(target):
+    if target == "atlas-coop":
+        runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["atlas_coop_lock"]()
+        return native_sources("atlas-crusher")
     if target == "atlas-crusher":
         runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["atlas_crusher_lock"]()
         return native_sources("atlas-ritual")
@@ -535,6 +540,9 @@ def drawer_trial():
 
 
 def metadata(target):
+    if target == "atlas-coop":
+        trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["atlas_coop_lock"]()
+        return metadata("atlas-crusher") | {key: trial[key] for key in ("version", "sha256")}
     if target == "atlas-crusher":
         trial = runpy.run_path(str(ROOT / "tools/max_registry_trial.py"))["atlas_crusher_lock"]()
         return metadata("atlas-ritual") | {key: trial[key] for key in ("version", "sha256")}

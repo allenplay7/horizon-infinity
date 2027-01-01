@@ -2,6 +2,16 @@
 
 **1 January 2027.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The [signed catalog review](../database/max-registry.json) found 94 exact matches for the 119-mod test. Twelve projects are unlisted, twelve lack the required version and the public Nexus Core 1.0.3 differs from the build paired with the private Miner. Keep the two tested Nexus files together. Jade 0.1.4 matches. The public JEI 0.10.12 targets Minecraft 26.3. The test uses JEI 0.10.16 on 26.4.1.
 
+## Max 119.8.39 is a development build
+
+Use .38 for local play. In the [.39 test](../tests/max-coop-atlas.json), World Registrations 0.1.16 exceeded Horizon’s 100 ms hook budget on the first reopen. The game loaded but **J** could not open the Atlas. A later retry worked. The .39 player kit is on hold.
+
+The test copy retained all 119 packages. The upgrade backup matched all 34 files from the closed .38 save, excluding its session lock. At 960 × 720 and on the successful 1280 × 720 retry, we checked the chapter heading gap, both ritual maps, the updated six Crusher instructions, and keyboard and mouse navigation. The summoner now gets an explicit reminder to fill all four outer bowls personally.
+
+In a separate offline test, stock Launcher 0.2.181 imported the private .39 catalog through its command line. Max appeared after listing the installed versions with the Dec 28 Nightly pinned. Before that query, the same profile found only Outlands and Plus. We corrected a stale .38 summary after import and checked the new label in search. The pack and all dependency hashes stayed the same. Import enabled 86 mods and held 33 for review. We selected Max explicitly and verified the selection on restart. The graphical Modpacks flow still needs testing.
+
+To review a set of client visits, use `python tools/check_atlas_sessions.py PATH`. Each direct child directory with a client log, exit record or smoke report must contain all three files. A stopped mod fails the check even if the process exits cleanly or another visit passes.
+
 ## Max 119.8.38 in the private catalog
 
 Run **Open Max 119.8.38 test** on the QA computer. This opens stock Launcher 0.2.179 with a private three-edition catalog and a separate **Max1838** profile. Choose **Modpacks → Horizon Infinity Max → Import as an instance** once. Select Max on the left, then check Home for 119 installed mods. Choose the Dec 28 Nightly **a397cae** under Instance settings → Installation. Review the 33 native projects before enabling and building the ones you trust. Use a new world or a copy of a save.
@@ -15,6 +25,8 @@ In an isolated Survival test, the only migration prompt was for World Registrati
 Press **J → 6**, click **Arcane network** and press **↓** once for the Janitor circle, twice for the Crusher, or three times for ore processing. In the [browser journal](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network), choose **Foliot Janitor** or **Foliot Crusher** under **Foliot ritual guide**. Each opens on **Prepare**. The two layouts share 29 marks. Each has its own set of four offerings. The [Crusher](../tests/max-foliot-crusher.json) is optional. Its test leaves the Janitor field challenge and XP unchanged in the journal.
 
 In a [two-player Survival test](../tests/max-crusher-guests.json), both guests saw the same ritual diagram as the solo player. With the summoner offline, one guest dropped a supplied raw iron and the other collected two Mekanism iron dust. The Janitor then took one supplied prismarine shard to the bound chest. After shutdown we checked the chest, both inventories and the unchanged owner data. The 104-mod dedicated server and both 119-mod clients ran locally. This covered existing spirits in loaded chunks, one task at a time.
+
+In a [new two-player test](../tests/max-foliot-summon-guests.json), the builder placed all five bowls. The summoner had to fill every outer bowl to start a new Crusher ritual. To fix a mixed offering, take your partner's item out with an empty hand and put it back yourself. Use the same bound book again. In [Arcane network](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network), open either ritual and expand **Playing together** to switch between **Builder** and **Summoner**.
 
 ## Max 119.8.37 in the private catalog
 

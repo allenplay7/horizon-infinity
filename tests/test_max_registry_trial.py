@@ -492,7 +492,8 @@ class TestRegistryTrial(unittest.TestCase):
                        f'[[mods]]\nid = "{unrelated["id"]}"\nversion = "{unrelated["version"]}"\n'
                        f'sha256 = "{unrelated["sha256"]}"\n')
         parent = archive({TOOL["MANIFEST"]: parent_text, "overrides/options.txt": "keep"})
-        parent_lock = {"version": parent_version, "sha256": sha256(parent).hexdigest()}
+        parent_lock = {"version": parent_version, "sha256": sha256(parent).hexdigest(),
+                       "world_registrations": old_pin}
         new_cargo = cargo.replace(old_version, new_version)
         new_files = old_files | {
             "horizon-mod.toml": manifest.replace(old_version, new_version).replace('"old"', '"new"'),

@@ -177,7 +177,15 @@ if ATLAS_CRUSHER:
     if crusher_provider["version"] != CRUSHER_VERSION or crusher_provider["sha256"] in TRAIL_PROVIDERS:
         raise ValueError("Expected the distinct Crusher Atlas provider")
     TRAIL_PROVIDERS[crusher_provider["sha256"]] = CRUSHER_VERSION
-STORAGE_VERSIONS = (STORAGE_VERSION, TRAIL_VERSION, RITUAL_VERSION, CRUSHER_VERSION)
+COOP_VERSION = "0.1.16"
+COOP_LOCK = TRAIL_LOCK.with_name("max-atlas-coop-trial.json")
+ATLAS_COOP = json.loads(COOP_LOCK.read_bytes()) if COOP_LOCK.is_file() else None
+if ATLAS_COOP:
+    coop_provider = ATLAS_COOP["world_registrations"]
+    if coop_provider["version"] != COOP_VERSION or coop_provider["sha256"] in TRAIL_PROVIDERS:
+        raise ValueError("Expected the distinct Co-op Atlas provider")
+    TRAIL_PROVIDERS[coop_provider["sha256"]] = COOP_VERSION
+STORAGE_VERSIONS = (STORAGE_VERSION, TRAIL_VERSION, RITUAL_VERSION, CRUSHER_VERSION, COOP_VERSION)
 PATCH_VERSIONS = (PATCH_VERSION, ATLAS_VERSION, RESOURCE_VERSION, DROPS_VERSION, *STORAGE_VERSIONS)
 APIARY_VERSIONS = (APIARY_VERSION, *PATCH_VERSIONS)
 TOP_POWAH_VERSIONS = (ORCHARD_VERSION, *APIARY_VERSIONS)
@@ -437,7 +445,7 @@ def gem_features(package, manifest):
         extra.update(prefix + f"assets/functionalstorage/items/{item}.json" for item in models["DRAWER_IDS"])
     if version in (ATLAS_VERSION, RESOURCE_VERSION, DROPS_VERSION, *STORAGE_VERSIONS):
         extra.update(("src/quests.rs", "src/world.rs"))
-    if version in (RITUAL_VERSION, CRUSHER_VERSION):
+    if version in (RITUAL_VERSION, CRUSHER_VERSION, COOP_VERSION):
         extra.update(("src/trail.rs", "src/ritual.rs"))
     if version == TRAIL_VERSION:
         extra.update(name for name in names if name.startswith("src/") and name.endswith(".rs"))
@@ -462,6 +470,8 @@ def gem_features(package, manifest):
         base = ATLAS_RITUAL["base_members_sha256"]
     elif version == CRUSHER_VERSION:
         base = ATLAS_CRUSHER["base_members_sha256"]
+    elif version == COOP_VERSION:
+        base = ATLAS_COOP["base_members_sha256"]
     if member_checksum(package, names - added - {"horizon-mod.toml"}) != base:
         raise ValueError("Changed original World Registrations payload")
     return {name[len(prefix):]: package.read(name) for name in files}

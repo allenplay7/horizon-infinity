@@ -1,0 +1,135 @@
+{
+  "version": "0.1.0-experimental.119.8.38",
+  "sha256": "01be0ded3fee004f08b36bbdb8d1c26ad5929640ce944165a4116ec828ceb26d",
+  "engine": "native-a397cae-3a0ed59ad36f",
+  "server_mods": 104,
+  "client_mods": 119,
+  "guests": [
+    {
+      "guest": "CrusherFeeder",
+      "mods": 119,
+      "mode": 0,
+      "decode_errors": 0,
+      "matched_map": true
+    },
+    {
+      "guest": "CrusherCollector",
+      "mods": 119,
+      "mode": 0,
+      "decode_errors": 0,
+      "matched_map": true
+    }
+  ],
+  "owner_offline": true,
+  "owner_data_unchanged": true,
+  "original_spirits_preserved": true,
+  "calling_book_unchanged": true,
+  "previous_worlds_preserved": true,
+  "config_restored": true,
+  "all_exits_clean": true,
+  "saved": true,
+  "deposit": [
+    187,
+    110,
+    185
+  ],
+  "before": {
+    "minecraft:amethyst_shard": 1,
+    "minecraft:emerald": 1,
+    "minecraft:wheat_seeds": 2,
+    "occultism:otherworld_sapling": 1
+  },
+  "after": {
+    "minecraft:amethyst_shard": 1,
+    "minecraft:emerald": 1,
+    "minecraft:wheat_seeds": 2,
+    "occultism:otherworld_sapling": 1
+  },
+  "ritual": {
+    "recipe": "occultism:ritual/summon_foliot_crusher",
+    "site": [
+      280,
+      220,
+      184
+    ],
+    "pattern": [
+      "....B....",
+      "...WWW...",
+      "..W.W.W..",
+      ".W.CWC.W.",
+      "TWWWGWWWD",
+      ".W.CWC.W.",
+      "..W.W.W..",
+      "...WWW...",
+      "....H...."
+    ],
+    "verified_positions": 33,
+    "bowls_placed_by": "CrusherCollector",
+    "summoner": "CrusherFeeder",
+    "witness": "CrusherCollector",
+    "offerings": {
+      "B": "minecraft:iron_ingot",
+      "T": "minecraft:gold_ingot",
+      "D": "minecraft:copper_ingot",
+      "H": "occultism:silver_ingot"
+    },
+    "split_attempt": {
+      "offered_by": {
+        "B": "CrusherCollector",
+        "T": "CrusherFeeder",
+        "D": "CrusherFeeder",
+        "H": "CrusherFeeder"
+      },
+      "refused": true,
+      "book_retained": 1,
+      "offerings_unchanged": true,
+      "spirits_spawned": 0
+    },
+    "recovery": {
+      "guest": "CrusherFeeder",
+      "slot": "B",
+      "recovered": {
+        "minecraft:iron_ingot": 1
+      },
+      "bowl_emptied": true
+    },
+    "successful_attempt": {
+      "offered_by": {
+        "B": "CrusherFeeder",
+        "T": "CrusherFeeder",
+        "D": "CrusherFeeder",
+        "H": "CrusherFeeder"
+      },
+      "book_consumed": 1,
+      "seconds": 40.439,
+      "new_spirit": true,
+      "witnessed_by_both": true,
+      "empty_saved_bowls": 5
+    }
+  },
+  "crusher": {
+    "feeder": "CrusherCollector",
+    "collector": "CrusherCollector",
+    "input": {
+      "minecraft:raw_iron": 1
+    },
+    "output": {
+      "mekanism:dust_iron": 2
+    },
+    "witnessed_by_both": true,
+    "item_relocated": false,
+    "seconds": {
+      "collected": 22.944,
+      "dust": 22.762,
+      "taken": 2.65,
+      "thrown": 0.431
+    }
+  },
+  "saved_inventories": {
+    "CrusherCollector": {
+      "mekanism:dust_iron": 2
+    },
+    "CrusherFeeder": {}
+  },
+  "scope": "Dedicated Survival guests on a local copy. The platform, chalk, candles and supplies were assisted. Guests placed the bowls, offered the ingots, activated the book and processed the iron through gameplay."
+}

@@ -1,4 +1,4 @@
-"""Check the Atlas advancement catalog against the pinned Max 119.8.25 through 119.8.27 and 119.8.29 through 119.8.38 files."""
+"""Check the Atlas advancement catalog against the pinned Max 119.8.25 through 119.8.27 and 119.8.29 through 119.8.39 files."""
 import argparse
 import hashlib
 import json
@@ -63,13 +63,15 @@ def catalog_entry(document):
 def extract_catalog(pack_path, archive_dir):
     trials = ("quest-atlas", "drawer", "atlas-resources", "atlas-drops", "atlas-storage",
               "atlas-terminal", "atlas-trail", "ae2-fuel", "xnet-items", "occultism-art", "atlas-ritual", "atlas-crusher")
+    if (ROOT / "registry/max-atlas-coop-trial.json").is_file():
+        trials += ("atlas-coop",)
     versions = {MAX_SHA256: MAX_VERSION}
     for trial in trials:
         lock = json.loads((ROOT / f"registry/max-{trial}-trial.json").read_bytes())
         versions[lock["sha256"]] = lock["version"]
     expected = versions.get(sha256(pack_path))
     if expected is None:
-        raise ValueError(f"Expected the exact Max 119.8.25–27 or 119.8.29–38 archive: {pack_path}")
+        raise ValueError(f"Expected the exact Max 119.8.25–27 or 119.8.29–39 archive: {pack_path}")
     with ZipFile(pack_path) as pack:
         manifest = tomllib.loads(pack.read("horizon-modpack.toml").decode("utf-8"))
     if manifest["id"] != "horizon_infinity_max" or manifest["version"] != expected:
@@ -107,7 +109,7 @@ def extract_catalog(pack_path, archive_dir):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pack", type=Path, help="Reviewed Max .25–27 or .29–38 pack")
+    parser.add_argument("pack", type=Path, help="Reviewed Max .25–27 or .29–39 pack")
     parser.add_argument("--archives", type=Path, help="Directory of .hmod files (defaults to the pack directory)")
     parser.add_argument("--write", action="store_true", help="Regenerate progression/atlas-advancements.json")
     options = parser.parse_args()

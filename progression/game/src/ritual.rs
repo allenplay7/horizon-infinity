@@ -106,9 +106,11 @@ fn draw_diagram(draw: &mut dyn DrawContext, layout: Layout, title: &str, offerin
 fn draw_crusher_guide(draw: &mut dyn DrawContext, layout: Layout) {
     let [x, y, width, height] = layout.details;
     let steps = [
-        "Put one ingot in each outer bowl.",
+        // ATLAS_COOP_BEGIN caster
+        "One player fills all four outer bowls.",
         "Bind a fresh Foliot book with the Dictionary.",
-        "Use it on the golden bowl. Wait about 40s.",
+        "That player uses it on the golden bowl (~40s).",
+        // ATLAS_COOP_END
         "Drop 1 Raw Iron near the Crusher, then step back.",
         "Wait about 20s after the Crusher takes it.",
         "Pick up 2 Iron Dust and smelt both.",

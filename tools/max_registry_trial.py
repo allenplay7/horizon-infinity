@@ -1,4 +1,4 @@
-"""Reproduce the private 119.8.20–119.8.38 registration trials from reviewed Max archives.
+"""Reproduce the private 119.8.20–119.8.39 registration trials from reviewed Max archives.
 
 This writes only a pack manifest and reviewed overrides. Local or unpublished
 mod archives are never added to the pack. No network or launcher access.
@@ -65,6 +65,9 @@ ATLAS_RITUAL_LOCK = ROOT / "registry/max-atlas-ritual-trial.json"
 ATLAS_CRUSHER_VERSION = "0.1.0-experimental.119.8.38"
 ATLAS_CRUSHER_PROVIDER_VERSION = "0.1.15"
 ATLAS_CRUSHER_LOCK = ROOT / "registry/max-atlas-crusher-trial.json"
+ATLAS_COOP_VERSION = "0.1.0-experimental.119.8.39"
+ATLAS_COOP_PROVIDER_VERSION = "0.1.16"
+ATLAS_COOP_LOCK = ROOT / "registry/max-atlas-coop-trial.json"
 XNET_OVERRIDE = "overrides/resourcepacks/infinity-xnet.zip"
 AE2_FUEL_BARRELS = (
     "16k_crafting_storage", "1k_crafting_storage", "256k_crafting_storage", "4k_crafting_storage",
@@ -165,18 +168,22 @@ def zoom_pins():
     return result | {"zoom": dict(ZOOM["zoom"])}
 
 
-def check_engine(receipt, *, inscriber=False, zoom=False, occultism_art=False, atlas_ritual=False, atlas_crusher=False):
-    require(sum((inscriber, zoom, occultism_art, atlas_ritual, atlas_crusher)) <= 1, "Choose one generation")
+def check_engine(receipt, *, inscriber=False, zoom=False, occultism_art=False, atlas_ritual=False,
+                 atlas_crusher=False, atlas_coop=False):
+    require(sum((inscriber, zoom, occultism_art, atlas_ritual, atlas_crusher, atlas_coop)) <= 1,
+            "Choose one generation")
     expected = zoom_pins() if zoom else inscriber_pins() if inscriber else pins()
     native = (inscriber_sources() if inscriber or zoom else
               TAB["native_sources"]("apiary") | TRIAL["changed_native_sources"])
-    if atlas_crusher:
+    if atlas_coop:
+        expected = atlas_coop_pins()
+    elif atlas_crusher:
         expected = atlas_crusher_pins()
     elif atlas_ritual:
         expected = atlas_ritual_pins()
     elif occultism_art:
         expected = occultism_art_pins()
-    if occultism_art or atlas_ritual or atlas_crusher:
+    if occultism_art or atlas_ritual or atlas_crusher or atlas_coop:
         native = occultism_art_lock()["native_sources"]
     require(receipt["horizon"] == TAB["metadata"]("apiary")["sdk"] and receipt["target"] == "client"
             and not receipt["external_source"] and not receipt["left_out"], "Incorrect or incomplete build")
@@ -713,10 +720,21 @@ def atlas_ritual_lock(trial=None):
 
 def atlas_crusher_lock(trial=None):
     """Read the opt-in .38 lock and validate it against the exact .37 parent."""
+    parent = atlas_ritual_lock()
     return world_registrations_lock(
         trial, lock_path=ATLAS_CRUSHER_LOCK, label="Atlas Crusher", version=ATLAS_CRUSHER_VERSION,
         provider_version=ATLAS_CRUSHER_PROVIDER_VERSION, previous_provider_version=ATLAS_RITUAL_PROVIDER_VERSION,
-        parent=atlas_ritual_lock(), previous=atlas_ritual_pins()[WORLD_REGISTRATIONS],
+        parent=parent, previous=parent["world_registrations"],
+    )
+
+
+def atlas_coop_lock(trial=None):
+    """Read the opt-in .39 lock and validate it against the exact .38 parent."""
+    parent = atlas_crusher_lock()
+    return world_registrations_lock(
+        trial, lock_path=ATLAS_COOP_LOCK, label="Atlas Co-op", version=ATLAS_COOP_VERSION,
+        provider_version=ATLAS_COOP_PROVIDER_VERSION, previous_provider_version=ATLAS_CRUSHER_PROVIDER_VERSION,
+        parent=parent, previous=parent["world_registrations"],
     )
 
 
@@ -728,6 +746,11 @@ def atlas_ritual_pins(trial=None):
 def atlas_crusher_pins(trial=None):
     candidate = atlas_crusher_lock(trial)["world_registrations"]
     return atlas_ritual_pins() | {WORLD_REGISTRATIONS: dict(candidate)}
+
+
+def atlas_coop_pins(trial=None):
+    candidate = atlas_coop_lock(trial)["world_registrations"]
+    return atlas_crusher_pins() | {WORLD_REGISTRATIONS: dict(candidate)}
 
 
 def prepare_world_registrations_trial(parent_pack, parent_provider, provider, expected_provider_sha256, *,
@@ -805,6 +828,17 @@ def prepare_atlas_crusher(parent_pack, parent_provider, provider, expected_provi
     return result, atlas_crusher_lock(lock)
 
 
+def prepare_atlas_coop(parent_pack, parent_provider, provider, expected_provider_sha256):
+    """Return the private .39 pack and proposed lock from reviewed .38 inputs."""
+    result, lock = prepare_world_registrations_trial(
+        parent_pack, parent_provider, provider, expected_provider_sha256,
+        parent=atlas_crusher_lock(), previous=atlas_crusher_pins(),
+        label="Atlas Co-op", parent_label="Atlas Crusher", provider_label="Atlas Crusher", version=ATLAS_COOP_VERSION,
+        provider_version=ATLAS_COOP_PROVIDER_VERSION, edited_sources=("src/lib.rs", "src/ritual.rs"),
+    )
+    return result, atlas_coop_lock(lock)
+
+
 def world_registrations_pack(parent, *, label, parent_label, trial, parent_version, previous):
     require(sha256(parent).hexdigest() == trial["parent_sha256"], f"Supply the exact {parent_label} pack")
     candidate = previous | {WORLD_REGISTRATIONS: trial["world_registrations"]}
@@ -824,6 +858,13 @@ def atlas_crusher_pack(parent):
     return world_registrations_pack(
         parent, label="Atlas Crusher", parent_label="Atlas Ritual", trial=atlas_crusher_lock(),
         parent_version=ATLAS_RITUAL_VERSION, previous=atlas_ritual_pins(),
+    )
+
+
+def atlas_coop_pack(parent):
+    return world_registrations_pack(
+        parent, label="Atlas Co-op", parent_label="Atlas Crusher", trial=atlas_coop_lock(),
+        parent_version=ATLAS_CRUSHER_VERSION, previous=atlas_crusher_pins(),
     )
 
 
@@ -858,10 +899,13 @@ def jade_default(parent):
 
 def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, jade=False, quest_atlas=False,
           atlas_resources=False, atlas_drops=False, atlas_storage=False, atlas_terminal=False, atlas_trail=False,
-          ae2_fuel=False, xnet_items=False, occultism_art=False, atlas_ritual=False, atlas_crusher=False):
+          ae2_fuel=False, xnet_items=False, occultism_art=False, atlas_ritual=False, atlas_crusher=False,
+          atlas_coop=False):
     require(sum((aligned, panels, inscriber, zoom, jade, quest_atlas, atlas_resources, atlas_drops,
                  atlas_storage, atlas_terminal, atlas_trail, ae2_fuel, xnet_items, occultism_art,
-                 atlas_ritual, atlas_crusher)) <= 1, "Choose one generation")
+                 atlas_ritual, atlas_crusher, atlas_coop)) <= 1, "Choose one generation")
+    if atlas_coop:
+        return atlas_coop_pack(archive)
     if atlas_crusher:
         return atlas_crusher_pack(archive)
     if atlas_ritual:
@@ -928,7 +972,13 @@ def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("parent", type=Path, help="Reviewed Apiary pack, .29 for --atlas-drops, .30 for --atlas-storage, .31 for --atlas-terminal, .32 for --atlas-trail, .33 for --ae2-fuel, .34 for --xnet-items, .35 for --occultism-art, .36 for --atlas-ritual, or .37 for --atlas-crusher")
+    coop_available = ATLAS_COOP_LOCK.is_file()
+    parent_help = ("Reviewed Apiary pack, .29 for --atlas-drops, .30 for --atlas-storage, .31 for --atlas-terminal, "
+                   ".32 for --atlas-trail, .33 for --ae2-fuel, .34 for --xnet-items, .35 for --occultism-art, "
+                   ".36 for --atlas-ritual, .37 for --atlas-crusher")
+    if coop_available:
+        parent_help += ", or .38 for --atlas-coop"
+    parser.add_argument("parent", type=Path, help=parent_help)
     trial = parser.add_mutually_exclusive_group()
     trial.add_argument("--aligned", action="store_true", help="Use .21 with the five recompiled WASM guests")
     trial.add_argument("--panels", action="store_true", help="Use .22 with the paired Core and Miner builds")
@@ -949,6 +999,9 @@ if __name__ == "__main__":
         trial.add_argument("--atlas-ritual", action="store_true", help="Use the reviewed .36 pack to build .37 with the in-game ritual diagram")
     trial.add_argument("--atlas-crusher", action="store_true",
                        help="Use the reviewed .37 pack to build .38 with the in-game Crusher guide")
+    if coop_available:
+        trial.add_argument("--atlas-coop", action="store_true",
+                           help="Use the reviewed .38 pack to build .39 with the in-game Atlas Co-op guide")
     parser.add_argument("--output", type=Path, help="Optional new private .hpack file. Never overwrites.")
     parser.add_argument("--native-receipt", type=Path, help="Optional launcher native-mods.json after review")
     args = parser.parse_args()
@@ -959,7 +1012,7 @@ if __name__ == "__main__":
                  ae2_fuel=args.ae2_fuel, xnet_items=args.xnet_items,
                  occultism_art=getattr(args, "occultism_art", False),
                  atlas_ritual=getattr(args, "atlas_ritual", False),
-                 atlas_crusher=args.atlas_crusher)
+                 atlas_crusher=args.atlas_crusher, atlas_coop=getattr(args, "atlas_coop", False))
     if args.native_receipt:
         receipt = json.loads(args.native_receipt.read_bytes())
         print("Native projects checked",
@@ -969,7 +1022,8 @@ if __name__ == "__main__":
                                  or args.ae2_fuel or args.xnet_items),
                            occultism_art=getattr(args, "occultism_art", False),
                            atlas_ritual=getattr(args, "atlas_ritual", False),
-                           atlas_crusher=args.atlas_crusher))
+                           atlas_crusher=args.atlas_crusher,
+                           atlas_coop=getattr(args, "atlas_coop", False)))
     if args.output:
         with args.output.open("xb") as handle:
             handle.write(data)
