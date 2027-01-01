@@ -29,11 +29,54 @@ const foliotRituals={
     offerings:{B:['iron_ingot','Iron Ingot'],T:['gold_ingot','Gold Ingot'],D:['copper','Copper Ingot'],H:['silver_ingot','Silver Ingot']},
     offerNote:'Save one Raw Iron for the processing test. Choose a spot outside the Janitor’s work area or move its base before testing.',
     recipes:['sacrificial_bowl'],
-    result:'<h3>Crush and smelt one batch</h3><p>The Crusher works around the summoning bowl. Drop one <b>Raw Iron</b> within two blocks of it and give it about 20 seconds after pickup.</p>'+
-      '<p>Pick up the two <b>Iron Dust</b> it drops at its feet. Smelt the dust in a regular furnace to get two Iron Ingots.</p>'
+    result:'<h3>Double your metal</h3><p>Drop one raw piece at a time near the Crusher and step back. Give it about 20 seconds after pickup.</p>'+
+      '<p>Collect the two units of Mekanism dust and smelt them in a furnace. Plan your total below.</p>'
   }
 }
-function showFoliot(stage=1,summon='janitor'){
+// The three raw metals verified in a furnace after Foliot processing.
+// One drop at a time. The planner totals several runs, not a single stack pickup.
+const crusherMetals={iron:'iron_ingot',copper:'copper',gold:'gold_ingot'}
+function crusherPlan(plan){
+  const choices=Object.entries(crusherMetals).map(([metal,key])=>
+    '<button type="button" data-metal="'+metal+'" aria-pressed="'+(plan.metal===metal)+'">'+
+    pixel(key)+metal[0].toUpperCase()+metal.slice(1)+'</button>').join('')
+  return '<section class="orePlan" aria-label="Ore processing calculator">'+
+    '<div role="group" class="oreMetals" aria-label="Raw metal">'+choices+'</div>'+
+    '<div class="oreRuns"><label for="oreCount">Raw pieces</label>'+
+    '<button type="button" data-adjust="-1" aria-label="One fewer piece">−</button>'+
+    '<input id="oreCount" type="number" value="'+plan.count+'" inputmode="numeric" min="1" max="64" step="1" required aria-describedby="oreYield">'+
+    '<button type="button" data-adjust="1" aria-label="One more piece">+</button></div>'+
+    '<div role="status" id="oreYield"></div></section>'
+}
+function bindCrusher(plan){
+  const input=$('oreCount'),output=$('oreYield')
+  const metals=$('riteText').querySelectorAll('[data-metal]')
+  const amounts=$('riteText').querySelectorAll('[data-adjust]')
+  function update(){
+    const n=Number(input.value)
+    const valid=Number.isInteger(n)&&n>=1&&n<=64
+    input.setAttribute('aria-invalid',!valid)
+    for(const button of metals)button.setAttribute('aria-pressed',button.dataset.metal===plan.metal)
+    for(const button of amounts)button.disabled=!valid||n+Number(button.dataset.adjust)<1||n+Number(button.dataset.adjust)>64
+    if(!valid){
+      output.textContent='Enter a whole number from 1 to 64.'
+      return
+    }
+    plan.count=n
+    const metal=plan.metal
+    const step=(key,amount,label)=>'<span>'+pixel(key)+'<b>'+amount+'</b>'+label+'</span>'
+    output.innerHTML=step('raw_'+metal,n,'Raw')+icon('right')+step('dust_'+metal,2*n,'Dust')+icon('right')+
+      step(crusherMetals[metal],2*n,'Ingots')
+  }
+  for(const button of metals)button.onclick=()=>{plan.metal=button.dataset.metal;update()}
+  for(const button of amounts)button.onclick=()=>{
+    input.value=plan.count+Number(button.dataset.adjust)
+    update()
+  }
+  input.oninput=update
+  update()
+}
+function showFoliot(stage=1,summon='janitor',plan={metal:'iron',count:1}){
   const ritual=foliotRituals[summon]
   const title='Foliot '+ritual.name
   const tiles={...foliotTiles,...ritual.offerings}
@@ -69,7 +112,7 @@ function showFoliot(stage=1,summon='janitor'){
   const buttons=Array.from($('circle').querySelectorAll('button'))
   const readout=$('riteReadout')
   function reopen(next,focus,top){
-    showFoliot(stage,next)
+    showFoliot(stage,next,plan)
     $('content').scrollTop=top
     $('ritual').querySelector(focus).focus({preventScroll:true})
   }
@@ -129,9 +172,10 @@ function showFoliot(stage=1,summon='janitor'){
       links(...ritual.recipes),
       '<h3>Call the '+ritual.name+'</h3><p>Combine '+(summon==='crusher'?'a fresh Foliot book':'the Foliot book')+' with the Dictionary. Use the bound book on the golden bowl. Wait about 40 seconds while the offerings disappear.</p>'+
       links('book_of_binding_foliot','book_of_binding_bound_foliot')+
-      ritual.result
+      ritual.result+(summon==='crusher'?crusherPlan(plan):'')
     ]
     $('riteText').innerHTML=sections[stage]+(stage<3?'<button id="riteNext">Next · '+phases[stage+1]+icon('right')+'</button>':'')
+    if(stage===3&&summon==='crusher')bindCrusher(plan)
     readout.textContent='Tap a tile to record it in this journal.'
     for(const b of $('riteText').querySelectorAll('[data-batch]')){
       b.onclick=()=>place(positions.filter(p=>p.type===b.dataset.batch))

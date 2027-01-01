@@ -138,6 +138,11 @@ function dialog(title, markup) {
     set innerHTML(value) {
       this.markup = value
       textButtons = parseButtons(value)
+      const amount = value.match(/<input id="oreCount"[^>]+value="(\d+)"/)
+      if (amount) {
+        elements.set('oreCount', {value: amount[1], setAttribute(k, v) { this[k] = String(v) }})
+        elements.set('oreYield', {})
+      }
       elements.set('riteNext', textButtons.find(button => button.attrs.id === 'riteNext'))
     },
     querySelectorAll(selector) { return findButtons(textButtons, selector) },
@@ -272,8 +277,10 @@ assert.equal(content.scrollTop, 120)
 $('riteNext').click()
 assert.match($('riteText').innerHTML, /Call the Crusher/)
 assert.match($('riteText').innerHTML, /fresh Foliot book/)
-assert.match($('riteText').innerHTML, /Raw Iron/)
-assert.match($('riteText').innerHTML, /two <b>Iron Dust<\/b> it drops at its feet/)
+assert.match($('riteText').innerHTML, /one raw piece at a time/)
+assert.match($('riteText').innerHTML, /Mekanism dust/)
+button('metal', 'copper').click()
+button('adjust', 1).click()
 
 const recipe = 'book_of_binding_bound_foliot'
 content.scrollTop = 220
@@ -287,5 +294,45 @@ assert.equal(dialogTitle, 'Foliot Crusher')
 assert.ok(pressed(button('summon', 'crusher')))
 assert.ok(pressed(button('phase', 3)))
 assert.equal(content.scrollTop, 220)
+assert.equal(Number($('oreCount').value), 2)
+assert.ok(pressed(button('metal', 'copper')))
 assert.deepEqual(focused, {button: button('book', recipe), options: {preventScroll: true}})
+""")
+
+    def test_crusher_calculates_only_the_played_metals_and_rejects_invalid_counts(self):
+        played = json.loads((SRC.parent / "tests/max-foliot-crusher.json").read_bytes())
+        cases = [dict(metal=b["input"].split("raw_")[1], amount=b["ingots"]) for b in played["batches"][:3]]
+        self.run_guide("const cases = " + json.dumps(cases) + r"""
+showFoliot(3, 'crusher')
+assert.deepEqual(Object.keys(crusherMetals), cases.map(row => row.metal))
+const amount = $('oreCount')
+assert.ok(button('adjust', -1).disabled)
+for (const row of cases) {
+  button('metal', row.metal).click()
+  for (const n of [1, 8, 64]) {
+    amount.value = String(n)
+    amount.oninput()
+    const expected = n * row.amount
+    const html = $('oreYield').innerHTML
+    assert.ok(html.includes(pixel('raw_' + row.metal) + '<b>' + n + '</b>Raw'))
+    assert.ok(html.includes(pixel('dust_' + row.metal) + '<b>' + expected + '</b>Dust'))
+    assert.ok(html.includes(pixel(crusherMetals[row.metal]) + '<b>' + expected + '</b>Ingots'))
+    assert.equal(button('adjust', 1).disabled, n === 64)
+    assert.equal(button('adjust', -1).disabled, n === 1)
+  }
+}
+for (const value of ['', '0', '-2', '65', '1.5', 'NaN']) {
+  amount.value = value
+  amount.oninput()
+  assert.equal(amount['aria-invalid'], 'true')
+  assert.match($('oreYield').textContent, /whole number/)
+  assert.ok(button('adjust', 1).disabled && button('adjust', -1).disabled)
+}
+amount.value = '9'
+amount.oninput()
+button('adjust', -1).click()
+assert.equal(Number(amount.value), 8)
+assert.equal(amount['aria-invalid'], 'false')
+assert.deepEqual(state, {steps: [], manual: []})
+assert.equal(saved, undefined)
 """)
