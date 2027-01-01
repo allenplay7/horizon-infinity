@@ -35,6 +35,10 @@
           <button id="switch"><span id="number"></span><i data-icon="down"></i></button>
           <h2 id="title"></h2>
           <p id="subtitle"></p>
+          <div id="chapterAction">
+            <button id="openQuest" aria-controls="details"></button>
+            <span id="chapterCount"></span>
+          </div>
         </div>
         <div class="pair">
           <button id="prev" aria-label="Previous chapter"><i data-icon="left"></i></button>
@@ -48,7 +52,7 @@
     </div>
     <div id="journal" hidden></div>
   </section>
-  <aside id="details" aria-label="Quest details"></aside>
+  <aside id="details" tabindex="-1" aria-label="Quest details"></aside>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle">
   <div class="line"><h2 id="modalTitle"></h2><button aria-label="Close" id="dismiss"><i data-icon="close"></i></button></div>

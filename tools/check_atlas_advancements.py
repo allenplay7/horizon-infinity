@@ -69,7 +69,7 @@ def extract_catalog(pack_path, archive_dir):
         versions[lock["sha256"]] = lock["version"]
     expected = versions.get(sha256(pack_path))
     if expected is None:
-        raise ValueError(f"Expected the exact Max 119.8.25–27 or 119.8.29–37 archive: {pack_path}")
+        raise ValueError(f"Expected the exact Max 119.8.25–27 or 119.8.29–38 archive: {pack_path}")
     with ZipFile(pack_path) as pack:
         manifest = tomllib.loads(pack.read("horizon-modpack.toml").decode("utf-8"))
     if manifest["id"] != "horizon_infinity_max" or manifest["version"] != expected:
@@ -107,7 +107,7 @@ def extract_catalog(pack_path, archive_dir):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pack", type=Path, help="Reviewed Max .25–27 or .29–37 pack")
+    parser.add_argument("pack", type=Path, help="Reviewed Max .25–27 or .29–38 pack")
     parser.add_argument("--archives", type=Path, help="Directory of .hmod files (defaults to the pack directory)")
     parser.add_argument("--write", action="store_true", help="Regenerate progression/atlas-advancements.json")
     options = parser.parse_args()

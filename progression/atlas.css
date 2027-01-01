@@ -90,7 +90,7 @@ aside,#journal,#content{scrollbar-width:thin;scrollbar-color:#3d4e60 transparent
 .node[aria-pressed=true] strong{display:block;width:10px;height:10px;background:#ffe39a;position:absolute;top:-12px;transform:rotate(45deg);box-shadow:0 0 8px #f90;border:2px solid #8e5a24}
 .node .label{position:absolute;top:calc(100% + 8px);white-space:nowrap;padding:3px 10px 4px;background:#07111de8;border-radius:6px;box-shadow:0 1px 4px #0007;font-size:clamp(12px,2.15cqw,15px);color:#edf3fc;line-height:1.28;font-weight:600;text-shadow:0 1px 3px black}
 .node[aria-pressed=true] .label{color:#ffe5aa;background:#2d211bfa;box-shadow:0 0 0 1px #b78d52,0 2px 5px #17101c88}
-.node .badge{background:var(--mint);color:#091521;border-radius:22px;padding:3px;border:2px solid #0a1421;position:absolute;top:-4px;right:-6px}
+.node .badge{display:flex;align-items:center;justify-content:center;background:var(--mint);color:#091521;border-radius:22px;padding:3px;border:2px solid #0a1421;position:absolute;top:-4px;right:-6px}
 .badge svg{width:12px;height:12px;stroke-width:3}
 .node.pinned .badge{background:#ffd18a}
 .node.future{filter:grayscale(1)}
@@ -134,6 +134,13 @@ li{margin:8px 0;color:#c9d4e1}
 .undo{margin-top:10px;color:var(--sub);font-size:12px;text-decoration:underline;text-underline-offset:3px}
 #journal{padding:var(--pad);background:#0c1724ed;overflow:auto}
 #journal h2{margin:10px 0 16px}
+#chapterAction,#returnMap{display:none}
+.emptyPins{max-width:420px;padding:24px 20px;margin:30px auto 0;text-align:center;border-radius:14px;border:1px solid #46556b;background:radial-gradient(ellipse at top,#29415890,#101c2d 70%)}
+.emptyPins>i{color:var(--gold);padding:10px;border:1px solid #b68f5b;border-radius:50%;background:#30251d}
+.emptyPins h3{font:normal 24px var(--serif);color:#fff5df;margin:12px 0 6px}
+.emptyPins p{max-width:32ch;color:#bdc9d8;margin:0 auto 18px}
+.emptyPins button,#openQuest{min-height:40px;padding:5px 12px;background:#35271bea;border:1px solid #daaa67;border-radius:7px;color:#ffdb9c;gap:6px;font-size:13px;font-weight:600}
+.emptyPins button:hover,#openQuest:hover{background:#503a22;color:#ffebc5}
 #journal .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 .filters button{background:#233146;padding:6px 12px;border-radius:6px;font-size:13px}
 .filters button[aria-pressed=true]{color:var(--gold);background:#45382e}
@@ -197,6 +204,13 @@ dialog h2{font:26px var(--serif)}
   #details{min-height:0;border-left:0;border-top:1px solid #334055}
   .body,.foot{margin:0 auto;width:min(100%,550px)}.body{padding-top:22px}
   #back{display:flex;width:100%;margin:22px 0 8px}
+  #returnMap{display:flex;color:var(--gold);min-height:40px;margin:-14px 0 6px;gap:4px;font-size:13px;font-weight:600}
+  #chapterAction{display:flex;align-items:center;gap:10px}
+  #chapterCount{color:#e2ecff;white-space:nowrap;font-size:12px;font-weight:600}
+  .chapterHeading:has(#chapterAction:not([hidden])) #subtitle{display:none}
+  #switch{min-height:40px;margin-block:-11px;border-bottom:0}
+  #number{border-bottom:1px dotted #e2bf77;padding-block:2px}
+  .pair button{min-width:40px;min-height:40px}
   #legend{padding-bottom:12px}.chapterHeading h2{font-size:33px}
   .chapterHeading p{font-size:14px}.node{--size:clamp(44px,min(11cqh,14cqw),76px)}
 }
@@ -205,7 +219,7 @@ dialog h2{font:26px var(--serif)}
   nav button{font-size:13px}.brand h1{font-size:18px}.actions button{height:33px;padding:0 7px}
   .brand{gap:5px;padding-left:10px}.brand .pixel{width:24px;height:24px}
   .actions{gap:5px;padding-right:8px}nav{gap:12px;margin-left:auto}
-  .pair button{min-height:30px;min-width:30px}
+  #openQuest{padding:4px 9px;max-width:calc(100% - 73px);line-height:1.15}
   .chapterHeading{position:relative;display:block;padding:20px 16px 0}.pair{position:absolute;top:10px;right:14px}
   .chapterHeading h2{margin-top:11px;font-size:30px}
   .node .label{font-size:12px;padding:3px 7px;white-space:normal;width:max-content;max-width:37cqw}

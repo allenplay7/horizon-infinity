@@ -110,9 +110,21 @@ function choose(g,detail=false){
   $('modal').close()
   render()
   if(matchMedia('(max-width:800px)').matches){
-    if(detail)$('details').scrollIntoView({block:'start'})
+    if(detail)showDetails()
     else scrollTo(0,0)
-  }
+  }else if(detail)focusSelection()
+}
+function focusSelection(){
+  $('chart').querySelector('[aria-pressed="true"]').focus({preventScroll:true})
+}
+function showDetails(){
+  $('details').focus({preventScroll:true})
+  $('details').scrollIntoView({block:'start'})
+}
+function returnToMap(){
+  if(journal)choose(selected)
+  scrollTo(0,0)
+  focusSelection()
 }
 function chapter(c){
   const route=chapters[(c+chapters.length)%chapters.length].nodes
@@ -123,6 +135,15 @@ function drawMap(){
   $('number').textContent='Chapter '+String(c+1).padStart(2,'0')
   $('title').textContent=a.name
   $('subtitle').textContent=a.subtitle
+  const route=progress(a.nodes)
+  const target=a.nodes.find(g=>!g.gate&&!done(g))
+  const first=target?.id==='camp_kit'&&route.count===0
+  $('chapterAction').hidden=!target
+  if(target){
+    $('openQuest').dataset.quest=target.id
+    $('openQuest').innerHTML='<span>'+(first?'Start ':'Next · ')+html(target.title)+'</span>'+icon('right')
+    $('chapterCount').textContent=route.count+' / '+route.possible+' done'
+  }
   $('sky').style.filter='hue-rotate('+a.hue+'deg)'
   const coords=[[50,10],[24,34],[76,34],[24,60],[76,60],[50,84]]
   if(c===4)coords.splice(0,6,[50,10],[24,34],[76,34],[76,60],[24,60],[50,84])
@@ -315,7 +336,8 @@ function detail(){
   const forward=done(g)||g.gate
   const action=forward?(live.every(done)?'Review journal':'Next open quest'):'Mark complete'
   const caption=imported(g)?'Confirmed by your loaded save.':g.gate?'Excluded from completion.':done(g)?'Recorded in your journal.':'Journal only. Rewards come from play.'
-  $('details').innerHTML='<div class="body"><div class="line"><small>'+icon(done(g)?'check':g.gate?'lock':'star')+status+'</small>'+
+  $('details').innerHTML='<div class="body"><button id="returnMap">'+icon('left')+html(chapters[g.c].name)+' · Map</button>'+
+    '<div class="line"><small>'+icon(done(g)?'check':g.gate?'lock':'star')+status+'</small>'+
     '<button class="square" id="share" aria-label="Share quest" title="Share quest">'+icon('link')+'</button><button class="square" aria-label="'+pinText+'" title="'+pinText+'" id="pin" aria-pressed="'+pinned(g)+'">'+icon('pin')+'</button></div>'+
     '<h2>'+html(g.title)+'</h2><p>'+html(g.intro)+'</p>'+trailMeter(g)+reward+requirement+ritual+recipes+network+caution+heading(g.gate?'Preparation':'Walkthrough')+
     '<div class="steps">'+steps+'</div><details><summary>Field tip</summary><p>'+html(g.tip)+'</p></details>'+extra+
@@ -326,7 +348,7 @@ function detail(){
   if(g.recipes)$('recipes').onclick=()=>showRecipes(g)
   if(network)$('xnet').onclick=()=>showNetwork()
   if(ritual)$('foliot').onclick=()=>showFoliot()
-  $('back').onclick=()=>scrollTo(0,0)
+  $('returnMap').onclick=$('back').onclick=returnToMap
   $('pin').onclick=()=>{
     toggle(state.pinned,g.id)
     render()
@@ -415,9 +437,14 @@ function drawJournal(){
   const packing=filter==='Packing list'
   const visible=packing?[]:goals.filter(tabs[filter])
   const xp=live.reduce((n,g)=>n+(imported(g)?g.xp:0),0)
+  const finished=live.every(done)
+  const empty=filter==='Pinned'?'<div class="emptyPins">'+icon('pin')+'<h3>Keep a quest close</h3>'+
+    '<p>Pin a quest to save it here and add its items to your packing list.</p>'+
+    '<button data-filter="'+(finished?'Complete':'Open')+'">'+(finished?'Review completed quests':'Browse open quests')+icon('right')+'</button></div>':
+    '<p>No quests in this view yet.</p>'
   $('journal').innerHTML='<small>'+live.filter(done).length+' / '+live.length+' complete · '+xp+' milestone XP</small><h2>Quest journal</h2><div class="filters">'+
     [...Object.keys(tabs),'Packing list'].map(t=>'<button aria-pressed="'+(filter===t)+'" data-filter="'+t+'">'+t+'</button>').join('')+'</div>'+
-    (packing?packingList():visible.map(result).join('')||'<p>'+(filter==='Pinned'?'Use the pin on a quest to keep it here.':'No quests in this view yet.')+'</p>')
+    (packing?packingList():visible.map(result).join('')||empty)
 }
 function render(){
   if(linkedQuest()&&linkedQuest()!==selected){
@@ -602,7 +629,11 @@ document.addEventListener('click',e=>{
   const {quest,chapter:c,filter:f,profile:p}=b.dataset
   if(quest)choose(goals.find(g=>g.id===quest),true)
   if(c!==undefined)chapter(Number(c))
-  if(f)openJournal(f)
+  if(f){
+    openJournal(f)
+    $('journal').scrollTop=0
+    $('journal').querySelector('.filters [aria-pressed="true"]').focus({preventScroll:true})
+  }
   if(p!==undefined){$('modal').close();activate(profiles[Number(p)])}
 })
 $('mapTab').onclick=()=>choose(selected)
@@ -625,7 +656,7 @@ document.addEventListener('keydown',e=>{
 })
 const initialLink=linkedQuest()
 activate(profiles.find(p=>p.scope===read(prefix+'scope',null))||snapshots[0]||profiles[0],initialLink)
-if(initialLink&&matchMedia('(max-width:800px)').matches)$('details').scrollIntoView({block:'start'})
+if(initialLink&&matchMedia('(max-width:800px)').matches)showDetails()
 window.addEventListener('hashchange',()=>{
   const target=linkedQuest()
   if(target)choose(target,true)
