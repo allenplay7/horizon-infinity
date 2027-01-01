@@ -130,7 +130,7 @@ class CatalogTests(unittest.TestCase):
                 with self.subTest(target=target):
                     self.assertEqual(CAT["review"](self.public, combined, target, cached=True), downloads)
                     self.assertEqual(self.public, original)
-                    if target in ("occultism-art", "atlas-ritual"):
+                    if target in ("occultism-art", "atlas-ritual", "atlas-crusher"):
                         altered = deepcopy(self.public)
                         item = next(p for p in altered["projects"] if p["id"] == "occultism_horizon")
                         CAT["release"](item, pins[item["id"]])["file"]["size"] += 1

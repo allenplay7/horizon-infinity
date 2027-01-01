@@ -49,6 +49,55 @@ class FoliotDeliveryTests(unittest.TestCase):
         self.assertNotIn(server["dropped"], server["before"])
         self.assertEqual(server["after"], server["before"] | {server["dropped"]: 1})
 
+    def test_crusher_consumes_the_listed_offerings_and_doubles_three_metals(self):
+        guide = load("tests/max-foliot-crusher.json")
+        for key in ("engine", "version", "sha256", "pattern"):
+            self.assertEqual(guide[key], self.run_data[key])
+        self.assertTrue(guide["same_worker_after_restart"])
+        self.assertEqual(guide["recipe"], "occultism:ritual/summon_foliot_crusher")
+        self.assertEqual(guide["offerings"], {
+            "B": "minecraft:iron_ingot", "T": "minecraft:gold_ingot",
+            "D": "minecraft:copper_ingot", "H": "occultism:silver_ingot",
+        })
+        totals = Counter()
+        self.assertEqual([b["after_restart"] for b in guide["batches"]], [False, False, False, True])
+        for batch in guide["batches"]:
+            metal = batch["input"].removeprefix("minecraft:raw_")
+            self.assertIn(metal, ("iron", "copper", "gold"))
+            self.assertEqual(batch["dust"], f"mekanism:dust_{metal}")
+            if not batch["after_restart"]:
+                self.assertEqual(batch["smelting"], f"mekanism:processing/{metal}/ingot/from_dust_smelting")
+            self.assertEqual(batch["output"], f"minecraft:{metal}_ingot")
+            self.assertEqual((batch["count"], batch["dust_count"], batch["ingots"]), (1, 2, 2))
+            totals[batch["output"]] += batch["ingots"]
+        self.assertEqual(totals, guide["stored"])
+        self.assertEqual(totals, {"minecraft:iron_ingot": 4, "minecraft:copper_ingot": 2, "minecraft:gold_ingot": 2})
+
+    def test_crusher_survives_the_atlas_upgrade_and_restart(self):
+        preview = load("tests/max-crusher-atlas.json")
+        lock = load("registry/max-atlas-crusher-trial.json")
+        self.assertEqual(preview["parent"], self.run_data["sha256"])
+        self.assertEqual(preview["parent"], lock["parent_sha256"])
+        for key in ("version", "sha256"):
+            self.assertEqual(preview[key], lock[key])
+        self.assertEqual(preview["world_registrations"], lock["world_registrations"]["version"])
+        self.assertEqual(preview["engine"], self.run_data["engine"])
+        self.assertEqual((preview["catalog"], preview["interface"]), ("private", "CLI"))
+        self.assertEqual((preview["verified"], preview["enabled_at_import"], preview["held_native"]), (119, 86, 33))
+        self.assertEqual(preview["enabled_in_game"], 119)
+        self.assertTrue(preview["same_worker"] and preview["backup_verified"])
+        self.assertEqual(preview["runs"], [
+            dict(screen=[width, 720], raw_iron=1, iron_dust=2, iron_ingots=2, exit=0) for width in (1280, 960)
+        ])
+
+    def test_spirit_fire_supplies_five_bowls_and_one_chalk(self):
+        run = load("tests/max-foliot-crusher.json")
+        products = {item["output"]: item["count"] for item in run["conversions"]}
+        self.assertEqual(products["occultism:otherstone"], 5 * 5 + 3)
+        self.assertEqual(products["occultism:otherworld_ashes"], 3)
+        for name in ("chalk_white", "taboo_book", "purified_ink", "awakened_feather", "otherworld_sapling"):
+            self.assertEqual(products["occultism:" + name], 1)
+
     def test_two_maps_match_the_played_layout(self):
         run = self.run_data
         web = (ROOT / "progression/atlas-foliot.js").read_text(encoding="utf8")

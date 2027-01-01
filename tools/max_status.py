@@ -34,6 +34,7 @@ IMPORT_HINTS = {
     "xnet-items": "Open the isolated launcher with the private XNet items catalog.",
     "occultism-art": "Open the isolated launcher with the private Occultism art catalog.",
     "atlas-ritual": "Open the isolated launcher with the private Atlas Ritual catalog.",
+    "atlas-crusher": "Open the isolated launcher with the private Foliot Crusher catalog.",
 }
 VERSION = TRIAL["TRIAL"]["panels"]["version"]
 PACK = TAB["PACK_ID"]
@@ -127,7 +128,7 @@ def status(home, launcher, target="panels"):
     if not UPGRADE["ready"](audit):
         defaults = audit["defaults"]
         xnet = "resourcepacks/infinity-xnet.zip"
-        if target in ("xnet-items", "occultism-art", "atlas-ritual") and any(xnet in defaults.get(k, []) for k in ("changed", "missing")):
+        if target in ("xnet-items", "occultism-art", "atlas-ritual", "atlas-crusher") and any(xnet in defaults.get(k, []) for k in ("changed", "missing")):
             return report("resources", f"Max {short_version} needs the updated infinity-xnet.zip for 16 inventory icons. "
                           "Re-import can keep a previous resource pack. "
                           f"Keep the old profile and saves intact. Use a fresh profile for {short_version}.")

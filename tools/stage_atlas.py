@@ -23,7 +23,7 @@ LEGACY_VERSION = "0.1.9"
 MEKANISM_STAGE_VERSION = "0.1.11"
 AE2_STAGE_VERSION = "0.1.12"
 TRAIL_STAGE_VERSION = "0.1.13"
-RITUAL_STAGE_VERSION = "0.1.14"
+RITUAL_STAGE_VERSION = "0.1.15"
 TRAIL_SOURCE = "src/trail.rs"
 RITUAL_SOURCE = "src/ritual.rs"
 TRAIL_BLOCK = re.compile(
@@ -231,7 +231,7 @@ def main():
     parser.add_argument("--trail", action="store_true",
                         help="Stage the Atlas 0.1.13 Treasure UI with --ae2, --mekanism and --drawers")
     parser.add_argument("--ritual", action="store_true",
-                        help="Stage 0.1.14 with the Arcane network ritual diagram (requires --trail)")
+                        help="Stage 0.1.15 with the Janitor and Crusher ritual diagrams (requires --trail)")
     args = parser.parse_args()
     try:
         count = stage(args.pack, args.baseline, args.destination,

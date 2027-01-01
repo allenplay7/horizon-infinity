@@ -1,6 +1,24 @@
 // Original arcane miniatures. These rows use the shared Atlas palette.
 // Blue dye keeps the existing sprite from atlas-machines.js.
 Object.assign(sprites, {
+  silver_ingot: [
+    "................",
+    "................",
+    "............W...",
+    ".......KKKKKWKK.",
+    ".....KKWWSWWWWW.",
+    "...KKWWSSWSMWMK.",
+    "..KWWCSSWWSSSMK.",
+    ".KWWSSWWWSSSMBK.",
+    ".KSSWWSSSSMMBDK.",
+    ".KMMMMMMMBBDDK..",
+    ".KSSSSSMKDDKK...",
+    ".KDMMMMDKKK.....",
+    "..KKKKKK........",
+    "................",
+    "................",
+    "................",
+  ],
   chalk_glyph_white: [
     "................",
     "................",

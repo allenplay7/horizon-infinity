@@ -1,4 +1,4 @@
-"""Reproduce the private 119.8.20–119.8.37 registration trials from reviewed Max archives.
+"""Reproduce the private 119.8.20–119.8.38 registration trials from reviewed Max archives.
 
 This writes only a pack manifest and reviewed overrides. Local or unpublished
 mod archives are never added to the pack. No network or launcher access.
@@ -62,6 +62,9 @@ OCCULTISM_ART_SIZE = 2139596
 ATLAS_RITUAL_VERSION = "0.1.0-experimental.119.8.37"
 ATLAS_RITUAL_PROVIDER_VERSION = "0.1.14"
 ATLAS_RITUAL_LOCK = ROOT / "registry/max-atlas-ritual-trial.json"
+ATLAS_CRUSHER_VERSION = "0.1.0-experimental.119.8.38"
+ATLAS_CRUSHER_PROVIDER_VERSION = "0.1.15"
+ATLAS_CRUSHER_LOCK = ROOT / "registry/max-atlas-crusher-trial.json"
 XNET_OVERRIDE = "overrides/resourcepacks/infinity-xnet.zip"
 AE2_FUEL_BARRELS = (
     "16k_crafting_storage", "1k_crafting_storage", "256k_crafting_storage", "4k_crafting_storage",
@@ -162,13 +165,18 @@ def zoom_pins():
     return result | {"zoom": dict(ZOOM["zoom"])}
 
 
-def check_engine(receipt, *, inscriber=False, zoom=False, occultism_art=False, atlas_ritual=False):
-    require(sum((inscriber, zoom, occultism_art, atlas_ritual)) <= 1, "Choose one generation")
+def check_engine(receipt, *, inscriber=False, zoom=False, occultism_art=False, atlas_ritual=False, atlas_crusher=False):
+    require(sum((inscriber, zoom, occultism_art, atlas_ritual, atlas_crusher)) <= 1, "Choose one generation")
     expected = zoom_pins() if zoom else inscriber_pins() if inscriber else pins()
     native = (inscriber_sources() if inscriber or zoom else
               TAB["native_sources"]("apiary") | TRIAL["changed_native_sources"])
-    if occultism_art or atlas_ritual:
-        expected = atlas_ritual_pins() if atlas_ritual else occultism_art_pins()
+    if atlas_crusher:
+        expected = atlas_crusher_pins()
+    elif atlas_ritual:
+        expected = atlas_ritual_pins()
+    elif occultism_art:
+        expected = occultism_art_pins()
+    if occultism_art or atlas_ritual or atlas_crusher:
         native = occultism_art_lock()["native_sources"]
     require(receipt["horizon"] == TAB["metadata"]("apiary")["sdk"] and receipt["target"] == "client"
             and not receipt["external_source"] and not receipt["left_out"], "Incorrect or incomplete build")
@@ -671,28 +679,45 @@ def occultism_art_pack(parent):
     return result
 
 
-def atlas_ritual_lock(trial=None):
-    """Read the opt-in .37 lock and validate it against the exact .36 parent."""
+def world_registrations_lock(trial, *, lock_path, label, version, provider_version,
+                             previous_provider_version, parent, previous):
     if trial is None:
-        require(ATLAS_RITUAL_LOCK.is_file(), "Supply registry/max-atlas-ritual-trial.json for Max .37")
-        trial = json.loads(ATLAS_RITUAL_LOCK.read_bytes())
+        require(lock_path.is_file(), f"Supply registry/{lock_path.name} for {label}")
+        trial = json.loads(lock_path.read_bytes())
     require(isinstance(trial, dict) and trial.keys() == {
         "version", "sha256", "parent_sha256", "world_registrations", "base_members_sha256",
-    }, "Invalid Atlas Ritual lock fields")
-    previous = occultism_art_pins()[WORLD_REGISTRATIONS]
+    }, f"Invalid {label} lock fields")
     provider = trial["world_registrations"]
-    require(trial["version"] == ATLAS_RITUAL_VERSION
-            and trial["parent_sha256"] == occultism_art_lock()["sha256"]
+    require(trial["version"] == version
+            and trial["parent_sha256"] == parent["sha256"]
             and all(isinstance(trial[name], str) and PLAN["SHA"].fullmatch(trial[name])
                     for name in ("sha256", "base_members_sha256"))
             and trial["sha256"] != trial["parent_sha256"]
             and isinstance(provider, dict) and provider.keys() == previous.keys()
             and previous["kind"] == provider["kind"] == "mod"
-            and previous["version"] == ATLAS_TRAIL_PROVIDER_VERSION
-            and provider["version"] == ATLAS_RITUAL_PROVIDER_VERSION
+            and previous["version"] == previous_provider_version
+            and provider["version"] == provider_version
             and isinstance(provider["sha256"], str) and PLAN["SHA"].fullmatch(provider["sha256"])
-            and provider["sha256"] != previous["sha256"], "Invalid Atlas Ritual lock")
+            and provider["sha256"] != previous["sha256"], f"Invalid {label} lock")
     return trial
+
+
+def atlas_ritual_lock(trial=None):
+    """Read the opt-in .37 lock and validate it against the exact .36 parent."""
+    return world_registrations_lock(
+        trial, lock_path=ATLAS_RITUAL_LOCK, label="Atlas Ritual", version=ATLAS_RITUAL_VERSION,
+        provider_version=ATLAS_RITUAL_PROVIDER_VERSION, previous_provider_version=ATLAS_TRAIL_PROVIDER_VERSION,
+        parent=occultism_art_lock(), previous=occultism_art_pins()[WORLD_REGISTRATIONS],
+    )
+
+
+def atlas_crusher_lock(trial=None):
+    """Read the opt-in .38 lock and validate it against the exact .37 parent."""
+    return world_registrations_lock(
+        trial, lock_path=ATLAS_CRUSHER_LOCK, label="Atlas Crusher", version=ATLAS_CRUSHER_VERSION,
+        provider_version=ATLAS_CRUSHER_PROVIDER_VERSION, previous_provider_version=ATLAS_RITUAL_PROVIDER_VERSION,
+        parent=atlas_ritual_lock(), previous=atlas_ritual_pins()[WORLD_REGISTRATIONS],
+    )
 
 
 def atlas_ritual_pins(trial=None):
@@ -700,65 +725,106 @@ def atlas_ritual_pins(trial=None):
     return occultism_art_pins() | {WORLD_REGISTRATIONS: dict(candidate)}
 
 
-def prepare_atlas_ritual(parent_pack, parent_provider, provider, expected_provider_sha256):
-    """Return the private .37 pack and proposed lock from reviewed .36 inputs."""
-    parent = occultism_art_lock()
-    require(sha256(parent_pack).hexdigest() == parent["sha256"], "Supply the exact Occultism art pack")
-    previous = occultism_art_pins()
+def atlas_crusher_pins(trial=None):
+    candidate = atlas_crusher_lock(trial)["world_registrations"]
+    return atlas_ritual_pins() | {WORLD_REGISTRATIONS: dict(candidate)}
+
+
+def prepare_world_registrations_trial(parent_pack, parent_provider, provider, expected_provider_sha256, *,
+                                      parent, previous, label, parent_label, provider_label, version,
+                                      provider_version, added_sources=(), edited_sources=()):
+    require(sha256(parent_pack).hexdigest() == parent["sha256"], f"Supply the exact {parent_label} pack")
     old_pin = previous[WORLD_REGISTRATIONS]
-    require(sha256(parent_provider).hexdigest() == old_pin["sha256"], "Supply the exact Atlas Trail provider")
+    require(sha256(parent_provider).hexdigest() == old_pin["sha256"],
+            f"Supply the exact {provider_label} provider")
     proposed = sha256(provider).hexdigest()
     require(proposed == expected_provider_sha256 and proposed != old_pin["sha256"],
-            "Atlas Ritual provider differs from its reviewed SHA-256")
+            f"{label} provider differs from its reviewed SHA-256")
     refs = runpy.run_path(str(ROOT / "tools/max_references.py"))
     importer = runpy.run_path(str(ROOT / "tools/max_import.py"))
     refs["verify_gem_provider"](parent_provider)
-    mutable = {"Cargo.lock", "Cargo.toml", "horizon-mod.toml", "mod.wasm", "uses.json", "src/lib.rs"}
-    ritual_source = "src/ritual.rs"
+    build_members = {"Cargo.lock", "Cargo.toml", "horizon-mod.toml", "mod.wasm", "uses.json"}
+    mutable = build_members | set(edited_sources)
     with ZipFile(BytesIO(parent_provider)) as old, ZipFile(BytesIO(provider)) as new:
         names = set(new.namelist())
-        require(new.testzip() is None and len(names) == len(new.namelist()),
-                "Invalid Atlas Ritual provider ZIP")
+        require(new.testzip() is None and len(names) == len(new.namelist()), f"Invalid {label} provider ZIP")
         old_names = set(old.namelist())
-        require(names == old_names | {ritual_source} and ritual_source not in old_names and mutable <= old_names
+        require(names == old_names.union(added_sources) and old_names.isdisjoint(added_sources)
+                and mutable <= old_names
                 and all(old.read(name) == new.read(name) for name in old_names - mutable),
-                "Atlas Ritual changed the World Registrations data or unrelated source files")
+                f"{label} changed the World Registrations data or unrelated source files")
         manifest = tomllib.loads(new.read("horizon-mod.toml").decode())
         parent_manifest = tomllib.loads(old.read("horizon-mod.toml").decode())
-        require(manifest == parent_manifest | {"version": ATLAS_RITUAL_PROVIDER_VERSION, "wasm": manifest["wasm"]},
-                "Atlas Ritual changed World Registrations manifest fields other than the version and WASM receipt")
+        require(manifest == parent_manifest | {"version": provider_version, "wasm": manifest["wasm"]},
+                f"{label} changed World Registrations manifest fields other than the version and WASM receipt")
         for name in ("Cargo.toml", "Cargo.lock"):
             before = old.read(name).replace(b"\r\n", b"\n")
             current = new.read(name).replace(b"\r\n", b"\n")
-            package = b'name = "infinity-expedition-atlas"\nversion = '
-            previous_version = package + b'"0.1.13"'
-            require(before.count(previous_version) == 1
-                    and current == before.replace(previous_version, package + b'"0.1.14"', 1),
-                    f"Atlas Ritual changed dependencies in {name}")
-        require(new.read(ritual_source).strip() and new.read("src/lib.rs") != old.read("src/lib.rs"),
-                "Atlas Ritual is missing its new ritual UI source")
+            package = 'name = "infinity-expedition-atlas"\nversion = '
+            before_version = f'{package}"{old_pin["version"]}"'.encode()
+            after_version = f'{package}"{provider_version}"'.encode()
+            require(before.count(before_version) == 1 and current == before.replace(before_version, after_version, 1),
+                    f"{label} changed dependencies in {name}")
+        require(all(new.read(name).strip() for name in added_sources)
+                and all(new.read(name).strip() and new.read(name) != old.read(name) for name in edited_sources),
+                f"{label} is missing its updated UI source")
         wasm = new.read("mod.wasm")
         require(wasm.startswith(b"\x00asm\x01\x00\x00\x00") and wasm != old.read("mod.wasm"),
-                "Atlas Ritual must contain a rebuilt WASM guest")
+                f"{label} must contain a rebuilt WASM guest")
         importer["check_wasm_metadata"](
             WORLD_REGISTRATIONS, {"wasm": {"sdk": TAB["metadata"]("occultism-art")["sdk"]}}, manifest, new)
         added = refs["gem_additions"](new, old_pin["version"])
         base = refs["member_checksum"](new, names - added - {"horizon-mod.toml"})
-    pin = dict(kind="mod", version=ATLAS_RITUAL_PROVIDER_VERSION, sha256=proposed)
-    result = rewrite_atlas_pack(parent_pack, parent["version"], ATLAS_RITUAL_VERSION, previous,
+    pin = dict(kind="mod", version=provider_version, sha256=proposed)
+    result = rewrite_atlas_pack(parent_pack, parent["version"], version, previous,
                                 previous | {WORLD_REGISTRATIONS: pin})
-    lock = dict(version=ATLAS_RITUAL_VERSION, sha256=sha256(result).hexdigest(), parent_sha256=parent["sha256"],
+    lock = dict(version=version, sha256=sha256(result).hexdigest(), parent_sha256=parent["sha256"],
                 world_registrations=pin, base_members_sha256=base)
+    return result, lock
+
+
+def prepare_atlas_ritual(parent_pack, parent_provider, provider, expected_provider_sha256):
+    """Return the private .37 pack and proposed lock from reviewed .36 inputs."""
+    result, lock = prepare_world_registrations_trial(
+        parent_pack, parent_provider, provider, expected_provider_sha256,
+        parent=occultism_art_lock(), previous=occultism_art_pins(),
+        label="Atlas Ritual", parent_label="Occultism art", provider_label="Atlas Trail", version=ATLAS_RITUAL_VERSION,
+        provider_version=ATLAS_RITUAL_PROVIDER_VERSION, added_sources=("src/ritual.rs",), edited_sources=("src/lib.rs",),
+    )
     return result, atlas_ritual_lock(lock)
 
 
-def atlas_ritual_pack(parent):
-    trial = atlas_ritual_lock()
-    require(sha256(parent).hexdigest() == trial["parent_sha256"], "Supply the exact Occultism art pack")
-    result = rewrite_atlas_pack(parent, OCCULTISM_ART_VERSION, ATLAS_RITUAL_VERSION,
-                                occultism_art_pins(), atlas_ritual_pins(trial))
-    require(sha256(result).hexdigest() == trial["sha256"], "Atlas Ritual pack differs from the reviewed archive")
+def prepare_atlas_crusher(parent_pack, parent_provider, provider, expected_provider_sha256):
+    """Return the private .38 pack and proposed lock from reviewed .37 inputs."""
+    result, lock = prepare_world_registrations_trial(
+        parent_pack, parent_provider, provider, expected_provider_sha256,
+        parent=atlas_ritual_lock(), previous=atlas_ritual_pins(),
+        label="Atlas Crusher", parent_label="Atlas Ritual", provider_label="Atlas Ritual", version=ATLAS_CRUSHER_VERSION,
+        provider_version=ATLAS_CRUSHER_PROVIDER_VERSION, edited_sources=("src/lib.rs", "src/ritual.rs"),
+    )
+    return result, atlas_crusher_lock(lock)
+
+
+def world_registrations_pack(parent, *, label, parent_label, trial, parent_version, previous):
+    require(sha256(parent).hexdigest() == trial["parent_sha256"], f"Supply the exact {parent_label} pack")
+    candidate = previous | {WORLD_REGISTRATIONS: trial["world_registrations"]}
+    result = rewrite_atlas_pack(parent, parent_version, trial["version"], previous, candidate)
+    require(sha256(result).hexdigest() == trial["sha256"], f"{label} pack differs from the reviewed archive")
     return result
+
+
+def atlas_ritual_pack(parent):
+    return world_registrations_pack(
+        parent, label="Atlas Ritual", parent_label="Occultism art", trial=atlas_ritual_lock(),
+        parent_version=OCCULTISM_ART_VERSION, previous=occultism_art_pins(),
+    )
+
+
+def atlas_crusher_pack(parent):
+    return world_registrations_pack(
+        parent, label="Atlas Crusher", parent_label="Atlas Ritual", trial=atlas_crusher_lock(),
+        parent_version=ATLAS_RITUAL_VERSION, previous=atlas_ritual_pins(),
+    )
 
 
 def jade_default(parent):
@@ -792,9 +858,12 @@ def jade_default(parent):
 
 def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, jade=False, quest_atlas=False,
           atlas_resources=False, atlas_drops=False, atlas_storage=False, atlas_terminal=False, atlas_trail=False,
-          ae2_fuel=False, xnet_items=False, occultism_art=False, atlas_ritual=False):
+          ae2_fuel=False, xnet_items=False, occultism_art=False, atlas_ritual=False, atlas_crusher=False):
     require(sum((aligned, panels, inscriber, zoom, jade, quest_atlas, atlas_resources, atlas_drops,
-                 atlas_storage, atlas_terminal, atlas_trail, ae2_fuel, xnet_items, occultism_art, atlas_ritual)) <= 1, "Choose one generation")
+                 atlas_storage, atlas_terminal, atlas_trail, ae2_fuel, xnet_items, occultism_art,
+                 atlas_ritual, atlas_crusher)) <= 1, "Choose one generation")
+    if atlas_crusher:
+        return atlas_crusher_pack(archive)
     if atlas_ritual:
         return atlas_ritual_pack(archive)
     if occultism_art:
@@ -859,7 +928,7 @@ def build(archive, *, aligned=False, panels=False, inscriber=False, zoom=False, 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("parent", type=Path, help="Reviewed Apiary pack, .29 for --atlas-drops, .30 for --atlas-storage, .31 for --atlas-terminal, .32 for --atlas-trail, .33 for --ae2-fuel, .34 for --xnet-items, .35 for --occultism-art, or .36 for --atlas-ritual")
+    parser.add_argument("parent", type=Path, help="Reviewed Apiary pack, .29 for --atlas-drops, .30 for --atlas-storage, .31 for --atlas-terminal, .32 for --atlas-trail, .33 for --ae2-fuel, .34 for --xnet-items, .35 for --occultism-art, .36 for --atlas-ritual, or .37 for --atlas-crusher")
     trial = parser.add_mutually_exclusive_group()
     trial.add_argument("--aligned", action="store_true", help="Use .21 with the five recompiled WASM guests")
     trial.add_argument("--panels", action="store_true", help="Use .22 with the paired Core and Miner builds")
@@ -878,6 +947,8 @@ if __name__ == "__main__":
         trial.add_argument("--occultism-art", action="store_true", help="Use the reviewed .35 pack to build .36 with updated Occultism art")
     if ATLAS_RITUAL_LOCK.is_file():
         trial.add_argument("--atlas-ritual", action="store_true", help="Use the reviewed .36 pack to build .37 with the in-game ritual diagram")
+    trial.add_argument("--atlas-crusher", action="store_true",
+                       help="Use the reviewed .37 pack to build .38 with the in-game Crusher guide")
     parser.add_argument("--output", type=Path, help="Optional new private .hpack file. Never overwrites.")
     parser.add_argument("--native-receipt", type=Path, help="Optional launcher native-mods.json after review")
     args = parser.parse_args()
@@ -887,7 +958,8 @@ if __name__ == "__main__":
                  atlas_storage=args.atlas_storage, atlas_terminal=args.atlas_terminal, atlas_trail=args.atlas_trail,
                  ae2_fuel=args.ae2_fuel, xnet_items=args.xnet_items,
                  occultism_art=getattr(args, "occultism_art", False),
-                 atlas_ritual=getattr(args, "atlas_ritual", False))
+                 atlas_ritual=getattr(args, "atlas_ritual", False),
+                 atlas_crusher=args.atlas_crusher)
     if args.native_receipt:
         receipt = json.loads(args.native_receipt.read_bytes())
         print("Native projects checked",
@@ -896,7 +968,8 @@ if __name__ == "__main__":
                                  or args.atlas_drops or args.atlas_storage or args.atlas_terminal or args.atlas_trail
                                  or args.ae2_fuel or args.xnet_items),
                            occultism_art=getattr(args, "occultism_art", False),
-                           atlas_ritual=getattr(args, "atlas_ritual", False)))
+                           atlas_ritual=getattr(args, "atlas_ritual", False),
+                           atlas_crusher=args.atlas_crusher))
     if args.output:
         with args.output.open("xb") as handle:
             handle.write(data)

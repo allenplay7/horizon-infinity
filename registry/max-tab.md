@@ -1,6 +1,16 @@
 # Max 119 in Horizon Modpacks
 
-**30 December 2026.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The [signed catalog review](../database/max-registry.json) found 94 exact matches for the 119-mod test. Twelve Infinity projects are unlisted, and 13 other projects need matching releases. Jade 0.1.4 matches. The public JEI 0.10.12 targets Minecraft 26.3. The test uses JEI 0.10.16 on 26.4.1.
+**1 January 2027.** The public [Max listing](https://playhorizon.dev/mods/horizon_infinity_max) still installs [56 mods](editions.md). Search **Horizon Infinity Max** to find it. The [signed catalog review](../database/max-registry.json) found 94 exact matches for the 119-mod test. Twelve projects are unlisted, twelve lack the required version and the public Nexus Core 1.0.3 differs from the build paired with the private Miner. Keep the two tested Nexus files together. Jade 0.1.4 matches. The public JEI 0.10.12 targets Minecraft 26.3. The test uses JEI 0.10.16 on 26.4.1.
+
+## Max 119.8.38 in the private catalog
+
+Run **Open Max 119.8.38 test** on the QA computer. This opens stock Launcher 0.2.179 with a private three-edition catalog and a separate **Max1838** profile. Choose **Modpacks → Horizon Infinity Max → Import as an instance** once. Select Max on the left, then check Home for 119 installed mods. Choose the Dec 28 Nightly **a397cae** under Instance settings → Installation. Review the 33 native projects before enabling and building the ones you trust. Use a new world or a copy of a save.
+
+The [clean command-line test](../tests/max-crusher-atlas.json) imported all 119 files, enabled 86 and held 33 for review. It remembered Max and the Nightly after explicit selection. A deeply nested Windows staging path failed in a .37 trial on this launcher. The private shortcut uses a short profile path. Graphical import still needs a separate check.
+
+In an isolated Survival test, the only migration prompt was for World Registrations 0.1.14 → 0.1.15. We chose **Back Up and Open** on a copy and verified the ZIP. The same spirit processed raw iron before and after restarting. Both visits used the matching native build with all 119 mods enabled. We used supplied ore, protection and faster ticks. We also checked the diagram and page controls at 1280 × 720 and 960 × 720.
+
+Press **J → 6**, click **Arcane network** and press **↓** once for the Janitor circle, twice for the Crusher, or three times for ore processing. In the [browser journal](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network), open **Foliot ritual guide**. The two layouts share 29 marks. Each has its own set of four offerings. The [Crusher](../tests/max-foliot-crusher.json) is optional. Its test leaves the Janitor field challenge and XP unchanged in the journal.
 
 ## Max 119.8.37 in the private catalog
 
@@ -10,7 +20,7 @@ The [fresh command-line import](../tests/max-foliot.json) verified all 119 archi
 
 **Keep your previous profile.** Both 0.2.161 and 0.2.162 can show .35 after importing over .34 while retaining the old `infinity-xnet.zip`. Fresh imports installed the right file on both versions. The optional **Check Max 119.8.37** shortcut flags missing or outdated XNet models without changing any files.
 
-Press **J**, choose a chapter with **1–8** and click a quest to see what to gather. **↑ / ↓** turns the guide pages. Try the [enchanting table](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/enchanting_basics) in chapter 6. The saved journal checks Max1837 first.
+Press **J**, choose a chapter with **1–8** and click a quest to see what to gather. **↑ / ↓** turns the guide pages. Try the [enchanting table](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/enchanting_basics) in chapter 6. The saved journal checks Max1838 first, then Max1837 and earlier profiles.
 
 To see the XNet icons from .35, hover over a diamond and press **U** in JEI. Look for gold bands on the advanced XNet connectors. We [checked 16 new item models](../tests/max-xnet-items.json) alongside two original blue items in a barrel, saved and reopened the world. The [updated resource pack](max-xnet-items-trial.json) changes inventory models. All 119 mod files and the existing blockstates stayed the same. The [item routing test](../tests/max-xnet-route.json) below covers a single blue channel.
 

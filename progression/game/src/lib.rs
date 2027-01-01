@@ -179,7 +179,7 @@ impl State {
         let rows = layout.detail_rows();
         detail.objective.len().div_ceil(rows).max(1) + detail.instructions.len().div_ceil(rows).max(1)
         // ATLAS_RITUAL_BEGIN
-            + ritual::available(CHAPTERS[self.chapter].quests[self.selected].id) as usize
+            + ritual::pages(CHAPTERS[self.chapter].quests[self.selected].id).len()
         // ATLAS_RITUAL_END
     }
 }
@@ -398,13 +398,15 @@ fn draw_details(draw: &mut dyn DrawContext, state: &mut State, layout: Layout, m
     let first_pages = detail.objective.len().div_ceil(rows).max(1);
     let pages = first_pages + detail.instructions.len().div_ceil(rows).max(1);
     // ATLAS_RITUAL_BEGIN
-    let has_ritual = ritual::available(quest.id);
-    let pages = pages + has_ritual as usize;
-    if has_ritual && state.detail_page == first_pages {
-        ritual::draw_page(draw, layout, mouse, state.detail_page, pages);
-        return;
+    let ritual_pages = ritual::pages(quest.id);
+    let pages = pages + ritual_pages.len();
+    if let Some(index) = state.detail_page.checked_sub(first_pages) {
+        if let Some(page) = ritual_pages.get(index) {
+            ritual::draw_page(draw, layout, mouse, *page, state.detail_page, pages);
+            return;
+        }
     }
-    let first_pages = first_pages + has_ritual as usize;
+    let first_pages = first_pages + ritual_pages.len();
     // ATLAS_RITUAL_END
     state.detail_page = state.detail_page.min(pages - 1);
     let (heading, lines, page) = if state.detail_page < first_pages {

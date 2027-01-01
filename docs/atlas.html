@@ -449,6 +449,14 @@ dialog:has(#ritual){width:min(820px,94vw);background:radial-gradient(ellipse at 
   #ritual .netTabs button{font-size:12px}
 }
 
+#ritual{row-gap:12px}
+.riteChoice{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:4px;background:#141424;border:1px solid #51466a;border-radius:8px}
+.riteChoice button{justify-content:center;min-height:36px;padding:4px 6px;gap:6px;border:1px solid transparent;border-radius:5px;color:#d5cbe8;font-size:13px;font-weight:600}
+.riteChoice button .pixel{width:24px;height:24px;flex:none}
+.riteChoice button[aria-pressed=true]{color:#f4e8ff;border-color:#9279bf;background:#40315b}
+.riteChoice button[data-summon=crusher][aria-pressed=true]{color:#ffe3bb;border-color:#b27e53;background:#513728}
+.riteChoice button:hover,.riteChoice button:focus-visible{border-color:var(--gold)}
+
 </style>
 </head>
 <body>
@@ -2350,6 +2358,24 @@ function farmIcon(name) {
 // Original arcane miniatures. These rows use the shared Atlas palette.
 // Blue dye keeps the existing sprite from atlas-machines.js.
 Object.assign(sprites, {
+  silver_ingot: [
+    "................",
+    "................",
+    "............W...",
+    ".......KKKKKWKK.",
+    ".....KKWWSWWWWW.",
+    "...KKWWSSWSMWMK.",
+    "..KWWCSSWWSSSMK.",
+    ".KWWSSWWWSSSMBK.",
+    ".KSSWWSSSSMMBDK.",
+    ".KMMMMMMMBBDDK..",
+    ".KSSSSSMKDDKK...",
+    ".KDMMMMDKKK.....",
+    "..KKKKKK........",
+    "................",
+    "................",
+    "................",
+  ],
   chalk_glyph_white: [
     "................",
     "................",
@@ -2819,28 +2845,53 @@ const foliotPlan=[
 const foliotTiles={
   G:['golden_sacrificial_bowl','Golden bowl'],
   C:['candle','Candle'],
-  W:['chalk_glyph_white','Chalk mark'],
-  B:['brush','Chalk Brush'],
-  T:['chest','Chest'],
-  D:['dispenser','Dispenser'],
-  H:['hopper','Hopper']
+  W:['chalk_glyph_white','Chalk mark']
 }
-function showFoliot(stage=1){
-  const key='foliot/v1/'
+const foliotRituals={
+  janitor:{
+    name:'Janitor', icon:'brush',
+    offerings:{B:['brush','Chalk Brush'],T:['chest','Chest'],D:['dispenser','Dispenser'],H:['hopper','Hopper']},
+    offerNote:'Keep a second chest for the delivery test.',
+    recipes:['sacrificial_bowl','brush','hopper'],
+    result:'<h3>Check the delivery</h3><p>A new Book of Calling starts in <b>Set Base Location</b>. Sneak-use it on the ground where the Janitor should work. Stand and use it in the air to switch to <b>Set Deposit</b>, then sneak-use it on the delivery chest.</p>'+
+      '<p>Drop a single item near the base. Mark this quest complete in your journal once the item reaches the chest.</p>'
+  },
+  crusher:{
+    name:'Crusher', icon:'iron_ingot',
+    offerings:{B:['iron_ingot','Iron Ingot'],T:['gold_ingot','Gold Ingot'],D:['copper','Copper Ingot'],H:['silver_ingot','Silver Ingot']},
+    offerNote:'Save one Raw Iron for the processing test. Choose a spot outside the Janitor’s work area or move its base before testing.',
+    recipes:['sacrificial_bowl'],
+    result:'<h3>Crush and smelt one batch</h3><p>The Crusher works around the summoning bowl. Drop one <b>Raw Iron</b> within two blocks of it and give it about 20 seconds after pickup.</p>'+
+      '<p>Pick up the two <b>Iron Dust</b> it drops at its feet. Smelt the dust in a regular furnace to get two Iron Ingots.</p>'
+  }
+}
+function showFoliot(stage=1,summon='janitor'){
+  const ritual=foliotRituals[summon]
+  const title='Foliot '+ritual.name
+  const tiles={...foliotTiles,...ritual.offerings}
+  const sharedKey='foliot/v1/'
+  const offeringKey=summon==='janitor'?sharedKey:sharedKey+'crusher/'
   const phases=['Prepare','Draw','Offer','Summon']
   const groups=['GCW','BTDH']
   const positions=Array.from(foliotPlan.join(''),(type,index)=>({type,index})).filter(p=>p.type!=='.')
-  const marked=p=>state.steps.includes(key+p.index)
+  // Keep the original slots for shared pieces and Janitor offerings in existing journals.
+  const markKey=p=>(groups[1].includes(p.type)?offeringKey:sharedKey)+p.index
+  const marked=p=>state.steps.includes(markKey(p))
   const where=i=>{
     const x=i%9-4,z=Math.floor(i/9)-4
     return [x?Math.abs(x)+(x<0?' west':' east'):'',z?Math.abs(z)+(z<0?' north':' south'):''].filter(Boolean).join(', ')||'Center'
   }
-  const tileName=type=>(groups[1].includes(type)?'Bowl with ':'')+foliotTiles[type][1]
+  const tileName=type=>(groups[1].includes(type)?'Bowl with ':'')+tiles[type][1]
+  const tileArt=type=>pixel(tiles[type][0])
   const board=positions.map(({index:i,type})=>{
     const label=tileName(type)+' · '+where(i)
-    return '<button data-position="'+i+'" data-piece="'+type+'" style="grid-area:'+(1+Math.floor(i/9))+' / '+(1+i%9)+'" title="'+label+'" aria-label="'+label+'">'+pixel(foliotTiles[type][0])+'</button>'
+    return '<button data-position="'+i+'" data-piece="'+type+'" style="grid-area:'+(1+Math.floor(i/9))+' / '+(1+i%9)+'" title="'+label+'" aria-label="'+label+'">'+tileArt(type)+'</button>'
   }).join('')
-  dialog('Foliot Janitor','<section id="ritual"><div class="riteMain"><div class="netCaption"><span>9 × 9 · Top view</span><span>↑ North</span><span>East →</span></div>'+
+  const choices=Object.entries(foliotRituals).map(([id,choice])=>
+    '<button type="button" data-summon="'+id+'" aria-controls="circle riteText" aria-pressed="'+(id===summon)+'">'+pixel(choice.icon)+'Foliot '+choice.name+'</button>'
+  ).join('')
+  dialog(title,'<section id="ritual"><div class="riteChoice" role="group" aria-label="Choose a Foliot ritual">'+choices+'</div>'+
+    '<div class="riteMain"><div class="netCaption"><span>9 × 9 · Top view</span><span>↑ North</span><span>East →</span></div>'+
     '<div id="circle" role="group" aria-label="Ritual layout, one square per block">'+board+'</div>'+
     '<div id="riteReadout" role="status"></div><div class="riteMeter"><span></span></div>'+
     '<div class="riteProgress"><b id="riteCount"></b><button id="riteReset">Reset layout</button></div></div>'+
@@ -2849,11 +2900,23 @@ function showFoliot(stage=1){
   const filters=Array.from($('ritual').querySelectorAll('[data-phase]'))
   const buttons=Array.from($('circle').querySelectorAll('button'))
   const readout=$('riteReadout')
+  function reopen(next,focus,top){
+    showFoliot(stage,next)
+    $('content').scrollTop=top
+    $('ritual').querySelector(focus).focus({preventScroll:true})
+  }
+  for(const button of $('ritual').querySelectorAll('[data-summon]')){
+    const next=button.dataset.summon
+    button.onclick=()=>{
+      if(next!==summon)reopen(next,'[data-summon="'+next+'"]',$('content').scrollTop)
+    }
+  }
   let resetPending=false
   function refresh(){
     const placed=positions.filter(marked).length
     const total=positions.length
-    $('riteCount').textContent=placed+' / '+total+' marked'+(placed===total?' · Ready to summon':'')
+    const complete=summon==='janitor'?' · Ready to summon':' · Layout checked'
+    $('riteCount').textContent=placed+' / '+total+' marked'+(placed===total?complete:'')
     $('ritual').querySelector('.riteMeter span').style.width=100*placed/total+'%'
     $('riteReset').disabled=!placed
     $('riteReset').textContent='Reset layout'
@@ -2873,33 +2936,32 @@ function showFoliot(stage=1){
   function place(parts){
     const all=parts.every(marked)
     for(const p of parts){
-      if(marked(p)===all)toggle(state.steps,key+p.index)
+      if(marked(p)===all)toggle(state.steps,markKey(p))
     }
     save()
     refresh()
     const p=parts[0]
     readout.textContent=(all?'Cleared · ':'Marked · ')+tileName(p.type)+(parts.length===1?' · '+where(p.index):' × '+parts.length)
   }
-  const checklist=types=>'<div class="riteTiles">'+Array.from(types,t=>'<button data-batch="'+t+'">'+pixel(foliotTiles[t][0])+foliotTiles[t][1]+'<b></b></button>').join('')+'</div>'
+  const checklist=types=>'<div class="riteTiles">'+Array.from(types,t=>'<button data-batch="'+t+'">'+tileArt(t)+tiles[t][1]+'<b></b></button>').join('')+'</div>'
   const links=(...names)=>'<div class="riteBooks">'+names.map(name=>'<button data-book="'+name+'">'+pixel(name)+itemName(name)+icon('right')+'</button>').join('')+'</div>'
   function display(next){
     stage=next
     filters.forEach((b,i)=>b.setAttribute('aria-pressed',i===stage))
     const sections=[
-      '<h3>Kindle Spirit Fire</h3><p>Break grass or ferns without shears for Demon’s Dream Seeds (Datura). Keep one for the Dictionary. Plant another on farmland and harvest the ripe Demon’s Dream Fruit.</p>'+
-      '<p>Drop the fruit on stone. Use flint and steel on that face, then toss these materials into the blue fire one at a time.</p>'+
-      '<dl><dt>Andesite</dt><dd>Otherstone</dd><dt>Oak sapling</dt><dd>Otherworld sapling</dd><dt>Otherworld log</dt><dd>Otherworld Ashes</dd><dt>Impure White Chalk</dt><dd>White Chalk</dd></dl><p>Grow the new sapling for Otherworld logs.</p>'+
+      '<h3>Kindle Spirit Fire</h3><p>Break grass or ferns without shears for Demon’s Dream Seeds. Plant on farmland, use bone meal on the crop and harvest the ripe fruit. Keep a seed for the Dictionary.</p>'+
+      '<p>Drop one fruit onto stone and <b>step back</b> so you don’t pick it up. Light the stone under the fruit with flint and steel. Toss each ingredient into the Spirit Fire.</p>'+
+      '<dl><dt>28 Andesite</dt><dd>28 Otherstone</dd><dt>Oak sapling</dt><dd>Otherworld sapling</dd><dt>3 Otherworld logs</dt><dd>3 Otherworld Ashes</dd><dt>Impure White Chalk</dt><dd>White Chalk</dd><dt>Book</dt><dd>Taboo Book</dd><dt>Black dye</dt><dd>Purified Ink</dd><dt>Feather</dt><dd>Awakened Feather</dd></dl><p>Grow the new sapling for logs. Reserve 25 Otherstone for five bowls. Smelt the other three twice for the chalk.</p>'+
       links('dictionary_of_spirits','chalk_white_impure'),
       '<h3>Draw the circle</h3><p>Choose a flat 9 × 9 space. Put the Golden Ritual Bowl at the center and a candle on each diagonal next to it.</p>'+
       checklist(groups[0])+'<p>Use purified White Chalk on the top of a solid block for each diamond shown. One fresh stick of chalk covers all 24 marks. Tap each square as you go, or mark a whole group above.</p>'+
       links('golden_sacrificial_bowl','chalk_white_impure'),
-      '<h3>Set four offerings</h3><p>Place a Sacrificial Bowl at each outer icon. The player who will summon the Janitor must put one item in each bowl. Keep a second chest for the delivery test.</p>'+
+      '<h3>Set four offerings</h3><p>Place a Sacrificial Bowl at each outer icon. The player who will summon the '+ritual.name+' must put one item in each bowl. '+ritual.offerNote+'</p>'+
       checklist(groups[1])+'<p>These four positions are suggestions. Keep them level with the golden bowl and clear of the chalk. Stay within eight blocks of the center on each horizontal axis.</p>'+
-      links('sacrificial_bowl','brush','hopper'),
-      '<h3>Call the Janitor</h3><p>Combine the Foliot book with the Dictionary. Use the bound book on the golden bowl. Wait about 40 seconds while the offerings disappear.</p>'+
+      links(...ritual.recipes),
+      '<h3>Call the '+ritual.name+'</h3><p>Combine '+(summon==='crusher'?'a fresh Foliot book':'the Foliot book')+' with the Dictionary. Use the bound book on the golden bowl. Wait about 40 seconds while the offerings disappear.</p>'+
       links('book_of_binding_foliot','book_of_binding_bound_foliot')+
-      '<h3>Check the delivery</h3><p>A new Book of Calling starts in <b>Set Base Location</b>. Sneak-use it on the ground where the Janitor should work. Stand and use it in the air to switch to <b>Set Deposit</b>, then sneak-use it on the delivery chest.</p>'+
-      '<p>Drop a single item near the base. Mark this quest complete in your journal once the item reaches the chest.</p>'
+      ritual.result
     ]
     $('riteText').innerHTML=sections[stage]+(stage<3?'<button id="riteNext">Next · '+phases[stage+1]+icon('right')+'</button>':'')
     readout.textContent='Tap a tile to record it in this journal.'
@@ -2910,7 +2972,10 @@ function showFoliot(stage=1){
       const name=b.dataset.book
       const quest=goals.find(g=>g.recipes?.some(r=>r.result.split(':')[1]===name))
       const index=quest.recipes.findIndex(r=>r.result.split(':')[1]===name)
-      b.onclick=()=>showRecipes(quest,index,[],{title:'Foliot Janitor',open:()=>showFoliot(stage)})
+      b.onclick=()=>{
+        const top=$('content').scrollTop
+        showRecipes(quest,index,[],{title,open:()=>reopen(summon,'[data-book="'+name+'"]',top)})
+      }
     }
     if($('riteNext'))$('riteNext').onclick=()=>{
       display(stage+1)
@@ -2930,10 +2995,11 @@ function showFoliot(stage=1){
     if(!resetPending){
       resetPending=true
       $('riteReset').textContent='Confirm reset'
-      readout.textContent='Tap again to clear only the ritual layout.'
+      readout.textContent='Tap again to clear the shared circle and '+ritual.name+' offerings.'
       return
     }
-    state.steps=state.steps.filter(s=>!s.startsWith(key))
+    const currentMarks=new Set(positions.map(markKey))
+    state.steps=state.steps.filter(s=>!currentMarks.has(s))
     save()
     refresh()
     readout.textContent='Layout cleared. Quest progress is unchanged.'

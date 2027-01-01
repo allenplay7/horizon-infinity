@@ -298,7 +298,7 @@ sha256 = "{stage_atlas.sha256(path)}"
                          .replace("\n", "\r\n").encode())
         trail["src/lib.rs"] += b"mod ritual;\r\n"
         for path in (stage_atlas.MANIFEST, "Cargo.toml", "Cargo.lock"):
-            trail[path] = trail[path].replace(b'version = "0.1.13"', b'version = "0.1.14"', 1)
+            trail[path] = trail[path].replace(b'version = "0.1.13"', b'version = "0.1.15"', 1)
         self.assertEqual(ritual, trail)
 
     def test_ritual_board_matches_the_browser_block_positions(self):
@@ -315,6 +315,14 @@ sha256 = "{stage_atlas.sha256(path)}"
         quests = stage_atlas.render(trail=True).decode("utf-8")
         self.assertIn('id: "manual:arcane_network"', quests)
         self.assertIn('quest == "manual:arcane_network"', source)
+
+    def test_crusher_uses_the_same_four_ingots_on_both_maps(self):
+        source = (stage_atlas.SOURCE / stage_atlas.RITUAL_SOURCE).read_text(encoding="utf-8")
+        browser = (stage_atlas.SOURCE.parent / "atlas-foliot.js").read_text(encoding="utf-8")
+        expected = {"B": "iron", "T": "gold", "D": "copper", "H": "silver"}
+        self.assertEqual(dict(re.findall(r'''\(b'([BTDH])', "[A-Z][a-z]", "Bowl \+ (\w+) ingot"''', source)), expected)
+        self.assertEqual(dict(re.findall(r'''([BTDH]):\['[a-z_]+','(\w+) Ingot'\]''', browser)), {k: v.title() for k, v in expected.items()})
+        self.assertIn("Page::JanitorDiagram, Page::CrusherDiagram, Page::CrusherGuide", source)
 
     def test_stage_rejects_different_parent_or_baseline(self):
         pin = self.write_pack({stage_atlas.MANIFEST: self.manifest})

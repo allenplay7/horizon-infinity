@@ -440,3 +440,11 @@ dialog:has(#ritual){width:min(820px,94vw);background:radial-gradient(ellipse at 
   #ritual .netTabs{position:sticky;top:-12px;background:#111b2d;z-index:1}
   #ritual .netTabs button{font-size:12px}
 }
+
+#ritual{row-gap:12px}
+.riteChoice{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:4px;background:#141424;border:1px solid #51466a;border-radius:8px}
+.riteChoice button{justify-content:center;min-height:36px;padding:4px 6px;gap:6px;border:1px solid transparent;border-radius:5px;color:#d5cbe8;font-size:13px;font-weight:600}
+.riteChoice button .pixel{width:24px;height:24px;flex:none}
+.riteChoice button[aria-pressed=true]{color:#f4e8ff;border-color:#9279bf;background:#40315b}
+.riteChoice button[data-summon=crusher][aria-pressed=true]{color:#ffe3bb;border-color:#b27e53;background:#513728}
+.riteChoice button:hover,.riteChoice button:focus-visible{border-color:var(--gold)}

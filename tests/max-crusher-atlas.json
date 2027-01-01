@@ -1,0 +1,41 @@
+{
+  "version": "0.1.0-experimental.119.8.38",
+  "sha256": "01be0ded3fee004f08b36bbdb8d1c26ad5929640ce944165a4116ec828ceb26d",
+  "parent": "e4c089f7b55b851a4da5fd62a9ef5d6ad8bb45f89c00bda177092dafef7345e8",
+  "world_registrations": "0.1.15",
+  "launcher": "0.2.179",
+  "catalog": "private",
+  "interface": "CLI",
+  "verified": 119,
+  "enabled_at_import": 86,
+  "held_native": 33,
+  "nightly": "nightly-2026-12-28-a397cae",
+  "engine": "native-a397cae-3a0ed59ad36f",
+  "enabled_in_game": 119,
+  "same_worker": true,
+  "backup_verified": true,
+  "completed": 22,
+  "loot_chests": 100,
+  "runs": [
+    {
+      "screen": [
+        1280,
+        720
+      ],
+      "raw_iron": 1,
+      "iron_dust": 2,
+      "iron_ingots": 2,
+      "exit": 0
+    },
+    {
+      "screen": [
+        960,
+        720
+      ],
+      "raw_iron": 1,
+      "iron_dust": 2,
+      "iron_ingots": 2,
+      "exit": 0
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "version": "0.1.0-experimental.119.8.37",
+  "sha256": "e4c089f7b55b851a4da5fd62a9ef5d6ad8bb45f89c00bda177092dafef7345e8",
+  "mods": 119,
+  "engine": "native-a397cae-3a0ed59ad36f",
+  "conditions": "Isolated Survival copy. Building blocks, base ingredients, tools, raw samples, protection and faster ticks assisted. After an interrupted session and the character’s death while unattended, recovered chest items, replaced missing gear and XP, then repeated the conversions. No spirit, dust or ingot was granted for processing.",
+  "short_grass": 52,
+  "seeds": 2,
+  "fire": "occultism:spirit_fire[color=white]",
+  "conversions": [
+    {
+      "input": "minecraft:andesite",
+      "output": "occultism:otherstone",
+      "count": 28
+    },
+    {
+      "input": "minecraft:oak_sapling",
+      "output": "occultism:otherworld_sapling",
+      "count": 1
+    },
+    {
+      "input": "minecraft:book",
+      "output": "occultism:taboo_book",
+      "count": 1
+    },
+    {
+      "input": "minecraft:black_dye",
+      "output": "occultism:purified_ink",
+      "count": 1
+    },
+    {
+      "input": "minecraft:feather",
+      "output": "occultism:awakened_feather",
+      "count": 1
+    },
+    {
+      "input": "occultism:otherworld_log",
+      "output": "occultism:otherworld_ashes",
+      "count": 3
+    },
+    {
+      "input": "occultism:chalk_white_impure",
+      "output": "occultism:chalk_white",
+      "count": 1
+    }
+  ],
+  "recipe": "occultism:ritual/summon_foliot_crusher",
+  "center": [
+    229,
+    110,
+    185
+  ],
+  "pattern": [
+    "....B....",
+    "...WWW...",
+    "..W.W.W..",
+    ".W.CWC.W.",
+    "TWWWGWWWD",
+    ".W.CWC.W.",
+    "..W.W.W..",
+    "...WWW...",
+    "....H...."
+  ],
+  "offerings": {
+    "B": "minecraft:iron_ingot",
+    "T": "minecraft:gold_ingot",
+    "D": "minecraft:copper_ingot",
+    "H": "occultism:silver_ingot"
+  },
+  "same_worker_after_restart": true,
+  "batches": [
+    {
+      "after_restart": false,
+      "input": "minecraft:raw_iron",
+      "count": 1,
+      "dust": "mekanism:dust_iron",
+      "dust_count": 2,
+      "smelting": "mekanism:processing/iron/ingot/from_dust_smelting",
+      "output": "minecraft:iron_ingot",
+      "ingots": 2
+    },
+    {
+      "after_restart": false,
+      "input": "minecraft:raw_copper",
+      "count": 1,
+      "dust": "mekanism:dust_copper",
+      "dust_count": 2,
+      "smelting": "mekanism:processing/copper/ingot/from_dust_smelting",
+      "output": "minecraft:copper_ingot",
+      "ingots": 2
+    },
+    {
+      "after_restart": false,
+      "input": "minecraft:raw_gold",
+      "count": 1,
+      "dust": "mekanism:dust_gold",
+      "dust_count": 2,
+      "smelting": "mekanism:processing/gold/ingot/from_dust_smelting",
+      "output": "minecraft:gold_ingot",
+      "ingots": 2
+    },
+    {
+      "after_restart": true,
+      "input": "minecraft:raw_iron",
+      "count": 1,
+      "dust": "mekanism:dust_iron",
+      "dust_count": 2,
+      "smelting": null,
+      "output": "minecraft:iron_ingot",
+      "ingots": 2
+    }
+  ],
+  "stored": {
+    "minecraft:iron_ingot": 4,
+    "minecraft:copper_ingot": 2,
+    "minecraft:gold_ingot": 2
+  },
+  "completed": 22,
+  "claims": 100,
+  "saved": true
+}

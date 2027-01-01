@@ -1,4 +1,4 @@
-"""Check the Atlas advancement catalog against the pinned Max 119.8.25 through 119.8.27 and 119.8.29 through 119.8.37 files."""
+"""Check the Atlas advancement catalog against the pinned Max 119.8.25 through 119.8.27 and 119.8.29 through 119.8.38 files."""
 import argparse
 import hashlib
 import json
@@ -62,7 +62,7 @@ def catalog_entry(document):
 
 def extract_catalog(pack_path, archive_dir):
     trials = ("quest-atlas", "drawer", "atlas-resources", "atlas-drops", "atlas-storage",
-              "atlas-terminal", "atlas-trail", "ae2-fuel", "xnet-items", "occultism-art", "atlas-ritual")
+              "atlas-terminal", "atlas-trail", "ae2-fuel", "xnet-items", "occultism-art", "atlas-ritual", "atlas-crusher")
     versions = {MAX_SHA256: MAX_VERSION}
     for trial in trials:
         lock = json.loads((ROOT / f"registry/max-{trial}-trial.json").read_bytes())

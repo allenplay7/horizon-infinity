@@ -1,7 +1,7 @@
 {
   "current": {
     "id": "horizon_infinity_max",
-    "candidate": "0.1.0-experimental.119.8.37",
+    "candidate": "0.1.0-experimental.119.8.38",
     "base": "nightly-2026-12-28-a397cae",
     "public_version": "0.1.0-rc.1",
     "listed": false,
@@ -21,7 +21,7 @@
       "ae2_horizon": {
         "reason": "version",
         "required": "0.8.7-preview.13.5",
-        "current": "0.8.7-preview.13.2",
+        "current": "0.8.7-preview.14",
         "owners": [
           "gtlux34"
         ]
@@ -88,7 +88,7 @@
       },
       "infinity_local_world_registrations": {
         "reason": "unlisted",
-        "required": "0.1.14",
+        "required": "0.1.15",
         "current": null,
         "owners": []
       },
@@ -99,9 +99,9 @@
         "owners": []
       },
       "infinity_nexus_core": {
-        "reason": "version",
+        "reason": "sha256",
         "required": "1.0.3",
-        "current": "1.0.2",
+        "current": "1.0.3",
         "owners": [
           "Reaviik"
         ]
@@ -109,7 +109,7 @@
       "infinity_nexus_miner": {
         "reason": "version",
         "required": "1.0.5",
-        "current": "1.0.3",
+        "current": "1.0.4",
         "owners": [
           "Reaviik"
         ]
@@ -181,7 +181,7 @@
       "refined_storage_horizon": {
         "reason": "version",
         "required": "2.1.10",
-        "current": "2.1.9",
+        "current": "2.6.7",
         "owners": [
           "redere1234"
         ]
@@ -196,7 +196,7 @@
       }
     },
     "invalid_registry_versions": {},
-    "index_sha256": "11c8b077b956c1650c77d2d2e45ade33e7c405d9bb4c42192d61f717208a7ad5",
+    "index_sha256": "28c8b664c093b16d33948a7d3b20c41d97cb4325415aa6ffebc30ab69642c2ad",
     "editions": [
       {
         "id": "horizon_infinity",
@@ -232,7 +232,7 @@
         "name": "Applied Energistics 2 (unofficial Horizon port)",
         "kind": "mod",
         "required": "0.8.7-preview.13.5",
-        "current": "0.8.7-preview.13.2",
+        "current": "0.8.7-preview.14",
         "reason": "version",
         "signing_key_registered": false
       },
@@ -241,7 +241,7 @@
         "name": "AppleSkin +",
         "kind": "mod",
         "required": "2.0.1",
-        "current": "2.0.4",
+        "current": "2.0.5",
         "reason": null,
         "signing_key_registered": false
       },
@@ -304,7 +304,7 @@
         "name": "Better Ping Display",
         "kind": "mod",
         "required": "1.0.2",
-        "current": "1.0.5",
+        "current": "1.0.6",
         "reason": null,
         "signing_key_registered": false
       },
@@ -349,7 +349,7 @@
         "name": "Boat Item View",
         "kind": "mod",
         "required": "1.0.3",
-        "current": "1.0.6",
+        "current": "1.0.7",
         "reason": null,
         "signing_key_registered": false
       },
@@ -484,7 +484,7 @@
         "name": "Enchantment Descriptions",
         "kind": "mod",
         "required": "1.0.5",
-        "current": "1.0.8",
+        "current": "1.0.9",
         "reason": null,
         "signing_key_registered": false
       },
@@ -645,7 +645,7 @@
         "id": "infinity_local_world_registrations",
         "name": "infinity_local_world_registrations",
         "kind": "mod",
-        "required": "0.1.14",
+        "required": "0.1.15",
         "current": null,
         "reason": "unlisted",
         "signing_key_registered": false
@@ -664,8 +664,8 @@
         "name": "Infinity Nexus Core",
         "kind": "mod",
         "required": "1.0.3",
-        "current": "1.0.2",
-        "reason": "version",
+        "current": "1.0.3",
+        "reason": "sha256",
         "signing_key_registered": false
       },
       {
@@ -673,7 +673,7 @@
         "name": "Infinity Nexus Miner",
         "kind": "mod",
         "required": "1.0.5",
-        "current": "1.0.3",
+        "current": "1.0.4",
         "reason": "version",
         "signing_key_registered": false
       },
@@ -925,7 +925,7 @@
         "name": "Nismo's Better Double Doors",
         "kind": "mod",
         "required": "1.0.1",
-        "current": "1.0.1",
+        "current": "1.0.2",
         "reason": null,
         "signing_key_registered": false
       },
@@ -952,7 +952,7 @@
         "name": "Papillon Combat Animations",
         "kind": "mod",
         "required": "1.0.0",
-        "current": "1.1.0",
+        "current": "1.1.5",
         "reason": null,
         "signing_key_registered": true
       },
@@ -961,7 +961,7 @@
         "name": "Papillon Compass",
         "kind": "mod",
         "required": "1.0.0",
-        "current": "1.0.0",
+        "current": "1.0.5",
         "reason": null,
         "signing_key_registered": true
       },
@@ -997,7 +997,7 @@
         "name": "Refined Storage Horizon",
         "kind": "mod",
         "required": "2.1.10",
-        "current": "2.1.9",
+        "current": "2.6.7",
         "reason": "version",
         "signing_key_registered": false
       },
@@ -1060,7 +1060,7 @@
         "name": "Shulker Box Tooltip",
         "kind": "mod",
         "required": "1.0.3",
-        "current": "1.0.6",
+        "current": "1.0.7",
         "reason": null,
         "signing_key_registered": false
       },
@@ -1141,7 +1141,7 @@
         "name": "Totem Counter",
         "kind": "mod",
         "required": "1.1.8",
-        "current": "1.2.1",
+        "current": "1.2.2",
         "reason": null,
         "signing_key_registered": false
       },
@@ -1315,7 +1315,7 @@
     "ae2_horizon": {
       "reason": "version",
       "required": "0.8.7-preview.12.1+infinity.4",
-      "current": "0.8.7-preview.13.2",
+      "current": "0.8.7-preview.14",
       "owners": [
         "gtlux34"
       ]
@@ -1451,7 +1451,7 @@
     "infinity_nexus_core": {
       "reason": "version",
       "required": "1.0.1+infinity.1",
-      "current": "1.0.2",
+      "current": "1.0.3",
       "owners": [
         "Reaviik"
       ]
@@ -1459,7 +1459,7 @@
     "infinity_nexus_miner": {
       "reason": "version",
       "required": "1.0.2+infinity.1",
-      "current": "1.0.3",
+      "current": "1.0.4",
       "owners": [
         "Reaviik"
       ]
@@ -1539,7 +1539,7 @@
     "nismos_better_double_doors": {
       "reason": "version",
       "required": "1.0.1+infinity.1",
-      "current": "1.0.1",
+      "current": "1.0.2",
       "owners": [
         "anthonykour"
       ]
@@ -1563,7 +1563,7 @@
     "refined_storage_horizon": {
       "reason": "version",
       "required": "2.1.9+infinity.3",
-      "current": "2.1.9",
+      "current": "2.6.7",
       "owners": [
         "redere1234"
       ]

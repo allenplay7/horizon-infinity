@@ -1,4 +1,4 @@
-"""Offline checks for the annotated Occultism circle and the two binding books."""
+"""Offline checks for the Foliot rituals, crafting recipes, and journal controls."""
 import json
 from pathlib import Path
 import re
@@ -8,6 +8,12 @@ import unittest
 
 
 SRC = Path(__file__).resolve().parents[1] / "progression"
+
+
+def run_foliot_script(checks):
+    files = ["icons", "farm-icons", "machines", "arcane-icons", "foliot"]
+    script = "\n".join((SRC / f"atlas-{key}.js").read_text(encoding="utf8") for key in files)
+    subprocess.run(["node", "-"], input=(script + "\n" + checks).encode(), check=True)
 
 
 class FoliotGuideTests(unittest.TestCase):
@@ -54,14 +60,232 @@ class FoliotGuideTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "Node.js required for offline JS checks")
     def test_all_layout_and_crafting_sprites_render(self):
-        files = ["icons", "farm-icons", "machines", "arcane-icons", "foliot"]
-        script = "\n".join((SRC / f"atlas-{key}.js").read_text(encoding="utf8") for key in files)
         entries = json.loads((SRC / "atlas-recipes.json").read_bytes())["arcane_network"]
         ids = sorted({v.split(":")[1] for entry in entries for v in [entry["result"], *entry["grid"]] if v})
-        script += "\nconst ids=" + json.dumps(ids) + """
-for(const name of [...ids,...Object.values(foliotTiles).map(row=>row[0])]){
+        run_foliot_script("const ids=" + json.dumps(ids) + """
+const assert = require('node:assert/strict')
+const ritualIcons = Object.values(foliotRituals).flatMap(ritual => [
+  ritual.icon, ...Object.values(ritual.offerings).map(([sprite]) => sprite),
+])
+const layoutIcons = Object.values(foliotTiles).map(([sprite]) => sprite)
+for (const name of [...ids, ...layoutIcons, ...ritualIcons]) {
   const svg=pixel(name)
   if(!svg.includes('<path')||svg.includes('undefined'))throw Error(name)
 }
+assert.equal(foliotRituals.crusher.offerings.H[0], 'silver_ingot')
+assert.equal(sprites.silver_ingot.length, 16)
+assert.ok(sprites.silver_ingot.every(row => row.length === 16))
+assert.notEqual(pixel('silver_ingot'), pixel('iron_ingot'))
+assert.notEqual(pixel('silver_ingot'), pixel('ingot'))
+""")
+
+
+@unittest.skipUnless(shutil.which("node"), "Node.js required for offline JS checks")
+class FoliotBrowserContractTests(unittest.TestCase):
+    @staticmethod
+    def run_guide(checks):
+        recipes = json.loads((SRC / "atlas-recipes.json").read_bytes())
+        fixture = r"""
+const assert = require('node:assert/strict')
+const content = {scrollTop: 0}
+let elements, dialogTitle, focused, saved, recipeView
+let state = {steps: [], manual: []}
+const $ = id => elements.get(id)
+const save = () => { saved = structuredClone(state) }
+const icon = () => ''
+const itemName = name => name
+function toggle(values, key) {
+  const index = values.indexOf(key)
+  if (index === -1) values.push(key)
+  else values.splice(index, 1)
+}
+
+// Mount just the markup and element methods the ritual controller uses.
+function parseButtons(markup) {
+  return Array.from(markup.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g), ([, attributes, body]) => {
+    const attrs = Object.fromEntries(Array.from(attributes.matchAll(/([\w-]+)="([^"]*)"/g),
+      ([, name, value]) => [name, value]))
+    const dataset = Object.fromEntries(Object.entries(attrs)
+      .filter(([name]) => name.startsWith('data-')).map(([name, value]) => [name.slice(5), value]))
+    const marker = {textContent: ''}
+    const classes = new Set()
+    return {
+      attrs, dataset, body, disabled: false, classes,
+      setAttribute(name, value) { attrs[name] = String(value) },
+      classList: {toggle(name, on) { if (on) classes.add(name); else classes.delete(name) }},
+      querySelector(selector) { assert.equal(selector, 'b'); return marker },
+      focus(options) { focused = {button: this, options}; this.onfocus?.() },
+      click() { if (!this.disabled) this.onclick() },
+    }
+  })
+}
+function findButtons(buttons, selector) {
+  if (selector === 'button') return buttons
+  const match = /^\[data-(\w+)(?:="([^"]+)")?\]$/.exec(selector)
+  assert.ok(match, selector)
+  const [, name, value] = match
+  return buttons.filter(button => name in button.dataset && (value === undefined || button.dataset[name] === value))
+}
+function dialog(title, markup) {
+  dialogTitle = title
+  content.scrollTop = 0
+  focused = null
+  const controls = parseButtons(markup)
+  const meter = {style: {}}
+  let textButtons = []
+  const riteText = {
+    get innerHTML() { return this.markup },
+    set innerHTML(value) {
+      this.markup = value
+      textButtons = parseButtons(value)
+      elements.set('riteNext', textButtons.find(button => button.attrs.id === 'riteNext'))
+    },
+    querySelectorAll(selector) { return findButtons(textButtons, selector) },
+  }
+  const ritual = {
+    querySelectorAll(selector) { return findButtons([...controls, ...textButtons], selector) },
+    querySelector(selector) { return selector === '.riteMeter span' ? meter : this.querySelectorAll(selector)[0] },
+  }
+  elements = new Map(controls.filter(button => button.attrs.id).map(button => [button.attrs.id, button]))
+  elements.set('content', content)
+  elements.set('ritual', ritual)
+  elements.set('riteText', riteText)
+  elements.set('circle', {querySelectorAll: selector => findButtons(controls.filter(b => b.dataset.position), selector)})
+  elements.set('riteReadout', {})
+  elements.set('riteCount', {})
+}
+function showRecipes(quest, index, trail, guide) {
+  recipeView = {recipe: quest.recipes[index], trail, guide}
+  dialog('Crafting recipes', '')
+}
+const button = (name, value) => $('ritual').querySelector(`[data-${name}="${value}"]`)
+const pressed = control => control.attrs['aria-pressed'] === 'true'
+const count = () => $('riteCount').textContent
+const positions = () => $('circle').querySelectorAll('button')
+const legacyMarks = () => positions().map(tile => 'foliot/v1/' + tile.dataset.position)
 """
-        subprocess.run(["node", "-"], input=script.encode(), check=True)
+        goals = json.dumps([{"id": quest, "recipes": entries} for quest, entries in recipes.items()])
+        run_foliot_script(fixture + "\nconst goals = " + goals + "\n" + checks)
+
+    def test_existing_janitor_journal_and_layout_controls(self):
+        self.run_guide("""
+state.steps = ['arcane_network/0', 'foliot/v1/4', 'foliot/v1/40']
+showFoliot()
+assert.equal(dialogTitle, 'Foliot Janitor')
+assert.ok(pressed(button('summon', 'janitor')))
+assert.ok(pressed(button('phase', 1)))
+assert.equal(positions().length, 33)
+assert.equal(count(), '2 / 33 marked')
+assert.ok(pressed(button('position', 4)))
+assert.ok(pressed(button('position', 40)))
+assert.ok(button('position', 4).classes.has('muted'))
+assert.match(button('position', 4).attrs['aria-label'], /Chalk Brush · 4 north/)
+button('phase', 0).click()
+assert.match($('riteText').innerHTML, /Kindle Spirit Fire/)
+$('riteNext').click()
+assert.equal(focused.button, button('phase', 1))
+button('batch', 'W').click()
+button('batch', 'C').click()
+assert.equal(count(), '30 / 33 marked')
+assert.equal(button('batch', 'W').querySelector('b').textContent, '24 / 24')
+button('position', 12).click()
+assert.equal(button('batch', 'W').querySelector('b').textContent, '23 / 24')
+assert.match($('riteReadout').textContent, /Cleared · Chalk mark/)
+button('position', 12).click()
+$('riteNext').click()
+assert.equal(focused.button, button('phase', 2))
+assert.deepEqual(positions().filter(tile => 'BTDH'.includes(tile.dataset.piece))
+  .map(tile => tile.attrs['aria-label']), [
+  'Bowl with Chalk Brush · 4 north', 'Bowl with Chest · 4 west',
+  'Bowl with Dispenser · 4 east', 'Bowl with Hopper · 4 south',
+])
+for (const offering of ['T', 'D', 'H']) button('batch', offering).click()
+assert.equal(count(), '33 / 33 marked · Ready to summon')
+assert.ok(positions().every(pressed))
+assert.equal($('ritual').querySelector('.riteMeter span').style.width, '100%')
+assert.deepEqual(saved.steps, state.steps)
+button('book', 'hopper').click()
+assert.equal(recipeView.recipe.result, 'minecraft:hopper')
+recipeView.guide.open()
+assert.ok(pressed(button('phase', 2)))
+$('riteNext').click()
+assert.match($('riteText').innerHTML, /Set Base Location/)
+assert.match($('riteText').innerHTML, /Set Deposit/)
+""")
+
+    def test_shared_layout_and_separate_offerings_survive_journal_switches(self):
+        self.run_guide("""
+showFoliot(2)
+state = {steps: ['arcane_network/0', ...legacyMarks()], manual: ['arcane_network']}
+showFoliot(2)
+assert.equal(count(), '33 / 33 marked · Ready to summon')
+button('summon', 'crusher').click()
+assert.equal(dialogTitle, 'Foliot Crusher')
+assert.equal(count(), '29 / 33 marked')
+assert.deepEqual(positions().filter(tile => !pressed(tile)).map(tile => tile.attrs['aria-label']), [
+  'Bowl with Iron Ingot · 4 north', 'Bowl with Gold Ingot · 4 west',
+  'Bowl with Copper Ingot · 4 east', 'Bowl with Silver Ingot · 4 south',
+])
+assert.ok(button('position', 76).body.includes(pixel('silver_ingot')))
+button('position', 76).click()
+assert.equal(count(), '30 / 33 marked')
+button('summon', 'janitor').click()
+assert.equal(count(), '33 / 33 marked · Ready to summon')
+button('summon', 'crusher').click()
+assert.ok(pressed(button('position', 76)))
+for (const offering of ['B', 'T', 'D']) button('batch', offering).click()
+assert.equal(count(), '33 / 33 marked · Layout checked')
+
+const firstJournal = saved
+state = {steps: [], manual: []}
+showFoliot(2, 'crusher')
+assert.equal(count(), '0 / 33 marked')
+assert.ok($('riteReset').disabled)
+state = structuredClone(firstJournal)
+showFoliot(2, 'crusher')
+assert.equal(count(), '33 / 33 marked · Layout checked')
+$('riteReset').click()
+assert.equal($('riteReset').textContent, 'Confirm reset')
+assert.equal(count(), '33 / 33 marked · Layout checked')
+$('riteReset').click()
+assert.equal(count(), '0 / 33 marked')
+assert.ok($('riteReset').disabled)
+button('summon', 'janitor').click()
+assert.equal(count(), '4 / 33 marked')
+assert.deepEqual(state.steps, ['arcane_network/0', 'foliot/v1/4', 'foliot/v1/36', 'foliot/v1/44', 'foliot/v1/76'])
+assert.deepEqual(state.manual, ['arcane_network'])
+""")
+
+    def test_switch_and_recipe_return_restore_step_scroll_and_focus(self):
+        self.run_guide(r"""
+showFoliot(2)
+content.scrollTop = 120
+button('summon', 'crusher').click()
+const choice = button('summon', 'crusher')
+assert.equal(choice.attrs.type, 'button')
+assert.equal(choice.attrs['aria-controls'], 'circle riteText')
+assert.ok(pressed(choice))
+assert.ok(!pressed(button('summon', 'janitor')))
+assert.deepEqual(focused, {button: choice, options: {preventScroll: true}})
+assert.ok(pressed(button('phase', 2)))
+assert.equal(content.scrollTop, 120)
+$('riteNext').click()
+assert.match($('riteText').innerHTML, /Call the Crusher/)
+assert.match($('riteText').innerHTML, /fresh Foliot book/)
+assert.match($('riteText').innerHTML, /Raw Iron/)
+assert.match($('riteText').innerHTML, /two <b>Iron Dust<\/b> it drops at its feet/)
+
+const recipe = 'book_of_binding_bound_foliot'
+content.scrollTop = 220
+button('book', recipe).click()
+assert.equal(dialogTitle, 'Crafting recipes')
+assert.equal(recipeView.recipe.result, 'occultism:' + recipe)
+assert.deepEqual(recipeView.trail, [])
+assert.equal(recipeView.guide.title, 'Foliot Crusher')
+recipeView.guide.open()
+assert.equal(dialogTitle, 'Foliot Crusher')
+assert.ok(pressed(button('summon', 'crusher')))
+assert.ok(pressed(button('phase', 3)))
+assert.equal(content.scrollTop, 220)
+assert.deepEqual(focused, {button: button('book', recipe), options: {preventScroll: true}})
+""")

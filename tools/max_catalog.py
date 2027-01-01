@@ -24,7 +24,7 @@ ZOOM_SNAPSHOT = "ac5d34b8f0643a9b86499e3bff7d64894e9cfae5605351f11b765584da579dd
 
 
 def snapshot_for(target):
-    if target in ("occultism-art", "atlas-ritual"):
+    if target in ("occultism-art", "atlas-ritual", "atlas-crusher"):
         return "11c8b077b956c1650c77d2d2e45ade33e7c405d9bb4c42192d61f717208a7ad5"
     if target in ("zoom", "jade", "quest-atlas", "drawers", "atlas-resources", "atlas-drops", "atlas-storage", "atlas-terminal", "atlas-trail", "ae2-fuel", "xnet-items"):
         return ZOOM_SNAPSHOT
@@ -68,7 +68,7 @@ def select(public, private, target):
     gaps = TAB["blockers"](pins, public)
     if any(reason not in {"sha256", "unlisted", "version"} for reason in gaps.values()):
         raise ValueError("An existing public project changed kind or dependencies")
-    if target in ("occultism-art", "atlas-ritual"):
+    if target in ("occultism-art", "atlas-ritual", "atlas-crusher"):
         key = "occultism_horizon"
         if key in gaps:
             raise ValueError("Expected the reviewed official Occultism release in the signed snapshot")
