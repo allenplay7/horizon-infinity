@@ -16,6 +16,17 @@ Pick a player for A and B. **One player** shows what a friend could help you cat
 
 Pin unfinished item quests and open **Journal → Packing list**. Each required stack appears once, with a link back to every pinned quest that uses it. For example, the same Echo Shard can count for Dark archive and Engineering stock. Checking it off is a personal reminder. The game awards progress when you meet the actual conditions.
 
+## Try Arcane network together
+
+In private Max 119.8.38, press **J → 6** and open **Arcane network**. Press **↓** once for the Janitor or twice for the Crusher. In the [web guide](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network), choose **Foliot ritual guide** to check each placement. The build checklist belongs to your own journal.
+
+1. With both spirits already summoned, station one player at each circle. Our two sites were 42 blocks apart. Keep both areas loaded.
+2. Drop one raw iron near the Crusher. Pause before stepping back so the item lands where you aimed. Watch for the spirit to take it.
+3. While the Crusher works, have the other player drop a single test item near the Janitor. Check the bound chest for that item.
+4. Collect the two pieces of Mekanism iron dust at the Crusher and smelt them. Use the journal to mark the Janitor challenge after checking the delivery. The Crusher is optional.
+
+In our [two-station test](../tests/max-crusher-concurrent.json) the Janitor delivered a prismarine shard between the iron pickup and dust drop. In a [separate test](../tests/max-crusher-guests.json) one player supplied iron and another collected the dust. Both used existing spirits with the summoner offline on a local dedicated server. We supplied the inputs and used teleports. New summoning and unloaded areas need separate checks.
+
 ## Track personal loot
 
 [Open The treasure trail](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/lootr_claim_1). Look for a chest in a village house. When you see **Personal Loot**, you can leave everything inside. Opening the chest counts once per player. A friend can claim the same chest independently.

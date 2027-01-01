@@ -63,6 +63,23 @@ class FoliotDeliveryTests(unittest.TestCase):
         earlier = self.run_data["delivery"][-1]["chest"]
         self.assertEqual(server["before"], earlier | {"minecraft:wheat_seeds": 2, "occultism:otherworld_sapling": 1})
 
+    def test_janitor_delivers_while_another_guest_processes_iron(self):
+        server = load("tests/max-crusher-concurrent.json")
+        self.assert_dedicated_session(server, load("tests/max-crusher-atlas.json"))
+        earlier = load("tests/max-crusher-guests.json")
+        for field in ("before", "after"):
+            self.assertEqual(server[field], earlier[field])
+        action = server["crusher"]
+        self.assertEqual(action["feeder"], action["collector"])
+        self.assertEqual({action["feeder"], server["janitor_guest"]}, {peer["guest"] for peer in server["guests"]})
+        for field in ("input", "output"):
+            self.assertEqual(action[field], earlier["crusher"][field])
+        times = server["seconds"]
+        events = ("threw_iron", "iron_taken", "threw_shard", "both_spirits_seen",
+                  "delivered_shard", "crusher_still_processing", "two_dust", "collected")
+        for first, second in zip(events, events[1:]):
+            self.assertLess(times[first], times[second])
+
     def test_crusher_consumes_the_listed_offerings_and_doubles_three_metals(self):
         guide = load("tests/max-foliot-crusher.json")
         for key in ("engine", "version", "sha256", "pattern"):

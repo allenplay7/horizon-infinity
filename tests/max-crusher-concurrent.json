@@ -1,0 +1,67 @@
+{
+  "version": "0.1.0-experimental.119.8.38",
+  "sha256": "01be0ded3fee004f08b36bbdb8d1c26ad5929640ce944165a4116ec828ceb26d",
+  "engine": "native-a397cae-3a0ed59ad36f",
+  "server_mods": 104,
+  "guests": [
+    {
+      "guest": "CrusherFeeder",
+      "mods": 119,
+      "mode": 0,
+      "decode_errors": 0,
+      "matched_map": true
+    },
+    {
+      "guest": "CrusherCollector",
+      "mods": 119,
+      "mode": 0,
+      "decode_errors": 0,
+      "matched_map": true
+    }
+  ],
+  "owner_offline": true,
+  "owner_data_unchanged": true,
+  "original_foliot": true,
+  "deposit": [
+    187,
+    110,
+    185
+  ],
+  "before": {
+    "minecraft:amethyst_shard": 1,
+    "minecraft:emerald": 1,
+    "minecraft:wheat_seeds": 2,
+    "occultism:otherworld_sapling": 1
+  },
+  "dropped": "minecraft:prismarine_shard",
+  "after": {
+    "minecraft:amethyst_shard": 1,
+    "minecraft:emerald": 1,
+    "minecraft:prismarine_shard": 1,
+    "minecraft:wheat_seeds": 2,
+    "occultism:otherworld_sapling": 1
+  },
+  "saved": true,
+  "crusher": {
+    "feeder": "CrusherFeeder",
+    "collector": "CrusherFeeder",
+    "input": {
+      "minecraft:raw_iron": 1
+    },
+    "output": {
+      "mekanism:dust_iron": 2
+    }
+  },
+  "janitor_guest": "CrusherCollector",
+  "seconds": {
+    "both_spirits_seen": 4.539,
+    "collected": 23.245,
+    "crusher_still_processing": 6.572,
+    "delivered_shard": 6.559,
+    "iron_taken": 2.611,
+    "threw_iron": 0.059,
+    "threw_shard": 2.693,
+    "two_dust": 22.347
+  },
+  "scope": "Two Survival guests used separate spirits on a dedicated loopback copy. Supplied one raw iron and one prismarine shard, with teleports. The shard arrived in the bound chest after iron pickup and before dust appeared. Both stations remained loaded. Times are client observations, not exact server ticks."
+}
