@@ -327,7 +327,7 @@ function detail(){
     heading(g.gate?'Availability':'Objective')+'<p>'+html(g.gate||g.manual||('Open '+g.claims+' personal Lootr '+(g.claims===1?'container.':'containers.')))+'</p>'
   const recipes=g.recipes?'<button id="recipes" aria-haspopup="dialog">'+pixel('crafting_table')+'Crafting recipes <b>'+g.recipes.length+'</b>'+icon('right')+'</button>':''
   const network=g.id==='routing_test'?'<button id="xnet" aria-haspopup="dialog">'+pixel('controller')+'XNet build guide'+icon('right')+'</button>':''
-  const ritual=g.id==='arcane_network'?'<button id="foliot" aria-haspopup="dialog">'+pixel('golden_sacrificial_bowl')+'Foliot ritual guide'+icon('right')+'</button>':''
+  const ritual=g.id==='arcane_network'?foliotCards():''
   const pinText=pinned(g)?'Unpin quest':'Pin quest'
   const steps=g.steps.map((s,i)=>'<label><input type="checkbox" data-step="'+i+'" '+(state.steps.includes(g.id+'/'+i)?'checked':'')+'><span>'+html(s)+'</span></label>').join('')
   const caution=g.caution?'<p class="caution">'+html(g.caution)+'</p>':''
@@ -347,7 +347,9 @@ function detail(){
   $('share').onclick=()=>shareQuest(g)
   if(g.recipes)$('recipes').onclick=()=>showRecipes(g)
   if(network)$('xnet').onclick=()=>showNetwork()
-  if(ritual)$('foliot').onclick=()=>showFoliot()
+  if(ritual)for(const id of Object.keys(foliotRituals)){
+    $('foliot-'+id).onclick=()=>showFoliot(0,id)
+  }
   $('returnMap').onclick=$('back').onclick=returnToMap
   $('pin').onclick=()=>{
     toggle(state.pinned,g.id)
@@ -476,14 +478,18 @@ function search(){
   $('terms').oninput=()=>{
     const query=$('terms').value.toLowerCase().trim()
     const text=query.split(/\s+/)
-    const found=goals.filter(g=>{
+    const phrase=text.join(' ')
+    const titles=[],phrases=[],words=[]
+    for(const g of goals){
       const crafts=(g.recipes||[]).flatMap(r=>[r.title,r.result,r.note,...r.grid,...r.grid.filter(Boolean).map(k=>itemName(k.split(':')[1]))])
+      if(g.id==='arcane_network')crafts.push(...foliotKeywords())
       const source=[...crafts,g.title,g.name,g.id,g.advancement,g.intro,g.tip,g.caution,g.manual,...g.items,...g.items.map(key=>itemName(key.split(':')[1])),...g.items.map(key=>aliases[key.split(':')[1]]),...g.steps,g.extra?.title,...(g.extra?.steps||[]),chapters[g.c].name].join(' ').toLowerCase()
-      return text.every(t=>source.includes(t))
-    })
-    // Exact titles come before incidental matches in another quest's walkthrough.
-    const first=found.findIndex(g=>g.title.toLowerCase()===query)
-    if(first>0)found.unshift(...found.splice(first,1))
+      // An exact title wins, then a phrase like "gold dust", then words found separately.
+      if(g.title.toLowerCase()===phrase)titles.push(g)
+      else if(source.includes(phrase))phrases.push(g)
+      else if(text.every(t=>source.includes(t)))words.push(g)
+    }
+    const found=titles.concat(phrases,words)
     $('results').innerHTML=found.map(result).join('')||'<p>No quests match that search.</p>'
   }
   $('terms').oninput()

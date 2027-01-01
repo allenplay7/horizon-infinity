@@ -17,7 +17,7 @@ const foliotTiles={
 }
 const foliotRituals={
   janitor:{
-    name:'Janitor', icon:'brush',
+    name:'Janitor', icon:'brush', purpose:'Deliver items to a chest',
     offerings:{B:['brush','Chalk Brush'],T:['chest','Chest'],D:['dispenser','Dispenser'],H:['hopper','Hopper']},
     offerNote:'Keep a second chest for the delivery test.',
     recipes:['sacrificial_bowl','brush','hopper'],
@@ -25,13 +25,26 @@ const foliotRituals={
       '<p>Drop a single item near the base. Mark this quest complete in your journal once the item reaches the chest.</p>'
   },
   crusher:{
-    name:'Crusher', icon:'iron_ingot',
+    name:'Crusher', icon:'iron_ingot', purpose:'Double raw ore · Optional',
     offerings:{B:['iron_ingot','Iron Ingot'],T:['gold_ingot','Gold Ingot'],D:['copper','Copper Ingot'],H:['silver_ingot','Silver Ingot']},
     offerNote:'Save one Raw Iron for the processing test. Choose a spot outside the Janitor’s work area or move its base before testing.',
     recipes:['sacrificial_bowl'],
     result:'<h3>Double your metal</h3><p>Drop one raw piece at a time near the Crusher and step back. Give it about 20 seconds after pickup.</p>'+
       '<p>Collect the two units of Mekanism dust and smelt them in a furnace. Plan your total below.</p>'
   }
+}
+// Keep the entry points and search terms tied to the actual ritual choices.
+function foliotCards(){
+  const choices=Object.entries(foliotRituals).map(([id,ritual])=>
+    '<button class="riteCard" id="foliot-'+id+'" aria-haspopup="dialog">'+pixel(ritual.icon)+
+    '<span><b>Foliot '+ritual.name+'</b><span>'+ritual.purpose+'</span></span>'+icon('right')+'</button>'
+  )
+  return heading('Foliot ritual guide')+'<div class="riteCards">'+choices.join('')+'</div>'
+}
+function foliotKeywords(){
+  return Object.values(foliotRituals).flatMap(ritual=>[
+    'Foliot '+ritual.name,ritual.purpose,...Object.values(ritual.offerings).map(([,label])=>label)
+  ]).concat('Foliot ritual guide','Ore doubling',...Object.keys(crusherMetals).flatMap(metal=>['Raw '+metal,'Mekanism '+metal+' dust']))
 }
 // The three raw metals verified in a furnace after Foliot processing.
 // One drop at a time. The planner totals several runs, not a single stack pickup.

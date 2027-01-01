@@ -406,10 +406,14 @@ dialog:has(#network){width:min(570px,94vw)}
 }
 
 /* Occultism field guide */
-#foliot{width:100%;padding:9px 10px;border-radius:7px;border:1px solid #8d79b5;color:#ebd7ff;background:linear-gradient(120deg,#48376c,#262747);font-weight:600}
-#foliot .pixel{width:28px;height:28px}
-#foliot i,.riteBooks i,.riteTiles b{margin-left:auto}
-#foliot:hover{border-color:#dbb3ff}
+.riteCards{display:grid;gap:7px}
+.riteCard{--accent:#e2c2ff;--edge:#8467ab;--tint:#41315e;justify-content:flex-start;gap:11px;padding:8px 11px;text-align:left;color:var(--accent);border-radius:8px;border:1px solid var(--edge);background:linear-gradient(115deg,var(--tint),#19233a)}
+#foliot-crusher{--accent:#ffcf91;--edge:#966e4f;--tint:#49332c}
+.riteCard .pixel{width:34px;height:34px}
+.riteCard b{font-size:15px;display:block}
+.riteCard span span{display:block;font-size:12.5px;color:#d6e0ee}
+.riteCard i,.riteBooks i,.riteTiles b{margin-left:auto}
+.riteCard:hover,.riteCard:focus-visible{border-color:var(--accent);color:var(--accent);background:var(--tint)}
 dialog:has(#ritual){width:min(820px,94vw);background:radial-gradient(ellipse at 18% 20%,#34294b,#101b2b 63%);border-color:#66557a}
 #ritual{display:grid;grid-template-columns:1.1fr 1fr;gap:23px;align-items:start}
 .riteMain{min-width:0}

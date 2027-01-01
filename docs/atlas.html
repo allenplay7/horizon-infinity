@@ -414,10 +414,14 @@ dialog:has(#network){width:min(570px,94vw)}
 }
 
 /* Occultism field guide */
-#foliot{width:100%;padding:9px 10px;border-radius:7px;border:1px solid #8d79b5;color:#ebd7ff;background:linear-gradient(120deg,#48376c,#262747);font-weight:600}
-#foliot .pixel{width:28px;height:28px}
-#foliot i,.riteBooks i,.riteTiles b{margin-left:auto}
-#foliot:hover{border-color:#dbb3ff}
+.riteCards{display:grid;gap:7px}
+.riteCard{--accent:#e2c2ff;--edge:#8467ab;--tint:#41315e;justify-content:flex-start;gap:11px;padding:8px 11px;text-align:left;color:var(--accent);border-radius:8px;border:1px solid var(--edge);background:linear-gradient(115deg,var(--tint),#19233a)}
+#foliot-crusher{--accent:#ffcf91;--edge:#966e4f;--tint:#49332c}
+.riteCard .pixel{width:34px;height:34px}
+.riteCard b{font-size:15px;display:block}
+.riteCard span span{display:block;font-size:12.5px;color:#d6e0ee}
+.riteCard i,.riteBooks i,.riteTiles b{margin-left:auto}
+.riteCard:hover,.riteCard:focus-visible{border-color:var(--accent);color:var(--accent);background:var(--tint)}
 dialog:has(#ritual){width:min(820px,94vw);background:radial-gradient(ellipse at 18% 20%,#34294b,#101b2b 63%);border-color:#66557a}
 #ritual{display:grid;grid-template-columns:1.1fr 1fr;gap:23px;align-items:start}
 .riteMain{min-width:0}
@@ -2999,7 +3003,7 @@ const foliotTiles={
 }
 const foliotRituals={
   janitor:{
-    name:'Janitor', icon:'brush',
+    name:'Janitor', icon:'brush', purpose:'Deliver items to a chest',
     offerings:{B:['brush','Chalk Brush'],T:['chest','Chest'],D:['dispenser','Dispenser'],H:['hopper','Hopper']},
     offerNote:'Keep a second chest for the delivery test.',
     recipes:['sacrificial_bowl','brush','hopper'],
@@ -3007,13 +3011,26 @@ const foliotRituals={
       '<p>Drop a single item near the base. Mark this quest complete in your journal once the item reaches the chest.</p>'
   },
   crusher:{
-    name:'Crusher', icon:'iron_ingot',
+    name:'Crusher', icon:'iron_ingot', purpose:'Double raw ore · Optional',
     offerings:{B:['iron_ingot','Iron Ingot'],T:['gold_ingot','Gold Ingot'],D:['copper','Copper Ingot'],H:['silver_ingot','Silver Ingot']},
     offerNote:'Save one Raw Iron for the processing test. Choose a spot outside the Janitor’s work area or move its base before testing.',
     recipes:['sacrificial_bowl'],
     result:'<h3>Double your metal</h3><p>Drop one raw piece at a time near the Crusher and step back. Give it about 20 seconds after pickup.</p>'+
       '<p>Collect the two units of Mekanism dust and smelt them in a furnace. Plan your total below.</p>'
   }
+}
+// Keep the entry points and search terms tied to the actual ritual choices.
+function foliotCards(){
+  const choices=Object.entries(foliotRituals).map(([id,ritual])=>
+    '<button class="riteCard" id="foliot-'+id+'" aria-haspopup="dialog">'+pixel(ritual.icon)+
+    '<span><b>Foliot '+ritual.name+'</b><span>'+ritual.purpose+'</span></span>'+icon('right')+'</button>'
+  )
+  return heading('Foliot ritual guide')+'<div class="riteCards">'+choices.join('')+'</div>'
+}
+function foliotKeywords(){
+  return Object.values(foliotRituals).flatMap(ritual=>[
+    'Foliot '+ritual.name,ritual.purpose,...Object.values(ritual.offerings).map(([,label])=>label)
+  ]).concat('Foliot ritual guide','Ore doubling',...Object.keys(crusherMetals).flatMap(metal=>['Raw '+metal,'Mekanism '+metal+' dust']))
 }
 // The three raw metals verified in a furnace after Foliot processing.
 // One drop at a time. The planner totals several runs, not a single stack pickup.
@@ -3530,7 +3547,7 @@ function detail(){
     heading(g.gate?'Availability':'Objective')+'<p>'+html(g.gate||g.manual||('Open '+g.claims+' personal Lootr '+(g.claims===1?'container.':'containers.')))+'</p>'
   const recipes=g.recipes?'<button id="recipes" aria-haspopup="dialog">'+pixel('crafting_table')+'Crafting recipes <b>'+g.recipes.length+'</b>'+icon('right')+'</button>':''
   const network=g.id==='routing_test'?'<button id="xnet" aria-haspopup="dialog">'+pixel('controller')+'XNet build guide'+icon('right')+'</button>':''
-  const ritual=g.id==='arcane_network'?'<button id="foliot" aria-haspopup="dialog">'+pixel('golden_sacrificial_bowl')+'Foliot ritual guide'+icon('right')+'</button>':''
+  const ritual=g.id==='arcane_network'?foliotCards():''
   const pinText=pinned(g)?'Unpin quest':'Pin quest'
   const steps=g.steps.map((s,i)=>'<label><input type="checkbox" data-step="'+i+'" '+(state.steps.includes(g.id+'/'+i)?'checked':'')+'><span>'+html(s)+'</span></label>').join('')
   const caution=g.caution?'<p class="caution">'+html(g.caution)+'</p>':''
@@ -3550,7 +3567,9 @@ function detail(){
   $('share').onclick=()=>shareQuest(g)
   if(g.recipes)$('recipes').onclick=()=>showRecipes(g)
   if(network)$('xnet').onclick=()=>showNetwork()
-  if(ritual)$('foliot').onclick=()=>showFoliot()
+  if(ritual)for(const id of Object.keys(foliotRituals)){
+    $('foliot-'+id).onclick=()=>showFoliot(0,id)
+  }
   $('returnMap').onclick=$('back').onclick=returnToMap
   $('pin').onclick=()=>{
     toggle(state.pinned,g.id)
@@ -3679,14 +3698,18 @@ function search(){
   $('terms').oninput=()=>{
     const query=$('terms').value.toLowerCase().trim()
     const text=query.split(/\s+/)
-    const found=goals.filter(g=>{
+    const phrase=text.join(' ')
+    const titles=[],phrases=[],words=[]
+    for(const g of goals){
       const crafts=(g.recipes||[]).flatMap(r=>[r.title,r.result,r.note,...r.grid,...r.grid.filter(Boolean).map(k=>itemName(k.split(':')[1]))])
+      if(g.id==='arcane_network')crafts.push(...foliotKeywords())
       const source=[...crafts,g.title,g.name,g.id,g.advancement,g.intro,g.tip,g.caution,g.manual,...g.items,...g.items.map(key=>itemName(key.split(':')[1])),...g.items.map(key=>aliases[key.split(':')[1]]),...g.steps,g.extra?.title,...(g.extra?.steps||[]),chapters[g.c].name].join(' ').toLowerCase()
-      return text.every(t=>source.includes(t))
-    })
-    // Exact titles come before incidental matches in another quest's walkthrough.
-    const first=found.findIndex(g=>g.title.toLowerCase()===query)
-    if(first>0)found.unshift(...found.splice(first,1))
+      // An exact title wins, then a phrase like "gold dust", then words found separately.
+      if(g.title.toLowerCase()===phrase)titles.push(g)
+      else if(source.includes(phrase))phrases.push(g)
+      else if(text.every(t=>source.includes(t)))words.push(g)
+    }
+    const found=titles.concat(phrases,words)
     $('results').innerHTML=found.map(result).join('')||'<p>No quests match that search.</p>'
   }
   $('terms').oninput()

@@ -18,7 +18,7 @@ Pin unfinished item quests and open **Journal → Packing list**. Each required 
 
 ## Try Arcane network together
 
-In private Max 119.8.38, press **J → 6** and open **Arcane network**. Press **↓** once for the Janitor or twice for the Crusher. In the [web guide](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network), choose **Foliot ritual guide** to check each placement. The build checklist belongs to your own journal.
+In private Max 119.8.38, press **J → 6** and open **Arcane network**. Press **↓** once for the Janitor or twice for the Crusher. In the [web guide](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network), each player can select their own spirit under **Foliot ritual guide**. Start with **Prepare**, then use **Draw** and **Offer** to check each placement. The build checklist belongs to your own journal.
 
 1. With both spirits already summoned, station one player at each circle. Our two sites were 42 blocks apart. Keep both areas loaded.
 2. Drop one raw iron near the Crusher. Pause before stepping back so the item lands where you aimed. Watch for the spirit to take it.

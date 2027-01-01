@@ -14,6 +14,33 @@ import build_atlas
 
 @unittest.skipUnless(shutil.which("node"), "Requires Node to run the browser logic")
 class AtlasNavigationTests(unittest.TestCase):
+    def test_search_ranks_titles_and_ritual_phrases_before_scattered_words(self):
+        source = (ROOT / "progression/atlas.js").read_text(encoding="utf8")
+        ritual = (ROOT / "progression/atlas-foliot.js").read_text(encoding="utf8")
+        search = source[source.index("function search()"):source.index("function compareSaves(")]
+        items = source[source.index("const items="):source.index("function item(")]
+        catalog = json.dumps(build_atlas.catalog(), ensure_ascii=True)
+        script = "const chapters=" + catalog + "\n" + ritual + items + search + r"""
+const assert=require('node:assert/strict')
+const ids={}
+const $=key=>ids[key]??={value:'',focus(){}}
+const dialog=()=>{},result=g=>g.id+' '
+const goals=chapters.flatMap((a,c)=>a.nodes.map(g=>Object.assign(g,{c})))
+search()
+function find(terms){
+  $('terms').value=terms
+  $('terms').oninput()
+  return $('results').innerHTML.trim().split(' ')
+}
+assert.deepEqual(find(''),goals.map(g=>g.id))
+for(const g of goals)assert.equal(find(g.title)[0],g.id,g.title)
+for(const term of ['Foliot Crusher','Foliot Janitor','raw copper doubling','silver ingot crusher','MEKANISM  gold Dust']){
+  assert.equal(find(term)[0],'arcane_network',term)
+}
+assert.ok(find('Mekanism gold dust').length>1,'Preserve matches with scattered words')
+"""
+        subprocess.run(["node", "-"], input=script.encode(), check=True)
+
     def test_map_action_progress_and_empty_journal(self):
         source = (ROOT / "progression/atlas.js").read_text(encoding="utf8")
         functions = [

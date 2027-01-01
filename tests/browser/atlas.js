@@ -224,6 +224,20 @@ async page => {
       assert(await atlas.locator('#results .questRow').count() >= 1, 'No item search result for ' + query)
       await atlas.getByRole('searchbox').press('Enter')
     }
+    for (const [terms, spirit] of [['Foliot Janitor', 'janitor'], ['foliot crusher', 'crusher'],
+                                   ['double raw copper', 'crusher'], ['Mekanism  gold dust', 'crusher']]) {
+      await atlas.keyboard.press('/')
+      await atlas.getByRole('searchbox').fill(terms)
+      await atlas.getByRole('searchbox').press('Enter')
+      assert(await details.locator('h2').innerText() === 'Arcane network', 'Missing ritual for ' + terms)
+      const entry = details.locator('#foliot-' + spirit)
+      await entry.focus()
+      await atlas.keyboard.press('Enter')
+      assert(await modal.locator('[data-summon="' + spirit + '"]').getAttribute('aria-pressed') === 'true', 'Wrong spirit')
+      assert(await modal.locator('[data-phase="0"]').getAttribute('aria-pressed') === 'true', 'Skipped preparation')
+      await atlas.keyboard.press('Escape')
+      assert(await entry.evaluate(el => document.activeElement === el), 'Lost ritual focus on close')
+    }
     assert(errors.length === 0, 'Browser errors in walkthroughs')
 
     const groups = await atlas.locator('#catalog').evaluate(el =>
@@ -261,7 +275,7 @@ async page => {
       await atlas.keyboard.press('Escape')
       await modal.waitFor({ state: 'hidden' })
     }
-    assert(allRecipes.size === 45, 'Missing recipe cards')
+    assert(groups.length === 18 && allRecipes.size === 56, 'Expected 56 recipes in 18 quest groups')
     await atlas.keyboard.press('/')
     await atlas.getByRole('searchbox').fill('Pattern workshop')
     await atlas.getByRole('searchbox').press('Enter')
