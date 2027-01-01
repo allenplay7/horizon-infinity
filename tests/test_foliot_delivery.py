@@ -31,11 +31,10 @@ class FoliotDeliveryTests(unittest.TestCase):
         for field in ("advancements", "claims"):
             self.assertEqual(run[field], parent[field])
 
-    def test_guests_reuse_the_bound_worker_with_the_owner_offline(self):
-        run = self.run_data
-        server = load("tests/max-foliot-guests.json")
-        for field in ("version", "sha256", "engine", "deposit"):
-            self.assertEqual(server[field], run[field])
+    def assert_dedicated_session(self, server, solo):
+        for field in ("version", "sha256", "engine"):
+            self.assertEqual(server[field], solo[field])
+        self.assertEqual(server["deposit"], self.run_data["deposit"])
         for flag in ("owner_offline", "owner_data_unchanged", "original_foliot", "saved"):
             self.assertIs(server[flag], True)
         self.assertEqual(server["server_mods"], 104)
@@ -44,10 +43,25 @@ class FoliotDeliveryTests(unittest.TestCase):
         for peer in server["guests"]:
             self.assertEqual((peer["mods"], peer["mode"], peer["decode_errors"]), (119, 0, 0))
             self.assertTrue(peer["matched_map"])
-        self.assertEqual(server["before"], run["delivery"][-1]["chest"])
         self.assertEqual(server["dropped"], "minecraft:prismarine_shard")
         self.assertNotIn(server["dropped"], server["before"])
         self.assertEqual(server["after"], server["before"] | {server["dropped"]: 1})
+
+    def test_guests_reuse_the_bound_worker_with_the_owner_offline(self):
+        server = load("tests/max-foliot-guests.json")
+        self.assert_dedicated_session(server, self.run_data)
+        self.assertEqual(server["before"], self.run_data["delivery"][-1]["chest"])
+
+    def test_guest_feeds_crusher_and_another_collects_its_dust(self):
+        server = load("tests/max-crusher-guests.json")
+        self.assert_dedicated_session(server, load("tests/max-crusher-atlas.json"))
+        action = server["crusher"]
+        self.assertEqual({action["feeder"], action["collector"]}, {peer["guest"] for peer in server["guests"]})
+        self.assertIs(action["item_relocated"], False)
+        self.assertEqual(action["input"], {"minecraft:raw_iron": 1})
+        self.assertEqual(action["output"], {"mekanism:dust_iron": 2})
+        earlier = self.run_data["delivery"][-1]["chest"]
+        self.assertEqual(server["before"], earlier | {"minecraft:wheat_seeds": 2, "occultism:otherworld_sapling": 1})
 
     def test_crusher_consumes_the_listed_offerings_and_doubles_three_metals(self):
         guide = load("tests/max-foliot-crusher.json")

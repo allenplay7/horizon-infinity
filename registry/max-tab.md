@@ -12,6 +12,8 @@ In an isolated Survival test, the only migration prompt was for World Registrati
 
 Press **J → 6**, click **Arcane network** and press **↓** once for the Janitor circle, twice for the Crusher, or three times for ore processing. In the [browser journal](https://allenplay7.github.io/horizon-infinity/atlas.html#quest/arcane_network), open **Foliot ritual guide**. The two layouts share 29 marks. Each has its own set of four offerings. The [Crusher](../tests/max-foliot-crusher.json) is optional. Its test leaves the Janitor field challenge and XP unchanged in the journal.
 
+In a [two-player Survival test](../tests/max-crusher-guests.json), both guests saw the same ritual diagram as the solo player. With the summoner offline, one guest dropped a supplied raw iron and the other collected two Mekanism iron dust. The Janitor then took one supplied prismarine shard to the bound chest. After shutdown we checked the chest, both inventories and the unchanged owner data. The 104-mod dedicated server and both 119-mod clients ran locally. This covered existing spirits in loaded chunks, one task at a time.
+
 ## Max 119.8.37 in the private catalog
 
 Use **Open Max 119.8.37 test** on the QA computer. It opens stock Launcher 0.2.162 with the private catalog in a separate **Max1837** profile. Choose Max **119.8.37** in Modpacks and import it once. Go to Home and select the new instance. In Instance settings → Installation, select **a397cae** from Dec 28. Review the 33 native projects before enabling them and building. Start a new world or use a copy of a save.
