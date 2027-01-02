@@ -44,7 +44,7 @@ function foliotCards(){
 function foliotKeywords(){
   return Object.values(foliotRituals).flatMap(ritual=>[
     'Foliot '+ritual.name,ritual.purpose,...Object.values(ritual.offerings).map(([,label])=>label)
-  ]).concat('Foliot ritual guide','Playing together','Co-op builder','Co-op summoner','Ore doubling',...Object.keys(crusherMetals).flatMap(metal=>['Raw '+metal,'Mekanism '+metal+' dust']))
+  ]).concat('Foliot ritual guide','Golden bowl coordinates','Playing together','Co-op builder','Co-op summoner','Ore doubling',...Object.keys(crusherMetals).flatMap(metal=>['Raw '+metal,'Mekanism '+metal+' dust']))
 }
 // The three raw metals verified in a furnace after Foliot processing.
 // One drop at a time. The planner totals several runs, not a single stack pickup.
@@ -115,21 +115,54 @@ function teamTask(summon,phase,role){
   ]
   return (role==='builder'?builder:caster)[phase]
 }
+// Old journals recorded one circle, with separate offerings for each spirit.
+// Keep those keys intact. A new journal starts with two independent sites.
+function sharesFoliotSite(steps){
+  if(steps.includes('foliot/v2/separate'))return false
+  return steps.includes('foliot/v2/shared')||steps.some(s=>/^foliot\/v1\/(crusher\/)?\d+$/.test(s))
+}
+function foliotCenter(raw){
+  if(raw.length!==3||!raw.every(v=>/^-?\d{1,8}$/.test(v.trim())))return null
+  const [x,y,z]=raw.map(Number)
+  if(Math.max(Math.abs(x)+4,Math.abs(y),Math.abs(z)+4)>=30000000)return null
+  return [x,y,z]
+}
+function foliotSite(summon,shared){
+  const fields=['X','Y','Z'].map(axis=>'<label>'+axis+
+    '<input id="rite'+axis+'" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="9" placeholder="—" aria-label="Golden bowl '+axis+'"></label>').join('')
+  return '<details id="riteSite"><summary>'+icon('pin')+'<span id="riteCenter"></span></summary>'+
+    (summon==='crusher'?'<button id="riteShare" type="button" aria-pressed="'+shared+'">'+icon('link')+'Use Janitor circle</button>':'')+
+    '<p>'+(shared?'Both spirits use these coordinates and circle marks. Each keeps its own offerings.':
+      'This site has its own marks. Enter the block coordinates of the golden bowl.')+'</p>'+
+    '<form id="riteCoords">'+fields+'<button id="riteSet" type="submit">Set</button></form>'+
+    '<div class="riteSiteFoot"><span id="riteHint" role="status"></span><button id="riteClear" type="button">Clear center</button></div></details>'
+}
 function showFoliot(stage=1,summon='janitor',plan={metal:'iron',count:1}){
   const ritual=foliotRituals[summon]
   const title='Foliot '+ritual.name
   const tiles={...foliotTiles,...ritual.offerings}
-  const sharedKey='foliot/v1/'
-  const offeringKey=summon==='janitor'?sharedKey:sharedKey+'crusher/'
+  const shared=sharesFoliotSite(state.steps)
+  const site=shared?'janitor':summon
+  const circleKey=site==='janitor'?'foliot/v1/':'foliot/v2/crusher/'
+  const offeringKey=summon==='janitor'?'foliot/v1/':'foliot/v1/crusher/'
+  const centerKey='foliot/v2/center/'+site+'/'
+  const stored=state.steps.find(s=>s.startsWith(centerKey))
+  let center=stored?foliotCenter(stored.slice(centerKey.length).split(' ')):null
+  function remember(linked=shared){
+    state.steps=state.steps.filter(s=>s!=='foliot/v2/shared'&&s!=='foliot/v2/separate')
+    state.steps.push(linked?'foliot/v2/shared':'foliot/v2/separate')
+    save()
+  }
   const phases=['Prepare','Draw','Offer','Summon']
   const groups=['GCW','BTDH']
   const positions=Array.from(foliotPlan.join(''),(type,index)=>({type,index})).filter(p=>p.type!=='.')
   // Keep the original slots for shared pieces and Janitor offerings in existing journals.
-  const markKey=p=>(groups[1].includes(p.type)?offeringKey:sharedKey)+p.index
+  const markKey=p=>(groups[1].includes(p.type)?offeringKey:circleKey)+p.index
   const marked=p=>state.steps.includes(markKey(p))
   const where=i=>{
     const x=i%9-4,z=Math.floor(i/9)-4
-    return [x?Math.abs(x)+(x<0?' west':' east'):'',z?Math.abs(z)+(z<0?' north':' south'):''].filter(Boolean).join(', ')||'Center'
+    const offset=[x?Math.abs(x)+(x<0?' west':' east'):'',z?Math.abs(z)+(z<0?' north':' south'):''].filter(Boolean).join(', ')||'Center'
+    return center?offset+' · '+[center[0]+x,center[1],center[2]+z].join(' '):offset
   }
   const tileName=type=>(groups[1].includes(type)?'Bowl with ':'')+tiles[type][1]
   const tileArt=type=>pixel(tiles[type][0])
@@ -141,7 +174,7 @@ function showFoliot(stage=1,summon='janitor',plan={metal:'iron',count:1}){
     '<button type="button" data-summon="'+id+'" aria-controls="circle riteText" aria-pressed="'+(id===summon)+'">'+pixel(choice.icon)+'Foliot '+choice.name+'</button>'
   ).join('')
   dialog(title,'<section id="ritual"><div class="riteChoice" role="group" aria-label="Choose a Foliot ritual">'+choices+'</div>'+
-    '<div class="riteMain"><div class="netCaption"><span>9 × 9 · Top view</span><span>↑ North</span><span>East →</span></div>'+
+    '<div class="riteMain">'+foliotSite(summon,shared)+'<div class="netCaption"><span>9 × 9 · Top view</span><span>↑ North</span><span>East →</span></div>'+
     '<div id="circle" role="group" aria-label="Ritual layout, one square per block">'+board+'</div>'+
     '<div id="riteReadout" role="status"></div><div class="riteMeter"><span></span></div>'+
     '<div class="riteProgress"><b id="riteCount"></b><button id="riteReset">Reset layout</button></div></div>'+
@@ -162,11 +195,49 @@ function showFoliot(stage=1,summon='janitor',plan={metal:'iron',count:1}){
   const filters=Array.from($('ritual').querySelectorAll('[data-phase]'))
   const buttons=Array.from($('circle').querySelectorAll('button'))
   const readout=$('riteReadout')
+  const fields=['riteX','riteY','riteZ'].map($)
+  const siteLabel=shared?'Shared circle':ritual.name+' circle'
+  function locate(){
+    fields.forEach((field,i)=>field.value=center?String(center[i]):'')
+    $('riteCenter').textContent=siteLabel+' · '+(center?center.join(' '):'Set coordinates')
+    $('riteClear').disabled=!center
+    $('riteHint').textContent=center?'Hover or focus a tile.':'Use whole block numbers.'
+    buttons.forEach((b,i)=>{
+      const p=positions[i]
+      const label=tileName(p.type)+' · '+where(p.index)
+      b.setAttribute('aria-label',label)
+      b.setAttribute('title',label)
+    })
+  }
+  function move(next){
+    center=next
+    state.steps=state.steps.filter(s=>!s.startsWith(centerKey))
+    if(center)state.steps.push(centerKey+center.join(' '))
+    remember()
+    locate()
+    readout.textContent=center?'Golden bowl · '+where(40):'Showing offsets from the golden bowl.'
+    if(center)$('riteSite').open=false
+  }
+  $('riteCoords').onsubmit=e=>{
+    e.preventDefault()
+    const next=foliotCenter(fields.map(f=>f.value))
+    if(next)move(next)
+    else $('riteHint').textContent='Use three integers. Leave four blocks inside the border.'
+  }
+  $('riteClear').onclick=()=>move(null)
+  const sitePanel=$('riteSite')
+  sitePanel.open=Boolean(plan.siteOpen)
+  locate()
   function reopen(next,focus,top){
     plan.teamOpen=team.open
+    plan.siteOpen=sitePanel.open
     showFoliot(stage,next,plan)
     $('content').scrollTop=top
     $('ritual').querySelector(focus).focus({preventScroll:true})
+  }
+  if($('riteShare'))$('riteShare').onclick=()=>{
+    remember(!shared)
+    reopen(summon,'[id="riteShare"]',$('content').scrollTop)
   }
   for(const button of $('ritual').querySelectorAll('[data-summon]')){
     const next=button.dataset.summon
@@ -201,7 +272,7 @@ function showFoliot(stage=1,summon='janitor',plan={metal:'iron',count:1}){
     for(const p of parts){
       if(marked(p)===all)toggle(state.steps,markKey(p))
     }
-    save()
+    remember()
     refresh()
     const p=parts[0]
     readout.textContent=(all?'Cleared · ':'Marked · ')+tileName(p.type)+(parts.length===1?' · '+where(p.index):' × '+parts.length)
@@ -260,12 +331,12 @@ function showFoliot(stage=1,summon='janitor',plan={metal:'iron',count:1}){
     if(!resetPending){
       resetPending=true
       $('riteReset').textContent='Confirm reset'
-      readout.textContent='Tap again to clear the shared circle and '+ritual.name+' offerings.'
+      readout.textContent='Tap again to clear the '+(shared?'shared circle and '+ritual.name+' offerings.':ritual.name+' layout only.')
       return
     }
     const currentMarks=new Set(positions.map(markKey))
     state.steps=state.steps.filter(s=>!currentMarks.has(s))
-    save()
+    remember()
     refresh()
     readout.textContent='Layout cleared. Quest progress is unchanged.'
   }

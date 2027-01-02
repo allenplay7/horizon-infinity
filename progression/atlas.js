@@ -176,15 +176,17 @@ const items={
   item_storage_cell_16k:'item_storage_cell_16k',import_bus:'import_bus',engineering_processor:'engineering_processor',
   enchanting_table:'enchanting_table',lapis_lazuli:'crystal',
   quartz:'quartz',blaze_rod:'rod',dimensional_chest:'ender',dragon_breath:'potion',shulker_shell:'shard',
-  electrolytic_separator:'gear',basic_chemical_tank:'water',computer_advanced:'terminal',elevator_white:'gear',
-  netherite_ingot:'ingot',echo_shard:'shard',nether_star:'core'
+  electrolytic_separator:'gear',basic_chemical_tank:'water',computer_advanced:'computer_advanced',elevator_white:'elevator_white',
+  netherite_ingot:'netherite_ingot',echo_shard:'echo_shard',nether_star:'nether_star',relay:'relay',
+  infinity_core:'infinity_core',frontier_beacon_core:'frontier_beacon_core','ts.crafting_terminal':'ts.crafting_terminal'
 }
 const itemNames={drive:'ME Drive',terminal:'ME Terminal',oak_drawer:'Oak Drawer',oak_1:'Oak Drawer',quartz:'Nether Quartz',quartz_block:'Block of Quartz',craftingpad:'Crafting Pad', 'ts.crafting_terminal':'Crafting Terminal',computer_advanced:'Advanced Computer',ingot_uranium:'Uranium Ingot',alloy_infused:'Infused Alloy',ingot_osmium:'Osmium Ingot',ingot_steel:'Steel Ingot',elevator_white:'White Elevator',item_storage_cell_1k:'1k ME Item Storage Cell',item_storage_cell_16k:'16k ME Item Storage Cell',pattern_provider:'ME Pattern Provider',relay:'Resonance Relay',dragon_breath:"Dragon’s Breath",
   fluix_glass_cable:'Fluix ME Glass Cable',crafting_terminal:'ME Crafting Terminal',pattern_encoding_terminal:'ME Pattern Encoding Terminal',
   import_bus:'ME Import Bus','1k_crafting_storage':'1k Crafting Storage','4k_crafting_storage':'4k Crafting Storage',
   cell_component_1k:'1k ME Storage Component',cell_component_4k:'4k ME Storage Component',cell_component_16k:'16k ME Storage Component',
   semi_dark_monitor:'Illuminated Panel',controller:'XNet Controller',machine_frame:'RFTools Machine Frame',
-  connector_blue:'Blue Connector',netcable_blue:'Blue Network Cable',
+  connector_blue:'Blue Connector',netcable_blue:'Blue Network Cable','ts.storage_terminal':'Storage Terminal',
+  netherstar_shard:'Nether Star Shard',
   datura_seeds:'Demon’s Dream Seeds',golden_sacrificial_bowl:'Golden Ritual Bowl',
   chalk_white_impure:'Impure White Chalk',dictionary_of_spirits:'Dictionary of Spirits',brush:'Chalk Brush',
   book_of_binding_foliot:'Book of Binding: Foliot',book_of_binding_bound_foliot:'Book of Binding: Foliot (Bound)'}
@@ -212,6 +214,9 @@ function showRecipes(g,start=0,trail=[],guide=null,batches=new Map()){
   const sources={minecraft:'Minecraft',functionalstorage:'Functional Storage',storagedelight:'Storage Delight',
     craftingpad:'Crafting Pad',farmersdelight:'Farmer’s Delight',ironfurnaces:'Iron Furnaces',
     ae2:'Applied Energistics 2',mekanism:'Mekanism',mekanismgenerators:'Mekanism Generators',
+    infinity_core:'Infinity Core',infinity_nexus_core:'Infinity Nexus Core',infinity_workshop_capstone:'Infinity Workshop Capstone',
+    infinity_workshop:'Infinity Workshop',netherstarrecipe:'Nether Star Crafting',
+    computercraft:'CC: Tweaked',toms_storage:'Tom’s Simple Storage',elevatorid:'Elevator Mod',mekanismtools:'Mekanism Tools',
     xnet:'XNet',rftoolsbase:'RFTools Base',occultism:'Occultism'}
   const art=id=>{
     const name=id.split(':')[1]
@@ -229,7 +234,7 @@ function showRecipes(g,start=0,trail=[],guide=null,batches=new Map()){
   function draw(i){
     const r=group[i]
     const counts=craftPlan(r,1).counts
-    const mod=r.result.split(':')[0]
+    const mod=r.provider||r.result.split(':')[0]
     $('recipeCount').textContent=(i+1)+' / '+group.length
     $('recipeBar').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
     const cells=r.grid.map((key,j)=>key?'<span data-cell="'+html(key)+'" title="'+label(key)+'" aria-label="Row '+(1+Math.floor(j/3))+', column '+(j%3+1)+', '+label(key)+'" role="img">'+art(key)+'</span>':'<span></span>')
@@ -410,7 +415,7 @@ function packingList(){
       pixel(items[short]||goals[0].icon)+'<span>'+html(itemName(short))+'</span><b>× '+count+'</b></label><div>'+links+'</div></div>'
   })
   return '<div class="packTitle"><strong id="packedCount" role="status">'+packed+' of '+rows.length+' packed</strong>'+
-    '<button class="undo" id="clearPacked" '+(packed?'':'disabled')+'>Uncheck all</button></div>'+
+    '<button class="undo" id="clearPacked" '+(state.packed.length?'':'disabled')+'>Uncheck all</button></div>'+
     '<p class="hint">Carry each quest’s items together. Shared items count once. These checks are personal notes.</p>'+
     '<div class="supplies">'+cards.join('')+'</div>'
 }
@@ -418,7 +423,7 @@ function updatePacked(){
   const fields=[...$('journal').querySelectorAll('[data-material]')]
   const checked=fields.filter(el=>el.checked).length
   $('packedCount').textContent=checked+' of '+fields.length+' packed'
-  $('clearPacked').disabled=checked===0
+  $('clearPacked').disabled=state.packed.length===0
   save()
 }
 $('journal').onchange=e=>{
@@ -428,10 +433,8 @@ $('journal').onchange=e=>{
 }
 $('journal').onclick=e=>{
   if(!e.target.closest('#clearPacked'))return
-  for(const el of $('journal').querySelectorAll('[data-material]:checked')){
-    el.checked=false
-    toggle(state.packed,el.dataset.material)
-  }
+  for(const el of $('journal').querySelectorAll('[data-material]:checked'))el.checked=false
+  state.packed=[]
   updatePacked()
 }
 function drawJournal(){

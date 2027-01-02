@@ -579,6 +579,218 @@
       "note": "Add the cell to the drive to store more items. Crafting Storage handles jobs separately."
     }
   ],
+  "signal_cabinet": [
+    {
+      "title": "Advanced Computer",
+      "result": "computercraft:computer_advanced",
+      "yield": 1,
+      "grid": [
+        "minecraft:gold_ingot", "minecraft:gold_ingot", "minecraft:gold_ingot",
+        "minecraft:gold_ingot", "minecraft:redstone", "minecraft:gold_ingot",
+        "minecraft:gold_ingot", "minecraft:glass_pane", "minecraft:gold_ingot"
+      ],
+      "note": "Set the Advanced Computer aside for the top slot of the Frontier Beacon Core."
+    },
+    {
+      "title": "Tom’s Crafting Terminal",
+      "result": "toms_storage:ts.crafting_terminal",
+      "yield": 1,
+      "grid": [
+        "minecraft:crafting_table", "minecraft:diamond", "minecraft:crafting_table",
+        "minecraft:diamond", "toms_storage:ts.storage_terminal", "minecraft:diamond",
+        "minecraft:crafting_table", "minecraft:diamond", "minecraft:crafting_table"
+      ],
+      "note": "Upgrade Tom’s Storage Terminal to the crafting model, then reserve it for the Frontier Beacon Core."
+    },
+    {
+      "title": "Tom’s Storage Terminal",
+      "result": "toms_storage:ts.storage_terminal",
+      "yield": 1,
+      "grid": [
+        "minecraft:oak_planks", "minecraft:comparator", "minecraft:oak_planks",
+        "minecraft:chest", "minecraft:glowstone", "minecraft:glass",
+        "minecraft:oak_planks", "minecraft:comparator", "minecraft:oak_planks"
+      ],
+      "note": "The four corners accept any type of planks. Use one block of glowstone in the center."
+    }
+  ],
+  "deep_access": [
+    {
+      "title": "White Elevator",
+      "result": "elevatorid:elevator_white",
+      "yield": 1,
+      "grid": [
+        "minecraft:white_wool", "minecraft:white_wool", "minecraft:white_wool",
+        "minecraft:white_wool", "minecraft:ender_pearl", "minecraft:white_wool",
+        "minecraft:white_wool", "minecraft:white_wool", "minecraft:white_wool"
+      ],
+      "note": "Use white wool to get the elevator needed for the Frontier Beacon Core."
+    },
+    {
+      "title": "Refined Glowstone Pickaxe",
+      "result": "mekanismtools:refined_glowstone_pickaxe",
+      "yield": 1,
+      "grid": [
+        "infinity_workshop:refined_glowstone_ingot", "infinity_workshop:refined_glowstone_ingot", "infinity_workshop:refined_glowstone_ingot",
+        null, "minecraft:stick", null,
+        null, "minecraft:stick", null
+      ],
+      "note": "Make three Refined Glowstone Ingots. The handle takes wooden rods, including ordinary sticks."
+    },
+    {
+      "title": "Refined Glowstone Ingot",
+      "result": "infinity_workshop:refined_glowstone_ingot",
+      "yield": 1,
+      "grid": [
+        "mekanism:ingot_osmium", "minecraft:glowstone", null,
+        null, null, null,
+        null, null, null
+      ],
+      "note": "One Osmium Ingot and one block of glowstone make one Refined Glowstone Ingot.",
+      "shapeless": true
+    }
+  ],
+  "engineering_stock": [
+    {
+      "title": "Inscriber",
+      "result": "ae2:inscriber",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "minecraft:piston", "minecraft:iron_ingot",
+        "minecraft:copper_ingot", null, "minecraft:iron_ingot",
+        "minecraft:iron_ingot", "minecraft:piston", "minecraft:iron_ingot"
+      ],
+      "note": "In a powered Inscriber, press diamond with an Engineering Press and silicon with a Silicon Press. Combine one of each printed part with redstone in the Inscriber. Repeat for the second processor."
+    },
+    {
+      "title": "Nether Star",
+      "result": "minecraft:nether_star",
+      "provider": "netherstarrecipe",
+      "yield": 1,
+      "grid": [
+        null, "netherstarrecipe:netherstar_shard", null,
+        "netherstarrecipe:netherstar_shard", "minecraft:ghast_tear", "netherstarrecipe:netherstar_shard",
+        null, "netherstarrecipe:netherstar_shard", null
+      ],
+      "note": "Use the Nether Star Crafting recipe or defeat a Wither to get a Nether Star. Reserve one star for each Infinity Core."
+    },
+    {
+      "title": "Nether Star Shard",
+      "result": "netherstarrecipe:netherstar_shard",
+      "yield": 1,
+      "grid": [
+        "minecraft:diamond", "minecraft:gold_ingot", "minecraft:diamond",
+        "minecraft:gold_ingot", "minecraft:iron_block", "minecraft:gold_ingot",
+        "minecraft:diamond", "minecraft:gold_ingot", "minecraft:diamond"
+      ],
+      "note": "Set Crafts to four to prepare the shards for one Nether Star."
+    }
+  ],
+  "beacon_core": [
+    {
+      "title": "Frontier Beacon Core",
+      "result": "infinity_workshop_capstone:frontier_beacon_core",
+      "yield": 1,
+      "grid": [
+        null, "computercraft:computer_advanced", null,
+        "toms_storage:ts.crafting_terminal", "minecraft:netherite_ingot", "elevatorid:elevator_white",
+        null, "mekanismtools:refined_glowstone_pickaxe", null
+      ],
+      "note": "Bring both Signal Cabinet items and all three Deep Access items to one crafting table in Max 119.8.38."
+    }
+  ],
+  "resonance_relay": [
+    {
+      "title": "Resonance Relay",
+      "result": "infinity_core:relay",
+      "yield": 1,
+      "grid": [
+        null, "minecraft:copper_ingot", null,
+        "minecraft:redstone", "infinity_nexus_core:advanced_component", "minecraft:redstone",
+        null, "minecraft:copper_ingot", null
+      ],
+      "note": "Set Crafts to two for one Infinity Core. Select the Advanced Component to follow the Nexus component recipes."
+    },
+    {
+      "title": "Advanced Component",
+      "result": "infinity_nexus_core:advanced_component",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "minecraft:iron_ingot", "minecraft:iron_ingot",
+        "minecraft:iron_ingot", "infinity_nexus_core:logic_component", "minecraft:iron_ingot",
+        "minecraft:iron_ingot", "minecraft:iron_ingot", "minecraft:iron_ingot"
+      ],
+      "note": "Surround a Logic Component with eight iron ingots. Use one Advanced Component per relay."
+    },
+    {
+      "title": "Logic Component",
+      "result": "infinity_nexus_core:logic_component",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "minecraft:iron_ingot", "minecraft:iron_ingot",
+        "minecraft:iron_ingot", "infinity_nexus_core:reinforced_component", "minecraft:iron_ingot",
+        "minecraft:iron_ingot", "minecraft:iron_ingot", "minecraft:iron_ingot"
+      ],
+      "note": "Upgrade a Reinforced Component with eight iron ingots."
+    },
+    {
+      "title": "Reinforced Component",
+      "result": "infinity_nexus_core:reinforced_component",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "minecraft:iron_ingot", "minecraft:iron_ingot",
+        "minecraft:iron_ingot", "infinity_nexus_core:basic_component", "minecraft:iron_ingot",
+        "minecraft:iron_ingot", "minecraft:iron_ingot", "minecraft:iron_ingot"
+      ],
+      "note": "Upgrade a Basic Component with eight iron ingots."
+    },
+    {
+      "title": "Basic Component",
+      "result": "infinity_nexus_core:basic_component",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "minecraft:copper_ingot", "minecraft:iron_ingot",
+        "minecraft:copper_ingot", "infinity_nexus_core:redstone_component", "minecraft:copper_ingot",
+        "minecraft:iron_ingot", "minecraft:copper_ingot", "minecraft:iron_ingot"
+      ],
+      "note": "Put copper at the four edges and iron in the corners."
+    },
+    {
+      "title": "Redstone Component",
+      "result": "infinity_nexus_core:redstone_component",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "minecraft:copper_ingot", "minecraft:iron_ingot",
+        "minecraft:redstone", "minecraft:heavy_weighted_pressure_plate", "minecraft:redstone",
+        "minecraft:iron_ingot", "minecraft:copper_ingot", "minecraft:iron_ingot"
+      ],
+      "note": "Start the component chain with the iron pressure plate in the center."
+    },
+    {
+      "title": "Heavy Weighted Pressure Plate",
+      "result": "minecraft:heavy_weighted_pressure_plate",
+      "yield": 1,
+      "grid": [
+        "minecraft:iron_ingot", "minecraft:iron_ingot", null,
+        null, null, null,
+        null, null, null
+      ],
+      "note": "Place two iron ingots side by side for each pressure plate."
+    }
+  ],
+  "infinity_core": [
+    {
+      "title": "Infinity Core",
+      "result": "infinity_core:infinity_core",
+      "yield": 1,
+      "grid": [
+        "minecraft:echo_shard", "ae2:engineering_processor", "minecraft:echo_shard",
+        "infinity_core:relay", "minecraft:nether_star", "infinity_core:relay",
+        "minecraft:echo_shard", "ae2:engineering_processor", "minecraft:echo_shard"
+      ],
+      "note": "Bring four Echo Shards from an Ancient City and two Engineering Processors from an Inscriber. Select a relay or the star to open its recipe."
+    }
+  ],
   "arcane_network": [
     {
       "title": "Dictionary of Spirits",

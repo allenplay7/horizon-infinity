@@ -22,7 +22,9 @@ def recipes_for(goals):
             raise ValueError(f"Unknown or empty recipe group {key}")
         for entry in entries:
             if (not isinstance(entry, dict)
-                    or set(entry) - {"shapeless"} != {"title", "result", "yield", "grid", "note"}
+                    or not isinstance(entry.get("provider", ""), str)
+                    or ("provider" in entry and not re.fullmatch(r"[a-z0-9_.-]+", entry["provider"]))
+                    or set(entry) - {"shapeless", "provider"} != {"title", "result", "yield", "grid", "note"}
                     or entry.get("shapeless", True) is not True):
                 raise ValueError(f"Invalid recipe fields at {key}")
             grid, result = entry["grid"], entry["result"]

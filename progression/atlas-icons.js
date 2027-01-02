@@ -349,7 +349,14 @@ const variants={
   gold:['chest',{H:'O',F:'A',O:'Y',A:'W'}],
   ender:['chest',{F:'T',A:'C',H:'N',O:'P',Y:'V'}],
   copper:['ingot',{S:'F',M:'O',D:'H',W:'Y'}],
-  redstone:['crystal',{B:'R',T:'R',C:'O',W:'A'}]
+  redstone:['crystal',{B:'R',T:'R',C:'O',W:'A'}],
+  netherite_ingot:['ingot',{W:'S',S:'M',M:'D',D:'N'}],
+  refined_glowstone_ingot:['ingot',{W:'W',S:'Y',M:'A',D:'O'}],
+  refined_glowstone_pickaxe:['pick',{S:'Y',M:'A',D:'O'}],
+  basic_component:['redstone_component',{O:'F',A:'S',R:'H',Y:'W'}],
+  reinforced_component:['redstone_component',{O:'S',A:'M',R:'D'}],
+  logic_component:['redstone_component',{O:'C',A:'B',R:'T'}],
+  advanced_component:['redstone_component',{O:'V',A:'W',R:'P'}]
 }
 const pixelCache=new Map()
 function pixel(name){

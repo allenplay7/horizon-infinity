@@ -149,7 +149,10 @@ function dialog(title, markup) {
   }
   const ritual = {
     querySelectorAll(selector) { return findButtons([...controls, ...textButtons], selector) },
-    querySelector(selector) { return selector === '.riteMeter span' ? meter : this.querySelectorAll(selector)[0] },
+    querySelector(selector) {
+      if(selector === '[id="riteShare"]')return $('riteShare')
+      return selector === '.riteMeter span' ? meter : this.querySelectorAll(selector)[0]
+    },
   }
   elements = new Map(controls.filter(button => button.attrs.id).map(button => [button.attrs.id, button]))
   elements.set('content', content)
@@ -160,6 +163,7 @@ function dialog(title, markup) {
   elements.set('riteTask', {})
   elements.set('riteReadout', {})
   elements.set('riteCount', {})
+  for (const key of ['riteCenter','riteHint','riteSite','riteCoords','riteX','riteY','riteZ'])elements.set(key,{})
 }
 function showRecipes(quest, index, trail, guide) {
   recipeView = {recipe: quest.recipes[index], trail, guide}
@@ -293,8 +297,74 @@ assert.equal(count(), '0 / 33 marked')
 assert.ok($('riteReset').disabled)
 button('summon', 'janitor').click()
 assert.equal(count(), '4 / 33 marked')
-assert.deepEqual(state.steps, ['arcane_network/0', 'foliot/v1/4', 'foliot/v1/36', 'foliot/v1/44', 'foliot/v1/76'])
+assert.deepEqual(state.steps, ['arcane_network/0', 'foliot/v1/4', 'foliot/v1/36', 'foliot/v1/44', 'foliot/v1/76', 'foliot/v2/shared'])
 assert.deepEqual(state.manual, ['arcane_network'])
+""")
+
+    def test_two_sites_keep_marks_offerings_and_centers_across_reuse_and_reset(self):
+        self.run_guide("""
+function setCenter(...values){
+  ;['X','Y','Z'].forEach((axis,i)=>$('rite'+axis).value=values[i])
+  $('riteCoords').onsubmit({preventDefault(){}})
+}
+showFoliot()
+setCenter('-23','110','-52')
+button('batch','W').click()
+button('position',40).click()
+assert.match(button('position',4).attrs['aria-label'],/4 north · -23 110 -56/)
+assert.match(button('position',36).attrs.title,/4 west · -27 110 -52/)
+assert.match(button('position',44).attrs.title,/4 east · -19 110 -52/)
+assert.match(button('position',76).attrs.title,/4 south · -23 110 -48/)
+button('summon','crusher').click()
+assert.equal(count(),'0 / 33 marked')
+assert.ok(!pressed($('riteShare')))
+assert.equal($('riteX').value,'')
+setCenter('0','-12','0')
+button('batch','C').click()
+button('position',4).click()
+assert.equal(count(),'5 / 33 marked')
+assert.match($('riteReadout').textContent,/0 -12 -4/)
+$('riteShare').click()
+assert.ok(pressed($('riteShare')))
+assert.equal(count(),'26 / 33 marked')
+assert.equal($('riteX').value,'-23')
+setCenter('100','65','42')
+$('riteShare').click()
+assert.equal(count(),'5 / 33 marked')
+assert.equal($('riteX').value,'0')
+state=structuredClone(saved)
+showFoliot(1,'crusher')
+assert.equal(count(),'5 / 33 marked')
+assert.equal($('riteY').value,'-12')
+$('riteReset').click()
+$('riteReset').click()
+assert.equal(count(),'0 / 33 marked')
+assert.equal($('riteY').value,'-12')
+$('riteClear').click()
+assert.equal($('riteY').value,'')
+button('summon','janitor').click()
+assert.equal(count(),'25 / 33 marked')
+assert.equal($('riteX').value,'100')
+assert.equal(button('position',40).attrs.title,'Golden bowl · Center · 100 65 42')
+assert.deepEqual(state.manual,[])
+""")
+
+    def test_bad_coordinates_never_replace_a_saved_center_or_turn_into_markup(self):
+        self.run_guide("""
+state.steps=['foliot/v2/center/janitor/<b>x</b> 100 20']
+showFoliot()
+assert.equal($('riteX').value,'')
+assert.equal(button('position',40).attrs.title,'Golden bowl · Center')
+assert.deepEqual(foliotCenter(['-29999995','0','29999995']),[-29999995,0,29999995])
+for(const value of ['','-29999996','29999996','-1.5','1e2','0x01','<img>']){
+  $('riteX').value=value
+  $('riteY').value='100'
+  $('riteZ').value='3'
+  $('riteCoords').onsubmit({preventDefault(){}})
+  assert.equal(saved,undefined)
+  assert.match($('riteHint').textContent,/integers/)
+  assert.equal(button('position',40).attrs.title,'Golden bowl · Center')
+}
 """)
 
     def test_switch_and_recipe_return_restore_step_scroll_and_focus(self):

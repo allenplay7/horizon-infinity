@@ -324,7 +324,32 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(pot["grid"][4], "minecraft:water_bucket")
         self.assertEqual(pot["grid"].count("minecraft:iron_ingot"), 5)
         self.assertEqual(recipes["camp_kit"]["minecraft:torch"]["yield"], 4)
-        self.assertEqual(len(set().union(*recipes.values())), 56)
+        self.assertEqual(len(set().union(*recipes.values())), 74)
+
+    def test_endgame_cards_keep_the_pinned_max_crafting_slots(self):
+        quests = {goal["id"]: goal for chapter in build_atlas.catalog() for goal in chapter["nodes"]}
+        expected = {
+            "resonance_relay": ("infinity_core:relay", [
+                None, "minecraft:copper_ingot", None,
+                "minecraft:redstone", "infinity_nexus_core:advanced_component", "minecraft:redstone",
+                None, "minecraft:copper_ingot", None,
+            ]),
+            "beacon_core": ("infinity_workshop_capstone:frontier_beacon_core", [
+                None, "computercraft:computer_advanced", None,
+                "toms_storage:ts.crafting_terminal", "minecraft:netherite_ingot", "elevatorid:elevator_white",
+                None, "mekanismtools:refined_glowstone_pickaxe", None,
+            ]),
+            "infinity_core": ("infinity_core:infinity_core", [
+                "minecraft:echo_shard", "ae2:engineering_processor", "minecraft:echo_shard",
+                "infinity_core:relay", "minecraft:nether_star", "infinity_core:relay",
+                "minecraft:echo_shard", "ae2:engineering_processor", "minecraft:echo_shard",
+            ]),
+        }
+        for quest, (result, grid) in expected.items():
+            with self.subTest(quest=quest):
+                recipe = quests[quest]["recipes"][0]
+                self.assertEqual((recipe["result"], recipe["yield"], recipe["grid"]), (result, 1, grid))
+                self.assertNotIn("shapeless", recipe)
 
     def test_item_routing_keeps_import_bus_and_exact_xnet_recipes(self):
         card = next(node for chapter in build_atlas.catalog() for node in chapter["nodes"]
@@ -447,14 +472,16 @@ class AtlasTests(unittest.TestCase):
                 actual = {r["result"]: (r["yield"], r["grid"]) for r in quests[quest]["recipes"]}
                 self.assertEqual(actual, recipes)
 
-    def test_power_and_storage_recipe_results_and_ingredients_have_atlas_icons(self):
+    def test_power_storage_and_endgame_crafting_cards_have_atlas_icons(self):
         page = build_atlas.render().decode("utf-8")
         item_map = re.search(r"const items\s*=\s*\{(.*?)\n\}", page, re.DOTALL)[1]
-        aliases = dict(re.findall(r"""'?([a-z0-9_]+)'?\s*:\s*['"]([a-z0-9_]+)['"]""", item_map))
-        sprite_keys = set(re.findall(r"^\s*'?([a-z0-9_]+)'?\s*:\s*\[", page, re.MULTILINE))
+        aliases = dict(re.findall(r"""['"]?([a-z0-9_.]+)['"]?\s*:\s*['"]([a-z0-9_.]+)['"]""", item_map))
+        sprite_keys = set(re.findall(r"""^\s*['"]?([a-z0-9_.]+)['"]?\s*:\s*\[""", page, re.MULTILINE))
         quests = {node["id"]: node for chapter in build_atlas.catalog() for node in chapter["nodes"]}
         groups = ("local_power", "first_alloy", "heat_power", "enrich_and_smelter",
-                  "storage_kit", "routing_test", "pattern_workshop", "bulk_grid")
+                  "storage_kit", "routing_test", "pattern_workshop", "bulk_grid",
+                  "signal_cabinet", "deep_access", "engineering_stock", "beacon_core",
+                  "resonance_relay", "infinity_core")
         results = set()
         for quest in groups:
             for recipe in quests[quest]["recipes"]:
@@ -464,13 +491,14 @@ class AtlasTests(unittest.TestCase):
                     with self.subTest(recipe=recipe["result"], item=item):
                         name = item.split(":", 1)[1]
                         self.assertIn(aliases.get(name, name), sprite_keys)
-        self.assertEqual(len(results), 28)
+        self.assertEqual(len(results), 46)
         self.assertFalse(results & {"bolt", "circuit", "fire", "furnace", "gear"})
 
     def test_bad_recipe_or_unreachable_group_is_rejected(self):
         recipe = build_atlas.read("atlas-recipes.json")["camp_kit"][0]
         bad = [dict(grid=[None] * 9), dict(grid=["a:b"]), dict(grid=["b"] * 9),
                dict(title=" "), dict(result="unqualified"), {"yield": True}, {"yield": 0},
+               dict(provider=[]), dict(provider=""), dict(provider="bad name"), dict(provider="mod:path"),
                {"shapeless": False}, {"shapeless": 1}, {"shapeless": "yes"}, {"shaped": True}]
         groups = [{"camp_kit": [recipe | fields]} for fields in bad]
         groups += [{"camp_kit": [recipe, recipe]}, {"missing": [recipe]}, {"camp_kit": []}]

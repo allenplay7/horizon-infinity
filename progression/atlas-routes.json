@@ -80,19 +80,19 @@
       {"id":"uranium_sample","title":"Uranium sample","icon":"uranium","from":[0]},
       {"id":"chemical_loop","title":"Oxygen line","icon":"potion","from":[1]},
       {"id":"closed_fuel_cycle","title":"Fission plant","icon":"gear","from":[2]},
-      {"id":"signal_cabinet","title":"Signal cabinet","icon":"terminal","from":[0]}
+      {"id":"signal_cabinet","title":"Signal cabinet","icon":"computer_advanced","from":[0]}
     ]
   },
   {
     "name": "The Infinity Core", "subtitle": "Gather the rarest components and finish the two master crafts.",
     "icon": "core", "hue": 18,
     "nodes": [
-      {"id":"dark_archive","title":"Dark archive","icon":"shard","from":[]},
+      {"id":"dark_archive","title":"Dark archive","icon":"echo_shard","from":[]},
       {"id":"deep_access","title":"Deep access","icon":"pick","from":[0]},
       {"id":"engineering_stock","title":"Engineering stock","icon":"chip","from":[0]},
-      {"id":"beacon_core","title":"Beacon Core","icon":"beacon","from":[1]},
-      {"id":"resonance_relay","title":"Resonance relay","icon":"circuit","from":[2]},
-      {"id":"infinity_core","title":"Infinity Core","icon":"core","from":[4]}
+      {"id":"beacon_core","title":"Beacon Core","icon":"frontier_beacon_core","from":[1]},
+      {"id":"resonance_relay","title":"Resonance relay","icon":"relay","from":[2]},
+      {"id":"infinity_core","title":"Infinity Core","icon":"infinity_core","from":[4]}
     ]
   }
 ]

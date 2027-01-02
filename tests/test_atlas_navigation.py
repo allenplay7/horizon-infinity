@@ -14,6 +14,31 @@ import build_atlas
 
 @unittest.skipUnless(shutil.which("node"), "Requires Node to run the browser logic")
 class AtlasNavigationTests(unittest.TestCase):
+    def test_unpacking_resets_hidden_materials_in_one_journal(self):
+        source = (ROOT / "progression/atlas.js").read_text(encoding="utf8")
+        body = source[source.index("function packingList()"):source.index("function drawJournal()")]
+        script = r"""
+const assert = require('node:assert/strict')
+const state={packed:['hidden:item'],steps:['camp/0']}
+const live=[{id:'camp',title:'Camp',items:['visible:item'],counts:{'visible:item':{min:1}}}]
+const pinned=()=>true,done=()=>false,icon=()=>'',html=String,pixel=()=>'',itemName=String,items={}
+let snapshot
+const save=()=>{snapshot=structuredClone(state)}
+const field={checked:false,dataset:{material:'visible:item'}}
+const ui={clearPacked:{},packedCount:{},journal:{querySelectorAll:()=>[field]}}
+const $=id=>ui[id]
+""" + body + r"""
+assert.doesNotMatch(packingList(),/id="clearPacked" disabled/)
+updatePacked()
+assert.equal(ui.clearPacked.disabled,false)
+ui.journal.onclick({target:{closest:s=>s==='#clearPacked'}})
+assert.deepEqual(snapshot,{packed:[],steps:['camp/0']})
+assert.equal(ui.clearPacked.disabled,true)
+assert.equal(ui.packedCount.textContent,'0 of 1 packed')
+assert.match(packingList(),/id="clearPacked" disabled/)
+"""
+        subprocess.run(["node", "-"], input=script.encode(), check=True)
+
     def test_search_ranks_titles_and_ritual_phrases_before_scattered_words(self):
         source = (ROOT / "progression/atlas.js").read_text(encoding="utf8")
         ritual = (ROOT / "progression/atlas-foliot.js").read_text(encoding="utf8")
